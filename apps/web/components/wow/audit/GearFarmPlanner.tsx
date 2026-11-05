@@ -1,5 +1,7 @@
 "use client";
 
+import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
+
 import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -165,7 +167,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const progress = current?.job?.progress, phase = progress?.phase;
   return <section className={styles.panel} aria-labelledby={titleId} data-gear-farm>
     <header><small>{c.eyebrow}</small><h2 id={titleId}>{c.title}</h2><p>{c.description}</p></header>
-    <div className={styles.controls}><button type="button" onClick={() => void start()} disabled={running}>{running ? c.searching : c.start}</button>{running ? <button type="button" onClick={cancel}>{c.cancel}</button> : null}</div>
+    <div className={styles.controls}><AtlasButton variant="primary" type="button" onClick={() => void start()} disabled={running}>{running ? c.searching : c.start}</AtlasButton>{running ? <AtlasButton type="button" onClick={cancel}>{c.cancel}</AtlasButton> : null}</div>
     {running ? <p role="status">{phase === "sources" ? c.sources : phase === "rewards" || phase === "simulating" ? `${phase === "rewards" ? c.rewards : c.simulating}: ${progress?.completed} / ${progress?.total}` : c.waiting}</p> : null}
     {failure ? <p role="alert">{messages[failure] ?? c.genericError}</p> : null}
     {current?.job?.status === "cancelled" ? <p role="status">{c.cancelled}</p> : null}
