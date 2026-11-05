@@ -6,6 +6,8 @@ Run from `apps/web` with Node 22+ and installed workspace dependencies:
 node --experimental-strip-types --import ./tests/auction/resolve.mjs scripts/test-gear-farm.mjs
 node --experimental-strip-types --import ./tests/auction/resolve.mjs scripts/test-gear-farm-reward-generation.mjs
 node --experimental-strip-types --import ./tests/auction/resolve.mjs scripts/test-gear-farm-upgrades.mjs
+node --experimental-strip-types --import ./tests/auction/resolve.mjs scripts/test-gear-farm-endgame.mjs
+node --experimental-vm-modules tests/farm-upgrades/api-contract.mjs
 ```
 
 The upgrade regression covers proc-only trinkets, explicit vs missing stat data,
@@ -33,6 +35,19 @@ The font bundle contains `manifest.json` and its referenced font files, as used
 by the auction UI harness. Optional `FARM_UI_PORT` defaults to 58127. The harness
 refuses an occupied port, binds only 127.0.0.1, mocks every farm API response and
 stops its own server after testing. Artifacts remain in `.artifacts/farm-upgrades`.
-The 12 cases cover RU/EN at 390/1440, confirmed/empty/partial results, progress,
+The 20 cases cover RU/EN at 390/1440, confirmed/empty/partial results, progress,
 keyboard activation, cancellation, errors, screenshots, no page errors/overflow.
+The added cases verify M+ key submission/reset and distinct labels for all four raid difficulties.
 No account, Blizzard or production simulation requests are made.
+
+Endgame source verification is conservative: seasonal M+ end-of-run rewards
+(+2 through +10) and ordinary raid drops use separate difficulty contexts and
+source bonus trees. Vault rewards, later upgrades, rare bonus branches and
+unsupported socket/conversion branches are not inferred. A bounded metadata
+budget is shared across activities; incomplete coverage remains visible.
+
+The endgame regression checks all four raid contexts, key ranks, source guards
+and fair probing. It also checks the narrow modern-reference bridge: a Blizzard
+base item at ilvl 219 can be verified against a native base at 48 only when the
+exact client squish curve and independent allocation budgets explain both sets
+of stats. Actual reward metadata and simulation inputs remain unchanged.

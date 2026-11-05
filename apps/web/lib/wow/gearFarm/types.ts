@@ -37,7 +37,9 @@ export type FarmActivity = {
   instanceEntityId?: string;
   journalInstanceId?: number;
   imageUrl?: string;
-  difficulty: "normal" | "raid-finder" | "world";
+  difficulty: "normal" | "raid-finder" | "raid-normal" | "raid-heroic" | "raid-mythic" | "mythic-plus" | "world";
+  difficultyId?: number;
+  keyLevel?: number;
   access: FarmAccess;
   unlockLevel?: number;
   minLevel?: number;
@@ -74,6 +76,7 @@ export type GearFarmResult = {
 };
 export type GearFarmInput = {
   characterSlug: string;
+  keyLevel?: number;
   locale: "ru" | "en";
 };
 export type GearFarmJob = {

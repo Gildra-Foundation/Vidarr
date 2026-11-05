@@ -1,5 +1,6 @@
 "use client";
 
+import { AtlasValyroSelect } from "@gildra/atlas-ui/AtlasValyroSelect";
 import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
 
 import Image from "next/image";
@@ -19,9 +20,10 @@ const copy = {
     available: "Подтверждённые улучшения DPS", conditional: "Нужно проверить открытие", blocked: "Пока недоступны",
     level: "Уровень", equipped: "Надето, ур. предметов", requiresLevel: "Требуется уровень", requiresGear: "Требуется ур. предметов",
     unlock: "Доступ зависит от открытых заданий или прогресса аккаунта.", groupDungeon: "Нужна группа для подземелья", groupRaid: "Нужна рейдовая группа",
+    raidNormal: "Рейд: обычная сложность", raidHeroic: "Рейд: героическая сложность", raidMythic: "Рейд: эпохальная сложность", mythicPlus: "Мифик+", keyLevel: "Уровень ключа мифик+", keyHint: "Для мифик+ проверяем добычу из финального сундука выбранного ключа, без Великого хранилища и последующих улучшений.",
     normal: "Обычная сложность", raidFinder: "Поиск рейда", world: "Мировая сложность логова", worldGroup: "Совместный бой на 5–40 игроков; можно встать в очередь одному", recommended: "Рекомендуется ур. предметов", alternativeUnlock: "Альтернатива: персонаж {level} ур. в отряде.", moreLoot: "Ещё целей добычи",
     assumptions: "Открытие заданий и наличие дополнения на аккаунте не подтверждены. Подходящий уровень не гарантирует прохождение: учитывайте группу и механики.",
-    potential: "Возможное улучшение по уровню предмета; прирост DPS не рассчитан.", scaling: "Для целей с отметкой «Масштабирование не подтверждено» уровень награды нужно проверить в игровом атласе.", scalingStatus: "Масштабирование не подтверждено", noConfirmed: "В проверенных вариантах подтверждённых улучшений не найдено.", variantVerified: "Вариант награды проверен; прирост DPS ещё не рассчитан.", notUpgrade: "Прирост DPS выше погрешности не подтверждён.", comparisonNote: "Прирост каждой вещи рассчитан отдельно от текущей экипировки: одна цель, 120 секунд. Эти проценты не суммируются.", queueGear: "Поиск группы: минимум ур. предметов", queueMet: "условие экипировки выполнено", queueNotMet: "экипировки для очереди недостаточно", queueUnknown: "условие экипировки не подтверждено", margin95: "95% доверительный интервал", baseline: "DPS текущей экипировки",
+    potential: "Возможное улучшение по уровню предмета; прирост DPS не рассчитан.", scaling: "Для целей с отметкой «Масштабирование не подтверждено» уровень награды нужно проверить в игровом атласе.", scalingStatus: "Масштабирование не подтверждено", noConfirmed: "В проверенных вариантах подтверждённых улучшений не найдено.", variantVerified: "Вариант награды проверен; прирост DPS ещё не рассчитан.", notUpgrade: "Прирост DPS выше погрешности не подтверждён.", comparisonNote: "Прирост каждой вещи рассчитан отдельно от текущей экипировки: одна цель, 120 секунд. Эти проценты не суммируются. Случайные дополнительные характеристики и сокеты не обещаем.", queueGear: "Поиск группы: минимум ур. предметов", queueMet: "условие экипировки выполнено", queueNotMet: "экипировки для очереди недостаточно", queueUnknown: "условие экипировки не подтверждено", margin95: "95% доверительный интервал", baseline: "DPS текущей экипировки",
     measured: "Проверено симуляцией", dpsGain: "Прирост DPS", replaces: "Заменяет", current: "Надето", loot: "Добыча", boss: "Босс", source: "Условия доступа — Blizzard", details: "Покрытие и проверка данных",
     checked: "Проверено предметов добычи", variants: "Точных вариантов", simulations: "Симуляций", instances: "Мест проверено", unverified: "Вариантов с неподтверждённым масштабированием",
     partial: "Проверены не все варианты добычи. Непроверенные вещи не рекомендуем; отсутствие целей не означает, что улучшений нигде нет.",
@@ -40,9 +42,10 @@ const copy = {
     available: "Confirmed DPS upgrades", conditional: "Check unlock requirements", blocked: "Not yet accessible",
     level: "Level", equipped: "Equipped item level", requiresLevel: "Requires level", requiresGear: "Requires item level",
     unlock: "Access depends on quest unlocks or account progress.", groupDungeon: "Requires a dungeon group", groupRaid: "Requires a raid group",
+    raidNormal: "Raid: Normal", raidHeroic: "Raid: Heroic", raidMythic: "Raid: Mythic", mythicPlus: "Mythic+", keyLevel: "Mythic+ key level", keyHint: "Mythic+ compares the selected key’s end-of-run loot, excluding the Great Vault and later upgrades.",
     normal: "Normal difficulty", raidFinder: "Raid Finder", world: "World difficulty lair", worldGroup: "Shared encounter for 5–40 players; you can queue alone", recommended: "Recommended item level", alternativeUnlock: "Alternative: a level {level} character in your Warband.", moreLoot: "More loot targets",
     assumptions: "Quest unlocks and expansion ownership are not confirmed. Meeting the level requirement does not guarantee a clear: group composition and mechanics still matter.",
-    potential: "Potential item-level improvement; DPS gain has not been measured.", scaling: "Check the reward level in the in-game Adventure Guide for targets marked “Scaling unverified”.", scalingStatus: "Scaling unverified", noConfirmed: "No upgrades were confirmed among the tested options.", variantVerified: "Reward variant verified; DPS gain has not been measured yet.", notUpgrade: "No DPS gain beyond uncertainty was confirmed.", comparisonNote: "Each item is compared separately with your equipped gear: one target, 120 seconds. These percentages cannot be added together.", queueGear: "Dungeon Finder: minimum item level", queueMet: "gear requirement met", queueNotMet: "gear requirement not met", queueUnknown: "gear requirement unverified", margin95: "95% confidence interval", baseline: "Equipped-gear DPS",
+    potential: "Potential item-level improvement; DPS gain has not been measured.", scaling: "Check the reward level in the in-game Adventure Guide for targets marked “Scaling unverified”.", scalingStatus: "Scaling unverified", noConfirmed: "No upgrades were confirmed among the tested options.", variantVerified: "Reward variant verified; DPS gain has not been measured yet.", notUpgrade: "No DPS gain beyond uncertainty was confirmed.", comparisonNote: "Each item is compared separately with your equipped gear: one target, 120 seconds. These percentages cannot be added together. Random tertiary stats and sockets are not promised.", queueGear: "Dungeon Finder: minimum item level", queueMet: "gear requirement met", queueNotMet: "gear requirement not met", queueUnknown: "gear requirement unverified", margin95: "95% confidence interval", baseline: "Equipped-gear DPS",
     measured: "Verified by simulation", dpsGain: "DPS gain", replaces: "Replaces", current: "Equipped", loot: "Loot", boss: "Boss", source: "Access requirements — Blizzard", details: "Coverage and data verification",
     checked: "Loot items checked", variants: "Exact variants", simulations: "Simulations", instances: "Locations checked", unverified: "Variants with unverified scaling",
     partial: "Some loot variants could not be checked. Unverified items are not recommended; an empty list does not mean no upgrades exist elsewhere.",
@@ -95,7 +98,7 @@ function Target({ target, activityName, c, ru }: { target: FarmTarget; activityN
 }
 function Activity({ activity, c, ru }: { activity: FarmActivity; c: Copy; ru: boolean }) {
   return <li className={styles.activity} data-farm-access={activity.access}>
-    <header className={styles.activityHeader}><ActivityIcon src={activity.imageUrl} /><div><h4>{activity.name}</h4><span>{activity.difficulty === "raid-finder" ? c.raidFinder : activity.difficulty === "world" ? c.world : c.normal}</span></div></header>
+    <header className={styles.activityHeader}><ActivityIcon src={activity.imageUrl} /><div><h4>{activity.name}</h4><span>{activity.difficulty === "mythic-plus" ? `${c.mythicPlus} +${activity.keyLevel}` : activity.difficulty === "raid-normal" ? c.raidNormal : activity.difficulty === "raid-heroic" ? c.raidHeroic : activity.difficulty === "raid-mythic" ? c.raidMythic : activity.difficulty === "raid-finder" ? c.raidFinder : activity.difficulty === "world" ? c.world : c.normal}</span></div></header>
     <p className={styles.requirements}>{activity.difficulty === "world" ? c.worldGroup : activity.group === "raid" ? c.groupRaid : c.groupDungeon}{activity.minLevel !== undefined ? ` · ${c.requiresLevel}: ${activity.minLevel}` : ""}{activity.minItemLevel !== undefined ? ` · ${c.requiresGear}: ${activity.minItemLevel}` : ""}</p>
     {activity.queueMinItemLevel !== undefined ? <p className={styles.note}>{c.queueGear}: {activity.queueMinItemLevel} · {activity.queueGearSatisfied === true ? c.queueMet : activity.queueGearSatisfied === false ? c.queueNotMet : c.queueUnknown}</p> : null}
     {activity.recommendedItemLevel !== undefined ? <p className={styles.note}>{c.recommended}: {activity.recommendedItemLevel}</p> : null}
@@ -123,7 +126,8 @@ function Results({ result, c, ru }: { result: GearFarmResult; c: Copy; ru: boole
 
 export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/ru" }: { characterSlug: string; snapshotKey: string; localePrefix?: "" | "/ru" }) {
   const ru = localePrefix === "/ru", c = copy[ru ? "ru" : "en"], titleId = useId();
-  const scope = `${characterSlug}:${snapshotKey}:${localePrefix}`;
+  const [keyLevel, setKeyLevel] = useState(2);
+  const scope = `${characterSlug}:${snapshotKey}:${localePrefix}:${keyLevel}`;
   const [state, setState] = useState<{ scope: string; starting?: boolean; job?: GearFarmJob; error?: string }>({ scope });
   const active = useRef<Request | null>(null), current = state.scope === scope ? state : undefined;
   useEffect(() => () => { const request = active.current; active.current = null; request?.controller.abort(); if (request?.id) removeJob(request.id); }, [scope]);
@@ -135,7 +139,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     setState({ scope, starting: true });
     try {
       // Receive a newly created job ID even if the user cancels while POST is in flight.
-      let response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ characterSlug, locale: ru ? "ru" : "en" }), signal: AbortSignal.timeout(30_000) });
+      let response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ characterSlug, locale: ru ? "ru" : "en", keyLevel }), signal: AbortSignal.timeout(30_000) });
       let job = await response.json() as GearFarmJob;
       if (!response.ok) throw new Error(job.error ?? "farm_plan_unavailable");
       request.id = job.id;
@@ -165,7 +169,8 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const progress = current?.job?.progress, phase = progress?.phase;
   return <section className={styles.panel} aria-labelledby={titleId} data-gear-farm>
     <header><small>{c.eyebrow}</small><h2 id={titleId}>{c.title}</h2><p>{c.description}</p></header>
-    <div className={styles.controls}><AtlasButton variant="primary" type="button" onClick={() => void start()} disabled={running}>{running ? c.searching : c.start}</AtlasButton>{running ? <AtlasButton type="button" onClick={cancel}>{c.cancel}</AtlasButton> : null}</div>
+    <p className={styles.note}>{c.keyHint}</p>
+    <div className={styles.controls}><label htmlFor={`${titleId}-key`}>{c.keyLevel}<AtlasValyroSelect className={styles.keySelect} native id={`${titleId}-key`} value={String(keyLevel)} onValueChange={value => setKeyLevel(Number(value))} disabled={running} options={Array.from({ length: 9 }, (_, index) => ({ value: String(index + 2), label: `+${index + 2}` }))} /></label><AtlasButton variant="primary" type="button" onClick={() => void start()} disabled={running}>{running ? c.searching : c.start}</AtlasButton>{running ? <AtlasButton type="button" onClick={cancel}>{c.cancel}</AtlasButton> : null}</div>
     {running ? <p role="status">{phase === "sources" ? c.sources : phase === "rewards" || phase === "simulating" ? `${phase === "rewards" ? c.rewards : c.simulating}: ${progress?.completed} / ${progress?.total}` : c.waiting}</p> : null}
     {failure ? <p role="alert">{messages[failure] ?? c.genericError}</p> : null}
     {current?.job?.status === "cancelled" ? <p role="status">{c.cancelled}</p> : null}

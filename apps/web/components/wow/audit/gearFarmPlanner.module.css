@@ -8,6 +8,8 @@
 .panel p { margin:var(--atlas-space-2) 0; }
 .panel > header p { max-width:var(--atlas-measure); }
 .controls { display:flex; flex-wrap:wrap; gap:var(--atlas-space-3); margin:var(--atlas-space-5) 0 var(--atlas-space-3); }
+.controls > label { display:grid; gap:var(--atlas-space-2); }
+.keySelect { display:inline-flex; min-width:calc(var(--atlas-control-height) * 2); min-height:var(--atlas-control-height); border:1px solid var(--atlas-line); background:var(--atlas-surface-raised); color:var(--atlas-text-strong); }
 .controls button { min-height:var(--atlas-control-height); max-width:100%; padding:var(--atlas-space-2) var(--atlas-space-4); border:1px solid var(--atlas-accent); border-radius:var(--atlas-radius); background:var(--atlas-surface-raised); color:var(--atlas-accent); font:inherit; cursor:pointer; }
 .controls button:disabled { opacity:.6; cursor:default; }
 .panel :is(button,summary,a):focus-visible { outline:2px solid var(--atlas-accent); outline-offset:3px; }

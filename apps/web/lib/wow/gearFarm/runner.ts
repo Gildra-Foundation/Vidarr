@@ -8,7 +8,7 @@ import { getBattleNetCharacterBySlug, type BattleNetCharacter } from "../battleN
 import { getBattleNetSimulationSnapshot, type BattleNetSimulationSnapshot } from "../battleNetCharacterDetails";
 import { catalogLoadoutItem, gearSlotCategoryPaths } from "../gearCandidates";
 import { currentGearSeason, lookupGearEntities } from "../gearCandidateRepository";
-import { farmRules, endgameFarmRules, farmAccess, normalLootMask } from "./rules";
+import { farmRules, endgameFarmRules, raidFarmRules, mythicFarmRules, farmAccess, normalLootMask } from "./rules";
 import { getFarmLoot, type FarmLoot } from "./repository";
 import { sourceTargets, sortFarmActivities, type EquippedFarmItem } from "./planner";
 import { resolveFarmRewards } from "./rewards";
@@ -60,12 +60,14 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const activities: FarmActivity[] = [];
   const lootByActivity = new Map<string, FarmLoot[]>();
   let lootItemsChecked = 0;
-  for (const [index, rule] of [...farmRules, ...endgameFarmRules].entries()) {
+  const rules = [...farmRules, ...endgameFarmRules, ...raidFarmRules, ...mythicFarmRules(input.keyLevel)];
+  const sources = new Map<string, Awaited<ReturnType<typeof getFarmLoot>>>();
+  for (const [index, rule] of rules.entries()) {
     signal.throwIfAborted();
     progress({
       phase: "sources",
       completed: index,
-      total: farmRules.length + endgameFarmRules.length
+      total: rules.length
     });
     const activity: FarmActivity = {
       ...rule,
@@ -81,11 +83,12 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       activities.push(activity);
       continue;
     }
-    if (rule.difficulty !== "normal") {
+    if (rule.difficulty === "world") {
       activities.push(activity);
       continue;
     }
-    const source = await getFarmLoot(rule, input.locale, signal);
+    const source = sources.get(rule.slug) ?? await getFarmLoot(rule, input.locale, signal);
+    sources.set(rule.slug, source);
     if (source.instance) {
       activity.name = source.instance.name;
       // Localized name is display-only; English source identity came from the

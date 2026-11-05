@@ -104,15 +104,18 @@ export async function POST(request: Request) {
   }
   const {
     characterSlug,
-    locale = "ru"
+    locale = "ru",
+    keyLevel = 2
   } = body;
   if (typeof characterSlug !== "string" || !characterSlug || characterSlug.length > 180 || typeof locale !== "string" || !["ru", "en"].includes(locale)) return reply({
     error: "invalid_plan_request"
   }, 400);
+  if (!Number.isSafeInteger(keyLevel) || Number(keyLevel) < 2 || Number(keyLevel) > 10) return reply({ error: "invalid_plan_request" }, 400);
   try {
     return reply(enqueueGearFarmJob(user.id, (signal, progress) => runGearFarmPlan({
       characterSlug,
-      locale: locale as "ru" | "en"
+      locale: locale as "ru" | "en",
+      keyLevel: Number(keyLevel)
     }, user.token, signal, progress)), 202);
   } catch (error) {
     const code = error instanceof Error ? error.message : "plan_queue_full";

@@ -10,6 +10,7 @@ export const farmRules: FarmRule[] = [["windrunner-spire", "Windrunner Spire", 8
   slug: String(slug),
   name: String(name),
   difficulty: "normal" as const,
+  difficultyId: 1,
   unlockLevel: Number(unlockLevel),
   group: "dungeon" as const,
   sourceUrl: launch,
@@ -20,6 +21,7 @@ export const endgameFarmRules: FarmRule[] = [{
   slug: "venomous-abyss",
   name: "The Venomous Abyss",
   difficulty: "raid-finder",
+  difficultyId: 17,
   minLevel: 90,
   minItemLevel: 273,
   group: "raid",
@@ -46,4 +48,23 @@ export function farmAccess(rule: FarmRule, level: number, equippedItemLevel: num
 // is available, only an explicit all-difficulties row proves Normal loot.
 export function normalLootMask(mask: unknown) {
   return mask === -1;
+}
+
+
+// Current seasonal roster comes from Blizzard's Season 2 announcement, checked
+// against journal/map/challenge IDs in the same verified client bundle.
+export const seasonFarmSource = "https://news.blizzard.com/en-us/article/24294369/midnight-season-2-is-now-live";
+export const raidFarmRules: FarmRule[] = [["raid-normal", 14], ["raid-heroic", 15], ["raid-mythic", 16]].map(([difficulty, difficultyId]) => ({
+  id: `venomous-abyss:${difficulty}`, slug: "venomous-abyss", name: "The Venomous Abyss",
+  difficulty: difficulty as FarmActivity["difficulty"], difficultyId: Number(difficultyId),
+  minLevel: 90, group: "raid", sourceUrl: seasonFarmSource, sourceVerifiedAt: "2026-10-24",
+}));
+export function mythicFarmRules(keyLevel = 2): FarmRule[] {
+  if (!Number.isSafeInteger(keyLevel) || keyLevel < 2 || keyLevel > 10) throw new Error("invalid_plan_request");
+  return [["altar-of-fangs", "Altar of Fangs"], ["murder-row", "Murder Row"], ["den-of-nalorakk", "Den of Nalorakk"],
+    ["the-blinding-vale", "The Blinding Vale"], ["voidscar-arena", "Voidscar Arena"], ["kings-rest", "Kings' Rest"],
+    ["ruby-life-pools", "Ruby Life Pools"], ["temple-of-sethraliss", "Temple of Sethraliss"]].map(([slug, name]) => ({
+      id: `${slug}:mythic-plus:${keyLevel}`, slug, name, difficulty: "mythic-plus", difficultyId: 8, keyLevel,
+      minLevel: 90, group: "dungeon", sourceUrl: seasonFarmSource, sourceVerifiedAt: "2026-10-24",
+    }));
 }

@@ -188,7 +188,8 @@ export type RewardBonusTreeResolution =
  * groups, unsupported flags and unknown seasonal transitions stop proof.
  * Complete tables from one build are required, including an empty override set.
  */
-export function resolveLevelingRewardBonusTrees(input: {
+export function resolveRewardBonusTrees(input: {
+  endgame?: { keyLevel?: number; selectGroup: (node: RewardBonusTreeNode) => number | null };
   rootTreeIds: readonly number[];
   contextId: number;
   inventoryType: number;
@@ -198,7 +199,7 @@ export function resolveLevelingRewardBonusTrees(input: {
   overrides: readonly RewardBonusTreeOverride[];
   evaluateTimeEvent: (eventId: number) => RewardConditionResult;
 }): RewardBonusTreeResolution {
-  if (![0, 1, 17].includes(input.contextId) || !Number.isSafeInteger(input.inventoryType) ||
+  if (!(input.endgame ? [0, 1, 17, 3, 4, 5, 6, 16] : [0, 1, 17]).includes(input.contextId) || !Number.isSafeInteger(input.inventoryType) ||
     input.inventoryType < 1 || input.inventoryType > 31 || !input.rootTreeIds.length || input.rootTreeIds.length > 16) {
     return { state: "unresolved", reason: "unsupported_leveling_tree_input" };
   }
@@ -269,9 +270,13 @@ export function resolveLevelingRewardBonusTrees(input: {
       }
       if (group.includes(input.contextId) === inverse) return false;
     }
-    if (node.MinMythicPlusLevel || node.MaxMythicPlusLevel || node.IblGroupPointsModSetID) {
-      fail("unsupported_leveling_sequence");
-      return null;
+    if (node.MinMythicPlusLevel || node.MaxMythicPlusLevel) {
+      const key = input.endgame?.keyLevel;
+      if (!key) { fail("unsupported_leveling_sequence"); return null; }
+      if (node.MinMythicPlusLevel && key < node.MinMythicPlusLevel || node.MaxMythicPlusLevel && key > node.MaxMythicPlusLevel) return false;
+    }
+    if (node.IblGroupPointsModSetID && (!input.endgame || !node.ChildItemBonusListGroupID)) {
+      fail("unsupported_leveling_sequence"); return null;
     }
     return true;
   }
@@ -303,7 +308,15 @@ export function resolveLevelingRewardBonusTrees(input: {
     }
     // Evaluate context-group and inverse conditions before detecting a random
     // choice: group6/inverse rows in the real armor tree are mutually exclusive.
-    if (!(tree.Flags & 4) && selected.length > 1) return fail("random_or_ambiguous_bonus_tree");
+    if (!(tree.Flags & 4) && selected.length > 1) {
+      // The current source explicitly includes a no-tertiary result (6652)
+      // alongside the optional tertiary roll tree51. Compare that obtainable
+      // ordinary variant, never assume a lucky roll or collect both branches.
+      const ordinary = selected.find(node => node.ChildItemBonusListID === 6652);
+      if (input.endgame && id === 5834 && ordinary && selected.every(node => node === ordinary || node.ChildItemBonusTreeID === 51)) {
+        selected.splice(0, selected.length, ordinary);
+      } else return fail("random_or_ambiguous_bonus_tree");
+    }
     stack.add(id);
     for (const node of selected) {
       nodeIds.add(node.ID);
@@ -311,7 +324,12 @@ export function resolveLevelingRewardBonusTrees(input: {
         node.ChildItemLevelSelectorID, node.ChildItemBonusListGroupID];
       if (children.some((child) => !Number.isSafeInteger(child) || child < 0) ||
         children.filter(Boolean).length !== 1) return fail("invalid_bonus_tree_child");
-      if (node.ChildItemLevelSelectorID || node.ChildItemBonusListGroupID) return fail("unsupported_leveling_selector");
+      if (node.ChildItemLevelSelectorID) return fail("unsupported_leveling_selector");
+      if (node.ChildItemBonusListGroupID) {
+        const bonusId = input.endgame?.selectGroup(node);
+        if (!bonusId || !Number.isSafeInteger(bonusId) || bonusId <= 0) return fail("unverified_reward_sequence");
+        bonusIds.add(bonusId); continue;
+      }
       if (node.ChildItemBonusTreeID) {
         if (!visit(node.ChildItemBonusTreeID, depth + 1)) return false;
       } else bonusIds.add(node.ChildItemBonusListID);
@@ -327,4 +345,10 @@ export function resolveLevelingRewardBonusTrees(input: {
   const sorted = (values: Set<number>) => [...values].sort((left, right) => left - right);
   return { state: "resolved", bonusIds: sorted(bonusIds), treeIds: sorted(treeIds),
     nodeIds: sorted(nodeIds), overrideIds: sorted(overrideIds) };
+}
+
+
+/** Existing leveling callers keep the narrower contract. */
+export function resolveLevelingRewardBonusTrees(input: Omit<Parameters<typeof resolveRewardBonusTrees>[0], "endgame">): RewardBonusTreeResolution {
+  return resolveRewardBonusTrees(input);
 }
