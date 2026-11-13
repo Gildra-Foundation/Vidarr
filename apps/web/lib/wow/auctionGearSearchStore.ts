@@ -15,6 +15,8 @@ export type AuctionGearSearchEntry = {
   touchedAt: number;
   expiresAt: number;
   busy: boolean;
+  nextSearchPhase?: "discovery" | "simulation";
+  nextAssemblyPhase?: "discovery" | "simulation";
   /** Persisted logical order preserves recency when wall-clock timestamps tie. */
   recency: number;
   searchCheckpoint?: AuctionGearSearchCheckpoint;
@@ -90,6 +92,7 @@ function storedEntry(entry: AuctionGearSearchEntry): StoredEntry {
   return {
     id: entry.id, owner: entry.owner, context: snapshotAuctionGearContext(entry.context),
     createdAt: entry.createdAt, touchedAt: entry.touchedAt, expiresAt: entry.expiresAt, busy: false, recency: entry.recency,
+    nextSearchPhase: entry.nextSearchPhase, nextAssemblyPhase: entry.nextAssemblyPhase,
     knownOptionIds: entry.knownOptionIds, searchCheckpoint: entry.searchCheckpoint,
     assemblyCheckpoint: entry.assemblyCheckpoint, allowedKey: entry.allowedKey,
     latestSearchResult: entry.latestSearchResult, latestAssemblyResult: entry.latestAssemblyResult,
