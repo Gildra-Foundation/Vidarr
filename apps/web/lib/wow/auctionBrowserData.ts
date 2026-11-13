@@ -87,9 +87,12 @@ async function connectedRealm(query: AuctionQuery) {
 }
 type Snapshot = { rows: AuctionListing[]; sourceUpdatedAt: string | null; fetchedAt: string };
 let marketRequests = 0;
-async function snapshot(query: AuctionQuery, connectedId: number | null): Promise<Snapshot> {
+async function snapshot(query: AuctionQuery, connectedId: number | null, refresh = false): Promise<Snapshot> {
   // Large snapshots have their own four-entry bound, including requests in flight.
   const key = `market:${query.region}:${connectedId ?? "commodities"}`;
+  // Refresh procurement quotes while retaining global in-flight deduplication.
+  const existing = cache.get(key);
+  if (refresh && existing && !existing.pending) existing.expires = 0;
   if (!cache.has(key)) {
     const markets = [...cache].filter(([id]) => id.startsWith("market:"));
     if (markets.length >= 4) {
@@ -303,4 +306,20 @@ export async function commodityPrices(region: AuctionRegion, itemIds: readonly n
     if (item) prices[id] = { min: item.minPrice, median: item.medianPrice, quantity: item.quantity, ladder: compactLadder(item.ladder, ladderLimit) as [number, number][] };
   }
   return { prices, sourceUpdatedAt: market.sourceUpdatedAt };
+}
+
+/** Procurement endpoint: original exact price levels, never compactLadder's median tail.
+ * Freshness must be checked against sourceUpdatedAt before budget certification. */
+export async function exactCommodityPrices(region: AuctionRegion, itemIds: readonly number[], options: { refresh?: boolean; signal?: AbortSignal } = {}) {
+  options.signal?.throwIfAborted();
+  if (itemIds.length > 100 || itemIds.some(id => !Number.isSafeInteger(id) || id <= 0)) throw new Error("invalid_commodity_items");
+  const market = await snapshot({ region, lang: "en", realm: "", market: "commodities", q: "", sort: "price", page: 1 }, null, options.refresh);
+  options.signal?.throwIfAborted();
+  const summary = summaryOf(market);
+  const prices: Record<string, { ladder: [number, number][] }> = {};
+  for (const id of new Set(itemIds)) {
+    const item = summary.get(id);
+    if (item) prices[id] = { ladder: item.ladder.map(([price, quantity]) => [price, quantity]) };
+  }
+  return { prices, sourceUpdatedAt: market.sourceUpdatedAt, fetchedAt: market.fetchedAt };
 }

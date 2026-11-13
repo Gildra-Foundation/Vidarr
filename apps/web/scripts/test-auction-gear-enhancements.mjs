@@ -1,0 +1,99 @@
+// SYNTHETIC ONLY: algorithm/transport contracts, never live catalog or DPS evidence.
+import assert from 'node:assert/strict';
+import { optimizeAuctionGearEnhancements } from '../lib/wow/auctionGearEnhancementOptimizer.ts';
+const gem = {key:'gem',kind:'gem',consumableItemId:100,simulationId:100};
+const enchant = {key:'enchant',kind:'enchant',consumableItemId:200,simulationId:900};
+const slot = {slotType:'HEAD',variantKey:'exact-bonus-1',metadataKey:'rules-1',owned:false,sockets:[{key:'a',type:'prismatic'},{key:'b',type:'prismatic'}]};
+const now = Date.now();
+const calls=[];
+const base = {slots:[slot],catalog:{version:'synthetic-v1',complete:false,resolve:()=>({verified:true,enchantApplicable:true,enchantChoices:[enchant],gemChoices:{a:[gem],b:[gem]}})},
+ character:{},prices:{sourceUpdatedAt:new Date(now).toISOString(),prices:{100:{ladder:[[10,1],[20,2]]},200:{ladder:[[40,1]]}}},itemsCopper:50,budgetCopper:120,
+ simulationIdentity:'profile/engine/scenario',signal:new AbortController().signal,limits:{simulations:12},now,
+ simulate:async c=>{calls.push(c);return {dps:1234,dpsError:1,confidence:95,iterations:100,engine:'SimulationCraft synthetic'};}};
+let result=await optimizeAuctionGearEnhancements(base);
+assert.equal(result.complete,true);assert.equal(calls.length,1);assert.equal(result.catalogComplete,false);
+assert.deepEqual(calls[0].slots,[{slotType:'HEAD',variantKey:'exact-bonus-1',enchantId:900,gemIds:[100,100]}]);
+assert.equal(calls[0].totalCopper,120);assert.equal(calls[0].fullyEnhanced,true);
+assert.deepEqual(calls[0].consumables.map(({itemId,quantity,quotedCopper})=>({itemId,quantity,quotedCopper})),[{itemId:100,quantity:2,quotedCopper:30},{itemId:200,quantity:1,quotedCopper:40}]);
+assert(result.configurations.some(c=>!c.fullyEnhanced));
+for (const override of [{budgetCopper:119},{prices:{...base.prices,prices:{100:{ladder:[[10,1]]},200:{ladder:[[40,1]]}}}},{prices:{...base.prices,sourceUpdatedAt:null}},{prices:{...base.prices,sourceUpdatedAt:new Date(now-3*3600000).toISOString()}}]) {
+ calls.length=0; const r=await optimizeAuctionGearEnhancements({...base,...override});assert.equal(calls.length,0);assert.equal(r.finalists.length,0);
+}
+const limitedGem={...gem,category:{id:'unique-gem',limit:1}};
+calls.length=0;
+await optimizeAuctionGearEnhancements({...base,catalog:{...base.catalog,resolve:()=>({verified:true,enchantApplicable:true,enchantChoices:[enchant],gemChoices:{a:[limitedGem],b:[limitedGem]}})}});
+assert.equal(calls.length,0);
+const professionGem={...gem,profession:{id:755,rank:50}};
+const professional={...base,catalog:{...base.catalog,resolve:()=>({verified:true,enchantApplicable:true,enchantChoices:[enchant],gemChoices:{a:[professionGem],b:[professionGem]}})}};
+assert.equal((await optimizeAuctionGearEnhancements(professional)).finalists.length,0);
+assert.equal((await optimizeAuctionGearEnhancements({...professional,character:{professions:{755:50}}})).finalists.length,1);
+const owned={...slot,owned:true,installed:{enchant,gems:[gem,gem]}};
+result=await optimizeAuctionGearEnhancements({...base,slots:[owned],prices:{...base.prices,prices:{}},budgetCopper:50});
+assert.equal(result.finalists[0].configuration.totalCopper,50);assert.deepEqual(result.finalists[0].configuration.consumables,[]);
+assert.equal(result.visited,1);
+const retainedOther={...owned,slotType:'CHEST',installed:{enchant,gems:[limitedGem,gem]}};
+assert.equal((await optimizeAuctionGearEnhancements({...base,slots:[retainedOther,{...owned,installed:{enchant,gems:[limitedGem,gem]}}]})).finalists.length,0);
+calls.length=0;
+result=await optimizeAuctionGearEnhancements({...base,limits:{configurations:2}});
+assert.equal(result.complete,false);assert(result.visited<=2);
+while(!result.complete) result=await optimizeAuctionGearEnhancements({...base,limits:{configurations:2},checkpoint:result.checkpoint});
+assert.equal(calls.length,1);assert.equal(result.finalists.length,1);
+const resumed=await optimizeAuctionGearEnhancements({...base,checkpoint:result.checkpoint});assert.equal(resumed.simulations,0);assert.equal(calls.length,1);
+await assert.rejects(()=>optimizeAuctionGearEnhancements({...base,simulationIdentity:'different-scenario',checkpoint:result.checkpoint}),/checkpoint_changed/);
+const yielded=await optimizeAuctionGearEnhancements({...base,shouldYield:()=>true});assert.equal(yielded.visited,0);assert.equal(yielded.complete,false);
+const unknown=await optimizeAuctionGearEnhancements({...base,catalog:{...base.catalog,resolve:()=>({verified:false,reason:'unknown_rules'})}});assert(unknown.reasons.includes('unknown_rules'));assert.equal(unknown.finalists.length,0);
+console.log('Synthetic enhancement contracts passed: whole-set quantities/budget, unknown/stale prices, categories, professions, retained equipment, exact simulation, bounded resume/cache.');
+const twoGems = [{...gem,key:'a'}, {...gem,key:'b',consumableItemId:101,simulationId:101}];
+const synergyCalls=[];
+const synergy = {...base, catalog:{...base.catalog,resolve:()=>({verified:true,enchantApplicable:false,enchantChoices:[],gemChoices:{a:twoGems,b:twoGems}})},
+ prices:{...base.prices,prices:{100:{ladder:[[10,10]]},101:{ladder:[[20,10]]}}},
+ simulate:async c=>{synergyCalls.push(c);return {dps:c.slots[0].gemIds[0]===101 && c.slots[0].gemIds[1]===100 ? 2000 : 1000,dpsError:1,confidence:95,iterations:100,engine:'SimulationCraft synthetic'};}};
+const synergistic=await optimizeAuctionGearEnhancements(synergy);
+assert.equal(synergyCalls.length,4);
+assert.deepEqual(synergistic.finalists[0].configuration.slots[0].gemIds,[101,100]);
+const staleResume=await optimizeAuctionGearEnhancements({...synergy,checkpoint:synergistic.checkpoint,now:now+3*3600000});
+assert.equal(staleResume.finalists.length,0);
+const retainedProfession=await optimizeAuctionGearEnhancements({...base,slots:[{...owned,installed:{enchant,gems:[professionGem,gem]}}]});
+assert.equal(retainedProfession.finalists.length,0);
+const ownedChange=await optimizeAuctionGearEnhancements({...synergy,slots:[{...slot,owned:true,allowOwnedChanges:true,installed:{gems:[gem,gem]}}]});
+assert.equal(ownedChange.finalists[0].configuration.consumables[0].itemId,101);
+assert.equal(ownedChange.finalists[0].configuration.consumables[0].quantity,1);
+assert.equal(ownedChange.finalists[0].configuration.totalCopper,70);
+// Full choices must precede the exponential set of bare combinations.
+const manySlots=Array.from({length:16},(_,i)=>({...slot,slotType:`SLOT_${i}`}));
+const firstFull=await optimizeAuctionGearEnhancements({...base,slots:manySlots,prices:{...base.prices,prices:{100:{ladder:[[1,100]]},200:{ladder:[[1,100]]}}},budgetCopper:1000,limits:{configurations:1,simulations:1}});
+assert.equal(firstFull.simulations,1);assert.equal(firstFull.finalists[0].configuration.fullyEnhanced,true);
+const ownedEmpty={...slot,slotType:'OWNED',owned:true,installed:{gems:[null,null]}};
+const withEmptyOwned=await optimizeAuctionGearEnhancements({...base,slots:[slot,ownedEmpty],limits:{configurations:1}});
+assert.equal(withEmptyOwned.simulations,1);
+assert.deepEqual(withEmptyOwned.finalists[0].configuration.slots.find(s=>s.slotType==='OWNED').gemIds,[0,0]);
+const repriced=await optimizeAuctionGearEnhancements({...base,prices:{...base.prices,prices:{100:{ladder:[[5,100]]},200:{ladder:[[5,100]]}}},simulationCache:firstFull.checkpoint.cache,limits:{configurations:1}});
+assert.equal(repriced.finalists[0].configuration.totalCopper,65);
+const cached=await optimizeAuctionGearEnhancements({...base,simulationCache:repriced.checkpoint.cache,limits:{configurations:1}});
+assert.equal(cached.simulations,0);assert.equal(cached.finalists[0].configuration.totalCopper,120);
+const valueResult=await optimizeAuctionGearEnhancements({...synergy,objective:'value',baselineDps:1000});
+assert.deepEqual(valueResult.finalists[0].configuration.slots[0].gemIds,[101,100]);
+await assert.rejects(()=>optimizeAuctionGearEnhancements({...base,objective:'value'}),/invalid_enhancement_input/);
+const rankBase={...base,slots:[{...slot,sockets:[{key:'a',type:'prismatic'}]}],budgetCopper:1000,
+ catalog:{...base.catalog,resolve:()=>({verified:true,enchantApplicable:false,enchantChoices:[],gemChoices:{a:twoGems}})},
+ prices:{...base.prices,prices:{100:{ladder:[[10,10]]},101:{ladder:[[100,10]]}}},
+ simulate:async c=>({dps:c.slots[0].gemIds[0]===100?1010:1020,dpsError:1,confidence:95,iterations:100,engine:'SimulationCraft synthetic'})};
+assert.equal((await optimizeAuctionGearEnhancements(rankBase)).finalists[0].configuration.slots[0].gemIds[0],101);
+assert.equal((await optimizeAuctionGearEnhancements({...rankBase,objective:'value',baselineDps:1000})).finalists[0].configuration.slots[0].gemIds[0],100);
+const largeOptions=Array.from({length:20},(_,i)=>({...gem,key:`gem-${String(i).padStart(2,'0')}`,simulationId:100+i,consumableItemId:100+i}));
+const capped=await optimizeAuctionGearEnhancements({...rankBase,catalog:{...base.catalog,resolve:()=>({verified:true,enchantApplicable:false,enchantChoices:[],gemChoices:{a:largeOptions}})},
+ prices:{...base.prices,prices:Object.fromEntries(largeOptions.map(g=>[g.consumableItemId,{ladder:[[1,100]]}]))}});
+assert.equal(capped.simulations,12);assert.equal(capped.complete,true);assert.equal(capped.searchLimited,true);assert(capped.reasons.includes('configuration_limit'));
+console.log('Synthetic continuation/cache/objective integration contracts passed.');
+// Installed enchant effect known, its consumable mapping unknown: preserve, never purchase ID zero.
+const retainedOnlyEnchant={...enchant,consumableItemId:0};
+const retainedOnly=await optimizeAuctionGearEnhancements({...base,slots:[{...owned,installed:{enchant:retainedOnlyEnchant,gems:[gem,gem]}}],prices:{...base.prices,prices:{}}});
+assert.equal(retainedOnly.finalists[0].configuration.slots[0].enchantId,900);
+assert.deepEqual(retainedOnly.finalists[0].configuration.consumables,[]);
+assert.equal(retainedOnly.finalists[0].configuration.totalCopper,50);
+await assert.rejects(()=>optimizeAuctionGearEnhancements({...base,catalog:{...base.catalog,resolve:()=>({verified:true,enchantApplicable:true,enchantChoices:[retainedOnlyEnchant],gemChoices:{a:[gem],b:[gem]}})}}),/invalid_enhancement_catalog/);
+const typedQuotes=await optimizeAuctionGearEnhancements({...base,limits:{configurations:1}});
+assert.deepEqual(typedQuotes.finalists[0].configuration.consumables.map(c=>[c.itemId,c.kind]),[[100,'gem'],[200,'enchant']]);
+const preservedWithPurchases=await optimizeAuctionGearEnhancements({...base,slots:[slot,{...owned,slotType:'OWNED',installed:{enchant:retainedOnlyEnchant,gems:[gem,gem]}}],limits:{configurations:1}});
+assert.deepEqual(preservedWithPurchases.finalists[0].configuration.consumables.map(c=>c.itemId),[100,200]);
+console.log('Retained-only mapping and consumable-kind contracts passed.');
