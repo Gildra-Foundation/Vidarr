@@ -50,7 +50,9 @@ const simcSlotByBattleNet: Record<string, string> = {
   TRINKET_2: "trinket2", MAIN_HAND: "main_hand", OFF_HAND: "off_hand", TABARD: "tabard",
 };
 
-const enchantableSlots = new Set(["BACK", "CHEST", "WRIST", "LEGS", "FEET", "FINGER_1", "FINGER_2", "MAIN_HAND", "OFF_HAND"]);
+// Slot-level transport guard, not an enchant compatibility proof. The pinned
+// native data includes Midnight helm and shoulder enchants (inventory masks 2/8).
+const enchantableSlots = new Set(["HEAD", "SHOULDER", "BACK", "CHEST", "WRIST", "LEGS", "FEET", "FINGER_1", "FINGER_2", "MAIN_HAND", "OFF_HAND"]);
 const socketableSlots = new Set(["HEAD", "NECK", "WRIST", "WAIST", "FINGER_1", "FINGER_2"]);
 
 function integerId(value: unknown) {
