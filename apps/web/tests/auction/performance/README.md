@@ -1,0 +1,29 @@
+# Auction performance handoff
+
+Workspace: `~/Gildra-atlas` (authorized shared fallback, no worktree).
+Base: `e3cc7e82f4d2171b8a5cf3fc775640236c49c769`; no base divergence at start. No commits, pushes, production changes or purchases.
+
+Owned changes:
+- `apps/web/lib/wow/auctionGearRunner.ts`: cooperative ten-second turns, five-second discovery share, retained alternating phase; initial 12 / continuation four discovery batches; callback path advances one comparison and flushes/publishes before the next. Runner subsequently handed to root for scenario/cost integration.
+- `apps/web/lib/wow/auctionGearJobs.ts`: fenced running-result publication, no expired-job resurrection, preserve explicit encounter settings.
+- `apps/web/lib/wow/auctionGearSearchStore.ts`: persist scheduling phase.
+- `apps/web/lib/wow/auctionGearWork.ts`: recovered tasks wire publication callbacks.
+- `apps/web/lib/wow/auctionGearDiagnostics.ts`: opt-in private timing/counter collector; currently exercised by benchmark, NOT wired as production telemetry.
+- `apps/web/tests/auction/completion/priority-refresh.test.mjs`: replace former batch-size assumptions with pending-pool prerequisites, retain priority/convergence/dedup assertions.
+- This directory: `benchmark.py`, `concurrency-benchmark.mjs`, `diagnostics.test.mjs`, `fair-turns.test.mjs`, `job-publication.test.mjs`, `before-after-results.json`, `concurrency-results.json`, `README.md`.
+
+Reproduce through quiet wrapper:
+
+```sh
+node scripts/quiet.mjs auction-before-after -- python3 apps/web/tests/auction/performance/benchmark.py
+node scripts/quiet.mjs auction-concurrency -- node --experimental-transform-types --no-warnings apps/web/tests/auction/performance/concurrency-benchmark.mjs
+node scripts/quiet.mjs auction-performance -- node --experimental-transform-types --no-warnings --import ./apps/web/tests/auction/resolve.mjs --test apps/web/tests/auction/performance/*.test.mjs
+```
+
+Before harness extracts tracked HEAD sources into a temporary directory and reuses installed dependencies. It does not switch branches or modify checkout state. Five cold-process runs per version execute warm/cold fixture assertions. Saved before/after results precede final publication-loop and coordinator integration; rerun after integration stabilizes. These are synthetic transport tests with real Runner/catalog/persistence, not live speedup evidence.
+
+Concurrency fixture has one serialized timer worker, a 20ms competing task and eight 10ms tasks (four cached warm). Records queue/compute durations, first comparison, steps, cache/error/comparison counts and total. This tests scheduling accounting only: neither native precision nor real worker saturation is measured. Backend remains one native permit, eight waiters, five-second admission timeout. Native executable was not found in inspected local paths. No worker changes.
+
+Checks passed: publication and fairness tests (including first result while next call pending); diagnostics test; lifecycle/restart/queue reservation suite 8/8; cancellation admission 7/7; worker Admission tests; priority-refresh; five-run fixture before/after. Initial strip-only invocation was invalid for project parameter properties; use transform-types. Active-recovery integration initially failed three assertions because route injected optional defaults; reported to quality owner, unresolved at report creation.
+
+Integration: changes are already in shared checkout; do NOT reapply a patch. Preserve other owners' edits. For transfer, export an explicit-path `git diff --binary` for owned tracked files and separately include new files above; do not capture unrelated shared changes. API route callbacks must pass `hooks.publishResult` as final argument to start/continue/assemble. UI must retain polling while status is running, inspect result.kind, and fence current job/search/scenario. No uncontrolled Promise.race. Native calls remain non-preemptible beyond their existing abort contracts, so cooperative turn budget is not a hard response deadline.

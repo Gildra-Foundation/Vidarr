@@ -1,0 +1,442 @@
+{
+  "scope": "Offline synthetic transports; real Runner/catalog/persistence. No native concurrency or live speedup inference.",
+  "base": "e3cc7e82f4d2171b8a5cf3fc775640236c49c769",
+  "summary": {
+    "before": {
+      "medianMs": 5167.161619057879,
+      "rangeMs": [
+        4506.468105129898,
+        9629.751204047352
+      ]
+    },
+    "after": {
+      "medianMs": 5010.571355000138,
+      "rangeMs": [
+        4782.532711047679,
+        5668.5439080465585
+      ]
+    }
+  },
+  "runs": [
+    {
+      "version": "before",
+      "repeat": 0,
+      "totalMs": 5167.161619057879,
+      "exit": 0,
+      "samples": [
+        {
+          "scope": "Actual Runner/Discovery/Repository/Persistence; synthetic public/native facts",
+          "firstWarm": {
+            "elapsedMs": 483.3022649999998,
+            "catalogCalls": 0,
+            "newDpsCalls": 0,
+            "snapshots": [
+              {
+                "bytes": 724685,
+                "ms": 9.996058000000176
+              },
+              {
+                "bytes": 892165,
+                "ms": 20.61007900000004
+              }
+            ]
+          },
+          "repairedItems": 7,
+          "finalDiscoveryComplete": true
+        },
+        {
+          "scope": "Synthetic warm5001 catalog with actual Runner/Persistence",
+          "elapsedMs": 239.2319190000003,
+          "snapshots": [
+            {
+              "bytes": 1033893,
+              "ms": 11.496626000000106
+            },
+            {
+              "bytes": 1037196,
+              "ms": 14.298521000000164
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "repeat": 1,
+      "totalMs": 9629.751204047352,
+      "exit": 0,
+      "samples": [
+        {
+          "scope": "Actual Runner/Discovery/Repository/Persistence; synthetic public/native facts",
+          "firstWarm": {
+            "elapsedMs": 783.7791630000002,
+            "catalogCalls": 0,
+            "newDpsCalls": 0,
+            "snapshots": [
+              {
+                "bytes": 724685,
+                "ms": 55.10465600000043
+              },
+              {
+                "bytes": 892165,
+                "ms": 11.529278999999406
+              }
+            ]
+          },
+          "repairedItems": 7,
+          "finalDiscoveryComplete": true
+        },
+        {
+          "scope": "Synthetic warm5001 catalog with actual Runner/Persistence",
+          "elapsedMs": 868.3137740000002,
+          "snapshots": [
+            {
+              "bytes": 1033893,
+              "ms": 83.13457300000027
+            },
+            {
+              "bytes": 1037196,
+              "ms": 15.605093999999553
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "repeat": 2,
+      "totalMs": 8784.551701042801,
+      "exit": 0,
+      "samples": [
+        {
+          "scope": "Actual Runner/Discovery/Repository/Persistence; synthetic public/native facts",
+          "firstWarm": {
+            "elapsedMs": 537.1558249999998,
+            "catalogCalls": 0,
+            "newDpsCalls": 0,
+            "snapshots": [
+              {
+                "bytes": 724685,
+                "ms": 7.143807000000379
+              },
+              {
+                "bytes": 892165,
+                "ms": 12.216928000000735
+              }
+            ]
+          },
+          "repairedItems": 7,
+          "finalDiscoveryComplete": true
+        },
+        {
+          "scope": "Synthetic warm5001 catalog with actual Runner/Persistence",
+          "elapsedMs": 288.026124,
+          "snapshots": [
+            {
+              "bytes": 1033893,
+              "ms": 56.68926999999985
+            },
+            {
+              "bytes": 1037196,
+              "ms": 53.337852999999996
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "repeat": 3,
+      "totalMs": 4910.427342867479,
+      "exit": 0,
+      "samples": [
+        {
+          "scope": "Actual Runner/Discovery/Repository/Persistence; synthetic public/native facts",
+          "firstWarm": {
+            "elapsedMs": 507.9776689999999,
+            "catalogCalls": 0,
+            "newDpsCalls": 0,
+            "snapshots": [
+              {
+                "bytes": 724685,
+                "ms": 14.17253699999992
+              },
+              {
+                "bytes": 892165,
+                "ms": 19.621610999999575
+              }
+            ]
+          },
+          "repairedItems": 7,
+          "finalDiscoveryComplete": true
+        },
+        {
+          "scope": "Synthetic warm5001 catalog with actual Runner/Persistence",
+          "elapsedMs": 248.71983200000022,
+          "snapshots": [
+            {
+              "bytes": 1033893,
+              "ms": 12.045239000000038
+            },
+            {
+              "bytes": 1037196,
+              "ms": 10.048111000000063
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "repeat": 4,
+      "totalMs": 4506.468105129898,
+      "exit": 0,
+      "samples": [
+        {
+          "scope": "Actual Runner/Discovery/Repository/Persistence; synthetic public/native facts",
+          "firstWarm": {
+            "elapsedMs": 356.53740000000016,
+            "catalogCalls": 0,
+            "newDpsCalls": 0,
+            "snapshots": [
+              {
+                "bytes": 724685,
+                "ms": 7.876518000000033
+              },
+              {
+                "bytes": 892165,
+                "ms": 11.861787000000277
+              }
+            ]
+          },
+          "repairedItems": 7,
+          "finalDiscoveryComplete": true
+        },
+        {
+          "scope": "Synthetic warm5001 catalog with actual Runner/Persistence",
+          "elapsedMs": 260.15414899999996,
+          "snapshots": [
+            {
+              "bytes": 1033893,
+              "ms": 44.295008999999936
+            },
+            {
+              "bytes": 1037196,
+              "ms": 43.29246999999987
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "repeat": 0,
+      "totalMs": 5668.5439080465585,
+      "exit": 0,
+      "samples": [
+        {
+          "scope": "Actual Runner/Discovery/Repository/Persistence; synthetic public/native facts",
+          "firstWarm": {
+            "elapsedMs": 417.9249829999999,
+            "catalogCalls": 0,
+            "newDpsCalls": 0,
+            "snapshots": [
+              {
+                "bytes": 724703,
+                "ms": 12.872215999999753
+              },
+              {
+                "bytes": 892193,
+                "ms": 11.894013000000086
+              }
+            ]
+          },
+          "repairedItems": 7,
+          "finalDiscoveryComplete": true
+        },
+        {
+          "scope": "Synthetic warm5001 catalog with actual Runner/Persistence",
+          "elapsedMs": 215.36464100000012,
+          "snapshots": [
+            {
+              "bytes": 1033911,
+              "ms": 9.294408999999632
+            },
+            {
+              "bytes": 1037224,
+              "ms": 8.034018999999716
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "repeat": 1,
+      "totalMs": 4954.431999009103,
+      "exit": 0,
+      "samples": [
+        {
+          "scope": "Actual Runner/Discovery/Repository/Persistence; synthetic public/native facts",
+          "firstWarm": {
+            "elapsedMs": 391.58728599999995,
+            "catalogCalls": 0,
+            "newDpsCalls": 0,
+            "snapshots": [
+              {
+                "bytes": 724703,
+                "ms": 11.604874000000109
+              },
+              {
+                "bytes": 892193,
+                "ms": 12.098382000000129
+              }
+            ]
+          },
+          "repairedItems": 7,
+          "finalDiscoveryComplete": true
+        },
+        {
+          "scope": "Synthetic warm5001 catalog with actual Runner/Persistence",
+          "elapsedMs": 294.5769729999997,
+          "snapshots": [
+            {
+              "bytes": 1033911,
+              "ms": 60.291165999999976
+            },
+            {
+              "bytes": 1037224,
+              "ms": 38.36326199999985
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "repeat": 2,
+      "totalMs": 5145.884396973997,
+      "exit": 0,
+      "samples": [
+        {
+          "scope": "Actual Runner/Discovery/Repository/Persistence; synthetic public/native facts",
+          "firstWarm": {
+            "elapsedMs": 540.2005560000002,
+            "catalogCalls": 0,
+            "newDpsCalls": 0,
+            "snapshots": [
+              {
+                "bytes": 724703,
+                "ms": 12.615847999999914
+              },
+              {
+                "bytes": 892193,
+                "ms": 31.689592000000175
+              }
+            ]
+          },
+          "repairedItems": 7,
+          "finalDiscoveryComplete": true
+        },
+        {
+          "scope": "Synthetic warm5001 catalog with actual Runner/Persistence",
+          "elapsedMs": 362.4987449999999,
+          "snapshots": [
+            {
+              "bytes": 1033911,
+              "ms": 69.80333599999994
+            },
+            {
+              "bytes": 1037224,
+              "ms": 16.76265000000012
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "repeat": 3,
+      "totalMs": 5010.571355000138,
+      "exit": 0,
+      "samples": [
+        {
+          "scope": "Actual Runner/Discovery/Repository/Persistence; synthetic public/native facts",
+          "firstWarm": {
+            "elapsedMs": 487.8513210000001,
+            "catalogCalls": 0,
+            "newDpsCalls": 0,
+            "snapshots": [
+              {
+                "bytes": 724703,
+                "ms": 11.821343999999954
+              },
+              {
+                "bytes": 892193,
+                "ms": 11.332744999999704
+              }
+            ]
+          },
+          "repairedItems": 7,
+          "finalDiscoveryComplete": true
+        },
+        {
+          "scope": "Synthetic warm5001 catalog with actual Runner/Persistence",
+          "elapsedMs": 378.66708900000003,
+          "snapshots": [
+            {
+              "bytes": 1033911,
+              "ms": 62.92585699999972
+            },
+            {
+              "bytes": 1037224,
+              "ms": 15.821441999999934
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "repeat": 4,
+      "totalMs": 4782.532711047679,
+      "exit": 0,
+      "samples": [
+        {
+          "scope": "Actual Runner/Discovery/Repository/Persistence; synthetic public/native facts",
+          "firstWarm": {
+            "elapsedMs": 491.755709,
+            "catalogCalls": 0,
+            "newDpsCalls": 0,
+            "snapshots": [
+              {
+                "bytes": 724703,
+                "ms": 55.611492
+              },
+              {
+                "bytes": 892193,
+                "ms": 13.849005000000034
+              }
+            ]
+          },
+          "repairedItems": 7,
+          "finalDiscoveryComplete": true
+        },
+        {
+          "scope": "Synthetic warm5001 catalog with actual Runner/Persistence",
+          "elapsedMs": 310.26920299999983,
+          "snapshots": [
+            {
+              "bytes": 1033911,
+              "ms": 27.680267999999614
+            },
+            {
+              "bytes": 1037224,
+              "ms": 10.958079999999882
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

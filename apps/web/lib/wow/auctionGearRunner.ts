@@ -1,4 +1,6 @@
 import "server-only";
+import { parseAuctionGearEncounter, parseAuctionGearCompareScenarios, type AuctionGearEncounter } from "./auctionGearScenarios";
+import { evaluateAuctionGearScenarios } from "./auctionGearScenarioExecution";
 import { talentSpecThemes } from "@/lib/talentSpecThemes";
 import { getBattleNetCharacterBySlug, type BattleNetCharacter } from "./battleNetCharacters";
 import { getBattleNetSimulationSnapshot, type BattleNetSimulationSnapshot } from "./battleNetCharacterDetails";
@@ -28,8 +30,11 @@ export type AuctionGearRunInput = {
   locale: "ru" | "en";
   selectedSlots?: AuctionGearSlot[];
   objective?: "value" | "dps";
+  fightLengthSeconds?: number;
+  targets?: number;
+  compareScenarios?: AuctionGearEncounter[];
 };
-export type AuctionGearRunMetadata = { market: AuctionGearContext["publicMarket"]; profileFingerprint: string; scenario: GearSimulationScenario; objective: "value" | "dps"; coverage: AuctionGearContext["coverage"] };
+export type AuctionGearRunMetadata = { fightLengthSeconds?: number; targets?: number; compareScenarios?: AuctionGearEncounter[]; market: AuctionGearContext["publicMarket"]; profileFingerprint: string; scenario: GearSimulationScenario; objective: "value" | "dps"; coverage: AuctionGearContext["coverage"] };
 export type AuctionGearRunResult = (AuctionGearSearchResult | AuctionGearAssemblyResult) & AuctionGearRunMetadata;
 export async function runAuctionGearPlan(input: AuctionGearRunInput, token: string, signal: AbortSignal, progress: (p: AuctionPlanProgress) => void) {
   const check = () => signal.throwIfAborted();
@@ -116,8 +121,9 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
     currentItemLevel: 0, anchorItemClassId: -1, anchorItemSubclassId: -1, season,
     acquisition: { type: "auction" as const, evidence: "auction" as const },
   });
-  const encounter = input.scenario === "aoe" ? { fightLengthSeconds: 60, targets: 5 }
-    : input.scenario === "execute" ? { fightLengthSeconds: 90, targets: 1 } : { fightLengthSeconds: 120, targets: 1 };
+  const { fightLengthSeconds, targets } = parseAuctionGearEncounter(input);
+  parseAuctionGearCompareScenarios(input.compareScenarios);
+  const encounter = { fightLengthSeconds, targets };
   const retainedMarket = { ...market, offers: [] };
   const simulate = createAuctionSimulator({ armory, loadout, specId: theme.specId, specSlug: theme.slug,
     scenario: input.scenario, encounter, market: retainedMarket, engine: () => discovery.engine });
@@ -142,7 +148,10 @@ function publicAuctionResult(context: AuctionGearContext, result: AuctionGearSea
 function publicAuctionResult(context: AuctionGearContext, result: AuctionGearAssemblyResult): AuctionGearAssemblyResult & AuctionGearRunMetadata;
 function publicAuctionResult(context: AuctionGearContext, result: AuctionGearSearchResult | AuctionGearAssemblyResult): AuctionGearRunResult {
   const metadata: AuctionGearRunMetadata = { market: context.publicMarket,
-    profileFingerprint: context.profileFingerprint, scenario: context.input.scenario, objective: context.input.objective ?? "dps", coverage: context.coverage };
+    profileFingerprint: context.profileFingerprint, scenario: context.input.scenario,
+    ...(context.input.fightLengthSeconds !== undefined ? { fightLengthSeconds: context.input.fightLengthSeconds } : {}),
+    ...(context.input.targets !== undefined ? { targets: context.input.targets } : {}),
+    ...(context.input.compareScenarios ? { compareScenarios: context.input.compareScenarios } : {}), objective: context.input.objective ?? "dps", coverage: context.coverage };
   const discoveryComplete = context.discovery ? context.coverage.discoveryComplete : true;
   const dataComplete = context.discovery ? context.coverage.dataComplete : !context.searchLimited;
   return result.kind === "search"
@@ -229,7 +238,7 @@ async function discoverAuctionOptions(entry: AuctionGearSearchEntry, token: stri
 }
 
 async function updateAuctionSearchResult(entry: AuctionGearSearchEntry, signal: AbortSignal,
-  progress: (p: AuctionPlanProgress) => void, shouldYield: () => boolean) {
+  progress: (p: AuctionPlanProgress) => void, shouldYield: () => boolean, maxNewSimulations?: number) {
   const context = entry.context;
   const cache = retainAuctionSimulations(entry);
   if (entry.searchCheckpoint) Object.assign(entry.searchCheckpoint.simulationCache, cache);
@@ -240,10 +249,11 @@ async function updateAuctionSearchResult(entry: AuctionGearSearchEntry, signal: 
     baseline: entry.retainedBaseline, simulationCache: cache,
     // The initial response includes baseline plus two native comparisons.
     // Subsequent responses update the visible choices after eight new effects.
-    maxNewSimulations: entry.latestSearchResult ? 8 : 3,
+    maxNewSimulations: maxNewSimulations ?? (entry.latestSearchResult ? 8 : 3),
     shouldYield, onProgress: progress,
     onCheckpoint: state => { entry.searchCheckpoint = state; scheduleAuctionGearSearchSave(entry); },
   });
+  signal.throwIfAborted();
   entry.searchCheckpoint = checkpoint;
   entry.retainedBaseline = checkpoint.baseline;
   entry.retainedSimulationCache = checkpoint.simulationCache;
@@ -256,23 +266,23 @@ async function updateAuctionSearchResult(entry: AuctionGearSearchEntry, signal: 
   return entry.latestSearchResult;
 }
 export async function startAuctionGearSearch(input: AuctionGearRunInput, owner: string, token: string, signal: AbortSignal,
-  progress: (p: AuctionPlanProgress) => void, searchCreated?: (searchId: string) => void) {
+  progress: (p: AuctionPlanProgress) => void, searchCreated?: (searchId: string) => void, publishResult?: (result: AuctionGearRunResult) => void) {
   progress({ phase: "market", completed: 0, total: 1 });
   const character = await getBattleNetCharacterBySlug(token, input.locale, input.characterSlug, signal);
   if (!character) throw new Error("character_not_found");
   const armory = await getBattleNetSimulationSnapshot(token, character, signal);
-  return startAuctionGearSearchFromSnapshot(input, character, armory, owner, token, signal, progress, searchCreated);
+  return startAuctionGearSearchFromSnapshot(input, character, armory, owner, token, signal, progress, searchCreated, publishResult);
 }
 
 /** Trusted developer QA entry point. The HTTP route never accepts a snapshot. */
 export async function startAuctionGearSearchFromSnapshot(input: AuctionGearRunInput, character: BattleNetCharacter, armory: BattleNetSimulationSnapshot,
-  owner: string, token: string, signal: AbortSignal, progress: (p: AuctionPlanProgress) => void, searchCreated?: (searchId: string) => void) {
+  owner: string, token: string, signal: AbortSignal, progress: (p: AuctionPlanProgress) => void, searchCreated?: (searchId: string) => void, publishResult?: (result: AuctionGearRunResult) => void) {
   const context = await createAuctionGearContextFromSnapshot(input, character, armory, token, signal, progress);
   signal.throwIfAborted();
   const entry = createAuctionGearSearch(owner, context);
   try {
     searchCreated?.(entry.id);
-    return await continueAuctionGearSearch(entry, signal, progress, token);
+    return await continueAuctionGearSearch(entry, signal, progress, token, publishResult);
   } catch (error) {
     if (!entry.latestSearchResult) deleteAuctionGearSearch(owner, entry.id);
     throw error;
@@ -280,12 +290,47 @@ export async function startAuctionGearSearchFromSnapshot(input: AuctionGearRunIn
 }
 
 export async function continueAuctionGearSearch(entry: AuctionGearSearchEntry, signal: AbortSignal,
-  progress: (p: AuctionPlanProgress) => void, token?: string) {
-  const started = Date.now(), shouldYield = () => Date.now() - started >= 90_000;
+  progress: (p: AuctionPlanProgress) => void, token?: string,
+  publishResult?: (result: AuctionGearRunResult) => void) {
+  const started = Date.now(), shouldYield = () => Date.now() - started >= 10_000;
+  const discoveryShouldYield = () => Date.now() - started >= 5_000;
+  const advanceComparisons = async () => {
+    const limit = entry.latestSearchResult ? 8 : 3;
+    let result;
+    for (let step = 0; step < limit; step++) {
+      result = await updateAuctionSearchResult(entry, signal, progress, shouldYield, publishResult ? 1 : undefined);
+      if (publishResult) {
+        await flushAuctionGearSearch(entry);
+        signal.throwIfAborted();
+        publishResult(publicAuctionResult(entry.context, result));
+      }
+      if (!publishResult || shouldYield() || result.pendingItems === 0) break;
+    }
+    return result!;
+  };
   entry.busy = true;
   try {
-    await discoverAuctionOptions(entry, token, signal, progress, shouldYield);
-    return publicAuctionResult(entry.context, await updateAuctionSearchResult(entry, signal, progress, shouldYield));
+    signal.throwIfAborted();
+    if (entry.latestSearchResult) publishResult?.(publicAuctionResult(entry.context, entry.latestSearchResult));
+    let simulated = false;
+    // Alternate the first turn when discovery outlives its cooperative budget.
+    // Retain this choice across recovery so slow upstream calls cannot starve
+    // already-discovered comparisons on every continuation.
+    if (entry.nextSearchPhase === "simulation" && entry.context.options.length) {
+      entry.nextSearchPhase = "discovery";
+      await advanceComparisons();
+      simulated = true;
+    }
+    if (!shouldYield()) {
+      entry.nextSearchPhase = "simulation";
+      await discoverAuctionOptions(entry, token, signal, progress, discoveryShouldYield, entry.latestSearchResult ? 4 : 12);
+    }
+    signal.throwIfAborted();
+    const result = simulated
+      ? await updateAuctionSearchResult(entry, signal, progress, () => true)
+      : await advanceComparisons();
+    if (!shouldYield()) entry.nextSearchPhase = "discovery";
+    return publicAuctionResult(entry.context, result);
   } finally {
     try { await flushAuctionGearSearch(entry); } finally { entry.busy = false; }
   }
@@ -369,7 +414,8 @@ export function selectedAuctionGearOptions(entry: AuctionGearSearchEntry, value:
 }
 
 export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, selection: unknown, signal: AbortSignal,
-  progress: (p: AuctionPlanProgress) => void, token?: string) {
+  progress: (p: AuctionPlanProgress) => void, token?: string,
+  publishResult?: (result: AuctionGearRunResult) => void) {
   // Publish a useful bounded step on both the first request and continuations.
   // Include discovery in the time budget; an in-flight upstream request may
   // finish after it, but no further native comparison starts after yielding.
@@ -378,6 +424,8 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
   selectedAuctionGearAssemblyOptions(entry, selection);
   entry.busy = true;
   try {
+    signal.throwIfAborted();
+    publishResult?.(publicAuctionResult(context, entry.latestSearchResult));
     // Discovery also advances during assembly; its finite batch never declares
     // the current sub-pool a market-wide maximum while unvisited variants remain.
     await discoverAuctionOptions(entry, token, signal, progress, shouldYield, 4);
@@ -401,6 +449,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       shouldYield, onProgress: progress,
       onCheckpoint: state => { entry.assemblyCheckpoint = state; scheduleAuctionGearSearchSave(entry); },
     });
+    signal.throwIfAborted();
     entry.assemblyCheckpoint = checkpoint;
     entry.retainedSimulationCache = checkpoint.simulationCache;
     const updatedSearch = await updateAuctionSearchResult(entry, signal, progress, () => true);
@@ -411,6 +460,40 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       bestConfirmed: result.bestConfirmed ? { ...result.bestConfirmed, purchases: result.bestConfirmed.purchases.map(present) } : null });
     entry.latestAssemblyResult = published;
     scheduleAuctionGearSearchSave(entry);
+    // Publish the primary result before optional finalist comparisons. The job
+    // remains cancellable and pollable while these bounded native calls run.
+    await flushAuctionGearSearch(entry);
+    signal.throwIfAborted();
+    publishResult?.(published);
+    const encounters = parseAuctionGearCompareScenarios(context.input.compareScenarios);
+    if (encounters.length && published.exhaustiveComplete) {
+      const finalists = new Map<string, AuctionGearOption[]>();
+      const byId = new Map(options.map(option => [option.id, option]));
+      for (const best of [checkpoint.best, checkpoint.bestConfirmed]) {
+        if (!best || !best.optionIds.length) continue;
+        const key = [...best.optionIds].sort().join("|");
+        const selected = best.optionIds.map(id => byId.get(id));
+        if (selected.every((option): option is AuctionGearOption => Boolean(option))) finalists.set(key, selected);
+      }
+      if (finalists.size) {
+        const simulators = new Map<string, ReturnType<typeof createAuctionSimulator>>();
+        published.scenarioComparisons = await evaluateAuctionGearScenarios([...finalists.keys()], encounters, signal,
+          async (key, encounter, comparisonSignal) => {
+            const identity = JSON.stringify(encounter);
+            let simulate = simulators.get(identity);
+            if (!simulate) {
+              simulate = createAuctionSimulator({ armory: context.armory, loadout: context.loadout,
+                specId: context.specId, specSlug: context.specSlug, scenario: encounter.scenario, encounter,
+                market: context.market, engine: () => context.discovery?.engine ?? checkpoint.baseline.engine });
+              simulators.set(identity, simulate);
+            }
+            return simulate(key === null ? [] : finalists.get(key)!, comparisonSignal);
+          });
+        signal.throwIfAborted();
+        entry.latestAssemblyResult = published;
+        scheduleAuctionGearSearchSave(entry);
+      }
+    }
     return published;
   } finally {
     try { await flushAuctionGearSearch(entry); } finally { entry.busy = false; }
@@ -455,6 +538,10 @@ export function restoreAuctionGearContext(data: ReturnType<typeof snapshotAuctio
       !(data.currentBySlot instanceof Map) || !data.discovery || !(data.discovery.offers instanceof Map) ||
       !(data.discovery.queuedItems instanceof Set) || !data.discoverySeason || !data.encounter ||
       !data.character?.playableClass || !data.armory || !data.profileFingerprint) throw new Error("invalid_auction_checkpoint");
+  const expectedEncounter = parseAuctionGearEncounter(data.input);
+  parseAuctionGearCompareScenarios(data.input.compareScenarios);
+  if (data.encounter.fightLengthSeconds !== expectedEncounter.fightLengthSeconds || data.encounter.targets !== expectedEncounter.targets)
+    throw new Error("invalid_auction_checkpoint");
   const discoveryContext = (slotType: string) => ({
     classId: data.character.playableClass.id, specId: data.specId, characterLevel: data.character.level,
     raceId: data.character.playableRace.id, faction: data.character.faction.type, slotType,

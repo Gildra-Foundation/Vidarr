@@ -56,6 +56,7 @@ export function auctionGearPurchase(option: AuctionGearOption): AuctionGearPurch
     effects: variant.resolution?.effectsVerified ? variant.resolution.effects : undefined,
     effectsVerified: variant.resolution?.effectsVerified,
     lotCostCopper: option.costCopper, quantity: option.quantity,
+    costBreakdown: { itemsCopper: option.costCopper, totalCopper: null, coverage: "enhancement_compatibility_unverified" },
   };
 }
 
@@ -492,6 +493,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
   input.signal.throwIfAborted();
   assertFreshMarket(input.market);
   return { checkpoint, result: { kind: "assembly", objective: input.objective ?? "dps", searchId: input.searchId, selectedSlots: slots,
+    costBreakdown: { itemsCopper: spentCopper, totalCopper: null, coverage: "enhancement_compatibility_unverified" },
     budgetCopper: input.budgetCopper, spentCopper, remainingCopper: input.budgetCopper - spentCopper,
     purchases: selection.map(auctionGearPurchase), removedSlots: input.loadout.filter(i => !final.some(f => f.slotType === i.slotType)).map(i => i.slotType),
     comparison: compareGearSimulationResults(checkpoint.baseline, checkpoint.best.simulation), engine: checkpoint.baseline.engine,
@@ -515,7 +517,7 @@ export async function planAuctionGear(input: Omit<PlannerInput, "searchId" | "se
   // The original entry point promised only confirmed purchase recommendations.
   // The assembly API exposes the measured maximum and its uncertainty separately.
   return result.bestConfirmed ? { ...result, ...result.bestConfirmed } : {
-    ...result, spentCopper: 0, remainingCopper: input.budgetCopper, purchases: [], removedSlots: [],
+    ...result, costBreakdown: { itemsCopper: 0, totalCopper: null, coverage: "enhancement_compatibility_unverified" }, spentCopper: 0, remainingCopper: input.budgetCopper, purchases: [], removedSlots: [],
     comparison: compareGearSimulationResults(checkpoint.baseline, checkpoint.baseline),
   };
 }
