@@ -304,3 +304,17 @@ export async function commodityPrices(region: AuctionRegion, itemIds: readonly n
   }
   return { prices, sourceUpdatedAt: market.sourceUpdatedAt };
 }
+
+/** Procurement endpoint: original exact price levels, never compactLadder's median tail.
+ * Freshness must be checked against sourceUpdatedAt before budget certification. */
+export async function exactCommodityPrices(region: AuctionRegion, itemIds: readonly number[]) {
+  if (itemIds.length > 100 || itemIds.some(id => !Number.isSafeInteger(id) || id <= 0)) throw new Error("invalid_commodity_items");
+  const market = await snapshot({ region, lang: "en", realm: "", market: "commodities", q: "", sort: "price", page: 1 }, null);
+  const summary = summaryOf(market);
+  const prices: Record<string, { ladder: [number, number][] }> = {};
+  for (const id of new Set(itemIds)) {
+    const item = summary.get(id);
+    if (item) prices[id] = { ladder: item.ladder.map(([price, quantity]) => [price, quantity]) };
+  }
+  return { prices, sourceUpdatedAt: market.sourceUpdatedAt };
+}
