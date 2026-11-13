@@ -224,15 +224,18 @@ async function drain() {
         persist(j);
         const signal = AbortSignal.any([j.controller.signal, AbortSignal.timeout(10 * 60_000)]);
         const result = await j.task!(signal, p => {
-          if (!signal.aborted) {
+          if (!signal.aborted && jobs.get(j.id) === j && j.status === "running") {
             j.progress = p;
             j.expires = Date.now() + 30 * 60_000;
             if (Date.now() - (lastPersisted.get(j) ?? 0) >= 30_000) persist(j);
           }
         }, { searchCreated: searchId => {
-          signal.throwIfAborted(); j.searchId = searchId; persist(j);
+          signal.throwIfAborted();
+          if (jobs.get(j.id) !== j || j.status !== "running") throw new Error("cancelled");
+          j.searchId = searchId; persist(j);
         } });
         signal.throwIfAborted();
+        if (jobs.get(j.id) !== j || j.status !== "running") continue;
         j.result = result;
         j.resultMeasurementContract = auctionMeasurementContract;
         j.searchId = result.searchId;
@@ -240,6 +243,9 @@ async function drain() {
         j.expires = Date.now() + 30 * 60_000;
         persist(j);
       } catch (error) {
+        // Cleanup may have expired this job while its upstream ignored abort.
+        // Never recreate an evicted record from a late completion.
+        if (jobs.get(j.id) !== j) continue;
         j.status = j.controller.signal.aborted ? "cancelled" : "failed";
         // Only fixed internal identifiers reach clients, never upstream URLs or tokens.
         const message = error instanceof Error ? error.message : "";

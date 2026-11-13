@@ -282,9 +282,14 @@ export async function startAuctionGearSearchFromSnapshot(input: AuctionGearRunIn
 export async function continueAuctionGearSearch(entry: AuctionGearSearchEntry, signal: AbortSignal,
   progress: (p: AuctionPlanProgress) => void, token?: string) {
   const started = Date.now(), shouldYield = () => Date.now() - started >= 90_000;
+  signal.throwIfAborted();
   entry.busy = true;
   try {
-    await discoverAuctionOptions(entry, token, signal, progress, shouldYield);
+    // Reserve part of each existing job turn for comparisons. The budget is
+    // cooperative: finish the in-flight request rather than orphaning work.
+    const discoveryShouldYield = () => shouldYield() || Date.now() - started >= 30_000;
+    await discoverAuctionOptions(entry, token, signal, progress, discoveryShouldYield, 4);
+    signal.throwIfAborted();
     return publicAuctionResult(entry.context, await updateAuctionSearchResult(entry, signal, progress, shouldYield));
   } finally {
     try { await flushAuctionGearSearch(entry); } finally { entry.busy = false; }
