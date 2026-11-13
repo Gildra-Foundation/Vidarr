@@ -164,7 +164,7 @@ func (e *SimCEngine) runVariantBatch(ctx context.Context, input GearVariantReque
 	var output bytes.Buffer
 	cmd.Stdout = &limitedBuffer{buffer: &output, remaining: maxSimCOutputBytes}
 	cmd.Stderr = &limitedBuffer{buffer: &output, remaining: maxSimCOutputBytes}
-	if err = cmd.Run(); err != nil {
+	if err = runTimedNative(ctx, cmd.Run); err != nil {
 		var exitErr *exec.ExitError
 		if errors.As(err, &exitErr) {
 			return GearVariantResponse{}, fmt.Errorf("%w: %v", errVariantItemRejected, err)
