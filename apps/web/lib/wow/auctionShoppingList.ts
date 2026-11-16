@@ -25,4 +25,3 @@ export function buildAuctionShoppingRows(purchases: AuctionGearPurchase[],
     name: names[item.itemId] ?? "", quantity: item.quantity, quotedCopper: item.quotedCopper,
   }))];
 }
-
