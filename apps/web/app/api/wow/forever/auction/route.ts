@@ -12,7 +12,7 @@ async function handle(request: NextRequest) {
   if (!base) return failure("Unavailable", 404);
   const origin = request.headers.get("origin");
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  if (request.headers.get("sec-fetch-site") === "cross-site" || (origin && new URL(origin).host !== host)) {
+  if (request.headers.get("sec-fetch-site") === "cross-site" || (origin && (!URL.canParse(origin) || new URL(origin).host !== host))) {
     return failure("Cross-site request blocked", 403);
   }
   const id = request.nextUrl.searchParams.get("id");

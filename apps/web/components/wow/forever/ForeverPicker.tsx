@@ -16,6 +16,24 @@ const names: Record<string, [string,string]> = {
   "shaman-elemental":["Elemental shaman","Шаман, стихии"], "warlock-destruction":["Destruction warlock","Чернокнижник, разрушение"],
   "warrior-fury":["Fury warrior","Воин, неистовство"],
 };
+const rawStatRu: Record<string,string> = {
+  Strength:"Сила",Agility:"Ловкость",Stamina:"Выносливость",Intellect:"Интеллект",HealingPower:"Сила исцеления",
+  SpellDamage:"Урон заклинаний",ArcaneDamage:"Урон тайной магией",FireDamage:"Урон от огня",FrostDamage:"Урон от льда",
+  HolyDamage:"Урон от светлой магии",NatureDamage:"Урон от сил природы",ShadowDamage:"Урон от тёмной магии",
+  SpellPiercing:"Проникающая способность заклинаний",Spirit:"Дух",AttackPower:"Сила атаки",RangedAttackPower:"Сила атаки дальнего боя",
+  FeralAttackPower:"Сила атаки в зверином облике",HitRating:"Рейтинг меткости",CritRating:"Рейтинг критического удара",
+  HasteRating:"Рейтинг скорости",ArmorPenetration:"Пробивание брони",ExpertiseRating:"Рейтинг мастерства",DefenseRating:"Рейтинг защиты",
+  BlockRating:"Рейтинг блока",BlockValue:"Величина блока",DodgeRating:"Рейтинг уклонения",ParryRating:"Рейтинг парирования",
+  Armor:"Броня",BonusArmor:"Дополнительная броня",Health:"Здоровье",Mana:"Мана",MP5:"Мана за 5 секунд",
+  ArcaneResistance:"Сопротивление тайной магии",FireResistance:"Сопротивление огню",FrostResistance:"Сопротивление льду",
+  NatureResistance:"Сопротивление силам природы",ShadowResistance:"Сопротивление тёмной магии",PhysicalDamage:"Физический урон",
+  ArmorNoMods:"Броня без модификаторов",
+};
+function statName(field:string,ru:boolean) {
+  const name=field.replace(/^Stat/,"");
+  return ru && rawStatRu[name] ? rawStatRu[name] : name.replace(/([a-z])([A-Z])/g,"$1 $2");
+}
+
 const slots = ["Head","Neck","Shoulder","Back","Chest","Wrist","Hands","Waist","Legs","Feet","Finger1","Finger2","Trinket1","Trinket2","MainHand","OffHand","Ranged"];
 const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
 type Options = { houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
@@ -43,7 +61,7 @@ function Recommendation({ row, value, lang, finished }: { row?:Winner|null; valu
     {!row ? <p>{finished && value ? (ru?"Среди проверенных покупок прироста DPS нет.":"No tested purchase increased DPS.") :
       ru?"Ожидаем проверенную сборку.":"Waiting for a verified loadout."}</p> : <>
       <strong>{value ? fmt(row.gainPerGold ?? 0,4)+(ru?" DPS/зол.":" DPS/gold") : fmt(row.dps)+" DPS"}</strong>
-      <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS · {gold(row.copper)}</p>
+      <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={ru?"Стандартная ошибка прироста DPS":"Standard error of the DPS gain"}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
       {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{ru?slotRu[slots.indexOf(c.slot)]??c.slot:c.slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2")} — {c.name??(ru?"снять":"unequip")}</li>)}</ul> :
         <p>{ru?"Текущая экипировка":"Currently equipped gear"}</p>}
       {!!row.purchases.length && <details><summary>{ru?"Лоты для покупки":"Buyout listings"}</summary><ul>{row.purchases.map(p=>
@@ -168,9 +186,14 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {job.marketUpdated && <p>{t("Prices","Цены")} · EU {job.house} · {new Date(job.marketUpdated).toLocaleString(lang)} · {t("Tested","Проверено сборок")} {job.scored??0}</p>}
       <div className={styles.results}><Recommendation lang={lang} row={job.bestDps} finished={!pending}/><Recommendation lang={lang} row={job.bestValue} finished={!pending} value/></div>
       {!!job.weights?.length && <details className={styles.weights}><summary>{t("Stat weights for this character","Веса характеристик этого персонажа")}</summary>
-        <p>{t("Estimated DPS per stat point at the current gear and rotation. Each row compares fights using matching seeds.","Оценка DPS за единицу характеристики с текущей экипировкой и ротацией. В каждой строке сравниваются бои с одинаковыми сидами.")}</p>
-        <table><thead><tr>{[t("Stat","Характеристика"),t("Added","Прибавка"),"DPS / 1",t("Std. error","Станд. ошибка")].map(x=><th key={x}>{x}</th>)}</tr></thead>
-          <tbody>{job.weights.map(w=><tr key={w.stat+w.step}><th scope="row">{w.stat}</th><td>+{w.step}</td><td>{w.dpsPerUnit.toLocaleString(lang,{maximumFractionDigits:3})}</td><td>{w.standardError.toLocaleString(lang,{maximumFractionDigits:3})}</td></tr>)}</tbody></table>
+        <p>{t("DPS gained per point when adding 4 or 14 points to this character. ± shows one standard error across paired fights.",
+          "Прирост DPS за единицу при добавлении 4 или 14 очков к текущей сборке. Знак ± показывает стандартную ошибку по парным боям.")}</p>
+        <table><thead><tr><th>{t("Stat","Характеристика")}</th><th>+4</th><th>+14</th></tr></thead>
+          <tbody>{[...new Set(job.weights.map(w=>w.stat))].map(stat=><tr key={stat}><th scope="row">{statName(stat,ru)}</th>
+            {[4,14].map(step=>{
+              const w=job.weights!.find(x=>x.stat===stat && x.step===step);
+              return <td key={step}>{w ? <>{w.dpsPerUnit.toLocaleString(lang,{maximumFractionDigits:3})}<small> ± {w.standardError.toLocaleString(lang,{maximumFractionDigits:3})}</small></> : "—"}</td>;
+            })}</tr>)}</tbody></table>
       </details>}
       {!!unresolved && <p className={styles.note}>{t("Listings excluded because their exact item variant is unknown","Пропущено лотов, у которых не удалось определить точную версию предмета")} · {unresolved.toLocaleString(lang)}</p>}
     </AtlasSection>}

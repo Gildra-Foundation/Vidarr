@@ -13,3 +13,6 @@
 .weights { margin-block:1rem; overflow-x:auto }
 .weights summary { cursor:pointer }
 .weights th,.weights td { text-align:start; padding:.35rem .7rem; font-variant-numeric:tabular-nums }
+.weights table { width:100%; border-collapse:collapse; font-size:var(--atlas-text-meta) }
+.weights tbody tr { border-top:1px solid var(--atlas-line-soft) }
+.weights td small { color:var(--atlas-text-muted); white-space:nowrap }
