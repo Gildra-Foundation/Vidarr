@@ -55,11 +55,16 @@ if test -f "$release/verify_market_power.py"; then
     run_test verify_market_power.py /release/engine /db.json /eu111.json.gz > "$scratch/power"
     cmp "$release/benchmarks/market-power.json" "$scratch/power"
 fi
+if test -f "$release/market_weights.py"; then
+    run_test market_weights.py /release/engine benchmarks/market-stat-matrix.json.gz --check
+fi
 if test -f "$release/verify_weight_ranking.py"; then
     # Successful replays can be reused only for identical code, binaries and inputs.
-    (cd "$release" && sha256sum ./*.py engine/gildra_score engine/data/*.json \
-        benchmarks/market-{slices,controls,heldout-rank}.json.gz) > "$release/HELDOUT-INPUTS"
-    if ! sudo -n cmp -s "$root/current/HELDOUT-INPUTS" "$release/HELDOUT-INPUTS"; then
+    ranking_inputs=(auctions.py calibrate.py inventory.py market_stats.py slot_ratings.py coverage.json
+        verify_weight_ranking.py verify_auctions.py engine/gildra_score benchmarks/market-{slices,controls,heldout-rank}.json.gz)
+    (cd "$release" && sha256sum "${ranking_inputs[@]}" engine/data/*.json) > "$release/HELDOUT-INPUTS"
+    if ! sudo -n test -s "$root/current/HELDOUT-INPUTS" || ! sudo -n bash -c \
+        'cd "$1" && sha256sum --status -c "$2"' _ "$root/current" "$release/HELDOUT-INPUTS"; then
         run_test verify_weight_ranking.py /release/engine /db.json benchmarks/market-slices.json.gz \
             benchmarks/market-controls.json.gz benchmarks/market-heldout-rank.json.gz --check
     fi
