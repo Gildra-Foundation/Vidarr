@@ -12,7 +12,7 @@ services:
     cpus: 2
     mem_limit: 1300m
     pids_limit: 96
-    tmpfs: [/tmp:size=32m,mode=1777]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
     environment:
       BATTLENET_CLIENT_ID: ${BATTLENET_CLIENT_ID:?Missing Blizzard client ID}
       BATTLENET_CLIENT_SECRET: ${BATTLENET_CLIENT_SECRET:?Missing Blizzard client secret}
