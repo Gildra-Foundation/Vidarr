@@ -4,7 +4,7 @@ import json
 import unittest
 
 from auctions import Buyouts
-from market_search import run
+from market_search import WEAPON_FIELDS, run, shortlists, slopes, weapon_perturb
 from market_jobs import Jobs, WeightCache
 from player_gear import PlayerGear
 from reference_calibrate import CONTROLS
@@ -68,6 +68,24 @@ class Picker(unittest.TestCase):
         self.catalog.enchants[96001]=[dict(type=13,enchantType=1)]
         with self.assertRaisesRegex(ValueError,"Invalid enchant"):
             PlayerGear(self.p,self.catalog)
+
+    def test_weapon_dps_increment_and_shortlist_score_depend_on_equipped_hand(self):
+        class WeaponFights:
+            def score(self,request):
+                p=request["raid"]["parties"][0]["players"][0]
+                bonus=p.get("bonusStats",{}).get("pseudoStats",[0]*40)
+                return [2*bonus[0]+bonus[1]/2+3*bonus[2]]*request["simOptions"]["iterations"]
+        weights,rows=slopes(WeaponFights(),self.p,fields=WEAPON_FIELDS,add=weapon_perturb)
+        self.assertEqual(weights,{0:2,1:.5,2:3})
+        self.assertEqual(len(rows),6)
+        self.assertNotIn("bonusStats",self.p["raid"]["parties"][0]["players"][0])
+        from player_gear import Worn
+        player=PlayerGear(self.p,self.catalog)
+        self.catalog.items[4]=dict(id=4,type=13,scalingOptions={"0":{"unroundedDps":10}})
+        self.book=Buyouts([dict(id=71,item={"id":4},quantity=1,buyout=111)],self.catalog.resolve)
+        _,score=shortlists(player,self.book,{14:[Worn(),Worn(4)]},{},1000,{14:2,15:.5})
+        self.assertEqual(score(14,Worn(4)),20)
+        self.assertEqual(score(15,Worn(4)),5)
 
     def test_free_gear_and_faction(self):
         result = run(Fights(),self.p,self.catalog,self.book,3,0,[10,11],"full",2)

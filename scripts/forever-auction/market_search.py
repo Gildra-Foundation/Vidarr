@@ -66,18 +66,31 @@ WEIGHT_STEPS = (4,14)
 WEIGHT_ITERATIONS = 48
 
 
-def slopes(scorer, request, progress=None):
+WEAPON_FIELDS = tuple((name,i) for i,name in enumerate(SLOTS[14:17]))
+
+
+def weapon_perturb(request,index,step):
+    trial = deepcopy(request)
+    player = trial["raid"]["parties"][0]["players"][0]
+    pseudo = player.setdefault("bonusStats",{}).setdefault("pseudoStats",[])
+    # The upstream engine reads indexed pseudo stats for hand DPS, skill and six schools.
+    pseudo.extend([0]*(40-len(pseudo)))
+    pseudo[index] += step
+    return trial
+
+
+def slopes(scorer, request, progress=None, fields=FIELDS, add=perturb):
     """Measure each raw stat at each step on both seed ranges of this exact player."""
     samples = {}
     ranges = {}
     done = 0
-    total = len(FIELDS)*len(WEIGHT_SEEDS)*len(WEIGHT_STEPS)
+    total = len(fields)*len(WEIGHT_SEEDS)*len(WEIGHT_STEPS)
     for seed in WEIGHT_SEEDS:
         probe = dict(request,simOptions=dict(request["simOptions"],iterations=WEIGHT_ITERATIONS,randomSeed=str(seed)))
         base = scorer.score(probe)
-        for _,index in FIELDS:
+        for _,index in fields:
             for step in WEIGHT_STEPS:
-                trial = scorer.score(perturb(probe,index,step))
+                trial = scorer.score(add(probe,index,step))
                 paired = [(b-a)/step for a,b in zip(base,trial,strict=True)]
                 key = index,step
                 samples.setdefault(key,[]).extend(paired)
@@ -88,7 +101,7 @@ def slopes(scorer, request, progress=None):
                     progress(done,total)
     weights = {}
     details = []
-    for name,index in FIELDS:
+    for name,index in fields:
         for step in WEIGHT_STEPS:
             values = samples[index,step]
             slope = statistics.mean(values)
@@ -103,16 +116,19 @@ def weapon_dps(item):
     return scaling.get("unroundedDps",0)
 
 
-def shortlists(player,book,options,weights,budget):
+def shortlists(player,book,options,weights,budget,weapon_weights):
     """Seed each slot with high estimated gains, efficient buys, weapons and effects."""
     catalog = player.catalog
     stats_cache = {}
-    def score(w):
+    def score(slot,w):
         if not w.base:
             return 0
         if w.variant not in stats_cache:
             stats_cache[w.variant] = sum(weights.get(i,0)*v for i,v in catalog.raw_stats(w.variant).items())
-        return stats_cache[w.variant]
+        raw = stats_cache[w.variant]
+        if slot in weapon_weights:
+            raw += weapon_weights[slot]*weapon_dps(catalog.items[w.base])
+        return raw
     def price(w):
         return 0 if not w.base or w in player.owned else book.quote(w.variant,1)[0]
     def effect(w):
@@ -121,8 +137,8 @@ def shortlists(player,book,options,weights,budget):
     ranking = {}
     for slot,items in options.items():
         old = player.original[slot]
-        ranked = sorted(items,key=lambda w:(-score(w),price(w),w))
-        ranked_value = sorted(items,key=lambda w:(-(score(w)-score(old))/max(price(w),1),price(w),w))
+        ranked = sorted(items,key=lambda w:(-score(slot,w),price(w),w))
+        ranked_value = sorted(items,key=lambda w:(-(score(slot,w)-score(slot,old))/max(price(w),1),price(w),w))
         special = sorted((w for w in items if effect(w)),key=lambda w:(
             -catalog.items[w.base]["scalingOptions"]["0"].get("ilvl",0),price(w),w))
         weapons = sorted((w for w in items if w.base and slot in (14,15,16)),
@@ -131,9 +147,9 @@ def shortlists(player,book,options,weights,budget):
     return ranking,score
 
 
-def quick_baskets(player,book,options,weights,budget,limit):
+def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None):
     """Bound the preview, while keeping representatives for both price objectives."""
-    choices,score = shortlists(player,book,options,weights,budget)
+    choices,score = shortlists(player,book,options,weights,budget,weapon_weights or {})
     original = player.original
     single = []
     beam = [original]
@@ -151,7 +167,7 @@ def quick_baskets(player,book,options,weights,budget,limit):
                 receipt = player.receipt(g,book,budget)
                 if receipt is None:
                     continue
-                estimate = sum(score(b)-score(a) for a,b in zip(original,g,strict=True) if a!=b)
+                estimate = sum(score(i,b)-score(i,a) for i,(a,b) in enumerate(zip(original,g,strict=True)) if a!=b)
                 expanded[g] = (estimate,receipt[0])
                 if gear==original and x!=original[slot]:
                     single.append(g)
@@ -234,7 +250,21 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     status["weights"] = details
     status["weightProfile"] = digest
     status["weightFights"] = 0 if status["weightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(FIELDS)*len(WEIGHT_STEPS))
-    early = quick_baskets(player,book,options,weights,budget,limit)
+    weapon_weights = {}
+    if any(slot in options for slot in (14,15,16)):
+        key = digest+":weapon-dps-v1"
+        hand_rows = weight_cache.get_weights(key) if weight_cache else None
+        status["weaponWeightsReused"] = hand_rows is not None
+        if hand_rows is None:
+            event("weaponWeights")
+            _,hand_rows = slopes(scorer,player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
+            if weight_cache:
+                weight_cache.put_weights(key,hand_rows)
+        for hand,slot in zip(SLOTS[14:17],(14,15,16),strict=True):
+            weapon_weights[slot] = statistics.mean(row["dpsPerUnit"] for row in hand_rows if row["stat"]==hand)
+        status["weaponWeights"] = hand_rows
+        status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(WEAPON_FIELDS)*len(WEIGHT_STEPS))
+    early = quick_baskets(player,book,options,weights,budget,limit,weapon_weights)
     status["previewCount"] = len(early)
     event("simulate")
     best_dps = best_value = None

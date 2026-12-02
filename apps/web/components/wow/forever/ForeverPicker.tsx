@@ -30,6 +30,9 @@ const rawStatRu: Record<string,string> = {
   ArmorNoMods:"Броня без модификаторов",
 };
 function statName(field:string,ru:boolean) {
+  if(field==="MainHand") return ru?"DPS оружия в правой руке":"Main-hand weapon DPS";
+  if(field==="OffHand") return ru?"DPS оружия в левой руке":"Off-hand weapon DPS";
+  if(field==="Ranged") return ru?"DPS оружия дальнего боя":"Ranged weapon DPS";
   const name=field.replace(/^Stat/,"");
   return ru && rawStatRu[name] ? rawStatRu[name] : name.replace(/([a-z])([A-Z])/g,"$1 $2");
 }
@@ -39,9 +42,10 @@ const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","
 type Options = { houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
 type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardError:number; copper:number;
   purchases:{name:string;id:number;quantity:number;copper:number}[]; changes:{slot:string;name:string|null}[] };
+type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type Job = { id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
-  weights?:{stat:string;step:number;dpsPerUnit:number;standardError:number}[]; weightsDone?:number; weightsTotal?:number; marketCounts?:Record<string,number>; house?:number; budgetCopper?:number };
+  weights?:Weight[]; weaponWeights?:Weight[]; weightsDone?:number; weightsTotal?:number; marketCounts?:Record<string,number>; house?:number; budgetCopper?:number };
 const active = (j: Job|null) => j?.state === "running" || j?.state === "queued";
 
 async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
@@ -131,12 +135,14 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   }
   const stage=job?.state==="queued"?t("Queued","В очереди")+(job.ahead?" · "+job.ahead+" "+t("ahead","впереди"):""):
     job?.stage==="market"?t("Loading buyouts","Загружаем цены выкупа"):job?.stage==="weights"?t("Measuring stat weights","Измеряем веса характеристик"):
+    job?.stage==="weaponWeights"?t("Measuring weapon DPS by hand","Проверяем вес урона оружия по рукам"):
     job?.stage==="simulate"?t("Simulating affordable loadouts","Проверяем сборки в бюджете"):t("Checking the character","Проверяем персонажа");
   const total=job?.mode==="quick"?job.previewCount:Number(job?.domainSize);
   const progress=job?.stage==="weights"&&job.weightsTotal?{completed:job.weightsDone??0,total:job.weightsTotal}:
     job?.stage==="simulate"&&total&&Number.isSafeInteger(total)?{completed:job.visited??0,total}:null;
   const unresolved=Object.entries(job?.marketCounts??{}).filter(([k])=>k.startsWith("unresolved")).reduce((n,[,v])=>n+v,0);
   const pending=active(job);
+  const measured=[...(job?.weights??[]),...(job?.weaponWeights??[])];
   return <div className={styles.body}>
     <AtlasSection id="auction-search" title={t("Character and auction","Персонаж и аукцион")}>
       <form className={styles.form} onSubmit={submit}>
@@ -185,13 +191,13 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {job.mode==="full" && job.domainSize && <p>{t("Combinations visited","Просмотрено сочетаний")} · {(job.visited??0).toLocaleString(lang)} / {BigInt(job.domainSize).toLocaleString(lang)}</p>}
       {job.marketUpdated && <p>{t("Prices","Цены")} · EU {job.house} · {new Date(job.marketUpdated).toLocaleString(lang)} · {t("Tested","Проверено сборок")} {job.scored??0}</p>}
       <div className={styles.results}><Recommendation lang={lang} row={job.bestDps} finished={!pending}/><Recommendation lang={lang} row={job.bestValue} finished={!pending} value/></div>
-      {!!job.weights?.length && <details className={styles.weights}><summary>{t("Stat weights for this character","Веса характеристик этого персонажа")}</summary>
+      {!!measured.length && <details className={styles.weights}><summary>{t("Stat weights for this character","Веса характеристик этого персонажа")}</summary>
         <p>{t("DPS gained per point when adding 4 or 14 points to this character. ± shows one standard error across paired fights.",
           "Прирост DPS за единицу при добавлении 4 или 14 очков к текущей сборке. Знак ± показывает стандартную ошибку по парным боям.")}</p>
         <table><thead><tr><th>{t("Stat","Характеристика")}</th><th>+4</th><th>+14</th></tr></thead>
-          <tbody>{[...new Set(job.weights.map(w=>w.stat))].map(stat=><tr key={stat}><th scope="row">{statName(stat,ru)}</th>
+          <tbody>{[...new Set(measured.map(w=>w.stat))].map(stat=><tr key={stat}><th scope="row">{statName(stat,ru)}</th>
             {[4,14].map(step=>{
-              const w=job.weights!.find(x=>x.stat===stat && x.step===step);
+              const w=measured.find(x=>x.stat===stat && x.step===step);
               return <td key={step}>{w ? <>{w.dpsPerUnit.toLocaleString(lang,{maximumFractionDigits:3})}<small> ± {w.standardError.toLocaleString(lang,{maximumFractionDigits:3})}</small></> : "—"}</td>;
             })}</tr>)}</tbody></table>
       </details>}

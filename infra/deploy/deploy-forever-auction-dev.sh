@@ -101,6 +101,9 @@ if test -f "$release/benchmarks/dev-site-classes.json.gz"; then
         run_test verify_site_search.py replay-value /db.json /release/reference-engine/score benchmarks/dev-site-value.json.gz
     fi
 fi
+if test -f "$release/verify_hand_weights.py"; then
+    run_test verify_hand_weights.py /release/reference-engine/score benchmarks/weapon-dps-weights.json.gz --check
+fi
 # Publish only the checked directory. Serialize activation and detect concurrent changes.
 sudo -n flock "$root/deploy.lock" bash -eu -o pipefail -c '
     root=$1; rev=$2; release=$3; expected=$4

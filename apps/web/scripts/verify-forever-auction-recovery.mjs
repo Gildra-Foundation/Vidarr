@@ -54,6 +54,8 @@ try {
   } while(j.state!=="done");
   assert(j.weightsReused && j.weightFights===0 && j.weights.length===78);
   assert.equal(j.weightProfile,stopped.weightProfile);
+  assert(j.weaponWeightsReused && j.weaponWeightFights===0 && j.weaponWeights.length===6);
+  assert.equal(stopped.weaponWeightFights,672);
   assert.equal(j.scored,72); assert.equal(j.slots.length,17);
   await page.locator("#auction-results").getByText("Быстрый подбор завершён.").waitFor();
   const report={quick:j,stop:{scored:stopped.scored,bestDps:stopped.bestDps,bestValue:stopped.bestValue,state:stopped.state},
