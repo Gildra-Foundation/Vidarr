@@ -85,6 +85,8 @@ class Jobs:
             db.execute("PRAGMA journal_mode=WAL")
             db.execute("""CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, owner TEXT NOT NULL, created REAL NOT NULL,
                        state TEXT NOT NULL, input TEXT, result TEXT NOT NULL, reason TEXT)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS weights(owner TEXT NOT NULL, digest TEXT NOT NULL, created REAL NOT NULL,
+                       result TEXT NOT NULL, PRIMARY KEY(owner,digest))""")
             db.execute("UPDATE jobs SET state='interrupted',input=NULL,reason='Worker restarted' WHERE state='running'")
 
     def add(self,owner,body):
@@ -138,11 +140,28 @@ class Jobs:
                 return row[0]
 
 
+class WeightCache:
+    def __init__(self,jobs,owner,release):
+        self.jobs,self.owner,self.release = jobs,owner,release
+
+    def get_weights(self,digest):
+        with self.jobs.connect() as db:
+            row=db.execute("SELECT result FROM weights WHERE owner=? AND digest=? AND created>?",
+                           (self.owner,self.release+digest,time.time()-7*86400)).fetchone()
+            return json.loads(row[0]) if row else None
+
+    def put_weights(self,digest,rows):
+        with self.jobs.connect() as db:
+            db.execute("DELETE FROM weights WHERE created<?",(time.time()-7*86400,))
+            db.execute("INSERT OR REPLACE INTO weights VALUES(?,?,?,?)",(self.owner,self.release+digest,
+                       time.time(),json.dumps(rows,allow_nan=False)))
+
+
 def work(job):
     state = Path(os.environ["FOREVER_STATE"])
     jobs = Jobs(state)
     with jobs.connect() as db:
-        row=db.execute("SELECT input FROM jobs WHERE id=? AND state='running'",(job,)).fetchone()
+        row=db.execute("SELECT input,owner FROM jobs WHERE id=? AND state='running'",(job,)).fetchone()
     if not row:
         return
     try:
@@ -163,7 +182,8 @@ def work(job):
             if time.time()>=expires:
                 raise TimeoutError("Auction prices expired")
         with Reference(HERE/"reference-engine/score") as engine:
-            run(engine,body["profile"],catalog,book,faction,body["budget"],body["slots"],body["mode"],publish=publish)
+            run(engine,body["profile"],catalog,book,faction,body["budget"],body["slots"],body["mode"],publish=publish,
+                weight_cache=WeightCache(jobs,row["owner"],meta["revision"]))
         jobs.finish(job,"done")
     except InterruptedError:
         pass

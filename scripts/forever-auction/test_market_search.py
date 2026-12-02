@@ -1,9 +1,11 @@
 import gzip
+from tempfile import TemporaryDirectory
 import json
 import unittest
 
 from auctions import Buyouts
 from market_search import run
+from market_jobs import Jobs, WeightCache
 from player_gear import PlayerGear
 from reference_calibrate import CONTROLS
 from variants import MarketCatalog
@@ -37,6 +39,27 @@ class Picker(unittest.TestCase):
         self.assertEqual(result["bestDps"]["purchases"],[dict(id=12,name="3",copper=40000,quantity=1)])
         self.assertEqual(result["bestValue"]["purchases"][0]["id"],11)
         self.assertEqual(result["simulationFights"],result["scored"]*2)
+
+    def test_every_raw_stat_at_both_steps_and_seeds_with_private_cache(self):
+        with TemporaryDirectory() as state:
+            jobs=Jobs(state)
+            jobs.initialize()
+            cache=WeightCache(jobs,"alice","release-1")
+            def search(budget):
+                return run(Fights(),self.p,self.catalog,self.book,1,budget,[10],"full",2,weight_cache=cache)
+            first=search(40000)
+            self.assertEqual(len(first["weights"]),78)
+            self.assertEqual(first["weightFights"],7584)
+            self.assertEqual(len({(r["stat"],r["step"]) for r in first["weights"]}),78)
+            self.assertTrue(all(r["pairedFights"]==96 and len(r["ranges"])==2 for r in first["weights"]))
+            again=search(0)
+            self.assertTrue(again["weightsReused"])
+            self.assertEqual(again["weightFights"],0)
+            self.assertEqual(again["weights"],first["weights"])
+            for owner,release in (("bob","release-1"),("alice","release-2")):
+                self.assertIsNone(WeightCache(jobs,owner,release).get_weights(first["weightProfile"]))
+            self.p["encounter"]["duration"] += 1
+            self.assertFalse(search(0)["weightsReused"])
 
     def test_enchant_must_exist_and_fit_the_owned_item(self):
         self.p["raid"]["parties"][0]["players"][0]["equipment"]["items"][10]["enchant"]=96001

@@ -2,6 +2,7 @@
 import argparse
 from copy import deepcopy
 import gzip
+import hashlib
 from itertools import product
 import json
 import math
@@ -12,6 +13,7 @@ import time
 from auctions import Buyouts, COPPER_PER_GOLD
 from player_gear import EMPTY, PlayerGear, SLOTS, Worn
 from reference_calibrate import FIELDS, Reference, perturb
+from inventory import WOWSIMS
 from variants import MarketCatalog
 
 
@@ -59,23 +61,41 @@ def domains(player, book, slots, budget, allowed=None):
     return {s:sorted(ids) for s,ids in sorted(result.items())}
 
 
-def slopes(scorer, request, indices, progress=None):
-    """Two independent paired seed ranges; use both perturbation sizes only for ordering."""
-    weights = {}
-    diagnostics = []
-    for seed,step in ((4010521,4),(4170521,14)):
-        probe = dict(request,simOptions=dict(request["simOptions"],iterations=48,randomSeed=str(seed)))
+WEIGHT_SEEDS = (4010521,4170521)
+WEIGHT_STEPS = (4,14)
+WEIGHT_ITERATIONS = 48
+
+
+def slopes(scorer, request, progress=None):
+    """Measure each raw stat at each step on both seed ranges of this exact player."""
+    samples = {}
+    ranges = {}
+    done = 0
+    total = len(FIELDS)*len(WEIGHT_SEEDS)*len(WEIGHT_STEPS)
+    for seed in WEIGHT_SEEDS:
+        probe = dict(request,simOptions=dict(request["simOptions"],iterations=WEIGHT_ITERATIONS,randomSeed=str(seed)))
         base = scorer.score(probe)
-        for index in sorted(indices):
-            trial = scorer.score(perturb(probe,index,step))
-            paired = [(b-a)/step for a,b in zip(base,trial,strict=True)]
-            slope = statistics.mean(paired)
-            weights[index] = weights.get(index,0)+slope/2
-            diagnostics.append(dict(stat=FIELDS[index][0],step=step,seed=seed,dpsPerUnit=slope,
-                                    standardError=statistics.stdev(paired)/math.sqrt(len(paired))))
-            if progress:
-                progress(len(diagnostics),2*len(indices))
-    return weights,diagnostics
+        for _,index in FIELDS:
+            for step in WEIGHT_STEPS:
+                trial = scorer.score(perturb(probe,index,step))
+                paired = [(b-a)/step for a,b in zip(base,trial,strict=True)]
+                key = index,step
+                samples.setdefault(key,[]).extend(paired)
+                ranges.setdefault(key,[]).append(dict(seed=seed,dpsPerUnit=statistics.mean(paired),
+                    standardError=statistics.stdev(paired)/math.sqrt(len(paired))))
+                done += 1
+                if progress:
+                    progress(done,total)
+    weights = {}
+    details = []
+    for name,index in FIELDS:
+        for step in WEIGHT_STEPS:
+            values = samples[index,step]
+            slope = statistics.mean(values)
+            weights[index] = weights.get(index,0)+slope/len(WEIGHT_STEPS)
+            details.append(dict(stat=name,step=step,dpsPerUnit=slope,pairedFights=len(values),
+                standardError=statistics.stdev(values)/math.sqrt(len(values)),ranges=ranges[index,step]))
+    return weights,details
 
 
 def weapon_dps(item):
@@ -150,7 +170,7 @@ def quick_baskets(player,book,options,weights,budget,limit):
 
 
 def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick",iterations=750,
-        limit=72,seed=3241701,allowed=None,publish=None,check_cancel=None):
+        limit=72,seed=3241701,allowed=None,publish=None,check_cancel=None,weight_cache=None):
     if mode not in ("quick","full") or type(budget) is not int or budget<0:
         raise ValueError("Invalid search mode or copper budget")
     if type(iterations) is not int or iterations<2 or type(limit) is not int or limit<1:
@@ -187,14 +207,33 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     baseline = player.fight(scorer,player.original)
     base_dps = statistics.mean(baseline)
     status["baselineDps"] = base_dps
+    status["bestDps"] = dict(changes=[],lots=[],purchases=[],copper=0,dps=base_dps,gain=0,gainPerGold=None,gainStandardError=0)
+    status["engineRevision"] = WOWSIMS
     event("weights")
-    indices = {i for ids in options.values() for w in ids if w.base for i in catalog.raw_stats(w.variant)}
+    # Calibration is independent of auction, budget, slots and ranking seed. Include the
+    # complete combat profile and measurement contract in its private cache identity.
+    context = dict(request={k:v for k,v in player.request.items() if k!="simOptions"},engine=WOWSIMS,
+                   fields=FIELDS,seeds=WEIGHT_SEEDS,steps=WEIGHT_STEPS,iterations=WEIGHT_ITERATIONS,
+                   protocol=1)
+    digest = hashlib.sha256(json.dumps(context,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     def weight_progress(done,total):
         status.update(weightsDone=done,weightsTotal=total)
         event("weights")
-    weights,details = slopes(scorer,player.request,indices,weight_progress)
+    details = weight_cache.get_weights(digest) if weight_cache else None
+    status["weightsReused"] = details is not None
+    if details is None:
+        weights,details = slopes(scorer,player.request,weight_progress)
+        if weight_cache:
+            weight_cache.put_weights(digest,details)
+    else:
+        indices = dict(FIELDS)
+        weights = {}
+        for row in details:
+            index = indices[row["stat"]]
+            weights[index] = weights.get(index,0)+row["dpsPerUnit"]/len(WEIGHT_STEPS)
     status["weights"] = details
-    status["weightFights"] = 96*(1+len(indices))
+    status["weightProfile"] = digest
+    status["weightFights"] = 0 if status["weightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(FIELDS)*len(WEIGHT_STEPS))
     early = quick_baskets(player,book,options,weights,budget,limit)
     status["previewCount"] = len(early)
     event("simulate")
@@ -248,8 +287,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             gear = tuple(g)
             if gear not in seen:
                 evaluate(gear)
-                if status["visited"] % 32 == 0:
-                    event("simulate")
+                event("simulate")
     status["domainExhausted"] = status["visited"]==domain_size
     status["simulationFights"] = counts["scored"]*iterations
     event("done")
