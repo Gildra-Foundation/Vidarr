@@ -83,6 +83,14 @@ fi
 if test -f "$release/verify_variants.py"; then
     run_test verify_variants.py /release/reference-engine /db.json /eu110.json.gz /eu111.json.gz
 fi
+if test -f "$release/verify_weight_context.py"; then
+    (cd "$release" && sha256sum verify_weight_context.py market_jobs.py player_gear.py variants.py \
+        equipment-rules.json reference_calibrate.py reference/controls.json.gz reference-engine/score \
+        benchmarks/weapon-weight-context.json.gz) > "$release/WEAPON-CONTEXT-INPUTS"
+    if ! sudo -n cmp -s "$root/current/WEAPON-CONTEXT-INPUTS" "$release/WEAPON-CONTEXT-INPUTS"; then
+        run_test verify_weight_context.py /release/reference-engine/score /db.json benchmarks/weapon-weight-context.json.gz
+    fi
+fi
 # Publish only the checked directory. Serialize activation and detect concurrent changes.
 sudo -n flock "$root/deploy.lock" bash -eu -o pipefail -c '
     root=$1; rev=$2; release=$3; expected=$4
