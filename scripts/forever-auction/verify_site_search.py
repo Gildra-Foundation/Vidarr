@@ -30,15 +30,15 @@ def export(directory):
         (directory/(name+".json")).write_text(json.dumps(profile))
 
 
-def verify(catalog,scorer,profile,result,snap):
+def verify(catalog,scorer,profile,result,snap,slot=SLOT,budget=BUDGET):
     if (result["state"]!="done" or result["mode"]!="full" or not result["domainExhausted"]
             or result["marketUpdated"]!=snap["updated"] or result["house"]!=snap["house"]
-            or result["budgetCopper"]!=BUDGET or result["slots"]!=[SLOT]):
+            or result["budgetCopper"]!=budget or result["slots"]!=[slot]):
         raise ValueError("Wrong result scope, price snapshot or completion state")
     req=deepcopy(profile)
     p=req["raid"]["parties"][0]["players"][0]
     raw=p["equipment"]["items"]
-    assert raw[SLOT:SLOT+2]==[{},{}]
+    assert raw[slot]=={} and (slot!=SLOT or raw[SLOT+1]=={})
     req["simOptions"]=dict(iterations=750,randomSeed="3241701",useLabeledRands=True)
     baseline=statistics.mean(scorer.score(req))
     cls_name=p["class"]
@@ -51,7 +51,7 @@ def verify(catalog,scorer,profile,result,snap):
     prices={}
     for lot in snap["auctions"]:
         item=catalog.items.get(lot["item"]["id"])
-        if not item or item.get("type")!=12 or not 0<lot.get("buyout",0)<=BUDGET:
+        if not item or item.get("type")!={1:2,SLOT:12}[slot] or not 0<lot.get("buyout",0)<=budget:
             continue
         if ((item.get("classAllowlist") and cls["id"] not in item["classAllowlist"])
                 or item.get("reqLvl",0)>60 or item.get("factionRestriction",0) not in (0,faction)
@@ -61,13 +61,13 @@ def verify(catalog,scorer,profile,result,snap):
         if identity:
             purchase=lot["buyout"],lot["id"]
             prices[identity]=min(prices.get(identity,purchase),purchase)
-    trials=[dict(dps=baseline,copper=0,lots=[],gainPerGold=None,gear=(0,0))]
+    trials=[dict(dps=baseline,copper=0,lots=[],gainPerGold=None,gear=[0,0])]
     for identity,(copper,lot_id) in prices.items():
-        raw[SLOT]=identity.equipment()
+        raw[slot]=identity.equipment()
         dps=statistics.mean(scorer.score(req))
         gain=dps-baseline
         trials.append(dict(dps=dps,copper=copper,lots=[lot_id],gainPerGold=gain*10000/copper if gain>0 else None,
-                           gear=(identity.base,identity.suffix)))
+                           gear=[identity.base,identity.suffix]))
     best=min(trials,key=lambda t:(-t["dps"],t["copper"],t["gear"]))
     value=min((t for t in trials if t["gainPerGold"] is not None),
               key=lambda t:(-t["gainPerGold"],-t["dps"],t["copper"],t["gear"]),default=None)
@@ -84,7 +84,7 @@ def verify(catalog,scorer,profile,result,snap):
             assert math.isclose(actual["gainPerGold"],winner["gainPerGold"],abs_tol=1e-12,rel_tol=0)
         if actual["changes"]:
             item=actual["changes"][0]["item"]
-            assert actual["changes"][0]["slot"]==SLOTS[SLOT] and (item["id"],item.get("randomSuffix",0))==winner["gear"]
+            assert actual["changes"][0]["slot"]==SLOTS[slot] and [item["id"],item.get("randomSuffix",0)]==winner["gear"]
     return dict(house=result["house"],marketUpdated=snap["updated"],scored=len(trials),baseline=baseline,
                 bestDps=best,bestValue=value,elapsedSeconds=result["elapsedSeconds"],fights=result["simulationFights"])
 
@@ -186,9 +186,9 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     cmd=parser.add_subparsers(dest="action",required=True)
     cmd.add_parser("profiles").add_argument("directory",type=Path)
-    replay=cmd.add_parser("verify")
+    verify_args=cmd.add_parser("verify")
     for key in ("database","engine","profile","result","snapshot"):
-        replay.add_argument(key,type=Path)
+        verify_args.add_argument(key,type=Path)
     save=cmd.add_parser("archive")
     for key in ("directory","database","output"):
         save.add_argument(key,type=Path)
@@ -198,6 +198,12 @@ if __name__=="__main__":
     quick=cmd.add_parser("quick")
     for key in ("database","engine","result","snapshot"):
         quick.add_argument(key,type=Path)
+    qs=cmd.add_parser("replay-quick")
+    for key in ("database","engine","archive"):
+        qs.add_argument(key,type=Path)
+    trade=cmd.add_parser("replay-value")
+    for key in ("database","engine","archive"):
+        trade.add_argument(key,type=Path)
     args=parser.parse_args()
     if args.action=="profiles":
         export(args.directory)
@@ -206,6 +212,21 @@ if __name__=="__main__":
     elif args.action=="replay":
         with Reference(args.engine) as sim:
             replay(args.archive,MarketCatalog.load(args.database),sim)
+    elif args.action=="replay-value":
+        with gzip.open(args.archive) as f, Reference(args.engine) as sim:
+            proof=json.load(f)
+            p=demos()["druid-balance"]
+            p["raid"]["parties"][0]["players"][0]["equipment"]["items"][1]={}
+            result=proof["result"]
+            report=verify(MarketCatalog.load(args.database),sim,p,result,proof["snapshot"],1,result["budgetCopper"])
+            assert report["bestDps"]["lots"]!=report["bestValue"]["lots"]
+            print(report["scored"],report["bestDps"]["lots"],report["bestValue"]["lots"])
+    elif args.action=="replay-quick":
+        with gzip.open(args.archive) as f, Reference(args.engine) as sim:
+            proof=json.load(f)
+            actual=quick_winners(MarketCatalog.load(args.database),sim,proof["report"],proof["snapshot"])
+            assert actual==proof["oracle"]
+            print("Both purchased loadouts and their receipts match the dev result")
     elif args.action=="quick":
         with gzip.open(args.snapshot) as f, Reference(args.engine) as sim:
             print(json.dumps(quick_winners(MarketCatalog.load(args.database),sim,json.loads(args.result.read_bytes()),json.load(f)),
