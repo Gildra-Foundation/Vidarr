@@ -1,0 +1,27 @@
+# Independent game-stat controls
+
+The controls use WoWSims Forever revision `3e8c0ec07c76c20a0ca36284ecfc42a236276aa2` and its embedded item database. The test binary runs one RaidSimRequest per JSON line and returns the complete DPS sample. Its two optional fields on an equipped item add a raw stat only to that occurrence after the simulator resolves its base scaling. Normal equipment, identity, weapon damage, suffix, enchant and effects continue through the upstream simulator. This binary is for offline validation.
+
+Build with Go, Buf and protoc-gen-go on PATH.
+
+```sh
+scripts/forever-auction/reference/build.sh "$WOWSIMS_CHECKOUT" "$REFERENCE_BUNDLE"
+python3 scripts/forever-auction/reference_calibrate.py "$REFERENCE_BUNDLE" \
+  scripts/forever-auction/benchmarks/reference-market-stats.json.gz --check
+```
+
+All nine complete RaidSimRequest inputs are frozen in controls.json.gz. These are control characters. Their item data, APL rotations and talents come from the pinned upstream ui/specs directories. Each uses one 120-second target from hunter/dps/defaults.siml with duration variation set to zero. The test clears any starting bonus stats before freezing the requests. Both hands, other occupied slots and the same character's separate bonus-stat field can then be perturbed independently.
+
+| Control | Source under ui/specs |
+| --- | --- |
+| Balance druid | druid/balance/defaults.siml |
+| Marksmanship hunter | hunter/dps/defaults.siml with player fields from builds/mm.siml |
+| Retribution paladin | paladin/retribution/defaults.siml with apls/default.apl.siml |
+| Shadow priest | priest/dps/defaults.siml |
+| Elemental shaman | shaman/elemental/defaults.siml |
+| Destruction warlock | warlock/dps/builds/destro.build.json |
+| Fury warrior | warrior/dps prebis_fury gear, fury APL, Fury talents and Berserker Stance |
+| Combat rogue | rogue/dps sinister gear, default APL, TALENTS_COMBAT_SS |
+| Fire mage | mage/dps preraidFire gear, deepFire APL, Fire talents and Mage Armor |
+
+The last three controls use a human character and the class options stored in the frozen requests. Slot numbers use the ItemSlot enum in the pinned common.proto. Player-level slopes use 4 and 14 units on two disjoint 48-fight ranges per step. The slot comparison checks a 4-unit bonus on one 24-fight range and a 14-unit bonus on a second independent range. Every slot result reports how many individual fights exactly matched the player-level bonus, along with the maximum absolute difference. The comparison records genuine differences wherever the engine distinguishes item slots. A flat response on these inputs applies to this encounter and character.

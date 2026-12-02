@@ -29,6 +29,9 @@ expected = json.loads((release/"coverage.json").read_bytes())["revisions"]["fore
 assert (release/"engine/FOREVERSIMS-REVISION").read_text().strip() == expected, "Wrong engine revision"
 PY
 fi
+if test -f "$release/reference_calibrate.py"; then
+    cp -aT "${FOREVER_REFERENCE_BUNDLE:?expected pinned WoWSims probe bundle}" "$release/reference-engine"
+fi
 printf '%s\n' "$rev" > "$release/REVISION"
 run_test() {
     docker run --rm --network none --read-only --user 65534:65534 --cpus 2 --memory 1g \
@@ -67,6 +70,14 @@ if test -f "$release/verify_weight_ranking.py"; then
         'cd "$1" && sha256sum --status -c "$2"' _ "$root/current" "$release/HELDOUT-INPUTS"; then
         run_test verify_weight_ranking.py /release/engine /db.json benchmarks/market-slices.json.gz \
             benchmarks/market-controls.json.gz benchmarks/market-heldout-rank.json.gz --check
+    fi
+fi
+if test -f "$release/reference_calibrate.py"; then
+    (cd "$release" && sha256sum reference_calibrate.py calibrate.py slot_ratings.py coverage.json \
+        reference/controls.json.gz reference-engine/{score,WOWSIMS-REVISION} \
+        benchmarks/reference-market-stats.json.gz) > "$release/REFERENCE-INPUTS"
+    if ! sudo -n cmp -s "$root/current/REFERENCE-INPUTS" "$release/REFERENCE-INPUTS"; then
+        run_test reference_calibrate.py /release/reference-engine benchmarks/reference-market-stats.json.gz --check
     fi
 fi
 # Publish only the checked directory. Serialize activation and detect concurrent changes.
