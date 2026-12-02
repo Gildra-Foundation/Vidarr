@@ -36,5 +36,21 @@ class Persistence(unittest.TestCase):
             with jobs.connect() as db:
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM jobs WHERE input IS NOT NULL").fetchone()[0],0)
 
+    def test_drain_finishes_active_work_and_hands_queue_to_next_revision(self):
+        with TemporaryDirectory() as path:
+            current=Jobs(path,"old")
+            current.initialize()
+            first=current.add("alice",{})
+            self.assertEqual(current.take(),first)
+            with current.connect() as db:
+                db.execute("INSERT INTO drain VALUES ('old')")
+            following=current.add("bob",{})
+            current.finish(first,"done")
+            self.assertIsNone(current.take())
+            next_release=Jobs(path,"new")
+            next_release.initialize()
+            self.assertEqual(next_release.take(),following)
+            self.assertEqual(next_release.get(first,"alice")["state"],"done")
+
     def test_prices_expire_relative_to_publication(self):
         self.assertEqual(price_expiry("Thu, 01 Jan 1970 01:00:00 GMT"),7*3600)

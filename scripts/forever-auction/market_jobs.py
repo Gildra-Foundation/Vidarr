@@ -67,7 +67,8 @@ def validate(body,catalog,houses):
 
 
 class Jobs:
-    def __init__(self,state):
+    def __init__(self,state,revision=None):
+        self.revision=revision
         self.path = Path(state)/"jobs.sqlite"
 
     @contextmanager
@@ -83,6 +84,7 @@ class Jobs:
     def initialize(self):
         with self.connect() as db:
             db.execute("PRAGMA journal_mode=WAL")
+            db.execute("CREATE TABLE IF NOT EXISTS drain(revision TEXT PRIMARY KEY)")
             db.execute("""CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, owner TEXT NOT NULL, created REAL NOT NULL,
                        state TEXT NOT NULL, input TEXT, result TEXT NOT NULL, reason TEXT)""")
             db.execute("""CREATE TABLE IF NOT EXISTS weights(owner TEXT NOT NULL, digest TEXT NOT NULL, created REAL NOT NULL,
@@ -134,6 +136,8 @@ class Jobs:
     def take(self):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
+            if self.revision and db.execute("SELECT 1 FROM drain WHERE revision=?",(self.revision,)).fetchone():
+                return None
             row = db.execute("SELECT id FROM jobs WHERE state='queued' ORDER BY created LIMIT 1").fetchone()
             if row:
                 db.execute("UPDATE jobs SET state='running' WHERE id=?",(row[0],))

@@ -15,6 +15,21 @@ config=$(mktemp)
 trap 'rm -f -- "$config"' EXIT
 git show "$rev:infra/deploy/compose.forever-auction-dev.yml" > "$config"
 sudo -n install -m 0644 "$config" "$runtime/compose.yml"
+container=wowarcana-dev-forever-market-1
+# Stop the old worker from claiming another job. New submissions stay queued in
+# SQLite while the current combat run finishes and across the container swap.
+old=$(docker exec "$container" cat /release/REVISION 2>/dev/null || :)
+if test -n "$old" && test "$old" != "$rev"; then
+    docker exec "$container" python -c '
+import sqlite3,sys
+with sqlite3.connect("/state/jobs.sqlite",timeout=10) as db:
+    db.execute("CREATE TABLE IF NOT EXISTS drain(revision TEXT PRIMARY KEY)")
+    db.execute("INSERT OR REPLACE INTO drain VALUES (?)",(sys.argv[1],))' "$old"
+    while ! docker exec "$container" python -c '
+import sqlite3,sys
+with sqlite3.connect("/state/jobs.sqlite",timeout=10) as db:
+    sys.exit(bool(db.execute("SELECT 1 FROM jobs WHERE state=? LIMIT 1",("running",)).fetchone()))'; do sleep 2; done
+fi
 sudo -n env FOREVER_PYTHON_IMAGE="$image" FOREVER_RELEASE="$runtime/releases/$rev" \
     docker compose --env-file "$root/auth.env" -f "$runtime/compose.yml" up -d --wait --wait-timeout 90
 docker exec wowarcana-dev-forever-market-1 python -c \

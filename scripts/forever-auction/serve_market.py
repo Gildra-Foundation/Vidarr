@@ -75,10 +75,11 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     state=Path(os.environ["FOREVER_STATE"])
-    jobs=Jobs(state)
+    revision=Path(__file__).with_name("REVISION").read_text().strip()
+    jobs=Jobs(state,revision)
     jobs.initialize()
     server = ThreadingHTTPServer(("0.0.0.0",8192),Handler)
-    server.revision=Path(__file__).with_name("REVISION").read_text().strip()
+    server.revision=revision
     server.catalog=MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
     server.profiles=[dict(id=k,faction=PlayerGear(p,server.catalog).faction) for k,p in demos().items()]
     server.jobs, server.market = jobs,LiveMarket(state)
