@@ -85,6 +85,7 @@ class Jobs:
         with self.connect() as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.execute("CREATE TABLE IF NOT EXISTS drain(revision TEXT PRIMARY KEY)")
+            db.execute("DELETE FROM drain WHERE revision=?",(self.revision,))
             db.execute("""CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, owner TEXT NOT NULL, created REAL NOT NULL,
                        state TEXT NOT NULL, input TEXT, result TEXT NOT NULL, reason TEXT)""")
             db.execute("""CREATE TABLE IF NOT EXISTS weights(owner TEXT NOT NULL, digest TEXT NOT NULL, created REAL NOT NULL,

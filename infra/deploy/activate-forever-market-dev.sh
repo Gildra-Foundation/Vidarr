@@ -25,12 +25,28 @@ import sqlite3,sys
 with sqlite3.connect("/state/jobs.sqlite",timeout=10) as db:
     db.execute("CREATE TABLE IF NOT EXISTS drain(revision TEXT PRIMARY KEY)")
     db.execute("INSERT OR REPLACE INTO drain VALUES (?)",(sys.argv[1],))' "$old"
-    while ! docker exec "$container" python -c '
+    while true; do
+        running=$(docker exec "$container" python -c '
+import sqlite3
+with sqlite3.connect("/state/jobs.sqlite",timeout=10) as db:
+    print(db.execute("SELECT COUNT(*) FROM jobs WHERE state=?",("running",)).fetchone()[0])')
+        if test "$running" = 0; then break; fi
+        sleep 2
+    done
+fi
+start_service() {
+    sudo -n env FOREVER_PYTHON_IMAGE="$image" FOREVER_RELEASE="$runtime/releases/$1" \
+        docker compose --env-file "$root/auth.env" -f "$runtime/compose.yml" up -d --wait --wait-timeout 90
+}
+if ! start_service "$rev"; then
+    if test -n "$old" && test "$old" != "$rev"; then
+        start_service "$old"
+        docker exec "$container" python -c '
 import sqlite3,sys
 with sqlite3.connect("/state/jobs.sqlite",timeout=10) as db:
-    sys.exit(bool(db.execute("SELECT 1 FROM jobs WHERE state=? LIMIT 1",("running",)).fetchone()))'; do sleep 2; done
+    db.execute("DELETE FROM drain WHERE revision=?",(sys.argv[1],))' "$old"
+    fi
+    exit 1
 fi
-sudo -n env FOREVER_PYTHON_IMAGE="$image" FOREVER_RELEASE="$runtime/releases/$rev" \
-    docker compose --env-file "$root/auth.env" -f "$runtime/compose.yml" up -d --wait --wait-timeout 90
 docker exec wowarcana-dev-forever-market-1 python -c \
     'import json,sys,urllib.request; assert json.load(urllib.request.urlopen("http://127.0.0.1:8192/health"))["revision"]==sys.argv[1]' "$rev"

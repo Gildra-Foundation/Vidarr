@@ -51,6 +51,11 @@ class Persistence(unittest.TestCase):
             next_release.initialize()
             self.assertEqual(next_release.take(),following)
             self.assertEqual(next_release.get(first,"alice")["state"],"done")
+            next_release.finish(following,"done")
+            restored=Jobs(path,"old")
+            restored.initialize()
+            third=restored.add("charlie",{})
+            self.assertEqual(restored.take(),third)
 
     def test_prices_expire_relative_to_publication(self):
         self.assertEqual(price_expiry("Thu, 01 Jan 1970 01:00:00 GMT"),7*3600)
