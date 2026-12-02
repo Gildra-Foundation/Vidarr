@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             if self.command=="GET" and path=="/options":
-                result=dict(houses=list(service.market.houses().values()),profiles=service.profiles)
+                result=dict(houses=list(service.market.houses().values()),profiles=service.profiles,latest=service.jobs.latest(owner))
             elif self.command=="POST" and path=="/jobs":
                 size=int(self.headers.get("Content-Length",-1))
                 if not 0<size<=MAX_BODY:

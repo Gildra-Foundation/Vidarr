@@ -100,6 +100,12 @@ class Jobs:
                        (job,owner,time.time(),json.dumps(body,allow_nan=False)))
             return job
 
+    def latest(self,owner):
+        with self.connect() as db:
+            row=db.execute("SELECT id FROM jobs WHERE owner=? AND created>? ORDER BY created DESC LIMIT 1",
+                           (owner,time.time()-7*86400)).fetchone()
+            return row[0] if row else None
+
     def get(self,job,owner):
         with self.connect() as db:
             row = db.execute("SELECT state,result,reason,created FROM jobs WHERE id=? AND owner=?",(job,owner)).fetchone()

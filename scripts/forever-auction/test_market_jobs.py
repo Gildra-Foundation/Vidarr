@@ -14,6 +14,8 @@ class Persistence(unittest.TestCase):
             with self.assertRaises(OverflowError):
                 jobs.add("alice",{})
             second=jobs.add("bob",{})
+            self.assertEqual(jobs.latest("alice"),first)
+            self.assertIsNone(jobs.latest("visitor"))
             self.assertEqual(jobs.get(second,"bob")["ahead"],1)
             self.assertIsNone(jobs.get(first,"bob"))
             jobs.stop(first,"bob")

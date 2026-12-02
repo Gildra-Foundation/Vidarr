@@ -1,0 +1,15 @@
+.body { display:grid; gap:var(--atlas-space-6); min-width:0 }
+.form,.results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--atlas-space-5); align-items:start }
+.form,.result { padding:clamp(1rem,3vw,2rem); border:1px solid var(--atlas-line); border-radius:var(--atlas-radius-panel, 12px); background:var(--atlas-surface) }
+.action { align-self:center }
+.status { display:grid; gap:var(--atlas-space-3); justify-items:start }
+.result { min-width:0; height:100%; overflow-wrap:anywhere }
+.result h3 { margin:0 0 .75rem; font-family:var(--atlas-font-display); color:var(--atlas-text-strong) }
+.result strong { font-size:clamp(1.3rem,3vw,2rem); color:var(--atlas-text-strong); font-variant-numeric:tabular-nums }
+.result p,.note { color:var(--atlas-text-muted) }
+.result ul { padding-inline-start:1.2rem }
+.result summary { cursor:pointer }
+@media(max-width:680px) { .form,.results { grid-template-columns:1fr } }
+.weights { margin-block:1rem; overflow-x:auto }
+.weights summary { cursor:pointer }
+.weights th,.weights td { text-align:start; padding:.35rem .7rem; font-variant-numeric:tabular-nums }
