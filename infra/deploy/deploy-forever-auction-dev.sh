@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Install and test one Forever scorer release on the active WowArcana dev host.
+set -euo pipefail
+
+rev=$(git rev-parse --verify "${1:?expected Git revision}^{commit}")
+bundle=${2:?expected built engine path or - for an inventory-only release}
+database=$(realpath "${3:?expected pinned WoWSims database JSON}")
+eu110=$(realpath "${4:?expected EU house 110 snapshot gzip}")
+eu111=$(realpath "${5:?expected EU house 111 snapshot gzip}")
+image=${FOREVER_TEST_IMAGE:?set FOREVER_TEST_IMAGE to a local Python 3.11+ Docker image}
+root=/opt/wowarcana-dev/forever-auction
+test "$(docker inspect wowarcana-dev-edge-1 --format '{{index .Config.Labels "com.docker.compose.project.working_dir"}}')" = /opt/wowarcana-dev
+curl -fsS -o /dev/null --max-time 10 http://127.0.0.1:3240/
+sudo -n install -d -m 0755 "$root/releases"
+previous=$(sudo -n readlink "$root/current" || :)
+scratch=$(mktemp -d)
+cleanup() { rm -rf -- "$scratch"; }
+trap cleanup EXIT
+git archive "$rev" scripts/forever-auction | tar -xf - -C "$scratch"
+release="$scratch/scripts/forever-auction"
+if test -f "$release/score.rs"; then
+    cp -aT "$bundle" "$release/engine"
+    python3 - "$release" <<'PY'
+import json
+from pathlib import Path
+import sys
+release = Path(sys.argv[1])
+expected = json.loads((release/"coverage.json").read_bytes())["revisions"]["foreverSims"]
+assert (release/"engine/FOREVERSIMS-REVISION").read_text().strip() == expected, "Wrong engine revision"
+PY
+fi
+printf '%s\n' "$rev" > "$release/REVISION"
+run_test() {
+    docker run --rm --network none --read-only --user 65534:65534 --cpus 2 --memory 1g \
+        --cap-drop=ALL --security-opt no-new-privileges --label org.wowarcana.environment=dev \
+        --tmpfs /tmp:rw,size=64m,mode=1777 -e PYTHONDONTWRITEBYTECODE=1 \
+        -v "$release:/release:ro" -v "$database:/db.json:ro" \
+        -v "$eu110:/eu110.json.gz:ro" -v "$eu111:/eu111.json.gz:ro" \
+        -w /release --entrypoint python "$image" "$@"
+}
+run_test -m unittest discover -s . -q
+if test -f "$release/verify_native.py"; then run_test verify_native.py /release/engine; fi
+if test -f "$release/verify_ratings.py"; then
+    run_test verify_ratings.py /release/engine /db.json /eu110.json.gz > "$scratch/ratings"
+    cmp "$release/benchmarks/market-rating-weapons.json" "$scratch/ratings"
+fi
+if test -f "$release/slot_ratings.py"; then
+    run_test slot_ratings.py /release/engine benchmarks/rating-slot-matrix.json.gz --check
+fi
+if test -f "$release/verify_auctions.py"; then
+    run_test verify_auctions.py /release/engine /db.json benchmarks/market-slices.json.gz \
+        benchmarks/market-controls.json.gz --snapshots /eu110.json.gz /eu111.json.gz --check
+fi
+# Publish only the checked directory. Serialize activation and detect concurrent changes.
+sudo -n flock "$root/deploy.lock" bash -eu -o pipefail -c '
+    root=$1; rev=$2; release=$3; expected=$4
+    current=$(readlink "$root/current" || :)
+    test "$current" = "$expected" || test "$current" = "releases/$rev"
+    if test -d "$root/releases/$rev"; then
+        diff -qr "$root/releases/$rev" "$release"
+    else
+        pending=$(mktemp -d "$root/releases/.new-XXXXXXXX")
+        trap '\''rm -rf -- "$pending"'\'' EXIT
+        cp -aT "$release" "$pending"
+        chown -R root:root "$pending"
+        mv -T "$pending" "$root/releases/$rev"
+    fi
+    if test "$current" != "releases/$rev"; then
+        ln -s "releases/$rev" "$root/next-$$"
+        mv -Tf "$root/next-$$" "$root/current"
+    fi
+    test "$(cat "$root/current/REVISION")" = "$rev"
+' _ "$root" "$rev" "$release" "$previous"
+curl -fsS -o /dev/null --max-time 15 -w 'dev.wowarcana.com HTTP %{http_code}\n' https://dev.wowarcana.com/
+printf 'Forever dev release %s\n' "$rev"
