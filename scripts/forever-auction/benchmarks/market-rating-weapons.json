@@ -1,0 +1,68 @@
+[
+  {
+    "lot": 318941146,
+    "copper": 316600,
+    "item": 13052,
+    "name": "Warmonger",
+    "spec": "hunter-marksmanship",
+    "raw": {
+      "0": 3,
+      "17": 30
+    },
+    "expectedSheetChanges": {
+      "meleeHit": 3,
+      "rangedHit": 3,
+      "spellHit": 3
+    },
+    "identicalFights": 128
+  },
+  {
+    "lot": 318941146,
+    "copper": 316600,
+    "item": 13052,
+    "name": "Warmonger",
+    "spec": "paladin-retribution",
+    "raw": {
+      "0": 3,
+      "17": 30
+    },
+    "expectedSheetChanges": {
+      "hit_chance": 0.03,
+      "spell_hit_chance": 0.03
+    },
+    "identicalFights": 128
+  },
+  {
+    "lot": 318953087,
+    "copper": 119000,
+    "item": 13036,
+    "name": "Assassination Blade",
+    "spec": "hunter-marksmanship",
+    "raw": {
+      "0": 3,
+      "18": 14
+    },
+    "expectedSheetChanges": {
+      "meleeCrit": 1,
+      "rangedCrit": 1,
+      "spellCrit": 1
+    },
+    "identicalFights": 128
+  },
+  {
+    "lot": 318953087,
+    "copper": 119000,
+    "item": 13036,
+    "name": "Assassination Blade",
+    "spec": "paladin-retribution",
+    "raw": {
+      "0": 3,
+      "18": 14
+    },
+    "expectedSheetChanges": {
+      "crit_chance": 0.01,
+      "spell_crit_chance": 0.01
+    },
+    "identicalFights": 128
+  }
+]

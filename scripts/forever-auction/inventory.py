@@ -27,6 +27,19 @@ def proto_enum(source, name):
     return result
 
 
+RATING_CONSTANTS = {
+    "StatHitRating": "HitRatingPerHitPercent", "StatCritRating": "CritRatingPerCritPercent",
+    "StatHasteRating": "HasteRatingPerHastePercent", "StatExpertiseRating": "ExpertiseRatingPerExpertisePercent",
+    "StatDefenseRating": "DefenseRatingPerDefenseLevel", "StatBlockRating": "BlockRatingPerBlockPercent",
+    "StatDodgeRating": "DodgeRatingPerDodgePercent", "StatParryRating": "ParryRatingPerParryPercent",
+}
+
+
+def rating_divisors(source):
+    constants = dict(re.findall(r"^const (\w+) = ([0-9.]+)$", source, re.M))
+    return {stat: float(constants[name]) for stat, name in RATING_CONSTANTS.items()}
+
+
 def generate(foreversims, wowsims):
     def data(path):
         return json.loads(blob(foreversims, FOREVERSIMS, path))
@@ -76,6 +89,7 @@ def generate(foreversims, wowsims):
         revisions=dict(foreverSims=FOREVERSIMS, wowSims=WOWSIMS),
         classes=classes, slots=rules["slots"], engineInputStatKeys=sorted(stats),
         marketStatIndices=proto_enum(proto, "Stat"),
+        ratingPerUnit=rating_divisors(blob(wowsims, WOWSIMS, "sim/core/base_stats_auto_gen.go")),
         marketPseudoStatIndices=proto_enum(proto, "PseudoStat"),
     )
 

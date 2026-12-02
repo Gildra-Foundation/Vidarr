@@ -534,6 +534,16 @@
     "StatPhysicalDamage": 37,
     "StatArmorNoMods": 38
   },
+  "ratingPerUnit": {
+    "StatHitRating": 10.0,
+    "StatCritRating": 14.0,
+    "StatHasteRating": 10.0,
+    "StatExpertiseRating": 10.0,
+    "StatDefenseRating": 1.0,
+    "StatBlockRating": 5.0,
+    "StatDodgeRating": 12.0,
+    "StatParryRating": 15.0
+  },
   "marketPseudoStatIndices": {
     "PseudoStatMainHandDps": 0,
     "PseudoStatOffHandDps": 1,

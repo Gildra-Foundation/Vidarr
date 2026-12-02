@@ -2,16 +2,46 @@
 use forever_engine::{config::Config, data, items, paladin, spec_sim};
 use serde::Deserialize;
 use serde_json::{json, Value};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, BufRead};
 use std::{env, fs, path::Path};
 
 #[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
+#[serde(untagged, deny_unknown_fields)]
+enum Probe {
+    Native {
+        slot: String,
+        stat: String,
+        amount: f64,
+    },
+    Joint {
+        slot: String,
+        changes: BTreeMap<String, f64>,
+    },
+}
+
 struct Bonus {
     slot: String,
-    stat: String,
-    amount: f64,
+    changes: BTreeMap<String, f64>,
+}
+
+impl TryFrom<Probe> for Bonus {
+    type Error = String;
+
+    fn try_from(probe: Probe) -> Result<Self, String> {
+        let (slot, changes) = match probe {
+            Probe::Native { slot, stat, amount } => (slot, BTreeMap::from([(stat, amount)])),
+            Probe::Joint { slot, changes } => (slot, changes),
+        };
+        if changes.is_empty()
+            || changes
+                .iter()
+                .any(|(s, v)| s.is_empty() || !v.is_finite() || *v == 0.0)
+        {
+            return Err("Expected named stats with finite nonzero amounts".into());
+        }
+        Ok(Self { slot, changes })
+    }
 }
 
 #[derive(Deserialize)]
@@ -19,7 +49,7 @@ struct Bonus {
 struct Request {
     engine: String,
     profile: Value,
-    bonus: Option<Bonus>,
+    bonus: Option<Probe>,
 }
 
 fn spec_scores(
@@ -57,11 +87,7 @@ fn spec_scores(
     }
     profile["gear"] = gear;
     let delta = match bonus {
-        Some(b) => Some((
-            index.ok_or("Probe slot is empty or absent")?,
-            b.stat.as_str(),
-            b.amount,
-        )),
+        Some(b) => Some((index.ok_or("Probe slot is empty or absent")?, &b.changes)),
         None => None,
     };
     let config = Config::with_gear_bonus(profile, catalog, delta)?;
@@ -115,7 +141,7 @@ fn paladin_scores(
             return Err("Probe slot is empty or absent".into());
         }
     }
-    let delta = bonus.map(|b| (b.slot.as_str(), b.stat.as_str(), b.amount));
+    let delta = bonus.map(|b| (b.slot.as_str(), &b.changes));
     let (effective, gear_summary) = paladin::apply_gear_with_bonus(&original, catalog, delta)?;
     let prep = paladin::Prepared {
         original,
@@ -138,14 +164,10 @@ fn paladin_scores(
 
 fn run(line: &str, catalog: &items::Catalog) -> Result<Value, String> {
     let request: Request = serde_json::from_str(line).map_err(|e| e.to_string())?;
-    if let Some(b) = &request.bonus {
-        if b.stat.is_empty() || !b.amount.is_finite() || b.amount == 0.0 {
-            return Err("Expected a named stat and finite nonzero bonus".into());
-        }
-    }
+    let bonus = request.bonus.map(Bonus::try_from).transpose()?;
     match request.engine.as_str() {
-        "spec" => spec_scores(request.profile, request.bonus.as_ref(), catalog),
-        "paladin" => paladin_scores(request.profile, request.bonus.as_ref(), catalog),
+        "spec" => spec_scores(request.profile, bonus.as_ref(), catalog),
+        "paladin" => paladin_scores(request.profile, bonus.as_ref(), catalog),
         _ => Err("Unknown simulation engine".into()),
     }
 }

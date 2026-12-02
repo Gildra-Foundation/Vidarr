@@ -18,6 +18,7 @@ cargo build --locked --release --target-dir "$target" --manifest-path "$scratch/
 mkdir "$scratch/bundle"
 cp "$target/release/gildra_score" "$scratch/bundle/"
 cp -r "$scratch/web/data" "$scratch/bundle/data"
+python3 "$here/catalog_ratings.py" install "$scratch/bundle/data"
 cp "$scratch/LICENSE" "$scratch/bundle/FOREVERSIMS-LICENSE"
 printf '%s\n' "$revision" > "$scratch/bundle/FOREVERSIMS-REVISION"
 mv -T "$scratch/bundle" "$dest"

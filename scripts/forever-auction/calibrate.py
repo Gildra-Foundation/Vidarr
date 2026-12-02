@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 
 from inventory import OUTPUT
+from market_stats import changes_for
 
 COVERAGE = json.loads(OUTPUT.read_text())
 # Engine slot names differ between the shared and dedicated simulators.
@@ -91,8 +92,7 @@ def measure(scorer, engine, profile, slots, stats, steps, seeds, iterations):
     if any(not math.isfinite(step) or step <= 0 for step in steps):
         raise ValueError("Use positive finite steps")
     for stat in stats:
-        if stat not in COVERAGE["engineInputStatKeys"] or stat == "primary":
-            raise ValueError(f"{stat} is not a named native stat in the inventory")
+        changes_for(stat, steps[0], engine)
     for slot in slots:
         if slot not in SLOTS:
             raise ValueError(f"Unknown gear position {slot}")
@@ -109,7 +109,13 @@ def measure(scorer, engine, profile, slots, stats, steps, seeds, iterations):
                 first = None
                 for slot in slots:
                     name = SLOTS[slot] if engine == "spec" else slot
-                    result = scorer.score(engine, case, dict(slot=name, stat=stat, amount=step))
+                    changes = changes_for(stat, step, engine)
+                    if len(changes) == 1:
+                        key, value = next(iter(changes.items()))
+                        bonus = dict(slot=name, stat=key, amount=value)
+                    else:
+                        bonus = dict(slot=name, changes=changes)
+                    result = scorer.score(engine, case, bonus)
                     scores = result["scores"]
                     if first is None:
                         first = scores
@@ -118,7 +124,8 @@ def measure(scorer, engine, profile, slots, stats, steps, seeds, iterations):
                                and result["stats"][k] != base["stats"].get(k,0)}
                     rows.append(dict(seed=seed,slot=slot,stat=stat,step=step,
                                      **paired(base["scores"],scores,step), sheetDelta=changed,
-                                     unmodeledByEngine=stat in result.get("unmodeledStats", {}),
+                                     nativeChanges=changes,
+                                     unmodeledByEngine=any(k in result.get("unmodeledStats", {}) for k in changes),
                                      matchesFirstSlotPerFight=scores == first))
     return dict(inputs=profile, profileHash=digest(profile), engine=engine,
                 iterationsPerSeed=iterations, referenceSlot=slots[0], controls=controls, weights=rows)
