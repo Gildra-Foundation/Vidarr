@@ -21,9 +21,12 @@ class Variant:
 
 
 class MarketCatalog:
-    def __init__(self, items, suffixes):
+    def __init__(self, items, suffixes, enchants=()):
         self.items = {r["id"]: r for r in items}
         self.suffixes = {r["id"]: r for r in suffixes}
+        self.enchants = {}
+        for record in enchants:
+            self.enchants.setdefault(record["effectId"], []).append(record)
 
     @classmethod
     def load(cls, path):
@@ -31,7 +34,7 @@ class MarketCatalog:
         if hashlib.sha256(data).hexdigest() != CATALOG_SHA256:
             raise ValueError("Unexpected Forever market catalog")
         document = json.loads(data)
-        return cls(document["items"], document["randomSuffixes"])
+        return cls(document["items"], document["randomSuffixes"], document["enchants"])
 
     def resolve(self, payload):
         item = self.items.get(payload["id"])

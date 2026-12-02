@@ -25,7 +25,7 @@ class Picker(unittest.TestCase):
         p["equipment"]["items"] = [{} for _ in range(17)]
         p["equipment"]["items"][10] = {"id":1,"enchant":22}
         self.catalog = MarketCatalog([dict(id=i,name=str(i),type=11,scalingOptions={"0":{}},unique=True)
-                                      for i in (1,2,3)],[])
+                                      for i in (1,2,3)],[],[dict(effectId=22,type=11)])
         self.book = Buyouts([dict(id=i+9,item={"id":i},quantity=1,buyout=c)
                              for i,c in ((2,10000),(3,40000))],self.catalog.resolve)
 
@@ -37,6 +37,14 @@ class Picker(unittest.TestCase):
         self.assertEqual(result["bestDps"]["purchases"],[dict(id=12,name="3",copper=40000,quantity=1)])
         self.assertEqual(result["bestValue"]["purchases"][0]["id"],11)
         self.assertEqual(result["simulationFights"],result["scored"]*2)
+
+    def test_enchant_must_exist_and_fit_the_owned_item(self):
+        self.p["raid"]["parties"][0]["players"][0]["equipment"]["items"][10]["enchant"]=96001
+        with self.assertRaisesRegex(ValueError,"Invalid enchant"):
+            PlayerGear(self.p,self.catalog)
+        self.catalog.enchants[96001]=[dict(type=13,enchantType=1)]
+        with self.assertRaisesRegex(ValueError,"Invalid enchant"):
+            PlayerGear(self.p,self.catalog)
 
     def test_free_gear_and_faction(self):
         result = run(Fights(),self.p,self.catalog,self.book,3,0,[10,11],"full",2)

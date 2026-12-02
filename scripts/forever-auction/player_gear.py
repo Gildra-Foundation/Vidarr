@@ -92,8 +92,24 @@ class PlayerGear:
                                            or x.suffix not in catalog.suffixes))
                     or slot not in self.eligible_slots(item)):
                 raise ValueError(f"Invalid equipped item {x.base} in {SLOTS[slot]}")
+            if x.enchant and not any(self.enchant_fits(effect,item) for effect in catalog.enchants.get(x.enchant,())):
+                raise ValueError(f"Invalid enchant {x.enchant} on {item['name']} in {SLOTS[slot]}")
         if not self.valid(self.original):
             raise ValueError("Baseline violates weapon or unique-equipped restrictions")
+
+    def enchant_fits(self,effect,item):
+        if (item.get("type") not in (effect["type"],*effect.get("extraTypes",()))
+                or effect.get("classAllowlist") and self.rules["id"] not in effect["classAllowlist"]
+                or effect.get("requiredProfession")==RULES["professions"]["Enchanting"]
+                    and effect["requiredProfession"] not in self.professions):
+            return False
+        kind,weapon = effect.get("enchantType",0),item.get("weaponType",0)
+        if ((kind==1 and item.get("handType")!=4) or (kind==4 and weapon!=8)
+                or ((kind==5)!=(weapon==5)) or ((kind==2)!=(weapon==7))):
+            return False
+        if effect["type"]==14 and item.get("rangedWeaponType") not in (1,2,3):
+            return False
+        return True
 
     def eligible_slots(self, item):
         cls = self.rules
