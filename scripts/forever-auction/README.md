@@ -16,3 +16,19 @@ python3 -m unittest discover -s scripts/forever-auction -v
 3. For each class, compare both recommendations against direct simulation of every affordable basket on bounded market sets and held-out seeds. Check receipts, inventory, unique items, two-handed weapons, prices, cost and gains. Reuse an exact result only with a combat equivalence proof. Estimated weights determine when candidates run. Record fights, wall time and time to the first recommendations.
 4. After the cross-class formula is verified, connect real auctions, player profiles, shared budget and both recommendations to the dev website. Verify the complete browser flow, progress, unsupported or expired input, restarts and the final receipts.
 5. Publish each tested increment under the owner's GitHub attribution and deploy its commit to the dev environment. Verify the deployed revision and the applicable behavior. The final gate requires dev browser results for every class and a reproducible accuracy and performance report.
+
+## Paired calibration
+
+Build the native scorer using Cargo and the upstream ForeverSims Git checkout. The build reads the pinned Git object and includes the matching catalog, license and revision.
+
+```sh
+scripts/forever-auction/build-engine.sh "$FOREVERSIMS_CHECKOUT" "$ENGINE_BUNDLE"
+python3 scripts/forever-auction/verify_native.py "$ENGINE_BUNDLE"
+python3 scripts/forever-auction/calibrate.py --bundle "$ENGINE_BUNDLE" \
+  --spec warrior-fury --slots wrist finger1 main_hand --stats agility spellPower \
+  --steps 8 16 --seeds 41103 91103 --iterations 64 --output warrior-fury.json
+```
+
+For a named stat, slot and step, the weight is the mean of the per-fight differences in DPS divided by the step. The reported standard error uses those same paired differences. Each second seed starts a disjoint series. The native bridge adds the permanent bonus to one occurrence of the equipped item before class conversions, buffs and set processing. This preserves item identities, including duplicate rings. The independent ring test replaces an item with a stronger version through the ordinary gear path and compares every fight.
+
+The class-slot pilot in benchmarks/class-slot-pilot.json.gz contains the full measurement records for the two stats, three slots, two step sizes and two seeds above for all 20 base DPS profiles. Per-profile inputs, binary and catalog hashes accompany the measurements. Eleven profiles have unresolved equipped effects. A flat response records the observed profile and step. Rating conversions, weapon properties, other gear profiles and market recommendation accuracy require separate checks.

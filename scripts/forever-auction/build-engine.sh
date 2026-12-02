@@ -1,0 +1,23 @@
+#!/bin/sh
+# Build the native bridge and matching catalog from the same upstream revision.
+set -eu
+checkout=${1:?expected ForeverSims Git checkout}
+dest=${2:?expected new engine bundle directory}
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revisions"]["foreverSims"])' "$here/coverage.json")
+mkdir -p "$(dirname "$dest")"
+scratch=$(mktemp -d "$(dirname "$dest")/.forever-build.XXXXXX")
+trap 'rm -rf "$scratch"' EXIT
+test ! -e "$dest"
+git -C "$checkout" archive -o "$scratch/source.tar" "$revision" engine-rs web/data LICENSE
+tar xf "$scratch/source.tar" -C "$scratch"
+(cd "$scratch" && git apply "$here/gear-bonus.patch")
+cp "$here/score.rs" "$scratch/engine-rs/src/bin/gildra_score.rs"
+target=${CARGO_TARGET_DIR:-"$scratch/target"}
+cargo build --locked --release --target-dir "$target" --manifest-path "$scratch/engine-rs/Cargo.toml" --bin gildra_score
+mkdir "$scratch/bundle"
+cp "$target/release/gildra_score" "$scratch/bundle/"
+cp -r "$scratch/web/data" "$scratch/bundle/data"
+cp "$scratch/LICENSE" "$scratch/bundle/FOREVERSIMS-LICENSE"
+printf '%s\n' "$revision" > "$scratch/bundle/FOREVERSIMS-REVISION"
+mv -T "$scratch/bundle" "$dest"

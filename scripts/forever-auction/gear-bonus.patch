@@ -1,0 +1,78 @@
+diff --git a/engine-rs/src/config.rs b/engine-rs/src/config.rs
+index 519bede..946dc8c 100644
+--- a/engine-rs/src/config.rs
++++ b/engine-rs/src/config.rs
+@@ -285,6 +285,11 @@ fn add(map: &mut StatMap, key: &str, v: f64) {
+
+ impl Config {
+     pub fn new(request: Value, catalog: &Catalog) -> Result<Config, String> {
++        Self::with_gear_bonus(request, catalog, None)
++    }
++
++    /// Add permanent stats to one equipped occurrence before class and raid conversions.
++    pub fn with_gear_bonus(request: Value, catalog: &Catalog, bonus: Option<(usize, &str, f64)>) -> Result<Config, String> {
+         let t = tables();
+         let spec_id = req_str(request.get("spec"), "");
+         let mut spec = t.SPEC_MAP.get(&spec_id).cloned().ok_or("Choose a supported Forever spec.")?;
+@@ -360,7 +365,7 @@ impl Config {
+         if c.buffs.contains("bloodlust") { c.notes.push("Requested Bloodlust scenario: 30% haste from the pull; 40-second duration is provisional pending confirmed Forever spell data.".into()); }
+         c.init_talents()?;
+         c.init_weapons(catalog);
+-        c.init_stats(catalog);
++        c.init_stats(catalog, bonus);
+         c.init_abilities()?;
+         c.init_pets()?;
+         Ok(c)
+@@ -544,7 +549,7 @@ impl Config {
+     }
+
+     // ---- stats -----------------------------------------------------------
+-    fn init_stats(&mut self, catalog: &Catalog) {
++    fn init_stats(&mut self, catalog: &Catalog, bonus: Option<(usize, &str, f64)>) {
+         let t = self.t;
+         let cls = self.spec.class_name.clone();
+         let mut st: StatMap = t.CLASS_BASE[&cls].clone();
+@@ -556,7 +561,13 @@ impl Config {
+         let mut gear_stats = StatMap::new();
+         let gear = self.gear.clone();
+         for (idx, item) in gear.iter().enumerate() {
+-            for (k, v) in permanent_item_stats(item) {
++            let mut stats = permanent_item_stats(item);
++            if let Some((position, stat, amount)) = bonus {
++                if idx == position {
++                    add(&mut stats, stat, amount);
++                }
++            }
++            for (k, v) in stats {
+                 add(&mut gear_stats, &k, v);
+             }
+             for effect in &item.effects {
+diff --git a/engine-rs/src/paladin.rs b/engine-rs/src/paladin.rs
+index 83d3f7a..4491b98 100644
+--- a/engine-rs/src/paladin.rs
++++ b/engine-rs/src/paladin.rs
+@@ -262,6 +262,10 @@ fn set_f(v: &mut Value, key: &str, val: f64) {
+ }
+
+ pub fn apply_gear(profile: &Value, catalog: &Catalog) -> Result<(Value, Value), String> {
++    apply_gear_with_bonus(profile, catalog, None)
++}
++
++pub fn apply_gear_with_bonus(profile: &Value, catalog: &Catalog, bonus: Option<(&str, &str, f64)>) -> Result<(Value, Value), String> {
+     let pt = paladin_tables();
+     let t = tables();
+     let mut effective = profile.clone();
+@@ -290,7 +294,12 @@ pub fn apply_gear(profile: &Value, catalog: &Catalog) -> Result<(Value, Value),
+         }
+         equipped.push(json!({"slot": slot, "id": item_id, "name": item.name, "quality": item.extra.get("quality"), "itemLevel": item.extra.get("itemLevel"), "wowhead": item.extra.get("wowhead"), "set": item.set}));
+         let modeled = pt.item_models.get(&item_id.to_string());
+-        let stats = modeled.map(|m| m.0.clone()).unwrap_or_else(|| item.stat_map());
++        let mut stats = modeled.map(|m| m.0.clone()).unwrap_or_else(|| item.stat_map());
++        if let Some((position, stat, amount)) = bonus {
++            if slot == position {
++                *stats.entry(stat.to_string()).or_insert(0.0) += amount;
++            }
++        }
+         if let Some((_, effects, unresolved)) = modeled {
+             item_effects.extend(effects.clone());
+             unresolved_effects.extend(unresolved.clone());
