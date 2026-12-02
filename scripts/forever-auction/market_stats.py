@@ -17,13 +17,27 @@ RATING_INPUTS = {
 }
 DIRECT_INPUTS = {
     "StatStrength": "strength", "StatAgility": "agility", "StatStamina": "stamina",
-    "StatIntellect": "intellect", "StatSpirit": "spirit", "StatAttackPower": "attackPower",
+    "StatIntellect": "intellect", "StatSpirit": "spirit",
     "StatHealth": "health", "StatMana": "mana", "StatMP5": "mp5", "StatArmor": "armor",
-    "StatBlockValue": "blockValue",
+    "StatBlockValue": "blockValue", "StatRangedAttackPower": "rangedAttackPower",
+    "StatHealingPower": "healingPower",
+    **{f"Stat{school}Damage": f"{school.lower()}Power"
+       for school in ("Arcane", "Fire", "Frost", "Holy", "Nature", "Shadow")},
+    **{f"Stat{school}Resistance": f"{school.lower()}Resistance"
+       for school in ("Arcane", "Fire", "Frost", "Nature", "Shadow")},
 }
 
 
 def changes_for(stat, step, engine):
+    if engine not in ("spec", "paladin"):
+        raise ValueError(f"Unknown combat engine {engine}")
+    if stat == "StatAttackPower":
+        # WoWSims stores melee and ranged power independently. The shared
+        # ForeverSims gear path already adds item attackPower to ranged power.
+        return {"attackPower": step, "rangedAttackPower": -step} if engine == "spec" else {"attackPower": step}
+    if stat == "StatSpellDamage":
+        # Shared healing reads spellPower - spellDamageOnly + healingPower.
+        return {"spellPower": step, "spellDamageOnly": step} if engine == "spec" else {"spellPower": step}
     if stat in RATING_INPUTS:
         points = step / INVENTORY["ratingPerUnit"][stat]
         return {key: points for key in RATING_INPUTS[stat] if engine != "paladin" or key != "rangedCrit"}
@@ -53,4 +67,4 @@ def market_components(raw, engine):
         if amount:
             for field, value in changes_for(names[index], amount, engine).items():
                 result[field] = result.get(field, 0) + value
-    return result
+    return {field: value for field, value in result.items() if value}

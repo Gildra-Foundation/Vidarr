@@ -51,6 +51,10 @@ if test -f "$release/verify_auctions.py"; then
     run_test verify_auctions.py /release/engine /db.json benchmarks/market-slices.json.gz \
         benchmarks/market-controls.json.gz --snapshots /eu110.json.gz /eu111.json.gz --check
 fi
+if test -f "$release/verify_market_power.py"; then
+    run_test verify_market_power.py /release/engine /db.json /eu111.json.gz > "$scratch/power"
+    cmp "$release/benchmarks/market-power.json" "$scratch/power"
+fi
 # Publish only the checked directory. Serialize activation and detect concurrent changes.
 sudo -n flock "$root/deploy.lock" bash -eu -o pipefail -c '
     root=$1; rev=$2; release=$3; expected=$4

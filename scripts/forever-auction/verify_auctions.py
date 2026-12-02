@@ -44,8 +44,12 @@ def verified_base(slot, item, source):
     scaling = source["scalingOptions"]
     if set(scaling) != {"0"} or any(scaling["0"].get(k) for k in ("areaStats", "mobTypeStats", "weaponSkills")):
         return False
+    raw = scaling["0"].get("stats", {})
+    # Freeze this experiment's initial stat scope for replay as market coverage grows.
+    if not raw.keys() <= {"0", "1", "2", "3", "13", "25", "27"}:
+        return False
     try:
-        stats = market_components(scaling["0"].get("stats", {}), "spec")
+        stats = market_components(raw, "spec")
     except ValueError:
         return False
     return bool(stats) and stats == item["stats"]
