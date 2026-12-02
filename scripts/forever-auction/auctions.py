@@ -22,8 +22,14 @@ class Lot:
     quantity: int
 
 
+def base_item(payload):
+    if set(payload) == {"id"}:
+        return payload["id"], "baseBuyout"
+    return None, "nonBasePayload"
+
+
 class Buyouts:
-    def __init__(self, rows):
+    def __init__(self, rows, resolve=base_item):
         self.by_item = defaultdict(list)
         self.counts = Counter()
         seen = set()
@@ -35,8 +41,9 @@ class Buyouts:
             item = row["item"]
             if not positive_int(item.get("id")):
                 raise ValueError("Invalid item ID")
-            if set(item) != {"id"}:
-                self.counts["nonBasePayload"] += 1
+            identity, kind = resolve(item)
+            if identity is None:
+                self.counts[kind] += 1
                 continue
             price = row.get("buyout", 0)
             if type(price) is not int or price < 0 or not positive_int(row["quantity"]):
@@ -44,8 +51,8 @@ class Buyouts:
             if not price:
                 self.counts["bidOnly"] += 1
                 continue
-            self.by_item[item["id"]].append(Lot(lot_id, price, row["quantity"]))
-            self.counts["baseBuyout"] += 1
+            self.by_item[identity].append(Lot(lot_id, price, row["quantity"]))
+            self.counts[kind] += 1
         self.quote = lru_cache(maxsize=2048)(self._quote)
 
     def _quote(self, item, count):

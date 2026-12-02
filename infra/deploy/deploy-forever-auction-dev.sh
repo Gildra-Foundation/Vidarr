@@ -80,6 +80,9 @@ if test -f "$release/reference_calibrate.py"; then
         run_test reference_calibrate.py /release/reference-engine benchmarks/reference-market-stats.json.gz --check
     fi
 fi
+if test -f "$release/verify_variants.py"; then
+    run_test verify_variants.py /release/reference-engine /db.json /eu110.json.gz /eu111.json.gz
+fi
 # Publish only the checked directory. Serialize activation and detect concurrent changes.
 sudo -n flock "$root/deploy.lock" bash -eu -o pipefail -c '
     root=$1; rev=$2; release=$3; expected=$4
