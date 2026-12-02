@@ -1,0 +1,579 @@
+{
+  "revisions": {
+    "foreverSims": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "wowSims": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  "classes": {
+    "Druid": {
+      "races": [
+        "Night Elf",
+        "Tauren",
+        "Skyborne (Alliance)",
+        "Skyborne (Horde)"
+      ],
+      "armor": [
+        "Cloth",
+        "Leather"
+      ],
+      "weapons": [
+        "Dagger",
+        "Mace",
+        "Staff",
+        "Fist Weapon",
+        "Idol",
+        "Off Hand"
+      ],
+      "dualWield": false,
+      "specs": {
+        "druid-balance": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "druid-feral-dps": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "druid-feral-tank": {
+          "role": "tank",
+          "engine": "spec",
+          "variants": []
+        },
+        "druid-restoration": {
+          "role": "healer",
+          "engine": "spec",
+          "variants": []
+        }
+      }
+    },
+    "Hunter": {
+      "races": [
+        "Human",
+        "Dwarf",
+        "Night Elf",
+        "Orc",
+        "Tauren",
+        "Troll",
+        "Skyborne (Alliance)",
+        "Skyborne (Horde)"
+      ],
+      "armor": [
+        "Cloth",
+        "Leather",
+        "Mail"
+      ],
+      "weapons": [
+        "Axe",
+        "Bow",
+        "Crossbow",
+        "Dagger",
+        "Fist Weapon",
+        "Gun",
+        "Polearm",
+        "Staff",
+        "Sword",
+        "Thrown"
+      ],
+      "dualWield": true,
+      "specs": {
+        "hunter-beast-mastery": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "hunter-marksmanship": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "hunter-survival": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": [
+            "weave"
+          ]
+        }
+      }
+    },
+    "Mage": {
+      "races": [
+        "Human",
+        "Gnome",
+        "Orc",
+        "Undead",
+        "Troll",
+        "Skyborne (Alliance)"
+      ],
+      "armor": [
+        "Cloth"
+      ],
+      "weapons": [
+        "Dagger",
+        "Staff",
+        "Sword",
+        "Wand",
+        "Off Hand"
+      ],
+      "dualWield": false,
+      "specs": {
+        "mage-arcane": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "mage-fire": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": [
+            "frostfire"
+          ]
+        },
+        "mage-frost": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        }
+      }
+    },
+    "Paladin": {
+      "races": [
+        "Human",
+        "Dwarf",
+        "Undead"
+      ],
+      "armor": [
+        "Cloth",
+        "Leather",
+        "Mail",
+        "Plate"
+      ],
+      "weapons": [
+        "Axe",
+        "Mace",
+        "Polearm",
+        "Shield",
+        "Sword",
+        "Libram"
+      ],
+      "dualWield": false,
+      "specs": {
+        "paladin-holy": {
+          "role": "healer",
+          "engine": "spec",
+          "variants": []
+        },
+        "paladin-retribution": {
+          "role": "dps",
+          "engine": "paladin",
+          "variants": [
+            "shockadin"
+          ]
+        },
+        "paladin-protection": {
+          "role": "tank",
+          "engine": "paladin",
+          "variants": [
+            "holy-prot",
+            "ret-prot"
+          ]
+        }
+      }
+    },
+    "Priest": {
+      "races": [
+        "Human",
+        "Dwarf",
+        "Night Elf",
+        "Gnome",
+        "Undead",
+        "Troll"
+      ],
+      "armor": [
+        "Cloth"
+      ],
+      "weapons": [
+        "Dagger",
+        "Mace",
+        "Staff",
+        "Wand",
+        "Off Hand"
+      ],
+      "dualWield": false,
+      "specs": {
+        "priest-shadow": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "priest-holy": {
+          "role": "healer",
+          "engine": "spec",
+          "variants": []
+        }
+      }
+    },
+    "Rogue": {
+      "races": [
+        "Human",
+        "Dwarf",
+        "Night Elf",
+        "Gnome",
+        "Orc",
+        "Undead",
+        "Troll",
+        "Skyborne (Alliance)",
+        "Skyborne (Horde)"
+      ],
+      "armor": [
+        "Cloth",
+        "Leather"
+      ],
+      "weapons": [
+        "Bow",
+        "Crossbow",
+        "Dagger",
+        "Fist Weapon",
+        "Gun",
+        "Mace",
+        "Sword",
+        "Thrown"
+      ],
+      "dualWield": true,
+      "specs": {
+        "rogue-assassination": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "rogue-combat": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "rogue-subtlety": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        }
+      }
+    },
+    "Shaman": {
+      "races": [
+        "Dwarf",
+        "Orc",
+        "Tauren",
+        "Troll",
+        "Skyborne (Horde)"
+      ],
+      "armor": [
+        "Cloth",
+        "Leather",
+        "Mail"
+      ],
+      "weapons": [
+        "Axe",
+        "Dagger",
+        "Fist Weapon",
+        "Mace",
+        "Shield",
+        "Staff",
+        "Totem",
+        "Off Hand"
+      ],
+      "dualWield": false,
+      "specs": {
+        "shaman-restoration": {
+          "role": "healer",
+          "engine": "spec",
+          "variants": []
+        },
+        "shaman-elemental": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "shaman-enhancement": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": [
+            "elehance"
+          ]
+        }
+      }
+    },
+    "Warlock": {
+      "races": [
+        "Human",
+        "Gnome",
+        "Orc",
+        "Undead",
+        "Troll"
+      ],
+      "armor": [
+        "Cloth"
+      ],
+      "weapons": [
+        "Dagger",
+        "Staff",
+        "Sword",
+        "Wand",
+        "Off Hand"
+      ],
+      "dualWield": false,
+      "specs": {
+        "warlock-affliction": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "warlock-demonology": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "warlock-destruction": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        }
+      }
+    },
+    "Warrior": {
+      "races": [
+        "Human",
+        "Dwarf",
+        "Night Elf",
+        "Gnome",
+        "Orc",
+        "Undead",
+        "Tauren",
+        "Troll",
+        "Skyborne (Alliance)",
+        "Skyborne (Horde)"
+      ],
+      "armor": [
+        "Cloth",
+        "Leather",
+        "Mail",
+        "Plate"
+      ],
+      "weapons": [
+        "Axe",
+        "Bow",
+        "Crossbow",
+        "Dagger",
+        "Fist Weapon",
+        "Gun",
+        "Mace",
+        "Polearm",
+        "Shield",
+        "Staff",
+        "Sword",
+        "Thrown"
+      ],
+      "dualWield": true,
+      "specs": {
+        "warrior-arms": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "warrior-fury": {
+          "role": "dps",
+          "engine": "spec",
+          "variants": []
+        },
+        "warrior-protection": {
+          "role": "tank",
+          "engine": "spec",
+          "variants": [
+            "fury-prot"
+          ]
+        }
+      }
+    }
+  },
+  "slots": {
+    "Head": [
+      "head"
+    ],
+    "Neck": [
+      "neck"
+    ],
+    "Shoulders": [
+      "shoulders"
+    ],
+    "Back": [
+      "back"
+    ],
+    "Chest": [
+      "chest"
+    ],
+    "Wrist": [
+      "wrist"
+    ],
+    "Hands": [
+      "hands"
+    ],
+    "Waist": [
+      "waist"
+    ],
+    "Legs": [
+      "legs"
+    ],
+    "Feet": [
+      "feet"
+    ],
+    "Finger 1": [
+      "finger1",
+      "finger2"
+    ],
+    "Finger 2": [
+      "finger1",
+      "finger2"
+    ],
+    "Trinket 1": [
+      "trinket1",
+      "trinket2"
+    ],
+    "Trinket 2": [
+      "trinket1",
+      "trinket2"
+    ],
+    "Main Hand": [
+      "main_hand"
+    ],
+    "Off Hand": [
+      "off_hand"
+    ],
+    "Ranged / Relic": [
+      "ranged",
+      "relic"
+    ]
+  },
+  "engineInputStatKeys": [
+    "agility",
+    "arcanePower",
+    "arcaneResistance",
+    "armor",
+    "attackPower",
+    "block",
+    "blockValue",
+    "defense",
+    "dodge",
+    "firePower",
+    "fireResistance",
+    "frostPower",
+    "frostResistance",
+    "healingPower",
+    "health",
+    "holyPower",
+    "intellect",
+    "mana",
+    "meleeCrit",
+    "meleeHit",
+    "mp5",
+    "naturePower",
+    "natureResistance",
+    "parry",
+    "primary",
+    "rangedAttackPower",
+    "rangedCrit",
+    "rangedDamage",
+    "rangedHit",
+    "shadowPower",
+    "shadowResistance",
+    "spellCrit",
+    "spellDamageOnly",
+    "spellHit",
+    "spellPower",
+    "spirit",
+    "stamina",
+    "strength",
+    "threatReduction"
+  ],
+  "marketStatIndices": {
+    "StatStrength": 0,
+    "StatAgility": 1,
+    "StatStamina": 2,
+    "StatIntellect": 3,
+    "StatHealingPower": 4,
+    "StatSpellDamage": 5,
+    "StatArcaneDamage": 6,
+    "StatFireDamage": 7,
+    "StatFrostDamage": 8,
+    "StatHolyDamage": 9,
+    "StatNatureDamage": 10,
+    "StatShadowDamage": 11,
+    "StatSpellPiercing": 12,
+    "StatSpirit": 13,
+    "StatAttackPower": 14,
+    "StatRangedAttackPower": 15,
+    "StatFeralAttackPower": 16,
+    "StatHitRating": 17,
+    "StatCritRating": 18,
+    "StatHasteRating": 19,
+    "StatArmorPenetration": 20,
+    "StatExpertiseRating": 21,
+    "StatDefenseRating": 22,
+    "StatBlockRating": 23,
+    "StatBlockValue": 24,
+    "StatDodgeRating": 25,
+    "StatParryRating": 26,
+    "StatArmor": 27,
+    "StatBonusArmor": 28,
+    "StatHealth": 29,
+    "StatMana": 30,
+    "StatMP5": 31,
+    "StatArcaneResistance": 32,
+    "StatFireResistance": 33,
+    "StatFrostResistance": 34,
+    "StatNatureResistance": 35,
+    "StatShadowResistance": 36,
+    "StatPhysicalDamage": 37,
+    "StatArmorNoMods": 38
+  },
+  "marketPseudoStatIndices": {
+    "PseudoStatMainHandDps": 0,
+    "PseudoStatOffHandDps": 1,
+    "PseudoStatRangedDps": 2,
+    "PseudoStatBlockValueMultiplier": 3,
+    "PseudoStatDodgePercent": 4,
+    "PseudoStatParryPercent": 5,
+    "PseudoStatSchoolHitPercentArcane": 6,
+    "PseudoStatSchoolHitPercentFire": 7,
+    "PseudoStatSchoolHitPercentFrost": 8,
+    "PseudoStatSchoolHitPercentHoly": 9,
+    "PseudoStatSchoolHitPercentNature": 10,
+    "PseudoStatSchoolHitPercentShadow": 11,
+    "PseudoStatMeleeHitPercent": 12,
+    "PseudoStatSpellHitPercent": 13,
+    "PseudoStatMeleeCritPercent": 14,
+    "PseudoStatSpellCritPercent": 15,
+    "PseudoStatBlockPercent": 16,
+    "PseudoStatMeleeSpeedMultiplier": 17,
+    "PseudoStatRangedSpeedMultiplier": 18,
+    "PseudoStatCastSpeedMultiplier": 19,
+    "PseudoStatMeleeHastePercent": 20,
+    "PseudoStatRangedHastePercent": 21,
+    "PseudoStatSpellHastePercent": 22,
+    "PseudoStatBlockValuePerStrength": 23,
+    "PseudoStatRangedHitPercent": 24,
+    "PseudoStatRangedCritPercent": 25,
+    "PseudoStatReducedCritTakenPercent": 26,
+    "PseudoStatExpertisePercent": 27,
+    "PseudoStatOffHandHitPercent": 28,
+    "PseudoStatOffHandCritPercent": 29,
+    "PseudoStatMainHandHitRating": 30,
+    "PseudoStatMainHandCritRating": 31,
+    "PseudoStatOffHandHitRating": 32,
+    "PseudoStatOffHandCritRating": 33,
+    "PseudoStatRangedHitRating": 34,
+    "PseudoStatRangedCritRating": 35,
+    "PseudoStatRangedCritSuppressionPercent": 36,
+    "PseudoStatFeralCombatSkill": 37,
+    "PseudoStatMainHandWeaponSkill": 38,
+    "PseudoStatOffHandWeaponSkill": 39
+  }
+}
