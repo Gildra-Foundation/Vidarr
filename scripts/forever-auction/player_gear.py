@@ -161,6 +161,8 @@ class PlayerGear:
         return True
 
     def receipt(self, gear, market, budget):
+        if hasattr(market,"improvements"):
+            return market.improvements.payment(self,gear,market,budget)
         missing = Counter(x for x in gear if x.base) - self.owned
         total,ids = 0,[]
         for x,n in missing.items():

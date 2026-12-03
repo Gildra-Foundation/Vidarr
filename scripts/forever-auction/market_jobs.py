@@ -1,6 +1,8 @@
 """Durable private jobs and one interruptible combat worker on the dev site."""
 from contextlib import contextmanager
 import gzip
+import hashlib
+import struct
 import json
 import os
 from pathlib import Path
@@ -11,11 +13,14 @@ import subprocess
 import sys
 import time
 
-from auctions import Buyouts, COPPER_PER_GOLD
+from auctions import COPPER_PER_GOLD
+from combat_batches import CombatPool
+from encounters import settings
+from improvements import market_book
 from live_market import LiveMarket, price_expiry
 from market_search import import_request, permitted_market, run
 from player_gear import PlayerGear
-from reference_calibrate import CONTROLS, Reference
+from reference_calibrate import CONTROLS
 from variants import MarketCatalog
 
 HERE = Path(__file__).resolve().parent
@@ -39,6 +44,10 @@ def validate(body,catalog,houses):
         raise ValueError("Select an auction house")
     if type(budget) is not int or not 0<=budget<=10_000_000 or mode not in ("quick","full"):
         raise ValueError("Select a search mode and a whole-gold budget from 0 to 10,000,000")
+    primary,comparisons = settings(body)
+    enhanced = body.get("enhanced",False)
+    if type(enhanced) is not bool or (enhanced and mode!="full"):
+        raise ValueError("Permanent enhancements require full search")
     slots = body.get("slots")
     if slots is not None and (not isinstance(slots,list) or not slots or
           any(type(x) is not int or not 0<=x<17 for x in slots) or len(set(slots))!=len(slots)):
@@ -63,7 +72,8 @@ def validate(body,catalog,houses):
         permitted_market(player.faction,houses[house]["faction"])
     except (IndexError,KeyError,AttributeError,TypeError) as e:
         raise ValueError("Incomplete WoWSims player, equipment or encounter") from e
-    return dict(house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req)
+    return dict(house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
+                enhanced=enhanced,primary=primary,comparisons=comparisons)
 
 
 class Jobs:
@@ -90,16 +100,66 @@ class Jobs:
                        state TEXT NOT NULL, input TEXT, result TEXT NOT NULL, reason TEXT)""")
             db.execute("""CREATE TABLE IF NOT EXISTS weights(owner TEXT NOT NULL, digest TEXT NOT NULL, created REAL NOT NULL,
                        result TEXT NOT NULL, PRIMARY KEY(owner,digest))""")
+            db.execute("""CREATE TABLE IF NOT EXISTS fights(owner TEXT NOT NULL, digest TEXT NOT NULL, created REAL NOT NULL,
+                       samples BLOB NOT NULL, PRIMARY KEY(owner,digest))""")
+            db.execute("CREATE INDEX IF NOT EXISTS fights_age ON fights(created)")
+            db.execute("CREATE TABLE IF NOT EXISTS snapshots(digest TEXT PRIMARY KEY,expiry REAL,data BLOB)")
+            db.execute("CREATE TABLE IF NOT EXISTS resume(job TEXT PRIMARY KEY,input TEXT,digest TEXT,expiry REAL,revision TEXT)")
             db.execute("UPDATE jobs SET state='interrupted',input=NULL,reason='Worker restarted' WHERE state='running'")
+
+    def pin(self,job,snapshot,expiry,revision):
+        encoded = gzip.compress(json.dumps(snapshot,separators=(",",":")).encode(),compresslevel=1,mtime=0)
+        digest = hashlib.sha256(encoded).hexdigest()
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("INSERT OR IGNORE INTO snapshots VALUES(?,?,?)",(digest,expiry,encoded))
+            db.execute("""INSERT OR REPLACE INTO resume SELECT id,input,?,?,? FROM jobs
+                       WHERE id=? AND state='running'""",(digest,expiry,revision,job))
+
+    def resume(self,owner,job):
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("""SELECT r.input,r.digest,r.expiry,r.revision,j.result FROM jobs j
+                JOIN resume r ON j.id=r.job WHERE j.owner=? AND j.id=? AND j.state IN ('interrupted','cancelled')
+                AND r.expiry>? AND r.revision=?""",(owner,job,time.time(),self.revision)).fetchone()
+            if not row:
+                raise ValueError("Search unavailable or prices expired")
+            self.check_queue(db,owner)
+            new = secrets.token_hex(16)
+            db.execute("INSERT INTO jobs VALUES (?,?,?,'queued',?,?,NULL)",
+                       (new,owner,time.time(),row["input"],row["result"]))
+            db.execute("UPDATE resume SET job=? WHERE job=?",(new,job))
+            return new
+
+    def pinned(self,job):
+        with self.connect() as db:
+            row = db.execute("""SELECT s.data,r.expiry,r.revision FROM resume r JOIN snapshots s ON s.digest=r.digest
+                             WHERE r.job=?""",(job,)).fetchone()
+        if row:
+            if row["expiry"]<=time.time() or row["revision"]!=self.revision:
+                raise TimeoutError("Search version changed or auction prices expired")
+            return json.loads(gzip.decompress(row["data"]))
+
+    def check_queue(self,db,owner):
+        if db.execute("SELECT id FROM jobs WHERE owner=? AND state IN ('queued','running')",(owner,)).fetchone():
+            raise OverflowError("You already have an active search")
+        if db.execute("SELECT COUNT(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]>=12:
+            raise OverflowError("Search queue is full")
+
+    def cleanup(self):
+        with self.connect() as db:
+            now = time.time()
+            db.execute("DELETE FROM resume WHERE expiry<=? OR revision!=?",(now,self.revision))
+            db.execute("DELETE FROM snapshots WHERE expiry<=? OR digest NOT IN (SELECT digest FROM resume)",(now,))
+            db.execute("DELETE FROM fights WHERE created<?",(now-86400,))
+            db.execute("DELETE FROM weights WHERE created<?",(now-7*86400,))
+            db.execute("DELETE FROM jobs WHERE created<? AND state NOT IN ('running','queued')",(now-7*86400,))
 
     def add(self,owner,body):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             db.execute("DELETE FROM jobs WHERE created<? AND state NOT IN ('running','queued')",(time.time()-7*86400,))
-            if db.execute("SELECT id FROM jobs WHERE owner=? AND state IN ('queued','running')",(owner,)).fetchone():
-                raise OverflowError("You already have an active search")
-            if db.execute("SELECT COUNT(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]>=12:
-                raise OverflowError("Search queue is full")
+            self.check_queue(db,owner)
             job = secrets.token_hex(16)
             db.execute("INSERT INTO jobs VALUES (?,?,?,'queued',?,'{}',NULL)",
                        (job,owner,time.time(),json.dumps(body,allow_nan=False)))
@@ -117,7 +177,9 @@ class Jobs:
             if row:
                 ahead = db.execute("SELECT COUNT(*) FROM jobs WHERE created<? AND state IN ('queued','running')",
                                    (row["created"],)).fetchone()[0] if row["state"]=="queued" else 0
-                return dict(id=job,state=row["state"],reason=row["reason"],ahead=ahead,**json.loads(row["result"]))
+                can_resume = row["state"] in ("cancelled","interrupted") and bool(db.execute(
+                    "SELECT 1 FROM resume WHERE job=? AND expiry>? AND revision=?",(job,time.time(),self.revision)).fetchone())
+                return dict(id=job,canResume=can_resume,state=row["state"],reason=row["reason"],ahead=ahead,**json.loads(row["result"]))
 
     def stop(self,job,owner):
         with self.connect() as db:
@@ -127,6 +189,9 @@ class Jobs:
     def finish(self,job,state,reason=None):
         with self.connect() as db:
             db.execute("UPDATE jobs SET state=?,input=NULL,reason=? WHERE id=? AND state='running'",(state,reason,job))
+
+            if state in ("done","error"):
+                db.execute("DELETE FROM resume WHERE job=?",(job,))
 
     def checkpoint(self,job,result):
         with self.connect() as db:
@@ -162,33 +227,62 @@ class WeightCache:
                        time.time(),json.dumps(rows,allow_nan=False)))
 
 
+    def get_fights(self,keys):
+        if not keys:
+            return {}
+        with self.jobs.connect() as db:
+            marks = ",".join("?" for _ in keys)
+            rows = db.execute(f"""SELECT digest,samples FROM fights WHERE owner=? AND created>?
+                               AND digest IN ({marks})""",(self.owner,time.time()-86400,*(self.release+k for k in keys)))
+            return {k[len(self.release):]:list(struct.unpack("<%dd"%(len(data)//8),data)) for k,data in rows}
+
+    def put_fights(self,samples):
+        with self.jobs.connect() as db:
+            now = time.time()
+            db.executemany("INSERT OR REPLACE INTO fights VALUES (?,?,?,?)",
+                [(self.owner,self.release+k,now,struct.pack("<%dd"%len(v),*v)) for k,v in samples.items()])
+            db.execute("""DELETE FROM fights WHERE rowid IN
+                (SELECT rowid FROM fights ORDER BY created DESC,rowid DESC LIMIT -1 OFFSET 8192)""")
+
 def work(job):
     state = Path(os.environ["FOREVER_STATE"])
-    jobs = Jobs(state)
+    revision = (HERE/"REVISION").read_text().strip()
+    jobs = Jobs(state,revision)
     with jobs.connect() as db:
-        row=db.execute("SELECT input,owner FROM jobs WHERE id=? AND state='running'",(job,)).fetchone()
+        row=db.execute("SELECT input,owner,result FROM jobs WHERE id=? AND state='running'",(job,)).fetchone()
     if not row:
         return
     try:
-        body = json.loads(row[0])
-        jobs.checkpoint(job,dict(stage="market"))
-        market = LiveMarket(state)
+        body = json.loads(row["input"])
+        previous = json.loads(row["result"])
         house = body["house"]
-        faction = market.houses()[house]["faction"]
-        snap = market.snapshot(house)
+        enhanced = body.get("enhanced",False)
+        snap = jobs.pinned(job)
+        if not snap:
+            if previous.get("marketUpdated"):
+                raise TimeoutError("Original auction snapshot expired")
+            jobs.checkpoint(job,dict(stage="market"))
+            market = LiveMarket(state)
+            faction = market.houses()[house]["faction"]
+            snap = market.snapshot(house,enhanced)
+            snap["faction"] = faction
+            jobs.pin(job,snap,expiry(snap),revision)
+        faction = snap["faction"]
+        expires = expiry(snap)
         catalog = MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
-        book = Buyouts(snap["auctions"],catalog.resolve)
+        book = market_book(snap,catalog,enhanced)
         meta = dict(house=house,region=snap["region"],ruleset=snap["ruleset"],marketUpdated=snap["updated"],
-                    totalListings=len(snap["auctions"]),revision=(HERE/"REVISION").read_text().strip())
+                    commodityUpdated=snap.get("commodityUpdated"),enhanced=enhanced,expiresAt=expires,
+                    totalListings=len(snap["auctions"]),revision=revision)
         del snap
-        expires = price_expiry(meta["marketUpdated"])
         def publish(result):
             jobs.checkpoint(job,{**result,**meta})
             if time.time()>=expires:
                 raise TimeoutError("Auction prices expired")
-        with Reference(HERE/"reference-engine/score") as engine:
+        with CombatPool(HERE/"reference-engine/score") as engine:
             run(engine,body["profile"],catalog,book,faction,body["budget"],body["slots"],body["mode"],publish=publish,
-                weight_cache=WeightCache(jobs,row["owner"],meta["revision"]))
+                weight_cache=WeightCache(jobs,row["owner"],revision),primary=body.get("primary"),
+                comparisons=body.get("comparisons",[]),resume=previous if "earlyCursor" in previous else None)
         jobs.finish(job,"done")
     except InterruptedError:
         pass
@@ -198,8 +292,16 @@ def work(job):
         jobs.finish(job,"error",str(e)[:360])
 
 
+def expiry(snap):
+    return min(price_expiry(snap[k]) for k in ("updated","commodityUpdated") if k in snap)
+
+
 def supervise(jobs):
+    cleanup_at = 0
     while True:
+        if time.monotonic()>=cleanup_at:
+            jobs.cleanup()
+            cleanup_at = time.monotonic()+300
         job = jobs.take()
         if not job:
             time.sleep(.5)

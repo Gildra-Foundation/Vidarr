@@ -45,8 +45,11 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_json(413,dict(error="Maximum JSON size is 256 KiB"))
                     return
                 body=json.loads(self.rfile.read(size))
-                params=validate(body,service.catalog,service.market.houses())
-                job=service.jobs.add(owner,params)
+                if isinstance(body,dict) and set(body)=={"resume"} and isinstance(body["resume"],str):
+                    job=service.jobs.resume(owner,body["resume"])
+                else:
+                    params=validate(body,service.catalog,service.market.houses())
+                    job=service.jobs.add(owner,params)
                 self.send_json(202,service.jobs.get(job,owner))
                 return
             elif self.command in ("GET","DELETE") and re.fullmatch("/jobs/[0-9a-f]{32}",path):

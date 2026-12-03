@@ -1,9 +1,11 @@
 """Simulate affordable Forever auction gear on an imported WoWSims character."""
 import argparse
 from copy import deepcopy
+from functools import lru_cache
 import gzip
 import hashlib
-from itertools import product
+from combat_batches import Battles, CombatPool, WINDOW, batch, survivors
+from encounters import apply
 import json
 import math
 from pathlib import Path
@@ -12,7 +14,7 @@ import time
 
 from auctions import Buyouts, COPPER_PER_GOLD
 from player_gear import EMPTY, PlayerGear, SLOTS, Worn
-from reference_calibrate import FIELDS, Reference, perturb
+from reference_calibrate import FIELDS, perturb
 from inventory import WOWSIMS
 from variants import MarketCatalog
 
@@ -58,6 +60,8 @@ def domains(player, book, slots, budget, allowed=None):
                 result[slot].add(own)
     if 14 in result and any(catalog.items.get(w.base,{}).get("handType")==4 for w in result[14]):
         result.setdefault(15,{player.original[15]}).add(EMPTY)
+    if hasattr(book,"improvements"):
+        book.improvements.expand(player,result,budget)
     return {s:sorted(ids) for s,ids in sorted(result.items())}
 
 
@@ -88,9 +92,11 @@ def slopes(scorer, request, progress=None, fields=FIELDS, add=perturb):
     for seed in WEIGHT_SEEDS:
         probe = dict(request,simOptions=dict(request["simOptions"],iterations=WEIGHT_ITERATIONS,randomSeed=str(seed)))
         base = scorer.score(probe)
-        for _,index in fields:
-            for step in WEIGHT_STEPS:
-                trial = scorer.score(add(probe,index,step))
+        probes = [(index,step) for _,index in fields for step in WEIGHT_STEPS]
+        for start in range(0,len(probes),WINDOW):
+            group = probes[start:start+WINDOW]
+            trials = batch(scorer,[add(probe,index,step) for index,step in group])
+            for (index,step),trial in zip(group,trials,strict=True):
                 paired = [(b-a)/step for a,b in zip(base,trial,strict=True)]
                 key = index,step
                 samples.setdefault(key,[]).extend(paired)
@@ -126,11 +132,20 @@ def shortlists(player,book,options,weights,budget,weapon_weights):
         if w.variant not in stats_cache:
             stats_cache[w.variant] = sum(weights.get(i,0)*v for i,v in catalog.raw_stats(w.variant).items())
         raw = stats_cache[w.variant]
+        if w.enchant and hasattr(book,"improvements"):
+            effect = next(e for e in catalog.enchants[w.enchant] if player.enchant_fits(e,catalog.items[w.base]))
+            raw += sum(weights.get(i,0)*v for i,v in enumerate(effect.get("stats",[])))
         if slot in weapon_weights:
             raw += weapon_weights[slot]*weapon_dps(catalog.items[w.base])
         return raw
+    @lru_cache(maxsize=None)
     def price(w):
-        return 0 if not w.base or w in player.owned else book.quote(w.variant,1)[0]
+        if not w.base or w in player.owned:
+            return 0
+        if hasattr(book,"improvements"):
+            receipt = book.improvements.payment(player,[w],book,budget)
+            return receipt[0] if receipt else budget+1
+        return book.quote(w.variant,1)[0]
     def effect(w):
         it = catalog.items.get(w.base,{})
         return bool(it.get("itemEffects") or it.get("setId") or it.get("procRate"))
@@ -186,13 +201,15 @@ def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None):
 
 
 def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick",iterations=750,
-        limit=72,seed=3241701,allowed=None,publish=None,check_cancel=None,weight_cache=None):
+        limit=72,seed=3241701,allowed=None,publish=None,check_cancel=None,weight_cache=None,
+        primary=None,comparisons=(),resume=None):
     if mode not in ("quick","full") or type(budget) is not int or budget<0:
         raise ValueError("Invalid search mode or copper budget")
     if type(iterations) is not int or iterations<2 or type(limit) is not int or limit<1:
         raise ValueError("Invalid simulation settings")
     start = time.monotonic()
     request = import_request(document)
+    request["encounter"] = apply(request["encounter"],primary)
     request["simOptions"] = dict(iterations=iterations,randomSeed=str(seed),useLabeledRands=True)
     player = PlayerGear(request,catalog)
     permitted_market(player.faction,house_faction)
@@ -202,11 +219,11 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     implicit_offhand = 15 not in slots
     options = domains(player,book,slots,budget,allowed)
     domain_size = math.prod(len(v) for v in options.values())
-    counts = dict(scored=0,unaffordable=0,incompatible=0)
+    counts = dict(scored=0,unaffordable=0,incompatible=0,cut32=0,cut100=0,batches=0,cacheHits=0,simulationFights=0)
     status = dict(mode=mode,engine="WoWSims Forever",slots=list(options),marketCounts=dict(book.counts),
                   candidatesPerSlot={SLOTS[s]:len(v) for s,v in options.items()},
                   domainSize=str(domain_size),iterations=iterations,seed=seed,budgetCopper=budget,
-                  bestDps=None,bestValue=None,visited=0)
+                  bestDps=None,bestValue=None,visited=0,primary=primary,comparisonCount=len(comparisons))
     last_write = 0
     def event(stage,force=False):
         nonlocal last_write
@@ -216,11 +233,12 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         last_write = now
         if check_cancel:
             check_cancel()
-        status.update(stage=stage,elapsedSeconds=time.monotonic()-start,**counts)
-        if publish:
+        status.update(stage=stage,elapsedSeconds=(resume or {}).get("elapsedSeconds",0)+time.monotonic()-start,**counts)
+        if publish and (not resume or stage in ("simulate","compare","done")):
             publish(status)
     event("profile")
-    baseline = player.fight(scorer,player.original)
+    battles = Battles(scorer,player,weight_cache,counts)
+    baseline = battles.measure([player.original],iterations)[0]
     base_dps = statistics.mean(baseline)
     status["baselineDps"] = base_dps
     status["bestDps"] = dict(changes=[],lots=[],purchases=[],copper=0,dps=base_dps,gain=0,gainPerGold=None,gainStandardError=0)
@@ -265,62 +283,169 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         status["weaponWeights"] = hand_rows
         status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(WEAPON_FIELDS)*len(WEIGHT_STEPS))
     early = quick_baskets(player,book,options,weights,budget,limit,weapon_weights)
+    if hasattr(book,"improvements"):
+        own = {s:[w for w in items if w.base==player.original[s].base and w.suffix==player.original[s].suffix]
+               for s,items in options.items()}
+        upgrades = quick_baskets(player,book,own,weights,budget,limit,weapon_weights)
+        from itertools import zip_longest
+        early = list(dict.fromkeys(g for pair in zip_longest(early,upgrades) for g in pair if g is not None))
     status["previewCount"] = len(early)
-    event("simulate")
-    best_dps = best_value = None
-    def evaluate(g):
-        nonlocal best_dps,best_value
-        status["visited"] += 1
-        if ((implicit_offhand and g[15] != player.original[15]
-             and catalog.items.get(g[14].base,{}).get("handType") != 4) or not player.valid(g)):
-            counts["incompatible"] += 1
-            return
-        receipt = player.receipt(g,book,budget)
-        if receipt is None:
-            counts["unaffordable"] += 1
-            return
+    def restore(row):
+        items = list(player.original)
+        for change in row["changes"]:
+            items[SLOTS.index(change["slot"])] = Worn.from_item(change["item"])
+        return tuple(items)
+
+    def consider(g,receipt,samples):
         cost,ids = receipt
-        samples = baseline if g==player.original else player.fight(scorer,g)
         dps = statistics.mean(samples)
         gain = dps-base_dps
         value = gain*COPPER_PER_GOLD/cost if cost>0 and gain>0 else None
-        dk = -dps,cost,g
-        vk = (-value,-dps,cost,g) if value is not None else None
         counts["scored"] += 1
-        if (best_dps is not None and dk>=best_dps) and (vk is None or (best_value is not None and vk>=best_value)):
+        current = status["bestDps"]
+        efficient = status["bestValue"]
+        wins = (-dps,cost,g)<(-current["dps"],current["copper"],restore(current))
+        saves = value is not None and (not efficient or
+            (-value,-dps,cost,g)<(-efficient["gainPerGold"],-efficient["dps"],efficient["copper"],restore(efficient)))
+        if not wins and not saves:
             return
         changes = [dict(slot=SLOTS[i],item=w.proto(),name=catalog.name(w.variant) if w.base else None)
                    for i,w in enumerate(g) if w!=player.original[i]]
         paired = [b-a for a,b in zip(baseline,samples,strict=True)]
-        purchased = []
-        for worn in sorted(set(g)):
-            if worn.base and g.count(worn)>player.owned[worn]:
-                wanted = set(ids)
-                purchased.extend(dict(id=lot.id,name=catalog.name(worn.variant),copper=lot.copper,quantity=lot.quantity)
-                                 for lot in book.by_item[worn.variant] if lot.id in wanted)
+        wanted = set(ids)
+        purchased = [dict(id=lot.id,name=catalog.name(v),copper=lot.copper,quantity=lot.quantity)
+                     for v in sorted({x.variant for x in g if x.base})
+                     for lot in book.by_item.get(v,()) if lot.id in wanted]
+        if hasattr(book,"improvements"):
+            purchased.extend(book.improvements.payment(player,g,book,budget,details=True))
+            for change in changes:
+                w = Worn.from_item(change["item"])
+                if w.enchant:
+                    change["enchantName"] = next(e["name"] for e in catalog.enchants[w.enchant]
+                                                 if player.enchant_fits(e,catalog.items[w.base]))
         row = dict(changes=changes,lots=ids,purchases=purchased,copper=cost,dps=dps,gain=gain,gainPerGold=value,
                    gainStandardError=statistics.stdev(paired)/math.sqrt(iterations))
-        if best_dps is None or dk<best_dps:
-            best_dps,status["bestDps"] = dk,row
-        if vk is not None and (best_value is None or vk<best_value):
-            best_value,status["bestValue"] = vk,row
-        event("simulate",force=True)
-    for g in early:
-        evaluate(g)
-        event("simulate")
+        if wins:
+            status["bestDps"] = row
+        if saves:
+            status["bestValue"] = row
+
+    def measure(rows,n):
+        out = []
+        status.update(roundIterations=n,roundTotal=len(rows),roundDone=0)
+        for offset in range(0,len(rows),WINDOW):
+            if mode=="quick":
+                event("simulate")
+            out.extend(battles.measure([g for g,_ in rows[offset:offset+WINDOW]],n))
+            status["roundDone"] = len(out)
+        return out
+
+    def evaluate(gears):
+        candidates = []
+        for g in gears:
+            if ((implicit_offhand and g[15] != player.original[15]
+                 and catalog.items.get(g[14].base,{}).get("handType") != 4) or not player.valid(g)):
+                counts["incompatible"] += 1
+                continue
+            receipt = player.receipt(g,book,budget)
+            if receipt is None:
+                counts["unaffordable"] += 1
+            elif g!=player.original:
+                candidates.append((g,receipt))
+        if mode=="quick" and iterations>100:
+            for n in (32,100):
+                if len(candidates)<2:
+                    break
+                samples = measure(candidates,n)
+                kept = survivors(candidates,samples,baseline)
+                status["pendingCut"+str(n)] = len(candidates)-len(kept)
+                candidates = kept
+        status["roundIterations"] = iterations
+        if candidates:
+            scores = measure(candidates,iterations)
+            for (g,receipt),samples in zip(candidates,scores,strict=True):
+                consider(g,receipt,samples)
+        if player.original in gears:
+            counts["scored"] += 1
+        for n in ("32","100"):
+            counts["cut"+n] += status.pop("pendingCut"+n,0)
+        status["visited"] += len(gears)
+
+    # Only complete windows advance the durable cursor. If killed mid-batch,
+    # restart that window using the saved samples, never provisional leaders.
+    if resume:
+        if resume["domainSize"]!=status["domainSize"] or resume["weightProfile"]!=digest:
+            raise ValueError("Search inputs changed since pause")
+        for k in ("visited","bestDps","bestValue","earlyCursor","cursor","weightFights","weaponWeightFights"):
+            if k in resume:
+                status[k] = resume[k]
+        for k in counts:
+            counts[k] += resume.get(k,0)
+    status.setdefault("cursor","0")
+    status.setdefault("earlyCursor",0)
+    event("simulate",True)
+    while status["earlyCursor"]<len(early):
+        start_at = status["earlyCursor"]
+        size = len(early) if mode=="quick" else (3 if start_at==0 else WINDOW)
+        window = early[start_at:start_at+size]
+        evaluate(window)
+        status["earlyCursor"] += len(window)
+        event("simulate",True)
     if mode=="full":
         seen = set(early)
-        for picks in product(*options.values()):
-            g = list(player.original)
-            for s,w in zip(options,picks,strict=True):
-                g[s] = w
-            gear = tuple(g)
-            if gear not in seen:
-                evaluate(gear)
-                event("simulate")
-    status["domainExhausted"] = status["visited"]==domain_size
-    status["simulationFights"] = counts["scored"]*iterations
-    event("done")
+        # A prefix can only need more physical copies as slots are filled.
+        # Leave every unassigned slot empty and credit the entire owned stock.
+        spans = []
+        span = domain_size
+        fixed = list(player.original)
+        for slot,items in options.items():
+            fixed[slot] = EMPTY
+            span //= len(items)
+            spans.append((slot,items,span))
+        cursor = int(status["cursor"])
+        while cursor<domain_size:
+            window = []
+            stop = min(cursor+256,domain_size)
+            while cursor<stop and len(window)<WINDOW:
+                gear = fixed.copy()
+                for slot,items,span in spans:
+                    gear[slot] = items[(cursor//span)%len(items)]
+                    if span>1 and cursor%span==0:
+                        if not player.valid(gear):
+                            reason = "incompatible"
+                        elif player.receipt(gear,book,budget) is None:
+                            reason = "unaffordable"
+                        else:
+                            continue
+                        # All preview rows have a valid, affordable receipt, so
+                        # none can be inside a rejected block.
+                        cursor += span
+                        counts[reason] += span
+                        status["visited"] += span
+                        break
+                else:
+                    cursor += 1
+                    g = tuple(gear)
+                    if g not in seen:
+                        window.append(g)
+            evaluate(window)
+            status["cursor"] = str(cursor)
+            event("simulate")
+    status["domainExhausted"] = status["visited"]==domain_size and not (counts["cut32"] or counts["cut100"])
+    status["comparisons"] = []
+    for preset in comparisons:
+        event("compare",True)
+        encounter = apply(document["encounter"],preset)
+        labels = [k for k in ("bestDps","bestValue") if status[k]]
+        gears = [player.original]+[restore(status[k]) for k in labels]
+        scores = battles.measure(gears,iterations,encounter)
+        base = statistics.mean(scores[0])
+        row = dict(**preset,baselineDps=base)
+        for label,values in zip(labels,scores[1:],strict=True):
+            damage = statistics.mean(values)
+            row[label] = dict(dps=damage,gain=damage-base)
+        status["comparisons"].append(row)
+    event("done",True)
     return status
 
 
@@ -337,7 +462,7 @@ def main():
     with gzip.open(args.snapshot) as f:
         snapshot = json.load(f)
     book=Buyouts(snapshot["auctions"],catalog.resolve)
-    with Reference(args.bundle/"score") as engine:
+    with CombatPool(args.bundle/"score") as engine:
         result=run(engine,json.loads(args.profile.read_bytes()),catalog,book,args.house_faction,
                    args.budget_gold*COPPER_PER_GOLD,[SLOTS.index(s) for s in args.slots] if args.slots else None,args.mode)
     print(json.dumps(dict(result,marketUpdated=snapshot["updated"]),allow_nan=False))

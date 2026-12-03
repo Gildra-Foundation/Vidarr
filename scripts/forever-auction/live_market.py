@@ -56,20 +56,27 @@ class LiveMarket:
                 self.directory_expires = time.time()+900
             return self.directory
 
-    def snapshot(self,house):
+    def snapshot(self,house,enhanced=False):
         if house not in self.houses():
             raise ValueError("Unknown EU Normal auction house")
-        path = self.state/f"eu-normal-{house}.json.gz"
+        suffix = "-enhanced" if enhanced else ""
+        path = self.state/f"eu-normal-{house}{suffix}.json.gz"
         if path.is_file() and time.time()-path.stat().st_mtime<180:
             with gzip.open(path) as f:
                 saved = json.load(f)
-            if price_expiry(saved["updated"])>time.time():
+            if min(price_expiry(saved[k]) for k in ("updated","commodityUpdated") if k in saved)>time.time():
                 return saved
         doc,headers = self.get(str(house))
         updated = headers.get("Last-Modified")
         if doc.get("id")!=house or not updated or price_expiry(updated)<=time.time():
             raise ValueError("Blizzard has no recent price snapshot for this house")
         snapshot = dict(updated=updated,house=house,region=REGION,ruleset=RULESET,auctions=doc["auctions"])
+        if enhanced:
+            products,metadata = self.get(f"{house}/commodities")
+            stamp = metadata.get("Last-Modified")
+            if not stamp or price_expiry(stamp)<=time.time():
+                raise ValueError("No recent prices for permanent enhancements")
+            snapshot.update(commodities=products["auctions"],commodityUpdated=stamp)
         with tempfile.NamedTemporaryFile(dir=self.state,delete=False) as tmp:
             try:
                 with gzip.GzipFile(fileobj=tmp,mode="wb",compresslevel=1) as out:
