@@ -93,6 +93,25 @@ Quick mode measures market-stat slopes on this player, then screens up to 72 aff
 
 The site calculates all 39 raw-stat weights for the imported player even if a particular market lacks that stat. It uses two independent 48-fight ranges, each at +4 and +14 units. Each marginal estimate is the mean of the per-fight DPS differences divided by the perturbation. The result retains both seed ranges and their paired standard errors. Ranking averages the two step estimates. A repeat search can reuse this calibration only for the same private browser owner, complete combat profile, measurement settings and deployed worker release. Changing auction or budget can reuse it. Recommendations always use the requested equipment in the combat engine.
 
+### Stat caps and changing marginal returns
+
+The search measures up to three interacting stats at the corners of the range of ordinary equipment changes. It also measures individual responses for up to six changing stats. Ratings for hit, expertise, crit, haste and armor penetration take priority even when their initial weight is zero. Bounds include losing stats from an equipped item. Independent slot extremes give an outer range. A particular extreme may require more gold than the selected budget.
+
+Each curve starts at the original character, with half and full changes in either available direction. Two matched 32-fight streams measure the differences at each point. A flat interval requires identical results in every paired fight. A zero mean with nonzero dispersion is recorded as noise. The worker refines possible breakpoints and can confirm one noisy rating plateau with longer 160-fight streams. Those replace the pilot values for that axis. The cap on this additional calibration is 4,608 fights. Private reuse requires identical profile, release, axes, ranges and sampling contract.
+
+For each applied curve, subtract the one-axis contribution of the corner surface at the unchanged character and add the piecewise gain at the **total** stat change. This retains interactions between axes. Ordinary stats keep the previous estimate if measurements do not distinguish curvature from noise. The result includes the observed offsets, DPS gains, paired errors, segment classifications and sampled breakpoints. WoWSims supplies fight samples only. These observations cannot establish a universal hard cap.
+
+The quick preview retains uncertain threshold crossings for simulation, widens estimates for paired error, and reserves some of its 72 places for affordable replacements near observed breakpoints before slot ranking. The preview has finite capacity. It cannot guarantee that every crossing will be tested. Full mode uses this ordering and still visits the remaining domain. Special effects, enchantments and hand changes cannot be eliminated by the plain-stat screen.
+
+Run the following from `scripts/forever-auction` with the pinned engine and database. The mutation runner works on temporary copies and checks a targeted set of faults. The market fixture holds four previously unused buyouts per profile on each of two auction dates, 2 and 3 December 2026. The nine combinations per profile include keeping either or both slots empty. The independent oracle equips all nine and reconstructs the receipts. Repricing the same equipment on another date reuses the same combat draws.
+
+```sh
+python3 -m unittest discover -q
+python3 mutate_stat_curves.py
+python3 verify_stat_curves.py "$REFERENCE_BUNDLE/score"
+python3 verify_curve_markets.py "$WOWSIMS_CHECKOUT/assets/database/db.json" "$REFERENCE_BUNDLE/score"
+```
+
 ### Combat, prices and recovery
 
 Two persistent WoWSims processes receive alternating entries of each batch. The private sample cache holds at most 8,192 entries for up to a day. It keys results by release, browser owner, profile, equipment, encounter, iterations and seed. Only ordinary passive ring permutations share a combat key. Both assignments keep their own receipts. Repricing always uses the selected auction snapshot.

@@ -1,7 +1,7 @@
 """Profile-specific stat ranges and estimates for the Forever auction preview."""
 from collections import Counter
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cached_property, lru_cache
 import hashlib
 from itertools import product
 import json
@@ -10,6 +10,7 @@ import statistics
 
 from combat_batches import batch
 from reference_calibrate import FIELDS, perturb
+from stat_curves import MAX_AXES, RATINGS
 
 CORNER_SEED = 5691873
 CORNER_FIGHTS = 96
@@ -28,7 +29,7 @@ def plain(catalog, worn):
         set(catalog.suffixes.get(worn.suffix,{}))-{"id","name","stats"})
 
 
-def ranges(player, options, weights):
+def all_ranges(player, options, weights):
     """Outer box for total stat changes. Never enumerate the Cartesian gear space."""
     lower,upper = Counter(),Counter()
     for slot,items in options.items():
@@ -49,15 +50,50 @@ def ranges(player, options, weights):
         upper.update({i:v-base.get(i,0) for i,v in hi.items()})
     impact = lambda i: abs(weights[i])*(upper[i]-lower[i])
     axes = sorted((i for i in weights if lower[i]<upper[i]),key=lambda i:(-impact(i),i))
-    if not axes or not impact(axes[0]):
-        return ()
-    return tuple((i,lower[i],upper[i]) for i in axes[:3])
+    return tuple((i,lower[i],upper[i]) for i in axes)
+
+
+def ranges(player,options,weights):
+    return designs(all_ranges(player,options,weights),weights)[0]
+
+
+def designs(spans,weights):
+    # A capped rating can have zero local slope and still matter on removal.
+    active = [a for a in spans if weights[a[0]] or a[0] in RATINGS]
+    if not active:
+        return (),()
+    corners = spans[:3]
+    priority = [a for i in RATINGS for a in spans if a[0]==i]
+    curves = tuple(dict.fromkeys([*priority,*active]))[:MAX_AXES]
+    return corners,curves
 
 
 @dataclass(frozen=True)
 class Corners:
     axes: tuple
     means: tuple
+    curves: tuple = ()
+
+    def with_curves(self,curves):
+        return Corners(self.axes,self.means,tuple(c for c in curves if c.material()))
+
+    @cached_property
+    def indices(self):
+        return tuple(dict.fromkeys([i for i,_,_ in self.axes]+[c.stat for c in self.curves]))
+
+    def risky(self,delta):
+        return any(c.risky(delta.get(c.stat,0)) for c in self.curves)
+
+    def uncertainty(self,delta):
+        # Keep genuine threshold crossings for combat. Else widen both objectives
+        # by the sum of the paired error margins, without assuming independence.
+        radius = 0
+        for c in self.curves:
+            x = delta.get(c.stat,0)
+            if c.risky(x) and (c.stat in RATINGS or c.boundaries() or "falling" in c.segments):
+                return math.inf
+            radius += c.radius(x)
+        return radius
 
     def adjusted(self, weights):
         # Least-squares slopes on the balanced factorial design. Each coefficient
@@ -69,7 +105,7 @@ class Corners:
                                      if not k & stride)/(hi-lo)
         return out
 
-    def interpolate(self, delta):
+    def _surface(self, delta):
         """Use the same probes to detect disagreements caused by interactions."""
         values = self.means
         for i,lo,hi in reversed(self.axes):
@@ -79,6 +115,26 @@ class Corners:
             fraction = (x-lo)/(hi-lo)
             values = tuple(a+(b-a)*fraction for a,b in zip(values[::2],values[1::2],strict=True))
         return values[0]
+
+    @cached_property
+    def _local_slopes(self):
+        # Subtract the one-axis response at the unchanged loadout, not the
+        # average over the other corners. This preserves only joint effects.
+        return {i:(self._surface({i:hi})-self._surface({i:lo}))/(hi-lo)
+                for i,lo,hi in self.axes}
+
+    def interpolate(self,delta):
+        joint = self._surface(delta)
+        if joint is None:
+            return None
+        for c in self.curves:
+            x = delta.get(c.stat,0)
+            if x:
+                gain = c.at(x)
+                if gain is None:
+                    return None
+                joint += gain-self._local_slopes.get(c.stat,0)*x
+        return joint
 
 
 def calibrate(scorer, request, axes, profile, cache, progress):
@@ -115,7 +171,7 @@ def interactions(player, model, fitted):
     @lru_cache(maxsize=None)
     def values(worn):
         stats = player.catalog.raw_stats(worn.variant) if worn.base else {}
-        return {i:stats.get(i,0) for i,_,_ in model.axes}
+        return {i:stats.get(i,0) for i in model.indices}
 
     def correction(changes):
         delta = Counter()
@@ -130,16 +186,51 @@ def interactions(player, model, fitted):
     return correction
 
 
-def screen(player, book, budget, candidates, weights, model, baseline, limit):
+def boundary_swaps(player,book,budget,domain,model,limit):
+    """Find affordable single swaps around a knee before slot ranking can hide them."""
+    knees = [(c.stat,x) for c in model.curves for x in c.boundaries()]
+    if not knees or limit<4:
+        return []
+    nearest = {}
+    for slot,items in domain.items():
+        if slot>=14:
+            continue
+        old = player.original[slot]
+        start = player.catalog.raw_stats(old.variant) if old.base else {}
+        for item in items:
+            if item==old or not item.base or not plain(player.catalog,item):
+                continue
+            stats = player.catalog.raw_stats(item.variant)
+            for i,knee in knees:
+                delta = stats.get(i,0)-start.get(i,0)
+                if not delta:
+                    continue
+                key = i,knee,delta>=knee
+                distance = abs(delta-knee)
+                if key in nearest and distance>nearest[key][0]:
+                    continue
+                gear = player.original[:slot]+(item,)+player.original[slot+1:]
+                if not player.valid(gear):
+                    continue
+                receipt = player.receipt(gear,book,budget)
+                if receipt is not None:
+                    choice = distance,receipt[0],gear
+                    nearest[key] = min(nearest.get(key,choice),choice)
+    # One representative per side across all slots. Keep room for both leaders.
+    ordered = (nearest[i,x,side][2] for i,x in knees for side in (False,True) if (i,x,side) in nearest)
+    return list(dict.fromkeys(ordered))[:max(1,limit//6)]
+
+
+def screen(player, book, budget, candidates, weights, model, baseline, limit, reserved=()):
     """Keep uncertain buys and both objectives. These estimates are not DPS proofs."""
     adjusted = model.adjusted(weights)
-    selected = {i for i,_,_ in model.axes}
+    selected = set(model.indices)
     origin = model.interpolate({})
     margin = abs(baseline)*MARGIN
     bounds = {}
-    protected = []
+    protected = list(reserved)
     for gear in candidates:
-        if gear == player.original:
+        if gear == player.original or gear in reserved:
             continue
         delta = Counter()
         for slot,(old,new) in enumerate(zip(player.original,gear,strict=True)):
@@ -154,7 +245,8 @@ def screen(player, book, budget, candidates, weights, model, baseline, limit):
                 delta.update(player.catalog.raw_stats(new.variant))
         else:
             joint = model.interpolate(delta)
-            if joint is None or any(v and (i not in weights or weights[i]<0 or adjusted[i]<0)
+            error = model.uncertainty(delta)
+            if joint is None or not math.isfinite(error) or any(v and (i not in weights or weights[i]<0 or adjusted[i]<0)
                                     for i,v in delta.items()):
                 protected.append(gear)
                 continue
@@ -162,7 +254,7 @@ def screen(player, book, budget, candidates, weights, model, baseline, limit):
             fitted = sum(adjusted[i]*v for i,v in delta.items() if v)
             mixed = joint-origin+sum(weights[i]*v for i,v in delta.items() if v and i not in selected)
             price = player.receipt(gear,book,budget)[0]
-            bounds[gear] = (min(raw,fitted,mixed)-margin,max(raw,fitted,mixed)+margin,price)
+            bounds[gear] = (min(raw,fitted,mixed)-margin-error,max(raw,fitted,mixed)+margin+error,price)
     best = max([0]+[lo for lo,_,_ in bounds.values()])
     value = max([0]+[lo/cost for lo,_,cost in bounds.values() if cost])
     viable = {gear for gear,(_,hi,cost) in bounds.items()
@@ -175,5 +267,5 @@ def screen(player, book, budget, candidates, weights, model, baseline, limit):
         if paid:
             leaders.append(min(paid,key=lambda g:(-bounds[g][1]/bounds[g][2],bounds[g][2],g)))
     keep = viable.union(protected)
-    ordered = dict.fromkeys([player.original,*leaders,*(g for g in candidates if g in keep)])
+    ordered = dict.fromkeys([player.original,*leaders,*reserved,*(g for g in candidates if g in keep)])
     return list(ordered)[:limit],len(bounds)-len(viable)

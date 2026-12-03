@@ -73,6 +73,10 @@ try {
   assert.equal(j.weightProfile,stopped.weightProfile);
   assert(j.weaponWeightsReused && j.weaponWeightFights===0 && j.weaponWeights.length===6);
   assert.equal(stopped.weaponWeightFights,672);
+  assert(stopped.curveFights>0 && stopped.statCurves.length>0);
+  assert.equal(j.curveProfile,stopped.curveProfile);
+  assert.deepEqual(j.statCurves,stopped.statCurves);
+  assert(j.curvesReused && j.curveFights===0);
   assert.equal(stopped.cornerFights,768);
   assert.equal(stopped.cornerWeights.length,3);
   assert.equal(j.cornerProfile,stopped.cornerProfile);

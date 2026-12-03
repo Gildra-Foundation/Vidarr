@@ -8,6 +8,7 @@ import hashlib
 from combat_batches import Battles, CombatPool, WINDOW, batch, survivors
 from encounters import apply
 import stat_corners
+import stat_curves
 import json
 import math
 from pathlib import Path
@@ -292,9 +293,10 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             weapon_weights[slot] = statistics.mean(row["dpsPerUnit"] for row in hand_rows if row["stat"]==hand)
         status["weaponWeights"] = hand_rows
         status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(WEAPON_FIELDS)*len(WEIGHT_STEPS))
-    axes = stat_corners.ranges(player,options,weights)
+    spans = stat_corners.all_ranges(player,options,weights)
+    axes,curve_axes = stat_corners.designs(spans,weights)
     model = None
-    status.update(cornerFights=0,cornerProfile=None,previewScreened=0)
+    status.update(cornerFights=0,cornerProfile=None,curveProfile=None,curveFights=0,previewScreened=0)
     if axes:
         def corner_progress(done,total):
             completed = 0 if status["weightsReused"] else len(FIELDS)*len(WEIGHT_STEPS)*len(WEIGHT_SEEDS)
@@ -302,6 +304,14 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             event("weights")
         model,key,reused = stat_corners.calibrate(
             scorer,player.request,axes,digest,weight_cache,corner_progress)
+        def curve_progress(done,total):
+            corner_progress(len(model.means)+done,len(model.means)+total)
+        curves,curve_key,curve_reused,cost = stat_curves.calibrate(
+            scorer,player.request,curve_axes,digest,weight_cache,curve_progress)
+        model = model.with_curves(curves)
+        status.update(curveProfile=curve_key,curvesReused=curve_reused,curveFights=cost,
+                      statCurves=[dict(c.record(),stat=stat_corners.NAMES[c.stat],applied=c.material(),
+                                       observedBreakpoints=c.boundaries()) for c in curves])
         fitted = model.adjusted(weights)
         status.update(cornerProfile=key,cornersReused=reused,
                       cornerFights=0 if reused else len(model.means)*stat_corners.CORNER_FIGHTS,
@@ -313,6 +323,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             return quick_baskets(player,book,domain,coefficients,budget,limit,weapon_weights,calibration)
         if model is None:
             return propose(weights)
+        reserved = ()
         if math.prod(map(len,domain.values()))<=limit:
             # On small searches, score every legal combination before any slot shortlist.
             pool = []
@@ -327,10 +338,11 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 if player.valid(gear) and player.receipt(gear,book,budget) is not None:
                     pool.append(gear)
         else:
+            reserved = stat_corners.boundary_swaps(player,book,budget,domain,model,limit)
             # Keep both beams. A local slope can miss a strong purchase after other swaps.
             pool = list(dict.fromkeys(g for pair in zip_longest(propose(fitted,model),propose(weights))
                                       for g in pair if g is not None))
-        selected,screened = stat_corners.screen(player,book,budget,pool,weights,model,base_dps,limit)
+        selected,screened = stat_corners.screen(player,book,budget,pool,weights,model,base_dps,limit,reserved)
         status["previewScreened"] += screened
         return selected
 
@@ -426,9 +438,10 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     # restart that window using the saved samples, never provisional leaders.
     if resume:
         if (resume["domainSize"]!=status["domainSize"] or resume["weightProfile"]!=digest
-                or resume.get("cornerProfile")!=status["cornerProfile"]):
+                or resume.get("cornerProfile")!=status["cornerProfile"]
+                or resume.get("curveProfile")!=status["curveProfile"]):
             raise ValueError("Search inputs changed since pause")
-        for k in ("visited","bestDps","bestValue","earlyCursor","cursor","weightFights","weaponWeightFights","cornerFights"):
+        for k in ("visited","bestDps","bestValue","earlyCursor","cursor","weightFights","weaponWeightFights","cornerFights","curveFights"):
             if k in resume:
                 status[k] = resume[k]
         for k in counts:
