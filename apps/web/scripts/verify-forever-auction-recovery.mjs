@@ -73,6 +73,11 @@ try {
   assert.equal(j.weightProfile,stopped.weightProfile);
   assert(j.weaponWeightsReused && j.weaponWeightFights===0 && j.weaponWeights.length===6);
   assert.equal(stopped.weaponWeightFights,672);
+  assert.equal(stopped.cornerFights,768);
+  assert.equal(stopped.cornerWeights.length,3);
+  assert.equal(j.cornerProfile,stopped.cornerProfile);
+  assert.deepEqual(j.cornerWeights,stopped.cornerWeights);
+  assert(j.cornersReused && j.cornerFights===0);
   assert.equal(j.visited,72); assert.equal(j.scored+j.cut32+j.cut100,j.visited); assert.equal(j.slots.length,17);
   await page.locator("#auction-results").getByText("Быстрый подбор завершён.").waitFor();
   const report={quick:j,resumed:continuation.id,stop:{scored:stopped.scored,bestDps:stopped.bestDps,bestValue:stopped.bestValue,state:stopped.state},

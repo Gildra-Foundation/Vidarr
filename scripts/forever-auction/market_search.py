@@ -2,10 +2,12 @@
 import argparse
 from copy import deepcopy
 from functools import lru_cache
+from itertools import product, zip_longest
 import gzip
 import hashlib
 from combat_batches import Battles, CombatPool, WINDOW, batch, survivors
 from encounters import apply
+import stat_corners
 import json
 import math
 from pathlib import Path
@@ -122,10 +124,11 @@ def weapon_dps(item):
     return scaling.get("unroundedDps",0)
 
 
-def shortlists(player,book,options,weights,budget,weapon_weights):
+def shortlists(player,book,options,weights,budget,weapon_weights,correction=None):
     """Seed each slot with high estimated gains, efficient buys, weapons and effects."""
     catalog = player.catalog
     stats_cache = {}
+    @lru_cache(maxsize=None)
     def score(slot,w):
         if not w.base:
             return 0
@@ -152,8 +155,12 @@ def shortlists(player,book,options,weights,budget,weapon_weights):
     ranking = {}
     for slot,items in options.items():
         old = player.original[slot]
-        ranked = sorted(items,key=lambda w:(-score(slot,w),price(w),w))
-        ranked_value = sorted(items,key=lambda w:(-(score(slot,w)-score(slot,old))/max(price(w),1),price(w),w))
+        @lru_cache(maxsize=None)
+        def gain(w):
+            value = score(slot,w)-score(slot,old)
+            return value+correction(((slot,w),)) if correction else value
+        ranked = sorted(items,key=lambda w:(-gain(w),price(w),w))
+        ranked_value = sorted(items,key=lambda w:(-gain(w)/max(price(w),1),price(w),w))
         special = sorted((w for w in items if effect(w)),key=lambda w:(
             -catalog.items[w.base]["scalingOptions"]["0"].get("ilvl",0),price(w),w))
         weapons = sorted((w for w in items if w.base and slot in (14,15,16)),
@@ -162,9 +169,10 @@ def shortlists(player,book,options,weights,budget,weapon_weights):
     return ranking,score
 
 
-def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None):
+def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None,model=None):
     """Bound the preview, while keeping representatives for both price objectives."""
-    choices,score = shortlists(player,book,options,weights,budget,weapon_weights or {})
+    correction = stat_corners.interactions(player,model,weights) if model else None
+    choices,score = shortlists(player,book,options,weights,budget,weapon_weights or {},correction)
     original = player.original
     single = []
     beam = [original]
@@ -183,6 +191,8 @@ def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None):
                 if receipt is None:
                     continue
                 estimate = sum(score(i,b)-score(i,a) for i,(a,b) in enumerate(zip(original,g,strict=True)) if a!=b)
+                if correction:
+                    estimate += correction((i,w) for i,w in enumerate(g) if w!=original[i])
                 expanded[g] = (estimate,receipt[0])
                 if gear==original and x!=original[slot]:
                     single.append(g)
@@ -282,12 +292,53 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             weapon_weights[slot] = statistics.mean(row["dpsPerUnit"] for row in hand_rows if row["stat"]==hand)
         status["weaponWeights"] = hand_rows
         status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(WEAPON_FIELDS)*len(WEIGHT_STEPS))
-    early = quick_baskets(player,book,options,weights,budget,limit,weapon_weights)
+    axes = stat_corners.ranges(player,options,weights)
+    model = None
+    status.update(cornerFights=0,cornerProfile=None,previewScreened=0)
+    if axes:
+        def corner_progress(done,total):
+            completed = 0 if status["weightsReused"] else len(FIELDS)*len(WEIGHT_STEPS)*len(WEIGHT_SEEDS)
+            status.update(weightsDone=completed+done,weightsTotal=completed+total)
+            event("weights")
+        model,key,reused = stat_corners.calibrate(
+            scorer,player.request,axes,digest,weight_cache,corner_progress)
+        fitted = model.adjusted(weights)
+        status.update(cornerProfile=key,cornersReused=reused,
+                      cornerFights=0 if reused else len(model.means)*stat_corners.CORNER_FIGHTS,
+                      cornerWeights=[dict(stat=stat_corners.NAMES[i],low=lo,high=hi,dpsPerUnit=fitted[i])
+                                     for i,lo,hi in axes])
+
+    def preview(domain):
+        def propose(coefficients, calibration=None):
+            return quick_baskets(player,book,domain,coefficients,budget,limit,weapon_weights,calibration)
+        if model is None:
+            return propose(weights)
+        if math.prod(map(len,domain.values()))<=limit:
+            # On small searches, score every legal combination before any slot shortlist.
+            pool = []
+            for items in product(*domain.values()):
+                gear = list(player.original)
+                for slot,item in zip(domain,items,strict=True):
+                    gear[slot] = item
+                gear = tuple(gear)
+                if (implicit_offhand and gear[15]!=player.original[15] and
+                        catalog.items.get(gear[14].base,{}).get("handType")!=4):
+                    continue
+                if player.valid(gear) and player.receipt(gear,book,budget) is not None:
+                    pool.append(gear)
+        else:
+            # Keep both beams. A local slope can miss a strong purchase after other swaps.
+            pool = list(dict.fromkeys(g for pair in zip_longest(propose(fitted,model),propose(weights))
+                                      for g in pair if g is not None))
+        selected,screened = stat_corners.screen(player,book,budget,pool,weights,model,base_dps,limit)
+        status["previewScreened"] += screened
+        return selected
+
+    early = preview(options)
     if hasattr(book,"improvements"):
         own = {s:[w for w in items if w.base==player.original[s].base and w.suffix==player.original[s].suffix]
                for s,items in options.items()}
-        upgrades = quick_baskets(player,book,own,weights,budget,limit,weapon_weights)
-        from itertools import zip_longest
+        upgrades = preview(own)
         early = list(dict.fromkeys(g for pair in zip_longest(early,upgrades) for g in pair if g is not None))
     status["previewCount"] = len(early)
     def restore(row):
@@ -374,9 +425,10 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     # Only complete windows advance the durable cursor. If killed mid-batch,
     # restart that window using the saved samples, never provisional leaders.
     if resume:
-        if resume["domainSize"]!=status["domainSize"] or resume["weightProfile"]!=digest:
+        if (resume["domainSize"]!=status["domainSize"] or resume["weightProfile"]!=digest
+                or resume.get("cornerProfile")!=status["cornerProfile"]):
             raise ValueError("Search inputs changed since pause")
-        for k in ("visited","bestDps","bestValue","earlyCursor","cursor","weightFights","weaponWeightFights"):
+        for k in ("visited","bestDps","bestValue","earlyCursor","cursor","weightFights","weaponWeightFights","cornerFights"):
             if k in resume:
                 status[k] = resume[k]
         for k in counts:
