@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
-import { AtlasField, AtlasInput, AtlasSelect } from "@gildra/atlas-ui/AtlasField";
+import { AtlasCheckbox, AtlasField, AtlasInput, AtlasSelect } from "@gildra/atlas-ui/AtlasField";
 import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
 import { AtlasSection } from "@gildra/atlas-ui/AtlasSection";
 import { AuctionProgress } from "@/components/wow/audit/AuctionProgress";
@@ -40,11 +40,25 @@ function statName(field:string,ru:boolean) {
 const slots = ["Head","Neck","Shoulder","Back","Chest","Wrist","Hands","Waist","Legs","Feet","Finger1","Finger2","Trinket1","Trinket2","MainHand","OffHand","Ranged"];
 const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
 type Options = { houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
+const encounters = {
+  "single-target": { en:"Single target", ru:"Одна цель", seconds:120, targets:1 },
+  aoe: { en:"Multiple targets", ru:"Несколько целей", seconds:60, targets:5 },
+  execute: { en:"Execute phase", ru:"Фаза добивания", seconds:90, targets:1 },
+};
+type Scenario = keyof typeof encounters;
+type Encounter = {scenario:Scenario; fightLengthSeconds:number; targets:number};
+const scenarios = Object.keys(encounters) as Scenario[];
+const preset = (scenario:Scenario):Encounter=>({scenario,fightLengthSeconds:encounters[scenario].seconds,targets:encounters[scenario].targets});
+type Damage = {dps:number;gain:number};
+type Comparison = Encounter & {baselineDps:number;bestDps:Damage;bestValue?:Damage};
 type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardError:number; copper:number;
-  purchases:{name:string;id:number;quantity:number;copper:number}[]; changes:{slot:string;name:string|null}[] };
+  purchases:{name:string;id:number;quantity:number;copper:number}[]; changes:{slot:string;name:string|null;enchantName?:string}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type Job = { id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
+  primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
+  roundIterations?:number; roundTotal?:number; roundDone?:number; cut32?:number; cut100?:number;
+  simulationFights?:number; cacheHits?:number; enhanced?:boolean; commodityUpdated?:string;
   weights?:Weight[]; weaponWeights?:Weight[]; weightsDone?:number; weightsTotal?:number; marketCounts?:Record<string,number>; house?:number; budgetCopper?:number };
 const active = (j: Job|null) => j?.state === "running" || j?.state === "queued";
 
@@ -66,10 +80,10 @@ function Recommendation({ row, value, lang, finished }: { row?:Winner|null; valu
       ru?"Ожидаем проверенную сборку.":"Waiting for a verified loadout."}</p> : <>
       <strong>{value ? fmt(row.gainPerGold ?? 0,4)+(ru?" DPS/зол.":" DPS/gold") : fmt(row.dps)+" DPS"}</strong>
       <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={ru?"Стандартная ошибка прироста DPS":"Standard error of the DPS gain"}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
-      {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{ru?slotRu[slots.indexOf(c.slot)]??c.slot:c.slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2")} — {c.name??(ru?"снять":"unequip")}</li>)}</ul> :
+      {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{ru?slotRu[slots.indexOf(c.slot)]??c.slot:c.slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2")} — {c.name??(ru?"снять":"unequip")}{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}</li>)}</ul> :
         <p>{ru?"Текущая экипировка":"Currently equipped gear"}</p>}
       {!!row.purchases.length && <details><summary>{ru?"Лоты для покупки":"Buyout listings"}</summary><ul>{row.purchases.map(p=>
-        <li key={p.id}>{p.name} ×{p.quantity} · {gold(p.copper)} · #{p.id}</li>)}</ul></details>}
+        <li key={p.id}>{p.name} ×{p.quantity} · {gold(p.copper)}</li>)}</ul></details>}
     </>}
   </article>;
 }
@@ -77,6 +91,13 @@ function Recommendation({ row, value, lang, finished }: { row?:Winner|null; valu
 export function ForeverPicker({lang}:{lang:Lang}) {
   const ru=lang==="ru";
   const t=(en:string,ruText:string)=>ru?ruText:en;
+  const encounterName=(e:Encounter)=>encounters[e.scenario][ru?"ru":"en"]+" · "+e.fightLengthSeconds+t(" s"," с")+
+    (e.scenario==="aoe"?" × "+e.targets:"");
+  const [scenario,setScenario]=useState<Scenario|"profile">("profile");
+  const [seconds,setSeconds]=useState("120"), [targets,setTargets]=useState("1");
+  const [compare,setCompare]=useState<Scenario[]>([]);
+  const primary=scenario==="profile"?undefined:{scenario,fightLengthSeconds:Number(seconds),targets:Number(targets)};
+  const sameAsPrimary=(name:Scenario)=>primary?.scenario===name && primary.fightLengthSeconds===encounters[name].seconds && primary.targets===encounters[name].targets;
   const [options,setOptions]=useState<Options|null>(null);
   const [demo,setDemo]=useState("warrior-fury"), [house,setHouse]=useState(0), [budget,setBudget]=useState("10000");
   const [file,setFile]=useState<File|null>(null), [scope,setScope]=useState("all"), [mode,setMode]=useState("quick");
@@ -124,9 +145,21 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       if(!demo && (!file||file.size>250*1024)) throw new Error(t("Select a WoWSims JSON up to 250 KiB.","Выберите JSON WoWSims до 250 КиБ."));
       const profile=demo?undefined:JSON.parse(await file!.text());
       const selected=scope==="all"?undefined:scope==="rings"?[10,11]:scope==="weapons"?[14,15]:[Number(scope)];
-      const j=await api<Job>(endpoint,"POST",{house,budgetGold:Number(budget),mode,slots:selected,...(demo?{demo}:{profile})});
+      const j=await api<Job>(endpoint,"POST",{house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
+        enhanced:mode==="enhanced",slots:selected,encounter:primary,compareScenarios:compare.filter(x=>!sameAsPrimary(x)).map(preset),
+        ...(demo?{demo}:{profile})});
       setJob(j); setJobId(j.id); localStorage.setItem(key,j.id);
     } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
+  }
+  async function resume() {
+    setBusy(true); setError("");
+    try {
+      const j=await api<Job>(endpoint,"POST",{resume:jobId});
+      setJob(j); setJobId(j.id); localStorage.setItem(key,j.id);
+    } catch(e) {
+      setError((e as Error).message==="Search unavailable or prices expired" ?
+        t("Prices or search settings have changed. Start a new search.","Цены или настройки расчёта изменились. Запустите новый подбор."):(e as Error).message);
+    } finally {setBusy(false)}
   }
   async function cancel() {
     setBusy(true);
@@ -136,9 +169,15 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const stage=job?.state==="queued"?t("Queued","В очереди")+(job.ahead?" · "+job.ahead+" "+t("ahead","впереди"):""):
     job?.stage==="market"?t("Loading buyouts","Загружаем цены выкупа"):job?.stage==="weights"?t("Measuring stat weights","Измеряем веса характеристик"):
     job?.stage==="weaponWeights"?t("Measuring weapon DPS by hand","Проверяем вес урона оружия по рукам"):
+    job?.stage==="compare"?t("Comparing the leading loadouts","Сравниваем лучшие сборки в разных боях"):
+    job?.stage==="simulate" && job.mode==="quick" && job.roundIterations ?
+      (job.roundIterations===750?t("Verifying finalists","Проверяем финалистов"):t("Screening loadouts","Отбираем сборки"))+
+      " · "+job.roundIterations+t(" fights"," боёв"):
     job?.stage==="simulate"?t("Simulating affordable loadouts","Проверяем сборки в бюджете"):t("Checking the character","Проверяем персонажа");
   const total=job?.mode==="quick"?job.previewCount:Number(job?.domainSize);
   const progress=job?.stage==="weights"&&job.weightsTotal?{completed:job.weightsDone??0,total:job.weightsTotal}:
+    job?.stage==="compare"&&job.comparisonCount?{completed:job.comparisons?.length??0,total:job.comparisonCount}:
+    job?.stage==="simulate"&&job.mode==="quick"&&job.roundTotal?{completed:job.roundDone??0,total:job.roundTotal}:
     job?.stage==="simulate"&&total&&Number.isSafeInteger(total)?{completed:job.visited??0,total}:null;
   const unresolved=Object.entries(job?.marketCounts??{}).filter(([k])=>k.startsWith("unresolved")).reduce((n,[,v])=>n+v,0);
   const pending=active(job);
@@ -173,24 +212,69 @@ export function ForeverPicker({lang}:{lang:Lang}) {
             {slots.map((s,i)=><option key={s} value={i}>{ru?slotRu[i]:s}</option>)}
           </AtlasSelect>
         </AtlasField>
-        <AtlasField htmlFor="fa-mode" label={t("Search","Режим")} hint={mode==="quick"?t("Simulates up to 72 promising loadouts.","Проверяет в бою до 72 перспективных сборок."):
+        <AtlasField htmlFor="fa-mode" label={t("Search","Режим")} hint={mode==="quick"?t("Screens up to 72 loadouts in 32 and 100 fights. Finalists get 750. May miss a better option.","До 72 сборок. Отбор за 32 и 100 боёв, финал за 750. Можно пропустить лучший вариант."):
+          mode==="enhanced"?t("Includes available permanent enchants, armor kits and scopes in your budget. Can take hours.",
+            "Включает в бюджет доступные чары, накладки и прицелы для своих вещей и покупок. Может занять часы."):
           t("Checks every affordable combination of recognized listings. This can take hours. Results appear during the search.","Проверяет все доступные сочетания распознанных лотов в бюджете. Поиск может занять часы. Найденные сборки появляются по ходу расчёта.")}>
           <AtlasSelect id="fa-mode" value={mode} onChange={e=>setMode(e.target.value)}>
-            <option value="quick">{t("Quick","Быстрый")}</option><option value="full">{t("Full","Полный")}</option>
+            <option value="quick">{t("Quick · gear","Быстрый · экипировка")}</option>
+            <option value="full">{t("Full · gear","Полный · экипировка")}</option>
+            <option value="enhanced">{t("Full · gear and enhancements","Полный · экипировка и улучшения")}</option>
           </AtlasSelect>
         </AtlasField>
+        <AtlasField htmlFor="fa-scenario" label={t("Main encounter","Основной бой")}>
+          <AtlasSelect id="fa-scenario" value={scenario} onChange={e=>{
+            const name=e.target.value as typeof scenario;
+            setScenario(name);
+            if(name!=="profile"){
+              setSeconds(String(encounters[name].seconds)); setTargets(String(encounters[name].targets));
+            }
+          }}>
+            <option value="profile">{t("From character profile","Из профиля персонажа")}</option>
+            {scenarios.map(name=><option key={name} value={name}>{encounters[name][ru?"ru":"en"]}</option>)}
+          </AtlasSelect>
+        </AtlasField>
+        {scenario!=="profile" && <AtlasField htmlFor="fa-seconds" label={t("Duration in seconds","Длительность в секундах")}>
+          <AtlasInput id="fa-seconds" type="number" required min={30} max={300} value={seconds} onChange={e=>setSeconds(e.target.value)}/>
+        </AtlasField>}
+        {scenario==="aoe" && <AtlasField htmlFor="fa-targets" label={t("Targets","Число целей")}>
+          <AtlasInput id="fa-targets" type="number" required min={1} max={8} value={targets} onChange={e=>setTargets(e.target.value)}/>
+        </AtlasField>}
+        <details className={styles.compare}>
+          <summary>{t("Compare both winners in other encounters","Сравнить обе сборки в других боях")}</summary>
+          <div>{scenarios.filter(x=>!sameAsPrimary(x)).map(name=>
+            <AtlasCheckbox key={name} id={"fa-compare-"+name} label={encounterName(preset(name))} checked={compare.includes(name)}
+              onCheckedChange={checked=>setCompare(old=>checked?[...old,name]:old.filter(x=>x!==name))}/>)}</div>
+        </details>
         <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={!options||!house||busy||pending}>{t("Find gear","Подобрать экипировку")}</AtlasButton></div>
       </form>
       {error && <p role="alert">{error} {!options && <AtlasButton variant="ghost" onClick={()=>{setError("");setReload(n=>n+1)}}>{t("Retry","Повторить")}</AtlasButton>}</p>}
     </AtlasSection>
     {job && <AtlasSection id="auction-results" title={pending?t("Best so far","Лучшие на данный момент"):t("Search results","Результаты подбора")}>
-      {pending ? <div className={styles.status}><AuctionProgress stageKey={job.stage??job.state} locale={lang} label={stage} counted={progress}/>
+      {pending ? <div className={styles.status}><AuctionProgress key={job.id} stageKey={(job.stage??job.state)+String(job.roundIterations??"")} locale={lang} label={stage} counted={progress}/>
         <AtlasButton variant="secondary" disabled={busy} onClick={cancel}>{t("Stop search","Остановить")}</AtlasButton></div> :
         <p role="status">{job.state==="done"?(job.domainExhausted?t("All eligible combinations checked.","Проверены все допустимые сочетания."):
           t("Quick search complete.","Быстрый подбор завершён.")):t("Search incomplete.","Поиск не завершён.")} {job.reason}</p>}
+      {!pending && job.canResume && <AtlasButton variant="secondary" disabled={busy} onClick={resume}>
+        {t("Resume search","Продолжить подбор")}</AtlasButton>}
+      {job.primary && <p>{t("Main encounter","Основной бой")} · {encounterName(job.primary)}</p>}
       {job.mode==="full" && job.domainSize && <p>{t("Combinations visited","Просмотрено сочетаний")} · {(job.visited??0).toLocaleString(lang)} / {BigInt(job.domainSize).toLocaleString(lang)}</p>}
-      {job.marketUpdated && <p>{t("Prices","Цены")} · EU {job.house} · {new Date(job.marketUpdated).toLocaleString(lang)} · {t("Tested","Проверено сборок")} {job.scored??0}</p>}
+      {job.marketUpdated && <p>{t("Prices","Цены")} · EU {job.house} · {new Date(job.marketUpdated).toLocaleString(lang)}
+        {job.commodityUpdated && job.commodityUpdated!==job.marketUpdated && <> · {t("Enhancements","Улучшения")} {new Date(job.commodityUpdated).toLocaleString(lang)}</>}
+        {job.expiresAt && (pending||job.canResume) && <> · {t("Valid until","Действуют до")} {new Date(job.expiresAt*1000).toLocaleTimeString(lang)}</>}</p>}
+      {job.scored!==undefined && <p>{t("Verified loadouts","Проверено сборок")} · {job.scored.toLocaleString(lang)}
+        {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
+        {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
       <div className={styles.results}><Recommendation lang={lang} row={job.bestDps} finished={!pending}/><Recommendation lang={lang} row={job.bestValue} finished={!pending} value/></div>
+      {!!job.comparisons?.length && <div className={styles.weights}>
+        <table><caption>{t("DPS in other encounters","DPS в других боях")}</caption>
+          <thead><tr><th>{t("Encounter","Бой")}</th><th>{t("Equipped","Сейчас")}</th><th>{t("Highest DPS","Максимум DPS")}</th>
+            <th>{t("Best value","Выгода за золото")}</th></tr></thead>
+          <tbody>{job.comparisons.map(row=><tr key={encounterName(row)}><th scope="row">{encounterName(row)}</th>
+            <td>{row.baselineDps.toLocaleString(lang,{maximumFractionDigits:2})}</td>
+            {[row.bestDps,row.bestValue].map((d,i)=><td key={i}>{d?<>{d.dps.toLocaleString(lang,{maximumFractionDigits:2})}
+              <small> ({d.gain>0?"+":""}{d.gain.toLocaleString(lang,{maximumFractionDigits:2})})</small></>:"—"}</td>)}</tr>)}</tbody>
+        </table></div>}
       {!!measured.length && <details className={styles.weights}><summary>{t("Stat weights for this character","Веса характеристик этого персонажа")}</summary>
         <p>{t("DPS gained per point when adding 4 or 14 points to this character. ± shows one standard error across paired fights.",
           "Прирост DPS за единицу при добавлении 4 или 14 очков к текущей сборке. Знак ± показывает стандартную ошибку по парным боям.")}</p>

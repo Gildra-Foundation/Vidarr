@@ -16,3 +16,8 @@
 .weights table { width:100%; border-collapse:collapse; font-size:var(--atlas-text-meta) }
 .weights tbody tr { border-top:1px solid var(--atlas-line-soft) }
 .weights td small { color:var(--atlas-text-muted); white-space:nowrap }
+.compare { grid-column:1/-1; min-width:0 }
+.compare summary { cursor:pointer; color:var(--atlas-text-strong) }
+.compare > div { display:flex; flex-wrap:wrap; gap:var(--atlas-space-4); margin-block-start:var(--atlas-space-3) }
+.result .enchant { color:var(--atlas-accent); font-size:inherit }
+.weights caption { text-align:start; font-family:var(--atlas-font-display); color:var(--atlas-text-strong); margin-bottom:var(--atlas-space-3) }

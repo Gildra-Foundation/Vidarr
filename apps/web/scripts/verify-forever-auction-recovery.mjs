@@ -45,6 +45,23 @@ try {
   await page.locator("#auction-results").getByText("Поиск не завершён.",{exact:false}).waitFor();
   await page.locator("#fa-profile").selectOption("mage-fire");
   await page.locator("#fa-market").selectOption("111");
+  assert(stopped.canResume);
+  const resumed=page.waitForResponse(r=>r.url()===api && r.request().method()==="POST");
+  await page.getByRole("button",{name:"Продолжить подбор"}).click();
+  const response=await resumed;
+  assert.equal(response.status(),202);
+  const continuation=await response.json();
+  assert.notEqual(continuation.id,full);
+  assert.equal(continuation.marketUpdated,stopped.marketUpdated);
+  do {
+    assert(Date.now()<cutoff,"Resumed search did not advance");
+    j=await read(continuation.id);
+    assert(!["error","interrupted","done"].includes(j.state),j.reason);
+    if(!(j.visited>stopped.visited)) await page.waitForTimeout(1000);
+  } while(!(j.visited>stopped.visited));
+  assert.equal(j.weightProfile,stopped.weightProfile);
+  await page.getByRole("button",{name:"Остановить"}).click();
+  await page.getByRole("button",{name:"Продолжить подбор"}).waitFor();
   const started=Date.now(),quick=await start("quick");
   do {
     assert(Date.now()-started<40*60*1000,"Quick search timed out");
@@ -56,9 +73,9 @@ try {
   assert.equal(j.weightProfile,stopped.weightProfile);
   assert(j.weaponWeightsReused && j.weaponWeightFights===0 && j.weaponWeights.length===6);
   assert.equal(stopped.weaponWeightFights,672);
-  assert.equal(j.scored,72); assert.equal(j.slots.length,17);
+  assert.equal(j.visited,72); assert.equal(j.scored+j.cut32+j.cut100,j.visited); assert.equal(j.slots.length,17);
   await page.locator("#auction-results").getByText("Быстрый подбор завершён.").waitFor();
-  const report={quick:j,stop:{scored:stopped.scored,bestDps:stopped.bestDps,bestValue:stopped.bestValue,state:stopped.state},
+  const report={quick:j,resumed:continuation.id,stop:{scored:stopped.scored,bestDps:stopped.bestDps,bestValue:stopped.bestValue,state:stopped.state},
     seconds:(Date.now()-started)/1000};
   await mkdir(directory,{recursive:true});
   await writeFile(path.join(directory,"recovery.json"),JSON.stringify(report));
