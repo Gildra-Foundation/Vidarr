@@ -188,9 +188,9 @@ class Jobs:
 
     def finish(self,job,state,reason=None):
         with self.connect() as db:
-            db.execute("UPDATE jobs SET state=?,input=NULL,reason=? WHERE id=? AND state='running'",(state,reason,job))
+            updated = db.execute("UPDATE jobs SET state=?,input=NULL,reason=? WHERE id=? AND state='running'",(state,reason,job))
 
-            if state in ("done","error"):
+            if updated.rowcount and state in ("done","error"):
                 db.execute("DELETE FROM resume WHERE job=?",(job,))
 
     def checkpoint(self,job,result):

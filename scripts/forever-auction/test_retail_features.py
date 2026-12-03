@@ -105,7 +105,10 @@ class Parity(unittest.TestCase):
             self.assertEqual(jobs.pinned(new),dict(auctions=[1]))
             self.assertEqual(jobs.get(new,"me")["cursor"],"50")
             self.assertNotIn("profile",str(jobs.get(new,"me")))
+            self.assertEqual(jobs.take(),new)
             jobs.stop(new,"me")
+            jobs.finish(new,"error","worker exited")
+            self.assertTrue(jobs.get(new,"me")["canResume"])
             with jobs.connect() as db:
                 db.execute("UPDATE resume SET expiry=0")
             with self.assertRaises(ValueError):

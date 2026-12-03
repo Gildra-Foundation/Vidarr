@@ -93,7 +93,8 @@ def quick_winners(catalog,scorer,report,snap):
     """Independently equip each website winner and reconstruct the cheapest actual whole-lot receipt."""
     result=report["quick"]
     if (result["marketUpdated"]!=snap["updated"] or result["house"]!=snap["house"] or result["mode"]!="quick"
-            or result["state"]!="done" or result["scored"]!=72 or len(result["slots"])!=17
+            or result["state"]!="done" or result.get("visited",result["scored"])!=72
+            or result["scored"]+result.get("cut32",0)+result.get("cut100",0)!=72 or len(result["slots"])!=17
             or not result["weightsReused"] or result["weightFights"] or len(result["weights"])!=78):
         raise ValueError("Wrong fast-run scope or stale snapshot")
     profile=demos()["mage-fire"]

@@ -42,15 +42,16 @@ class Improvements:
         self.by_equipment = {}
 
     def choices(self,player,w):
-        if w.base not in self.by_equipment:
+        key = (player.class_name,frozenset(player.professions),w.base)
+        if key not in self.by_equipment:
             item = player.catalog.items[w.base]
             mapping = {}
             for product in self.options[item["type"]]:
                 effect = self.effects[product]
                 if player.enchant_fits(effect,item):
                     mapping.setdefault(effect["effectId"],[]).append(product)
-            self.by_equipment[w.base] = mapping
-        return self.by_equipment[w.base]
+            self.by_equipment[key] = mapping
+        return self.by_equipment[key]
 
     def expand(self,player,result,budget):
         for slot,gear in result.items():
