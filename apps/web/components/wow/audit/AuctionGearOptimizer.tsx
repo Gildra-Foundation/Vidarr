@@ -23,7 +23,7 @@ import { AuctionGearResult } from "./AuctionGearResult";
 import { advanceAuctionGearRunPolicy, createAuctionGearRunPolicy, auctionGearSearchRunPhase, type AuctionGearRunPolicy } from "@/lib/wow/auctionGearRunPolicy";
 import { auctionGearResultMatchesIntent as intentMatchesSearch } from "@/lib/wow/auctionGearResult";
 import { AtlasSegmented } from "@gildra/atlas-ui/AtlasSegmented";
-import { AuctionProgress } from "./AuctionProgress";
+import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import { AlertTriangle, Search } from "lucide-react";
 import { MaterialButton } from "@/components/wow/shared/materialAtlas";
 import { CHARACTERS_KIT } from "@/lib/wow/charactersKit";

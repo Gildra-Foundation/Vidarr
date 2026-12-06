@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import styles from "./auctionGearOptimizer.module.css";
+import styles from "./auctionProgress.module.css";
+import { auctionProgressCopy } from "./auctionProgressCopy";
 
 type Count = { completed: number; total: number };
 
@@ -36,14 +37,14 @@ export function AuctionProgress({ label, counted, stageKey, locale }: {
     const timer = window.setInterval(() => setElapsed(Math.floor((performance.now() - start) / 1000)), 1000);
     return () => window.clearInterval(timer);
   }, []);
-  const ru = locale === "ru";
+  const copy = auctionProgressCopy[locale === "ru" ? "ru" : "en"];
   return <div className={styles.runProgress}>
     <strong role="status">{label}</strong>
     <progress aria-label={label} max={counted?.total ?? 1} value={counted?.completed} />
-    <small>{counted ? (ru ? 'На этом этапе' : 'This stage') + ' · ' + counted.completed.toLocaleString(locale) + ' / ' + counted.total.toLocaleString(locale)
-      : ru ? 'Время зависит от объёма расчёта' : 'Time depends on the amount of work'}
-      {counted && estimate !== null && (ru ? ' · примерно ' : ' · about ') + (estimate >= 60 ? Math.ceil(estimate / 60) + (ru ? ' мин' : ' min') : estimate + (ru ? ' с' : ' s'))}
-      {elapsed > 0 && (ru ? ' · прошло ' : ' · elapsed ') + Math.floor(elapsed / 60) + ':' + String(elapsed % 60).padStart(2, '0')}
+    <small>{counted ? copy.stage + ' · ' + counted.completed.toLocaleString(locale) + ' / ' + counted.total.toLocaleString(locale)
+      : copy.unknown}
+      {counted && estimate !== null && copy.about + (estimate >= 60 ? Math.ceil(estimate / 60) + copy.minutes : estimate + copy.seconds)}
+      {elapsed > 0 && copy.elapsed + Math.floor(elapsed / 60) + ':' + String(elapsed % 60).padStart(2, '0')}
     </small>
   </div>;
 }

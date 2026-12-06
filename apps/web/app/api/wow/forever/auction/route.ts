@@ -1,3 +1,4 @@
+import { foreverAuctionUrl } from "@/lib/env";
 import { createHash, randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -8,7 +9,7 @@ const sizeLimit = 256 * 1024;
 const failure = (error: string, status: number) => NextResponse.json({ error }, { status, headers });
 
 async function handle(request: NextRequest) {
-  const base = process.env.FOREVER_AUCTION_URL;
+  const base = foreverAuctionUrl();
   if (!base) return failure("Unavailable", 404);
   const origin = request.headers.get("origin");
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");

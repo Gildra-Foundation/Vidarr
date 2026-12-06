@@ -3,8 +3,9 @@ import { useEffect, useState, type FormEvent } from "react";
 import { AtlasCheckbox, AtlasField, AtlasInput, AtlasSelect } from "@gildra/atlas-ui/AtlasField";
 import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
 import { AtlasSection } from "@gildra/atlas-ui/AtlasSection";
-import { AuctionProgress } from "@/components/wow/audit/AuctionProgress";
+import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import type { Lang } from "@/lib/i18n-paths";
+import { foreverPickerCopy } from "./foreverPickerCopy";
 import styles from "./foreverPicker.module.css";
 
 const endpoint = "/api/wow/forever/auction";
@@ -29,12 +30,13 @@ const rawStatRu: Record<string,string> = {
   NatureResistance:"Сопротивление силам природы",ShadowResistance:"Сопротивление тёмной магии",PhysicalDamage:"Физический урон",
   ArmorNoMods:"Броня без модификаторов",
 };
-function statName(field:string,ru:boolean) {
-  if(field==="MainHand") return ru?"DPS оружия в правой руке":"Main-hand weapon DPS";
-  if(field==="OffHand") return ru?"DPS оружия в левой руке":"Off-hand weapon DPS";
-  if(field==="Ranged") return ru?"DPS оружия дальнего боя":"Ranged weapon DPS";
+function statName(field:string,lang:Lang) {
+  const copy=foreverPickerCopy[lang];
+  if(field==="MainHand") return copy.mainHand;
+  if(field==="OffHand") return copy.offHand;
+  if(field==="Ranged") return copy.ranged;
   const name=field.replace(/^Stat/,"");
-  return ru && rawStatRu[name] ? rawStatRu[name] : name.replace(/([a-z])([A-Z])/g,"$1 $2");
+  return lang==="ru" && rawStatRu[name] ? rawStatRu[name] : name.replace(/([a-z])([A-Z])/g,"$1 $2");
 }
 
 const slots = ["Head","Neck","Shoulder","Back","Chest","Wrist","Hands","Waist","Legs","Feet","Finger1","Finger2","Trinket1","Trinket2","MainHand","OffHand","Ranged"];
@@ -72,17 +74,18 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
 
 function Recommendation({ row, value, lang, finished }: { row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
   const ru=lang==="ru";
+  const copy=foreverPickerCopy[lang];
   const fmt=(n:number,d=2)=>n.toLocaleString(lang,{maximumFractionDigits:d});
-  const gold=(n:number)=>fmt(n/10000,4)+(ru?" зол.":" gold");
+  const gold=(n:number)=>fmt(n/10000,4)+copy.gold;
   return <article className={styles.result}>
-    <h3>{value ? (ru?"Лучший прирост за золото":"Best gain per gold") : (ru?"Максимум DPS":"Highest DPS")}</h3>
-    {!row ? <p>{finished && value ? (ru?"Среди проверенных покупок прироста DPS нет.":"No tested purchase increased DPS.") :
-      ru?"Ожидаем проверенную сборку.":"Waiting for a verified loadout."}</p> : <>
-      <strong>{value ? fmt(row.gainPerGold ?? 0,4)+(ru?" DPS/зол.":" DPS/gold") : fmt(row.dps)+" DPS"}</strong>
-      <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={ru?"Стандартная ошибка прироста DPS":"Standard error of the DPS gain"}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
-      {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{ru?slotRu[slots.indexOf(c.slot)]??c.slot:c.slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2")} — {c.name??(ru?"снять":"unequip")}{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}</li>)}</ul> :
-        <p>{ru?"Текущая экипировка":"Currently equipped gear"}</p>}
-      {!!row.purchases.length && <details><summary>{ru?"Лоты для покупки":"Buyout listings"}</summary><ul>{row.purchases.map(p=>
+    <h3>{value ? copy.bestValue : copy.bestDps}</h3>
+    {!row ? <p>{finished && value ? copy.noGain :
+      copy.waiting}</p> : <>
+      <strong>{value ? fmt(row.gainPerGold ?? 0,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
+      <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
+      {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{ru?slotRu[slots.indexOf(c.slot)]??c.slot:c.slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2")} — {c.name??copy.unequip}{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}</li>)}</ul> :
+        <p>{copy.equipped}</p>}
+      {!!row.purchases.length && <details><summary>{copy.buyouts}</summary><ul>{row.purchases.map(p=>
         <li key={p.id}>{p.name} ×{p.quantity} · {gold(p.copper)}</li>)}</ul></details>}
     </>}
   </article>;
@@ -279,7 +282,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         <p>{t("DPS gained per point when adding 4 or 14 points to this character. ± shows one standard error across paired fights.",
           "Прирост DPS за единицу при добавлении 4 или 14 очков к текущей сборке. Знак ± показывает стандартную ошибку по парным боям.")}</p>
         <table><thead><tr><th>{t("Stat","Характеристика")}</th><th>+4</th><th>+14</th></tr></thead>
-          <tbody>{[...new Set(measured.map(w=>w.stat))].map(stat=><tr key={stat}><th scope="row">{statName(stat,ru)}</th>
+          <tbody>{[...new Set(measured.map(w=>w.stat))].map(stat=><tr key={stat}><th scope="row">{statName(stat,lang)}</th>
             {[4,14].map(step=>{
               const w=measured.find(x=>x.stat===stat && x.step===step);
               return <td key={step}>{w ? <>{w.dpsPerUnit.toLocaleString(lang,{maximumFractionDigits:3})}<small> ± {w.standardError.toLocaleString(lang,{maximumFractionDigits:3})}</small></> : "—"}</td>;
