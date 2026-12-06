@@ -11,7 +11,8 @@ import type { AuctionGearOption, AuctionGearPurchase, GearPlanSimulation } from 
 import type { AuctionGearEncounter } from './auctionGearScenarios';
 import { isPlainScrollWeapon90, directNeckEnchantGroup, isWorldsoulCradle, neutralProfessionGloveEnchant, neutralShoulderIllusion, neutralWristHearthEnchant, pureArmorLeechEnchant, purchasedJewelryGemEffect, hasLevel90RingRatings } from './auctionGearMechanicalCache';
 import { ignoresItemContext } from './gearItemModifiers';
-import { isDirectRingEnchant, ringEnchantRepresentative90, ringGemRepresentative90 } from './auctionRingRatings';
+import { cappedJewelryLevel, isDirectRingEnchant, ringEnchantRepresentative90, ringGemRepresentative90 } from './auctionRingRatings';
+import { auctionWeightEstimator, type AuctionWeightContext } from "./auctionGearWeights";
 import { auctionGearSlots } from './auctionGearSelection';
 import { assertFreshMarket } from './auctionMarket';
 import { validatedAuctionEnhancementMetadata } from './auctionItemVariant';
@@ -93,6 +94,9 @@ export async function evaluateAuctionEnhancementStage(input: {
   pruneWeaponGemPrices?: boolean;
   pruneRingNeckPricePairs?: boolean;
   nativePlayerLevel?: number;
+  weightContext?: AuctionWeightContext;
+  weightBaseline?: GearPlanSimulation;
+  leaderCalibration?: GearPlanSimulation;
   preview?: boolean;
   includePrecisionContenders?: boolean;
   simulationConcurrency?: 1 | 2;
@@ -124,6 +128,8 @@ export async function evaluateAuctionEnhancementStage(input: {
   if (!input.engine.includes(info.simcRevision.slice(0, 7))) { reasons.add('engine_build_mismatch'); return finish(); }
   // At most three retained equipment objectives and two socket proposals.
   if (input.finalists.length > 5) throw new Error('invalid_enhancement_candidate_limit');
+  const cappedRatings = cappedJewelryLevel(input.nativePlayerLevel) && input.nativePlayerLevel === input.level &&
+    ignoresItemContext(input.engine);
   const editableSlots = new Set<string>((input.exhaustive || input.preview) ? input.selectedSlots ?? auctionGearSlots : []);
   const activeKeys = new Set<string>();
   const equipmentSets = new Set<string>();
@@ -257,7 +263,7 @@ export async function evaluateAuctionEnhancementStage(input: {
           // preserve every other socket, item bonus and installed enhancement.
           const neck = slotType === 'NECK' && target.inventoryType === 2 && obj(item.inventory_type).type === 'NECK';
           const ring = (slotType === 'FINGER_1' || slotType === 'FINGER_2') && target.inventoryType === 11 && obj(item.inventory_type).type === 'FINGER';
-          if (input.pruneOwnedJewelryGems && input.nativePlayerLevel === 90 && ignoresItemContext(input.engine) &&
+          if (input.pruneOwnedJewelryGems && cappedRatings &&
               (neck || ring) && target.itemClassId === 4 && target.itemLevel >= 120 && gems.length === 1 && socketColors[0] === 14)
             ownedGemSlots.add(slotType);
           if (neck && unenchanted && ownedGemSlots.has(slotType)) bareOwnedNeck = true;
@@ -320,12 +326,22 @@ export async function evaluateAuctionEnhancementStage(input: {
     const ratingRingSlots = new Set(finalist.options
       .filter(option => input.pruneEquivalentRingGems && hasLevel90RingRatings(option, input.engine, input.nativePlayerLevel))
       .map(option => option.candidate.slotType));
-    for (const slot of ownedGemSlots) if (slot === 'FINGER_1' || slot === 'FINGER_2') ratingRingSlots.add(slot);
+    if (input.nativePlayerLevel === 90) for (const slot of ownedGemSlots) {
+      if (slot === 'FINGER_1' || slot === 'FINGER_2') ratingRingSlots.add(slot);
+    }
     const pricedJewelry = input.exhaustive && input.nativePlayerLevel === 90 && ignoresItemContext(input.engine);
     const pricedNeck = pricedJewelry && input.pruneNeckEnchantRanks && slots.some(slot => slot.slotType === "NECK");
-    const pricedRings = pricedJewelry && input.pruneRingEnchantRanks &&
+    const pricedRings = input.exhaustive && cappedRatings && input.pruneRingEnchantRanks &&
       slots.some(slot => slot.slotType === "FINGER_1" || slot.slotType === "FINGER_2");
-    const args={slots,catalog:{version:info.revision,complete:false,resolve:(slot:EnhancementSlot)=>resolutions.get(slot.slotType)!},
+    // A precision replay uses a 750-iteration control. Keep the calibration
+    // from the same actor's 100-iteration screen strictly for scheduling.
+    const leader = input.preview && input.finalists.length === 1 ? input.leaderCalibration : undefined;
+    const calibration = leader ?? input.weightBaseline ?? input.baseline;
+    const estimate = input.weightContext && calibration.engine === input.engine && cappedRatings
+      ? auctionWeightEstimator(calibration, input.weightContext) : undefined;
+    const args={slots,
+      estimateRatings: estimate ? (ratings: number[]) => estimate.withRatings(leader ? [] : finalist.options, ratings) : undefined,
+      catalog:{version:info.revision,complete:false,resolve:(slot:EnhancementSlot)=>resolutions.get(slot.slotType)!},
       character:input.professions ? {professions:Object.fromEntries(Object.entries(input.professions.ranks).map(([id, rank]) => [id, rank ?? 0]))} : {},
       prices:{prices,sourceUpdatedAt:input.state.quotes.sourceUpdatedAt},itemsCopper:auctionPlanCost(finalist.options),
       budgetCopper:input.budgetCopper,simulationIdentity:identity,objective:input.objective,baselineDps:input.baseline.dps,baseline:input.baseline,
@@ -345,7 +361,7 @@ export async function evaluateAuctionEnhancementStage(input: {
       ringNeckPricePairs: input.pruneRingNeckPricePairs && bareOwnedNeck &&
         !(replaced.has("FINGER_1") && replaced.has("FINGER_2")),
       bareRingScrolls90: input.pruneRingScrollPairs && bareRingSlots.size === 2,
-      bareOwnedRingRatings: input.pruneBareOwnedRingRatings ? bareRingSlots : undefined, bareArmorSlots90, ratingRingSlots, ratingOwnedNeck: ownedGemSlots.has("NECK"),
+      bareOwnedRingRatings: input.pruneBareOwnedRingRatings ? bareRingSlots : undefined, bareArmorSlots90, ratingRingSlots, ratingOwnedNeck: input.nativePlayerLevel === 90 && ownedGemSlots.has("NECK"),
       purchasedEnchantEffect: purchasedWeaponRanks.size || cradleSlots.size || pricedNeck || pricedRings ? (slot: string, id: number) => {
         if (pricedRings && (slot === "FINGER_1" || slot === "FINGER_2")) return ringEnchantRepresentative90(id);
         if (pricedNeck && slot === "NECK") return directNeckEnchantGroup(id);

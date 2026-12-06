@@ -1,4 +1,5 @@
 import "server-only";
+import { cappedJewelryLevel } from "./auctionRingRatings";
 import { observeAuctionEquipment, type EquipmentLeaders } from "./auctionGearPlanner";
 import { createHash } from "node:crypto";
 import { createAuctionGearEnhancedLoadoutIterator, enhancedFinalistOptionKey, type AuctionGearEnhancedLoadoutState } from "./auctionGearEnhancedLoadouts";
@@ -260,7 +261,7 @@ export async function advanceAuctionGearExhaustiveEnhancements(input: Input): Pr
     (!input.selectedSlots || input.selectedSlots.some(slot => slot === "FINGER_1" || slot === "FINGER_2"));
   const pruneArmorEnchantPairs = input.nativePlayerLevel === 90 && (!input.state || input.state.pruneArmorEnchantPairs === true) &&
     (!input.selectedSlots || input.selectedSlots.includes("HEAD") && input.selectedSlots.some(slot => slot === "SHOULDER" || slot === "FEET"));
-  const pruneRingEnchantRanks = input.nativePlayerLevel === 90 &&
+  const pruneRingEnchantRanks = cappedJewelryLevel(input.nativePlayerLevel) &&
     (!input.state || input.state.pruneRingEnchantRanks === true) &&
     (!input.selectedSlots || input.selectedSlots.some(slot => slot === "FINGER_1" || slot === "FINGER_2"));
   // The rule version below captures native capabilities separately. A worker
@@ -275,12 +276,12 @@ export async function advanceAuctionGearExhaustiveEnhancements(input: Input): Pr
   const directPrecision = collectReceipts && input.trackBareEquipment && (!input.state || input.state.directPrecision === true);
   const pruneTiedJewelry = collectReceipts && input.nativePlayerLevel === 90 && (!input.state || input.state.pruneTiedJewelry === true) &&
     (!input.selectedSlots || input.selectedSlots.filter(slot => ["NECK", "FINGER_1", "FINGER_2"].includes(slot)).length >= 2);
-  const pruneOwnedJewelryGems = collectReceipts && input.nativePlayerLevel === 90 &&
+  const pruneOwnedJewelryGems = collectReceipts && cappedJewelryLevel(input.nativePlayerLevel) &&
     (!input.state || input.state.pruneOwnedJewelryGems === true) &&
     (!input.selectedSlots || input.selectedSlots.some(slot => ["NECK", "FINGER_1", "FINGER_2"].includes(slot)));
-  const pruneRingNeckPricePairs = pruneOwnedJewelryGems && (!input.state || input.state.pruneRingNeckPricePairs === true) &&
+  const pruneRingNeckPricePairs = input.nativePlayerLevel === 90 && pruneOwnedJewelryGems && (!input.state || input.state.pruneRingNeckPricePairs === true) &&
     (!input.selectedSlots || input.selectedSlots.includes("NECK") && input.selectedSlots.some(s => s === "FINGER_1" || s === "FINGER_2"));
-  const pruneMidnightGemPrices = directPrecision && pruneOwnedJewelryGems && (!input.state || input.state.pruneMidnightGemPrices === true) &&
+  const pruneMidnightGemPrices = input.nativePlayerLevel === 90 && directPrecision && pruneOwnedJewelryGems && (!input.state || input.state.pruneMidnightGemPrices === true) &&
     (!input.selectedSlots || ["FINGER_1", "FINGER_2", "NECK"].every(slot => input.selectedSlots!.includes(slot)));
   const pruneMixedMidnightPrices = pruneMidnightGemPrices && (!input.state || input.state.pruneMixedMidnightPrices === true);
   const pruneTiedMidnightGems = pruneMidnightGemPrices && (!input.state || input.state.pruneTiedMidnightGems === true);
@@ -662,6 +663,7 @@ export async function advanceAuctionGearExhaustiveEnhancements(input: Input): Pr
     const newScreenKeys = new Set<string>();
 
     const result = await evaluateAuctionEnhancementStage({ ...input, exhaustive: true, omitNeutralGloveEnchants, omitShoulderIllusions, omitWristHearthEnchants, omitInertFuryLeech, pruneCradleEnchants, pruneWeaponEnchantRanks, pruneNeckEnchantRanks, pruneRingEnchantRanks, pruneArmorEnchantPairs, pruneRingScrollPairs, pruneBareOwnedRingRatings, pruneOwnedJewelryGems, pruneRingNeckPricePairs, pruneEquivalentRingGems: collectReceipts, includeObjectiveAlternatives: true, includePrecisionContenders: Boolean(input.recheck),
+      weightBaseline: input.baseline,
       // Preserve the exact small-market receipt index and its overflow boundary.
       // Only the bounded public leaders are kept on the subsequent streaming pass.
       pruneMixedMidnightPrices, pruneWeaponGemPrices, pruneTiedMidnightGems, twoGemWitnesses,

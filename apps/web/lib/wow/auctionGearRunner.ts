@@ -551,7 +551,21 @@ async function previewAuctionGearLeader(entry: AuctionGearSearchEntry, options: 
   progress({ phase: "enhancements", completed: 0, total: 0 });
   let result: Awaited<ReturnType<typeof evaluateAuctionEnhancementStage>>;
   try {
+    // Recalibrate a changed preview leader once. Never request 16 extra
+    // probes for every combination in the exhaustive traversal.
+    if (selected.length && checkpoint.baseline.auctionWeightsV1 && preview.calibration === undefined &&
+        context.simulate.calibrateLeader) {
+      preview.calibration = null;
+      try {
+        const measured = await context.simulate.calibrateLeader(selected, AbortSignal.any([signal, AbortSignal.timeout(2500)]));
+        if (measured.engine === checkpoint.baseline.engine && measured.auctionWeightsV1?.spec === context.specSlug)
+          preview.calibration = measured;
+      } catch { signal.throwIfAborted(); }
+    }
     result = await evaluateAuctionEnhancementStage({
+      leaderCalibration: preview.calibration ?? undefined,
+      weightContext: { spec: context.specSlug, equipped: context.currentBySlot },
+      nativePlayerLevel: typeof context.armory.profile?.level === "number" ? context.armory.profile.level : undefined,
       preview: true, finalists: [{label: "leader", options: selected}], selectedSlots: context.input.selectedSlots,
       equipment: context.armory.equipment, loadout: context.loadout, specId: context.specId,
       level: context.character.level, professions: context.armory.professions, faction: context.character.faction?.type,
@@ -790,8 +804,9 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
         const enhancementConcurrency = shouldYield() ? 1 : await context.simulate.concurrency?.(signal) ?? 1;
         signal.throwIfAborted();
         const enhanced = await diagnostics.measureStage("enhancements", () => advanceAuctionGearExhaustiveEnhancements({
+          weightContext: { spec: context.specSlug, equipped: context.currentBySlot },
           trackBareEquipment: jointMarket,
-          nativePlayerLevel: context.armory.profile?.level === 90 ? 90 : undefined,
+          nativePlayerLevel: typeof context.armory.profile?.level === "number" ? context.armory.profile.level : undefined,
           simulationConcurrency: enhancementConcurrency,
           get simulationBatchSize() { return enhancementConcurrency === 2 ? context.simulate.batchSize : 0; },
           get simulationOwnedBatch() { return context.simulate.ownedBatch; },
@@ -1249,7 +1264,15 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
     try { return await measurement; }
     finally { pending.delete(entry); }
   };
-  return Object.defineProperties(Object.assign(simulate, { finalistKey, concurrency: transport.concurrency, batchSize: 0, ownedBatch: false, quickProbe: false }), {
+  const calibrateLeader = async (selections: AuctionGearOption[], signal: AbortSignal) => {
+    assertFreshMarket(market);
+    const { equipment, changes } = prepareGearLoadout({ selections, equipment: armory.equipment, loadout, specId });
+    const base = { spec: specSlug, scenario, ...encounter, actionListMode: "native", talentLoadout: armory.activeTalentLoadout,
+      armory: { profile: armory.profile, specializations: armory.specializations, equipment }, precision: "auction-candidate" };
+    metrics.simulation();
+    return nativeGearSimulationMeasurement(await transport.submit({ base, changes, calibrate: true, signal }));
+  };
+  return Object.defineProperties(Object.assign(simulate, { calibrateLeader, finalistKey, concurrency: transport.concurrency, batchSize: 0, ownedBatch: false, quickProbe: false }), {
     batchSize: { get: () => transport.batchSize },
     ownedBatch: { get: () => transport.ownedBatch },
     quickProbe: { get: () => transport.quickProbe },

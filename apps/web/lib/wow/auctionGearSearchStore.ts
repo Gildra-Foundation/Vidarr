@@ -24,7 +24,7 @@ export type AuctionGearSearchEntry = {
   /** Refresh raw market exactly once; later bootstrap turns keep their cursor. */
   metadataMarketRefreshRequired?: boolean;
   enhancementState?: AuctionEnhancementStageState;
-  enhancementPreview?: { leader: string; stage: AuctionEnhancementStageState; retryAt: number;
+  enhancementPreview?: { leader: string; calibration?: GearPlanSimulation | null; stage: AuctionEnhancementStageState; retryAt: number;
     result?: AuctionEnhancementStageResult; validUntil?: number };
   exhaustiveEnhancementState?: AuctionGearExhaustiveEnhancementState;
   /** Persisted logical order preserves recency when wall-clock timestamps tie. */

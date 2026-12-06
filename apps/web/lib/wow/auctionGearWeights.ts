@@ -56,27 +56,31 @@ export function auctionWeightEstimator(baseline: GearPlanSimulation, context?: A
     const values = [active.length ? stats[active[0]] : 0, ...ratings.map(key => stats[key] ?? 0)];
     return values.some(v => v > 0) ? values : undefined;
   }
-  function changes(option: AuctionGearOption) {
+  function changes(option: AuctionGearOption, evaluatingSockets: boolean) {
     const c = option.candidate;
     const worn = equipped.get(c.slotType);
     const r = c.variants.find(v => v.key === option.variantKey)?.resolution;
     if (!slots.has(c.slotType) || !worn?.stats || worn.effects?.length || option.customization ||
         c.constraints.setId || c.constraints.setName || !r?.stats || !r.nativeNoItemEffects || r.engine !== baseline.engine ||
-        r.effects?.length || r.weapon || r.enhancements?.status !== "verified" || r.enhancements.socketCount) return;
+        r.effects?.length || r.weapon || r.enhancements?.status !== "verified" || (!evaluatingSockets && r.enhancements.socketCount)) return;
     const before = vector(worn.stats), after = vector(r.stats);
     if (!before || !after) return;
     return after.map((value, i) => value - before[i]);
   }
   const residuals = weights.pairResiduals;
-  return (selection: AuctionGearOption | AuctionGearOption[]) => {
+  const estimate = (selection: AuctionGearOption | AuctionGearOption[], extraRatings?: readonly number[]) => {
     const options = Array.isArray(selection) ? selection : [selection];
     const seen = new Set<string>();
     const net = axes.map(() => 0);
     for (const option of options) {
-      const diff = changes(option);
+      const diff = changes(option, extraRatings !== undefined);
       if (!diff || seen.has(option.candidate.slotType)) return;
       seen.add(option.candidate.slotType);
       diff.forEach((amount, i) => { net[i] += amount; });
+    }
+    if (extraRatings) {
+      if (extraRatings.length !== ratings.length || !extraRatings.every(Number.isSafeInteger)) return;
+      extraRatings.forEach((value, i) => { net[i + 1] += value; });
     }
     // Net all replacements first. Losing and regaining the same rating
     // should cancel even when the two directional slopes differ.
@@ -101,6 +105,7 @@ export function auctionWeightEstimator(baseline: GearPlanSimulation, context?: A
     const score = baseline.dps + delta;
     return Number.isFinite(score) && score > 0 ? score : undefined;
   };
+  return Object.assign((selection: AuctionGearOption | AuctionGearOption[]) => estimate(selection), { withRatings: estimate });
 }
 
 export function orderWeightedOffers(options: AuctionGearOption[], estimate: ReturnType<typeof auctionWeightEstimator>,

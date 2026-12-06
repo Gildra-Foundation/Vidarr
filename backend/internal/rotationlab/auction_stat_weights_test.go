@@ -71,6 +71,7 @@ func TestAuctionWeightsNativeArmory(t *testing.T) {
 	if err = json.Unmarshal(raw, &input); err != nil {
 		t.Fatal(err)
 	}
+	replacement := input.GearChange
 	input.GearChange = nil
 	input.GearChanges = nil
 	input.Precision = auctionCandidatePrecision
@@ -98,5 +99,19 @@ func TestAuctionWeightsNativeArmory(t *testing.T) {
 			t.Fatal("calibration missing or baseline changed")
 		}
 		t.Logf("%s %v %v", input.Spec, encounter, measured.AuctionWeights.Slopes)
+	}
+	if replacement != nil {
+		input.GearChanges = []GearChange{*replacement}
+		input.Scenario, input.FightLengthSeconds, input.Targets = "single-target", 60, 1
+		input.auctionWeights = false
+		plain, err := engine.Simulate(context.Background(), input)
+		if err != nil {
+			t.Fatal(err)
+		}
+		input.auctionWeights = true
+		leader, err := engine.Simulate(context.Background(), input)
+		if err != nil || leader.AuctionWeights == nil || leader.DPSMean != plain.DPSMean || leader.DPSError != plain.DPSError {
+			t.Fatalf("leader calibration changed the measured swap: %v", err)
+		}
 	}
 }

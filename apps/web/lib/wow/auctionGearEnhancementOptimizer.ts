@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { enhancementOrder } from "./auctionEnhancementOrder";
 import { midnightGemPrices } from "./auctionMidnightGemPrices";
 import { combinedRingRatings90, ringScrollRating90 } from "./auctionRingRatings";
 import { compareGearSimulationResults } from "./gearSimulation";
@@ -55,6 +56,7 @@ export type EnhancementCheckpoint = { version: 1; inputKey: string; nextConfigur
   exactNextConfiguration?: string;
   /** Earlier checkpoints compacted only unavailable commodities. */
   screenCoverageProbed?: true;
+  weightedOrder?: true;
   ringPricePruning?: { branches: string; configurations: string };
   /** Older cursors continue with their original single-ring price guards. */
   pairedRingPrices?: true;
@@ -84,6 +86,7 @@ export type EnhancementCheckpoint = { version: 1; inputKey: string; nextConfigur
 export type EnhancementOptimizerInput = { slots: readonly EnhancementSlot[]; catalog: EnhancementCatalog; character: EnhancementCharacter;
   prices: { prices: ExactCommodityPrices; sourceUpdatedAt: string | null }; itemsCopper: number; budgetCopper: number;
   simulationIdentity: string; signal: AbortSignal;
+  estimateRatings?: (net: number[]) => number | undefined;
   simulationCache?: Record<string, GearPlanSimulation>;
   /** Enumerate every supported priced configuration, including partial and bare. */
   exhaustive?: boolean;
@@ -709,8 +712,13 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
   const neededRanks = twoGemWitnesses ? 2 : 3;
   const pairedNeck = !!pairedPrice && !!pairedRings?.neck;
   if (slots.some(s=>s.owned && !s.allowOwnedChanges)) reasons.add("owned_equipment_preserved");
+  // Never reinterpret a persisted ordinal with a different permutation.
+  const order = input.estimateRatings && (!input.checkpoint || input.checkpoint.weightedOrder)
+    ? enhancementOrder(axes, slots, input.estimateRatings, commodityPrices.cost, remainingCopper, input.objective === "value")
+    : undefined;
   const proofVersion = { combined_ring_cost: "priced-exhaustive-v7", conditional_ring_gems: "priced-exhaustive-v6", equivalent_gems: "priced-exhaustive-v5", equivalent_scrolls: "priced-exhaustive-v4" };
   const inputKey = hash({ traversal: compact ? proofVersion[compact] : pricedAxes === "within_budget" ? "priced-exhaustive-v3" : pricedAxes ? "priced-exhaustive-v2" : exact ? "priced-exhaustive-v1" : "priced-pruned-diverse-v4", slots, resolutions, catalog:catalog.version, character,
+    ...(order ? { order } : {}),
     ...(twoGemWitnesses ? {twoGemWitnesses:1} : {}),
     ...(tiedMidnight ? {tiedMidnightGems:1} : {}),
     ...(midnight ? {midnightGemPrices:1} : {}),
@@ -732,6 +740,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
   if (input.checkpoint && (input.checkpoint.version !== 1 || input.checkpoint.inputKey !== inputKey)) throw new Error("enhancement_checkpoint_changed");
   const checkpoint: EnhancementCheckpoint = input.checkpoint ? structuredClone(input.checkpoint) : {
     version:1, inputKey, nextConfiguration:0, cache:{},
+    ...(order ? { weightedOrder:true } : {}),
     ...(twoGemWitnesses ? {twoGemWitnesses:true} : {}),
     ...(tiedMidnight ? {tiedMidnightGems:true} : {}),
     ...(midnight ? {midnightGemPrices:true} : {}),
@@ -906,8 +915,8 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       slots:configurationSlots,...(ownedChanges.size ? {ownedChanges:[...ownedChanges.values()]} : {}),consumables,itemsCopper:input.itemsCopper,totalCopper,fullyEnhanced,status,sourceUpdatedAt:input.prices.sourceUpdatedAt};
     return { valid: true, config };
   };
-  const indicesAt = (at: bigint) => axes.map(axis => {
-    const index = Number(at % BigInt(axis.length)); at /= BigInt(axis.length); return index;
+  const indicesAt = (at: bigint) => axes.map((axis, digit) => {
+    const index = Number(at % BigInt(axis.length)); at /= BigInt(axis.length); return order?.[digit][index] ?? index;
   });
   const exchange = (indices: number[], {left, right, toLeft, toRight}: typeof swaps[number]) => {
     const x = toLeft.get(indices[right]), y = toRight.get(indices[left]);

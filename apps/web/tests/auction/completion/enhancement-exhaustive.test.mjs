@@ -883,3 +883,37 @@ test('exact finalist tie pruning preserves the preferred physical receipt at eve
   assert.deepEqual(restored.keys,(await run({enable:false})).keys);
   assert.equal(restored.checkpoint.tiedJewelryReceipts,undefined);
 });
+
+test('stat hints only permute the domain, including a stronger unknown proc and a cheap value winner', async () => {
+  const sourceUpdatedAt = new Date().toISOString();
+  const gem = id => ({key:'g'+id,kind:'gem',simulationId:id,consumableItemId:id});
+  const scroll = id => ({key:'e'+id,kind:'enchant',simulationId:id,consumableItemId:id+30000});
+  const gear = [{slotType:'FINGER_1',variantKey:'ring',metadataKey:'test',owned:false,sockets:[{key:'0',type:'14'}]}];
+  const build = estimateRatings => {
+    const h=fixture({estimateRatings, slots:1, limits:{simulations:1}, budgetCopper:200});
+    h.input.slots=gear;
+    h.input.prices.sourceUpdatedAt = sourceUpdatedAt;
+    h.input.catalog.resolve=()=>({verified:true,enchantApplicable:true,
+      enchantChoices:[scroll(7964),scroll(8020),scroll(99999)],gemChoices:{0:[gem(240855),gem(240863),gem(192935)]}});
+    h.input.prices.prices=Object.fromEntries([37964,38020,129999,240863,240855,192935].map((id,i)=>[id,{ladder:[[i+1,10]]}]));
+    h.input.simulate=async c=>{
+      h.calls.push(c);
+      const {enchantId,gemIds}=c.slots[0];
+      return measurement(enchantId===99999 && gemIds[0]===240855 ? 2000 : enchantId===7964 && !gemIds[0] ? 1900 : 1000);
+    };
+    return h;
+  };
+  const old=build(undefined), weighted=build(([,haste])=>1000+haste);
+  const expected=await complete(old), actual=await complete(weighted);
+  assert.equal(weighted.calls[0].slots[0].enchantId,8020);
+  assert.equal(weighted.calls[0].slots[0].gemIds[0],240855);
+  assert.equal(old.calls.length,16);
+  assert.deepEqual(weighted.calls.map(c=>c.key).sort(),old.calls.map(c=>c.key).sort());
+  for(const field of ['bestDpsConfirmed','bestValueConfirmed'])
+    assert.deepEqual(actual.checkpoint[field],expected.checkpoint[field]);
+  assert.equal(actual.checkpoint.bestDpsConfirmed.simulation.dps,2000);
+  const legacy=build(undefined), first=await optimizeAuctionGearEnhancements(legacy.input);
+  legacy.input.estimateRatings=weighted.input.estimateRatings;
+  await complete(legacy,first);
+  assert.deepEqual(legacy.calls,old.calls);
+});

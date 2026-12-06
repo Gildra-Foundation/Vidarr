@@ -142,6 +142,29 @@ function buildRecords(): EnhancementRecord[] {
 }
 
 export const auctionEnhancementRecords: readonly EnhancementRecord[] = buildRecords();
+// Pinned 18428cd sc_scale_data.inc, spell scaling column 14 (-7).
+// Only scheduling uses these direct components. A spell, proc or socket
+// interaction can still change the winner, even for equal nominal ratings.
+const cappedBudgets = new Map([[60, 23.93562857], [70, 29.95500085], [80, 33.63146077]]);
+const gemEnchants = new Map(auctionEnhancementRecords.filter(row => row.kind === "gem")
+  .map(row => [row.simulationId, num(gem.get(row.gemPropertiesId ?? -1)?.payload ?? {}, "Enchant_ID")]));
+export function directRatingHint(kind: Enhancement["kind"], id: number) {
+  const e = enchant.get(kind === "gem" ? gemEnchants.get(id) ?? -1 : id)?.payload;
+  if (!e || num(e, "ScalingClass") !== -7 || num(e, "Condition_ID") !== 0) return;
+  const budget = cappedBudgets.get(num(e, "MaxLevel"));
+  if (!budget) return;
+  const result = [0, 0, 0, 0];
+  for (let i = 0; i < 3; i++) {
+    if (num(e, "Effect_" + i) !== 5) continue;
+    const axis = [32, 36, 49, 40].indexOf(num(e, "EffectArg_" + i));
+    if (axis < 0) continue;
+    const amount = Math.round(budget * Number(e["EffectScalingPoints_" + i]));
+    if (!Number.isSafeInteger(amount) || amount < 0) return;
+    result[axis] += amount;
+  }
+  return result.some(Boolean) ? result : undefined;
+}
+
 export const auctionEnhancementConsumableIds = [...new Set(auctionEnhancementRecords.map(r=>r.consumableItemId))];
 export const auctionEnhancementCatalogInfo = {
   version: snapshot.schemaVersion, build: snapshot.build, revision: snapshot.revision,

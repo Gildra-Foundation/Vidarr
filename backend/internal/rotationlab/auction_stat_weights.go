@@ -65,9 +65,12 @@ func auctionStatProbes(primary string) ([]string, []batchCandidate) {
 
 func (e *SimCEngine) weightedBaseline(ctx context.Context, input SimulationInput) (batchMeasurement, *auctionStatWeights) {
 	primary := auctionPrimary(input.Spec)
-	if !input.auctionWeights || input.Precision != auctionCandidatePrecision || input.Armory == nil || input.GearChange != nil || len(input.GearChanges) != 0 || primary == "" {
+	if !input.auctionWeights || input.Precision != auctionCandidatePrecision || input.Armory == nil || input.GearChange != nil || primary == "" {
 		return batchMeasurement{}, nil
 	}
+	// The planner may explicitly calibrate a changed leader. profileForInput
+	// writes its validated GearChanges to the primary profile before every
+	// stat probe inherits it. Ordinary candidate calls omit the opt-in header.
 	// Optional calibration must leave room for an ordinary baseline on slow workers.
 	probeCtx, cancel := context.WithTimeout(ctx, 12*time.Second)
 	defer cancel()

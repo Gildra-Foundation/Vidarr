@@ -1,7 +1,12 @@
 import type { OwnedAuctionGearChange } from "./auctionGearEnhancementOptimizer";
 
-// Pinned 18428cd DBC, authenticated level-90 player. Rows are critical strike,
-// haste, mastery and versatility. Each column adds 1..5 integer gem rating.
+// Pinned 18428cd DBC. verify-gem-pairs and verify-rating-suffixes prove
+// these individual jewelry ratings plateau by level 80. Other joint proofs
+// (host normalization, suffixes and cross-slot swaps) remain level-90 only.
+export const cappedJewelryLevel = (level?: number) =>
+  level !== undefined && Number.isInteger(level) && level >= 80 && level <= 90;
+
+// Rows are critical strike, haste, mastery and versatility. Each column adds 1..5 integer gem rating.
 const gemRanks90 = [
   [[], [115803, 115809], [127760, 130215, 153710], [130219, 154126], [151580, 168639]],
   [[], [115804, 115806, 115811, 115813], [127761, 130216, 153711], [130220, 154127], [151583, 168641]],

@@ -160,6 +160,7 @@ for line in (data / 'spell_item_enchantment.inc').open():
         if int(row[5]):
             spell_enchants[int(row[5])] = eid
         if eid in joint_ratings or eid in weapon_ratings:
+            if eid in joint_ratings: assert cap <= 80, (eid, cap)
             kinds, stats = [list(map(int, row[i].split(','))) for i in (2, 3)]
             assert kinds == [5, 0, 0] and stats[1:] == [0, 0]
             assert scaling_min == 0 and 0 < cap <= 90 and scaling in class_id

@@ -1200,3 +1200,14 @@ test('only the original candidate baseline requests native stat calibration', as
     await pending;
   }
 });
+
+test('a changed enhancement leader requests fresh weights with the purchased gear', async () => {
+  const { state, run } = fixture();
+  const pending = run.calibrateLeader([option(42)], signal());
+  await tick();
+  const request = state.requests.at(-1);
+  assert.equal(request.headers['X-Gildra-Auction-Weights'], '1');
+  assert.equal(request.ids[0], 42);
+  request.finish();
+  await pending;
+});

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import { directRatingHint } from "../../../lib/wow/auctionEnhancementCatalog.ts";
 import { talentSpecThemes } from "../../../lib/talentSpecThemes.ts";
 import { auctionWeightEstimator, orderWeightedOffers } from "../../../lib/wow/auctionGearWeights.ts";
 import { nativeGearSimulationMeasurement } from "../../../lib/wow/gearSimulation.ts";
@@ -234,4 +235,25 @@ test("quick warmup checks a cheaper subset when a marginal fourth purchase hurts
   assert.equal(full.result.exhaustiveComplete,true);
   assert.equal(full.result.validCombinations,54);
   assert.equal(full.result.comparison.candidateDps,1300);
+});
+
+test("rating changes net against purchased socketed gear before the haste/mastery interaction", () => {
+  const slopes = Object.fromEntries(["strength",...axes].map(key=>[key,[3,1]]));
+  const {options,weightContext,auctionWeightsV1} = fixture({slug:"fury-warrior"}, "strength", slopes, [[0,0,-10,0,0]]);
+  auctionWeightsV1.pairResiduals = Object.fromEntries(axes.flatMap((a,i)=>axes.slice(i+1).map(b=>[a+"+"+b,225])));
+  const estimate = auctionWeightEstimator({...measurement(1000),auctionWeightsV1},weightContext);
+  options[0].candidate.variants[0].resolution.enhancements.socketCount=1;
+  assert.equal(estimate(options),undefined);
+  assert.equal(estimate.withRatings(options,[0,10,0,0]),1000);
+  assert.equal(estimate.withRatings(options,[0,20,10,0]),1035);
+  assert.equal(estimate.withRatings(options,[0,0,10,0]),980);
+  assert.equal(estimate.withRatings(options,[0,NaN,10,0]),undefined);
+});
+
+test("direct component hints use the pinned scaling cap and separate gem and enchant IDs", () => {
+  assert.deepEqual(directRatingHint("gem", 192935), [0, 2, 0, 5]);
+  assert.deepEqual(directRatingHint("gem", 240861), [0, 11, 0, 4]);
+  assert.deepEqual(directRatingHint("enchant", 8020), [0, 22, 0, 0]);
+  assert.equal(directRatingHint("gem", 8020), undefined);
+  assert.equal(directRatingHint("enchant", 0), undefined);
 });

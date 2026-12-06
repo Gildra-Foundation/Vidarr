@@ -57,6 +57,9 @@ scaling = (root / "sc_scale_data.inc").read_text().split("double __spell_scaling
 scaling = re.sub(r"//[^\n]*", "", scaling)
 budgets = [[float(x) for x in row.split(",") if x.strip()] for row in re.findall(r"\{([^{}]+)\}", scaling)]
 assert len(budgets) == 23 and all(len(row) == 90 for row in budgets)
+catalog = proof.with_name("auctionEnhancementCatalog.ts").read_text()
+caps = json.loads(catalog.split("const cappedBudgets = new Map(", 1)[1].split(");", 1)[0])
+assert caps == [[level, budgets[14][level-1]] for level in (60, 70, 80)]
 # Extract the worker's observable rating for each supported explicit armor enchant.
 worker = proof.parents[4] / "backend/internal/rotationlab/armor_batch.go"
 armor = {}
@@ -105,22 +108,23 @@ for gem, rating in gem_ratings.items():
     enchant, color, description = properties[items[gem]]
     low, high, amounts = enchants[enchant]
     assert color == 14 and description == 0 and 0 <= low <= 120 and high == 0
-    assert amounts[89] == (rating,), (gem, rating, amounts[89])
+    assert all(v == (rating,) for v in amounts[79:]), (gem, rating, amounts[79:])
     # The owned item retains its native level and bonuses. Either both
     # explicit replacement gems pass the exact native host gate, or neither does.
     assert gate_by_rating.setdefault(rating, (low, high)) == (low, high)
 for eid, rating in enchant_ratings.items():
     low, high, amounts = enchants[eid]
-    assert low == 120 and high == 0 and amounts[89] == (rating,), (eid, amounts[89])
-print(f"Verified {len(gem_ratings)} gem ratings and {len(enchant_ratings)} enchant ratings at level 90")
+    assert low == 120 and high == 0 and all(v == (rating,) for v in amounts[79:]), (eid, amounts[89])
+print(f"Verified {len(gem_ratings)} gem ratings and {len(enchant_ratings)} enchant ratings at levels 80–90")
 
 for sku, (tag, ratings) in midnight.items():
     enchant, color, actual_tag = properties[items[sku]]
     low, high, levels = enchants[enchant]
     assert (color, actual_tag, low, high) == (14, tag, 80, 0)
+    assert all(v == levels[89] for v in levels[79:])
     actual = [sum(value for stat, value in levels[89] if stat == axis) for axis in rating_stats]
     assert actual == ratings, (sku, ratings, actual)
-print(f"Verified {len(midnight)} Midnight socket IDs, descriptions and individually rounded level-90 ratings")
+print(f"Verified {len(midnight)} Midnight socket IDs, descriptions and individually rounded ratings at levels 80–90")
 
 stamina_per_rank = {}
 for eid, (slot, stat) in armor.items():
