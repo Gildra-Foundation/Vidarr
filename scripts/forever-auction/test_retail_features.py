@@ -6,7 +6,7 @@ import time
 import unittest
 
 from auctions import Buyouts
-from combat_batches import canonical, survivors
+from combat_batches import Battles, CombatPool, canonical, survivors
 from encounters import apply, settings
 from improvements import market_book
 from market_jobs import Jobs, WeightCache, validate
@@ -80,7 +80,7 @@ class Parity(unittest.TestCase):
                 self.search(mode="full",limit=3,publish=pause,weight_cache=cache)
             resumed=self.search(mode="full",limit=3,resume=cut,weight_cache=cache)
             fresh=self.search(mode="full",limit=3,weight_cache=cache)
-            for k in ("bestDps","bestValue","scored","visited","cursor","unaffordable"):
+            for k in ("bestDps","bestValue","scored","visited","cursor","unaffordable","quickComparison"):
                 self.assertEqual(resumed[k],fresh[k])
             self.assertEqual(fresh["simulationFights"],0)
             for owner,release in (("alice","s"),("bob","r")):
@@ -151,3 +151,36 @@ class Parity(unittest.TestCase):
                 settings(dict(encounter=primary,compareScenarios=invalid))
         with self.assertRaisesRegex(ValueError,"full search"):
             validate(dict(house=111,budgetGold=1,mode="quick",enhanced=True),self.catalog,{111:{"faction":1}})
+
+
+    def test_full_reports_quick_winners_even_when_preview_misses_the_best(self):
+        for limit in (1, 3, 72):
+            quick = self.search(mode="quick",limit=limit)
+            full = self.search(mode="full",limit=limit)
+            self.assertNotIn("quickComparison",quick)
+            for key in ("bestDps","bestValue","scored"):
+                self.assertEqual(full["quickComparison"][key],quick[key])
+            if limit==1:
+                self.assertLess(quick["bestDps"]["dps"],full["bestDps"]["dps"])
+                self.assertIsNone(quick["bestValue"])
+
+    def test_screening_continues_at_first_unused_seed_only_for_fixed_duration(self):
+        class SeedStream(CombatPool):
+            def score_many(self,requests):
+                return [list(range(int(r["simOptions"]["randomSeed"]),
+                                   int(r["simOptions"]["randomSeed"])+r["simOptions"]["iterations"]))
+                        for r in requests]
+
+        for variation,expected in ((0,750),(5,882)):
+            self.p["encounter"]["durationVariation"] = variation
+            self.p["simOptions"] = dict(randomSeed="1701",iterations=750,useLabeledRands=True)
+            player = PlayerGear(self.p,self.catalog)
+            counts = dict(simulationFights=0,batches=0,cacheHits=0)
+            battles = Battles(SeedStream(None),player,None,counts)
+            for n in (32,100,750):
+                self.assertEqual(battles.measure([player.original],n)[0],list(range(1701,1701+n)))
+            self.assertEqual(counts["simulationFights"],expected)
+            other = deepcopy(self.p["encounter"])
+            other["duration"] += 5
+            self.assertEqual(battles.measure([player.original],750,other)[0],list(range(1701,2451)))
+            self.assertEqual(counts["simulationFights"],expected+750)

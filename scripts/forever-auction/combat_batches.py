@@ -71,9 +71,20 @@ class Battles:
         self.scorer,self.player,self.counts = scorer,player,counts
         self.cache = cache if hasattr(cache,"get_fights") else None
         self.local = OrderedDict()
+        self.prefixes = {}
+        options = player.request["simOptions"]
+        fight = player.request["encounter"]
+        # WoWSims reseeds fight i with randomSeed + i. Restrict continuation
+        # to fixed-length, labeled streams for this profile's primary encounter.
+        self.continue_rounds = (
+            isinstance(scorer, CombatPool) and options["iterations"] > 100
+            and not fight.get("durationVariation") and not fight.get("useHealth")
+            and options.get("useLabeledRands") and int(options["randomSeed"]) > 0
+        )
         self.profile = hashlib.sha256(json.dumps(player.request,sort_keys=True,separators=(",",":")).encode()).digest()
 
     def measure(self, gears, iterations, encounter=None):
+        progressive = self.continue_rounds and encounter is None
         unique = {}
         keys = []
         for gear in gears:
@@ -87,20 +98,31 @@ class Battles:
             ready.update(self.cache.get_fights([k for k in unique if k not in ready]))
         missing = [k for k in unique if k not in ready]
         requests = []
+        prefixes = {}
         for key in missing:
             req = deepcopy(self.player.request)
-            req["simOptions"]["iterations"] = iterations
+            prefix = self.prefixes.get(canonical(unique[key],self.player.catalog), ()) if progressive else ()
+            offset = len(prefix) if len(prefix) < iterations else 0
+            if offset:
+                prefixes[key] = prefix
+                req["simOptions"]["randomSeed"] = str(int(req["simOptions"]["randomSeed"])+offset)
+            req["simOptions"]["iterations"] = iterations-offset
             req["raid"]["parties"][0]["players"][0]["equipment"]["items"] = [x.proto() for x in unique[key]]
             if encounter is not None:
                 req["encounter"] = deepcopy(encounter)
             requests.append(req)
         if requests:
             samples = dict(zip(missing,batch(self.scorer,requests),strict=True))
+            for key, prefix in prefixes.items():
+                samples[key] = prefix + samples[key]
             if self.cache:
                 self.cache.put_fights(samples)
             ready.update(samples)
             self.counts["batches"] += 1
-        self.counts["simulationFights"] += len(missing)*iterations
+        if progressive and iterations in (32,100):
+            for key,gear in unique.items():
+                self.prefixes[canonical(gear,self.player.catalog)] = ready[key]
+        self.counts["simulationFights"] += len(missing)*iterations-sum(map(len,prefixes.values()))
         self.counts["cacheHits"] += len(keys)-len(missing)
         self.local.update(ready)
         while len(self.local)>512:

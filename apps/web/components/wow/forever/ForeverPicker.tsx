@@ -58,6 +58,7 @@ type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardEr
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type Job = { id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
+  quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
   roundIterations?:number; roundTotal?:number; roundDone?:number; cut32?:number; cut100?:number;
   simulationFights?:number; cacheHits?:number; enhanced?:boolean; commodityUpdated?:string;
@@ -92,6 +93,7 @@ function Recommendation({ row, value, lang, finished }: { row?:Winner|null; valu
 }
 
 export function ForeverPicker({lang}:{lang:Lang}) {
+  const copy=foreverPickerCopy[lang];
   const ru=lang==="ru";
   const t=(en:string,ruText:string)=>ru?ruText:en;
   const encounterName=(e:Encounter)=>encounters[e.scenario][ru?"ru":"en"]+" · "+e.fightLengthSeconds+t(" s"," с")+
@@ -184,6 +186,9 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     job?.stage==="simulate"&&total&&Number.isSafeInteger(total)?{completed:job.visited??0,total}:null;
   const unresolved=Object.entries(job?.marketCounts??{}).filter(([k])=>k.startsWith("unresolved")).reduce((n,[,v])=>n+v,0);
   const pending=active(job);
+  const quick=job?.state==="done" && job.domainExhausted ? job.quickComparison : undefined;
+  const gap=quick && job?.bestDps ? job.bestDps.dps-quick.bestDps.dps : 0;
+  const number=(n:number,digits=2)=>n.toLocaleString(lang,{maximumFractionDigits:digits});
   const measured=[...(job?.weights??[]),...(job?.weaponWeights??[])];
   return <div className={styles.body}>
     <AtlasSection id="auction-search" title={t("Character and auction","Персонаж и аукцион")}>
@@ -215,10 +220,10 @@ export function ForeverPicker({lang}:{lang:Lang}) {
             {slots.map((s,i)=><option key={s} value={i}>{ru?slotRu[i]:s}</option>)}
           </AtlasSelect>
         </AtlasField>
-        <AtlasField htmlFor="fa-mode" label={t("Search","Режим")} hint={mode==="quick"?t("Screens up to 72 loadouts in 32 and 100 fights. Finalists get 750. May miss a better option.","До 72 сборок. Отбор за 32 и 100 боёв, финал за 750. Можно пропустить лучший вариант."):
+        <AtlasField htmlFor="fa-mode" label={copy.searchMode} hint={mode==="quick"?t("Screens up to 72 loadouts in 32 and 100 fights. Finalists get 750. May miss a better option.","До 72 сборок. Отбор за 32 и 100 боёв, финал за 750. Можно пропустить лучший вариант."):
           mode==="enhanced"?t("Includes available permanent enchants, armor kits and scopes in your budget. Can take hours.",
             "Включает в бюджет доступные чары, накладки и прицелы для своих вещей и покупок. Может занять часы."):
-          t("Checks every affordable combination of recognized listings. This can take hours. Results appear during the search.","Проверяет все доступные сочетания распознанных лотов в бюджете. Поиск может занять часы. Найденные сборки появляются по ходу расчёта.")}>
+          copy.fullHint}>
           <AtlasSelect id="fa-mode" value={mode} onChange={e=>setMode(e.target.value)}>
             <option value="quick">{t("Quick · gear","Быстрый · экипировка")}</option>
             <option value="full">{t("Full · gear","Полный · экипировка")}</option>
@@ -269,6 +274,22 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
       <div className={styles.results}><Recommendation lang={lang} row={job.bestDps} finished={!pending}/><Recommendation lang={lang} row={job.bestValue} finished={!pending} value/></div>
+      {quick && job.bestDps && <div className={styles.weights}>
+        <table><caption>{copy.compareTitle}</caption>
+          <thead><tr><th>{copy.searchMode}</th><th>{copy.verified}</th>
+            <th>{copy.bestDps}</th><th>{copy.priceGold}</th>
+            <th>{copy.bestPerGold}</th></tr></thead>
+          <tbody>{[quick,job].map((result,index)=><tr key={index}>
+            <th scope="row">{index===0?copy.quickMode:copy.fullMode}</th>
+            <td>{number(result.scored??0)}</td>
+            <td>{number(result.bestDps!.dps)}</td><td>{number(result.bestDps!.copper/10000,4)}</td>
+            <td>{result.bestValue?.gainPerGold!=null?number(result.bestValue.gainPerGold,4):"—"}</td>
+          </tr>)}</tbody>
+        </table>
+        <p>{gap>0 ? <>
+          {copy.quickGap} {number(gap,4)} DPS ({number(100*gap/job.bestDps.dps,3)}%)
+        </> : copy.sameMaximum}</p>
+      </div>}
       {!!job.comparisons?.length && <div className={styles.weights}>
         <table><caption>{t("DPS in other encounters","DPS в других боях")}</caption>
           <thead><tr><th>{t("Encounter","Бой")}</th><th>{t("Equipped","Сейчас")}</th><th>{t("Highest DPS","Максимум DPS")}</th>

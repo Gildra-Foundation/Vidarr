@@ -331,7 +331,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
 
     errors = stat_corners.weight_errors(details)
 
-    def preview(domain):
+    def preview(domain, replay_quick=False):
         def propose(coefficients, calibration=None):
             return quick_baskets(player,book,domain,coefficients,budget,limit,weapon_weights,calibration)
         if model is None:
@@ -355,13 +355,15 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             # Keep both beams. A local slope can miss a strong purchase after other swaps.
             pool = list(dict.fromkeys(g for pair in zip_longest(propose(fitted,model),propose(weights))
                                       for g in pair if g is not None))
-            if mode=="quick" and iterations>100 and len(pool)>limit:
+            if (mode=="quick" or replay_quick) and iterations>100 and len(pool)>limit:
                 score = item_score(player,fitted,weapon_weights)
                 estimate = basket_estimator(player,score,stat_corners.interactions(player,model,fitted))
                 pool = swap_calibration.refine(player,book,budget,pool,estimate,battles,baseline,
-                                               limit,lambda: event("weights"))
+                                               limit,lambda: event("simulate" if replay_quick else "weights"),
+                                               full_iterations=iterations if replay_quick else None)
         selected,screened = stat_corners.screen(player,book,budget,pool,weights,model,base_dps,limit,reserved,errors=errors)
-        status["previewScreened"] += screened
+        if not replay_quick:
+            status["previewScreened"] += screened
         return selected
 
     early = preview(options)
@@ -377,14 +379,14 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             items[SLOTS.index(change["slot"])] = Worn.from_item(change["item"])
         return tuple(items)
 
-    def consider(g,receipt,samples):
+    initial = status["bestDps"]
+    def consider(g,receipt,samples,leaders):
         cost,ids = receipt
         dps = statistics.mean(samples)
         gain = dps-base_dps
         value = gain*COPPER_PER_GOLD/cost if cost>0 and gain>0 else None
-        counts["scored"] += 1
-        current = status["bestDps"]
-        efficient = status["bestValue"]
+        current = leaders["bestDps"]
+        efficient = leaders["bestValue"]
         wins = (-dps,cost,g)<(-current["dps"],current["copper"],restore(current))
         saves = value is not None and (not efficient or
             (-value,-dps,cost,g)<(-efficient["gainPerGold"],-efficient["dps"],efficient["copper"],restore(efficient)))
@@ -406,9 +408,9 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         row = dict(changes=changes,lots=ids,purchases=purchased,copper=cost,dps=dps,gain=gain,gainPerGold=value,
                    gainStandardError=statistics.stdev(paired)/math.sqrt(iterations))
         if wins:
-            status["bestDps"] = row
+            leaders["bestDps"] = row
         if saves:
-            status["bestValue"] = row
+            leaders["bestValue"] = row
 
     def measure(rows,n):
         out = []
@@ -420,18 +422,22 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             status["roundDone"] = len(out)
         return out
 
-    def evaluate(gears):
+    def eligible(gears, totals):
         candidates = []
         for g in gears:
             if ((implicit_offhand and g[15] != player.original[15]
                  and catalog.items.get(g[14].base,{}).get("handType") != 4) or not player.valid(g)):
-                counts["incompatible"] += 1
+                totals["incompatible"] += 1
                 continue
             receipt = player.receipt(g,book,budget)
             if receipt is None:
-                counts["unaffordable"] += 1
+                totals["unaffordable"] += 1
             elif g!=player.original:
                 candidates.append((g,receipt))
+        return candidates
+
+    def evaluate(gears):
+        candidates = eligible(gears, counts)
         if mode=="quick" and iterations>100:
             for n in (32,100):
                 if len(candidates)<2:
@@ -444,7 +450,8 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         if candidates:
             scores = measure(candidates,iterations)
             for (g,receipt),samples in zip(candidates,scores,strict=True):
-                consider(g,receipt,samples)
+                consider(g,receipt,samples,status)
+            counts["scored"] += len(candidates)
         if player.original in gears:
             counts["scored"] += 1
         for n in ("32","100"):
@@ -474,6 +481,28 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         status["earlyCursor"] += len(window)
         event("simulate",True)
     if mode=="full":
+        if not hasattr(book,"improvements"):
+            # Preview and exhaustive search share the same gear, combat seeds,
+            # and auction snapshot. Reuse the complete fights already measured.
+            comparison = (resume or {}).get("quickComparison")
+            if comparison is None:
+                # Preserve the original full-search cursor, including paused jobs.
+                # The quick beam additionally calibrates repeated slot swaps.
+                quick_gears = preview(options, replay_quick=True) if model and iterations>100 and domain_size>limit else early
+                rows = eligible(quick_gears,dict(incompatible=0,unaffordable=0))
+                scores = {}
+                for offset in range(0,len(rows),WINDOW):
+                    gears = [g for g,_ in rows[offset:offset+WINDOW]]
+                    scores.update(zip(gears,battles.measure(gears,iterations),strict=True))
+                if iterations>100:
+                    for n in (32,100):
+                        if len(rows)<2:
+                            break
+                        rows = survivors(rows,[scores[g][:n] for g,_ in rows],baseline)
+                comparison = dict(bestDps=initial,bestValue=None,scored=len(rows)+int(player.original in quick_gears))
+                for gear,receipt in rows:
+                    consider(gear,receipt,scores[gear],comparison)
+            status["quickComparison"] = comparison
         seen = set(early)
         # A prefix can only need more physical copies as slots are filled.
         # Leave every unassigned slot empty and credit the entire owned stock.
