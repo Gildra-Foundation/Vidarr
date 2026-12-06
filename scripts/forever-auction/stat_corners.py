@@ -18,15 +18,36 @@ MARGIN = .001
 NAMES = {i:name for name,i in FIELDS}
 
 
-def plain(catalog, worn):
+def weight_errors(details):
+    """Bound the error of the mean slope without assuming independent step probes."""
+    observed = {}
+    indices = dict(FIELDS)
+    for row in details:
+        observed.setdefault(indices[row["stat"]],[]).append(row["standardError"])
+    return {i:statistics.mean(values) for i,values in observed.items()}
+
+
+def plain(catalog, worn, *, allow_enchant=False):
     if not worn.base:
         return True
     item = catalog.items[worn.base]
-    return not (worn.enchant or any(item.get(k) for k in (
+    return not ((worn.enchant and not allow_enchant) or any(item.get(k) for k in (
         "itemEffects","procRate","setId","setName","areaTypes","mobTypes","pseudoStats",
         "weaponSkills","creatureFamilies")) or
         set(item["scalingOptions"]["0"])-{"ilvl","stats","randPropPoints"} or
         set(catalog.suffixes.get(worn.suffix,{}))-{"id","name","stats"})
+
+
+def stat_candidate(player, worn):
+    # Only use a static enchant for calibrating a range. The elimination
+    # screen still protects every change involving an enchanted instance.
+    if not plain(player.catalog,worn,allow_enchant=True):
+        return False
+    if not worn.enchant:
+        return True
+    effect = player.enchant_effect(worn)
+    return any(effect.get("stats",())) and not any(effect.get(k) for k in (
+        "enchantEffects","procKind","procRate","weaponDamage","pseudoStats"))
 
 
 def all_ranges(player, options, weights):
@@ -36,12 +57,12 @@ def all_ranges(player, options, weights):
         if slot >= 14:
             continue
         old = player.original[slot]
-        base = player.catalog.raw_stats(old.variant) if old.base else {}
+        base = player.ranking_stats(old)
         lo,hi = dict(base),dict(base)
         for w in items:
-            if w == old or not plain(player.catalog,w):
+            if w == old or not stat_candidate(player,w):
                 continue
-            stats = player.catalog.raw_stats(w.variant) if w.base else {}
+            stats = player.ranking_stats(w)
             for i in lo.keys() | stats.keys():
                 v = stats.get(i,0)
                 lo[i] = min(lo.get(i,0),v)
@@ -170,15 +191,16 @@ def interactions(player, model, fitted):
 
     @lru_cache(maxsize=None)
     def values(worn):
-        stats = player.catalog.raw_stats(worn.variant) if worn.base else {}
+        stats = player.ranking_stats(worn)
         return {i:stats.get(i,0) for i in model.indices}
 
     def correction(changes):
         delta = Counter()
         for slot,item in changes:
-            if slot < 14:
-                delta.subtract(values(player.original[slot]))
-                delta.update(values(item))
+            # The weapon DPS term is separate. Its ordinary stats still interact
+            # with the rest of the gear inside the measured range.
+            delta.subtract(values(player.original[slot]))
+            delta.update(values(item))
         joint = model.interpolate(delta)
         if joint is None:
             return 0
@@ -196,11 +218,11 @@ def boundary_swaps(player,book,budget,domain,model,limit):
         if slot>=14:
             continue
         old = player.original[slot]
-        start = player.catalog.raw_stats(old.variant) if old.base else {}
+        start = player.ranking_stats(old)
         for item in items:
-            if item==old or not item.base or not plain(player.catalog,item):
+            if item==old or not item.base or not stat_candidate(player,item):
                 continue
-            stats = player.catalog.raw_stats(item.variant)
+            stats = player.ranking_stats(item)
             for i,knee in knees:
                 delta = stats.get(i,0)-start.get(i,0)
                 if not delta:
@@ -221,7 +243,7 @@ def boundary_swaps(player,book,budget,domain,model,limit):
     return list(dict.fromkeys(ordered))[:max(1,limit//6)]
 
 
-def screen(player, book, budget, candidates, weights, model, baseline, limit, reserved=()):
+def screen(player, book, budget, candidates, weights, model, baseline, limit, reserved=(), *, errors=None):
     """Keep uncertain buys and both objectives. These estimates are not DPS proofs."""
     adjusted = model.adjusted(weights)
     selected = set(model.indices)
@@ -250,6 +272,10 @@ def screen(player, book, budget, candidates, weights, model, baseline, limit, re
                                     for i,v in delta.items()):
                 protected.append(gear)
                 continue
+            # A small difference of large, noisy terms can reverse sign.
+            # Shared seeds make independent-error propagation inappropriate.
+            if errors:
+                error += 3*sum(abs(v)*errors.get(i,0) for i,v in delta.items())
             raw = sum(weights[i]*v for i,v in delta.items() if v)
             fitted = sum(adjusted[i]*v for i,v in delta.items() if v)
             mixed = joint-origin+sum(weights[i]*v for i,v in delta.items() if v and i not in selected)

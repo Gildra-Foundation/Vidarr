@@ -9,6 +9,7 @@ from combat_batches import Battles, CombatPool, WINDOW, batch, survivors
 from encounters import apply
 import stat_corners
 import stat_curves
+import swap_calibration
 import json
 import math
 from pathlib import Path
@@ -125,23 +126,35 @@ def weapon_dps(item):
     return scaling.get("unroundedDps",0)
 
 
-def shortlists(player,book,options,weights,budget,weapon_weights,correction=None):
-    """Seed each slot with high estimated gains, efficient buys, weapons and effects."""
+def item_score(player,weights,weapon_weights):
     catalog = player.catalog
-    stats_cache = {}
+    @lru_cache(maxsize=None)
+    def stat_score(w):
+        return sum(weights.get(i,0)*v for i,v in player.ranking_stats(w).items())
+
     @lru_cache(maxsize=None)
     def score(slot,w):
         if not w.base:
             return 0
-        if w.variant not in stats_cache:
-            stats_cache[w.variant] = sum(weights.get(i,0)*v for i,v in catalog.raw_stats(w.variant).items())
-        raw = stats_cache[w.variant]
-        if w.enchant and hasattr(book,"improvements"):
-            effect = next(e for e in catalog.enchants[w.enchant] if player.enchant_fits(e,catalog.items[w.base]))
-            raw += sum(weights.get(i,0)*v for i,v in enumerate(effect.get("stats",[])))
+        raw = stat_score(w)
         if slot in weapon_weights:
             raw += weapon_weights[slot]*weapon_dps(catalog.items[w.base])
         return raw
+    return score
+
+
+def basket_estimator(player,score,correction):
+    def estimate(gear):
+        changes = [(i,w) for i,w in enumerate(gear) if w!=player.original[i]]
+        linear = sum(score(i,w)-score(i,player.original[i]) for i,w in changes)
+        return linear+correction(changes) if correction else linear
+    return estimate
+
+
+def shortlists(player,book,options,weights,budget,weapon_weights,correction=None):
+    """Seed each slot with high estimated gains, efficient buys, weapons and effects."""
+    catalog = player.catalog
+    score = item_score(player,weights,weapon_weights)
     @lru_cache(maxsize=None)
     def price(w):
         if not w.base or w in player.owned:
@@ -174,6 +187,7 @@ def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None,m
     """Bound the preview, while keeping representatives for both price objectives."""
     correction = stat_corners.interactions(player,model,weights) if model else None
     choices,score = shortlists(player,book,options,weights,budget,weapon_weights or {},correction)
+    estimate = basket_estimator(player,score,correction)
     original = player.original
     single = []
     beam = [original]
@@ -191,10 +205,7 @@ def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None,m
                 receipt = player.receipt(g,book,budget)
                 if receipt is None:
                     continue
-                estimate = sum(score(i,b)-score(i,a) for i,(a,b) in enumerate(zip(original,g,strict=True)) if a!=b)
-                if correction:
-                    estimate += correction((i,w) for i,w in enumerate(g) if w!=original[i])
-                expanded[g] = (estimate,receipt[0])
+                expanded[g] = (estimate(g),receipt[0])
                 if gear==original and x!=original[slot]:
                     single.append(g)
         by_dps = sorted(expanded,key=lambda g:(-expanded[g][0],expanded[g][1],g))
@@ -318,6 +329,8 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                       cornerWeights=[dict(stat=stat_corners.NAMES[i],low=lo,high=hi,dpsPerUnit=fitted[i])
                                      for i,lo,hi in axes])
 
+    errors = stat_corners.weight_errors(details)
+
     def preview(domain):
         def propose(coefficients, calibration=None):
             return quick_baskets(player,book,domain,coefficients,budget,limit,weapon_weights,calibration)
@@ -342,7 +355,12 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             # Keep both beams. A local slope can miss a strong purchase after other swaps.
             pool = list(dict.fromkeys(g for pair in zip_longest(propose(fitted,model),propose(weights))
                                       for g in pair if g is not None))
-        selected,screened = stat_corners.screen(player,book,budget,pool,weights,model,base_dps,limit,reserved)
+            if mode=="quick" and iterations>100 and len(pool)>limit:
+                score = item_score(player,fitted,weapon_weights)
+                estimate = basket_estimator(player,score,stat_corners.interactions(player,model,fitted))
+                pool = swap_calibration.refine(player,book,budget,pool,estimate,battles,baseline,
+                                               limit,lambda: event("weights"))
+        selected,screened = stat_corners.screen(player,book,budget,pool,weights,model,base_dps,limit,reserved,errors=errors)
         status["previewScreened"] += screened
         return selected
 
@@ -384,8 +402,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             for change in changes:
                 w = Worn.from_item(change["item"])
                 if w.enchant:
-                    change["enchantName"] = next(e["name"] for e in catalog.enchants[w.enchant]
-                                                 if player.enchant_fits(e,catalog.items[w.base]))
+                    change["enchantName"] = player.enchant_effect(w)["name"]
         row = dict(changes=changes,lots=ids,purchases=purchased,copper=cost,dps=dps,gain=gain,gainPerGold=value,
                    gainStandardError=statistics.stdev(paired)/math.sqrt(iterations))
         if wins:

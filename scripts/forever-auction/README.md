@@ -112,6 +112,16 @@ python3 verify_stat_curves.py "$REFERENCE_BUNDLE/score"
 python3 verify_curve_markets.py "$WOWSIMS_CHECKOUT/assets/database/db.json" "$REFERENCE_BUNDLE/score"
 ```
 
+### Equipped stats and repeated swaps
+
+Both ranking passes include the permanent stats of each equipped enchant, even without an upgrade market. Replacing an enchanted piece loses those stats. The joint estimate applies the total change across slots, including permanent stats on weapons. The separate hand DPS coefficient is applied once. The preview widens each gain interval by three times the sum of absolute stat changes multiplied by the corresponding slope standard errors, averaged across steps. The same seeds contribute to multiple slopes.
+
+When the merged quick list exceeds its limit, the worker can sample up to 24 recurring changes at 32 paired fights each. It keeps paired slots together and groups changes affecting set bonuses. Only independently legal and affordable changes qualify. If the observed gain differs from the forecast by more than two paired standard errors, the ranking adds the difference once per matching group. This preserves the modeled cross-stat interaction. Those samples count toward simulationFights and can be reused in round one. Corrections only affect the order of the quick list. The full search never runs these probes.
+
+Run `python3 verify_equipped_weights.py "$WOWSIMS_CHECKOUT/assets/database/db.json" "$REFERENCE_BUNDLE/score"` to compare the first 32 fights with the corresponding prefix of 750 for all nine profiles. For every ordinary stat enchant in the profiles it also verifies fight-by-fight equality when its measured stats are moved into player bonuses.
+
+On EU 111 at 14:18:51 UTC on 6 December 2026, the 17-slot Fury example with 10,000 gold was scored against the 122 distinct alternative baskets from b44a0081a before its final screen. The mean absolute error of the joint DPS gain estimate fell from 35.69 to 12.63 DPS against 750 fights per basket (seed 3241701). An independent seed (6314807) on every third basket gave 34.71 and 12.73 DPS respectively. These estimates are specific to that cohort. The early rounds share the main seed with the final simulation. Neither the calibration nor the sample of 122 establishes optimality across the entire auction.
+
 ### Combat, prices and recovery
 
 Two persistent WoWSims processes receive alternating entries of each batch. The private sample cache holds at most 8,192 entries for up to a day. It keys results by release, browser owner, profile, equipment, encounter, iterations and seed. Only ordinary passive ring permutations share a combat key. Both assignments keep their own receipts. Repricing always uses the selected auction snapshot.

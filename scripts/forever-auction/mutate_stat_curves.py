@@ -18,7 +18,22 @@ NOISE = FORECAST+"flat_mean_with_disagreeing_fights_is_noise"
 REPRICE = FORECAST+"reprice_or_reorder_lots_does_not_move_a_stat_threshold"
 SCOPE = FORECAST+"curve_outside_corner_axes_and_multi_axis_interaction"
 CROSS = FORECAST+"crossing_survives_even_against_a_dominant_prediction"
+INSTANCE = "test_weight_accuracy.WeightAccuracy.test_"
+SWAP = "test_weight_accuracy.SwapCalibration.test_"
+PAIRED = SWAP+"paired_residual_preserves_interaction_and_checks_receipts"
 MUTANTS = {
+    "player_gear": [
+        ("omit owned enchant","if worn.enchant:","if False:",INSTANCE+"stat_location_invariance_generated"),
+        ("double enchant","stats.get(i,0)+value","stats.get(i,0)+2*value",INSTANCE+"replacement_loses_only_fitting_enchant_even_without_upgrade_market"),
+    ],
+    "swap_calibration": [
+        ("reverse paired residual","x-y for x,y","y-x for x,y",PAIRED),
+        ("double count stat prediction","-estimate(gear)","+estimate(gear)",PAIRED),
+        ("probe unaffordable changes","player.receipt(gear,book,budget) is not None","True",PAIRED),
+        ("split hands","(11,13,15)","(11,13)",SWAP+"group_equipment_dependencies_and_reject_noise"),
+        ("trust noisy changes","if abs(residual)>2","if abs(residual)>0",SWAP+"group_equipment_dependencies_and_reject_noise"),
+        ("disable sampling","min(24,limit//3)","0",SWAP+"quick_reuses_probes_and_full_visits_all_baskets"),
+    ],
     "stat_curves": [
         ("discard paired uncertainty","return 3*((1-t)","return 0*((1-t)",FORECAST+"paired_uncertainty_propagates_to_both_objectives"),
         ("skip noisy plateau confirmation","if uncertain:","if False:",FORECAST+"confirm_noisy_plateau_without_mixing_fight_counts"),
@@ -43,6 +58,9 @@ MUTANTS = {
         ("double cold cost","False,cost","False,cost*2",CACHE),
     ],
     "stat_corners": [
+        ("drop slope uncertainty","if errors:","if False:",INSTANCE+"uncertain_slope_protects_a_cheap_swap_in_both_directions"),
+        ("ignore hand stats","delta.update(values(item))","if slot<14: delta.update(values(item))",INSTANCE+"joint_gain_uses_total_change_including_enchants_and_hand_stats"),
+        ("omit enchant ranges","allow_enchant=True","allow_enchant=False",INSTANCE+"calibration_and_boundary_candidates_include_enchant_losses"),
         ("drop shortlist reserve","*leaders,*reserved,","*leaders,",FORECAST+"large_market_reserves_a_real_probe_on_both_sides_of_plateau"),
         ("lose one side of a cap","delta>=knee","delta>knee",FORECAST+"large_market_reserves_a_real_probe_on_both_sides_of_plateau"),
         ("skip zero slope ratings","or a[0] in RATINGS","",FORECAST+"market_with_only_capped_hit_and_removal"),
@@ -74,7 +92,9 @@ def main():
             if "Ran " not in result.stderr or "Failed to import" in result.stderr:
                 raise RuntimeError(result.stderr)
             return result.returncode
-        for suite in ("test_stat_curves","test_stat_corners"):
+        rules = "equipment-rules.json"
+        (Path(tmp)/rules).write_bytes((root/rules).read_bytes())
+        for suite in ("test_stat_curves","test_stat_corners","test_weight_accuracy"):
             if run(suite):
                 raise RuntimeError("Baseline suite is not green")
         for module,changes in MUTANTS.items():

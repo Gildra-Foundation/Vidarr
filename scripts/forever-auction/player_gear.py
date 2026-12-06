@@ -111,6 +111,21 @@ class PlayerGear:
             return False
         return True
 
+    def enchant_effect(self, worn):
+        return next(e for e in self.catalog.enchants[worn.enchant]
+                    if self.enchant_fits(e,self.catalog.items[worn.base]))
+
+    def ranking_stats(self, worn):
+        """Permanent stats of the equipped instance, irrespective of how it was acquired."""
+        if not worn.base:
+            return {}
+        stats = self.catalog.raw_stats(worn.variant)
+        if worn.enchant:
+            for i,value in enumerate(self.enchant_effect(worn).get("stats",())):
+                if value:
+                    stats[i] = stats.get(i,0)+value
+        return stats
+
     def eligible_slots(self, item):
         cls = self.rules
         if ((item.get("classAllowlist") and cls["id"] not in item["classAllowlist"])
