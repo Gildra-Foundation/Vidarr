@@ -7,10 +7,8 @@ import { CHARACTERS_KIT } from "@/lib/wow/charactersKit";
 import { itemQualityColors } from "@/lib/atlas/dataPalette";
 import type { AuditGearQuality, CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { AuctionGearRecommendationGroup } from "@/lib/wow/auctionGearRecommendations";
-import type { GearFarmResult } from "@/lib/wow/gearFarm/types";
 import { buildUpgradePlan, filterUpgradePlan, upgradeFilterCounts, type UpgradeFilter, type UpgradeSlot, type UpgradeSource, type UpgradeSourceKind } from "@/lib/wow/upgradePlan";
 import { AuctionGearOptimizer } from "./AuctionGearOptimizer";
-import { GearFarmPlanner } from "./GearFarmPlanner";
 import { GearPlannerItem } from "./GearPlannerItem";
 import { auctionFormats, formatGold } from "./auctionFormat";
 import { characterUpgradesCopy, upgradeSlotName, type CharacterUpgradesCopy } from "./characterUpgradesCopy";
@@ -27,26 +25,18 @@ const qualityStyle = (quality: AuditGearQuality) => {
 const sourceIcons: Record<UpgradeSourceKind, typeof Coins> = { dungeon: Landmark, raid: Swords, world: Mountain, auction: Coins };
 const filters: UpgradeFilter[] = ["attention", "sources", "fixes", "all"];
 
-/**
- * The Upgrades tab of a character page: what to upgrade (every slot, measured gains first, then the weakest
- * by item level, with enchant/gem fixes and the best replacement found), then the dungeon/raid loot search and
- * the Auction House search. Their confirmed results feed the slot list, so nothing is fetched twice.
- */
+/** Confirmed Auction House recommendations feed the slot overview without a second search. */
 export function CharacterUpgrades({ snapshot, snapshotKey, localePrefix, plaqueClassName }: {
   snapshot: CharacterAuditSnapshot;
   snapshotKey: string;
   localePrefix: "" | "/ru";
   plaqueClassName?: string;
 }) {
-  const [farm, setFarm] = useState<GearFarmResult | null>(null);
   const [auction, setAuction] = useState<AuctionGearRecommendationGroup[] | null>(null);
   const onAuction = useCallback((groups: AuctionGearRecommendationGroup[] | null) => setAuction(groups?.length ? groups : null), []);
   return <>
     <MaterialPlaque kit={CHARACTERS_KIT} className={plaqueClassName}>
-      <UpgradeOverview snapshot={snapshot} farm={farm} auction={auction} ru={localePrefix === "/ru"} />
-    </MaterialPlaque>
-    <MaterialPlaque kit={CHARACTERS_KIT} className={plaqueClassName}>
-      <GearFarmPlanner characterSlug={snapshot.slug} snapshotKey={snapshotKey} localePrefix={localePrefix} onResult={setFarm} />
+      <UpgradeOverview snapshot={snapshot} auction={auction} ru={localePrefix === "/ru"} />
     </MaterialPlaque>
     <MaterialPlaque kit={CHARACTERS_KIT} className={plaqueClassName}>
       <AuctionGearOptimizer characterSlug={snapshot.slug} snapshotKey={snapshotKey} specializationSlug={snapshot.specialization.slug} localePrefix={localePrefix} onRecommendations={onAuction} />
@@ -54,17 +44,16 @@ export function CharacterUpgrades({ snapshot, snapshotKey, localePrefix, plaqueC
   </>;
 }
 
-export function UpgradeOverview({ snapshot, farm, auction, ru }: {
+export function UpgradeOverview({ snapshot, auction, ru }: {
   snapshot: CharacterAuditSnapshot;
-  farm: GearFarmResult | null;
   auction: readonly AuctionGearRecommendationGroup[] | null;
   ru: boolean;
 }) {
   const c = characterUpgradesCopy(ru);
   const titleId = useId();
   const [filter, setFilter] = useState<UpgradeFilter>("attention");
-  const plan = useMemo(() => buildUpgradePlan({ gear: snapshot.gear, averageItemLevel: snapshot.character.itemLevel, farm, auction }),
-    [snapshot.gear, snapshot.character.itemLevel, farm, auction]);
+  const plan = useMemo(() => buildUpgradePlan({ gear: snapshot.gear, averageItemLevel: snapshot.character.itemLevel, auction }),
+    [snapshot.gear, snapshot.character.itemLevel, auction]);
   const counts = useMemo(() => upgradeFilterCounts(plan), [plan]);
   // A filter without slots (nothing to fix, no search yet) falls back to every slot.
   const active = counts[filter] ? filter : "all";
