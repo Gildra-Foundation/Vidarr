@@ -291,6 +291,7 @@ async function updateAuctionSearchResult(entry: AuctionGearSearchEntry, signal: 
   const { result, checkpoint } = await diagnostics.measureStage("search", () => searchAuctionGearOptions({
     searchId: entry.id, objective: context.input.objective, budgetCopper: context.input.budgetCopper, options: context.options,
     selectedSlots: context.input.selectedSlots, loadout: context.loadout, specId: context.specId,
+    weightContext: { spec: context.specSlug, equipped: context.currentBySlot },
     market: context.market, signal, simulate: fullMarket
       ? (selection, requestSignal) => context.simulate(selection, requestSignal, undefined, "certified-candidate")
       : context.simulate, checkpoint: entry.searchCheckpoint,
@@ -655,6 +656,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       const { result, checkpoint, preciseSingles } = await diagnostics.measureStage("assembly", () => assembleAuctionGear({
         searchId: entry.id, objective: context.input.objective, budgetCopper: context.input.budgetCopper, options,
         selectedSlots: context.input.selectedSlots, loadout: context.loadout, specId: context.specId,
+        weightContext: { spec: context.specSlug, equipped: context.currentBySlot },
         market: context.market, signal, simulate: context.simulate, checkpoint: entry.assemblyCheckpoint,
         baseline: entry.retainedBaseline ?? entry.searchCheckpoint?.baseline, simulationCache: retainAuctionSimulations(entry),
         quickProbe: screenQuick
@@ -1206,7 +1208,8 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
           mixed ? "mixed" : prepared.changes.map(change => change.slot).sort(),
           ownedBatch?.changes.map(change => [change.slotType, change.itemId]).sort()])
         : undefined;
-      const result = await transport.submit({base, changes: prepared.changes, group, ownedBatch, probeArmor: Boolean(armorKey), signal: simSignal});
+      const result = await transport.submit({base, changes: prepared.changes, group, ownedBatch, probeArmor: Boolean(armorKey),
+        calibrate: !selections.length && !ownedChanges?.length && base.precision === "auction-candidate", signal: simSignal});
       simSignal.throwIfAborted();
       const simulation = nativeGearSimulationMeasurement(result);
       if (mode === "quick-probe" && simulation.iterations !== 32 || mode === "finalist" && simulation.iterations !== 750) throw new Error("invalid_simulation_result");
@@ -1258,6 +1261,7 @@ type AuctionNativeChanges = ReturnType<typeof prepareGearLoadout>["changes"];
 type AuctionNativeJob = {
   base: AuctionNativeBase; changes: AuctionNativeChanges; group?: string; signal: AbortSignal;
   probeArmor?: boolean;
+  calibrate?: boolean;
   ownedBatch?: { base: AuctionNativeBase; changes: readonly OwnedAuctionGearChange[] };
   resolve: (result: unknown) => void; reject: (error: unknown) => void; checkGroupAbort?: () => void;
 };
@@ -1374,7 +1378,9 @@ function createAuctionNativeTransport(metrics: ReturnType<typeof metricsFor>) {
     const firstSlots = slotKey(first);
     const mixed = batch && !first.ownedBatch && jobs.some(job => slotKey(job) !== firstSlots);
     const response = await fetch(worker() + "/v1/wow/rotation/simulations" + (batch ? "/batch" : ""), {
-      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, cache: "no-store",
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json",
+        ...(!batch && first.calibrate
+          ? { "X-Gildra-Auction-Weights": "1" } : {}) }, cache: "no-store",
       signal: AbortSignal.any([requestSignal, deadline]),
       body: JSON.stringify(batch ? { ...(mixed ? { mixedSlots: true } : {}), base: first.ownedBatch?.base ?? first.base, candidates: jobs.map(job => ({
         gearChanges: job.changes, ...(job.ownedBatch ? {ownedChanges: job.ownedBatch.changes} : {}) })) }
@@ -1461,7 +1467,7 @@ function createAuctionNativeTransport(metrics: ReturnType<typeof metricsFor>) {
     };
   }
 
-  function submit(input: Pick<AuctionNativeJob, "base" | "changes" | "group" | "signal" | "ownedBatch" | "probeArmor">) {
+  function submit(input: Pick<AuctionNativeJob, "base" | "changes" | "group" | "signal" | "ownedBatch" | "probeArmor" | "calibrate">) {
     input.signal.throwIfAborted();
     let unsubscribe: () => void;
     return new Promise<unknown>((resolve, reject) => {

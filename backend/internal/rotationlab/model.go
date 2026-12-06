@@ -37,6 +37,7 @@ const (
 )
 
 type SimulationInput struct {
+	auctionWeights     bool            // Internal worker header only.
 	Spec               string          `json:"spec"`
 	Scenario           string          `json:"scenario"`
 	FightLengthSeconds int             `json:"fightLengthSeconds"`
@@ -188,6 +189,7 @@ type SimulatedCombatStats struct {
 }
 
 type SimulationResult struct {
+	AuctionWeights      *auctionStatWeights  `json:"auctionWeightsV1,omitempty"`
 	ID                  string               `json:"id"`
 	Status              string               `json:"status"`
 	Engine              string               `json:"engine"`

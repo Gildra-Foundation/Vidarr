@@ -15,18 +15,24 @@ func isAuctionMeasurement(input SimulationInput) bool {
 // Keep the established result envelope so database-backed workers can persist
 // these runs with the same ID, context and engine metadata as full simulations.
 func (e *SimCEngine) simulateMeasurement(ctx context.Context, input SimulationInput) (SimulationResult, error) {
-	payload, err := e.runReport(ctx, input, nil)
-	if err != nil {
-		return SimulationResult{}, err
+	m, weights := e.weightedBaseline(ctx, input)
+	if weights == nil {
+		if err := ctx.Err(); err != nil {
+			return SimulationResult{}, err
+		}
+		payload, err := e.runReport(ctx, input, nil)
+		if err != nil {
+			return SimulationResult{}, err
+		}
+		measurements, err := parseSimulationBatch(payload, 1, e.iterationBudget(input))
+		if err != nil {
+			return SimulationResult{}, err
+		}
+		m = measurements[0]
 	}
-	measurements, err := parseSimulationBatch(payload, 1, e.iterationBudget(input))
-	if err != nil {
-		return SimulationResult{}, err
-	}
-	m := measurements[0]
 	baselineIncluded := false
 	return SimulationResult{
-		ID: uuid.NewString(), Status: "completed", Engine: m.Engine,
+		AuctionWeights: weights, ID: uuid.NewString(), Status: "completed", Engine: m.Engine,
 		Scenario: input.Scenario, FightLengthSeconds: input.FightLengthSeconds, Targets: input.Targets,
 		DPS: m.DPS, DPSMean: m.DPSMean, DPSError: m.DPSError, Iterations: m.Iterations, Confidence: m.Confidence,
 		FuryWithoutLeechHealing: input.Armory != nil && input.GearChange == nil && len(input.GearChanges) == 0 && m.furyWithoutLeechHealing,

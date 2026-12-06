@@ -85,6 +85,7 @@ func (h *WorkerHandler) simulate(w http.ResponseWriter, r *http.Request) {
 		writeProblem(w, http.StatusBadRequest, "invalid_simulation", err.Error())
 		return
 	}
+	input.auctionWeights = r.Header.Get("X-Gildra-Auction-Weights") == "1"
 	result, err := h.engine.Simulate(r.Context(), input)
 	if err != nil {
 		writeWorkerSimulationError(w, err)

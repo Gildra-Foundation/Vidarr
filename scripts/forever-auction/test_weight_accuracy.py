@@ -168,6 +168,8 @@ class SwapCalibration(unittest.TestCase):
         self.assertEqual(full["scored"],121)
         self.assertTrue(full["domainExhausted"])
         self.assertFalse(exact.previews)
+        for key in ("bestDps","bestValue","scored"):
+            self.assertEqual(full["quickComparison"][key],quick[key])
         self.assertLessEqual(len(fast.previews),71+24)
         self.assertGreater(quick["cacheHits"],0)
         self.assertEqual(quick["bestDps"],full["bestDps"])

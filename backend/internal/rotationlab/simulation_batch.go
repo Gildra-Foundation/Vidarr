@@ -205,8 +205,12 @@ func parseSimulationBatchBudgets(payload []byte, count, expectedIterations, prim
 		return nil, errors.New("invalid SimulationCraft confidence")
 	}
 	add := func(i int, mean float64, standardError *float64, iterations int) error {
+		budget := expectedIterations
+		if i == 0 {
+			budget = primaryIterations
+		}
 		if i < 0 || i >= count || measurements[i].Engine != "" || mean <= 0 ||
-			standardError == nil || *standardError < 0 || iterations != expectedIterations {
+			standardError == nil || *standardError < 0 || iterations != budget {
 			return errors.New("invalid SimulationCraft batch measurement")
 		}
 		measurements[i] = batchMeasurement{DPS: int(math.Round(mean)), DPSMean: mean, DPSError: *standardError, Iterations: iterations, Confidence: confidence, Engine: engine}
@@ -223,7 +227,7 @@ func parseSimulationBatchBudgets(payload []byte, count, expectedIterations, prim
 	if iterations == 0 {
 		iterations = sim.Options.Iterations
 	}
-	if primaryIterations != expectedIterations {
+	if primaryIterations != expectedIterations && primaryIterations == neutralPrimaryIterations {
 		// This row only supplies the common armory. An idle primary actor
 		// may deal zero damage even when a purchased weapon can attack.
 		if iterations != primaryIterations {

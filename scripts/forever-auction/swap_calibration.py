@@ -80,12 +80,15 @@ def prioritize(player,book,budget,pool,estimate,limit):
     return list(dict.fromkeys([player.original,*singles[:limit//3],*order]))
 
 
-def refine(player,book,budget,pool,estimate,battles,baseline,limit,progress):
+def refine(player,book,budget,pool,estimate,battles,baseline,limit,progress,*,full_iterations=None):
     def probe(gears,n):
         samples = []
         for start in range(0,len(gears),WINDOW):
             progress()
-            samples.extend(battles.measure(gears[start:start+WINDOW],n))
+            # In full mode these purchases must be measured completely anyway.
+            # Reuse their deterministic prefix for the quick-mode comparison.
+            measured = battles.measure(gears[start:start+WINDOW],full_iterations or n)
+            samples.extend(row[:n] for row in measured)
         return samples
 
     correction = calibrate(player,book,budget,pool,estimate,probe,baseline,min(24,limit//3))

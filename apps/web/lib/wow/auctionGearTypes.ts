@@ -15,6 +15,7 @@ export type AuctionGearOption = {
   variantKey: string;
 };
 export type GearPlanSimulation = {
+  auctionWeightsV1?: import("./auctionGearWeights").AuctionWeights;
   furyWithoutLeechHealingV1?: true;
   dps: number;
   dpsError: number;
@@ -180,6 +181,8 @@ export type AuctionGearAssemblyCheckpoint = {
   cursor: number[];
   /** Frozen cached-single scores keep useful-pair ordering stable across resumes. */
   pairScores: number[];
+  /** Frozen before sorting the bounded pair prefix. Older checkpoints use single scores. */
+  jointPairScores?: number[];
   /** Next pair in the deterministic early-evaluation order. */
   nextPair: number;
   /** Bounded complete-set warmup; null means it has not been prepared yet. These are flat effect-group indices. */

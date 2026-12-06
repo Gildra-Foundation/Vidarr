@@ -1,3 +1,4 @@
+import { auctionWeightEstimator, orderWeightedOffers, type AuctionWeightContext } from "./auctionGearWeights";
 import { auctionRingMirrorOrder } from "./auctionGearRingMirrors";
 import { ignoresItemContext } from "./gearItemModifiers";
 import { quickAuctionStatChoices } from "./auctionGearStatChoices";
@@ -89,6 +90,7 @@ function validSimulation(result: GearPlanSimulation, engine?: string) {
   // Retain the native measurement and the explicit combat capability only.
   return { dps: result.dps, dpsError: result.dpsError, confidence: result.confidence,
     iterations: result.iterations, engine: result.engine,
+    ...(result.auctionWeightsV1 ? { auctionWeightsV1: result.auctionWeightsV1 } : {}),
     ...(result.furyWithoutLeechHealingV1 === true ? {furyWithoutLeechHealingV1: true as const} : {}) };
 }
 
@@ -108,6 +110,7 @@ export function captureAuctionGearIncumbents(checkpoint: AuctionGearAssemblyChec
 }
 
 type PlannerInput = {
+  weightContext?: AuctionWeightContext;
   searchId: string;
   objective?: "value" | "dps";
   budgetCopper: number;
@@ -244,7 +247,10 @@ export async function searchAuctionGearOptions(input: PlannerInput & {
     const cache = cloneCache(input.simulationCache);
     const baseline = await baselineFor(input, cache);
     calls = baseline.calls;
-    const first = input.statPriority ? quickAuctionStatChoices(priorityOptions, option => cache[auctionSelectionEffectKey([option])]?.dps) : priorityOptions;
+    const preferredOffers = input.statPriority ? quickAuctionStatChoices(priorityOptions, option => cache[auctionSelectionEffectKey([option])]?.dps) : priorityOptions;
+    const first = baseline.baseline.auctionWeightsV1
+      ? orderWeightedOffers(preferredOffers, auctionWeightEstimator(baseline.baseline, input.weightContext), baseline.baseline.dps, input.objective)
+      : preferredOffers;
     const preferred = new Set(first.map(option => option.id));
     const optionOrder = first === priorityOptions ? priorityOptions : [...first, ...priorityOptions.filter(option => !preferred.has(option.id))];
     checkpoint = { version: 2, inputKey, nextOption: 0, optionOrder: optionOrder.map(option => option.id), baseline: baseline.baseline, simulationCache: cache, simulations: calls };
@@ -363,7 +369,7 @@ export async function searchAuctionGearOptions(input: PlannerInput & {
   const precise = offeredPrecise && options.every(option =>
     !checkpoint.simulationCache[auctionSelectionEffectKey([option])] || offeredPrecise.byOption.has(option.id))
     ? offeredPrecise : undefined;
-  const displayBaseline = precise?.baseline ?? checkpoint.baseline;
+  const { auctionWeightsV1: _weights, ...displayBaseline } = precise?.baseline ?? checkpoint.baseline;
   const items = options.map<AuctionGearSearchItem>(option => {
     let compatible = true;
     try { auctionPlanLoadout(input.loadout, [option], input.specId, slots); } catch { compatible = false; }
@@ -435,7 +441,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
     if (checkpoint.pairScores.length !== flatGroups.length || checkpoint.pairScores.some(score => !Number.isFinite(score) || score <= 0) ||
         !Number.isSafeInteger(checkpoint.nextPair) || checkpoint.nextPair < 0) throw new Error("invalid_search_checkpoint");
     if (!Number.isSafeInteger(checkpoint.nextSeed) || checkpoint.nextSeed < 0 ||
-        checkpoint.seedSelections !== null && (!Array.isArray(checkpoint.seedSelections) || checkpoint.seedSelections.length > 3 ||
+        checkpoint.seedSelections !== null && (!Array.isArray(checkpoint.seedSelections) || checkpoint.seedSelections.length > 6 ||
           checkpoint.seedSelections.some(seed => !Array.isArray(seed) || seed.length < 3 || seed.length > slots.length ||
             new Set(seed.map(index => flatGroups[index]?.options[0].candidate.slotType)).size !== seed.length ||
             seed.some(index => !Number.isSafeInteger(index) || index < 0 || index >= flatGroups.length))) ||
@@ -458,11 +464,12 @@ export async function assembleAuctionGear(input: PlannerInput & {
     const cache = cloneCache(input.simulationCache);
     const baseline = await baselineFor(input, cache);
     calls = baseline.calls;
+    const estimate = baseline.baseline.auctionWeightsV1 ? auctionWeightEstimator(baseline.baseline, input.weightContext) : undefined;
     checkpoint = { version: groupEngine && (grouping ?? 0) >= 3 ? 4 : 3, inputKey, ...(groupEngine ? { nativeLotGroups: grouping } : {}), cursor: slots.map(() => 0), exhausted: false,
       baseline: baseline.baseline, best: { optionIds: [], simulation: baseline.baseline }, bestConfirmed: null,
       bestValueConfirmed: null, bestDpsConfirmed: null, simulationCache: cache,
       simulations: calls, combinationsChecked: 0, validCombinations: 0, nextPair: 0, seedSelections: null, nextSeed: 0,
-      pairScores: flatGroups.map(group => cache[auctionSelectionEffectKey([group.options[0]])]?.dps ?? baseline.baseline.dps) };
+      pairScores: flatGroups.map(group => cache[auctionSelectionEffectKey([group.options[0]])]?.dps ?? estimate?.(group.options[0]) ?? baseline.baseline.dps) };
   }
   const reuseAppliedStats = input.reuseAppliedStats && options.some(option =>
     option.candidate.variants.some(variant => variant.resolution?.appliedStatsV1));
@@ -579,6 +586,17 @@ export async function assembleAuctionGear(input: PlannerInput & {
   const compatibleSelection = (selection: AuctionGearOption[]) => {
     try { auctionPlanLoadout(input.loadout, selection, input.specId, slots); return true; } catch { return false; }
   };
+  const estimateSet = !yieldBeforeEnumeration && checkpoint.baseline.auctionWeightsV1?.pairResiduals
+    ? auctionWeightEstimator(checkpoint.baseline, input.weightContext) : undefined;
+  // Preserve measured single DPS and apply only the change from considering
+  // the replacements jointly. Effects outside the model keep their old rank.
+  const jointScore = (indices: number[]) => {
+    const options = indices.map(index => flatGroups[index].options[0]);
+    const joint = estimateSet?.(options);
+    if (joint === undefined) return;
+    return indices.reduce((score, index, i) =>
+      score + (checkpoint.pairScores[index] - estimateSet!(options[i])!), joint);
+  };
   if (!yieldBeforeEnumeration && checkpoint.seedSelections === null) {
     const seeds: number[][] = [];
     const addSeed = async (indices: number[]) => {
@@ -597,8 +615,49 @@ export async function assembleAuctionGear(input: PlannerInput & {
       if (seeds.length) break;
       full = full.slice().sort((a, b) => checkpoint.pairScores[b] - checkpoint.pairScores[a] || a - b).slice(0, -1);
     }
-    if (!input.shouldYield?.()) await addSeed(rankedBySlot.flatMap(indices => indices.length &&
-      checkpoint.pairScores[indices[0]] > checkpoint.baseline.dps ? [indices[0]] : []));
+    // Keep a contrasting whole set based solely on measured singles and
+    // canonical order. A noisy local derivative must not monopolize warmup.
+    if (checkpoint.baseline.auctionWeightsV1 && input.weightContext && !input.shouldYield?.()) {
+      const observed = flatGroups.map(group =>
+        checkpoint.simulationCache[auctionSelectionEffectKey([group.options[0]])]?.dps ?? checkpoint.baseline.dps);
+      await addSeed(rankedBySlot.flatMap(indices => indices.length ? [indices.reduce((a,b) =>
+        observed[b] > observed[a] || (observed[b] === observed[a] && b < a) ? b : a)] : []));
+    }
+    if (estimateSet && !input.shouldYield?.()) {
+      // A single bounded pass over the best two alternatives per slot.
+      // Retain unmodelled slots in the actual seed for native evaluation.
+      const eligible = rankedBySlot.map(slot => slot.slice(0, 2).filter(index =>
+        estimateSet(flatGroups[index].options[0]) !== undefined));
+      const joint = eligible.flatMap(slot => slot.length ? [slot[0]] : []);
+      if (joint.length >= 2) {
+        let position = 0;
+        for (const slot of eligible) {
+          if (!slot.length) continue;
+          if (slot.length > 1) {
+            const score = jointScore(joint);
+            joint[position] = slot[1];
+            const alternate = jointScore(joint);
+            if (score === undefined || alternate === undefined || alternate <= score) joint[position] = slot[0];
+          }
+          position++;
+        }
+        const untouched = rankedBySlot.flatMap((slot,i) => slot.length && !eligible[i].length ? [slot[0]] : []);
+        await addSeed([...joint, ...untouched]);
+      }
+    }
+    if (!input.shouldYield?.()) {
+      const positive = rankedBySlot.flatMap(indices => indices.length &&
+        checkpoint.pairScores[indices[0]] > checkpoint.baseline.dps ? [indices[0]] : []);
+      await addSeed(positive);
+      // A marginal upgrade in isolation can lower DPS once other slots change.
+      // Spend at most one more warmup on a cheaper subset, measured natively.
+      if (estimateSet && positive.length >= 4 && !input.shouldYield?.()) {
+        const gainPerCopper = (index: number) =>
+          (checkpoint.pairScores[index] - checkpoint.baseline.dps) / groupCosts[index];
+        const weakest = positive.reduce((a,b) => gainPerCopper(a) <= gainPerCopper(b) ? a : b);
+        await addSeed(positive.filter(index => index !== weakest));
+      }
+    }
     const candidates = rankedBySlot.flatMap(indices => indices.slice(0, 2));
     candidates.sort((a, b) => (checkpoint.pairScores[b] - checkpoint.baseline.dps) / groupCosts[b] -
       (checkpoint.pairScores[a] - checkpoint.baseline.dps) / groupCosts[a] || a - b);
@@ -642,6 +701,20 @@ export async function assembleAuctionGear(input: PlannerInput & {
     try { auctionPlanLoadout(input.loadout, [a, b], input.specId, slots); } catch { continue; }
     pairs.push({ first, second, repair: !compatibleSingle(first) || !compatibleSingle(second),
       score: checkpoint.pairScores[first] / 2 + checkpoint.pairScores[second] / 2 });
+  }
+  if (!yieldBeforeEnumeration) {
+    if (estimateSet && !checkpoint.jointPairScores && !checkpoint.nextPair) {
+      checkpoint.jointPairScores = pairs.map(({first, second, score}) => {
+        const combined = jointScore([first, second]);
+        return combined === undefined ? score : (combined + checkpoint.baseline.dps) / 2;
+      });
+    }
+    const frozen = checkpoint.jointPairScores;
+    if (frozen) {
+      if (!Array.isArray(frozen) || frozen.length !== pairs.length || !frozen.every(Number.isFinite))
+        throw new Error("invalid_search_checkpoint");
+      pairs.forEach((pair, i) => { pair.score = frozen[i]; });
+    }
   }
   // This bounded prefix changes evaluation order only. Every other pair and
   // effect remains in the exact full traversal; these limits never narrow it.
