@@ -7,7 +7,7 @@ test("ux layout: intermediate width keeps settings and shopping readable", async
   quick.completeSearch = true;
   await quick.open();
   for (const state of ["initial", "recommendation"] as const) {
-    if (state === "recommendation") { await quick.find.click(); await expect(quick.result).toBeVisible(); }
+    if (state === "recommendation") { await quick.find.click(); await quick.panel.locator("[data-auction-loadout-details] > summary").click(); await expect(quick.result).toBeVisible(); }
     await expect(quick.panel.locator("[data-auction-advanced-settings]")).not.toHaveAttribute("open", "");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.evaluate(() => document.fonts.ready);

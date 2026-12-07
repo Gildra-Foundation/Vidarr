@@ -15,6 +15,7 @@ async function ready(app: QuickHarness) {
   app.completeSearch = true;
   await app.open();
   await app.find.click();
+  await app.panel.locator("[data-auction-loadout-details] > summary").click();
   await expect(app.result).toBeVisible();
   await expect(app.find).toBeEnabled();
   expect(app.requests.map(body => body.action)).toEqual(["search", "assemble"]);
@@ -26,7 +27,7 @@ test("ux flow: initial budget and encounter lead to one primary action", async (
   await expect(quick.panel.locator('input[name="budgetGold"]')).toBeVisible();
   await expect(quick.panel.getByRole("combobox", { name: quick.language === "ru" ? "Бой" : "Encounter", exact: true })).toBeVisible();
   await expect(advanced(quick)).not.toHaveAttribute("open", "");
-  await expect(quick.panel.locator("[data-auction-objective]")).not.toBeVisible();
+  await expect(quick.panel.locator("[data-auction-objective]")).toBeVisible();
   await expect(quick.full).toHaveCount(0);
   await expect(quick.result).toHaveCount(0);
   await capture(quick, info, "initial");
@@ -131,21 +132,32 @@ test("ux flow: keyboard opens advanced settings and invalid hidden input is reve
   await capture(quick, info, "keyboard-validation");
 });
 
-test("ux flow: reduced motion and folded slot validation remain usable", async ({ quick, page }, info) => {
+test("ux flow: visible slot rows constrain both objectives", async ({ quick, page }, info) => {
   await quick.open();
-  expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
-  const outer = advanced(quick); await outer.locator(":scope > summary").click();
-  const inner = outer.locator("details"); await inner.locator(":scope > summary").click();
-  for (const checkbox of await inner.getByRole("checkbox").all()) await checkbox.uncheck();
-  await inner.locator(":scope > summary").click(); await outer.locator(":scope > summary").click();
-  await quick.find.click();
-  await expect(outer).toHaveAttribute("open", ""); await expect(inner).toHaveAttribute("open", "");
-  await expect(inner.getByRole("checkbox").first()).toBeFocused();
+  const overview = quick.panel.locator("[data-upgrade-overview]");
+  await expect(overview).toBeVisible();
+  await expect(overview.getByRole("checkbox")).toHaveCount(16);
+  await expect(advanced(quick).locator('[name="selectedSlots"]')).toHaveCount(0);
+  await overview.getByRole("button", { name: /^(Снять выбор|Clear selection)$/ }).click();
+  await expect(quick.find).toBeDisabled();
+  await overview.locator("[data-upgrade-slot=WRIST] label").click();
+  const goals = quick.panel.locator("[data-auction-objective]").getByRole("radio");
+  await goals.last().click();
+  await expect(overview.locator("input:checked")).toHaveCount(1);
+  await expect(overview.locator("[data-upgrade-slot=WRIST] input")).toBeChecked();
   expect(quick.requests).toHaveLength(0);
   expect(await page.evaluate(() => document.getAnimations().some(animation => {
     const timing = animation.effect?.getComputedTiming(); return timing?.iterations === Infinity && animation.playState === "running";
   }))).toBe(false);
   await capture(quick, info, "reduced-motion-slot-validation");
+  quick.completeSearch = true;
+  await quick.find.click();
+  await expect(quick.find).toBeEnabled();
+  expect(quick.requests[0]).toMatchObject({ objective: "dps", selectedSlots: ["WRIST"] });
+  await goals.first().click();
+  await quick.find.click();
+  await expect.poll(() => quick.requests.filter(r => r.action === "search").length).toBe(2);
+  expect(quick.requests.filter(r => r.action === "search")[1]).toMatchObject({ objective: "value", selectedSlots: ["WRIST"] });
 });
 
 test("ux flow: catalog progress estimates the current stage and clears on enhancements", async ({ quick, page }) => {

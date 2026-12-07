@@ -11,7 +11,7 @@ export const upgradeSlotName = (slot: string, ru: boolean) => upgradeSlotNames[s
 
 const copy = {
   ru: {
-    title: "Что улучшить в экипировке",
+    title: "Что улучшить",
     where: "Где искать вещи?",
     loot: "Подземелья и рейды",
     filters: "Показать слоты",

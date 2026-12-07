@@ -17,6 +17,8 @@ import { AuctionClientError, auctionClientCacheKey, auctionClientDelay, auctionC
   removeAuctionClientJob, removeAuctionClientRequest, retireAuctionClient, waitForAuctionClientRetirement, writeAuctionClientCache,
   parseAuctionClientActiveRecovery, parseAuctionClientRecentRecovery, type AuctionClientActiveRecovery, type AuctionClientCache, type AuctionClientBuildMode } from "@/lib/wow/auctionGearClient";
 import { auctionGearServiceMessage } from "@/lib/wow/auctionGearCopy";
+import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
+import { UpgradeOverview } from "./UpgradeOverview";
 import { GearPlannerItem, gearPlannerItemStatDescription } from "./GearPlannerItem";
 import { AuctionGearSuggestions } from "./AuctionGearSuggestions";
 import { AuctionGearResult } from "./AuctionGearResult";
@@ -33,8 +35,7 @@ import { auctionFormats, formatGold } from "./auctionFormat";
 import { upgradeSlotName } from "./characterUpgradesCopy";
 
 type Props = { characterSlug: string; snapshotKey: string; specializationSlug: string; localePrefix?: "" | "/ru";
-  /** Confirmed single-item upgrades (best value per slot) for the slot overview; null when there is no search. */
-  onRecommendations?: (groups: AuctionGearRecommendationGroup[] | null) => void };
+  snapshot?: CharacterAuditSnapshot };
 type Metadata = { enhancementMode?: "equipment" | "enhanced"; fightLengthSeconds?: number; targets?: number; compareScenarios?: AuctionGearEncounter[] } & Pick<NonNullable<AuctionGearJob["result"]>, "market" | "profileFingerprint" | "scenario" | "coverage" | "objective">;
 type SearchResult = AuctionGearSearchResult & Metadata;
 type AssemblyResult = AuctionGearAssemblyResult & Metadata;
@@ -52,7 +53,7 @@ type Recovery = { kind: "recovery"; search: SearchResult; assembly: AssemblyResu
 export function AuctionGearOptimizer(props: Props) {
   return <AuctionGearOptimizerContent key={`${props.characterSlug}:${props.snapshotKey}:${props.specializationSlug}:${props.localePrefix ?? "/ru"}`} {...props} />;
 }
-function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializationSlug, localePrefix = "/ru", onRecommendations }: Props) {
+function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializationSlug, localePrefix = "/ru", snapshot }: Props) {
   const locale = localePrefix === "/ru" ? "ru" : "en";
   const ru = locale === "ru";
   const t = (r: string, e: string) => ru ? r : e;
@@ -75,7 +76,10 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
   }, [locale]);
   let validBudget = true;
   try { normalizeAuctionBudgetGold(budget, locale); } catch { validBudget = false; }
-  const [buildMode, setBuildMode] = useState<AuctionClientBuildMode>("enhanced");
+  const [buildMode, setBuildMode] = useState<AuctionClientBuildMode>("quick");
+  // Switching the goal retires the old budgeted loadout. Individual measured swaps can
+  // still be ranked immediately until a slot, budget, encounter or price changes.
+  const [measured, setMeasured] = useState<{ market: SearchResult["market"]; groups: AuctionGearRecommendationGroup[] } | null>(null);
   const [objective, setObjective] = useState<"value" | "dps">("value");
   const [excludedVariantKeys, setExcludedVariantKeys] = useState<Set<string>>(new Set());
   const [excludedOpen, setExcludedOpen] = useState(false);
@@ -131,7 +135,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
       clearTimeout(timer);
       const now = Date.now();
       let nextExpiry = Infinity;
-      for (const [market, expire] of [[search?.market, setMarketStale], [assembly?.market, setAssemblyStale]] as const) {
+      for (const [market, expire] of [[search?.market ?? measured?.market, setMarketStale], [assembly?.market, setAssemblyStale]] as const) {
         if (!market) continue;
         if (!auctionGearPricesAreFresh(market, now)) expire(true);
         else nextExpiry = Math.min(nextExpiry, auctionGearMarketExpiry(market));
@@ -143,14 +147,14 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     window.addEventListener("focus", check);
     document.addEventListener("visibilitychange", visible);
     return () => { clearTimeout(timer); window.removeEventListener("focus", check); document.removeEventListener("visibilitychange", visible); };
-  }, [search?.market, assembly?.market]);
+  }, [search?.market, measured?.market, assembly?.market]);
   const { numeric } = auctionFormats[ru ? "ru" : "en"];
   const number = (value: number) => numeric.format(value);
   const money = (value: number) => formatGold(value, ru ? "ru" : "en");
   const slotName = (slot: string) => upgradeSlotName(slot, ru);
-  const recommendationGroups = useMemo(() => getAuctionGearRecommendationGroups(search?.items ?? [], { excludedOptionIds: excluded, excludedVariantKeys }), [search, excluded, excludedVariantKeys]);
-  // Stale prices stay visible here with their warning; the slot overview only shows current ones.
-  useEffect(() => { onRecommendations?.(search && !running && search.enhancementMode !== "enhanced" && !marketStale ? recommendationGroups : null); }, [onRecommendations, recommendationGroups, search, running, marketStale]);
+  const recommendationGroups = useMemo(() => getAuctionGearRecommendationGroups(
+    search?.items.filter(item => selectedSlots.some(slot => slot === item.slotType)) ?? [],
+    { excludedOptionIds: excluded, excludedVariantKeys }), [search, selectedSlots, excluded, excludedVariantKeys]);
   useEffect(() => {
     const slot = suggestionFocusSlot.current;
     if (!slot) return;
@@ -435,6 +439,8 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     writeAuctionClientCache(cacheKey, cache.current.searchId || cache.current.jobId || cache.current.clientRequestId ? cache.current : null);
   }
   function invalidate(draft: Partial<{ enhancementMode: "equipment" | "enhanced"; buildMode: AuctionClientBuildMode; budget: string; scenario: string; fightLengthSeconds: number; targets: number; compareScenarios: AuctionGearEncounter[]; objective: "value" | "dps"; selectedSlots: AuctionGearSlot[] }> = {}): Promise<boolean> | null {
+    if (draft.objective && search && search.enhancementMode !== "enhanced" && !running && !marketStale && validBudget) setMeasured({ market: search.market, groups: recommendationGroups });
+    else if (!draft.objective || marketStale || !validBudget) setMeasured(null);
     const needsRetirement = Boolean(retryJob || hasRecovery || cache.current?.jobId || cache.current?.clientRequestId || cache.current?.cancellationRequested);
     let retirement: Promise<boolean> | null = null;
     if (needsRetirement) {
@@ -975,7 +981,8 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
       {!cancellation ? <button type="button" className={tools.quiet} disabled={running} onClick={() => void cancelOwnedCalculation()}>{t("Отменить и изменить параметры", "Cancel and change parameters")}</button> : null}</div>
     </div> : null}
     {ownerLookupFailed && !discovered?.activeJob ? <button type="button" className={tools.quiet} disabled={running || Boolean(cancellation)} onClick={() => void findOwnedCalculation()}>{t("Найти активный расчёт", "Find active calculation")}</button> : null}
-    {!supported ? <p className={tools.status}>{messages.damage_specialization_required}</p> : <form className={styles.form} onSubmit={event => { event.preventDefault(); void startSearch(); }} onInvalidCapture={event => {
+    {!supported ? <><p className={tools.status}>{messages.damage_specialization_required}</p>
+      <UpgradeOverview snapshot={snapshot} selected={selectedSlots} disabled ru={ru} onChange={setSelectedSlots} /></> : <form className={styles.form} onSubmit={event => { event.preventDefault(); void startSearch(); }} onInvalidCapture={event => {
       revealSettingsField(event.target as HTMLElement);
     }}>
       <fieldset className={styles.slotFieldset} disabled={formLocked} data-auction-build-modes>
@@ -1007,7 +1014,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
         <div className={tools.actions}>
           {running && !cancellation ? <button className={tools.quiet} type="button" onClick={() => void editParameters()}>{t("Изменить параметры", "Change parameters")}</button> : null}
           {!cancellation && running && (transport?.mode === "search" || !search) ? <button className={tools.quiet} type="button" onClick={cancel}>{transport?.mode === "assembly" ? t("Отменить сборку", "Cancel assembly") : t("Отменить поиск", "Cancel search")}</button> : null}
-          <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="submit" disabled={formLocked || !validBudget} icon={<Search aria-hidden="true" />}>{running ? t("Подбираем улучшения…", "Finding upgrades…") : buildMode === "quick" ? t("Найти вещи", "Find gear") : buildMode === "full" ? t("Запустить полный поиск", "Run full search") : t("Подобрать комплект", "Find a loadout")}</MaterialButton>
+          <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="submit" disabled={formLocked || !validBudget || !selectedSlots.length} icon={<Search aria-hidden="true" />}>{running ? t("Подбираем улучшения…", "Finding upgrades…") : buildMode === "quick" ? t("Найти вещи", "Find gear") : buildMode === "full" ? t("Запустить полный поиск", "Run full search") : t("Подобрать комплект", "Find a loadout")}</MaterialButton>
         </div>
       </div>
       {running && <AuctionProgress label={stageLabel} counted={counted} locale={locale}
@@ -1022,22 +1029,6 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
         <label className={tools.field}>{t("Длительность, с", "Duration, seconds")}<input type="number" min={30} max={300} step={1} value={fightLengthSeconds} disabled={formLocked} onChange={event => { setFightLengthSeconds(Number(event.target.value)); invalidate({ fightLengthSeconds: Number(event.target.value) }); }} required /></label>
         <label className={tools.field}>{t("Цели", "Targets")}<input type="number" min={1} max={scenario === "aoe" ? 8 : 1} step={1} value={targets} disabled={formLocked || scenario !== "aoe"} onChange={event => { setTargets(Number(event.target.value)); invalidate({ targets: Number(event.target.value) }); }} required /></label>
         </div>
-      <fieldset className={styles.slotFieldset} disabled={formLocked} data-auction-objective>
-        <legend id="auction-objective-label">{t("Цель подбора", "Selection objective")}</legend>
-        <AtlasSegmented className={styles.buildModeControl} aria-labelledby="auction-objective-label" aria-describedby="auction-objective-help" value={objective} disabled={formLocked} options={[
-          { value: "value", label: t("Цена / прирост DPS", "Cost / DPS gain") },
-          { value: "dps", label: t("Максимум DPS", "Maximum DPS") },
-        ]} onValueChange={value => {
-          if (value !== "value" && value !== "dps" || value === objective) return;
-          setObjective(value);
-          try { localStorage.setItem(objectivePreferenceKey, value); } catch { /* The selected objective still applies to this visit. */ }
-          invalidate({ objective: value });
-        }} />
-        <input type="hidden" name="objective" value={objective} />
-        <p id="auction-objective-help" className={styles.note}>{objective === "value"
-          ? t("Больше прироста на потраченное золото. Полный бюджет тратить необязательно.", "More gain for your gold. The full budget need not be spent.")
-          : t("Наибольший подтверждённый DPS в пределах бюджета. Другая цель потребует нового поиска.", "Highest confirmed DPS within budget. Changing the objective requires a new search.")}</p>
-      </fieldset>
       <fieldset className={styles.slotFieldset} disabled={formLocked}><legend>{t("Сравнить комплект в других боях", "Compare the loadout in other encounters")}</legend>
         <div className={styles.slots}>{(["single-target", "aoe", "execute"] as const).map(value => <label key={value}><input type="checkbox" checked={compareScenarios.some(e => e.scenario === value)} onChange={event => {
           const next = event.target.checked ? [...compareScenarios, parseAuctionGearEncounter({ scenario: value })] : compareScenarios.filter(e => e.scenario !== value);
@@ -1045,13 +1036,27 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           invalidate({ compareScenarios: next });
         }} /><span>{value === "aoe" ? t("5 целей · 60 с", "5 targets · 60 s") : value === "execute" ? t("1 цель · 90 с", "1 target · 90 s") : t("1 цель · 120 с", "1 target · 120 s")}</span></label>)}</div>
       </fieldset>
-      <details className={styles.disclosure}><summary>{t("Слоты экипировки", "Equipment slots")}{selectedSlots.length < auctionGearSlots.length ? ` · ${number(selectedSlots.length)} / ${number(auctionGearSlots.length)}` : ""}</summary>
-      <fieldset className={styles.slotFieldset} disabled={formLocked}>
-        <legend className={tools.srOnly}>{t("Какие слоты искать", "Equipment slots to search")}</legend>
-        <div className={tools.actions}><button className={tools.quiet} type="button" onClick={() => { if (sameSelection(selectedSlots, auctionGearSlots)) return; setSelectedSlots([...auctionGearSlots]); invalidate({ selectedSlots: [...auctionGearSlots] }); }}>{t("Выбрать все", "Select all")}</button><button className={tools.quiet} type="button" onClick={() => { if (!selectedSlots.length) return; setSelectedSlots([]); invalidate({ selectedSlots: [] }); }}>{t("Снять выбор", "Clear selection")}</button></div>
-        <div className={styles.slots}>{auctionGearSlots.map(slot => <label key={slot}><input type="checkbox" name="selectedSlots" value={slot} checked={selectedSlots.includes(slot)} onChange={event => { const next = event.target.checked ? auctionGearSlots.filter(value => value === slot || selectedSlots.includes(value)) : selectedSlots.filter(value => value !== slot); setSelectedSlots(next); invalidate({ selectedSlots: next }); }} /><span>{slotName(slot)}</span></label>)}</div>
-      </fieldset></details>
       </div></details>
+      <fieldset className={styles.slotFieldset} disabled={formLocked} data-auction-objective>
+        <legend className={tools.srOnly} id="auction-objective-label">{t("Цель подбора", "Selection objective")}</legend>
+        <AtlasSegmented className={styles.buildModeControl} aria-labelledby="auction-objective-label" value={objective} disabled={formLocked} options={[
+          { value: "value", label: t("Цена / прирост", "Cost / DPS gain") },
+          { value: "dps", label: t("Макс. DPS", "Max DPS") },
+        ]} onValueChange={value => {
+          if (value !== "value" && value !== "dps" || value === objective) return;
+          setObjective(value);
+          try { localStorage.setItem(objectivePreferenceKey, value); } catch { /* The selected objective still applies to this visit. */ }
+          invalidate({ objective: value });
+        }} />
+        <input type="hidden" name="objective" value={objective} />
+      </fieldset>
+      <UpgradeOverview snapshot={snapshot} selected={selectedSlots} disabled={formLocked} ru={ru} objective={objective}
+        auction={waitingForMarket || marketStale || !validBudget || search?.enhancementMode === "enhanced" ? null : search ? recommendationGroups : measured?.groups}
+        onChange={next => {
+          if (sameSelection(selectedSlots, next)) return;
+          setSelectedSlots(next);
+          invalidate({ selectedSlots: next });
+        }} />
       {!validBudget ? <p id="auction-budget-error" role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages.invalid_budget}</p> : null}
     </form>}
     {feedback("search")}
@@ -1071,7 +1076,10 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           {waitingForMarket && search.enhancementMode === "enhanced" && running ? <p role="status" className={styles.note}>{search.discoveryComplete
             ? t("Рынок проверен. Сравниваем комплекты, камни и чары.", "Market scanned. Comparing loadouts, gems and enchants.")
             : t("Проверяем рынок. Покупки появятся после проверки комплектов.", "Scanning the market. Purchases will appear after loadout verification.")}</p> : null}
-          {!waitingForMarket && assembly ? <AuctionGearResult characterSlug={characterSlug} snapshotKey={snapshotKey} assembly={assembly} locale={locale} stale={assemblyStale} selectionLocked={selectionLocked} onExcludeLot={auctionId => setLotAllowed(auctionId, false)} /> : null}
+          {!waitingForMarket && assembly ? <details className={styles.disclosure} data-auction-loadout-details open={assembly.enhancementMode === "enhanced"}>
+            <summary>{t("Комплект и список покупок", "Loadout and shopping list")}</summary>
+            <AuctionGearResult characterSlug={characterSlug} snapshotKey={snapshotKey} assembly={assembly} locale={locale} stale={assemblyStale} selectionLocked={selectionLocked} onExcludeLot={auctionId => setLotAllowed(auctionId, false)} />
+          </details> : null}
           {!waitingForMarket ? <div className={styles.manage}>
           {search.items.length ? <details className={styles.disclosure}><summary>{t("Настроить варианты для сета", "Loadout options")}</summary>
             <div className={tools.actions}>{assembly && !running && !assemblyStale && !marketStale ? <button className={tools.quiet} type="button" disabled={selectionLocked || !canBuildLoadout} onClick={startAssembly}>{assembly.exhaustiveComplete ? t("Обновить и пересобрать сет", "Refresh and rebuild loadout") : t("Продолжить сборку сета", "Continue loadout assembly")}</button> : null}<button className={tools.quiet} type="button" disabled={selectionLocked} onClick={() => setAllAllowed(true)}>{t("Разрешить все варианты", "Allow all options")}</button><button className={tools.quiet} type="button" disabled={selectionLocked} onClick={() => setAllAllowed(false)}>{t("Исключить все варианты", "Exclude all options")}</button></div>

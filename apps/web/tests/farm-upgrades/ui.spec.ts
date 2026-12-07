@@ -24,7 +24,7 @@ async function mockFarm(page: Page, initial: unknown) {
       state.job = { id: `synthetic-job-${state.posts.length}`, scope: parseFarmScope(body), clientRequestId: String(body.clientRequestId),
         createdAt: Date.now(), expiresAt: Date.now() + 30 * 60_000, status: "completed", result: state.value, progress: null, error: null };
     } else {
-      const scope = parseFarmScope({ ...Object.fromEntries(params), ...(params.has("mythicKeyLevel") ? { mythicKeyLevel: Number(params.get("mythicKeyLevel")) } : {}) });
+      const scope = parseFarmScope({ ...Object.fromEntries(params), ...(params.has("selectedSlots") ? { selectedSlots: params.getAll("selectedSlots") } : {}), ...(params.has("mythicKeyLevel") ? { mythicKeyLevel: Number(params.get("mythicKeyLevel")) } : {}) });
       const owned = state.job;
       const matches = owned && sameFarmScope(owned.scope, scope);
       if (request.method() === "DELETE") { state.deletes++; if (matches && owned) { owned.status = "cancelled"; owned.result = null; owned.progress = null; } }
@@ -50,7 +50,12 @@ test("show only significant attainable upgrades", async ({ page }, info) => {
   await page.goto(`/?lang=${info.project.metadata.locale}`);
   await page.getByRole("button", { name: start }).focus(); await page.keyboard.press("Enter");
   await expect(page.locator("[data-farm-verification]")).toHaveCount(1);
-  await expect(page.getByText("Synthetic useful proc", { exact: true })).toBeVisible();
+  await page.locator("[data-farm-locations] > summary").click();
+  const reward = page.getByRole("button", { name: /Synthetic useful proc/ }).last();
+  await expect(reward).toBeVisible();
+  await expect(page.getByText("Synthetic useful proc", { exact: true })).toHaveCount(0);
+  await reward.focus();
+  await expect(page.getByRole("tooltip")).toContainText("Synthetic useful proc");
   await expect(page.getByText(/Junk/)).toHaveCount(0);
   await expect(page.getByText("Synthetic locked dungeon")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -124,4 +129,19 @@ test("difficulty and key settings isolate recovery and persist across reload", a
   }))).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: info.outputPath("unsupported-settings.png"), fullPage: true });
+});
+
+test("only checked equipment slots go to the loot search and recovery", async ({ page }, info) => {
+  const state = await mockFarm(page, result([]));
+  await page.goto(`/?lang=${info.project.metadata.locale}`);
+  await page.getByRole("button", { name: /^(Снять выбор|Clear selection)$/ }).click();
+  await expect(page.getByRole("button", { name: start })).toBeDisabled();
+  await page.locator('[data-upgrade-slot=FINGER_2] label').click();
+  await page.locator('[data-upgrade-slot=WRIST] label').click();
+  await page.getByRole("button", { name: start }).click();
+  await expect.poll(() => state.posts.length).toBe(1);
+  expect(state.posts[0].selectedSlots).toEqual(["WRIST", "FINGER_2"]);
+  await page.reload();
+  await expect(page.locator('[name="selectedSlots"]:checked')).toHaveCount(2);
+  await expect(page.getByRole("status")).toBeVisible();
 });
