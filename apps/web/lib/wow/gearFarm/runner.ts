@@ -14,7 +14,9 @@ import { getFarmLoot, type FarmLoot } from "./repository";
 import { sourceTargets, sortFarmActivities, type EquippedFarmItem } from "./planner";
 import { resolveFarmRewards, farmSourceCoverageComplete } from "./rewards";
 import { equippedFarmItemPresentation } from "./presentation";
-import { confirmFarmImprovements, farmSimulationScenario } from "./confirmation";
+import { farmMeasurements } from "./measurement";
+import { parseAuctionGearEncounter } from "../auctionGearScenarios";
+import { confirmFarmImprovements } from "./confirmation";
 import type { GearPlanSimulation } from "../auctionGearPlanner";
 import { nativeGearSimulationMeasurement } from "../gearSimulation";
 import type { FarmActivity, FarmProgress, GearFarmInput, GearFarmResult } from "./types";
@@ -137,15 +139,17 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   // Damage simulation only confirms damage specializations. Exact rewards for
   // tanks and healers stay explicitly unmeasured instead of claiming readiness.
   const supportsDamage = ["melee", "ranged"].includes(theme.role);
-  const confirmation = await confirmFarmImprovements({
-    activities, options: supportsDamage ? rewards.options : [], equipment: armory.equipment, loadout,
-    specId: armory.activeSpecializationId, characterLevel: character.level, signal, onProgress: progress,
-    simulate: async (prepared, simSignal): Promise<GearPlanSimulation> => {
+  const encounter = parseAuctionGearEncounter(settings);
+  const profileFingerprint = createHash("sha256").update(JSON.stringify(armory)).digest("hex");
+  const precision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
+  const measurements = farmMeasurements(JSON.stringify([profileFingerprint, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
+    async (prepared, simSignal): Promise<GearPlanSimulation> => {
       const response = await fetch(`${(process.env.ROTATION_WORKER_URL ?? "http://127.0.0.1:58082").replace(/\/$/, "")}/v1/wow/rotation/simulations`, {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, cache: "no-store",
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json",
+          ...(!prepared.changes.length && precision === "auction-candidate" ? { "X-Gildra-Auction-Weights": "1" } : {}) }, cache: "no-store",
         signal: AbortSignal.any([simSignal, AbortSignal.timeout(50_000)]),
         body: JSON.stringify({
-          spec: theme.slug, scenario: farmSimulationScenario, fightLengthSeconds: 120, targets: 1,
+          spec: theme.slug, ...encounter, precision,
           actionListMode: "native", talentLoadout: armory.activeTalentLoadout,
           armory: { profile: armory.profile, specializations: armory.specializations, equipment: prepared.equipment },
           ...(prepared.changes.length ? { gearChanges: prepared.changes } : {}),
@@ -153,7 +157,13 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       });
       if (!response.ok || response.headers.get("x-gildra-engine") !== "simulationcraft") throw new Error("simulation_unavailable");
       return nativeGearSimulationMeasurement(await response.json());
-    },
+    });
+  const equipped = new Map(equipment.flatMap(e => e.presentation ? [[e.slotType, { ...e.presentation, slotType: e.slotType }] as const] : []));
+  const confirmation = await confirmFarmImprovements({
+    activities, options: supportsDamage ? rewards.options : [], equipment: armory.equipment, loadout,
+    specId: armory.activeSpecializationId, characterLevel: character.level, signal, onProgress: progress,
+    simulate: measurements.simulate, weightContext: { spec: theme.slug, equipped },
+    concurrency: 2, limit: settings.mode === "full" ? undefined : 32,
   });
   for (const activity of activities) {
     activity.variantsUnverified = new Set(activity.targets.filter(t => t.verification === "scaling_unverified").map(t => t.itemId)).size;
@@ -172,9 +182,10 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     activities: sortFarmActivities(activities),
     ...(confirmation.engine ? { engine: confirmation.engine, baselineDps: confirmation.baselineDps } : {}),
     checkedAt: new Date().toISOString(),
-    profileFingerprint: createHash("sha256").update(JSON.stringify(armory)).digest("hex"),
+    profileFingerprint,
     settings,
     coverage: {
+      ...measurements.stats(), weighted: confirmation.weighted ?? 0,
       instancesChecked,
       lootItemsChecked,
       exactVariants: rewards.exactVariants,

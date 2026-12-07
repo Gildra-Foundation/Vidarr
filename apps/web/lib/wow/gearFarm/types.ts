@@ -84,6 +84,7 @@ export type GearFarmResult = {
   profileFingerprint: string;
   settings?: GearFarmSettings;
   coverage: {
+    cacheHits?: number; executions?: number; weighted?: number;
     instancesChecked: number;
     lootItemsChecked: number;
     exactVariants: number;

@@ -5,6 +5,8 @@ import { stripTypeScriptTypes } from "node:module";
 import test from "node:test";
 import vm from "node:vm";
 import * as gear from "../../../lib/wow/gearSimulation.ts";
+import { farmMeasurements } from "../../../lib/wow/gearFarm/measurement.ts";
+import { parseAuctionGearEncounter } from "../../../lib/wow/auctionGearScenarios.ts";
 import { normalizeFarmSettings } from "../../../lib/wow/gearFarm/settings.ts";
 import { requestedFarmRules, farmAccess, farmLootDifficultyMembership } from "../../../lib/wow/gearFarm/rules.ts";
 import { sourceTargets } from "../../../lib/wow/gearFarm/planner.ts";
@@ -86,7 +88,7 @@ test("farm baseline and independent reward use native APL without an editor pres
       assert.equal((await input.simulate(gear.prepareGearLoadout({ selections: [{ candidate, variantKey: "exact" }], equipment, loadout: [loadoutItem], specId: 72 }), input.signal)).dps, 10000.125);
       return { engine, baselineDps: 10000, simulations: 2, searchLimited: false };
     },
-    farmSimulationScenario: "single-target", sortFarmActivities: activities => activities, addPlannerItemIcons: async () => {},
+    farmMeasurements, parseAuctionGearEncounter, sortFarmActivities: activities => activities, addPlannerItemIcons: async () => {},
     fetch: transport(captured),
   }, "runGearFarmFromSnapshot");
   await runGearFarmFromSnapshot({ locale: "en" }, character, armory, "synthetic-private-token", new AbortController().signal, () => {});

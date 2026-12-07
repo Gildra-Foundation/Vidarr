@@ -37,6 +37,7 @@ export function readAuctionWeights(raw: unknown): AuctionWeights | undefined {
   return result;
 }
 
+type WeightedOption = Pick<AuctionGearOption, "candidate" | "variantKey" | "customization">;
 export type AuctionWeightContext = { spec: string; equipped: ReadonlyMap<string, AuctionEquippedItem> };
 const slots = new Set(["HEAD","NECK","SHOULDER","CHEST","WRIST","HANDS","WAIST","LEGS","FEET","BACK","FINGER_1","FINGER_2"]);
 const known = new Set([...ratings, ...Object.values(primaryKeys).flat(), "armor", "stamina", "speed_rating", "leech_rating", "avoidance_rating"]);
@@ -56,7 +57,7 @@ export function auctionWeightEstimator(baseline: GearPlanSimulation, context?: A
     const values = [active.length ? stats[active[0]] : 0, ...ratings.map(key => stats[key] ?? 0)];
     return values.some(v => v > 0) ? values : undefined;
   }
-  function changes(option: AuctionGearOption, evaluatingSockets: boolean) {
+  function changes(option: WeightedOption, evaluatingSockets: boolean) {
     const c = option.candidate;
     const worn = equipped.get(c.slotType);
     const r = c.variants.find(v => v.key === option.variantKey)?.resolution;
@@ -68,7 +69,7 @@ export function auctionWeightEstimator(baseline: GearPlanSimulation, context?: A
     return after.map((value, i) => value - before[i]);
   }
   const residuals = weights.pairResiduals;
-  const estimate = (selection: AuctionGearOption | AuctionGearOption[], extraRatings?: readonly number[]) => {
+  const estimate = (selection: WeightedOption | WeightedOption[], extraRatings?: readonly number[]) => {
     const options = Array.isArray(selection) ? selection : [selection];
     const seen = new Set<string>();
     const net = axes.map(() => 0);
@@ -105,7 +106,7 @@ export function auctionWeightEstimator(baseline: GearPlanSimulation, context?: A
     const score = baseline.dps + delta;
     return Number.isFinite(score) && score > 0 ? score : undefined;
   };
-  return Object.assign((selection: AuctionGearOption | AuctionGearOption[]) => estimate(selection), { withRatings: estimate });
+  return Object.assign((selection: WeightedOption | WeightedOption[]) => estimate(selection), { withRatings: estimate });
 }
 
 export function orderWeightedOffers(options: AuctionGearOption[], estimate: ReturnType<typeof auctionWeightEstimator>,

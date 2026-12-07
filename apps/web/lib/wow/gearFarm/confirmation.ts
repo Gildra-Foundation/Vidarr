@@ -1,3 +1,4 @@
+import { auctionWeightEstimator, type AuctionWeightContext } from "../auctionGearWeights";
 import type { GearCandidate } from "../gearCandidates";
 import type { GearLoadoutItem } from "../gearCompatibility";
 import { compareGearSimulationResults, prepareGearLoadout, type GearSimulationScenario } from "../gearSimulation";
@@ -25,6 +26,8 @@ export async function confirmFarmImprovements(input: {
   simulate: FarmSimulation;
   onProgress?: (progress: FarmProgress) => void;
   limit?: number;
+  weightContext?: AuctionWeightContext;
+  concurrency?: 1 | 2;
 }) {
   // Every proven reward is checked by default; reward discovery has its own
   // bounded coverage. An explicit caller budget must remain visible as partial.
@@ -38,7 +41,7 @@ export async function confirmFarmImprovements(input: {
     .sort((a, b) => a.target.currentItemLevel - b.target.currentItemLevel ||
       b.candidate.itemLevel - a.candidate.itemLevel || a.candidate.itemId - b.candidate.itemId ||
       a.candidate.slotType.localeCompare(b.candidate.slotType));
-  const selected = options.slice(0, limit);
+  let selected = options.slice(0, limit);
   if (!selected.length) return { simulations: 0, searchLimited: false, engine: "", baselineDps: undefined };
   input.signal.throwIfAborted();
   input.onProgress?.({ phase: "simulating", completed: 0, total: selected.length + 1 });
@@ -46,7 +49,7 @@ export async function confirmFarmImprovements(input: {
     selections: option ? [{ candidate: option.candidate, variantKey: option.variantKey }] : [],
     equipment: input.equipment, loadout: input.loadout, specId: input.specId,
   });
-  const metadataEngines = new Set(selected.map(option => {
+  const metadataEngines = new Set(options.map(option => {
     const variant = option.candidate.variants.find(variant => variant.key === option.variantKey);
     if (!variant?.resolution || variant.resolution.requiredLevel > input.characterLevel ||
       variant.itemLevel !== option.target.itemLevel) throw new Error("farm_reward_unverified");
@@ -59,12 +62,33 @@ export async function confirmFarmImprovements(input: {
   const baseline = await input.simulate(prepare(), input.signal);
   if (!validMeasurement(baseline)) throw new Error("invalid_simulation_result");
   if (!metadataEngines.has(baseline.engine)) throw new Error("simulation_version_changed");
+  const estimate = auctionWeightEstimator(baseline, input.weightContext);
+  let weighted = 0;
+  if (input.weightContext) {
+    // Give each slot a first pass. Unknown procs remain eligible even if a
+    // linear estimate is unavailable. Only native results enter the output.
+    const slots = new Map<string, { option: FarmSimulationOption; score: number }[]>();
+    for (const option of options) {
+      const score = estimate?.(option);
+      if (score !== undefined) weighted++;
+      const slot = option.target.slotType;
+      const group = slots.get(slot) ?? [];
+      group.push({ option, score: score ?? baseline.dps });
+      slots.set(slot, group);
+    }
+    selected = [];
+    const groups = [...slots.values()].map(group => group.sort((a, b) => b.score - a.score));
+    for (let i = 0; selected.length < Math.min(limit, options.length); i++) {
+      for (const group of groups) if (group[i] && selected.length < limit) selected.push(group[i].option);
+    }
+  }
   let simulations = 1;
-  for (const option of selected) {
+  const check = async (option: FarmSimulationOption) => {
     input.signal.throwIfAborted();
-    input.onProgress?.({ phase: "simulating", completed: simulations, total: selected.length + 1 });
     const result = await input.simulate(prepare(option), input.signal);
+    input.signal.throwIfAborted();
     simulations++;
+    input.onProgress?.({ phase: "simulating", completed: simulations, total: selected.length + 1 });
     if (!validMeasurement(result)) {
       throw new Error("invalid_simulation_result");
     }
@@ -78,8 +102,11 @@ export async function confirmFarmImprovements(input: {
       deltaPercent: comparison.deltaPercent,
       marginPercent: comparison.uncertainty.marginPercent,
     });
+  };
+  const width = input.concurrency ?? 1;
+  for (let offset = 0; offset < selected.length; offset += width) {
+    await Promise.all(selected.slice(offset, offset + width).map(check));
   }
-  input.onProgress?.({ phase: "simulating", completed: simulations, total: simulations });
-  return { simulations, searchLimited: selected.length < options.length, engine: baseline.engine, baselineDps: baseline.dps };
+  return { baseline, weighted, simulations, searchLimited: selected.length < options.length, engine: baseline.engine, baselineDps: baseline.dps };
 }
 export const farmSimulationScenario: GearSimulationScenario = "single-target";
