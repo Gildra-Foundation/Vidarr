@@ -6,6 +6,7 @@ import type { GearPlanSimulation } from "../auctionGearPlanner";
 import type { FarmActivity, FarmProgress, FarmTarget } from "./types";
 
 export type FarmSimulationOption = {
+  offer?: import("../auctionGearTypes").AuctionGearOption;
   activityId: string;
   target: FarmTarget;
   candidate: GearCandidate;

@@ -77,3 +77,26 @@ if (process.env.GILDRA_FARM_EFFECTS_REPORT) {
   }
 }
 console.log(JSON.stringify({ status: "passed", checks: ["proc-only candidates", "explicit statless proof", "all 30 rewards checked", "lower-ilvl winner", "noise/downgrade excluded", "partial budgets", "invalid measurements", "access and recommendation gates", "coverage evidence retained"], realEffectsReplay: Boolean(process.env.GILDRA_FARM_EFFECTS_REPORT) }));
+
+const { measureFarmSets, rankFarmSet, prepareFarmSet, farmSetCost } = await import("../lib/wow/gearFarm/loadouts.ts");
+const left = option(1), right = option(2);
+right.activityId="raid";
+right.candidate.slotType=right.target.slotType="TRINKET_2";
+for(const o of [left,right]) Object.assign(o.target,{verification:"simulated",deltaDps:100,deltaPercent:1,marginPercent:0.1});
+const setsInput = { ...input, equipment:{equipped_items:[...input.equipment.equipped_items,{item:{id:98},slot:{type:"TRINKET_2"}}]},
+  loadout:[...input.loadout,{...input.loadout[0],itemId:98,slotType:"TRINKET_2"}], settings:{objective:"dps"},
+  baseline:measurement(10000),options:[left,right],progress(){},simulate:async p=>measurement(p.changes.length===2?10150:10100) };
+const both=await measureFarmSets(setsInput);
+assert.equal(both.winner.plan.deltaDps,150,"Do not add two independent +100 measurements");
+assert.equal(both.winner.plan.route.length,2);
+const efficient=await measureFarmSets({...setsInput,settings:{objective:"efficient"}});
+assert.equal(efficient.winner.plan.route.length,1);
+assert(rankFarmSet(efficient.winner.plan,both.winner.plan,"efficient")<0);
+assert.throws(()=>prepareFarmSet({...setsInput,settings:{selectedSlots:["TRINKET_1"]}},[left,right]),/slot_locked/);
+const lot = {auctionId:5,quantity:1,costCopper:15000,candidate:right.candidate,variantKey:right.variantKey};
+const mix={sources:"combined",budgetGold:2};
+assert.equal(farmSetCost([left,{...right,offer:lot}],mix),15000);
+assert.throws(()=>farmSetCost([{...right,offer:lot}],{...mix,budgetGold:1}),/over_budget/);
+assert.throws(()=>farmSetCost([{...right,offer:lot}],{}),/market_disabled/);
+assert.throws(()=>farmSetCost([{...right,offer:lot},{...right,offer:lot}],mix),/invalid_auction_selection/);
+console.log("PASS confirmed sets, route efficiency, locked slots, budget and duplicate lot rejection");

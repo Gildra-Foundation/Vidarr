@@ -70,7 +70,12 @@ export type FarmActivity = {
   lootItemsChecked: number;
   variantsUnverified: number;
 };
+export type FarmLoadout = {
+  route: string[]; costCopper: number; deltaDps: number; deltaPercent: number; marginPercent: number; dps: number;
+  items: { activityId: string; target: FarmTarget; auctionId?: number; priceCopper?: number }[];
+};
 export type GearFarmResult = {
+  plan?: FarmLoadout;
   character: {
     name: string;
     level: number;
@@ -84,7 +89,7 @@ export type GearFarmResult = {
   profileFingerprint: string;
   settings?: GearFarmSettings;
   coverage: {
-    cacheHits?: number; executions?: number; weighted?: number;
+    sets?: number; cacheHits?: number; executions?: number; weighted?: number;
     instancesChecked: number;
     lootItemsChecked: number;
     exactVariants: number;

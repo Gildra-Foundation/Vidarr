@@ -14,6 +14,7 @@ import { getFarmLoot, type FarmLoot } from "./repository";
 import { sourceTargets, sortFarmActivities, type EquippedFarmItem } from "./planner";
 import { resolveFarmRewards, farmSourceCoverageComplete } from "./rewards";
 import { equippedFarmItemPresentation } from "./presentation";
+import { measureFarmSets } from "./loadouts";
 import { farmMeasurements } from "./measurement";
 import { parseAuctionGearEncounter } from "../auctionGearScenarios";
 import { confirmFarmImprovements } from "./confirmation";
@@ -165,6 +166,10 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     simulate: measurements.simulate, weightContext: { spec: theme.slug, equipped },
     concurrency: 2, limit: settings.mode === "full" ? undefined : 32,
   });
+  const sets = confirmation.baseline ? await measureFarmSets({
+    options: rewards.options, baseline: confirmation.baseline, settings, loadout, equipment: armory.equipment,
+    specId: armory.activeSpecializationId, signal, simulate: measurements.simulate, progress,
+  }) : undefined;
   for (const activity of activities) {
     activity.variantsUnverified = new Set(activity.targets.filter(t => t.verification === "scaling_unverified").map(t => t.itemId)).size;
     const rank = (state: typeof activity.targets[number]["verification"]) => ({ simulated: 0, item_level: 1, variant_verified: 2, scaling_unverified: 3, not_upgrade: 4 })[state];
@@ -179,6 +184,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       equippedItemLevel,
       specId: armory.activeSpecializationId
     },
+    plan: sets?.winner?.plan,
     activities: sortFarmActivities(activities),
     ...(confirmation.engine ? { engine: confirmation.engine, baselineDps: confirmation.baselineDps } : {}),
     checkedAt: new Date().toISOString(),
@@ -189,8 +195,8 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       instancesChecked,
       lootItemsChecked,
       exactVariants: rewards.exactVariants,
-      simulations: confirmation.simulations,
-      searchLimited: sourceSearchLimited || rewards.searchLimited || confirmation.searchLimited || !supportsDamage ||
+      simulations: confirmation.simulations + (sets?.simulations ?? 0), sets: sets?.simulations ?? 0,
+      searchLimited: Boolean(sets?.limited) || sourceSearchLimited || rewards.searchLimited || confirmation.searchLimited || !supportsDamage ||
         activities.some(activity => activity.targets.some(target => target.verification === "scaling_unverified" || target.verification === "variant_verified")),
       unsupportedSources: activities.filter(activity => activity.unsupportedReason &&
         activity.access !== "level_locked" && activity.access !== "gear_locked").map(activity => activity.id),
