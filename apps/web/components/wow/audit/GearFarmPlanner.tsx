@@ -28,7 +28,7 @@ const copy = {
     sources: "Проверяем места добычи…", rewards: "Проверяем добычу", simulating: "Сравниваем с надетым",
     normal: "Обычная", heroic: "Героическая", mythic: "Эпохальная", mythicPlus: "Мифик+", raidFinder: "Поиск рейда", world: "Мировое логово",
     dungeonDifficulty: "Сложность подземелий", raidDifficulty: "Сложность рейдов", keyLevel: "Уровень ключа",
-    endgameUnavailable: "Сравнение добычи этих сложностей недоступно: точные уровни наград не подтверждены.",
+    endgameUnavailable: "Для этой сложности пока нет точных уровней добычи.",
     difficultyUnavailable: "не подтверждены варианты добычи этой сложности", rewardUnavailable: "не подтверждены точные уровни наград",
     sourceUnavailable: "не удалось проверить список добычи", worldUnavailable: "не подтверждены награды логова",
     groupDungeon: "Подземелье", groupRaid: "Рейд", all: "Все", filter: "Показать", requiresLevel: "Уровень", requiresGear: "Ур. предметов",
@@ -46,7 +46,7 @@ const copy = {
     sources: "Checking loot sources…", rewards: "Checking loot", simulating: "Comparing with equipped gear",
     normal: "Normal", heroic: "Heroic", mythic: "Mythic", mythicPlus: "Mythic+", raidFinder: "Raid Finder", world: "World lair",
     dungeonDifficulty: "Dungeon difficulty", raidDifficulty: "Raid difficulty", keyLevel: "Key level",
-    endgameUnavailable: "Loot comparison is unavailable for these difficulties: exact reward levels are unverified.",
+    endgameUnavailable: "Exact loot levels are unavailable for this difficulty.",
     difficultyUnavailable: "loot variants for this difficulty are unverified", rewardUnavailable: "exact reward levels are unverified",
     sourceUnavailable: "the loot list could not be verified", worldUnavailable: "lair rewards are unverified",
     groupDungeon: "Dungeon", groupRaid: "Raid", all: "All", filter: "Show", requiresLevel: "Level", requiresGear: "Item level",
@@ -163,14 +163,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     plan_connection_interrupted: c.disconnected, character_snapshot_changed: c.changed, equipment_constraints_unverified: c.equipmentError };
   const progress = current?.job?.progress, phase = progress?.phase;
   const progressLabel = phase === "rewards" ? c.rewards : phase === "simulating" ? c.simulating : c.sources;
-  return <section className={`${tools.tool} ${styles.panel}`} aria-labelledby={titleId} aria-busy={running} data-gear-farm>
-    <div className={tools.head}>
-      <h3 className={tools.title} id={titleId}>{c.title}</h3>
-      <div className={tools.actions}>
-        {canCancel ? <button type="button" className={tools.quiet} disabled={current?.cancelling} onClick={() => void active.current?.cancel()}>{current?.cancelling ? c.cancelling : c.cancel}</button> : null}
-        <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
-      </div>
-    </div>
+  return <section className={`${tools.tool} ${styles.panel}`} aria-label={c.title} aria-busy={running} data-gear-farm>
     <div className={tools.fields}>
       <div className={tools.field}><label htmlFor={`${titleId}-dungeon`}>{c.dungeonDifficulty}</label><AtlasValyroSelect native id={`${titleId}-dungeon`} value={settings.dungeonDifficulty}
         options={farmDungeonDifficulties.map(value => ({ value, label: difficultyLabel(value, c) }))}
@@ -182,6 +175,10 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       {settings.dungeonDifficulty === "mythic-plus" ? <div className={tools.field}><label htmlFor={`${titleId}-key`}>{c.keyLevel}</label><AtlasValyroSelect native id={`${titleId}-key`} value={String(settings.mythicKeyLevel)}
         options={Array.from({ length: farmMythicKeyBounds.max - farmMythicKeyBounds.min + 1 }, (_, index) => ({ value: String(index + farmMythicKeyBounds.min), label: `+${index + farmMythicKeyBounds.min}` }))}
         onValueChange={value => changeSettings({ ...settings, mythicKeyLevel: Number(value) })} /></div> : null}
+      <div className={tools.actions}>
+        {canCancel ? <button type="button" className={tools.quiet} disabled={current?.cancelling} onClick={() => void active.current?.cancel()}>{current?.cancelling ? c.cancelling : c.cancel}</button> : null}
+        <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
+      </div>
     </div>
     {!completed && (settings.dungeonDifficulty !== "normal" || settings.raidDifficulty !== "raid-finder") ? <p className={tools.status}>{c.endgameUnavailable}</p> : null}
     {running ? <div role="status" className={tools.status}>{current?.cancelling ? c.cancelling : current?.reconnecting ? c.reconnecting : current?.initializing ? c.recovering : progressLabel}{progress && phase !== "sources" && !current?.reconnecting && !current?.initializing ? ` ${progress.completed} / ${progress.total}` : ""}</div> : null}

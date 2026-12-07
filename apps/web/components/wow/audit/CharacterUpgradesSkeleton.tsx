@@ -7,7 +7,7 @@ export function CharacterUpgradesSkeleton({ plaqueClassName }: { plaqueClassName
   return <MaterialPlaque kit={CHARACTERS_KIT} className={plaqueClassName} aria-hidden="true">
     <div className={styles.skeleton}>
       <i className={styles.skeletonTitle} />
-      {[0, 1, 2, 3, 4, 5].map((index) => <span key={index}><i /><b /></span>)}
+      {[0, 1, 2].map((index) => <span key={index}><i /><b /></span>)}
     </div>
   </MaterialPlaque>;
 }

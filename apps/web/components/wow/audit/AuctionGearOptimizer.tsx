@@ -968,8 +968,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
   const sameScope = discovered?.activeJob ? discovered.activeJob.scope.characterSlug === characterSlug && discovered.activeJob.scope.locale === locale : false;
 
 
-  return <section ref={panel} className={`${tools.tool} ${styles.panel}`} aria-labelledby="auction-gear-title" data-auction-gear data-auction-run-kind={cache.current?.orchestration?.kind ?? "quick"}>
-    <h3 className={tools.title} id="auction-gear-title">{t("Улучшения с аукциона", "Auction House upgrades")}</h3>
+  return <section ref={panel} className={`${tools.tool} ${styles.panel}`} aria-label={t("Улучшения с аукциона", "Auction House upgrades")} data-auction-gear data-auction-run-kind={cache.current?.orchestration?.kind ?? "quick"}>
     {discovered?.activeJob ? <div className={styles.recovery} data-auction-owned-recovery>
       <p role="status" className={tools.status}>{t("У вас есть незавершённый расчёт", "You have an unfinished calculation")}{discovered.formIntent ? ` · ${money(Number(discovered.formIntent.budgetGold) * 10000)}` : ""}</p>
       <div className={tools.actions}>{discovered.formIntent && sameScope ? <MaterialButton kit={CHARACTERS_KIT} variant="primary" type="button" disabled={running || Boolean(cancellation)} onClick={() => void openOwnedCalculation()}>{t("Открыть расчёт", "Open calculation")}</MaterialButton> : null}
@@ -980,17 +979,16 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
       revealSettingsField(event.target as HTMLElement);
     }}>
       <fieldset className={styles.slotFieldset} disabled={formLocked} data-auction-build-modes>
-        <legend id="auction-build-mode-label">{t("Режим подбора", "Selection mode")}</legend>
-        <AtlasSegmented className={styles.buildModeControl} aria-labelledby="auction-build-mode-label" aria-describedby="auction-build-mode-help" value={buildMode} disabled={formLocked} options={[
-          { value: "quick", label: <span data-auction-build-mode="quick">{t("Быстрый подбор вещей", "Quick gear selection")}</span> },
-          { value: "full", label: <span data-auction-build-mode="full">{t("Полный подбор вещей", "Full gear selection")}</span> },
-          { value: "enhanced", label: <span data-auction-build-mode="enhanced">{t("Полный подбор с камнями и чарами", "Full gear, gems and enchants")}</span> },
+        <legend className={tools.srOnly} id="auction-build-mode-label">{t("Режим подбора", "Selection mode")}</legend>
+        <AtlasSegmented className={styles.buildModeControl} aria-labelledby="auction-build-mode-label" aria-describedby={buildMode === "quick" ? undefined : "auction-build-mode-help"} value={buildMode} disabled={formLocked} options={[
+          { value: "quick", label: <span data-auction-build-mode="quick">{t("Быстрый", "Quick")}</span> },
+          { value: "full", label: <span data-auction-build-mode="full">{t("Полный", "Full")}</span> },
+          { value: "enhanced", label: <span data-auction-build-mode="enhanced">{t("С камнями и чарами", "With gems and enchants")}</span> },
         ]} onValueChange={changeBuildMode} />
-        <p id="auction-build-mode-help" className={styles.note}>{buildMode === "quick"
-          ? t("Проверим часть вариантов и предложим комплект вещей.", "Check a limited set of options and suggest a gear loadout.")
-          : buildMode === "full" ? t("Проверим все доступные варианты вещей в пределах бюджета.", "Check all available gear options within your budget.")
-          : t("Сначала проверим рынок, затем сравним комплекты по DPS и цене. Камни и чары входят в общий бюджет.", "Compare gear purchases and upgrades to equipped items in the selected slots. Gems and enchants count toward your budget.")}
-          {(buildMode === "full" || buildMode === "enhanced" && compareScenarios.length > 0) ? <> {t("Если выбрать много слотов, полный перебор может не уложиться в 6 часов. Для меньшего поиска выберите слоты в дополнительных настройках. Вкладку можно закрыть. Результат доступен у персонажа 30 минут после завершения.", "With many slots, a full search can exceed the six-hour limit. Select fewer slots in advanced settings to narrow the search. You can close this tab. Return to your character within 30 minutes of completion to see the result.")}</> : null}</p>
+        {buildMode !== "quick" ? <p id="auction-build-mode-help" className={styles.note}>
+          {buildMode === "enhanced" ? t("Камни и чары входят в бюджет. ", "Gems and enchants count toward your budget. ") : null}
+          {t("Расчёт до 6 часов. Вкладку можно закрыть. Результат хранится 30 минут.", "Up to 6 hours. You can close this tab. Results are saved for 30 minutes.")}
+        </p> : null}
         {restoredSnapshot ? <p className={styles.note} data-auction-restored-snapshot>{t("Восстановлен расчёт по сохранённой экипировке. После её изменения запустите новый подбор.", "Restored a calculation for the saved equipment. Start a new selection if your gear has changed.")}</p> : null}
       </fieldset>
       <div className={tools.fields}>
@@ -1009,7 +1007,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
         <div className={tools.actions}>
           {running && !cancellation ? <button className={tools.quiet} type="button" onClick={() => void editParameters()}>{t("Изменить параметры", "Change parameters")}</button> : null}
           {!cancellation && running && (transport?.mode === "search" || !search) ? <button className={tools.quiet} type="button" onClick={cancel}>{transport?.mode === "assembly" ? t("Отменить сборку", "Cancel assembly") : t("Отменить поиск", "Cancel search")}</button> : null}
-          <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="submit" disabled={formLocked || !validBudget} icon={<Search aria-hidden="true" />}>{running ? t("Подбираем улучшения…", "Finding upgrades…") : buildMode === "quick" ? t("Быстро подобрать вещи", "Find gear quickly") : buildMode === "full" ? t("Подобрать вещи полностью", "Run full gear selection") : t("Подобрать вещи, камни и чары", "Find gear, gems and enchants")}</MaterialButton>
+          <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="submit" disabled={formLocked || !validBudget} icon={<Search aria-hidden="true" />}>{running ? t("Подбираем улучшения…", "Finding upgrades…") : buildMode === "quick" ? t("Найти вещи", "Find gear") : buildMode === "full" ? t("Запустить полный поиск", "Run full search") : t("Подобрать комплект", "Find a loadout")}</MaterialButton>
         </div>
       </div>
       {running && <AuctionProgress label={stageLabel} counted={counted} locale={locale}
@@ -1026,7 +1024,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
         </div>
       <fieldset className={styles.slotFieldset} disabled={formLocked} data-auction-objective>
         <legend id="auction-objective-label">{t("Цель подбора", "Selection objective")}</legend>
-        <AtlasSegmented aria-labelledby="auction-objective-label" aria-describedby="auction-objective-help" value={objective} disabled={formLocked} options={[
+        <AtlasSegmented className={styles.buildModeControl} aria-labelledby="auction-objective-label" aria-describedby="auction-objective-help" value={objective} disabled={formLocked} options={[
           { value: "value", label: t("Цена / прирост DPS", "Cost / DPS gain") },
           { value: "dps", label: t("Максимум DPS", "Maximum DPS") },
         ]} onValueChange={value => {
@@ -1040,8 +1038,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           ? t("Больше прироста на потраченное золото. Полный бюджет тратить необязательно.", "More gain for your gold. The full budget need not be spent.")
           : t("Наибольший подтверждённый DPS в пределах бюджета. Другая цель потребует нового поиска.", "Highest confirmed DPS within budget. Changing the objective requires a new search.")}</p>
       </fieldset>
-      <fieldset className={styles.slotFieldset} disabled={formLocked}><legend>{t("Сравнить финалистов в других боях", "Compare finalists in other encounters")}</legend>
-        <p className={styles.note}>{t("Дополнительные бои сравниваются после подбора комплекта.", "Additional encounters are compared after the loadout is selected.")}</p>
+      <fieldset className={styles.slotFieldset} disabled={formLocked}><legend>{t("Сравнить комплект в других боях", "Compare the loadout in other encounters")}</legend>
         <div className={styles.slots}>{(["single-target", "aoe", "execute"] as const).map(value => <label key={value}><input type="checkbox" checked={compareScenarios.some(e => e.scenario === value)} onChange={event => {
           const next = event.target.checked ? [...compareScenarios, parseAuctionGearEncounter({ scenario: value })] : compareScenarios.filter(e => e.scenario !== value);
           setCompareScenarios(next);

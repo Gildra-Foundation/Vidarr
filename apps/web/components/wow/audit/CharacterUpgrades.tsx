@@ -1,6 +1,7 @@
 "use client";
 
-import { type CSSProperties, memo, useCallback, useId, useMemo, useState } from "react";
+import { type CSSProperties, memo, useCallback, useMemo, useState } from "react";
+import { AtlasTabs } from "@gildra/atlas-ui/AtlasTabs";
 import { Coins, Gem, Landmark, Mountain, Sparkles, Swords } from "lucide-react";
 import { MaterialPlaque, materialIconFrameStyle, materialStyles } from "@/components/wow/shared/materialAtlas";
 import { CHARACTERS_KIT } from "@/lib/wow/charactersKit";
@@ -8,8 +9,10 @@ import { GearIcon } from "./GearIcon";
 import { itemQualityColors } from "@/lib/atlas/dataPalette";
 import type { AuditGearQuality, CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { AuctionGearRecommendationGroup } from "@/lib/wow/auctionGearRecommendations";
+import type { GearFarmResult } from "@/lib/wow/gearFarm/types";
 import { buildUpgradePlan, filterUpgradePlan, upgradeFilterCounts, type UpgradeFilter, type UpgradeSlot, type UpgradeSource, type UpgradeSourceKind } from "@/lib/wow/upgradePlan";
 import { AuctionGearOptimizer } from "./AuctionGearOptimizer";
+import { GearFarmPlanner } from "./GearFarmPlanner";
 import { GearPlannerItem } from "./GearPlannerItem";
 import { auctionFormats, formatGold } from "./auctionFormat";
 import { characterUpgradesCopy, upgradeSlotName, type CharacterUpgradesCopy } from "./characterUpgradesCopy";
@@ -26,55 +29,70 @@ const qualityStyle = (quality: AuditGearQuality) => {
 const sourceIcons: Record<UpgradeSourceKind, typeof Coins> = { dungeon: Landmark, raid: Swords, world: Mountain, auction: Coins };
 const filters: UpgradeFilter[] = ["attention", "sources", "fixes", "all"];
 
-/** Confirmed Auction House recommendations feed the slot overview without a second search. */
+/** Both searches stay mounted so switching sources preserves progress and results. */
 export function CharacterUpgrades({ snapshot, snapshotKey, localePrefix, plaqueClassName }: {
   snapshot: CharacterAuditSnapshot;
   snapshotKey: string;
   localePrefix: "" | "/ru";
   plaqueClassName?: string;
 }) {
+  const [farm, setFarm] = useState<GearFarmResult | null>(null);
   const [auction, setAuction] = useState<AuctionGearRecommendationGroup[] | null>(null);
   const onAuction = useCallback((groups: AuctionGearRecommendationGroup[] | null) => setAuction(groups?.length ? groups : null), []);
-  return <>
-    <MaterialPlaque kit={CHARACTERS_KIT} className={plaqueClassName}>
-      <UpgradeOverview snapshot={snapshot} auction={auction} ru={localePrefix === "/ru"} />
-    </MaterialPlaque>
-    <MaterialPlaque kit={CHARACTERS_KIT} className={plaqueClassName}>
-      <AuctionGearOptimizer characterSlug={snapshot.slug} snapshotKey={snapshotKey} specializationSlug={snapshot.specialization.slug} localePrefix={localePrefix} onRecommendations={onAuction} />
-    </MaterialPlaque>
-  </>;
+  const ru = localePrefix === "/ru";
+  const c = characterUpgradesCopy(ru);
+  const sourceKey = `wowarcana:gear-source:${snapshot.slug}`;
+  const [source, setSource] = useState(() => {
+    try { return sessionStorage.getItem(sourceKey) === "auction" ? "auction" : "loot"; }
+    catch { return "loot"; }
+  });
+  return <MaterialPlaque kit={CHARACTERS_KIT} className={plaqueClassName}>
+    <div className={styles.finder}>
+      <h3 className={tools.title}>{c.where}</h3>
+      <AtlasTabs variant="segmented" className={styles.sources} label={c.where} value={source} onChange={id => {
+        setSource(id);
+        try { sessionStorage.setItem(sourceKey, id); } catch { /* Browsing without storage. */ }
+      }} tabs={[
+        { id: "loot", label: <><Landmark aria-hidden="true" />{c.loot}</>,
+          content: <GearFarmPlanner characterSlug={snapshot.slug} snapshotKey={snapshotKey} localePrefix={localePrefix} onResult={setFarm} /> },
+        { id: "auction", label: <><Coins aria-hidden="true" />{c.source.auction}</>,
+          content: <AuctionGearOptimizer characterSlug={snapshot.slug} snapshotKey={snapshotKey} specializationSlug={snapshot.specialization.slug} localePrefix={localePrefix} onRecommendations={onAuction} /> },
+      ]} />
+      <UpgradeOverview snapshot={snapshot} farm={farm} auction={auction} ru={ru} />
+    </div>
+  </MaterialPlaque>;
 }
 
-export function UpgradeOverview({ snapshot, auction, ru }: {
+export function UpgradeOverview({ snapshot, farm, auction, ru }: {
   snapshot: CharacterAuditSnapshot;
+  farm: GearFarmResult | null;
   auction: readonly AuctionGearRecommendationGroup[] | null;
   ru: boolean;
 }) {
   const c = characterUpgradesCopy(ru);
-  const titleId = useId();
   const [filter, setFilter] = useState<UpgradeFilter>("attention");
-  const plan = useMemo(() => buildUpgradePlan({ gear: snapshot.gear, averageItemLevel: snapshot.character.itemLevel, auction }),
-    [snapshot.gear, snapshot.character.itemLevel, auction]);
+  const plan = useMemo(() => buildUpgradePlan({ gear: snapshot.gear, averageItemLevel: snapshot.character.itemLevel, farm, auction }),
+    [snapshot.gear, snapshot.character.itemLevel, farm, auction]);
   const counts = useMemo(() => upgradeFilterCounts(plan), [plan]);
   // A filter without slots (nothing to fix, no search yet) falls back to every slot.
   const active = counts[filter] ? filter : "all";
   const rows = useMemo(() => filterUpgradePlan(plan, active), [plan, active]);
   const withSources = counts.sources > 0;
   if (!plan.length) return null;
-  return <section className={tools.tool} aria-labelledby={titleId} data-upgrade-overview>
-    <div className={tools.head}>
-      <h3 className={tools.title} id={titleId}>{c.title}</h3>
+  return <details className={styles.overview} data-upgrade-overview>
+    <summary>{c.title}</summary>
+    <div className={tools.tool}>
       <div className={styles.filters} role="group" aria-label={c.filters}>
         {filters.filter((id) => id === "all" || counts[id] > 0).map((id) => <button key={id} type="button" className={styles.filter}
           aria-pressed={active === id} onClick={() => setFilter(id)}>
           {c.filter[id]}<span>{counts[id]}</span>
         </button>)}
       </div>
+      <ol className={styles.slots} data-sources={withSources || undefined}>
+        {rows.map((row) => <SlotRow key={row.slotType} row={row} c={c} ru={ru} withSources={withSources} />)}
+      </ol>
     </div>
-    <ol className={styles.slots} data-sources={withSources || undefined}>
-      {rows.map((row) => <SlotRow key={row.slotType} row={row} c={c} ru={ru} withSources={withSources} />)}
-    </ol>
-  </section>;
+  </details>;
 }
 
 const SlotRow = memo(function SlotRow({ row, c, ru, withSources }: { row: UpgradeSlot; c: CharacterUpgradesCopy; ru: boolean; withSources: boolean }) {
