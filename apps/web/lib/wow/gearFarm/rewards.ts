@@ -1,6 +1,6 @@
 import "server-only";
 import { getFarmSeason } from "./season";
-import { seasonDrop } from "./drops";
+import { matchesFarmSpec, seasonDrop } from "./drops";
 import rewardData from "@/data/wow/gear-farm-rewards.json";
 import { talentSpecThemes } from "@/lib/talentSpecThemes";
 import { currentGearSeason } from "../gearCandidateRepository";
@@ -322,6 +322,12 @@ export async function resolveFarmRewards(input: {
   if (!active.length) return { options: [], exactVariants: 0, searchLimited };
   input.onProgress?.({ phase: "rewards", completed: 0, total: 1 });
   const live = await getFarmSeason(signal);
+  for (const activity of input.activities) {
+    activity.targets = activity.targets.filter(target => {
+      const item = live.items.get(target.itemId);
+      return !item || matchesFarmSpec(theme.specId, item);
+    });
+  }
   const control = await currentControl(live.build, character.region, input.token, signal);
   const phases = sourceRewardPhases(control.offer.bonusIds);
   const probes: Array<{ activity: FarmActivity; target: FarmTarget; loot: FarmLoot; offer: AuctionOffer; expectedLevel: number; treeIds: number[]; pickerId: number }> = [];

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {writeFile} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
 import {getBattleNetSimulationSnapshot} from '../lib/wow/battleNetCharacterDetails.ts';
 import {runGearFarmFromSnapshot} from '../lib/wow/gearFarm/runner.ts';
 const auth=await fetch('https://oauth.battle.net/token',{method:'POST',headers:{Authorization:`Basic ${Buffer.from(`${process.env.BATTLENET_CLIENT_ID}:${process.env.BATTLENET_CLIENT_SECRET}`).toString('base64')}`,'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=client_credentials'});
@@ -34,6 +34,7 @@ assert.equal(spire.queueGearSatisfied,true);
 assert(result.activities.filter(a=>a.access==='unlock_unverified').every(a=>a.targets.every(t=>t.verification!=='simulated')),'Unknown unlock was recommended as available');
 assert(!spire.targets.some(t=>[250144,251083].includes(t.itemId)),'Non-strength loot leaked into Fury targets');
 assert(result.activities.every(a=>a.targets.every(t=>t.currentItemLevel>0 && t.encounterId>0)));
+await mkdir("../../.artifacts/farm-scaling",{recursive:true});
 await writeFile(`../../.artifacts/farm-scaling/elkardia-${process.env.FARM_QA_LOCALE==='ru'?'ru':'en'}.json`,JSON.stringify(result,null,2),{mode:0o600});
 await writeFile('../../.artifacts/farm-scaling/elkardia-snapshot.json',JSON.stringify({character,armory},null,2),{mode:0o600});
 console.log(JSON.stringify({status:'completed',character:result.character,engine:result.engine,baselineDps:result.baselineDps,coverage:result.coverage,upgrades:improvements,nonUpgrades:spire.targets.filter(t=>t.verification==='not_upgrade').map(t=>({itemId:t.itemId,slotType:t.slotType,deltaPercent:t.deltaPercent,marginPercent:t.marginPercent})),conditional:result.activities.filter(a=>a.access==='unlock_unverified').map(a=>({id:a.id,targets:a.targets.length}))},null,2));

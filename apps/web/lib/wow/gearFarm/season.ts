@@ -7,6 +7,7 @@ type Encounter = { id: number; itemSequenceLevel?: number };
 type Instance = { id: number; encounters: Encounter[] };
 type Source = { instanceId: number; encounterId: number; veryRare?: boolean };
 type Item = { id: number; itemClass: number; itemSubClass: number; inventoryType: number;
+  specs?: number[]; stats?: {id:number; alloc:number}[];
   sources?: Source[]; bonusLists?: number[]; slotItemSequenceOffsets?: unknown };
 type Bonus = { id: number; itemLevel?: { amount: number; squishEra: number };
   upgrade?: Rank; dropLevelCurve?: { curveId: number; offset: number; squishEra: number } };

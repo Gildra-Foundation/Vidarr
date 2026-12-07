@@ -8,6 +8,7 @@ import type { BattleNetSimulationSnapshot } from "../battleNetCharacterDetails";
 import type { GearFarmInput, GearFarmSettings } from "./types";
 import type { FarmSimulationOption } from "./confirmation";
 import type { EquippedFarmItem } from "./planner";
+import { matchesFarmSpec } from "./drops";
 import { prepareFarmSet } from "./loadouts";
 
 export async function discoverFarmMarket(input: GearFarmInput, settings: GearFarmSettings, equipment: EquippedFarmItem[],
@@ -37,6 +38,9 @@ export async function discoverFarmMarket(input: GearFarmInput, settings: GearFar
     const current = equipment.find(e => e.slotType === candidate.slotType);
     if (!current) continue;
     const purchase = auctionGearPurchase(offer);
+    const ids = { agility: 3, strength: 4, intellect: 5, stragiint: 71, stragi: 72, agiint: 73, strint: 74 };
+    const stats = Object.entries(ids).map(([name, id]) => ({ id, alloc: purchase.stats?.[name] ?? 0 }));
+    if (!matchesFarmSpec(context.specId, {stats})) continue;
     const option: FarmSimulationOption = { activityId: "auction", offer, candidate, variantKey,
       target: { ...purchase, entityId: candidate.entityId, currentItem: current.presentation, currentItemId: current.itemId,
         currentItemLevel: current.itemLevel, encounterName: "", encounterId: 0, verification: "variant_verified" } };

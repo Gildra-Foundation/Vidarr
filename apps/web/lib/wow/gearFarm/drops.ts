@@ -56,3 +56,19 @@ export function seasonDrop(data: FarmSeason, activity: FarmActivity, encounterId
   return { contextId: drop.contextId, bonusIds: [id, ...(activity.group === "dungeon" && activity.difficulty === "heroic" ? [7244] : []), ...extras],
     expectedLevel: bonus.itemLevel.amount, item };
 }
+
+// Physical equipability alone admits e.g. intellect maces on Fury warriors.
+// Reject known off-spec loot before the shortlist, retaining statless procs.
+const primaries = {
+  strength: [4, 71, 72, 74], agility: [3, 71, 72, 73], intellect: [5, 71, 73, 74],
+};
+export function farmPrimary(specId: number) {
+  if ([66, 70, 71, 72, 73, 250, 251, 252].includes(specId)) return "strength";
+  if ([103, 104, 253, 254, 255, 259, 260, 261, 263, 268, 269, 577, 581].includes(specId)) return "agility";
+  return "intellect";
+}
+export function matchesFarmSpec(specId: number, item: { specs?: number[]; stats?: {id:number; alloc:number}[] }) {
+  if (item.specs?.length && !item.specs.includes(specId)) return false;
+  const primary = item.stats?.filter(stat => stat.alloc > 0 && [3,4,5,71,72,73,74].includes(stat.id)) ?? [];
+  return !primary.length || primary.some(stat => primaries[farmPrimary(specId)].includes(stat.id));
+}
