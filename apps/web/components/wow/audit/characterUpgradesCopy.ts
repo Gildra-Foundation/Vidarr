@@ -11,7 +11,9 @@ export const upgradeSlotName = (slot: string, ru: boolean) => upgradeSlotNames[s
 
 const copy = {
   ru: {
-    title: "Что улучшить",
+    title: "Что улучшить в экипировке",
+    where: "Где искать вещи?",
+    loot: "Подземелья и рейды",
     filters: "Показать слоты",
     filter: { attention: "Слабые места", fixes: "Чары и камни", sources: "Есть замена", all: "Все слоты" } satisfies Record<UpgradeFilter, string>,
     behind: (gap: number) => `на ${gap} ниже среднего`,
@@ -25,6 +27,8 @@ const copy = {
   },
   en: {
     title: "What to upgrade",
+    where: "Where to look",
+    loot: "Dungeons and raids",
     filters: "Show slots",
     filter: { attention: "Weak spots", fixes: "Enchants and gems", sources: "Has a replacement", all: "All slots" } satisfies Record<UpgradeFilter, string>,
     behind: (gap: number) => `${gap} below average`,

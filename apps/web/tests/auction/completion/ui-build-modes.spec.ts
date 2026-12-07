@@ -12,7 +12,7 @@ test("build modes: three visible choices explain the longer enhanced calculation
   await quick.open();
   for (const mode of ["quick", "full", "enhanced"]) await expect(choice(quick, mode)).toBeVisible();
   await choice(quick, "enhanced").click();
-  await expect(quick.panel).toContainText(/долгий расчёт|longer calculation/i);
+  await expect(quick.panel).toContainText(/до 6 часов|up to 6 hours/i);
   await expect(quick.find).toBeEnabled();
   const help = await quick.panel.locator("#auction-build-mode-help").boundingBox();
   for (const mode of ["quick", "full", "enhanced"]) {

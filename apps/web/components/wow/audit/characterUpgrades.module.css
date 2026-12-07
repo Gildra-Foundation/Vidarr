@@ -1,4 +1,19 @@
 /* atlas:strict — "What to upgrade": every equipped slot, measured gains first, then the weakest by item level. */
+.finder { display: grid; gap: var(--atlas-space-4); min-width: 0; }
+.sources { min-width: 0; }
+.sources > [role="tablist"] { max-width: 100%; flex-wrap: nowrap; }
+.sources [role="tab"] { min-height: var(--atlas-control-height); justify-content: center; line-height: var(--atlas-leading-snug); }
+.sources [role="tab"] > span:last-child { display: inline-flex; align-items: center; gap: var(--atlas-space-2); }
+.sources [role="tab"] svg { flex: none; width: 18px; height: 18px; }
+.overview { min-width: 0; border-top: 1px solid var(--atlas-line); }
+.overview > summary { width: fit-content; min-height: var(--atlas-control-height); align-content: center; color: var(--atlas-accent-strong); font-size: var(--atlas-text-body); cursor: pointer; }
+.overview > summary:focus-visible { outline: 2px solid var(--atlas-accent-strong); outline-offset: 2px; }
+.overview[open] > summary { margin-bottom: var(--atlas-space-2); }
+@media (max-width: 600px) {
+  .sources > [role="tablist"] { width: 100%; }
+  .sources [role="tab"] { flex: 1 1 0; padding-inline: var(--atlas-space-1); font-size: var(--atlas-text-small); }
+  .sources [role="tab"] svg { display: none; }
+}
 .filters { display: flex; flex-wrap: wrap; gap: var(--atlas-space-2); min-width: 0; }
 .filter {
   display: inline-flex;
@@ -85,7 +100,7 @@
 @media (prefers-reduced-motion: reduce) { .filter { transition: none; } }
 
 /* Placeholder while the tab's code loads. */
-.skeleton { display: grid; gap: var(--atlas-space-3); min-height: 420px; }
+.skeleton { display: grid; gap: var(--atlas-space-3); min-height: 245px; }
 .skeleton > span { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: var(--atlas-space-4); }
 .skeleton i, .skeleton b { display: block; border-radius: var(--atlas-radius); background: linear-gradient(100deg, var(--atlas-surface-sunken) 30%, var(--atlas-surface-raised) 50%, var(--atlas-surface-sunken) 70%) 0 0 / 300% 100%; animation: upgradesShimmer var(--atlas-duration-pulse) var(--atlas-ease-ambient) infinite; }
 .skeleton > span > i { width: 44px; height: 44px; }
