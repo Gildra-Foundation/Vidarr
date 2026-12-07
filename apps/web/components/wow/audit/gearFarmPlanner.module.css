@@ -41,3 +41,12 @@
 .skeleton i,.skeleton b { background:linear-gradient(100deg,var(--atlas-surface-sunken) 30%,var(--atlas-surface-raised) 50%,var(--atlas-surface-sunken) 70%) 0 0 / 300% 100%; animation:farmShimmer var(--atlas-duration-pulse) var(--atlas-ease-ambient) infinite; }
 @keyframes farmShimmer { from { background-position:100% 0; } to { background-position:0 0; } }
 @media (prefers-reduced-motion:reduce){.skeleton i,.skeleton b{animation:none}}
+.enhance { display:flex; align-items:center; gap:var(--atlas-space-2); min-height:var(--atlas-control-height); cursor:pointer; }
+.enhance input { width:var(--atlas-space-4); height:var(--atlas-space-4); accent-color:var(--atlas-accent); }
+.route { display:grid; gap:var(--atlas-space-2); border-block:1px solid var(--atlas-line-soft); padding-block:var(--atlas-space-3); min-width:0; overflow-wrap:anywhere; }
+.route strong { color:var(--atlas-positive); }
+.route ol { padding:0; list-style:none; margin:0; }
+.route li { display:flex; align-items:center; flex-wrap:wrap; gap:var(--atlas-space-3); padding-block:var(--atlas-space-2); }
+.route li + li { border-top:1px solid var(--atlas-line-soft); }
+.route li > span { flex:1 1 180px; }
+.route small { color:var(--atlas-text-muted); font-size:var(--atlas-text-small); }

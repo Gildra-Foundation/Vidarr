@@ -14,6 +14,7 @@ import { farmJobActive, farmScopeKey, parseFarmScope } from "@/lib/wow/gearFarm/
 import { farmCoverageMessage } from "@/lib/wow/gearFarm/coverage";
 import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { GearSourceRequest } from "./CharacterEquipment";
+import { FarmObjective, FarmOptions, FarmRoute } from "./FarmPlan";
 import { UpgradeOverview } from "./UpgradeOverview";
 import { isConfirmedFarmUpgrade } from "@/lib/wow/gearFarm/recommendations";
 import { rankedFarmActivities } from "@/lib/wow/upgradePlan";
@@ -119,6 +120,7 @@ function Results({ result, c, ru }: { result: GearFarmResult; c: Copy; ru: boole
   }
   const unavailableMessage = [...unsupported].map(([reason, labels]) => `${[...labels].join(", ")} — ${reason}.`).join(" ");
   const statusMessage = unavailableMessage || coverageMessage;
+  if (!recommendations.length && result.plan && !statusMessage) return null;
   if (!recommendations.length) return <p className={tools.status} role="status" data-farm-unsupported={unavailableMessage ? true : undefined}>{statusMessage ?? c.empty}</p>;
   return <>
     {statusMessage ? <p className={tools.status} role="status" data-farm-unsupported={unavailableMessage ? true : undefined}>{statusMessage}</p> : null}
@@ -144,6 +146,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const rawPreferences = useSyncExternalStore(subscribeFarmPreferences, readPreferences, () => defaultFarmPreferences);
   const preferencesHydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
   const settings = useMemo(() => JSON.parse(rawPreferences) as GearFarmSettings, [rawPreferences]);
+  const [invalidBudget, setInvalidBudget] = useState(false);
   const selected = settings.selectedSlots ?? [];
   const farmScope = useMemo(() => parseFarmScope({ characterSlug, profileKey: snapshotKey, locale: ru ? "ru" : "en", ...settings }), [characterSlug, snapshotKey, ru, settings]);
   const changeSettings = (next: GearFarmSettings) => writeFarmPreferences(preferenceKey, next);
@@ -165,12 +168,15 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     plan_not_found: c.expired, plan_request_expired: c.expired, plan_timed_out: c.expired,
     plan_connection_interrupted: c.disconnected, character_snapshot_changed: c.changed, equipment_constraints_unverified: c.equipmentError };
   const progress = current?.job?.progress, phase = progress?.phase;
-  const progressLabel = phase === "rewards" ? c.rewards : phase === "simulating" ? c.simulating : c.sources;
+  const progressLabel = phase === "market" ? (ru ? "Ищем на рынке" : "Checking the market")
+    : phase === "sets" ? (ru ? "Сравниваем комплекты" : "Comparing loadouts")
+    : phase === "enhancements" ? (ru ? "Подбираем чары и камни" : "Checking enchants and gems")
+    : phase === "rewards" ? c.rewards : phase === "simulating" ? c.simulating : c.sources;
   return <section className={`${tools.tool} ${styles.panel}`} aria-label={c.title} aria-busy={running} data-gear-farm>
     <div className={tools.fields}>
       <div className={tools.field}><label htmlFor={`${titleId}-dungeon`}>{c.dungeonDifficulty}</label><AtlasValyroSelect native id={`${titleId}-dungeon`} value={settings.dungeonDifficulty}
         options={farmDungeonDifficulties.map(value => ({ value, label: difficultyLabel(value, c) }))}
-        onValueChange={value => changeSettings({ selectedSlots: settings.selectedSlots, dungeonDifficulty: value as GearFarmSettings["dungeonDifficulty"], raidDifficulty: settings.raidDifficulty,
+        onValueChange={value => changeSettings({ ...settings, mythicKeyLevel: undefined, dungeonDifficulty: value as GearFarmSettings["dungeonDifficulty"], raidDifficulty: settings.raidDifficulty,
           ...(value === "mythic-plus" ? { mythicKeyLevel: farmMythicKeyBounds.min } : {}) })} /></div>
       <div className={tools.field}><label htmlFor={`${titleId}-raid`}>{c.raidDifficulty}</label><AtlasValyroSelect native id={`${titleId}-raid`} value={settings.raidDifficulty}
         options={farmRaidDifficulties.map(value => ({ value, label: difficultyLabel(value, c) }))}
@@ -178,18 +184,21 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       {settings.dungeonDifficulty === "mythic-plus" ? <div className={tools.field}><label htmlFor={`${titleId}-key`}>{c.keyLevel}</label><AtlasValyroSelect native id={`${titleId}-key`} value={String(settings.mythicKeyLevel)}
         options={Array.from({ length: farmMythicKeyBounds.max - farmMythicKeyBounds.min + 1 }, (_, index) => ({ value: String(index + farmMythicKeyBounds.min), label: `+${index + farmMythicKeyBounds.min}` }))}
         onValueChange={value => changeSettings({ ...settings, mythicKeyLevel: Number(value) })} /></div> : null}
+      <FarmObjective settings={settings} ru={ru} change={changeSettings} />
       <div className={tools.actions}>
         {canCancel ? <button type="button" className={tools.quiet} disabled={current?.cancelling} onClick={() => void active.current?.cancel()}>{current?.cancelling ? c.cancelling : c.cancel}</button> : null}
-        <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
+        <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length || invalidBudget} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
       </div>
     </div>
+    <FarmOptions settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
     {running ? <div role="status" className={tools.status}>{current?.cancelling ? c.cancelling : current?.reconnecting ? c.reconnecting : current?.initializing ? c.recovering : progressLabel}{progress && phase !== "sources" && !current?.reconnecting && !current?.initializing ? ` ${progress.completed} / ${progress.total}` : ""}</div> : null}
     {running && progress?.total ? <div className={tools.progress} aria-hidden="true"><i style={{ transform: `scaleX(${Math.min(1, progress.completed / progress.total)})` }} /></div> : null}
     {failure ? <p role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages[failure] ?? (failure === "farm_plan_unavailable" ? c.genericError : c.unavailable)}</p> : null}
     {current?.job?.status === "cancelled" ? <p role="status" className={tools.status}>{c.cancelled}</p> : null}
     {running ? <ResultsSkeleton /> : null}
-    <UpgradeOverview request={request} snapshot={snapshot} selected={selected} disabled={canCancel} ru={ru} farm={completed}
+    {completed && !invalidBudget ? <FarmRoute result={completed} ru={ru} /> : null}
+    <UpgradeOverview request={request} snapshot={snapshot} selected={selected} disabled={canCancel} ru={ru} farm={invalidBudget ? null : completed}
       onChange={next => changeSettings({ ...settings, selectedSlots: next.length ? next : undefined })} />
-    {completed ? <Results result={completed} c={c} ru={ru} /> : null}
+    {completed && !invalidBudget ? <Results result={completed} c={c} ru={ru} /> : null}
   </section>;
 }

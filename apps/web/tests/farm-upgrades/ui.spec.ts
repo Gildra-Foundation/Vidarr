@@ -24,7 +24,7 @@ async function mockFarm(page: Page, initial: unknown) {
       state.job = { id: `synthetic-job-${state.posts.length}`, scope: parseFarmScope(body), clientRequestId: String(body.clientRequestId),
         createdAt: Date.now(), expiresAt: Date.now() + 30 * 60_000, status: "completed", result: state.value, progress: null, error: null };
     } else {
-      const scope = parseFarmScope({ ...Object.fromEntries(params), ...(params.has("selectedSlots") ? { selectedSlots: params.getAll("selectedSlots") } : {}), ...(params.has("mythicKeyLevel") ? { mythicKeyLevel: Number(params.get("mythicKeyLevel")) } : {}) });
+      const scope = parseFarmScope({ ...Object.fromEntries(params), ...(params.has("budgetGold") ? { budgetGold: Number(params.get("budgetGold")) } : {}), ...(params.has("selectedSlots") ? { selectedSlots: params.getAll("selectedSlots") } : {}), ...(params.has("mythicKeyLevel") ? { mythicKeyLevel: Number(params.get("mythicKeyLevel")) } : {}) });
       const owned = state.job;
       const matches = owned && sameFarmScope(owned.scope, scope);
       if (request.method() === "DELETE") { state.deletes++; if (matches && owned) { owned.status = "cancelled"; owned.result = null; owned.progress = null; } }
@@ -158,4 +158,36 @@ test("only checked equipment slots go to the loot search and recovery", async ({
   await page.reload();
   await expect(page.locator('[name="selectedSlots"]:checked')).toHaveCount(2);
   await expect(page.getByRole("status")).toBeVisible();
+});
+
+test("mixed route, gold limit, advanced settings and recovery", async ({page}, info) => {
+  const ru = info.project.metadata.locale === "ru";
+  const state = await mockFarm(page,{...result([good]), market:{status:"available",variants:3,measured:3},
+    plan:{deltaDps:1234,deltaPercent:12.34,costCopper:250000,route:["synthetic"],
+      items:[{activityId:"synthetic",target:good},{activityId:"auction",target:{...good,slotType:"TRINKET_2"},priceCopper:250000}]}});
+  await page.goto(`/?lang=${info.project.metadata.locale}`);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  await page.getByLabel(/^(Цель|Goal)$/).selectOption("dps");
+  await page.locator("[data-farm-options] summary").click();
+  await page.getByLabel(/^(Источники|Sources)$/).selectOption("combined");
+  await page.getByLabel(/^(Бой|Encounter)$/).selectOption("aoe");
+  await page.getByLabel(/^(Подбор|Search)$/).selectOption("full");
+  await page.getByLabel(/^(Подобрать чары и камни|Include enchants and gems)$/).check();
+  const budget = page.getByRole("spinbutton");
+  await budget.fill("0");
+  await expect(page.getByRole("button",{name:start})).toBeDisabled();
+  await budget.fill("250");
+  await page.getByRole("button",{name:start}).click();
+  await expect(page.locator("[data-farm-plan]")).toContainText(ru?"Рынок":"Market");
+  expect(state.posts[0]).toMatchObject({budgetGold:250,sources:"combined",enhancementMode:"enhanced",scenario:"aoe",mode:"full",objective:"dps"});
+  await page.reload();
+  await expect(page.locator("[data-farm-plan]")).toHaveCount(1);
+  await expect(page.locator("[data-farm-plan] li")).toHaveCount(2);
+  await page.locator("[data-farm-options] summary").click();
+  await expect(budget).toHaveValue("250");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+  await page.screenshot({path:info.outputPath("mixed.png"),fullPage:true});
+  await budget.fill("251");
+  await expect(page.locator("[data-farm-plan]")).toHaveCount(0);
+  expect(state.posts).toHaveLength(1);
 });

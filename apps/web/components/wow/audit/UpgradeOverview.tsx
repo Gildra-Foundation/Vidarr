@@ -80,7 +80,11 @@ export function UpgradeOverview({ request, snapshot, farm, auction, objective, s
       {slots.map(slot => {
         const row = bySlot.get(slot), item = row?.item;
         const checked = selected.includes(slot);
-        const best = checked ? row?.best : null;
+        const planned = farm?.plan?.items.find(entry => entry.target.slotType === slot);
+        const best = !checked ? null : farm?.plan ? planned && {
+          currentItem: planned.target.currentItem, item: planned.target, place: planned.target.source,
+          encounter: undefined, priceCopper: planned.priceCopper, deltaDps: planned.target.deltaDps ?? 0,
+        } : row?.best;
         const index = item && qualityIndex[item.details.quality];
         const tone = row && row.gap >= 8 ? "critical" : row && row.gap >= 1 ? "behind" : undefined;
         const name = upgradeSlotName(slot, ru);
@@ -94,7 +98,7 @@ export function UpgradeOverview({ request, snapshot, farm, auction, objective, s
               <ArrowRight aria-hidden="true" />
               <GearPlannerItem item={{ ...best.item, source: best.priceCopper !== undefined ? formatGold(best.priceCopper, locale)
                 : [best.place, best.encounter].filter(Boolean).join(" · ") }} locale={locale} compact />
-              <strong className={styles.gain}>{auctionFormats[locale].signed.format(best.deltaDps)} DPS</strong>
+              <strong className={styles.gain}>{planned && planned.target.verification !== "simulated" ? (ru ? "В комплекте" : "In set") : `${auctionFormats[locale].signed.format(best.deltaDps)} DPS`}</strong>
             </div>
           </> : <label className={styles.choice}>
             {checkbox}
