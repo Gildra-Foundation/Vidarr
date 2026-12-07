@@ -71,11 +71,14 @@ export type FarmActivity = {
   variantsUnverified: number;
 };
 export type FarmLoadout = {
+  consumables?: {itemId: number; name?: string; kind: "gem" | "enchant"; quantity: number; priceCopper: number}[];
+  enhancements?: {slotType: string; enchant?: string; gems: string[]}[];
   route: string[]; costCopper: number; deltaDps: number; deltaPercent: number; marginPercent: number; dps: number;
   items: { activityId: string; target: FarmTarget; auctionId?: number; priceCopper?: number }[];
 };
 export type GearFarmResult = {
   plan?: FarmLoadout;
+  enhancementStatus?: "unavailable" | "no_gain" | "applied";
   market?: { status: "available" | "unavailable"; updatedAt?: string; variants: number; measured: number };
   character: {
     name: string;

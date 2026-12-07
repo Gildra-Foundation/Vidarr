@@ -14,6 +14,7 @@ import { getFarmLoot, type FarmLoot } from "./repository";
 import { sourceTargets, sortFarmActivities, type EquippedFarmItem } from "./planner";
 import { resolveFarmRewards, farmSourceCoverageComplete } from "./rewards";
 import { equippedFarmItemPresentation } from "./presentation";
+import { enhanceFarmSet } from "./enhancements";
 import { discoverFarmMarket } from "./market";
 import { assertFreshMarket } from "../auctionMarket";
 import { measureFarmSets } from "./loadouts";
@@ -188,6 +189,17 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     options: rewards.options, baseline: confirmation.baseline, settings, loadout, equipment: armory.equipment,
     specId: armory.activeSpecializationId, signal, simulate: measurements.simulate, progress,
   }) : undefined;
+  let enhanced: Awaited<ReturnType<typeof enhanceFarmSet>> | undefined;
+  if (settings.enhancementMode === "enhanced" && confirmation.baseline) {
+    progress({ phase: "enhancements", completed: 0, total: 12 });
+    try {
+      enhanced = await enhanceFarmSet({ winner: sets?.winner, settings, baseline: confirmation.baseline,
+        simulate: measurements.simulate, encounter, armory, character, loadout, signal, profileFingerprint, progress });
+    } catch {
+      signal.throwIfAborted();
+      enhanced = { status: "unavailable", simulations: 0 };
+    }
+  }
   if (market?.updatedAt) assertFreshMarket({sourceUpdatedAt: market.updatedAt});
   for (const activity of activities) {
     activity.variantsUnverified = new Set(activity.targets.filter(t => t.verification === "scaling_unverified").map(t => t.itemId)).size;
@@ -203,7 +215,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       equippedItemLevel,
       specId: armory.activeSpecializationId
     },
-    market, plan: sets?.winner?.plan,
+    market, enhancementStatus: enhanced?.status, plan: enhanced?.plan ?? sets?.winner?.plan,
     activities: sortFarmActivities(activities),
     ...(confirmation.engine ? { engine: confirmation.engine, baselineDps: confirmation.baselineDps } : {}),
     checkedAt: new Date().toISOString(),
@@ -214,8 +226,8 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       instancesChecked,
       lootItemsChecked,
       exactVariants: rewards.exactVariants,
-      simulations: confirmation.simulations + (sets?.simulations ?? 0), sets: sets?.simulations ?? 0,
-      searchLimited: marketLimited || Boolean(sets?.limited) || sourceSearchLimited || rewards.searchLimited || confirmation.searchLimited || !supportsDamage ||
+      simulations: confirmation.simulations + (sets?.simulations ?? 0) + (enhanced?.simulations ?? 0), sets: sets?.simulations ?? 0,
+      searchLimited: settings.enhancementMode === "enhanced" || marketLimited || Boolean(sets?.limited) || sourceSearchLimited || rewards.searchLimited || confirmation.searchLimited || !supportsDamage ||
         activities.some(activity => activity.targets.some(target => target.verification === "scaling_unverified" || target.verification === "variant_verified")),
       unsupportedSources: activities.filter(activity => activity.unsupportedReason &&
         activity.access !== "level_locked" && activity.access !== "gear_locked").map(activity => activity.id),

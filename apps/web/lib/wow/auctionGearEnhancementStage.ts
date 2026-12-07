@@ -68,7 +68,7 @@ export function auctionEnhancementScenarioFinalists(recommendations: AuctionEnha
 }
 
 export async function evaluateAuctionEnhancementStage(input: {
-  finalists: { label: string; options: AuctionGearOption[] }[]; equipment: Record<string, unknown>; loadout: GearLoadoutItem[];
+  finalists: { label: string; options: AuctionGearOption[]; drops?: Pick<AuctionGearOption, "candidate" | "variantKey">[] }[]; equipment: Record<string, unknown>; loadout: GearLoadoutItem[];
   specId: number; level: number; faction?: string; professions?: CharacterProfessions; region: 'eu' | 'us' | 'kr' | 'tw'; engine: string; profileFingerprint: string;
   encounter: AuctionGearEncounter; budgetCopper: number; objective: 'dps' | 'value'; baseline: GearPlanSimulation;
   selectedSlots?: readonly string[];
@@ -138,7 +138,18 @@ export async function evaluateAuctionEnhancementStage(input: {
   const editableSlots = new Set<string>((input.exhaustive || input.preview) ? input.selectedSlots ?? auctionGearSlots : []);
   const activeKeys = new Set<string>();
   const equipmentSets = new Set<string>();
-  for (const finalist of input.finalists) {
+  for (const selection of input.finalists) {
+    // Encounter drops participate in slot validation and gem/enchant simulation.
+    // Only real auction lots enter the purchase receipt and price calculation.
+    const drops = (selection.drops ?? []).map(drop => {
+      const { candidate, variantKey } = drop;
+      if (candidate.source.type !== "encounter" || candidate.source.evidence !== "catalog" ||
+          !candidate.variants.some(v => v.key === variantKey && v.sourceArtifactId && v.resolution?.engine === input.engine))
+        throw new Error("farm_reward_unverified");
+      return { candidate, variantKey, id: JSON.stringify(["drop", candidate.slotType, variantKey]),
+        auctionId: 0, quantity: 1, costCopper: 0 };
+    });
+    const finalist = { ...selection, options: selection.options.concat(drops) };
     const equipmentKey=JSON.stringify(finalist.options.map(o=>o.id).sort());
     if(equipmentSets.has(equipmentKey))continue;
     equipmentSets.add(equipmentKey);
@@ -329,7 +340,7 @@ export async function evaluateAuctionEnhancementStage(input: {
     const describe = (candidate: {configuration: PricedEnhancementConfiguration; simulation: GearPlanSimulation}, label = finalist.label): AuctionEnhancedRecommendation => ({label,...candidate,
       comparison:compareGearSimulationResults(input.baseline,candidate.simulation),optionIds:finalist.options.map(o=>o.id),
       removedSlots:[...removed],
-      purchases:finalist.options.map(auctionGearPurchase),
+      purchases:selection.options.map(auctionGearPurchase),
       enhancementNames: {
         gems:Object.fromEntries(auctionEnhancementRecords.filter(r=>r.kind==='gem' && r.name && candidate.configuration.slots.some(s=>s.gemIds.includes(r.simulationId))).map(r=>[String(r.simulationId),r.name!])),
         enchants:Object.fromEntries(auctionEnhancementRecords.filter(r=>r.kind==='enchant' && r.name && candidate.configuration.slots.some(s=>s.enchantId===r.simulationId)).map(r=>[String(r.simulationId),r.name!])),
@@ -358,7 +369,7 @@ export async function evaluateAuctionEnhancementStage(input: {
       estimateRatings: estimate ? (ratings: number[]) => estimate.withRatings(leader ? [] : finalist.options, ratings) : undefined,
       catalog:{version:info.revision,complete:false,resolve:(slot:EnhancementSlot)=>resolutions.get(slot.slotType)!},
       character:input.professions ? {professions:Object.fromEntries(Object.entries(input.professions.ranks).map(([id, rank]) => [id, rank ?? 0]))} : {},
-      prices:{prices,sourceUpdatedAt:input.state.quotes.sourceUpdatedAt},itemsCopper:auctionPlanCost(finalist.options),
+      prices:{prices,sourceUpdatedAt:input.state.quotes.sourceUpdatedAt},itemsCopper:auctionPlanCost(selection.options),
       budgetCopper:input.budgetCopper,simulationIdentity:identity,objective:input.objective,baselineDps:input.baseline.dps,baseline:input.baseline,
       signal:input.signal,shouldYield:input.shouldYield,checkpoint:previous,simulationCache:previous?.cache ?? input.priorSimulations,onCacheHit:input.onCacheHit,
       preview:input.preview, exhaustive:input.exhaustive, valuePrecision: input.exhaustive && input.includePrecisionContenders && input.baseline.iterations === 100,
