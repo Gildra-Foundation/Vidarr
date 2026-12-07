@@ -19,7 +19,7 @@ export function parseFarmScope(input: Record<string, unknown>): GearFarmScope {
   return { characterSlug, profileKey, locale, ...normalizeFarmSettings(input) };
 }
 export function farmScopeKey(scope: GearFarmScope) {
-  return JSON.stringify([scope.characterSlug, scope.profileKey, scope.locale, scope.dungeonDifficulty, scope.raidDifficulty, scope.mythicKeyLevel ?? null]);
+  return JSON.stringify([scope.characterSlug, scope.profileKey, scope.locale, scope.dungeonDifficulty, scope.raidDifficulty, scope.mythicKeyLevel ?? null, ...(scope.selectedSlots ? [scope.selectedSlots] : [])]);
 }
 export function sameFarmScope(a: GearFarmScope, b: GearFarmScope) { return farmScopeKey(a) === farmScopeKey(b); }
 export function isFarmRequestId(value: unknown): value is string {
@@ -36,6 +36,7 @@ export function farmRecoveryUrl(scope: GearFarmScope, identity?: { id?: string; 
   const query = new URLSearchParams({ characterSlug: scope.characterSlug, profileKey: scope.profileKey, locale: scope.locale,
     dungeonDifficulty: scope.dungeonDifficulty, raidDifficulty: scope.raidDifficulty });
   if (scope.mythicKeyLevel !== undefined) query.set("mythicKeyLevel", String(scope.mythicKeyLevel));
+  for (const slot of scope.selectedSlots ?? []) query.append("selectedSlots", slot);
   if (identity?.id) query.set("id", identity.id);
   else if (identity?.clientRequestId) query.set("clientRequestId", identity.clientRequestId);
   return `/api/wow/gear-farm-plans?${query}`;

@@ -34,6 +34,7 @@ async function owner() {
 }
 function scopeFromQuery(params: URLSearchParams) {
   const value: Record<string, unknown> = Object.fromEntries(params);
+  if (params.has("selectedSlots")) value.selectedSlots = params.getAll("selectedSlots");
   if (params.has("mythicKeyLevel")) {
     const key = params.get("mythicKeyLevel")!;
     if (!/^\d{1,2}$/.test(key)) throw new Error("invalid_farm_settings");

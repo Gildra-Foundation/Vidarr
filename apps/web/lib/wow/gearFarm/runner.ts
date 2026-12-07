@@ -110,6 +110,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     activity.lootItemsChecked = new Set(loot.map(l => l.entity.externalId)).size;
     lootItemsChecked += activity.lootItemsChecked;
     activity.targets = sourceTargets({
+      selectedSlots: settings.selectedSlots,
       loot,
       activity,
       equipment,
