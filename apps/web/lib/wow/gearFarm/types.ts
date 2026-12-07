@@ -3,6 +3,7 @@ import type { GearPlannerItemData } from "../gearPlannerPresentation";
 export type FarmDungeonDifficulty = "normal" | "heroic" | "mythic" | "mythic-plus";
 export type FarmRaidDifficulty = "raid-finder" | "normal" | "heroic" | "mythic";
 export type GearFarmSettings = {
+  selectedSlots?: import("../auctionGearSelection").AuctionGearSlot[];
   dungeonDifficulty: FarmDungeonDifficulty;
   raidDifficulty: FarmRaidDifficulty;
   mythicKeyLevel?: number;

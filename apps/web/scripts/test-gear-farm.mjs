@@ -28,6 +28,12 @@ for (const stat of [73, 72, 71, 49]) {
 const equipment=[{slotType:'HEAD',itemId:1,itemLevel:102},{slotType:'HANDS',itemId:2,itemLevel:120}];
 const targets=sourceTargets({loot:[{entity:plate,encounterId:2658,encounterName:source.name,difficultyMask:-1},{entity:entity(2,4,4,'HANDS'),encounterId:2655,encounterName:'Emberdawn',difficultyMask:-1}],activity,equipment,loadout:[],context});
 assert.equal(targets.length,2);assert.equal(targets[0].slotType,'HEAD');assert(targets.every(t=>t.itemLevel===undefined && t.requiredLevel===undefined && t.deltaDps===undefined && t.verification==='scaling_unverified'),'Catalog base108 is not an obtainable level81 reward');
+const scopedLoot = { activity, equipment, loadout: [], context, loot: [
+  {entity:plate,encounterId:2658,encounterName:source.name,difficultyMask:-1},
+  {entity:entity(2,4,4,'HANDS'),encounterId:2655,encounterName:'Emberdawn',difficultyMask:-1},
+]};
+assert.deepEqual(sourceTargets({...scopedLoot,selectedSlots:['HANDS']}).map(t=>t.slotType), ['HANDS']);
+assert.deepEqual(sourceTargets({...scopedLoot,selectedSlots:['NECK']}), []);
 const unique=entity(55,4,0,'FINGER',49);unique.tooltip.blocks.push({type:'unique_equipped'});
 assert.equal(farmCandidate(unique,{...context,slotType:'FINGER_2',currentItemLevel:102},source,[{slotType:'FINGER_1',itemId:55,inventoryType:11,itemSubclassId:0,uniqueEquipped:true}]),null);
 const restricted=entity(56);const requirements=restricted.tooltip.blocks.find(b=>b.type==='item_requirements');assert(requirements);requirements.required_skill_id=123;

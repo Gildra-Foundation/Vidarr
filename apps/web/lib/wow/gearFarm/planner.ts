@@ -41,6 +41,7 @@ export function farmCandidate(entity: CatalogGearEntity, context: GearCandidateC
   };
 }
 export function sourceTargets(input: {
+  selectedSlots?: readonly string[];
   loot: FarmLoot[];
   activity: FarmActivity;
   equipment: EquippedFarmItem[];
@@ -48,7 +49,10 @@ export function sourceTargets(input: {
   context: Omit<GearCandidateContext, "slotType" | "currentItemLevel">;
 }) {
   const targets: FarmTarget[] = [];
-  for (const loot of input.loot) for (const equipped of input.equipment) {
+  const selected = input.selectedSlots && new Set(input.selectedSlots);
+  const equipment = input.equipment.filter(item => !selected || selected.has(item.slotType));
+  const offHandLocked = selected && !selected.has("OFF_HAND") && input.equipment.some(item => item.slotType === "OFF_HAND");
+  for (const loot of input.loot) for (const equipped of equipment) {
     const candidate = farmCandidate(loot.entity, {
       ...input.context,
       slotType: equipped.slotType,
@@ -59,6 +63,8 @@ export function sourceTargets(input: {
       location: input.activity.name
     }, input.loadout);
     if (!candidate) continue;
+    if (offHandLocked && equipped.slotType === "MAIN_HAND" && isTwoHandWeapon(candidate.inventoryType)
+      && !supportsTitanGrip(input.context.specId, candidate.itemSubclassId)) continue;
     targets.push({
       itemId: candidate.itemId,
       entityId: candidate.entityId,

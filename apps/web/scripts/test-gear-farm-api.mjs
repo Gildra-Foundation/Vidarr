@@ -35,6 +35,9 @@ try {
  assert.equal((await send('POST',{...scope,clientRequestId:nonce(),dungeonDifficulty:'invented'})).payload.error,'invalid_farm_settings');
  assert.equal((await send('POST',{...scope,clientRequestId:nonce(),dungeonDifficulty:'mythic-plus',mythicKeyLevel:1})).status,400);
  assert.equal((await send('POST',{...scope,clientRequestId:nonce(),mythicKeyLevel:2})).status,400);
+ for (const selectedSlots of [[], ['HEAD','HEAD'], ['BODY'], 'HEAD']) {
+  assert.equal((await send('POST',{...scope,clientRequestId:nonce(),selectedSlots})).status,400);
+ }
  const requestId=nonce(),input={...scope,clientRequestId:requestId};
  const accepted=await send('POST',input);assert.equal(accepted.status,202);const id=accepted.payload.id;
  assert.deepEqual(accepted.payload.scope,scope);assert.equal(state.calls.length,1);
@@ -57,11 +60,13 @@ try {
  const tombstoneId=nonce();assert.equal((await send('DELETE',undefined,farmRecoveryUrl(scope,{clientRequestId:tombstoneId}))).payload.status,'cancelled');
  assert.equal((await send('POST',{...scope,clientRequestId:tombstoneId})).payload.status,'cancelled');assert.equal(state.calls.length,1);
  assert.equal((await send('POST',{...scope,clientRequestId:`${Date.now()-31*60_000}:${randomUUID()}`})).status,410);
- const mplus={...scope,dungeonDifficulty:'mythic-plus',mythicKeyLevel:7,raidDifficulty:'heroic'}, n=nonce();
+ const mplus={...scope,selectedSlots:['WRIST','FINGER_2'],dungeonDifficulty:'mythic-plus',mythicKeyLevel:7,raidDifficulty:'heroic'}, n=nonce();
  assert.equal((await send('POST',{...mplus,clientRequestId:n})).status,202);
+ assert.deepEqual(state.calls[1].input.selectedSlots,mplus.selectedSlots);
+ assert.equal((await send('GET',undefined,farmRecoveryUrl({...mplus,selectedSlots:['WRIST']}))).payload.job,null);
  assert.equal(state.calls[1].input.mythicKeyLevel,7);assert.equal(state.calls[1].input.raidDifficulty,'heroic');
  assert.equal((await send('GET',undefined,farmRecoveryUrl(mplus))).payload.job.scope.mythicKeyLevel,7);
- assert.equal((await send('GET',undefined,`${farmRecoveryUrl(mplus)}0`)).status,200); // valid key70 is a different empty scope
+ assert.equal((await send('GET',undefined,farmRecoveryUrl({...mplus,mythicKeyLevel:70}))).status,200); // valid key70 is a different empty scope
  assert.equal((await send('GET',undefined,farmRecoveryUrl(mplus).replace('mythicKeyLevel=7','mythicKeyLevel=7.5'))).status,400);
  await send('DELETE',undefined,farmRecoveryUrl(mplus,{clientRequestId:n}));state.resolve({});
  state.session={battleNetAccessToken:'synthetic-owner-c'};
