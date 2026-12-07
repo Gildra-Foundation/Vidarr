@@ -60,9 +60,13 @@ try {
  const tombstoneId=nonce();assert.equal((await send('DELETE',undefined,farmRecoveryUrl(scope,{clientRequestId:tombstoneId}))).payload.status,'cancelled');
  assert.equal((await send('POST',{...scope,clientRequestId:tombstoneId})).payload.status,'cancelled');assert.equal(state.calls.length,1);
  assert.equal((await send('POST',{...scope,clientRequestId:`${Date.now()-31*60_000}:${randomUUID()}`})).status,410);
- const mplus={...scope,selectedSlots:['WRIST','FINGER_2'],dungeonDifficulty:'mythic-plus',mythicKeyLevel:7,raidDifficulty:'heroic'}, n=nonce();
+ const mplus={...scope,mode:'full',scenario:'aoe',objective:'dps',sources:'combined',budgetGold:500,enhancementMode:'enhanced',selectedSlots:['WRIST','FINGER_2'],dungeonDifficulty:'mythic-plus',mythicKeyLevel:7,raidDifficulty:'heroic'}, n=nonce();
  assert.equal((await send('POST',{...mplus,clientRequestId:n})).status,202);
  assert.deepEqual(state.calls[1].input.selectedSlots,mplus.selectedSlots);
+ for(const key of ["mode","scenario","objective","sources","budgetGold","enhancementMode"]) assert.equal(state.calls[1].input[key],mplus[key]);
+ assert.equal((await send('GET',undefined,farmRecoveryUrl({...mplus,budgetGold:501}))).payload.job,null);
+ assert.equal((await send('GET',undefined,farmRecoveryUrl(mplus).replace("budgetGold=500","budgetGold=0.01"))).status,400);
+ assert.equal((await send("POST",{...mplus,budgetGold:0,clientRequestId:nonce()})).status,400);
  assert.equal((await send('GET',undefined,farmRecoveryUrl({...mplus,selectedSlots:['WRIST']}))).payload.job,null);
  assert.equal(state.calls[1].input.mythicKeyLevel,7);assert.equal(state.calls[1].input.raidDifficulty,'heroic');
  assert.equal((await send('GET',undefined,farmRecoveryUrl(mplus))).payload.job.scope.mythicKeyLevel,7);
