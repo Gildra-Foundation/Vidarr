@@ -93,14 +93,14 @@ export async function measureFarmSets(input: Run) {
     if (limited) break;
   }
   const jobs = [...proposals.values()];
-  const plans: { options: Option[]; plan: FarmLoadout }[] = [];
+  const plans: { options: Option[]; plan: FarmLoadout; measurement: GearPlanSimulation }[] = [];
   let completed = 0;
   const run = async (options: Option[]) => {
     input.signal.throwIfAborted();
     const { prepared, costCopper } = prepareFarmSet(input, options);
     const measurement = await input.simulate(prepared, input.signal);
     const plan = describeFarmSet(options, costCopper, baseline, measurement);
-    if (plan.deltaDps > 0 && plan.deltaPercent > plan.marginPercent) plans.push({ options, plan });
+    if (plan.deltaDps > 0 && plan.deltaPercent > plan.marginPercent) plans.push({ options, plan, measurement });
     input.progress({ phase: "sets", completed: ++completed, total: jobs.length });
   };
   for (let i=0; i<jobs.length; i+=2) await Promise.all(jobs.slice(i,i+2).map(run));

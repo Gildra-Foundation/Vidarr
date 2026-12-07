@@ -1,7 +1,7 @@
 import "server-only";
 import { evaluateAuctionEnhancementStage } from "../auctionGearEnhancementStage";
 import { applyOwnedAuctionGearChanges } from "../auctionGearEnhancedConfiguration";
-import { prepareGearLoadout } from "../gearSimulation";
+import { compareGearSimulationResults, prepareGearLoadout } from "../gearSimulation";
 import type { AuctionGearEncounter } from "../auctionGearScenarios";
 import type { GearPlanSimulation } from "../auctionGearTypes";
 import type { GearLoadoutItem } from "../gearCompatibility";
@@ -12,7 +12,7 @@ import type { FarmSimulation, FarmSimulationOption } from "./confirmation";
 import { describeFarmSet, rankFarmSet } from "./loadouts";
 
 export async function enhanceFarmSet(input: {
-  winner?: { options: FarmSimulationOption[]; plan: FarmLoadout }; settings: GearFarmSettings;
+  winner?: { options: FarmSimulationOption[]; plan: FarmLoadout; measurement: GearPlanSimulation }; settings: GearFarmSettings;
   baseline: GearPlanSimulation; simulate: FarmSimulation; encounter: AuctionGearEncounter;
   armory: BattleNetSimulationSnapshot; character: BattleNetCharacter; loadout: GearLoadoutItem[];
   signal: AbortSignal; profileFingerprint: string; progress: (p: FarmProgress) => void;
@@ -30,7 +30,7 @@ export async function enhanceFarmSet(input: {
     faction: character.faction.type, professions: armory.professions, region: character.region,
     engine: baseline.engine, profileFingerprint: input.profileFingerprint, encounter: input.encounter,
     budgetCopper, objective: "dps", baseline, signal, state: { checkpoints: {} },
-    selectedSlots: settings.selectedSlots, preview: true, simulationConcurrency: 2,
+    selectedSlots: settings.selectedSlots, preview: true, omitNeutralGloveEnchants: true, simulationConcurrency: 2,
     shouldYield: () => simulations >= 12,
     simulate: async (selections, child, owned) => {
       const allowed = new Set<string>(settings.selectedSlots);
@@ -46,6 +46,9 @@ export async function enhanceFarmSet(input: {
     const config = row.configuration;
     if (config.status !== "priced" || config.totalCopper === null || config.totalCopper > budgetCopper ||
         !config.consumables.length || config.consumables.some(c => c.missingQuantity || c.quotedCopper === null)) continue;
+    // Paid extras must also beat the same unenhanced set above noise.
+    const incremental = compareGearSimulationResults(winner?.measurement ?? baseline, row.simulation);
+    if (incremental.deltaDps <= 0 || !incremental.uncertainty.significant) continue;
     const plan = describeFarmSet(options, config.totalCopper, baseline, row.simulation);
     if (plan.deltaDps <= 0 || plan.deltaPercent <= plan.marginPercent ||
         (winner && rankFarmSet(plan, winner.plan, settings.objective) >= 0)) continue;

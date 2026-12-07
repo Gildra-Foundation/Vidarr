@@ -216,6 +216,8 @@ export async function evaluateAuctionEnhancementStage(input: {
       const bareWeapon = !option.customization && eligibleWeapon(slot.slotType, target.itemClassId);
       resolutions.set(slot.slotType,{...resolved,
         enchantChoices:resolved.enchantChoices.filter(e =>
+          !(input.preview && input.omitNeutralGloveEnchants && slot.slotType === "HANDS" && !option.customization &&
+            neutralProfessionGloveEnchant(e.simulationId, input.engine)) &&
           !(bareWeapon && isWorldsoulCradle(e.simulationId)) &&
           !(bareShoulder && neutralShoulderIllusion(e.simulationId, input.engine)) &&
           !(bareWrist && neutralWristHearthEnchant(e.simulationId, input.engine)) &&
@@ -278,7 +280,7 @@ export async function evaluateAuctionEnhancementStage(input: {
           const freeCradle = weapon && (unenchanted || rows(item.enchantments).length === 1 &&
             !!enchant && isWorldsoulCradle(enchant.simulationId));
           if (weapon && !freeCradle) cradleSlots.add(slotType);
-          const bareGloves = unenchanted && input.exhaustive && input.omitNeutralGloveEnchants &&
+          const bareGloves = unenchanted && (input.exhaustive || input.preview) && input.omitNeutralGloveEnchants &&
             slotType === 'HANDS' && obj(item.inventory_type).type === 'HAND';
           const bareShoulder = unenchanted && input.exhaustive && input.omitShoulderIllusions &&
             slotType === 'SHOULDER' && obj(item.inventory_type).type === 'SHOULDER' && target.inventoryType === 3;
