@@ -76,6 +76,7 @@ export type FarmLoadout = {
 };
 export type GearFarmResult = {
   plan?: FarmLoadout;
+  market?: { status: "available" | "unavailable"; updatedAt?: string; variants: number; measured: number };
   character: {
     name: string;
     level: number;

@@ -14,6 +14,8 @@ import { getFarmLoot, type FarmLoot } from "./repository";
 import { sourceTargets, sortFarmActivities, type EquippedFarmItem } from "./planner";
 import { resolveFarmRewards, farmSourceCoverageComplete } from "./rewards";
 import { equippedFarmItemPresentation } from "./presentation";
+import { discoverFarmMarket } from "./market";
+import { assertFreshMarket } from "../auctionMarket";
 import { measureFarmSets } from "./loadouts";
 import { farmMeasurements } from "./measurement";
 import { parseAuctionGearEncounter } from "../auctionGearScenarios";
@@ -160,22 +162,39 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       return nativeGearSimulationMeasurement(await response.json());
     });
   const equipped = new Map(equipment.flatMap(e => e.presentation ? [[e.slotType, { ...e.presentation, slotType: e.slotType }] as const] : []));
+  let market: GearFarmResult["market"];
+  let marketLimited = false;
+  if (supportsDamage && settings.sources === "combined") {
+    progress({ phase: "market", completed: 0, total: 1 });
+    try {
+      const result = await discoverFarmMarket(input, settings, equipment, character, armory, token, signal);
+      rewards.options.push(...result.options);
+      marketLimited = result.limited;
+      market = { status: "available", updatedAt: result.updatedAt, variants: result.options.length, measured: 0 };
+    } catch {
+      signal.throwIfAborted();
+      marketLimited = true;
+      market = { status: "unavailable", variants: 0, measured: 0 };
+    }
+  }
   const confirmation = await confirmFarmImprovements({
     activities, options: supportsDamage ? rewards.options : [], equipment: armory.equipment, loadout,
     specId: armory.activeSpecializationId, characterLevel: character.level, signal, onProgress: progress,
     simulate: measurements.simulate, weightContext: { spec: theme.slug, equipped },
     concurrency: 2, limit: settings.mode === "full" ? undefined : 32,
   });
+  if (market) market.measured = rewards.options.filter(o => o.offer && o.target.deltaDps !== undefined).length;
   const sets = confirmation.baseline ? await measureFarmSets({
     options: rewards.options, baseline: confirmation.baseline, settings, loadout, equipment: armory.equipment,
     specId: armory.activeSpecializationId, signal, simulate: measurements.simulate, progress,
   }) : undefined;
+  if (market?.updatedAt) assertFreshMarket({sourceUpdatedAt: market.updatedAt});
   for (const activity of activities) {
     activity.variantsUnverified = new Set(activity.targets.filter(t => t.verification === "scaling_unverified").map(t => t.itemId)).size;
     const rank = (state: typeof activity.targets[number]["verification"]) => ({ simulated: 0, item_level: 1, variant_verified: 2, scaling_unverified: 3, not_upgrade: 4 })[state];
     activity.targets.sort((a, b) => rank(a.verification) - rank(b.verification) || (b.deltaPercent ?? 0) - (a.deltaPercent ?? 0) || a.currentItemLevel - b.currentItemLevel || a.itemId - b.itemId || a.slotType.localeCompare(b.slotType));
   }
-  await addPlannerItemIcons(activities.flatMap(activity => activity.targets.flatMap(target => [target, ...(target.currentItem ? [target.currentItem] : [])])), character.region, token, signal);
+  await addPlannerItemIcons([...activities.flatMap(activity => activity.targets.flatMap(target => [target, ...(target.currentItem ? [target.currentItem] : [])])), ...rewards.options.filter(o => o.offer).map(o => o.target)], character.region, token, signal);
   signal.throwIfAborted();
   return {
     character: {
@@ -184,7 +203,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       equippedItemLevel,
       specId: armory.activeSpecializationId
     },
-    plan: sets?.winner?.plan,
+    market, plan: sets?.winner?.plan,
     activities: sortFarmActivities(activities),
     ...(confirmation.engine ? { engine: confirmation.engine, baselineDps: confirmation.baselineDps } : {}),
     checkedAt: new Date().toISOString(),
@@ -196,7 +215,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       lootItemsChecked,
       exactVariants: rewards.exactVariants,
       simulations: confirmation.simulations + (sets?.simulations ?? 0), sets: sets?.simulations ?? 0,
-      searchLimited: Boolean(sets?.limited) || sourceSearchLimited || rewards.searchLimited || confirmation.searchLimited || !supportsDamage ||
+      searchLimited: marketLimited || Boolean(sets?.limited) || sourceSearchLimited || rewards.searchLimited || confirmation.searchLimited || !supportsDamage ||
         activities.some(activity => activity.targets.some(target => target.verification === "scaling_unverified" || target.verification === "variant_verified")),
       unsupportedSources: activities.filter(activity => activity.unsupportedReason &&
         activity.access !== "level_locked" && activity.access !== "gear_locked").map(activity => activity.id),

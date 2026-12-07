@@ -38,7 +38,7 @@ export async function confirmFarmImprovements(input: {
   const limit = input.limit ?? input.options.length;
   const access = new Map(input.activities.map(activity => [activity.id, activity.access]));
   const options = [...input.options]
-    .filter(option => access.get(option.activityId) === "level_condition_met")
+    .filter(option => option.offer || access.get(option.activityId) === "level_condition_met")
     .sort((a, b) => a.target.currentItemLevel - b.target.currentItemLevel ||
       b.candidate.itemLevel - a.candidate.itemLevel || a.candidate.itemId - b.candidate.itemId ||
       a.candidate.slotType.localeCompare(b.candidate.slotType));
@@ -72,7 +72,7 @@ export async function confirmFarmImprovements(input: {
     for (const option of options) {
       const score = estimate?.(option);
       if (score !== undefined) weighted++;
-      const slot = option.target.slotType;
+      const slot = (option.offer ? "auction:" : "loot:") + option.target.slotType;
       const group = slots.get(slot) ?? [];
       group.push({ option, score: score ?? baseline.dps });
       slots.set(slot, group);
