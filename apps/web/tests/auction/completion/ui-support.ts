@@ -70,6 +70,7 @@ export class CompletionHarness {
     await this.page.goto(`/?lang=${this.language}${controls ? "&controls=1" : ""}`, { waitUntil: "networkidle" });
     await this.page.evaluate(() => document.fonts.ready);
     await expect.poll(() => this.find.evaluate(element => Object.keys(element).some(key => key.startsWith("__reactProps"))), { timeout: 10_000 }).toBe(true);
+    await this.panel.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click();
   }
   async search() { await this.find.click(); await expect(this.panel.locator("[data-auction-search-result]")).toBeVisible(); }
   async seedRecovery() {

@@ -22,7 +22,9 @@ async function ready(app: QuickHarness) {
 }
 
 test("ux flow: initial budget and encounter lead to one primary action", async ({ quick }, info) => {
-  await quick.open();
+  await quick.open(false);
+  await expect(quick.find).toBeDisabled();
+  await expect(quick.panel.locator('[name="selectedSlots"]:checked')).toHaveCount(0);
   await expect(quick.find).toHaveText(quick.language === "ru" ? "Найти вещи" : "Find gear");
   await expect(quick.panel.locator('input[name="budgetGold"]')).toBeVisible();
   await expect(quick.panel.getByRole("combobox", { name: quick.language === "ru" ? "Бой" : "Encounter", exact: true })).toBeVisible();
@@ -133,11 +135,16 @@ test("ux flow: keyboard opens advanced settings and invalid hidden input is reve
 });
 
 test("ux flow: visible slot rows constrain both objectives", async ({ quick, page }, info) => {
-  await quick.open();
+  await quick.open(false);
   const overview = quick.panel.locator("[data-upgrade-overview]");
   await expect(overview).toBeVisible();
   await expect(overview.getByRole("checkbox")).toHaveCount(16);
   await expect(advanced(quick).locator('[name="selectedSlots"]')).toHaveCount(0);
+  await expect(overview.locator("input:checked")).toHaveCount(0);
+  await expect(quick.find).toBeDisabled();
+  await overview.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click();
+  await expect(overview.locator("input:checked")).toHaveCount(16);
+  await expect(quick.find).toBeEnabled();
   await overview.getByRole("button", { name: /^(Снять выбор|Clear selection)$/ }).click();
   await expect(quick.find).toBeDisabled();
   await overview.locator("[data-upgrade-slot=WRIST] label").click();

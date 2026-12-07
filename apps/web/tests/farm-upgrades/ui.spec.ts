@@ -48,6 +48,7 @@ test("show only significant attainable upgrades", async ({ page }, info) => {
   const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
   await mockFarm(page, result([good, ...bad]));
   await page.goto(`/?lang=${info.project.metadata.locale}`);
+  await page.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click();
   await page.getByRole("button", { name: start }).focus(); await page.keyboard.press("Enter");
   await expect(page.locator("[data-farm-verification]")).toHaveCount(1);
   await page.locator("[data-farm-locations] > summary").click();
@@ -65,7 +66,8 @@ test("show only significant attainable upgrades", async ({ page }, info) => {
 });
 test("empty results never suggest farming junk", async ({ page }, info) => {
   await mockFarm(page, result(bad));
-  await page.goto(`/?lang=${info.project.metadata.locale}`); await page.getByRole("button", { name: start }).click();
+  await page.goto(`/?lang=${info.project.metadata.locale}`);
+  await page.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click(); await page.getByRole("button", { name: start }).click();
   await expect(page.getByRole("status")).toContainText(/Проверена часть|Only part of the loot/);
   await expect(page.locator("[data-farm-verification]")).toHaveCount(0);
   await expect(page.getByText("Synthetic accessible dungeon")).toHaveCount(0);
@@ -73,7 +75,8 @@ test("empty results never suggest farming junk", async ({ page }, info) => {
 });
 test("progress cancellation and server errors stay usable", async ({ page }, info) => {
   const state = await mockFarm(page, { status: "running", result: null, progress: { phase: "simulating", completed: 2, total: 31 }, error: null });
-  await page.goto(`/?lang=${info.project.metadata.locale}`); await page.getByRole("button", { name: start }).click();
+  await page.goto(`/?lang=${info.project.metadata.locale}`);
+  await page.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click(); await page.getByRole("button", { name: start }).click();
   await expect(page.getByRole("status")).toContainText("2 / 31");
   const cancel = page.getByRole("button", { name: /^(Отменить|Cancel)$/ });
   await cancel.focus(); await page.keyboard.press("Enter");
@@ -86,7 +89,8 @@ test("progress cancellation and server errors stay usable", async ({ page }, inf
 
 test("navigation preserves work and restores its completed result", async ({ page }, info) => {
   const state = await mockFarm(page, { status: "running", result: null, progress: { phase: "simulating", completed: 2, total: 31 }, error: null });
-  await page.goto(`/?lang=${info.project.metadata.locale}`); await page.getByRole("button", { name: start }).click();
+  await page.goto(`/?lang=${info.project.metadata.locale}`);
+  await page.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click(); await page.getByRole("button", { name: start }).click();
   await expect(page.getByRole("status")).toContainText("2 / 31");
   await page.reload(); await expect(page.getByRole("status")).toContainText("2 / 31");
   state.value = result([good]); await expect(page.locator("[data-farm-verification]")).toHaveCount(1);
@@ -94,11 +98,12 @@ test("navigation preserves work and restores its completed result", async ({ pag
   expect(state.posts).toHaveLength(1); expect(state.deletes).toBe(0);
   await page.getByRole("button", { name: "Change synthetic profile" }).click();
   await expect(page.locator("[data-farm-verification]")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: start })).toBeEnabled(); expect(state.deletes).toBe(0);
+  await expect(page.getByRole("button", { name: start })).toBeDisabled(); expect(state.deletes).toBe(0);
 });
 test("failed polling can reconnect without deleting or duplicating work", async ({ page }, info) => {
   const state = await mockFarm(page, { status: "running", result: null, progress: { phase: "simulating", completed: 2, total: 31 }, error: null });
-  await page.goto(`/?lang=${info.project.metadata.locale}`); state.failPolls = 3;
+  await page.goto(`/?lang=${info.project.metadata.locale}`);
+  await page.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click(); state.failPolls = 3;
   await page.getByRole("button", { name: start }).click();
   await expect(page.locator("[data-gear-farm]").getByRole("alert")).toContainText(/Связь прервалась|Connection interrupted/, { timeout: 15_000 });
   state.value = result([good]); await page.getByRole("button", { name: /^(Подключиться снова|Reconnect)$/ }).click();
@@ -107,7 +112,8 @@ test("failed polling can reconnect without deleting or duplicating work", async 
 });
 test("difficulty and key settings isolate recovery and persist across reload", async ({ page }, info) => {
   const state = await mockFarm(page, result([good]));
-  await page.goto(`/?lang=${info.project.metadata.locale}`); await page.getByRole("button", { name: start }).click();
+  await page.goto(`/?lang=${info.project.metadata.locale}`);
+  await page.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click(); await page.getByRole("button", { name: start }).click();
   await expect(page.locator("[data-farm-verification]")).toHaveCount(1);
   const dungeon = page.getByLabel(/^(Dungeon difficulty|Сложность подземелий)$/);
   await dungeon.selectOption("mythic-plus"); await expect(page.locator("[data-farm-verification]")).toHaveCount(0);
@@ -134,7 +140,15 @@ test("difficulty and key settings isolate recovery and persist across reload", a
 test("only checked equipment slots go to the loot search and recovery", async ({ page }, info) => {
   const state = await mockFarm(page, result([]));
   await page.goto(`/?lang=${info.project.metadata.locale}`);
+  const checked = page.locator('[name="selectedSlots"]:checked');
+  await expect(checked).toHaveCount(0);
+  await expect(page.getByRole("button", { name: start })).toBeDisabled();
+  await page.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click();
+  await expect(checked).toHaveCount(16);
+  await expect(page.getByRole("button", { name: start })).toBeEnabled();
   await page.getByRole("button", { name: /^(Снять выбор|Clear selection)$/ }).click();
+  await page.reload();
+  await expect(checked).toHaveCount(0);
   await expect(page.getByRole("button", { name: start })).toBeDisabled();
   await page.locator('[data-upgrade-slot=FINGER_2] label').click();
   await page.locator('[data-upgrade-slot=WRIST] label').click();

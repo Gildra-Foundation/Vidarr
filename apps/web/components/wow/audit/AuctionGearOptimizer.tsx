@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AuctionGearJob } from "@/lib/wow/auctionGearJobs";
 import type { AuctionGearAssemblyResult, AuctionGearSearchResult, AuctionPlanProgress } from "@/lib/wow/auctionGearTypes";
-import { auctionGearSlots, parseAuctionGearSlots, type AuctionGearSlot } from "@/lib/wow/auctionGearSelection";
+import { parseAuctionGearSlots, type AuctionGearSlot } from "@/lib/wow/auctionGearSelection";
 import { encodeAuctionGearSelectionTransport } from "@/lib/wow/auctionGearSelectionTransport";
 import { parseAuctionGearEncounter, parseAuctionGearCompareScenarios, type AuctionGearEncounter } from "@/lib/wow/auctionGearScenarios";
 import { normalizeAuctionBudgetGold } from "@/lib/wow/auctionGearBudget";
@@ -96,7 +96,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
       ? cache.current.buildMode : cache.current?.orchestration?.kind === "full" ? "full" : "quick");
   }
 
-  const [selectedSlots, setSelectedSlots] = useState<AuctionGearSlot[]>([...auctionGearSlots]);
+  const [selectedSlots, setSelectedSlots] = useState<AuctionGearSlot[]>([]);
   const [search, setSearch] = useState<SearchResult | null>(null);
   const [assembly, setAssembly] = useState<AssemblyResult | null>(null);
   const [assemblyStale, setAssemblyStale] = useState(false);

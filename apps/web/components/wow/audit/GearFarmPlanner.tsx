@@ -15,7 +15,7 @@ import { farmCoverageMessage } from "@/lib/wow/gearFarm/coverage";
 import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import { UpgradeOverview } from "./UpgradeOverview";
 import { isConfirmedFarmUpgrade } from "@/lib/wow/gearFarm/recommendations";
-import { rankedFarmActivities, upgradeSlotOrder } from "@/lib/wow/upgradePlan";
+import { rankedFarmActivities } from "@/lib/wow/upgradePlan";
 import { upgradeSlotName } from "./characterUpgradesCopy";
 import { GearPlannerItem } from "./GearPlannerItem";
 import styles from "./gearFarmPlanner.module.css";
@@ -145,23 +145,22 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const rawPreferences = useSyncExternalStore(subscribeFarmPreferences, readPreferences, () => defaultFarmPreferences);
   const preferencesHydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
   const settings = useMemo(() => JSON.parse(rawPreferences) as GearFarmSettings, [rawPreferences]);
-  const [cleared, setCleared] = useState(false);
-  const selected = cleared ? [] : settings.selectedSlots ?? upgradeSlotOrder;
+  const selected = settings.selectedSlots ?? [];
   const farmScope = useMemo(() => parseFarmScope({ characterSlug, profileKey: snapshotKey, locale: ru ? "ru" : "en", ...settings }), [characterSlug, snapshotKey, ru, settings]);
   const changeSettings = (next: GearFarmSettings) => writeFarmPreferences(preferenceKey, next);
-  const scope = farmScopeKey(farmScope);
+  const scope = selected.length ? farmScopeKey(farmScope) : "";
   const [state, setState] = useState<FarmClientState & { scope: string }>({ scope, initializing: true });
-  const active = useRef<GearFarmClient | null>(null), current = state.scope === scope ? state : undefined;
+  const active = useRef<GearFarmClient | null>(null), current = scope && state.scope === scope ? state : undefined;
   useEffect(() => {
-    if (!preferencesHydrated) return;
+    if (!preferencesHydrated || !scope) return;
     const client = new GearFarmClient(farmScope, next => setState({ ...next, scope }));
     active.current = client;
     void client.recover();
     return () => { client.detach(); if (active.current === client) active.current = null; };
   }, [farmScope, scope, preferencesHydrated]);
-  const running = Boolean(!current || current.initializing || current.starting || current.cancelling || farmJobActive(current.job) && !current.error);
+  const running = Boolean(scope) && Boolean(!current || current.initializing || current.starting || current.cancelling || farmJobActive(current.job) && !current.error);
   const canCancel = Boolean(current?.starting || current?.cancelling || current?.pendingRequest || farmJobActive(current?.job));
-  const completed = !cleared && current?.job?.status === "completed" ? current.job.result : null;
+  const completed = current?.job?.status === "completed" ? current.job.result : null;
   const failure = current?.error || (current?.job?.status === "failed" ? current.job.error : null);
   const messages: Record<string, string> = { session_expired: c.session, plan_already_running: c.running, plan_rate_limited: c.rateLimit,
     plan_not_found: c.expired, plan_request_expired: c.expired, plan_timed_out: c.expired,
@@ -192,10 +191,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     {current?.job?.status === "cancelled" ? <p role="status" className={tools.status}>{c.cancelled}</p> : null}
     {running ? <ResultsSkeleton /> : null}
     <UpgradeOverview snapshot={snapshot} selected={selected} disabled={canCancel} ru={ru} farm={completed}
-      onChange={next => {
-        setCleared(!next.length);
-        if (next.length) changeSettings({ ...settings, selectedSlots: next });
-      }} />
+      onChange={next => changeSettings({ ...settings, selectedSlots: next.length ? next : undefined })} />
     {completed ? <Results result={completed} c={c} ru={ru} /> : null}
   </section>;
 }

@@ -71,10 +71,11 @@ export class QuickHarness {
       updatedSearch: updated, discoveryComplete: updated.discoveryComplete, coverage: updated.coverage,
       searchLimited: !complete, ...this.encounter() };
   }
-  async open() {
+  async open(selectAll = true) {
     await this.page.goto(`/?lang=${this.language}`, { waitUntil: "networkidle" });
     await this.page.evaluate(() => document.fonts.ready);
     await expect.poll(() => this.find.evaluate(element => Object.keys(element).some(key => key.startsWith("__reactProps")))).toBe(true);
+    if (selectAll) await this.panel.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click();
   }
   async cache(): Promise<{ orchestration?: Intent; excludedVariantKeys?: string[] }> {
     return this.page.evaluate(key => JSON.parse(sessionStorage.getItem(key) ?? "{}"), this.key);
