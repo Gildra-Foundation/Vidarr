@@ -18,6 +18,7 @@ import { AuctionClientError, auctionClientCacheKey, auctionClientDelay, auctionC
   parseAuctionClientActiveRecovery, parseAuctionClientRecentRecovery, type AuctionClientActiveRecovery, type AuctionClientCache, type AuctionClientBuildMode } from "@/lib/wow/auctionGearClient";
 import { auctionGearServiceMessage } from "@/lib/wow/auctionGearCopy";
 import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
+import type { GearSourceRequest } from "./CharacterEquipment";
 import { UpgradeOverview } from "./UpgradeOverview";
 import { GearPlannerItem, gearPlannerItemStatDescription } from "./GearPlannerItem";
 import { AuctionGearSuggestions } from "./AuctionGearSuggestions";
@@ -35,7 +36,7 @@ import { auctionFormats, formatGold } from "./auctionFormat";
 import { upgradeSlotName } from "./characterUpgradesCopy";
 
 type Props = { characterSlug: string; snapshotKey: string; specializationSlug: string; localePrefix?: "" | "/ru";
-  snapshot?: CharacterAuditSnapshot };
+  request?: GearSourceRequest; snapshot?: CharacterAuditSnapshot };
 type Metadata = { enhancementMode?: "equipment" | "enhanced"; fightLengthSeconds?: number; targets?: number; compareScenarios?: AuctionGearEncounter[] } & Pick<NonNullable<AuctionGearJob["result"]>, "market" | "profileFingerprint" | "scenario" | "coverage" | "objective">;
 type SearchResult = AuctionGearSearchResult & Metadata;
 type AssemblyResult = AuctionGearAssemblyResult & Metadata;
@@ -53,7 +54,7 @@ type Recovery = { kind: "recovery"; search: SearchResult; assembly: AssemblyResu
 export function AuctionGearOptimizer(props: Props) {
   return <AuctionGearOptimizerContent key={`${props.characterSlug}:${props.snapshotKey}:${props.specializationSlug}:${props.localePrefix ?? "/ru"}`} {...props} />;
 }
-function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializationSlug, localePrefix = "/ru", snapshot }: Props) {
+function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializationSlug, localePrefix = "/ru", snapshot, request }: Props) {
   const locale = localePrefix === "/ru" ? "ru" : "en";
   const ru = locale === "ru";
   const t = (r: string, e: string) => ru ? r : e;
@@ -982,7 +983,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     </div> : null}
     {ownerLookupFailed && !discovered?.activeJob ? <button type="button" className={tools.quiet} disabled={running || Boolean(cancellation)} onClick={() => void findOwnedCalculation()}>{t("Найти активный расчёт", "Find active calculation")}</button> : null}
     {!supported ? <><p className={tools.status}>{messages.damage_specialization_required}</p>
-      <UpgradeOverview snapshot={snapshot} selected={selectedSlots} disabled ru={ru} onChange={setSelectedSlots} /></> : <form className={styles.form} onSubmit={event => { event.preventDefault(); void startSearch(); }} onInvalidCapture={event => {
+      <UpgradeOverview request={request} snapshot={snapshot} selected={selectedSlots} disabled ru={ru} onChange={setSelectedSlots} /></> : <form className={styles.form} onSubmit={event => { event.preventDefault(); void startSearch(); }} onInvalidCapture={event => {
       revealSettingsField(event.target as HTMLElement);
     }}>
       <fieldset className={styles.slotFieldset} disabled={formLocked} data-auction-build-modes>
@@ -1050,7 +1051,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
         }} />
         <input type="hidden" name="objective" value={objective} />
       </fieldset>
-      <UpgradeOverview snapshot={snapshot} selected={selectedSlots} disabled={formLocked} ru={ru} objective={objective}
+      <UpgradeOverview request={request} snapshot={snapshot} selected={selectedSlots} disabled={formLocked} ru={ru} objective={objective}
         auction={waitingForMarket || marketStale || !validBudget || search?.enhancementMode === "enhanced" ? null : search ? recommendationGroups : measured?.groups}
         onChange={next => {
           if (sameSelection(selectedSlots, next)) return;

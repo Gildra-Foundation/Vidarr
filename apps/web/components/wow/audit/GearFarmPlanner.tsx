@@ -13,6 +13,7 @@ import { GearFarmClient, type FarmClientState } from "@/lib/wow/gearFarm/client"
 import { farmJobActive, farmScopeKey, parseFarmScope } from "@/lib/wow/gearFarm/recovery";
 import { farmCoverageMessage } from "@/lib/wow/gearFarm/coverage";
 import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
+import type { GearSourceRequest } from "./CharacterEquipment";
 import { UpgradeOverview } from "./UpgradeOverview";
 import { isConfirmedFarmUpgrade } from "@/lib/wow/gearFarm/recommendations";
 import { rankedFarmActivities } from "@/lib/wow/upgradePlan";
@@ -138,7 +139,7 @@ function ResultsSkeleton() {
   return <div className={styles.skeleton} aria-hidden="true">{[0, 1, 2].map(index => <span key={index}><i /><b /><b /></span>)}</div>;
 }
 
-export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/ru", snapshot }: { characterSlug: string; snapshotKey: string; localePrefix?: "" | "/ru"; snapshot?: CharacterAuditSnapshot }) {
+export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/ru", snapshot, request }: { characterSlug: string; snapshotKey: string; localePrefix?: "" | "/ru"; request?: GearSourceRequest; snapshot?: CharacterAuditSnapshot }) {
   const ru = localePrefix === "/ru", c = copy[ru ? "ru" : "en"], titleId = useId();
   const preferenceKey = farmPreferencesKey(characterSlug, snapshotKey);
   const readPreferences = useCallback(() => readFarmPreferences(preferenceKey), [preferenceKey]);
@@ -190,7 +191,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     {failure ? <p role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages[failure] ?? (failure === "farm_plan_unavailable" ? c.genericError : c.unavailable)}</p> : null}
     {current?.job?.status === "cancelled" ? <p role="status" className={tools.status}>{c.cancelled}</p> : null}
     {running ? <ResultsSkeleton /> : null}
-    <UpgradeOverview snapshot={snapshot} selected={selected} disabled={canCancel} ru={ru} farm={completed}
+    <UpgradeOverview request={request} snapshot={snapshot} selected={selected} disabled={canCancel} ru={ru} farm={completed}
       onChange={next => changeSettings({ ...settings, selectedSlots: next.length ? next : undefined })} />
     {completed ? <Results result={completed} c={c} ru={ru} /> : null}
   </section>;

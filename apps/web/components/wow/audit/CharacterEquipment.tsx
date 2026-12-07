@@ -2,10 +2,13 @@
 
 import { type CSSProperties, useState } from "react";
 import dynamic from "next/dynamic";
-import { AlertTriangle, Box, ImageIcon } from "lucide-react";
+import { AlertTriangle, Box, ImageIcon, Coins, Landmark } from "lucide-react";
 import { AtlasSection } from "@gildra/atlas-ui/AtlasSection";
 import { MaterialPlaque, materialIconFrameStyle, materialStyles } from "@/components/wow/shared/materialAtlas";
 import { CHARACTERS_KIT } from "@/lib/wow/charactersKit";
+import { upgradeSlotOf, type UpgradeSlotType } from "@/lib/wow/upgradePlan";
+import { characterUpgradesCopy } from "./characterUpgradesCopy";
+import tools from "./characterTools.module.css";
 import { GearIcon } from "./GearIcon";
 import { itemQualityColors } from "@/lib/atlas/dataPalette";
 import type { AuditGearItem, AuditGearQuality, CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
@@ -49,12 +52,14 @@ const qualityStyle = (quality: AuditGearQuality) => {
 
 /** Equipment of the character: secondary stats, the paper doll with item icons, item level, enchant and gem
  * marks, and the official render (or the 3D model on request) between the two columns. */
-export function CharacterEquipment({ snapshot, lang, modelItemsUrl }: { snapshot: CharacterAuditSnapshot; lang: Lang; modelItemsUrl?: string }) {
+export type GearSourceRequest = { slot: UpgradeSlotType; source: "auction" | "loot" };
+type PickSource = (request: GearSourceRequest) => void;
+export function CharacterEquipment({ snapshot, lang, modelItemsUrl, onPick }: { onPick?: PickSource; snapshot: CharacterAuditSnapshot; lang: Lang; modelItemsUrl?: string }) {
   const copy = characterPageCopy(lang);
   const [pinned, setPinned] = useState<string | null>(null);
   const { left, right } = splitEquipment(snapshot.gear);
   const row = (item: AuditGearItem) => <li key={`${item.slotType ?? item.slot}:${item.itemId ?? item.name}`}>
-    <GearRow item={item} copy={copy} lang={lang} pinned={pinned === item.slot} hoverDisabled={pinned !== null && pinned !== item.slot} onToggle={() => setPinned((current) => current === item.slot ? null : item.slot)} />
+    <GearRow onPick={onPick} item={item} copy={copy} lang={lang} pinned={pinned === item.slot} hoverDisabled={pinned !== null && pinned !== item.slot} onToggle={() => setPinned((current) => current === item.slot ? null : item.slot)} />
   </li>;
 
   return (
@@ -99,14 +104,25 @@ function CharacterFigure({ snapshot, copy, lang, modelItemsUrl }: { snapshot: Ch
   </figure>;
 }
 
-function GearRow({ item, copy, lang, pinned, hoverDisabled, onToggle }: { item: AuditGearItem; copy: CharacterPageCopy; lang: Lang; pinned: boolean; hoverDisabled: boolean; onToggle: () => void }) {
+function GearRow({ item, copy, lang, pinned, hoverDisabled, onToggle, onPick }: { onPick?: PickSource; item: AuditGearItem; copy: CharacterPageCopy; lang: Lang; pinned: boolean; hoverDisabled: boolean; onToggle: () => void }) {
   const { enchant, sockets = [] } = item.details;
   const warn = item.state === "issue" || item.state === "missing";
   const marks = [
     enchant ? (enchant.active ? `${copy.enchant}: ${enchant.name}` : copy.noEnchant) : "",
     ...sockets.map((socket) => socket.filled ? socket.gem : copy.emptySocket),
   ].filter(Boolean).join(", ");
-  return <WarcraftTooltip block pinned={pinned} hoverDisabled={hoverDisabled} onPinnedClose={onToggle} locale={lang} atlasScope content={<GearTooltip item={item} copy={copy} />}>
+  const slot = upgradeSlotOf(item);
+  const labels = characterUpgradesCopy(lang === "ru");
+  return <WarcraftTooltip block pinned={pinned} hoverDisabled={hoverDisabled} onPinnedClose={onToggle} locale={lang} atlasScope content={<>
+    <GearTooltip item={item} copy={copy} />
+    {pinned && onPick && slot ? <div className={styles.find} data-find-slot={slot}>
+      {(["loot", "auction"] as const).map(source => <button key={source} type="button" className={tools.quiet} data-find-source={source}
+        onClick={() => { onToggle(); onPick({ source, slot }); }}>
+        {source === "loot" ? <Landmark aria-hidden="true" /> : <Coins aria-hidden="true" />}
+        {source === "loot" ? labels.loot : labels.source.auction}
+      </button>)}
+    </div> : null}
+  </>}>
     <button type="button" className={styles.item} style={qualityStyle(item.details.quality)} data-state={item.state} aria-pressed={pinned} aria-label={`${item.slot}: ${item.name}, ${copy.itemLevel.toLowerCase()} ${item.itemLevel}${marks ? `. ${marks}` : ""}`} onClick={onToggle}>
       <span className={materialStyles.iconFrame} style={materialIconFrameStyle(CHARACTERS_KIT, 44)}>
         <GearIcon item={item} />

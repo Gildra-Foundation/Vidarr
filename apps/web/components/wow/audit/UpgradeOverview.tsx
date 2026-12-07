@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useMemo, useState } from "react";
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Gem, PackageOpen, Sparkles } from "lucide-react";
 import { materialIconFrameStyle, materialStyles } from "@/components/wow/shared/materialAtlas";
 import { CHARACTERS_KIT } from "@/lib/wow/charactersKit";
@@ -10,6 +10,7 @@ import type { AuctionGearRecommendationGroup } from "@/lib/wow/auctionGearRecomm
 import type { GearFarmResult } from "@/lib/wow/gearFarm/types";
 import type { GearPlannerItemData } from "@/lib/wow/gearPlannerPresentation";
 import { buildUpgradePlan, filterUpgradePlan, upgradeFilterCounts, upgradeSlotOrder, type UpgradeFilter, type UpgradeSlotType } from "@/lib/wow/upgradePlan";
+import type { GearSourceRequest } from "./CharacterEquipment";
 import { GearIcon } from "./GearIcon";
 import { GearPlannerItem } from "./GearPlannerItem";
 import { auctionFormats, formatGold } from "./auctionFormat";
@@ -23,6 +24,7 @@ const qualityIndex: Partial<Record<AuditGearQuality, keyof typeof itemQualityCol
 const filters: UpgradeFilter[] = ["attention", "sources", "fixes", "all"];
 
 type Props = {
+  request?: GearSourceRequest;
   snapshot?: CharacterAuditSnapshot;
   farm?: GearFarmResult | null;
   auction?: readonly AuctionGearRecommendationGroup[] | null;
@@ -33,9 +35,16 @@ type Props = {
   ru: boolean;
 };
 
-export function UpgradeOverview({ snapshot, farm, auction, objective, selected, onChange, disabled, ru }: Props) {
+export function UpgradeOverview({ request, snapshot, farm, auction, objective, selected, onChange, disabled, ru }: Props) {
   const c = characterUpgradesCopy(ru);
-  const [filter, setFilter] = useState<UpgradeFilter>("all");
+  const [view, setView] = useState<{ request?: GearSourceRequest; filter: UpgradeFilter }>({ filter: "all" });
+  const filter = view.request === request ? view.filter : "all";
+  const handled = useRef<GearSourceRequest | undefined>(undefined);
+  useEffect(() => {
+    if (!request || disabled || handled.current === request) return;
+    handled.current = request;
+    onChange([request.slot]);
+  }, [request, disabled, onChange]);
   const plan = useMemo(() => buildUpgradePlan({
     gear: snapshot?.gear ?? [], averageItemLevel: snapshot?.character.itemLevel ?? 0, farm,
     // Groups lead with the best price per DPS. The full frontier also contains its highest DPS option.
@@ -57,7 +66,7 @@ export function UpgradeOverview({ snapshot, farm, auction, objective, selected, 
       <h4 className={tools.title}>{c.title}</h4>
       <div className={styles.filters} role="group" aria-label={c.filters}>
         {filters.filter(id => id === "all" || counts[id] > 0).map(id => <button key={id} type="button" className={styles.filter}
-          aria-pressed={active === id} onClick={() => setFilter(id)}>
+          aria-pressed={active === id} onClick={() => setView({ request, filter: id })}>
           {c.filter[id]}<span>{id === "all" ? upgradeSlotOrder.length : counts[id]}</span>
         </button>)}
       </div>
