@@ -1,5 +1,6 @@
 import "server-only";
-import { createHash } from "node:crypto";
+import { getFarmSeason } from "./season";
+import { seasonDrop } from "./drops";
 import rewardData from "@/data/wow/gear-farm-rewards.json";
 import { talentSpecThemes } from "@/lib/talentSpecThemes";
 import { currentGearSeason } from "../gearCandidateRepository";
@@ -7,7 +8,7 @@ import type { BattleNetCharacter } from "../battleNetCharacters";
 import type { BattleNetSimulationSnapshot } from "../battleNetCharacterDetails";
 import type { AuctionOffer } from "../auctionMarket";
 import { auctionVariantKey, resolvedAuctionVariant, type ResolvedAuctionVariant } from "../auctionItemVariant";
-import { getAuctionItemReferences, nativeMatchesItemReference, parseAuctionItemReference } from "../auctionItemReference";
+import { type AuctionItemReference, getAuctionItemReferences, nativeMatchesItemReference, parseAuctionItemReference } from "../auctionItemReference";
 import { resolveAuctionVariants } from "../auctionVariantResolver";
 import { normalizeInventoryType, type GearLoadoutItem } from "../gearCompatibility";
 import type { CatalogGearEntity } from "../gearCandidates";
@@ -29,8 +30,8 @@ type RewardBundle = {
 };
 const data = rewardData as unknown as RewardBundle;
 const tables = data.tables;
-const sourceHash = createHash("sha256").update(JSON.stringify(rewardData)).digest("hex");
-const MAX_PROBES = 96;
+
+const MAX_PROBES = 320;
 const contextGroups = Object.fromEntries(tables.ItemCreationContextGroup.map((row) => [row.ID,
   tables.ItemCreationContext.filter((entry) => entry.ItemCreationContextGroupID === row.ID).map((entry) => Number(entry.ItemContext)),
 ]));
@@ -49,7 +50,7 @@ const resolveTrees = (roots: number[], contextId: number, inventoryType: number,
   },
 });
 
-async function currentControl(region: string, token: string, signal: AbortSignal) {
+async function currentControl(build: string, region: string, token: string, signal: AbortSignal) {
   const response = await fetch(`https://${region}.api.blizzard.com/data/wow/item/251098?namespace=static-${region}&locale=en_GB`, {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }, cache: "no-store",
     signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
@@ -69,10 +70,11 @@ async function currentControl(region: string, token: string, signal: AbortSignal
   const href = raw?._links?.self?.href;
   if (typeof href !== "string") throw new Error("farm_rules_update_required");
   const url = new URL(href);
-  const namespace = `static-${data.staticBuild.replace(/\.(\d+)$/, "_$1")}-${region}`;
+  const namespace = url.searchParams.get("namespace") ?? "";
+  const patch = build.split(".").slice(0, 3).join(".");
   const reference = parseAuctionItemReference(raw, 251098);
   if (data.schemaVersion !== 1 || url.origin !== `https://${region}.api.blizzard.com` ||
-    url.searchParams.get("namespace") !== namespace || !reference || reference.offer.contextId !== 0) {
+    !namespace.startsWith(`static-${patch}_`) || !/^static-12[.]1[.][57]_\d{5,6}-(eu|us|kr|tw)$/.test(namespace) || !namespace.endsWith(`-${region}`) || !reference || reference.offer.contextId !== 0) {
     throw new Error("farm_rules_update_required");
   }
   return reference;
@@ -222,12 +224,12 @@ function statBudgetSlot(metadata: ResolvedAuctionVariant) {
   if ([2, 11, 16, 9].includes(metadata.inventoryType)) return 2;
   return [14, 22, 23].includes(metadata.inventoryType) ? 3 : -1;
 }
-export function independentlyMatchesStats(entity: CatalogGearEntity, metadata: ResolvedAuctionVariant) {
+function expectedFarmStats(entity: CatalogGearEntity, metadata: ResolvedAuctionVariant) {
   const slot = statBudgetSlot(metadata);
   const budget = tables.RandPropPoints.find((row) => row.ID === metadata.itemLevel);
   const prefix = [4, 5].includes(metadata.quality) ? "EpicF" : [3, 7].includes(metadata.quality) ? "SuperiorF" : "GoodF";
   const amount = Number(budget?.[`${prefix}_${slot}`]);
-  if (slot < 0 || !Number.isFinite(amount) || amount <= 0) return false;
+  if (slot < 0 || !Number.isFinite(amount) || amount <= 0) return null;
   const category = metadata.itemClassId === 2 ? "Weapon" : metadata.inventoryType === 12 ? "Trinket" : [2, 11].includes(metadata.inventoryType) ? "Jewelry" : "Armor";
   const multiplier = (name: string) => data.gameTables[name]?.find((row) => row["Item Level"] === metadata.itemLevel)?.[`${category} Multiplier`];
   const allocations = new Map<number, Set<number>>();
@@ -246,16 +248,51 @@ export function independentlyMatchesStats(entity: CatalogGearEntity, metadata: R
       .flatMap(block => Array.isArray(block.entries) ? block.entries : []);
     return metadata.itemClassId === 4 && metadata.inventoryType === 12 && entries.length > 0 &&
       entries.every(entry => Array.isArray(entry.stats) && entry.stats.length === 0) &&
-      Object.values(metadata.stats).every(value => value === 0);
+      Object.values(metadata.stats).every(value => value === 0) ? {} : null;
   }
+  const stats: Record<string, number> = {};
   for (const [type, values] of allocations) {
-    if (values.size !== 1 || !statKeys[type]) return false;
+    if (values.size !== 1 || !statKeys[type]) return null;
     const factor = type === 7 ? multiplier("StaminaMultByILvl") : [32, 36, 40, 49].includes(type) ? multiplier("CombatRatingsMultByILvl") : 1;
-    if (!Number.isFinite(factor) || Number(factor) <= 0) return false;
+    if (!Number.isFinite(factor) || Number(factor) <= 0) return null;
     const expected = Math.round([...values][0] * amount * 0.0001 * Number(factor));
-    if (metadata.stats[statKeys[type]] !== expected) return false;
+    stats[statKeys[type]] = expected;
   }
-  return true;
+  return stats;
+}
+
+export function independentlyMatchesStats(entity: CatalogGearEntity, metadata: ResolvedAuctionVariant) {
+  const expected = expectedFarmStats(entity, metadata);
+  return expected !== null && Object.entries(expected).every(([key, amount]) => metadata.stats[key] === amount);
+}
+
+/** Some unmarked modern base records are legacy-squished by native metadata
+ * (219 -> 48), while Blizzard publishes the modern 219 preview. Do not accept
+ * an arbitrary mismatch or alter any drop/simulation input: verify the exact
+ * client squish transform and the independent stat budgets at BOTH levels.
+ * Weapon damage needs a separate control, so weapons cannot use this bridge. */
+export function matchesFarmModernReference(entity: CatalogGearEntity, reference: AuctionItemReference | undefined, native: ResolvedAuctionVariant | undefined): boolean {
+  if (!reference || !native || native.error || reference.itemLevel !== 219 || reference.requiredLevel !== 90 ||
+    reference.offer.contextId !== 0 || reference.weapon || native.itemClassId !== 4 ||
+    native.itemId !== reference.offer.itemId || native.requiredLevel !== reference.requiredLevel) return false;
+  for (const id of reference.offer.bonusIds) {
+    const bonuses = tables.ItemBonus.filter(row => row.ParentItemBonusListID === id);
+    if (!bonuses.length || bonuses.some(row => row.Type !== 0 && row.Type !== 6)) return false;
+  }
+  const era = tables.ItemSquishEra.find(row => row.ID === 2);
+  const curve = era && tables.Curve.find(row => row.ID === era.CurveID);
+  const points = curve && tables.CurvePoint.filter(row => row.CurveID === curve.ID).sort((a,b) => Number(a.Pos_0)-Number(b.Pos_0));
+  if (!era || era.Flags !== 2 || !curve || curve.Type !== 0 || curve.Flags !== 0 || !points) return false;
+  const right = points.findIndex(row => Number(row.Pos_0) >= reference.itemLevel);
+  if (right < 1) return false;
+  const a = points[right-1], b = points[right], width = Number(b.Pos_0)-Number(a.Pos_0);
+  if (!(width > 0)) return false;
+  const squished = Math.round(Number(a.Pos_1)+(reference.itemLevel-Number(a.Pos_0))/width*(Number(b.Pos_1)-Number(a.Pos_1)));
+  if (squished !== native.itemLevel || !independentlyMatchesStats(entity,native)) return false;
+  if (reference.stats.some(stat => !["STRENGTH","AGILITY","INTELLECT","STAMINA","CRIT_RATING","HASTE_RATING","MASTERY_RATING","VERSATILITY"].includes(stat.type))) return false;
+  const expected = expectedFarmStats(entity, { ...native, itemLevel: reference.itemLevel });
+  if (!expected || reference.stats.length < Object.keys(expected).length) return false;
+  return nativeMatchesItemReference(reference, { ...native, itemLevel: reference.itemLevel, stats: expected });
 }
 
 function withVariant(entity: CatalogGearEntity, offer: AuctionOffer, metadata: ResolvedAuctionVariant): CatalogGearEntity {
@@ -275,50 +312,50 @@ export async function resolveFarmRewards(input: {
   const { character, signal } = input;
   const theme = talentSpecThemes.find((row) => row.classId === character.playableClass.id && row.specId === input.armory.activeSpecializationId);
   if (!theme) throw new Error("specialization_unresolved");
-  for (const activity of input.activities) {
-    if (activity.access === "level_locked" || activity.access === "gear_locked") continue;
-    const capability = farmRewardCapability(activity, character.level);
-    if (!capability.supported) activity.unsupportedReason = capability.reason;
-  }
-  let searchLimited = input.activities.some(activity => Boolean(activity.unsupportedReason) &&
-    activity.access !== "level_locked" && activity.access !== "gear_locked");
-  const active = input.activities.filter((activity) => !activity.unsupportedReason && activity.group === "dungeon" &&
-    activity.difficulty === "normal" && activity.access === "level_condition_met" && activity.targets.length);
+  let searchLimited = false;
+  const active = input.activities.filter(activity => {
+    if (activity.access !== "level_condition_met") return false;
+    if (activity.targets.length && !input.lootByActivity.get(activity.id)?.length) activity.unsupportedReason ??= "reward_sequence_unverified";
+    if (activity.unsupportedReason) searchLimited = true;
+    return !activity.unsupportedReason && activity.targets.length;
+  });
   if (!active.length) return { options: [], exactVariants: 0, searchLimited };
   input.onProgress?.({ phase: "rewards", completed: 0, total: 1 });
-  const control = await currentControl(character.region, input.token, signal);
+  const live = await getFarmSeason(signal);
+  const control = await currentControl(live.build, character.region, input.token, signal);
   const phases = sourceRewardPhases(control.offer.bonusIds);
   const probes: Array<{ activity: FarmActivity; target: FarmTarget; loot: FarmLoot; offer: AuctionOffer; expectedLevel: number; treeIds: number[]; pickerId: number }> = [];
   for (const activity of active) {
-    const instance = tables.JournalInstance.find((row) => row.ID === activity.journalInstanceId);
-    const map = instance && tables.MapDifficulty.find((row) => row.MapID === instance.MapID && row.DifficultyID === 1);
-    if (!instance || !map) { searchLimited = true; continue; }
-    const queue = tables.LFGDungeons.find((row) => row.MapID === instance.MapID && row.DifficultyID === 1);
+    const instance = tables.JournalInstance.find(row => row.ID === activity.journalInstanceId);
+    const map = instance && tables.MapDifficulty.find(row => row.MapID === instance.MapID && row.DifficultyID === activity.difficultyId);
+    const queue = instance && tables.LFGDungeons.find(row => row.MapID === instance.MapID && row.DifficultyID === activity.difficultyId);
     if (queue && Number.isInteger(queue.MinGear) && Number(queue.MinGear) > 0) {
       activity.queueMinItemLevel = Number(queue.MinGear);
       activity.queueGearSatisfied = Number(input.armory.profile.equipped_item_level) >= activity.queueMinItemLevel;
     }
-    const contextId = contextFor(map, character.level);
-    if (contextId !== 17) { searchLimited = true; continue; }
     for (const target of activity.targets) {
-      const loot = input.lootByActivity.get(activity.id)?.find((row) => row.entity.externalId === target.itemId && row.encounterId === target.encounterId);
-      const encounter = tables.JournalEncounter.find((row) => row.ID === target.encounterId && row.JournalInstanceID === instance.ID);
-      const source = tables.JournalEncounterItem.find((row) => row.ItemID === target.itemId && row.JournalEncounterID === encounter?.ID &&
-        row.DifficultyMask === -1 && row.Flags === 0 && row.DisplaySeasonID === 0 && row.WorldStateExpressionID === 0);
-      if (!loot || !encounter || !source || ![-1, 255].includes(Number(source.FactionMask))) { searchLimited = true; continue; }
-      const registry = loot.entity.tooltip?.blocks?.find((row) => row.type === "item_registry");
+      const loot = input.lootByActivity.get(activity.id)?.find(row => row.entity.externalId === target.itemId && row.encounterId === target.encounterId);
+      const drop = seasonDrop(live, activity, target.encounterId, target.itemId, character.level);
+      if (!loot || loot.difficultyMask !== -1 || !drop || probes.length >= MAX_PROBES) { searchLimited = true; continue; }
+      const registry = loot.entity.tooltip?.blocks?.find(row => row.type === "item_registry");
       const inventoryType = normalizeInventoryType(registry?.inventory_type);
-      const variants = phases.map((state) => resolveTrees(rootsFor(target.itemId), contextId, inventoryType, state));
-      if (variants.some((variant) => variant.state !== "resolved")) { searchLimited = true; continue; }
-      const resolved = variants.filter((variant) => variant.state === "resolved");
-      if (new Set(resolved.map((variant) => JSON.stringify(variant.bonusIds))).size !== 1) { searchLimited = true; continue; }
-      const variant = resolved[0], expectedLevel = sourceRewardItemLevel(variant.bonusIds, map, character.level);
-      if (expectedLevel === null || probes.length >= MAX_PROBES) { searchLimited = true; continue; }
-      probes.push({ activity, target, loot, expectedLevel, treeIds: variant.treeIds, pickerId: Number(map.ItemContextPickerID),
-        offer: { itemId: target.itemId, auctionId: 0, buyoutCopper: 0, quantity: 1, contextId, bonusIds: variant.bonusIds,
+      if (inventoryType !== drop.item.inventoryType || (map && contextFor(map, character.level) !== drop.contextId)) { searchLimited = true; continue; }
+      let treeIds: number[] = [];
+      if (character.level < 90) {
+        const variants = phases.map(state => resolveTrees(rootsFor(target.itemId), drop.contextId, inventoryType, state));
+        const first = variants[0];
+        if (!map || first?.state !== "resolved" || variants.some(v => v.state !== "resolved" ||
+            JSON.stringify(v.bonusIds) !== JSON.stringify(first.bonusIds)) || !drop.bonusIds.every(id => first.bonusIds.includes(id)) ||
+            sourceRewardItemLevel(first.bonusIds, map, character.level) !== drop.expectedLevel) { searchLimited = true; continue; }
+        treeIds = first.treeIds;
+        drop.bonusIds = first.bonusIds;
+      }
+      probes.push({ activity, target, loot, expectedLevel: drop.expectedLevel, treeIds, pickerId: Number(map?.ItemContextPickerID ?? 0),
+        offer: { itemId: target.itemId, auctionId: 0, buyoutCopper: 0, quantity: 1, contextId: drop.contextId, bonusIds: drop.bonusIds,
           modifiers: [{ type: 9, value: character.level }] } });
     }
   }
+  if (!probes.length) return { options: [], exactVariants: 0, searchLimited: true };
   const ids = [...new Set(probes.map((probe) => probe.target.itemId))];
   const references = await getAuctionItemReferences(ids, character.region, input.token, signal);
   // Reuse the fresh build/phase anchor as this item's native control instead
@@ -328,7 +365,7 @@ export async function resolveFarmRewards(input: {
   const metadata = await resolveAuctionVariants({ offers: [
     ...ids.flatMap((id) => references.has(id) ? [{ offer: references.get(id)!.offer, slot: slot(probes.find((probe) => probe.target.itemId === id)!.target.slotType) }] : []),
     ...probes.map((probe) => ({ offer: probe.offer, slot: slot(probe.target.slotType) })),
-  ], spec: theme.slug, characterLevel: character.level, signal,
+  ], parallelBatches: true, batchLimit: 64, spec: theme.slug, characterLevel: character.level, signal,
   onProgress: (completed, total) => input.onProgress?.({ phase: "rewards", completed, total }) });
   const season = currentGearSeason();
   const options: FarmSimulationOption[] = [];
@@ -337,8 +374,8 @@ export async function resolveFarmRewards(input: {
     const reference = references.get(probe.target.itemId);
     const baseline = reference && metadata.variants.get(auctionVariantKey(reference.offer));
     const actual = metadata.variants.get(auctionVariantKey(probe.offer));
-    if (!reference || !nativeMatchesItemReference(reference, baseline) || !actual || actual.error ||
-      actual.itemLevel !== probe.expectedLevel || actual.requiredLevel !== reference.requiredLevel || actual.requiredLevel > character.level ||
+    if (!reference || (!nativeMatchesItemReference(reference, baseline) && !matchesFarmModernReference(probe.loot.entity, reference, baseline)) || !actual || actual.error ||
+      actual.itemLevel !== probe.expectedLevel || actual.requiredLevel !== (character.level === 90 ? 90 : reference.requiredLevel) || actual.requiredLevel > character.level ||
       !independentlyMatchesStats(probe.loot.entity, actual)) { searchLimited = true; continue; }
     const entity = withVariant(probe.loot.entity, probe.offer, actual);
     const candidate = farmCandidate(entity, { classId: character.playableClass.id, specId: input.armory.activeSpecializationId,
@@ -348,7 +385,7 @@ export async function resolveFarmRewards(input: {
     { id: probe.target.encounterId, name: probe.target.encounterName, location: probe.activity.name }, input.loadout, true);
     if (!candidate || candidate.itemClassId !== actual.itemClassId || candidate.itemSubclassId !== actual.itemSubclassId || candidate.inventoryType !== actual.inventoryType) { searchLimited = true; continue; }
     const variant = resolvedAuctionVariant(probe.offer, actual, metadata.engine);
-    variant.sourceArtifactId = sourceHash;
+    variant.sourceArtifactId = live.hash;
     candidate.itemLevel = actual.itemLevel; candidate.quality = actual.quality; candidate.variants = [variant];
     candidate.constraints.uniqueEquipped ||= actual.uniqueEquipped;
     candidate.constraints.setId = actual.setId || candidate.constraints.setId;
@@ -361,7 +398,7 @@ export async function resolveFarmRewards(input: {
       weapon: variant.resolution?.weapon,
       effects: variant.resolution?.effects, effectsVerified: variant.resolution?.effectsVerified === true,
       bonusIds: [...probe.offer.bonusIds], contextId: probe.offer.contextId, modifiers: [...probe.offer.modifiers],
-      evidence: { build: data.staticBuild, sourceHash, contextPickerId: probe.pickerId, treeIds: probe.treeIds } });
+      evidence: { build: live.build, sourceHash: live.hash, contextPickerId: probe.pickerId, treeIds: probe.treeIds } });
     options.push({ activityId: probe.activity.id, target: probe.target, candidate, variantKey: variant.key });
   }
   for (const activity of input.activities) activity.variantsUnverified = new Set(activity.targets.filter((target) => target.verification === "scaling_unverified").map((target) => target.itemId)).size;

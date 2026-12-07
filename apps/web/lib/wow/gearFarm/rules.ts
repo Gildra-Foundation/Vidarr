@@ -6,7 +6,7 @@ const lair = "https://news.blizzard.com/en-us/article/24295085/step-into-lairs-a
 export type FarmRule = Omit<FarmActivity, "access" | "targets" | "lootItemsChecked" | "variantsUnverified">;
 // Alternative unlocks are quests OR a warband level; they are not minimum
 // entry levels. We only prove the level alternative from this character.
-export const farmRules: FarmRule[] = [["windrunner-spire", "Windrunner Spire", 81], ["murder-row", "Murder Row", 83], ["maisara-caverns", "Maisara Caverns", 85], ["the-blinding-vale", "The Blinding Vale", 88], ["den-of-nalorakk", "Den of Nalorakk", 88], ["magisters-terrace", "Magisters' Terrace", 90], ["nexus-point-xenas", "Nexus-Point Xenas", 90], ["voidscar-arena", "Voidscar Arena", 90]].map(([slug, name, unlockLevel]) => ({
+export const farmRules: FarmRule[] = [["windrunner-spire", "Windrunner Spire", 81], ["murder-row", "Murder Row", 83], ["maisara-caverns", "Maisara Caverns", 85], ["the-blinding-vale", "The Blinding Vale", 88], ["den-of-nalorakk", "Den of Nalorakk", 88], ["magisters-terrace", "Magisters' Terrace", 90], ["nexus-point-xenas", "Nexus-Point Xenas", 90], ["voidscar-arena", "Voidscar Arena", 90], ["altar-of-fangs", "Altar of Fangs", 90]].map(([slug, name, unlockLevel]) => ({
   id: `${slug}:normal`,
   slug: String(slug),
   name: String(name),
@@ -31,7 +31,8 @@ export const endgameFarmRules: FarmRule[] = [{
 }, {
   id: "tidebound-grotto:world",
   slug: "tidebound-grotto",
-  name: "Tidebound Grotto",
+  name: "The Tidebound Grotto",
+  difficultyId: 17,
   difficulty: "world",
   minLevel: 90,
   recommendedItemLevel: 273,
@@ -79,10 +80,8 @@ export function requestedFarmRules(input: Partial<GearFarmSettings> = {}): FarmR
     }))
     : farmRules.map(rule => settings.dungeonDifficulty === "normal" ? { ...rule } : ({
       ...rule, id: `${rule.slug}:${settings.dungeonDifficulty}`, difficulty: settings.dungeonDifficulty,
-      // These modes are available, but their current map/reward projection is
-      // absent. No difficulty ID or Normal unlock threshold is substituted.
-      difficultyId: undefined, unlockLevel: undefined, minLevel: 90,
-      sourceUrl: seasonFarmSource, sourceVerifiedAt: "2026-11-16", unsupportedReason: "difficulty_unverified",
+      difficultyId: settings.dungeonDifficulty === "heroic" ? 2 : 23, unlockLevel: undefined, minLevel: 90,
+      sourceUrl: seasonFarmSource, sourceVerifiedAt: "2026-12-07",
     }));
   const raidRule = endgameFarmRules.find(rule => rule.difficulty === "raid-finder")!;
   const selectedRaid: FarmRule = settings.raidDifficulty === "raid-finder" ? { ...raidRule } : {

@@ -31,7 +31,6 @@ const copy = {
     sources: "Проверяем места добычи…", rewards: "Проверяем добычу", simulating: "Сравниваем с надетым",
     normal: "Обычная", heroic: "Героическая", mythic: "Эпохальная", mythicPlus: "Мифик+", raidFinder: "Поиск рейда", world: "Мировое логово",
     dungeonDifficulty: "Сложность подземелий", raidDifficulty: "Сложность рейдов", keyLevel: "Уровень ключа",
-    endgameUnavailable: "Для этой сложности пока нет точных уровней добычи.",
     difficultyUnavailable: "не подтверждены варианты добычи этой сложности", rewardUnavailable: "не подтверждены точные уровни наград",
     sourceUnavailable: "не удалось проверить список добычи", worldUnavailable: "не подтверждены награды логова",
     groupDungeon: "Подземелье", groupRaid: "Рейд", all: "Все", filter: "Показать", requiresLevel: "Уровень", requiresGear: "Ур. предметов",
@@ -49,7 +48,6 @@ const copy = {
     sources: "Checking loot sources…", rewards: "Checking loot", simulating: "Comparing with equipped gear",
     normal: "Normal", heroic: "Heroic", mythic: "Mythic", mythicPlus: "Mythic+", raidFinder: "Raid Finder", world: "World lair",
     dungeonDifficulty: "Dungeon difficulty", raidDifficulty: "Raid difficulty", keyLevel: "Key level",
-    endgameUnavailable: "Exact loot levels are unavailable for this difficulty.",
     difficultyUnavailable: "loot variants for this difficulty are unverified", rewardUnavailable: "exact reward levels are unverified",
     sourceUnavailable: "the loot list could not be verified", worldUnavailable: "lair rewards are unverified",
     groupDungeon: "Dungeon", groupRaid: "Raid", all: "All", filter: "Show", requiresLevel: "Level", requiresGear: "Item level",
@@ -185,7 +183,6 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
         <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
       </div>
     </div>
-    {!completed && (settings.dungeonDifficulty !== "normal" || settings.raidDifficulty !== "raid-finder") ? <p className={tools.status}>{c.endgameUnavailable}</p> : null}
     {running ? <div role="status" className={tools.status}>{current?.cancelling ? c.cancelling : current?.reconnecting ? c.reconnecting : current?.initializing ? c.recovering : progressLabel}{progress && phase !== "sources" && !current?.reconnecting && !current?.initializing ? ` ${progress.completed} / ${progress.total}` : ""}</div> : null}
     {running && progress?.total ? <div className={tools.progress} aria-hidden="true"><i style={{ transform: `scaleX(${Math.min(1, progress.completed / progress.total)})` }} /></div> : null}
     {failure ? <p role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages[failure] ?? (failure === "farm_plan_unavailable" ? c.genericError : c.unavailable)}</p> : null}

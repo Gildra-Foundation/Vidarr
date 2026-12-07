@@ -13,7 +13,7 @@ assert.equal(result.character.level,81,'Character level changed; update real-wor
 const spire=result.activities.find(a=>a.id==='windrunner-spire:normal');
 assert.equal(spire.access,'level_condition_met');assert(spire.targets.length>0,'No compatible Windrunner targets');
 assert(result.activities.filter(a=>['venomous-abyss:raid-finder','tidebound-grotto:world'].includes(a.id)).every(a=>a.access==='level_locked'));
-assert(result.activities.filter(a=>a.access==='unlock_unverified').length===7);
+assert(result.activities.filter(a=>a.access==='unlock_unverified').length===8);
 const improvements=spire.targets.filter(t=>t.verification==='simulated');
 assert(improvements.length>0,'No source-proven statistically positive upgrade found');
 assert(result.engine.startsWith('SimulationCraft') && result.baselineDps>0);
@@ -26,7 +26,7 @@ for(const target of improvements) {
   assert(target.bonusIds.includes(13660),'Wrong seasonal reward branch');
   assert.deepEqual(target.modifiers,[{type:9,value:81}]);
   assert(target.deltaDps>0 && target.deltaPercent>target.marginPercent);
-  assert.equal(target.evidence.build,'12.1.5.70077');
+  assert.match(target.evidence.build,/^12[.]1[.][57][.]\d+$/);
   assert(target.evidence.sourceHash && target.evidence.treeIds.length);
 }
 assert.equal(spire.queueMinItemLevel,100);

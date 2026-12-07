@@ -87,8 +87,8 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       activities.push(activity);
       continue;
     }
-    if (rule.difficulty === "world" || rule.unsupportedReason) {
-      activity.unsupportedReason = rule.unsupportedReason ?? "world_rewards_unverified";
+    if (rule.unsupportedReason) {
+      activity.unsupportedReason = rule.unsupportedReason;
       activities.push(activity);
       continue;
     }

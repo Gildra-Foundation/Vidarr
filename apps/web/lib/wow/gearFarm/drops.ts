@@ -1,0 +1,58 @@
+import type { FarmSeason } from "./season";
+import type { FarmActivity } from "./types";
+
+// Midnight S2 end-of-run loot only. Vault, upgrades, crafted variants and
+// token exchanges are different acquisitions. Never interpolate their ranks.
+function dropTrack(activity: FarmActivity, sequence: number, rare: boolean) {
+  const { difficulty, difficultyId, mythicKeyLevel: key } = activity;
+  if (activity.group === "raid") {
+    const entry = ({
+      "raid-finder": [17, 4, 615], normal: [14, 3, 616], heroic: [15, 5, 617], mythic: [16, 6, 618],
+      world: [17, 4, 615],
+    } as Record<string, number[]>)[difficulty];
+    if (!entry || entry[0] !== difficultyId || sequence < 1 || sequence > 4 || !Number.isInteger(sequence)) return;
+    if (difficulty === "mythic" && sequence === 4) return { contextId: 6, bonusId: 13848, level: 344 };
+    return { contextId: entry[1], group: entry[2], rank: sequence + (rare ? 2 : 0) };
+  }
+  if (difficulty === "normal" && difficultyId === 1) return { contextId: 1, bonusId: 13661, level: 259 };
+  if (difficulty === "heroic" && difficultyId === 2) return { contextId: 2, bonusId: 13354, level: 276 };
+  if (difficulty === "mythic" && difficultyId === 23) return { contextId: 23, group: 616, rank: 1 };
+  if (difficulty !== "mythic-plus" || difficultyId !== 8 || !key || !Number.isInteger(key) || key < 2 || key > 99) return;
+  if (key < 6) return { contextId: 16, group: 616, rank: Math.max(2, key - 1) };
+  return { contextId: 16, group: 617, rank: Math.min(3, Math.floor(key / 2) - 2) };
+}
+
+export function seasonDrop(data: FarmSeason, activity: FarmActivity, encounterId: number, itemId: number, level: number) {
+  const instance = activity.journalInstanceId;
+  if (!instance || activity.access !== "level_condition_met" || level < 81 || level > 90) return;
+  const item = data.items.get(itemId);
+  const encounter = data.instances.get(instance)?.encounters.find(e => e.id === encounterId);
+  const source = item?.sources?.find(s => s.instanceId === instance && s.encounterId === encounterId);
+  if (!item || !encounter || !source || item.slotItemSequenceOffsets || ![2, 4].includes(item.itemClass)) return;
+  if (activity.group === "dungeon") {
+    const roster = activity.difficulty === "mythic-plus" ? -1 : -32;
+    if (!data.instances.get(roster)?.encounters.some(e => e.id === instance) ||
+        !item.sources?.some(s => s.instanceId === roster && s.encounterId === instance)) return;
+  } else if (instance !== (activity.difficulty === "world" ? 1317 : 1320)) return;
+  const extras = item.bonusLists ?? [];
+  if (extras.length > 8 || extras.some(id => !Number.isSafeInteger(id) || !data.bonuses[id] || data.bonuses[id].itemLevel)) return;
+  if (level < 90) {
+    if (activity.group !== "dungeon" || activity.difficulty !== "normal" || activity.difficultyId !== 1) return;
+    const curve = data.bonuses[13660]?.dropLevelCurve;
+    if (curve?.squishEra !== 2 || curve.curveId !== 109508 || curve.offset !== 6) return;
+    const point = data.curves[curve.curveId]?.points.find(p => p.playerLevel === level);
+    if (!point || !Number.isInteger(point.itemLevel)) return;
+    return { contextId: 17, bonusIds: [13660, ...extras], expectedLevel: point.itemLevel + curve.offset, item };
+  }
+  const drop = dropTrack(activity, encounter.itemSequenceLevel ?? 0, source.veryRare === true);
+  if (!drop) return;
+  const rank = drop.group ? data.tracks[drop.group]?.find(r => r.level === drop.rank && r.group === drop.group && r.seasonId === 37) : undefined;
+  const id = drop.bonusId ?? rank?.bonusId;
+  if (!id) return;
+  const bonus = data.bonuses[id];
+  if (!bonus || bonus.id !== id || bonus.itemLevel?.squishEra !== 2 || bonus.itemLevel.amount !== (drop.level ?? rank?.itemLevel)) return;
+  if (drop.group && (!rank || bonus.upgrade?.group !== drop.group || bonus.upgrade?.level !== drop.rank ||
+      bonus.upgrade.seasonId !== 37 || bonus.upgrade.itemLevel !== rank.itemLevel)) return;
+  return { contextId: drop.contextId, bonusIds: [id, ...(activity.group === "dungeon" && activity.difficulty === "heroic" ? [7244] : []), ...extras],
+    expectedLevel: bonus.itemLevel.amount, item };
+}

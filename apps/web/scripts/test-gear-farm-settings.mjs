@@ -66,7 +66,7 @@ assert.equal(farmRewardCapability({ ...normal, difficultyId: 14 }, 81).reason, "
 assert.equal(farmRewardCapability({ ...normal, journalInstanceId: 99999 }, 81).reason, "source_unavailable");
 for (const difficulty of ["heroic", "mythic"]) {
   const dungeons = requestedFarmRules({ dungeonDifficulty: difficulty }).filter(rule => rule.group === "dungeon");
-  assert(dungeons.every(rule => rule.difficulty === difficulty && rule.unsupportedReason === "difficulty_unverified" && rule.difficultyId === undefined));
+  assert(dungeons.every(rule => rule.difficulty === difficulty && !rule.unsupportedReason && rule.difficultyId === (difficulty === "heroic" ? 2 : 23)));
   assert(dungeons.every(rule => farmAccess(rule, 81, 500) === "level_locked"));
 }
 
