@@ -4,6 +4,7 @@ import { type CSSProperties, memo, useCallback, useId, useMemo, useState } from 
 import { Coins, Gem, Landmark, Mountain, Sparkles, Swords } from "lucide-react";
 import { MaterialPlaque, materialIconFrameStyle, materialStyles } from "@/components/wow/shared/materialAtlas";
 import { CHARACTERS_KIT } from "@/lib/wow/charactersKit";
+import { GearIcon } from "./GearIcon";
 import { itemQualityColors } from "@/lib/atlas/dataPalette";
 import type { AuditGearQuality, CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { AuctionGearRecommendationGroup } from "@/lib/wow/auctionGearRecommendations";
@@ -81,7 +82,7 @@ const SlotRow = memo(function SlotRow({ row, c, ru, withSources }: { row: Upgrad
   const tone = row.gap >= 8 ? "critical" : row.gap >= 1 ? "behind" : undefined;
   return <li className={styles.row} data-upgrade-slot={row.slotType} data-tone={tone}>
     <span className={`${materialStyles.iconFrame} ${styles.icon}`} style={materialIconFrameStyle(CHARACTERS_KIT, 44)}>
-      {item.iconUrl ? <img src={item.iconUrl} alt="" loading="lazy" decoding="async" width={44} height={44} /> : null}
+      <GearIcon item={item} />
     </span>
     <span className={styles.identity} style={qualityStyle(item.details.quality)}>
       <span className={styles.meta}>

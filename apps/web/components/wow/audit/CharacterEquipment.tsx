@@ -6,6 +6,7 @@ import { AlertTriangle, Box, ImageIcon } from "lucide-react";
 import { AtlasSection } from "@gildra/atlas-ui/AtlasSection";
 import { MaterialPlaque, materialIconFrameStyle, materialStyles } from "@/components/wow/shared/materialAtlas";
 import { CHARACTERS_KIT } from "@/lib/wow/charactersKit";
+import { GearIcon } from "./GearIcon";
 import { itemQualityColors } from "@/lib/atlas/dataPalette";
 import type { AuditGearItem, AuditGearQuality, CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { Lang } from "@/lib/i18n";
@@ -108,7 +109,7 @@ function GearRow({ item, copy, lang, pinned, hoverDisabled, onToggle }: { item: 
   return <WarcraftTooltip block pinned={pinned} hoverDisabled={hoverDisabled} onPinnedClose={onToggle} locale={lang} atlasScope content={<GearTooltip item={item} copy={copy} />}>
     <button type="button" className={styles.item} style={qualityStyle(item.details.quality)} data-state={item.state} aria-pressed={pinned} aria-label={`${item.slot}: ${item.name}, ${copy.itemLevel.toLowerCase()} ${item.itemLevel}${marks ? `. ${marks}` : ""}`} onClick={onToggle}>
       <span className={materialStyles.iconFrame} style={materialIconFrameStyle(CHARACTERS_KIT, 44)}>
-        {item.iconUrl ? <img src={item.iconUrl} alt="" loading="lazy" decoding="async" /> : null}
+        <GearIcon item={item} />
       </span>
       <span className={styles.itemCopy}>
         <small>{item.slot}</small>
@@ -131,7 +132,7 @@ function GearTooltip({ item, copy }: { item: AuditGearItem; copy: CharacterPageC
   const secondaries = details.secondaries.map((stat) => `${stat.value} ${stat.label}`.trim()).filter(Boolean);
   return <div className={styles.tip} style={qualityStyle(details.quality)}>
     <header>
-      <span className={materialStyles.iconFrame} style={materialIconFrameStyle(CHARACTERS_KIT, 44)}>{item.iconUrl ? <img src={item.iconUrl} alt="" /> : null}</span>
+      <span className={materialStyles.iconFrame} style={materialIconFrameStyle(CHARACTERS_KIT, 44)}><GearIcon item={item} /></span>
       <span><strong>{item.name}</strong><small>{[quality, details.category].filter(Boolean).join(" · ")}</small></span>
     </header>
     <p className={styles.tipLevel}>{copy.itemLevel} <b>{item.itemLevel}</b></p>
