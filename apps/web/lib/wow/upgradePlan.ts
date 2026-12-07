@@ -45,6 +45,7 @@ export type UpgradeSource = {
   /** Boss of a dungeon/raid reward. */
   encounter?: string;
   item: GearPlannerItemData;
+  currentItem?: GearPlannerItemData;
   deltaDps: number;
   deltaPercent: number;
   /** Lot price of an auction source. */
@@ -77,7 +78,7 @@ export function farmUpgradeSources(result: GearFarmResult | null | undefined): M
     const kind: UpgradeSourceKind = activity.difficulty === "world" ? "world" : activity.group === "raid" ? "raid" : "dungeon";
     for (const target of activity.targets) {
       const list = sources.get(target.slotType) ?? [];
-      list.push({ kind, place: activity.name, encounter: target.encounterName, item: target, deltaDps: Number(target.deltaDps), deltaPercent: Number(target.deltaPercent) });
+      list.push({ kind, place: activity.name, encounter: target.encounterName, currentItem: target.currentItem, item: target, deltaDps: Number(target.deltaDps), deltaPercent: Number(target.deltaPercent) });
       sources.set(target.slotType, list);
     }
   }
@@ -99,7 +100,7 @@ export function auctionUpgradeSources(groups: readonly AuctionGearRecommendation
     for (const item of [group.best, ...group.alternatives]) {
       if (!item.comparison) continue;
       const list = sources.get(item.slotType) ?? [];
-      list.push({ kind: "auction", place: "", item, deltaDps: item.comparison.deltaDps, deltaPercent: item.comparison.deltaPercent, priceCopper: item.lotCostCopper });
+      list.push({ kind: "auction", place: "", currentItem: item.currentItem, item, deltaDps: item.comparison.deltaDps, deltaPercent: item.comparison.deltaPercent, priceCopper: item.lotCostCopper });
       sources.set(item.slotType, list);
     }
   }

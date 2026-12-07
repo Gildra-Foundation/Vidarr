@@ -52,8 +52,8 @@ test("repeat-audit regression: changing parameters retires background discovery 
   await expect(auction.panel.locator("[data-auction-search-result]")).toBeVisible();
   await budget.fill("9000");
   await auction.panel.locator("[data-auction-advanced-settings] > summary").click();
-  await auction.panel.locator("summary").filter({ hasText: /Слоты экипировки|Equipment slots/ }).click();
-  await auction.panel.getByRole("radio", { name: /Максимум DPS|Maximum DPS/ }).click();
+  await expect(auction.panel.locator("[data-upgrade-overview]")).toBeVisible();
+  await auction.panel.getByRole("radio", { name: /Макс. DPS|Max DPS/ }).click();
   await auction.search();
   expect(auction.requests.filter(body => body.action === "search")).toHaveLength(2);
   expect(auction.requests.filter(body => body.action === "search").at(-1)).toMatchObject({ action: "search", budgetGold: "9000", objective: "dps" });
@@ -406,12 +406,12 @@ test("value: one efficient choice per slot, two alternatives on demand and compl
   expect(auction.requests.map(body => body.action)).toEqual(['search', 'assemble']);
 });
 
-test("value: slot controls start collapsed and remain usable on a narrow screen", async ({ auction, page }) => {
+test("value: slot controls start open and remain usable on a narrow screen", async ({ auction, page }) => {
   await page.setViewportSize({ width: 320, height: 1000 });
   await auction.open();
   const slot = auction.panel.locator('[name="selectedSlots"]').first();
-  await expect(slot).toBeHidden();
-  await auction.panel.locator('summary').filter({ hasText: /Слоты экипировки|Equipment slots/ }).click();
+  await expect(slot).toBeVisible();
+  await expect(auction.panel.locator("[data-upgrade-overview]")).toBeVisible();
   await expect(slot).toBeVisible(); await slot.uncheck();
   auction.valueChoices = true; await auction.search();
   await expect(auction.panel.locator('[data-auction-option]')).toHaveCount(1);
@@ -479,9 +479,9 @@ test("audit fixes: hundreds of excluded duplicates stay folded and restore toget
 
 test("audit fixes: value is default objective and maximum DPS is an explicit search choice", async ({ auction }) => {
   await auction.open();
-  await auction.panel.locator('summary').filter({ hasText: /Слоты экипировки|Equipment slots/ }).click();
-  const objective = auction.panel.locator('select[name="objective"]'); await expect(objective).toHaveValue('value');
-  await objective.selectOption('dps'); await auction.search();
+  await expect(auction.panel.locator("[data-upgrade-overview]")).toBeVisible();
+  const objective = auction.panel.locator('input[name="objective"]'); await expect(objective).toHaveValue('value');
+  await auction.panel.locator("[data-auction-objective]").getByRole("radio").last().click(); await auction.search();
   expect(auction.requests[0].objective).toBe('dps');
 });
 
@@ -492,8 +492,8 @@ for (const handle of ["job", "nonce"] as const) test(`postfix fixes: pending ${h
   await auction.open();
   await auction.panel.locator('[name="budgetGold"]').fill(auction.t('333,33', '333.33'));
   await auction.panel.locator('form select').first().selectOption('aoe');
-  await auction.panel.locator('summary').filter({ hasText: /Слоты экипировки|Equipment slots/ }).click();
-  await auction.panel.locator('[name="objective"]').selectOption('dps');
+  await expect(auction.panel.locator("[data-upgrade-overview]")).toBeVisible();
+  await auction.panel.locator("[data-auction-objective]").getByRole("radio").last().click();
   await auction.panel.getByRole('button', { name: /Снять выбор|Clear selection/, exact: true }).click();
   await auction.panel.locator('[name="selectedSlots"][value="WRIST"]').check();
   auction.pendingInitial = true; auction.holdPost = handle === 'nonce'; await auction.find.click();
@@ -502,7 +502,7 @@ for (const handle of ["job", "nonce"] as const) test(`postfix fixes: pending ${h
   await page.reload({ waitUntil: 'networkidle' });
   await expect(auction.panel.locator('[name="budgetGold"]')).toHaveValue('333.33');
   await expect(auction.panel.locator('form select').first()).toHaveValue('aoe');
-  await auction.panel.locator('summary').filter({ hasText: /Слоты экипировки|Equipment slots/ }).click();
+  await expect(auction.panel.locator("[data-upgrade-overview]")).toBeVisible();
   await expect(auction.panel.locator('[name="objective"]')).toHaveValue('dps');
   await expect(auction.panel.locator('[name="selectedSlots"]:checked')).toHaveCount(1);
   await expect(auction.panel.locator('[name="selectedSlots"][value="WRIST"]')).toBeChecked();
@@ -566,8 +566,8 @@ test("postfix fixes: new search intent survives reload while a prior job is stil
   await page.evaluate(locale => sessionStorage.setItem('gildra:auction-active:v1', JSON.stringify({ characterSlug:'eu--synthetic-reliability--synthetic', locale, id:'prior-held-job' })), auction.language);
   await auction.panel.locator('[name="budgetGold"]').fill('333.33');
   await auction.panel.locator('form select').first().selectOption('aoe');
-  await auction.panel.locator('summary').filter({ hasText: /Слоты экипировки|Equipment slots/ }).click();
-  await auction.panel.locator('[name="objective"]').selectOption('dps');
+  await expect(auction.panel.locator("[data-upgrade-overview]")).toBeVisible();
+  await auction.panel.locator("[data-auction-objective]").getByRole("radio").last().click();
   auction.holdPriorDelete = true; await auction.find.click();
   await expect.poll(() => auction.deletes).toContain('prior-held-job'); expect(auction.requests).toHaveLength(0);
   const storedIntent = await page.evaluate(() => Object.entries(sessionStorage).filter(([key]) => key.startsWith('gildra:auction:v1:')).map(([, json]) => JSON.parse(json).formIntent)[0]);
@@ -614,7 +614,7 @@ for (const change of ["select all", "equivalent budget"] as const) test(`regress
   await auction.open(); await auction.search(); const card = auction.panel.locator('[data-auction-option]'); await card.locator('summary').click(); await card.getByRole('checkbox').click();
   await auction.build.click(); await expect(auction.result).toBeVisible();
   const before = await page.evaluate(() => Object.fromEntries(Object.entries(sessionStorage)));
-  if (change === "select all") { await auction.panel.locator('summary').filter({hasText:/Слоты экипировки|Equipment slots/}).click(); await auction.panel.getByRole('button',{name:/Выбрать все|Select all/,exact:true}).click(); }
+  if (change === "select all") { await expect(auction.panel.locator("[data-upgrade-overview]")).toBeVisible(); await auction.panel.getByRole('button',{name:/Выбрать все|Select all/,exact:true}).click(); }
   else await auction.panel.locator('[name="budgetGold"]').fill(auction.t('10 000','10,000'));
   await expect(auction.result).toBeVisible(); await expectExcludedRecommendations(auction);
   expect(await page.evaluate(() => Object.fromEntries(Object.entries(sessionStorage)))).toEqual(before); expect(auction.requests).toHaveLength(2);
@@ -932,7 +932,7 @@ test("four-fix regression: cold-tab conflict offers explicit recovery with the o
   await open.click(); await expect(auction.panel.locator("[data-auction-search-result]")).toBeVisible();
   await expect(auction.panel.locator('[name="budgetGold"]')).toHaveValue("333.33");
   await auction.panel.locator("[data-auction-advanced-settings] > summary").click();
-  await auction.panel.locator("summary").filter({ hasText: /Слоты экипировки|Equipment slots/ }).click();
+  await expect(auction.panel.locator("[data-upgrade-overview]")).toBeVisible();
   await expect(auction.panel.locator('[name="objective"]')).toHaveValue("dps");
   await expect(auction.panel.getByRole("combobox", { name: /Бой|Encounter/ })).toHaveValue("aoe");
   await expect(auction.panel.locator('[name="selectedSlots"]:checked')).toHaveCount(1);

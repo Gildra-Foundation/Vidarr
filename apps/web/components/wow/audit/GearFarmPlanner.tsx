@@ -12,8 +12,10 @@ import { defaultFarmPreferences, farmPreferencesKey, readFarmPreferences, subscr
 import { GearFarmClient, type FarmClientState } from "@/lib/wow/gearFarm/client";
 import { farmJobActive, farmScopeKey, parseFarmScope } from "@/lib/wow/gearFarm/recovery";
 import { farmCoverageMessage } from "@/lib/wow/gearFarm/coverage";
+import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
+import { UpgradeOverview } from "./UpgradeOverview";
 import { isConfirmedFarmUpgrade } from "@/lib/wow/gearFarm/recommendations";
-import { rankedFarmActivities } from "@/lib/wow/upgradePlan";
+import { rankedFarmActivities, upgradeSlotOrder } from "@/lib/wow/upgradePlan";
 import { upgradeSlotName } from "./characterUpgradesCopy";
 import { GearPlannerItem } from "./GearPlannerItem";
 import styles from "./gearFarmPlanner.module.css";
@@ -79,10 +81,10 @@ function Target({ target, activityName, c, ru }: { target: FarmTarget; activityN
   };
   return <li className={styles.target} data-farm-verification={target.verification}>
     <div className={styles.targetHeading}>
-      <div className={styles.reward}><GearPlannerItem item={item} locale={ru ? "ru" : "en"} verified /><span className={styles.rewardMeta}>{upgradeSlotName(target.slotType, ru)} · {target.encounterName}</span></div>
+      <div className={styles.reward}><GearPlannerItem item={item} locale={ru ? "ru" : "en"} verified compact /><span className={styles.rewardMeta}>{upgradeSlotName(target.slotType, ru)} · {target.encounterName}</span></div>
       <div className={styles.gain}><strong>+{number(target.deltaPercent)}%</strong><span>+{number(target.deltaDps)} DPS</span></div>
     </div>
-    <div className={styles.replacement}><span>{c.replaces}</span>{target.currentItem ? <GearPlannerItem item={target.currentItem} locale={ru ? "ru" : "en"} /> : <span>{c.current}: {number(target.currentItemLevel)}</span>}</div>
+    <div className={styles.replacement}><span>{c.replaces}</span>{target.currentItem ? <GearPlannerItem item={target.currentItem} locale={ru ? "ru" : "en"} compact /> : <span>{c.current}: {number(target.currentItemLevel)}</span>}</div>
   </li>;
 }
 function Activity({ activity, c, ru }: { activity: FarmActivity; c: Copy; ru: boolean }) {
@@ -121,25 +123,30 @@ function Results({ result, c, ru }: { result: GearFarmResult; c: Copy; ru: boole
   if (!recommendations.length) return <p className={tools.status} role="status" data-farm-unsupported={unavailableMessage ? true : undefined}>{statusMessage ?? c.empty}</p>;
   return <>
     {statusMessage ? <p className={tools.status} role="status" data-farm-unsupported={unavailableMessage ? true : undefined}>{statusMessage}</p> : null}
+    <details className={styles.moreTargets} data-farm-locations>
+    <summary>{ru ? "Где добыть вещи" : "Where to get the gear"}</summary>
     {groups.size > 1 ? <div className={styles.filters} role="group" aria-label={c.filter}>
       {(["all", "dungeon", "raid"] as const).map(id => <button key={id} type="button" className={styles.filter} aria-pressed={(groups.has(group as "dungeon" | "raid") ? group : "all") === id} onClick={() => setGroup(id)}>
         {id === "all" ? c.all : id === "raid" ? c.groupRaid : c.groupDungeon}
       </button>)}
     </div> : null}
     <ul className={styles.activities}>{shown.map(activity => <Activity key={activity.id} activity={activity} c={c} ru={ru} />)}</ul>
+    </details>
   </>;
 }
 function ResultsSkeleton() {
   return <div className={styles.skeleton} aria-hidden="true">{[0, 1, 2].map(index => <span key={index}><i /><b /><b /></span>)}</div>;
 }
 
-export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/ru", onResult }: { characterSlug: string; snapshotKey: string; localePrefix?: "" | "/ru"; onResult?: (result: GearFarmResult | null) => void }) {
+export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/ru", snapshot }: { characterSlug: string; snapshotKey: string; localePrefix?: "" | "/ru"; snapshot?: CharacterAuditSnapshot }) {
   const ru = localePrefix === "/ru", c = copy[ru ? "ru" : "en"], titleId = useId();
   const preferenceKey = farmPreferencesKey(characterSlug, snapshotKey);
   const readPreferences = useCallback(() => readFarmPreferences(preferenceKey), [preferenceKey]);
   const rawPreferences = useSyncExternalStore(subscribeFarmPreferences, readPreferences, () => defaultFarmPreferences);
   const preferencesHydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
   const settings = useMemo(() => JSON.parse(rawPreferences) as GearFarmSettings, [rawPreferences]);
+  const [cleared, setCleared] = useState(false);
+  const selected = cleared ? [] : settings.selectedSlots ?? upgradeSlotOrder;
   const farmScope = useMemo(() => parseFarmScope({ characterSlug, profileKey: snapshotKey, locale: ru ? "ru" : "en", ...settings }), [characterSlug, snapshotKey, ru, settings]);
   const changeSettings = (next: GearFarmSettings) => writeFarmPreferences(preferenceKey, next);
   const scope = farmScopeKey(farmScope);
@@ -154,9 +161,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   }, [farmScope, scope, preferencesHydrated]);
   const running = Boolean(!current || current.initializing || current.starting || current.cancelling || farmJobActive(current.job) && !current.error);
   const canCancel = Boolean(current?.starting || current?.cancelling || current?.pendingRequest || farmJobActive(current?.job));
-  const completed = current?.job?.status === "completed" ? current.job.result : null;
-  // The slot overview shares only results scoped to the visible character/profile/settings.
-  useEffect(() => { onResult?.(completed ?? null); }, [completed, onResult]);
+  const completed = !cleared && current?.job?.status === "completed" ? current.job.result : null;
   const failure = current?.error || (current?.job?.status === "failed" ? current.job.error : null);
   const messages: Record<string, string> = { session_expired: c.session, plan_already_running: c.running, plan_rate_limited: c.rateLimit,
     plan_not_found: c.expired, plan_request_expired: c.expired, plan_timed_out: c.expired,
@@ -167,7 +172,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     <div className={tools.fields}>
       <div className={tools.field}><label htmlFor={`${titleId}-dungeon`}>{c.dungeonDifficulty}</label><AtlasValyroSelect native id={`${titleId}-dungeon`} value={settings.dungeonDifficulty}
         options={farmDungeonDifficulties.map(value => ({ value, label: difficultyLabel(value, c) }))}
-        onValueChange={value => changeSettings({ dungeonDifficulty: value as GearFarmSettings["dungeonDifficulty"], raidDifficulty: settings.raidDifficulty,
+        onValueChange={value => changeSettings({ selectedSlots: settings.selectedSlots, dungeonDifficulty: value as GearFarmSettings["dungeonDifficulty"], raidDifficulty: settings.raidDifficulty,
           ...(value === "mythic-plus" ? { mythicKeyLevel: farmMythicKeyBounds.min } : {}) })} /></div>
       <div className={tools.field}><label htmlFor={`${titleId}-raid`}>{c.raidDifficulty}</label><AtlasValyroSelect native id={`${titleId}-raid`} value={settings.raidDifficulty}
         options={farmRaidDifficulties.map(value => ({ value, label: difficultyLabel(value, c) }))}
@@ -177,7 +182,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
         onValueChange={value => changeSettings({ ...settings, mythicKeyLevel: Number(value) })} /></div> : null}
       <div className={tools.actions}>
         {canCancel ? <button type="button" className={tools.quiet} disabled={current?.cancelling} onClick={() => void active.current?.cancel()}>{current?.cancelling ? c.cancelling : c.cancel}</button> : null}
-        <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
+        <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
       </div>
     </div>
     {!completed && (settings.dungeonDifficulty !== "normal" || settings.raidDifficulty !== "raid-finder") ? <p className={tools.status}>{c.endgameUnavailable}</p> : null}
@@ -186,6 +191,11 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     {failure ? <p role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages[failure] ?? (failure === "farm_plan_unavailable" ? c.genericError : c.unavailable)}</p> : null}
     {current?.job?.status === "cancelled" ? <p role="status" className={tools.status}>{c.cancelled}</p> : null}
     {running ? <ResultsSkeleton /> : null}
+    <UpgradeOverview snapshot={snapshot} selected={selected} disabled={canCancel} ru={ru} farm={completed}
+      onChange={next => {
+        setCleared(!next.length);
+        if (next.length) changeSettings({ ...settings, selectedSlots: next });
+      }} />
     {completed ? <Results result={completed} c={c} ru={ru} /> : null}
   </section>;
 }
