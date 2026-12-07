@@ -17,6 +17,11 @@ import { auctionGearSlots } from './auctionGearSelection';
 import { assertFreshMarket } from './auctionMarket';
 import { validatedAuctionEnhancementMetadata } from './auctionItemVariant';
 
+// Runeforging occupies the permanent enchant slot. These IDs come from
+// SimC spell_item_enchantment.inc, including the legacy Razorice/Crusader IDs.
+// Keep the installed rune on that physical weapon, without freezing its gems.
+const runeforges = new Set([3368, 3370, 3847, 5869, 5870, 6241, 6242, 6243, 6244, 6245]);
+
 // In each group, every scroll installs the same integer stat at player level 90.
 // Each hand retains its physical weapon. Catalog eligibility and both hands’
 // demand are checked before a more expensive scroll is removed.
@@ -221,9 +226,19 @@ export async function evaluateAuctionEnhancementStage(input: {
       if(unsupported)break;
       const permanent=rows(item.enchantments).filter(e=>Number(obj(obj(e).enchantment_slot).id ?? 0)===0);
       if(permanent.length>1){reasons.add('installed_enhancement_unknown');unsupported=true;break;}
+      const installedId = Number(obj(permanent[0]).enchantment_id);
+      // Runeforging is a class skill. Preserve an observed rune in place, even
+      // for a legacy ID with no market scroll. Never transfer it to a purchase.
+      const keepRune = (input.specId === 250 || input.specId === 251 || input.specId === 252) &&
+        (slotType === 'MAIN_HAND' || slotType === 'OFF_HAND') && runeforges.has(installedId);
       let enchant: Enhancement|undefined;
-      if(permanent.length){const found=lookupInstalled('enchant',Number(obj(permanent[0]).enchantment_id));
-        if(!found.verified){reasons.add(found.reason);unsupported=true;break;} enchant=normalized(found.enhancement);}
+      if (keepRune) {
+        enchant = {kind:'enchant', key:'retained:rune:'+installedId, simulationId:installedId, consumableItemId:0};
+      } else if (permanent.length) {
+        const found = lookupInstalled('enchant', installedId);
+        if (!found.verified) { reasons.add(found.reason); unsupported=true; break; }
+        enchant = normalized(found.enhancement);
+      }
       const slot:EnhancementSlot={slotType,variantKey:`owned:${hash(item)}`,metadataKey:input.profileFingerprint,owned:true,
         sockets:gems.map((_,index)=>({key:String(index),type:'retained'})),installed:{gems,...(enchant?{enchant}:{})}};
       let resolution: EnhancementResolution = {verified:true,enchantApplicable:Boolean(enchant),enchantChoices:[],
@@ -275,7 +290,7 @@ export async function evaluateAuctionEnhancementStage(input: {
           slot.allowOwnedChanges = true;
           slot.sockets = gems.map((_,index)=>({key:String(index),type:String(socketColors[index])}));
           resolution = {...resolved,enchantApplicable:resolved.enchantApplicable || Boolean(enchant),
-            enchantChoices:resolved.enchantChoices.filter(e =>
+            enchantChoices:keepRune ? [] : resolved.enchantChoices.filter(e =>
               !(freeCradle && isWorldsoulCradle(e.simulationId)) &&
               !(bareGloves && neutralProfessionGloveEnchant(e.simulationId, input.engine)) &&
               !(bareShoulder && neutralShoulderIllusion(e.simulationId, input.engine)) &&
@@ -346,10 +361,13 @@ export async function evaluateAuctionEnhancementStage(input: {
       prices:{prices,sourceUpdatedAt:input.state.quotes.sourceUpdatedAt},itemsCopper:auctionPlanCost(finalist.options),
       budgetCopper:input.budgetCopper,simulationIdentity:identity,objective:input.objective,baselineDps:input.baseline.dps,baseline:input.baseline,
       signal:input.signal,shouldYield:input.shouldYield,checkpoint:previous,simulationCache:previous?.cache ?? input.priorSimulations,onCacheHit:input.onCacheHit,
-      exhaustive:input.exhaustive, valuePrecision: input.exhaustive && input.includePrecisionContenders && input.baseline.iterations === 100,
+      preview:input.preview, exhaustive:input.exhaustive, valuePrecision: input.exhaustive && input.includePrecisionContenders && input.baseline.iterations === 100,
       simulationConcurrency:input.simulationConcurrency,
       simulationBatchSize:batchSize, simulationOwnedBatch:input.simulationOwnedBatch,
       remainingScreenComparisons:input.remainingScreenComparisons, onPricedScreenWitness:input.onPricedScreenWitness,
+      // Spend the remaining preview time on distinct seeds within the existing
+      // twelve-call cap. The runner still checks its deadline before each call.
+      ...(input.preview && !input.exhaustive ? {limits:{simulations:12}} : {}),
       ...(input.exhaustive && input.simulationConcurrency===2 ? {limits:{simulations:2 * Math.max(1, batchSize)}} : {}),
       preciseReceiptKey: input.preciseReceiptKey,
       pruneWeaponGemPrices: scrollWeapons.size === 2 && !removed.has("MAIN_HAND") && !removed.has("OFF_HAND"),

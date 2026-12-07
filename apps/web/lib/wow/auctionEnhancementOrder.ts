@@ -60,3 +60,20 @@ export function enhancementOrder(axes: readonly Choice[][], slots: readonly Enha
   });
   return changed ? order.reverse() : undefined;
 }
+
+// Only the bounded preview uses this subset. The complete pass always
+// starts from the original catalog, including every proc and price ladder.
+export function enhancementShortlist<T extends Choice>(axes: T[][], slots: readonly EnhancementSlot[],
+  estimate: ((net: number[]) => number | undefined) | undefined,
+  cost: (id: number, count: number) => number | null, remaining: number) {
+  const peak = estimate && enhancementOrder(axes, slots, estimate, cost, remaining, false);
+  const value = estimate && enhancementOrder(axes, slots, estimate, cost, remaining, true);
+  return axes.map((axis, digit) => {
+    // Axes already contain affordable purchases in ascending price order.
+    const keep = new Set([0, 1, ...(peak?.[digit] ?? [0, 1, 2]).slice(0, 3),
+      ...(value?.[digit] ?? [0, 1, 2]).slice(0, 3)]);
+    const special = axis.findIndex(c => c.enhancement && !c.retained &&
+      !ratings(c.enhancement, slots[c.slot].slotType));
+    return axis.filter((c, i) => !c.enhancement || c.retained || i === special || keep.has(i));
+  });
+}

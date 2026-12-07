@@ -23,8 +23,10 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
   const [selection, setSelection] = useState<{ searchId: string; key: string } | null>(null);
   const selected = (selection?.searchId === assembly.searchId && candidates.find(result => result.key === selection.key)) || recommended;
   const summary = useRef<HTMLHeadingElement>(null);
-  if (!selected) return null;
-  const label = (result: Result) => result.kind === "items" ? t("Только вещи", "Equipment only") : result.fullyEnhanced
+  if (!selected) return assembly.marketFinalized ? <p role="status" className={tools.status}>{t(
+    "Рынок проверен. Среди доступных вариантов нет подтверждённого прироста DPS. Оставьте текущий комплект.",
+    "Market scanned. No verified DPS gain among available options. Keep your current loadout.")}</p> : null;
+  const label = (result: Result) => result.kind === "items" || result.enhancement?.configuration.consumables.length === 0 ? t("Только вещи", "Equipment only") : result.fullyEnhanced
     ? t("С камнями и чарами", "With gems and enchants") : t("Неполный комплект улучшений", "Partial enhancements");
   const alternatives = candidates.filter(candidate => candidate.key !== selected.key && candidate.key !== comparison?.value.key && candidate.key !== comparison?.dps.key);
   const choose = (candidate: Result) => {
@@ -90,13 +92,15 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
         </div>;
       })}
     </div> : null}
-    {!complete && !exhaustiveEnhancements ? <p className={styles.note}>{selected.significant
+    {!assembly.marketFinalized && !complete && !exhaustiveEnhancements ? <p className={styles.note}>{selected.significant
       ? t("Рекомендация по проверенным вариантам. Можно продолжить поиск.", "Recommended from the options checked. You can keep searching.")
       : t("Проверена часть вариантов. Можно продолжить поиск.", "Only some options have been checked. You can keep searching.")}</p> : null}
     {complete && limitedEnhancements && selected.kind === "enhanced" ? <p className={styles.note}>{t("Камни и чары выбраны из проверенных сочетаний.", "Gems and enchants were selected from the combinations checked.")}</p> : null}
     {assembly.dataComplete === false ? <p className={styles.note}>{t("Часть предметов не удалось оценить.", "Some items could not be evaluated.")}</p> : null}
     {stage?.traversal === "preview" ? <p className={styles.note}>{t("Камни и чары уже проверены для промежуточного комплекта. Поиск по аукциону продолжается.", "Gems and enchants have been tested for a provisional loadout. The auction search continues.")}</p> : null}
-    {exhaustiveEnhancements ? <p className={styles.note} data-auction-enhancement-status={stage.status}>
+    {assembly.marketFinalized ? <p className={styles.note}>{t(
+      "Рынок проверен. Показаны лучшие из проверенных комплектов. Не все сочетания перебраны.",
+      "Market scanned. These are the best tested loadouts. Not every combination was simulated.")}</p> : exhaustiveEnhancements ? <p className={styles.note} data-auction-enhancement-status={stage.status}>
       {!stage.complete ? t("Перебираем комплекты с камнями и чарами. Показан промежуточный результат.", "Checking loadouts with gems and enchants. This result is provisional.")
         : stage.status === "unavailable" ? t("Не хватает данных для сравнения комплектов с камнями и чарами.", "There is insufficient data to compare loadouts with gems and enchants.")
         : stage.status === "no_affordable_configuration" ? t("В пределах бюджета не найдено доступного комплекта с подтверждённой ценой.", "No available loadout with a verified price fits the budget.")
@@ -114,7 +118,7 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
       ? t("Для этого варианта достаточно купить вещи.", "This loadout only requires buying the equipment.") : equipmentOnly
       ? t("Подбор только вещей. Камни и чары не включены.", "Equipment selection only. Gems and enchants are not included.")
       : t("Стоимость указана только за вещи. Камни и чары не подобраны.", "The price covers equipment only. Gems and enchants have not been selected.")}</p>
-      : !selected.fullyEnhanced ? <p className={styles.note}>{t("Не все доступные камни и чары установлены в этом варианте.", "This option does not fill every available gem and enchant slot.")}</p> : null}
+      : !selected.fullyEnhanced && !assembly.marketFinalized ? <p className={styles.note}>{t("Не все доступные камни и чары установлены в этом варианте.", "This option does not fill every available gem and enchant slot.")}</p> : null}
     {selected.kind === "enhanced" && selected.totalCopper === null ? <p className={styles.staleResult}>{t("Полная цена или наличие камней и чар не подтверждены. Проверьте наличие и цены перед покупкой.", "The full price or availability of gems and enchants is unverified. Check availability and prices before buying.")}</p> : null}
     {!selected.significant ? <p role="status" className={tools.status}>{selected.comparison.deltaDps <= 0
       ? t("Этот вариант не улучшает текущую экипировку. Покупка не рекомендована.", "This option does not improve your current gear. Buying is not recommended.")

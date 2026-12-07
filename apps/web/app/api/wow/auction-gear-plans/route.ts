@@ -265,10 +265,10 @@ async function postPlan(request: Request) {
         try {
           await verifyAuctionGearSearch(entry, user.token, signal);
           return action === "resume" ? await continueAuctionGearSearch(entry, signal, progress, user.token, hooks.publishResult, execution.runMode === "full")
-            : await assembleAuctionGearSearch(entry, selection, signal, progress, user.token, hooks.publishResult, execution.runMode === "full");
+            : await assembleAuctionGearSearch(entry, selection, signal, progress, user.token, hooks.publishResult, execution.runMode === "full", true);
         } finally { entry.busy = false; }
       };
-      const job = enqueueAuctionGearJob(user.id, execution.runMode ? fullAuctionGearTask(task, user.id, user.token, action === "assemble" ? selection as Parameters<typeof fullAuctionGearTask>[3] : undefined) : task,
+      const job = enqueueAuctionGearJob(user.id, execution.runMode ? fullAuctionGearTask(task, user.id, user.token, action === "assemble" ? selection as Parameters<typeof fullAuctionGearTask>[3] : undefined, true) : task,
         { continuation: true, searchId: entry.id, scope: { characterSlug: entry.context.input.characterSlug, locale: entry.context.input.locale },
         onSettled: release, beforeAcceptance, work: action === "assemble" ? { ...execution, action, searchId: entry.id, selection: selection as { excludedOptionIds: string[]; excludedVariantKeys?: string[] } | string[] | undefined }
           : { ...execution, action, searchId: entry.id }, ...(clientRequestId ? { clientRequestId, requestFingerprint } : {}) });
@@ -326,7 +326,7 @@ async function postPlan(request: Request) {
     if (Date.now() > acceptBefore) throw new Error("plan_request_expired");
     const task: AuctionGearTask = (signal, progress, hooks) => startAuctionGearSearch(input,
       user.id, user.token, signal, progress, hooks.searchCreated, hooks.publishResult, execution.runMode === "full");
-    const job = enqueueAuctionGearJob(user.id, execution.runMode ? fullAuctionGearTask(task, user.id, user.token) : task, { scope: { characterSlug, locale: locale as "ru" | "en" },
+    const job = enqueueAuctionGearJob(user.id, execution.runMode ? fullAuctionGearTask(task, user.id, user.token, undefined, true) : task, { scope: { characterSlug, locale: locale as "ru" | "en" },
       work: { ...execution, action: "search", input }, ...(clientRequestId ? { clientRequestId, requestFingerprint } : {}) });
     resumeOwnedAuctionGearWork(user.id, job.id, user.token);
     return reply(job, 202);

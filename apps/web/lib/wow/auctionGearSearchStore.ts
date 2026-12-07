@@ -24,6 +24,7 @@ export type AuctionGearSearchEntry = {
   /** Refresh raw market exactly once; later bootstrap turns keep their cursor. */
   metadataMarketRefreshRequired?: boolean;
   enhancementState?: AuctionEnhancementStageState;
+  enhancementLeaders?: import("./auctionEnhancementLeaders").AuctionEnhancementLeaders;
   enhancementPreview?: { leader: string; calibration?: GearPlanSimulation | null; stage: AuctionEnhancementStageState; retryAt: number;
     result?: AuctionEnhancementStageResult; validUntil?: number };
   exhaustiveEnhancementState?: AuctionGearExhaustiveEnhancementState;
@@ -59,7 +60,7 @@ const entries = state.__gildraAuctionGearSearches ??= new Map<string, AuctionGea
 const index = state.__gildraAuctionSearchIndex ??= new Map<string, SearchIndex>();
 const pendingRemovals = state.__gildraAuctionPendingSearchRemovals ??= new Set<string>();
 const reservations = state.__gildraAuctionGearReservations ??= new WeakMap<AuctionGearSearchEntry, number>();
-type StoredEntry = Omit<AuctionGearSearchEntry, "context"> & { context: ReturnType<typeof snapshotAuctionGearContext> };
+type StoredEntry = Omit<AuctionGearSearchEntry, "context"> & { runeProtection?: true; context: ReturnType<typeof snapshotAuctionGearContext> };
 const metadata = (entry: SearchMetadata): SearchMetadata => ({ owner: entry.owner, createdAt: entry.createdAt, touchedAt: entry.touchedAt, recency: entry.recency });
 const indexed = (entry: AuctionGearSearchEntry): SearchIndex => ({ ...metadata(entry), id: entry.id, expiresAt: entry.expiresAt });
 function nextRecency() {
@@ -98,7 +99,10 @@ function load(id: string) {
     // different observable ID or bonus. Its aliases and winners must replay together.
     const hadStatOnlyResults = [data.assemblyCheckpoint?.simulationCache, data.searchCheckpoint?.simulationCache,
       data.retainedSimulationCache].some(cache => cache && Object.keys(cache).some(key => key.startsWith("applied-v1:")));
-    const reset = hadStatOnlyResults || context.discovery !== data.context.discovery || (data.context.discovery?.socketMetadataRevision !== 3 && context.discovery?.socketMetadataRevision === 3) ||
+    // Older enhanced checkpoints may include paid overwrites of a DK rune.
+    const staleRunes = !data.runeProtection && [250, 251, 252].includes(context.specId) &&
+      context.input.enhancementMode === "enhanced";
+    const reset = staleRunes || hadStatOnlyResults || context.discovery !== data.context.discovery || (data.context.discovery?.socketMetadataRevision !== 3 && context.discovery?.socketMetadataRevision === 3) ||
       (data.context.discovery?.equippedReferenceRevision !== 1 && context.discovery?.equippedReferenceRevision === 1);
     // Preserve the user's selection, including formerly available lots. Rebuild
     // all results and cursors together when the underlying variant proof changed.
@@ -115,12 +119,13 @@ function load(id: string) {
 }
 function storedEntry(entry: AuctionGearSearchEntry): StoredEntry {
   return {
-    id: entry.id, owner: entry.owner, context: snapshotAuctionGearContext(entry.context),
+    id: entry.id, owner: entry.owner, runeProtection: true, context: snapshotAuctionGearContext(entry.context),
     createdAt: entry.createdAt, touchedAt: entry.touchedAt, expiresAt: entry.expiresAt, busy: false, recency: entry.recency,
     nextSearchPhase: entry.nextSearchPhase, nextAssemblyPhase: entry.nextAssemblyPhase,
     metadataRebuildRequired: entry.metadataRebuildRequired,
     metadataMarketRefreshRequired: entry.metadataMarketRefreshRequired,
     enhancementState: entry.enhancementState, enhancementPreview: entry.enhancementPreview,
+    enhancementLeaders: entry.enhancementLeaders,
     exhaustiveEnhancementState: entry.exhaustiveEnhancementState,
     knownOptionIds: entry.knownOptionIds, searchCheckpoint: entry.searchCheckpoint,
     assemblyCheckpoint: entry.assemblyCheckpoint, allowedKey: entry.allowedKey,

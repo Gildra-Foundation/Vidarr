@@ -34,8 +34,24 @@ async function catalogDetail(id: string, locale: "en_US" | "ru_RU", signal: Abor
   if (hit !== undefined) return hit;
   const entity = await getCatalogEntity(id, locale, "", true, signal);
   signal?.throwIfAborted();
-  if (auctionCache) rememberFact(auctionEntities, key, entity, 512);
+  // Bound both the number and size of reusable public details. Large
+  // payloads still reach the caller, but cannot evict a whole realm.
+  if (auctionCache && JSON.stringify(entity).length <= 16_384) rememberFact(auctionEntities, key, entity, 8192);
   return entity;
+}
+
+// At most one speculative group per process. No discovery cursor is
+// touched here. A failed prefetch falls back to the ordinary verified read.
+let warming = false;
+export function prefetchAuctionDetails(records: readonly CatalogRecord[], locale: "en_US" | "ru_RU", signal: AbortSignal) {
+  if (warming || signal.aborted || !records.length) return;
+  const controller = new AbortController();
+  const stop = AbortSignal.any([signal, controller.signal]);
+  const pending = records.slice(0, 512);
+  warming = true;
+  void gearEntityDetails(pending, locale, false, stop, true)
+    .catch(() => undefined).finally(() => { warming = false; });
+  return () => controller.abort();
 }
 
 export function currentGearSeason() {
@@ -52,21 +68,24 @@ export function currentGearSeason() {
 
 export async function gearEntityDetails(records: CatalogRecord[], locale: "en_US" | "ru_RU", includeSources = true, signal?: AbortSignal, auctionCache = false) {
   signal?.throwIfAborted();
-  const output: CatalogGearEntity[] = [];
-  for (let offset = 0; offset < records.length; offset += 8) {
-    signal?.throwIfAborted();
-    const group = await Promise.all(records.slice(offset, offset + 8).map(async (record) => {
+  // A rolling window avoids a barrier on the slowest request in each
+  // group of eight. Keep catalog order independent of network timing.
+  const output = new Array<CatalogGearEntity | undefined>(records.length);
+  let cursor = 0;
+  await Promise.all(Array.from({ length: Math.min(8, records.length) }, async () => {
+    while (cursor < records.length) {
+      signal?.throwIfAborted();
+      const index = cursor++, record = records[index];
       const localized = await catalogDetail(record.id, locale, signal, auctionCache);
       signal?.throwIfAborted();
-      const english = locale === "en_US" || !includeSources ? localized : await catalogDetail(record.id, "en_US", signal, auctionCache);
-      if (!localized) return null;
+      if (!localized) continue;
+      const english = !includeSources || locale === "en_US" ? localized : await catalogDetail(record.id, "en_US", signal, auctionCache);
       const localizedBlocks = localized.tooltip?.blocks ?? [];
       const englishAcquisition = english?.tooltip?.blocks?.filter((entry) => entry.type === "acquisition") ?? [];
-      return { ...localized, tooltip: { ...localized.tooltip, blocks: [...localizedBlocks.filter((entry) => entry.type !== "acquisition"), ...englishAcquisition] } } as CatalogGearEntity;
-    }));
-    output.push(...group.filter((entity): entity is CatalogGearEntity => Boolean(entity)));
-  }
-  return output;
+      output[index] = { ...localized, tooltip: { ...localized.tooltip, blocks: [...localizedBlocks.filter((entry) => entry.type !== "acquisition"), ...englishAcquisition] } } as CatalogGearEntity;
+    }
+  })).catch(error => { cursor = records.length; throw error; });
+  return output.filter((entity): entity is CatalogGearEntity => Boolean(entity));
 }
 
 export async function getGearCandidatesForEquippedItem(input: {

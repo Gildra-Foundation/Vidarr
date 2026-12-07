@@ -331,6 +331,7 @@ type DiscoveryInput = {
   selectedSlots: readonly string[]; context: (slot: string) => GearCandidateContext;
   signal: AbortSignal; shouldYield?: () => boolean; maxSteps?: number; onProgress?: (progress: AuctionPlanProgress) => void;
   onCheckpoint?: () => void;
+  prefetchDetails?: (records: CatalogRecord[]) => (() => void) | undefined;
   /** Optional private timing; transport behavior and data stay unchanged. */
   measure?: <T>(stage: "catalog" | "details" | "references" | "variants", work: () => Promise<T>) => Promise<T>;
   /** Publish a useful verified batch before resolving the rest of the market. */
@@ -379,6 +380,8 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
       input.onCheckpoint?.();
     }
   }
+  let stopPrefetch: (() => void) | undefined;
+  try {
   for (let step = 0; step < (input.maxSteps ?? 12) && !input.shouldYield?.(); step++) {
     const batchLimit = state.variantBatchLimit ?? 16;
     const bulk = !input.stopAfterNewCandidates && batchLimit === 64;
@@ -421,6 +424,7 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
         const slot = normalized.find(candidate => candidate.eligible)?.slotType;
         return slot ? [{ offer, entity, slot }] : [];
       });
+      if (paired && state.records.length) stopPrefetch ??= input.prefetchDetails?.(state.records);
       const ids = [...new Set(probes.map(probe => probe.offer.itemId))];
       const missing = ids.filter(id => !state.references.has(id));
       if (missing.length) {
@@ -441,7 +445,7 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
         (!state.rejectedReferences.has(offer.itemId) && state.references.get(offer.itemId)) || equipped?.has(auctionVariantKey(offer)));
       const resolve = (rows: Array<{ offer: AuctionOffer; slot: string }>, limit = batchLimit) =>
         measure("variants", () => resolveAuctionVariants({ offers: rows.map(probe => ({ offer: probe.offer, slot: simcSlot(probe.slot) })),
-          batchLimit: limit, parallelBatches: paired, spec: input.spec, characterLevel: input.characterLevel, signal: input.signal }));
+          expectedEngine: state.engine, batchLimit: limit, parallelBatches: paired, spec: input.spec, characterLevel: input.characterLevel, signal: input.signal }));
       // Resolve unknown base references first. Exact equipped instances and
       // already verified item IDs can share that first wave unconditionally.
       const staged = paired && references.length > 0;
@@ -543,6 +547,7 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
       state.variantCursor += keys.length;
       input.onProgress?.({ phase: "variants", completed: state.variantCursor, total: state.variantKeys.length });
     } else if (state.records.length) {
+      stopPrefetch?.(); stopPrefetch = undefined;
       const records = state.records.slice(0, detailBatch);
       const entities = await measure("details", () => gearEntityDetails(records, input.locale, false, input.signal, true));
       input.signal.throwIfAborted();
@@ -598,6 +603,7 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
     input.onCheckpoint?.();
     if (input.stopAfterNewCandidates && state.candidates.size > initialCandidates) break;
   }
+  } finally { stopPrefetch?.(); }
   input.signal.throwIfAborted();
   if (auctionGearDiscoveryComplete(state)) state.discoveredSnapshotId = state.marketId;
 }

@@ -203,7 +203,15 @@ const prismaticGems = supportedRecords.filter(r => r.kind === "gem" && r.color =
 type ItemEnchantRules = { applicable: boolean; choices: EnhancementRecord[] };
 const itemEnchantRules = new Map<string, ItemEnchantRules>();
 
-function enchantsForItem(target: EnhancementTarget): ItemEnchantRules | null {
+// Plain, socket-free armor can trade places in a proposal only when
+// both items admit the same scrolls, including native item level restrictions.
+export function armorEnchantGroup(target: Pick<EnhancementTarget, "itemClassId" | "itemSubclassId" | "inventoryType" | "itemLevel">) {
+  if (!Number.isSafeInteger(target.itemLevel) || target.itemLevel <= 0) return;
+  const rules = enchantsForItem(target);
+  return rules ? JSON.stringify([rules.applicable, rules.choices.map(r => r.key)]) : undefined;
+}
+
+function enchantsForItem(target: Pick<EnhancementTarget, "itemClassId" | "itemSubclassId" | "inventoryType" | "itemLevel">): ItemEnchantRules | null {
   const { itemClassId, itemSubclassId, inventoryType, itemLevel } = target;
   const key = [itemClassId, itemSubclassId, inventoryType, itemLevel].join("/");
   const cached = itemEnchantRules.get(key);

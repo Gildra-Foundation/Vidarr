@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { enhancementOrder } from "./auctionEnhancementOrder";
+import { enhancementOrder, enhancementShortlist } from "./auctionEnhancementOrder";
 import { midnightGemPrices } from "./auctionMidnightGemPrices";
 import { combinedRingRatings90, ringScrollRating90 } from "./auctionRingRatings";
 import { compareGearSimulationResults } from "./gearSimulation";
@@ -21,7 +21,8 @@ export type EnhancementCatalog = { version: string; complete: boolean;
   resolve: (slot: EnhancementSlot, character: EnhancementCharacter) => EnhancementResolution };
 /** Only changed positions are written to the owned armory instance. */
 export type OwnedAuctionGearChange = { slotType: string; itemId: number; enchantId?: number; gems: { index: number; itemId: number }[] };
-export type PricedEnhancementConfiguration = { key: string; slots: { slotType: string; variantKey: string; enchantId: number; gemIds: number[] }[];
+export type PricedEnhancementConfiguration = { key: string;
+  previewAlternatives?: PricedEnhancementConfiguration[]; slots: { slotType: string; variantKey: string; enchantId: number; gemIds: number[] }[];
   ownedChanges?: OwnedAuctionGearChange[];
   consumables: { itemId: number; kind: "gem" | "enchant"; quantity: number; quotedCopper: number | null; levels: { unitCopper: number; quantity: number }[]; missingQuantity: number }[];
   itemsCopper: number; totalCopper: number | null; fullyEnhanced: boolean;
@@ -86,6 +87,7 @@ export type EnhancementCheckpoint = { version: 1; inputKey: string; nextConfigur
 export type EnhancementOptimizerInput = { slots: readonly EnhancementSlot[]; catalog: EnhancementCatalog; character: EnhancementCharacter;
   prices: { prices: ExactCommodityPrices; sourceUpdatedAt: string | null }; itemsCopper: number; budgetCopper: number;
   simulationIdentity: string; signal: AbortSignal;
+  preview?: boolean;
   estimateRatings?: (net: number[]) => number | undefined;
   simulationCache?: Record<string, GearPlanSimulation>;
   /** Enumerate every supported priced configuration, including partial and bare. */
@@ -595,6 +597,7 @@ function jewelryReceiptSwaps(axes: Choice[][], slots: readonly EnhancementSlot[]
 export async function optimizeAuctionGearEnhancements(input: EnhancementOptimizerInput): Promise<EnhancementOptimizerResult> {
   const { catalog, character, signal } = input;
   const exact = input.exhaustive === true;
+  const preview = !exact && input.preview === true;
   // A resumed ordinal must use exactly the same choices per socket and enchant.
   const pricedAxes = exact && (input.checkpoint ? input.checkpoint.pricedAxes : "within_budget");
   const remainingCopper = input.budgetCopper - input.itemsCopper;
@@ -650,7 +653,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       };
       const ranked = new Map(choices.map(choice=>[choice,priceRank(choice)]));
       choices.sort((a,b)=>Number(a.enhancement === null)-Number(b.enhancement === null) || ranked.get(a)!-ranked.get(b)!);
-      if (pricedAxes) {
+      if (pricedAxes || preview) {
         axes.push(choices.filter(choice => {
           if (!choice.enhancement || choice.retained) return true;
           const unitCost = ranked.get(choice)!;
@@ -670,6 +673,10 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       if (!Object.hasOwn(resolved.gemChoices, socket.key)) { reasons.add("socket_compatibility_unverified"); continue; }
       addAxis(index, resolved.gemChoices[socket.key], slot.installed?.gems[index] ?? null);
     }
+  }
+  if (preview) {
+    const shortlist = enhancementShortlist(axes, slots, input.estimateRatings, commodityPrices.cost, remainingCopper);
+    for (const [i, axis] of shortlist.entries()) axes[i] = axis;
   }
   const pairProofAllowed = !input.checkpoint || input.checkpoint.pairedRingPrices === true ||
     input.checkpoint.bareOwnedRingRatings === true || input.checkpoint.ringNeckPricePairs === true || pricedAxes === "combined_ring_cost";
@@ -718,6 +725,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     : undefined;
   const proofVersion = { combined_ring_cost: "priced-exhaustive-v7", conditional_ring_gems: "priced-exhaustive-v6", equivalent_gems: "priced-exhaustive-v5", equivalent_scrolls: "priced-exhaustive-v4" };
   const inputKey = hash({ traversal: compact ? proofVersion[compact] : pricedAxes === "within_budget" ? "priced-exhaustive-v3" : pricedAxes ? "priced-exhaustive-v2" : exact ? "priced-exhaustive-v1" : "priced-pruned-diverse-v4", slots, resolutions, catalog:catalog.version, character,
+    ...(preview ? { previewAxes: axes.map(axis => axis.map(choice => choice.enhancement?.key ?? null)) } : {}),
     ...(order ? { order } : {}),
     ...(twoGemWitnesses ? {twoGemWitnesses:1} : {}),
     ...(tiedMidnight ? {tiedMidnightGems:1} : {}),
@@ -767,7 +775,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
   for (const retained of [...confirmedEntries, ...(exact?[checkpoint.bestMeasuredDps,checkpoint.secondMeasuredDps,checkpoint.thirdMeasuredDps,...checkpoint.finalists??[]]:[])]) {
     if (!retained) continue;
     const simulation = measurement(retained.simulation), config = retained.configuration;
-    if (!config || config.status !== "priced" || (!exact && !config.fullyEnhanced) || config.itemsCopper !== input.itemsCopper ||
+    if (!config || config.status !== "priced" || (!exact && !preview && !config.fullyEnhanced) || config.itemsCopper !== input.itemsCopper ||
       !Number.isSafeInteger(config.totalCopper) || Number(config.totalCopper) < input.itemsCopper || Number(config.totalCopper) > input.budgetCopper ||
       !checkpoint.cache[config.key] || JSON.stringify(measurement(checkpoint.cache[config.key])) !== JSON.stringify(simulation) ||
       baseline && (simulation.engine !== baseline.engine || confirmedEntries.includes(retained) &&
@@ -805,7 +813,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
   if (resolutions.some(r=>!r.verified) || reasons.has("socket_compatibility_unverified")) return {checkpoint,complete:true,searchLimited:true,catalogComplete:catalog.complete,visited,simulations,reasons:[...reasons],configurations,finalists:[]};
   if (hasUnaffordableChoice) reasons.add("over_budget");
   const completeRules = resolutions.every(r => r.verified && !r.coverageGaps?.length);
-  if (!exact && !completeRules) return {checkpoint,complete:true,searchLimited:true,catalogComplete:false,visited,simulations,reasons:[...reasons],configurations,finalists:[]};
+  if (!exact && !preview && !completeRules) return {checkpoint,complete:true,searchLimited:true,catalogComplete:false,visited,simulations,reasons:[...reasons],configurations,finalists:[]};
   const strides: bigint[] = [];
   const total = axes.reduce((n,a)=>{strides.push(n);return n*BigInt(a.length);},1n);
   const position = () => BigInt(exact ? checkpoint.exactNextConfiguration! : checkpoint.nextConfiguration);
@@ -1056,11 +1064,25 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     }
     const { config } = prepared;
     const { fullyEnhanced, status } = config;
+    // Construct cheaper controls with the same legality, installed effects,
+    // canonical receipt and volume pricing as the original recommendation.
+    if (preview && !exact && status === "priced" && config.consumables.length) {
+      const controls = new Map<string, PricedEnhancementConfiguration>();
+      for (const keep of [null, "gem", "enchant"]) {
+        const reduced = axes.map((axis,i) => axis[indices[i]].enhancement?.kind === keep
+          ? indices[i] : axis.findIndex(choice => choice.retained || !choice.enhancement));
+        if (reduced.includes(-1)) continue;
+        const alt = prepare(reduced, new Set());
+        if (alt.valid && alt.config.status === "priced" && alt.config.key !== config.key)
+          controls.set(alt.config.key, alt.config);
+      }
+      if (controls.size) config.previewAlternatives = [...controls.values()];
+    }
     configurations.push(config);
     if (!fullyEnhanced) reasons.add("bare_configuration");
     if (status === "price_unknown") reasons.add("price_unknown_or_insufficient_quantity");
     // Exact metadata authorizes positional zeros. Legacy mode retains its full-fill contract.
-    if (status === "priced" && (fullyEnhanced || exact)) {
+    if (status === "priced" && (fullyEnhanced || exact || (preview && config.consumables.length > 0))) {
       let simulation = checkpoint.cache[config.key];
       if (!simulation) {
         const capacity = Math.min(windowSize, simulationLimit - simulations, input.remainingScreenComparisons?.() ?? Infinity);
@@ -1158,6 +1180,23 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
         const seeds: number[][] = [], seen = new Set([indices.join(",")]);
         const add = (values:number[]) => {const key=values.join(",");if (!seen.has(key)) {seen.add(key);seeds.push(values);}};
         const at = (axis:number, stratum:number) => alternatives[axis][stratum === 0 ? 0 : stratum === 1 ? Math.floor((alternatives[axis].length-1)/2) : alternatives[axis].length-1];
+        if (preview) {
+          // A single inexpensive scroll can beat the full package per gold.
+          // Keep the other sockets and enchants exactly as equipped.
+          const original = axes.map(axis => axis.findIndex(c => !c.enhancement || c.retained));
+          const singles = axes.flatMap((axis, digit) => {
+            const cheapest = axis.findIndex(c => c.enhancement && !c.retained);
+            return [...new Set([indices[digit], cheapest])].flatMap(index => {
+              const choice = axis[index];
+              if (!choice?.enhancement || choice.retained) return [];
+              const cost = commodityPrices.cost(choice.enhancement.consumableItemId, 1);
+              return cost === null ? [] : [{ digit, index, cost }];
+            });
+          });
+          for (const { digit, index } of singles.sort((a,b) => a.cost-b.cost).slice(0,4)) {
+            const values = [...original]; values[digit] = index; add(values);
+          }
+        }
         for (let stratum=0; stratum<3; stratum++) {
           // Includes later slots even when there are more axes than available native evaluations.
           add(indices.map((value,axis)=>alternatives[axis].length ? at(axis,stratum) : value));
@@ -1208,6 +1247,6 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
   if (capped) reasons.add("configuration_limit");
   saveCheckpoint();
   return {checkpoint,complete:exhaustive || capped || exact&&!marketVerified,
-    searchLimited:!exhaustive || !catalog.complete || exact&&(reasons.has("price_unknown_or_insufficient_quantity")||reasons.has("profession_unverified_or_insufficient")),
+    searchLimited:preview || !exhaustive || !catalog.complete || exact&&(reasons.has("price_unknown_or_insufficient_quantity")||reasons.has("profession_unverified_or_insufficient")),
     catalogComplete:catalog.complete,visited,simulations,reasons:[...reasons],configurations,finalists};
 }

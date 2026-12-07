@@ -7,6 +7,8 @@ type VariantResolutionInput = {
     slot: string;
   }>;
   batchLimit?: 16 | 64;
+  /** Only supplied after this search has verified its current worker. */
+  expectedEngine?: string;
   parallelBatches?: boolean;
   spec: string;
   characterLevel: number;
@@ -17,7 +19,45 @@ type VariantResolutionInput = {
 // Keep small metadata lookups in one process and balance larger waves over two workers.
 const parallelPageThreshold = 24;
 
+// Public item facts only. A price change does not alter an item. Slot,
+// bonus/modifier changes and native build changes require new measurements.
+const facts = new Map<string, { expires: number; item: ResolvedAuctionVariant }>();
 export async function resolveAuctionVariants(input: VariantResolutionInput) {
+  input.signal.throwIfAborted();
+  const engine = input.expectedEngine;
+  if (!engine || !input.offers.length || input.onProgress) return resolveUncached(input);
+  const prefix = JSON.stringify([process.env.ROTATION_WORKER_URL, engine, input.spec, input.characterLevel]);
+  const unique = new Map(input.offers.map(row => [auctionVariantKey(row.offer), row]));
+  const hits = new Map<string, ResolvedAuctionVariant>();
+  const missing: typeof input.offers = [];
+  for (const [key, row] of unique) {
+    const id = prefix + JSON.stringify([row.slot, key]);
+    const hit = facts.get(id);
+    if (!hit || hit.expires <= Date.now()) {
+      if (hit) facts.delete(id);
+      missing.push(row);
+    } else hits.set(key, structuredClone(hit.item));
+  }
+  if (!missing.length) return { engine, batchLimit: input.batchLimit ?? 16, variants: hits };
+  const result = await resolveUncached({ ...input, offers: missing });
+  input.signal.throwIfAborted();
+  // A page of unsupported variants can have no native measurements.
+  if (!result.engine && [...result.variants.values()].every(item => item.error)) {
+    for (const [key, item] of hits) result.variants.set(key, item);
+    return result;
+  }
+  if (result.engine !== engine) throw new Error("simulation_version_changed");
+  for (const [key, item] of result.variants) {
+    if (item.error || !item.itemLevel || !item.stats || JSON.stringify(item).length > 8192) continue;
+    const id = prefix + JSON.stringify([unique.get(key)!.slot, key]);
+    facts.set(id, { item: structuredClone(item), expires: Date.now() + 300_000 });
+    if (facts.size > 8192) facts.delete(facts.keys().next().value!);
+  }
+  for (const [key, item] of hits) result.variants.set(key, item);
+  return result;
+}
+
+async function resolveUncached(input: VariantResolutionInput) {
   const unique = [...new Map(input.offers.map(v => [auctionVariantKey(v.offer), v])).values()];
   if (!input.parallelBatches || input.batchLimit !== 64 || unique.length <= parallelPageThreshold) return resolveVariantPages(input, unique);
   // Each worker request owns its own response validation and legacy fallback.

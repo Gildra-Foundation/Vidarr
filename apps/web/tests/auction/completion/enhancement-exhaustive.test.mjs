@@ -917,3 +917,38 @@ test('stat hints only permute the domain, including a stronger unknown proc and 
   await complete(legacy,first);
   assert.deepEqual(legacy.calls,old.calls);
 });
+
+test('enhanced preview prunes before simulation, admits verified partial receipts and leaves full coverage intact',async()=>{
+  const h=fixture({exhaustive:false,preview:true,estimateRatings:([,haste])=>1000+haste});
+  const resolve=h.input.catalog.resolve;
+  h.input.catalog.resolve=s=>({...resolve(s),enchantApplicable:true,coverageGaps:['no_supported_enchant']});
+  const first=await complete(h);
+  assert.equal(first.searchLimited,true);
+  assert.ok(h.calls.length>0 && h.calls.length<12);
+  assert.ok(h.calls.every(c=>c.totalCopper<=1000 && !c.fullyEnhanced && c.consumables.length));
+  assert.ok(!h.calls.some(c=>c.slots[0].gemIds[0]===8014));
+  const legacy=await complete({...h,input:{...h.input,preview:false}});
+  assert.equal(legacy.finalists.length,0);
+  const full=await complete({...h,input:{...h.input,exhaustive:true}});
+  assert.equal(full.checkpoint.bestMeasuredDps.simulation.dps,1500);
+  assert.equal(full.checkpoint.bestMeasuredDps.configuration.slots[0].gemIds[0],8014);
+});
+
+test('the shortlist checks an inexpensive standalone scroll alongside the peak gem and scroll pair',async()=>{
+  const gem=id=>({key:'gem'+id,kind:'gem',simulationId:id,consumableItemId:id});
+  const scroll={key:'scroll',kind:'enchant',simulationId:8020,consumableItemId:38020};
+  const h=fixture({preview:true,exhaustive:false,estimateRatings:([,haste])=>1000+haste,
+    choices:[gem(192935),gem(240861)],limits:{simulations:12}});
+  h.input.slots[0].slotType='FINGER_1';
+  h.input.catalog.resolve=()=>({verified:true,enchantApplicable:true,enchantChoices:[scroll],
+    gemChoices:{0:[gem(192935),gem(240861)]}});
+  h.input.itemsCopper=0;
+  h.input.prices.prices={38020:{ladder:[[1,1]]},192935:{ladder:[[20,1]]},240861:{ladder:[[50,1]]}};
+  h.input.simulate=async c=>{
+    const {enchantId,gemIds}=c.slots[0];
+    return measurement(1000+(enchantId?100:0)+(gemIds[0]===240861?50:0));
+  };
+  const result=await complete(h);
+  assert.equal(result.checkpoint.bestDpsConfirmed.configuration.totalCopper,51);
+  assert.equal(result.checkpoint.bestValueConfirmed.configuration.totalCopper,1);
+});

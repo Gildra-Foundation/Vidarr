@@ -615,6 +615,21 @@ export async function assembleAuctionGear(input: PlannerInput & {
       if (seeds.length) break;
       full = full.slice().sort((a, b) => checkpoint.pairScores[b] - checkpoint.pairScores[a] || a - b).slice(0, -1);
     }
+    // Offer a deterministic high-level set even when noisy derivatives
+    // left the profile without weights. Never discard the remaining groups.
+    if (input.quickProbe && input.reuseAppliedStats && !input.shouldYield?.()) {
+      const levels = cheapestSingles.map(o => o.candidate.variants.find(v => v.key === o.variantKey)?.itemLevel ?? 0);
+      const ranked = rankedBySlot.map(slot => slot.slice().sort((a,b) =>
+        levels[b] - levels[a] || groupCosts[a] - groupCosts[b] || a - b));
+      const picked: number[] = [];
+      let remaining = input.budgetCopper;
+      for (const slot of ranked.sort((a,b) => (groupCosts[a[0]] ?? Infinity) - (groupCosts[b[0]] ?? Infinity))) {
+        const next = slot.find(i => groupCosts[i] <= remaining &&
+          compatibleSelection([...picked,i].map(j => cheapestSingles[j])));
+        if (next !== undefined) { picked.push(next); remaining -= groupCosts[next]; }
+      }
+      await addSeed(picked);
+    }
     // Keep a contrasting whole set based solely on measured singles and
     // canonical order. A noisy local derivative must not monopolize warmup.
     if (checkpoint.baseline.auctionWeightsV1 && input.weightContext && !input.shouldYield?.()) {

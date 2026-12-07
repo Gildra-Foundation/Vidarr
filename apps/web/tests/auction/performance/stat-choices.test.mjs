@@ -33,3 +33,20 @@ test('a measured upgrade needs a measured replacement at least as strong', () =>
   }
   assert.deepEqual(quickAuctionStatChoices(pair,o=>({a:100,b:101})[o.id]),[pair[1]]);
 });
+
+test('enhanced proposals require matching scroll eligibility and keep socket and effect uncertainty', () => {
+  const a=armor('a',90,100), b=armor('b',110,90);
+  const screen=()=>quickAuctionStatChoices([a,b],undefined,true).map(o=>o.id);
+  assert.deepEqual(screen(),['a','b']);
+  const av=a.candidate.variants[0], bv=b.candidate.variants[0];
+  av.itemLevel=bv.itemLevel=120;
+  assert.deepEqual(screen(),['b']);
+  bv.itemLevel=1;
+  assert.deepEqual(screen(),['a','b']);
+  bv.itemLevel=120;
+  av.resolution.effectsVerified=true;
+  assert.deepEqual(screen(),['a','b']);
+  bv.resolution.effectsVerified=true;
+  av.resolution.enhancements.socketCount=1;
+  assert.deepEqual(screen(),['a','b']);
+});

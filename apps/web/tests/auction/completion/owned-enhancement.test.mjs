@@ -315,14 +315,14 @@ test('Cradle can stay free on a bare weapon, but removing an installed combat en
       contextId:0,bonusIds:[],resolution:{effectsVerified:true,effects:[],metadataVersion:3,enhancements:{
         status:'verified',socketCount:0,socketColors:[0,0,0],socketBonusId:0,requiredProfessionId:0,requiredProfessionRank:0}}}]};
   const option = {id:'axe',auctionId:30,costCopper:3,quantity:1,variantKey:'axe',candidate};
-  async function market({items=[main,off], enabled=true, options=[], cheap=[[1,2]], revision=engine}={}) {
+  async function market({items=[main,off], enabled=true, options=[], cheap=[[1,2]], specId=72, revision=engine}={}) {
     const state={checkpoints:{}}, choices=new Set();
     const baseline={dps:1000,dpsError:1,confidence:95,iterations:100,engine:revision};
     for (let step=0;step<50;step++) {
       const result=await evaluateAuctionEnhancementStage({exhaustive:true,pruneCradleEnchants:enabled,
         finalists:[{label:'exhaustive',options}],equipment:{equipped_items:items},
-        loadout:items.map(i=>({slotType:i.slot.type,itemId:i.item.id,inventoryType:17,itemSubclassId:1})),
-        selectedSlots:items.map(i=>i.slot.type),specId:72,level:90,region:'eu',engine:revision,
+        loadout:items.map(i=>({slotType:i.slot.type,itemId:i.item.id,inventoryType:specId===251?13:17,itemSubclassId:specId===251?0:1})),
+        selectedSlots:items.map(i=>i.slot.type),specId,level:90,region:'eu',engine:revision,
         profileFingerprint:'worldsoul',encounter:{},budgetCopper:100,baseline,state,
         signal:new AbortController().signal,shouldYield:()=>false,
         quote:async()=>({prices:{243996:{ladder:cheap},243997:{ladder:[[5,2]]},243998:{ladder:[[8,2]]},243999:{ladder:[[9,2]]}},
@@ -331,6 +331,14 @@ test('Cradle can stay free on a bare weapon, but removing an installed combat en
       if (result.complete) return choices;
     }
     assert.fail('weapon enchant combinations did not exhaust');
+  }
+  // The same paid scrolls remain available for the unruned hand.
+  for (const rune of [3368,3370,3847,6241,6242,6243,6244,6245]) {
+    const runed=equipped('MAIN_HAND',1001,rune);
+    assert.deepEqual(await market({specId:251,items:[runed,off]}),
+      new Set([7983,8006,8008,8009].map(id=>rune+','+id)));
+    assert.deepEqual(await market({specId:251,items:[runed,equipped('OFF_HAND',1002,3370)],enabled:false}),
+      new Set([rune+',3370']));
   }
   const expected=new Set([0,8008,8009].flatMap(m=>[7983,8006,8008,8009].map(o=>[m,o].join(','))));
   assert.deepEqual(await market(),expected);

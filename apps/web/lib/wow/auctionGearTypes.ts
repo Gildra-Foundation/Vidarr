@@ -124,6 +124,7 @@ export type AuctionGearPruningCounts = {
   equipConflictAssignments: string;
 };
 export type AuctionGearAssemblyResult = AuctionGearPlan & {
+  marketFinalized?: true;
   kind: "assembly";
   enhancementMode?: import("./auctionGearEnhancementMode").AuctionGearEnhancementMode;
   enhancementOptimization?: AuctionEnhancementStageResult;
