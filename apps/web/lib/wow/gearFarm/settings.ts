@@ -11,6 +11,8 @@ export const farmMythicKeyBounds = { min: 2, max: 99 } as const;
  * Omitted settings preserve the original Normal/LFR scope. Coercion, unknown
  * difficulties and keys attached to another mode are rejected, never ignored. */
 export function normalizeFarmSettings(input: {
+  mode?: unknown; scenario?: unknown; objective?: unknown;
+  sources?: unknown; enhancementMode?: unknown; budgetGold?: unknown;
   selectedSlots?: unknown;
   dungeonDifficulty?: unknown;
   raidDifficulty?: unknown;
@@ -29,7 +31,24 @@ export function normalizeFarmSettings(input: {
     try { selectedSlots = parseAuctionGearSlots(input.selectedSlots); }
     catch { throw new Error("invalid_farm_settings"); }
   }
+  const extra: Partial<GearFarmSettings> = {};
+  const fields = {
+    mode: ["quick", "full"], scenario: ["single-target", "aoe", "execute"], objective: ["efficient", "dps"],
+    sources: ["loot", "combined"], enhancementMode: ["equipment", "enhanced"],
+  } as const;
+  for (const key of Object.keys(fields) as (keyof typeof fields)[]) {
+    const value = input[key];
+    if (value === undefined || value === fields[key][0]) continue;
+    if (!fields[key].some(v => v === value)) throw new Error("invalid_farm_settings");
+    Object.assign(extra, { [key]: value });
+  }
+  if (extra.sources === "combined" || extra.enhancementMode === "enhanced") {
+    if (typeof input.budgetGold !== "number" || !Number.isSafeInteger(input.budgetGold) ||
+        input.budgetGold < 1 || input.budgetGold > 10_000_000) throw new Error("invalid_farm_settings");
+    extra.budgetGold = input.budgetGold;
+  } else if (input.budgetGold !== undefined) throw new Error("invalid_farm_settings");
   return {
+    ...extra,
     ...(selectedSlots && selectedSlots.length < auctionGearSlots.length ? { selectedSlots } : {}),
     dungeonDifficulty: dungeonDifficulty as GearFarmSettings["dungeonDifficulty"],
     raidDifficulty: raidDifficulty as GearFarmSettings["raidDifficulty"],

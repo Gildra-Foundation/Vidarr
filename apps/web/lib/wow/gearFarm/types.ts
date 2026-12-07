@@ -3,6 +3,12 @@ import type { GearPlannerItemData } from "../gearPlannerPresentation";
 export type FarmDungeonDifficulty = "normal" | "heroic" | "mythic" | "mythic-plus";
 export type FarmRaidDifficulty = "raid-finder" | "normal" | "heroic" | "mythic";
 export type GearFarmSettings = {
+  mode?: "quick" | "full";
+  scenario?: import("../gearSimulation").GearSimulationScenario;
+  objective?: "efficient" | "dps";
+  sources?: "loot" | "combined";
+  enhancementMode?: "equipment" | "enhanced";
+  budgetGold?: number;
   selectedSlots?: import("../auctionGearSelection").AuctionGearSlot[];
   dungeonDifficulty: FarmDungeonDifficulty;
   raidDifficulty: FarmRaidDifficulty;
@@ -11,7 +17,7 @@ export type GearFarmSettings = {
 export type FarmUnsupportedReason = "difficulty_unverified" | "reward_sequence_unverified" | "source_unavailable" | "world_rewards_unverified";
 export type FarmAccess = "level_condition_met" | "unlock_unverified" | "level_locked" | "gear_locked";
 export type FarmProgress = {
-  phase: "sources" | "rewards" | "simulating";
+  phase: "sources" | "rewards" | "simulating" | "market" | "sets" | "enhancements";
   completed: number;
   total: number;
 };
