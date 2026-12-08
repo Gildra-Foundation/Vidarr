@@ -6,7 +6,20 @@ import {foreverSlots,type Edition,type GearSlot} from "./slots";
 const slots:Record<string,GearSlot> = Object.fromEntries(foreverSlots.map(s=>[s.toLowerCase().replace(/_(\d)$/,"$1"),s]));
 const integer=(s:string)=>/^\d{1,8}$/.test(s)?Number(s):NaN;
 const list=(s:string)=>s.split("/").map(integer);
-export type ExportItem={slot:GearSlot;id:number;bonusIds:number[];enchantId?:number;gemIds?:number[];dropLevel?:number;
+export type NpcStep={rank:number;increment:number;currency:number;cost:number;discounted:boolean};
+// SimC debug serializes each rank as rank:ilvl delta:currencies:items.
+// An empty array records an unsupported quote. Never replace it with a free threshold.
+function parsePrices(value:string):NpcStep[] {
+  const steps:NpcStep[]=[];
+  if(value.length>256)return [];
+  for(const entry of value.split("/")){
+    const m=entry.match(/^([1-6]):([1-9]\d{0,2}):c#(344[3-6])#(0|[1-9]\d{0,3})#([01]):$/);
+    if(!m)return [];
+    steps.push({rank:+m[1],increment:+m[2],currency:+m[3],cost:+m[4],discounted:m[5]==="1"});
+  }
+  return steps;
+}
+export type ExportItem={npc?:NpcStep[];slot:GearSlot;id:number;bonusIds:number[];enchantId?:number;gemIds?:number[];dropLevel?:number;
   contentTuning?:number;craftedStats?:number[];redirectedBaseStats?:number;craftingQuality?:number};
 
 // Keep the addon's original crafted stat order. The pinned SimC parser reads
@@ -20,7 +33,7 @@ export function inventoryModifiers(row:ExportItem) {
   return values;
 }
 export type InventoryExport={exportedAt?:number;importedAt?:number;edition:Edition;name:string;server:string;region:string;level:number;build:string;
-  equipped:Partial<Record<GearSlot,number>>;bags:ExportItem[];vault:ExportItem[];skipped:number;
+  equipped:Partial<Record<GearSlot,number>>;worn?:ExportItem[];bags:ExportItem[];vault:ExportItem[];skipped:number;
   marks:Record<number,{character:number;account:number}>;currencies:Record<number,number>};
 export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
   if(typeof raw!=="string"||raw.length>256*1024)throw new Error("invalid_export");
@@ -34,7 +47,16 @@ export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
     equipped:{},bags:[],vault:[],skipped:0,marks:{},currencies:{}};
   let area:"equipped"|"bags"|"vault"|"other"="equipped";
   const sections=new Set<string>();
+  let pending:NpcStep[]|undefined;
   for (const line of text.split("\n")) {
+    const npc=pending;
+    pending=undefined;
+    if(edition==="retail"&&line.startsWith("# upgrade_levels=")){
+      if(npc||area==="vault"||area==="other")throw new Error("invalid_export");
+      pending=parsePrices(line.slice("# upgrade_levels=".length));
+      continue;
+    }
+    if(npc&&!line.match(area==="bags"?/^# [a-z0-9_]+=,id=/:/^[a-z0-9_]+=,id=/))throw new Error("invalid_export");
     if(line.startsWith("###")) {
       area=line==="### Gear from Bags"?"bags":line==="### Weekly Reward Choices"?"vault":"other";
       if(area!=="other"&&sections.has(area))throw new Error("repeated_section");
@@ -76,9 +98,10 @@ export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
     if(!slot||!id||(slot==="RANGED"&&edition==="retail")){data.skipped++;continue;}
     if(area==="equipped") {
       if(data.equipped[slot])throw new Error("duplicate_slot");
-      data.equipped[slot]=id;continue;
+      data.equipped[slot]=id;
+      if(!npc)continue;
     }
-    const row:ExportItem={id,slot,bonusIds:[]};
+    const row:ExportItem={id,slot,bonusIds:[],...(npc?{npc}:{})};
     const keys=new Set<string>();
     let safe=!match[4]||match[4].startsWith(",");
     for(const field of match[4].split(",").slice(1)) {
@@ -98,9 +121,10 @@ export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
     }
     if(!safe||!supportedAuctionModifiers(inventoryModifiers(row))||
        (row.craftingQuality&&!row.bonusIds.length))data.skipped++;
+    else if(area==="equipped")(data.worn??=[]).push(row);
     else data[area].push(row);
   }
-  if(!Object.keys(data.equipped).length || data.bags.length+data.vault.length>512)throw new Error("invalid_export");
+  if(pending||!Object.keys(data.equipped).length || data.bags.length+data.vault.length>512)throw new Error("invalid_export");
   return data;
 }
 
