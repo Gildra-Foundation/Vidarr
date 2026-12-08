@@ -1,3 +1,4 @@
+import {itineraryCopy} from "./itineraryCopy";
 import {isConfirmedFarmUpgrade} from "./recommendations";
 import type {FarmActivity,FarmTarget,GearFarmResult} from "./types";
 
@@ -29,12 +30,12 @@ export function actionList(result:GearFarmResult,done:number[],ru:boolean,cost:(
   if(!plan || result.settings?.vault)return "";
   const lines:string[]=[];
   for(const id of [...plan.route,"auction"]) {
-    const name=id==="auction" ? ru?"Рынок":"Market" : result.activities.find(a=>a.id===id)?.name;
+    const name=id==="auction" ? itineraryCopy[ru?"ru":"en"].market : result.activities.find(a=>a.id===id)?.name;
     const items=plan.items.filter(i=>i.activityId===id && !done.includes(i.target.itemId)).sort((a,b)=>a.target.encounterId-b.target.encounterId);
     for(const {target:t,priceCopper} of items) {
       lines.push([name,t.encounterName,t.tokenName,t.name,expense(t,ru),priceCopper?cost(priceCopper):""].filter(Boolean).join(" · "));
     }
   }
-  for(const c of plan.consumables??[])lines.push([ru?"Рынок":"Market",c.quantity+" × "+(c.name??c.kind),cost(c.priceCopper)].join(" · "));
+  for(const c of plan.consumables??[])lines.push([itineraryCopy[ru?"ru":"en"].market,c.quantity+" × "+(c.name??c.kind),cost(c.priceCopper)].join(" · "));
   return lines.join("\n");
 }
