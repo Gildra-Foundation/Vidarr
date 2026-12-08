@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -157,6 +157,21 @@ class Acceptance(unittest.TestCase):
         self.assertFalse(raid_coverage(location,source,run|dict(locations=["elsewhere"])))
         change["item"]["id"]=99
         self.assertFalse(raid_coverage(location,source,run))
+
+    def test_existing_vault_claim_needs_a_prior_week_refusal_and_two_matching_current_rewards(self):
+        week=dict(startAt=0,resetAt="1970-01-08T00:00:00Z")
+        current=dict(name="reset",source="personal-vault",engine="SimulationCraft control",exportedAt=0,
+                     importedAt=120000,id=12,slot="HEAD",bonusIds=[11],modifiers=[],deltaDps=5,marginPercent=.1)
+        stale=dict(name="stale",exportedAt=-60000,importedAt=120000,rejected="vault_week_unverified")
+        new=current|dict(name="fresh",exportedAt=60000)
+        control=dict(rows=[current|dict(itemId=12,slotType="HEAD")])
+        report=dict(week=week,rows=[stale,current,new])
+        self.assertTrue(vault_export_week(report,control))
+        for index,diff in ((0,dict(exportedAt=0)),(0,dict(deltaDps=5)),(1,dict(exportedAt=-1)),
+                           (2,dict(importedAt=1)),(2,dict(bonusIds=[12])),(2,dict(deltaDps=1))):
+            wrong=deepcopy(report)
+            wrong["rows"][index].update(diff)
+            self.assertFalse(vault_export_week(wrong,control))
 
     def test_crosscheck_is_bound_to_secondary_routes_dungeon_and_counts(self):
         path=Path(__file__).parent/"forever-auction"

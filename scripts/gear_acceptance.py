@@ -260,6 +260,26 @@ def native_probe(r, expected, race, repeat):
             r["direct"]==r["probe"] and fullmatch("[a-f0-9]{64}",r["direct"]))
 
 
+def vault_export_week(report, control):
+    from datetime import datetime
+    week=report["week"]
+    start=week["startAt"]
+    end=int(datetime.fromisoformat(week["resetAt"].replace("Z","+00:00")).timestamp()*1000)
+    stale,boundary,fresh=report["rows"]
+    expected,=[r for r in control["rows"] if r["source"]=="personal-vault"]
+    return (abs(end-start-604800000)<=7200000 and stale["name"]=="stale" and
+            stale["exportedAt"]==start-60000 and start<=stale["importedAt"]<end and
+            stale["rejected"]=="vault_week_unverified" and "deltaDps" not in stale and
+            boundary["name"]=="reset" and boundary["exportedAt"]==start and
+            fresh["name"]=="fresh" and fresh["exportedAt"]>start and
+            all(start<=r["exportedAt"]<=r["importedAt"]<end and r["source"]=="personal-vault" and
+                r["id"]==expected["itemId"] and r["slot"]==expected["slotType"] and
+                r["bonusIds"]==expected["bonusIds"] and r["modifiers"]==expected["modifiers"] and
+                r["engine"]==boundary["engine"] and r["engine"].startswith("SimulationCraft ") and
+                r["deltaDps"]==expected["deltaDps"]>0 and r["marginPercent"]==expected["marginPercent"]
+                for r in (boundary,fresh)))
+
+
 def secondary_coverage(proof, table, audit):
     from collections import Counter
     from re import fullmatch
@@ -564,7 +584,7 @@ def evaluate(root):
                     and r["exhaustive"] and r["gain"]==0 and r["changes"]==0 for r in rows))
     def retail_ui():
         report=read("retail-browser")
-        for key,n in [("farm",17),("auction",10)]:
+        for key,n in [("farm",19),("auction",10)]:
             rows=report[key]
             if len(rows)!=4*n or not all(r["status"]=="passed" for r in rows):
                 return False
@@ -634,6 +654,7 @@ def evaluate(root):
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
+            ("vaultExportWeek",lambda:vault_export_week(read("retail-vault-week"),read("retail-import-check"))),
             ("rankBoundaries",ranks),("importedControl",inventory)]:
         verify(name,fn)
     return dict(checks=checks,sha256=inputs,scope="Numerical and browser evidence only. Manual criteria remain separate.")
