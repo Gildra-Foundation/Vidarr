@@ -102,7 +102,7 @@ export type GearFarmResult = {
   profileFingerprint: string;
   settings?: GearFarmSettings;
   coverage: {
-    sets?: number; cacheHits?: number; executions?: number; weighted?: number;
+    enhancedSets?: number; remaining?: number; sets?: number; cacheHits?: number; executions?: number; weighted?: number;
     instancesChecked: number;
     lootItemsChecked: number;
     exactVariants: number;

@@ -20,7 +20,7 @@ import { equippedFarmItemPresentation } from "./presentation";
 import { enhanceFarmSet } from "./enhancements";
 import { discoverFarmMarket } from "./market";
 import { assertFreshMarket } from "../auctionMarket";
-import { measureFarmSets } from "./loadouts";
+import { measureFarmSets, selectFarmPlans } from "./loadouts";
 import { farmMeasurements } from "./measurement";
 import { parseAuctionGearEncounter } from "../auctionGearScenarios";
 import { confirmFarmImprovements } from "./confirmation";
@@ -213,13 +213,15 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   if (settings.enhancementMode === "enhanced" && confirmation.baseline) {
     progress({ phase: "enhancements", completed: 0, total: 12 });
     try {
-      enhanced = await enhanceFarmSet({ winner: sets?.winner, settings, baseline: confirmation.baseline,
+      enhanced = await enhanceFarmSet({ contenders: sets?.contenders ?? [], settings, baseline: confirmation.baseline,
         simulate: measurements.simulate, encounter, armory, character, loadout, signal, profileFingerprint, progress });
     } catch {
       signal.throwIfAborted();
-      enhanced = { status: "unavailable", simulations: 0 };
+      enhanced = { status: "unavailable", simulations: 0, plans: [], checked:0 };
     }
   }
+  const pool = [...(sets?.plans ?? []), ...(enhanced?.plans ?? [])];
+  const ranked = pool.length ? selectFarmPlans(pool,settings) : undefined;
   if (market?.updatedAt) assertFreshMarket({sourceUpdatedAt: market.updatedAt});
   for (const activity of activities) {
     activity.variantsUnverified = new Set(activity.targets.filter(t => t.verification === "scaling_unverified").map(t => t.itemId)).size;
@@ -235,14 +237,14 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       equippedItemLevel,
       specId: armory.activeSpecializationId
     },
-    role, week, market, enhancementStatus: enhanced?.status, plan: enhanced?.plan ?? sets?.winner?.plan,
+    role, week, market, enhancementStatus: enhanced?.status, plan: ranked?.winner?.plan, alternatives:ranked?.alternatives,
     activities: sortFarmActivities(activities),
     ...(confirmation.engine ? { engine: confirmation.engine, baselineDps: confirmation.baselineDps } : {}),
     checkedAt: new Date().toISOString(),
     profileFingerprint,
     settings,
     coverage: {
-      ...measurements.stats(), weighted: confirmation.weighted ?? 0,
+      ...measurements.stats(), enhancedSets: enhanced?.checked, remaining: supportsDamage ? rewards.options.filter(o=>!o.measurement).length : 0, weighted: confirmation.weighted ?? 0,
       instancesChecked,
       lootItemsChecked,
       exactVariants: rewards.exactVariants,
