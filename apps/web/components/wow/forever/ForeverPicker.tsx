@@ -93,7 +93,8 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
 }
 
 type Saved=Pick<Job,"id"|"engineRevision"|"scenarioKey"|"baselineDps"|"profileKey"|"bestDps"|"marketUpdated"|"slots"|"budgetCopper">&{label:string;created:number};
-function snapshot(job:Saved):Snapshot|undefined {
+function snapshot(job:Saved,ru:boolean):Snapshot|undefined {
+  const lang=ru?"ru":"en";
   const best=job.bestDps;
   if (!best||!job.engineRevision||!job.profileKey||!job.scenarioKey||!job.baselineDps)return;
   try {
@@ -102,15 +103,15 @@ function snapshot(job:Saved):Snapshot|undefined {
   return {edition:"forever",engine:job.engineRevision,scenario:job.scenarioKey,profile:job.profileKey,
     baseline:job.baselineDps,dps:best.dps,cost:best.copper,asOf:job.marketUpdated??new Date(job.created*1000).toISOString(),
     changes:best.changes.map(c=>({name:[c.name,c.enchantName].filter(Boolean).join(" · ")||"—",slot:c.slot,
-      variant:JSON.stringify(c.item),source:c.sources?.map(r=>r.zone+" · "+r.boss).join(" / ")||
-        (c.acquisition==="market"?best.purchases.filter(p=>p.name===c.name).map(p=>"#"+p.id).join(", "):"—")}))};
+      variant:JSON.stringify(c.item),source:c.sources?.map(r=>instanceName(r.zone,lang)+" · "+instanceName(r.boss,lang)).join(" / ")||
+        (c.acquisition==="owned"?comparisonCopy[lang].owned:c.acquisition==="market"?best.purchases.filter(p=>p.name===c.name).map(p=>"#"+p.id).join(", "):"—")}))};
 }
 
 function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:boolean;open:(id:string)=>void}) {
   const [rows,setRows]=useState(initial),[name,setName]=useState(""),[busy,setBusy]=useState(false);
   const [chosen,setChosen]=useState<string[]>([]),[failed,setFailed]=useState(false);
   const [a,b]=chosen.map(id=>rows.find(x=>x.id===id));
-  const left=a&&snapshot(a),right=b&&snapshot(b);
+  const left=a&&snapshot(a,ru),right=b&&snapshot(b,ru);
   async function change(savedId:string,label:string|null) {
     setBusy(true);setFailed(false);
     try {
@@ -126,7 +127,7 @@ function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:b
       <AtlasButton disabled={busy||!name.trim()} onClick={()=>void change(job.id,name)}>{comparisonCopy[ru?"ru":"en"].save}</AtlasButton></>}
     {rows.map(x=><div key={x.id} className={styles.saved}>
       <AtlasButton variant="ghost" disabled={busy||active(job)} onClick={()=>open(x.id)}>{x.label}</AtlasButton>
-      {!!snapshot(x)&&<AtlasCheckbox id={"fa-saved-"+x.id} label={comparisonCopy[ru?"ru":"en"].compare} checked={chosen.includes(x.id)}
+      {!!snapshot(x,ru)&&<AtlasCheckbox id={"fa-saved-"+x.id} label={comparisonCopy[ru?"ru":"en"].compare} checked={chosen.includes(x.id)}
         disabled={!chosen.includes(x.id)&&chosen.length===2} onCheckedChange={on=>setChosen(old=>on?[...old,x.id]:old.filter(id=>id!==x.id))}/>}
       <AtlasButton variant="ghost" disabled={busy} onClick={()=>void change(x.id,null)}>{comparisonCopy[ru?"ru":"en"].remove}</AtlasButton>
     </div>)}
