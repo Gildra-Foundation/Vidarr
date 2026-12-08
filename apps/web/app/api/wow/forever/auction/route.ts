@@ -1,4 +1,4 @@
-import { foreverRecord } from "@/lib/forever/database/server";
+import { pickerRecord } from "@/lib/forever/database/picker";
 import { foreverAuctionUrl } from "@/lib/env";
 import { auth } from "@/auth";
 import { foreverOwner,gearOwner } from "@/lib/wow/gear/owner";
@@ -62,7 +62,7 @@ async function handle(request: NextRequest) {
       }
       // A missing library record must not invalidate a finished simulation.
       data.records=Object.fromEntries(await Promise.all([...ids].map(async itemId=>
-        [itemId,await foreverRecord("item",itemId).catch(()=>null)])));
+        [itemId,await pickerRecord(itemId).catch(()=>null)])));
     }
     const output = NextResponse.json(data, { status: response.status, headers });
     if (!account && !hasOwner) output.cookies.set(cookie, owner, { path: "/api/wow/forever/auction", httpOnly: true, secure: true,

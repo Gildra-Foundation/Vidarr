@@ -136,11 +136,11 @@ function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:b
 
 function SwapItem({name,record,lang}:{name?:string|null;record?:ForeverRecord|null;lang:Lang}) {
   if (!name) return <span aria-label={comparisonCopy[lang].empty}>—</span>;
-  if (!record?.icon) return <span>{name}</span>;
+  if (!record) return <span>{name}</span>;
   const label=record.name[lang]??name;
   return <AtlasTooltip content={<div className={styles.tip}><RecordTooltip record={record} lang={lang}/></div>} focusable>
     <span className={styles.item} aria-label={label} role="img">
-      <ResilientImage width={40} height={40} alt="" src={foreverIconUrl(record.icon)} fallback={<span>{label}</span>}/>
+      <ResilientImage width={40} height={40} alt="" src={record.localIcon??foreverIconUrl(record.icon)} fallback={<span>{label}</span>}/>
     </span>
   </AtlasTooltip>;
 }

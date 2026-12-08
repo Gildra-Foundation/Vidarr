@@ -1,0 +1,25 @@
+import "server-only";
+import media from "@/data/wow/forever/picker-media.json";
+import type {ForeverRecord} from "./contract";
+import {foreverRecord} from "./server";
+
+type Extra=[string,number|string|null,number|null,number|null,number|null,number|null,Record<string,number>];
+const extras=media.extra as unknown as Record<number,Extra>;
+const local=new Set(media.local);
+// WoWSims stat indices from the pinned combat catalog. Never query Retail
+// for a matching numeric identity when a Forever library shard lacks it.
+const en=["Strength","Agility","Stamina","Intellect","Healing power","Spell damage","Arcane damage","Fire damage","Frost damage","Holy damage","Nature damage","Shadow damage","Spell penetration","Spirit","Attack power","Ranged attack power","Feral attack power","Hit rating","Critical strike rating","Haste rating","Armor penetration","Expertise","Defense","Block rating","Block value","Dodge rating","Parry rating","Armor","Bonus armor","Health","Mana","Mana per 5 seconds","Arcane resistance","Fire resistance","Frost resistance","Nature resistance","Shadow resistance","Physical damage","Armor"];
+const ru=["Сила","Ловкость","Выносливость","Интеллект","Сила исцеления","Урон заклинаний","Тайная магия","Огонь","Лёд","Свет","Природа","Тьма","Проникающая способность заклинаний","Дух","Сила атаки","Сила атаки дальнего боя","Сила атаки в облике зверя","Рейтинг меткости","Рейтинг критического удара","Рейтинг скорости","Пробивание брони","Мастерство","Защита","Блокирование","Показатель блока","Уклонение","Парирование","Броня","Дополнительная броня","Здоровье","Мана","Мана за 5 секунд","Сопротивление тайной магии","Сопротивление огню","Сопротивление льду","Сопротивление природе","Сопротивление тьме","Физический урон","Броня"];
+export async function pickerRecord(id:number):Promise<ForeverRecord|null>{
+  let record=await foreverRecord("item",id);
+  const extra=extras[id];
+  if(!record?.icon&&extra){
+    const [name,icon,quality,level,required,slot,stats]=extra;
+    record={edition:"forever",build:media.catalog,type:"item",id,name:{en:name},facts:{},relations:[],
+      quality:quality??undefined,level:level??undefined,requiredLevel:required??undefined,slotId:slot??undefined,
+      attributes:Object.entries(stats).flatMap(([k,value])=>en[+k]&&value?[{name:{en:en[+k],ru:ru[+k]},value}]:[]),
+      ...record,icon:typeof icon==="number"?icon:undefined,localIcon:typeof icon==="string"?icon:undefined};
+  }
+  if(record?.icon&&local.has(record.icon))return {...record,localIcon:"/images/wow/forever/icons/"+record.icon+".webp"};
+  return record;
+}
