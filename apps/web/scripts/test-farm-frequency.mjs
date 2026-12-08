@@ -79,3 +79,5 @@ assert.equal(dropBossName({npcId:10502,boss:"Lady Illucia Barov"},"ru"),"Лед�
 assert.equal(dropBossName({npcId:10502,boss:"Other identity"},"ru"),"Other identity");
 assert.equal(dropBossName({npcId:10504,boss:"Lady Illucia Barov"},"ru"),"Lady Illucia Barov");
 console.log("PASS 188 localized Forever bosses and canonical English for all 237 NPCs");
+assert.deepEqual(book["blackrock-spire"].samples["10430/12709"],[19.3,3468,12]);
+assert.deepEqual(book.stratholme.samples["10997/22403"],[17.9,2173,4]);
