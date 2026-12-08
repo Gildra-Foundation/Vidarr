@@ -1,0 +1,151 @@
+"""Read-only cross-edition evidence checks. Never deploy or authorize a release."""
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+
+CLASSES=set("druid hunter mage paladin priest rogue shaman warlock warrior".split())
+RAIDS={"barrow-deeps","hyjal-summit","onyxias-lair"}
+SCREENS={(lang,w) for lang in ("ru","en") for w in (390,1440)}
+
+
+def confirmed(winner,base,budget):
+    cost=winner["copper"]
+    purchases=winner["purchases"]
+    return (0<=cost<=budget and sum(x["copper"] for x in purchases)==cost and
+            len(set(winner["lots"]))==len(winner["lots"])==len(purchases) and
+            sorted(winner["lots"])==sorted(x["id"] for x in purchases) and
+            math.isclose(winner["dps"]-base,winner["gain"],abs_tol=1e-7) and
+            winner["gain"]>1.96*winner["gainStandardError"]>=0 and bool(winner["changes"]))
+
+
+def evaluate(root):
+    checks={}
+    inputs={}
+    def read(name):
+        data=(root/(name+".json")).read_bytes()
+        inputs[name]=hashlib.sha256(data).hexdigest()
+        return json.loads(data)
+    def verify(name,fn):
+        try:
+            checks[name]="pass" if fn() else "unmet"
+        except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError,ArithmeticError) as error:
+            checks[name]="missing or invalid: "+str(error)[:150]
+
+    def dungeons():
+        audit=read("replay-final/drops")
+        zones=[r for k,r in audit["locations"].items() if k not in RAIDS]
+        return (len(zones)==28 and all(r["source"].startswith("https://") and
+                0<r["counts"].get("verified",0)<=r["total"]==sum(r["counts"].values()) for r in zones)
+                and len(audit["excluded"])==sum(r["total"]-r["counts"].get("verified",0) for r in audit["locations"].values()))
+    def raids():
+        locations=read("replay-final/drops")["locations"]
+        return all(locations[k]["status"]=="verifiedDrops" and locations[k]["counts"]["verified"]>0
+                   and locations[k]["source"].startswith("https://") for k in RAIDS)
+    def native():
+        rows=read("replay-final/foreversims")
+        return (len(rows)==18 and {(r["preset"].split("-")[0],r["neckRemovedForControl"]) for r in rows}==
+                {(c,b) for c in CLASSES for b in (True,False)} and all(
+                    r["engine"]=="ForeverSims" and r["iterations"]>=750 and r["changes"] and
+                    math.isclose(r["dps"]-r["baseline"],r["gain"],abs_tol=1e-7) for r in rows))
+    def nine():
+        ref=read("replay-final/wowsims")
+        by_spec={r["spec"]:r for r in ref["rows"]}
+        runs=read("forever-nine-dev")
+        if not (len(runs)==len(by_spec)==9 and set(by_spec)=={r["spec"] for r in runs} and
+                {s.split("-")[0] for s in by_spec}==CLASSES and ref["catalog"]==read("replay-final/drops")["catalog"]):
+            return False
+        for run in runs:
+            row=by_spec[run["spec"]]
+            w=run["bestDps"]
+            if not (run["engineRevision"]==ref["engine"] and run["domainExhausted"] and run["slots"]==[1]
+                    and run["source"]=="loot" and run["baselineDps"]==row["baseline"] and row["unmodified"]>0
+                    and row["winner"]["dps"]==row["replay"] and row["exhaustive"]
+                    and confirmed(w,run["baselineDps"],0) and confirmed(row["winner"],row["baseline"],0)
+                    and all(c["slot"]=="Neck" and c["acquisition"]=="loot" and c["sources"] and
+                            all(s["location"] in run["locations"] for s in c["sources"]) for c in w["changes"])):
+                return False
+        return True
+    def combined():
+        run=read("forever-mixed-dev")
+        w=run["bestValue"]
+        return (run["foreignGuestHTTP"]==404 and run["source"]=="combined" and
+                confirmed(w,run["baselineDps"],run["budgetCopper"]) and w["copper"]>0 and
+                {c["acquisition"] for c in w["changes"]}=={"loot","market"})
+    def media():
+        rows=read("forever-positive-final")
+        return ({(r["lang"],r["width"],r["place"]) for r in rows}==
+                {(lang,width,zone) for lang,width in SCREENS for zone in ("dire-maul","scholomance")} and
+                all(r["state"]=="done" and r["icons"]==2 and confirmed(r["winner"],r["baseline"],0) for r in rows))
+    def ui():
+        rows=read("forever-ui")
+        return {(r["lang"],r["width"]) for r in rows}==SCREENS and all(
+            r["state"]=="done" and not r["errors"] and not r["overflow"] and r["slots"]==[1] for r in rows)
+    def retail_ui():
+        report=read("retail-browser")
+        for key,n in [("farm",16),("auction",10)]:
+            rows=report[key]
+            if len(rows)!=4*n or not all(r["status"]=="passed" for r in rows):
+                return False
+            if any(len({r["title"] for r in rows if r["project"]==f"{lang}-{width}"})!=n for lang,width in SCREENS):
+                return False
+        return True
+    def healing():
+        models=read("healer-swaps")
+        if {r["spec"] for r in models}!={65,105,256,257,264,270,1468}:
+            return False
+        for model in models:
+            if not model["measured"]:
+                return False
+            for row in model["measured"]:
+                trials=row["roleGain"]["model"]["trials"]
+                if len(trials)!=2:
+                    return False
+                for field in ("base","swap"):
+                    if {(t[field]["seconds"],t[field]["targets"]) for t in trials}!={(30,1),(180,5)}:
+                        return False
+                    for t in trials:
+                        m=t[field]
+                        if not (0<=m["mana"]<=100 and m["hps"]>0 and
+                                math.isclose(m["healed"]+m["absorbed"]+m["deficit"],m["incoming"],abs_tol=1e-6)):
+                            return False
+        return True
+    def ranks():
+        data=read("retail-ranks")
+        return (len(data["rows"])==200 and len(data["catalyst"])==13 and
+                all(len(x["items"])==5 for x in data["catalyst"]) and
+                all((x["cost"]==0)==(x["freeThrough"]>=x["target"]) for x in data["rows"]))
+    def inventory():
+        rows=read("retail-import-check")["rows"]
+        matches=[r for r in rows if r["source"] in ("personal-vault","inventory")]
+        return ({r["source"] for r in matches}=={"inventory","personal-vault"} and
+                len({(r["itemId"],tuple(r["bonusIds"]),r["deltaDps"]) for r in matches})==1 and
+                all(r["verification"]=="simulated" and r["deltaDps"]>0 for r in matches))
+    def tier():
+        up,down=(read("retail-tier-"+name) for name in ("gain","control"))
+        return (up["id"]==down["id"] and up["effect"]["delta"]>up["effect"]["margin"]>0 and
+                math.isclose(up["effect"]["delta"],-down["effect"]["delta"],abs_tol=1e-6) and
+                all(len(r["out"])==4 and all(s["iterations"]>=750 for s in r["out"]) for r in (up,down)))
+    def tanks():
+        rows=read("tank-direct-check")
+        return ({(r["spec"],r["profile"]) for r in rows}=={(s,p) for s in (66,73,104,250,268,581)
+                for p in ("melee","magic")} and all(r["hits"]>0 and
+                max(abs(v) for v in r["difference"].values())<1e-6 for r in rows))
+    def load():
+        return all(len(d["rows"])==d["users"]==count and all(r["starts"]==1 and
+            r["status"]=="completed" and not r.get("error") for r in d["rows"]) for d,count in
+            [(read("retail-burst-dev"),16),(read("queue-20"),20)])
+    for name,fn in [("dungeons",dungeons),("raidDrops",raids),("nativePresets",native),
+            ("nineClasses",nine),("mixedReceipt",combined),("foreverPositiveUI",media),
+            ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("queue",load),
+            ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
+            ("rankBoundaries",ranks),("importedControl",inventory)]:
+        verify(name,fn)
+    return dict(checks=checks,sha256=inputs,scope="Numerical and browser evidence only. Manual criteria remain separate.")
+
+
+if __name__=="__main__":
+    result=evaluate(Path(sys.argv[1]))
+    print(json.dumps(result,indent=2))
+    sys.exit(0 if all(value=="pass" for value in result["checks"].values()) else 1)
