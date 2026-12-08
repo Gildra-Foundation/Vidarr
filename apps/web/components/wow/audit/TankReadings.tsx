@@ -7,15 +7,21 @@ export function TankReadings({trials,ru}:{trials?:TankTrial[];ru:boolean}) {
   const diff=new Intl.NumberFormat(ru?"ru":"en",{maximumFractionDigits:1,signDisplay:"exceptZero"});
   const labels=ru?{lower:"Урона меньше",higher:"Урона больше",uncertain:"В пределах погрешности",deaths:"Были смерти, сравнение ненадёжно"}:
     {lower:"Less damage taken",higher:"More damage taken",uncertain:"Within margin of error",deaths:"Deaths occurred, comparison unreliable"};
+  const worse=trials.filter(t=>compareTankDamage(t).kind==="higher");
+  const deaths=trials.some(t=>compareTankDamage(t).kind==="deaths");
+  const label=(profile:string)=>profile==="melee"?(ru?"Ближний бой":"Melee"):(ru?"Магия огня":"Fire magic");
   return <details>
-    <summary>{ru?"Урон по танку":"Damage taken"} · SimC · {trials.length}/2</summary>
+    <summary>{ru?"Урон по танку":"Damage taken"} · SimC · {trials.length}/2
+      {deaths&&<span> · {labels.deaths}</span>}
+      {worse.length>0&&<span data-tank-warning> · {labels.higher} ({worse.map(t=>label(t.before.profile)).join(", ")})</span>}
+    </summary>
     <small>{ru?"120 с, одна цель. Средние значения с защитными способностями. Погрешность приблизительная.":
       "120 s, one target. Means with defensive abilities. Margins are approximate."}</small>
     {trials.map(({before,after,engine})=>{
       const change=compareTankDamage({before,after,engine});
       const pair=(field:"dtps"|"healing"|"absorption"|"deaths")=>number.format(before[field])+" → "+number.format(after[field]);
       return <div key={before.profile}>
-        <strong>{before.profile==="melee"?(ru?"Ближний бой":"Melee"):(ru?"Магия огня":"Fire magic")}</strong>
+        <strong>{label(before.profile)}</strong>
         {change.kind!=="unknown"&&<div>{labels[change.kind]}
           {change.kind!=="deaths"&&<> · {diff.format(change.delta)} ± {number.format(Math.ceil(change.margin))} {ru?"урона/с":"damage/s"}</>}
         </div>}

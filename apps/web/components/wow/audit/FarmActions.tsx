@@ -1,8 +1,7 @@
 import {RouteJournal} from "../shared/RouteJournal";
-import {isConfirmedFarmUpgrade} from "@/lib/wow/gearFarm/recommendations";
 import {useProgress} from "@/lib/wow/gear/useProgress";
 import {useState} from "react";
-import {actionList,dungeonPriority,otherSources} from "@/lib/wow/gearFarm/itinerary";
+import {actionList,dungeonPriority,otherSources,routeTarget} from "@/lib/wow/gearFarm/itinerary";
 import type {GearFarmResult,FarmTarget} from "@/lib/wow/gearFarm/types";
 import {formatGold} from "./auctionFormat";
 import {expense} from "./FarmResources";
@@ -23,7 +22,7 @@ export function FarmTodo({result,ru,checks}:{result:GearFarmResult;ru:boolean;ch
     }}>{text===copied ? ru?"Скопировано":"Copied" : ru?"Скопировать маршрут и покупки":"Copy route and shopping list"}</button>}
     {text && manual===text && <textarea readOnly aria-label={ru?"Список для копирования":"List to copy"} value={text} onFocus={e=>e.currentTarget.select()}/>}
     {!result.settings?.vault && order.length>0 && <RouteJournal sync={checks} key={result.checkedAt} ru={ru} places={order.map(({activity})=>({
-      id:activity.id,name:activity.name,items:[...new Map(activity.targets.filter(t=>!done.includes(t.itemId)&&(isConfirmedFarmUpgrade(t)||t.roleGain))
+      id:activity.id,name:activity.name,items:[...new Map(activity.targets.filter(t=>!done.includes(t.itemId)&&routeTarget(t))
         .map(t=>{const id=t.tokenId??t.catalyst?.itemId??t.itemId;return [id,{id,name:t.tokenName??t.catalyst?.name??t.name}];})).values()]
     }))}/>}
     {!result.settings?.vault && order.length>0 && <details className={styles.moreTargets} data-farm-priority>

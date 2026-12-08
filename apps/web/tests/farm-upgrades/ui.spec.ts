@@ -265,7 +265,10 @@ test("Vault isolates one possible reward and tank view never reports DPS gain",a
     const before={profile,dtps:1100,dtpsStandardError:15,healing:420,absorption:78,deaths:0,samples:749};
     return {engine:"SimulationCraft synthetic-ui",before,after:{...before,dtps:profile==="magic"?1090:950}};
   });
-  const state=await mockFarm(page,{...result([{...good,verification:"variant_verified",tank,roleGain:{gain:123,crit:-5,mastery:3,haste:4,versatility:0}}]),role:"tank"});
+  const candidate={...good,verification:"variant_verified",tank,roleGain:{metric:"stamina",gain:123,crit:-5,mastery:3,haste:4,versatility:0}};
+  const risky={...candidate,slotType:"WRIST",itemId:999002,tank:tank.map(t=>({...t,
+    after:{...t.after,dtps:t.after.profile==="magic"?1350:1000}}))};
+  const state=await mockFarm(page,{...result([candidate,risky]),role:"tank"});
   await page.goto("/?lang="+info.project.metadata.locale);
   await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
   await page.locator("[data-farm-options] summary").click();
@@ -275,12 +278,15 @@ test("Vault isolates one possible reward and tank view never reports DPS gain",a
   await expect(view).toContainText("+123");
   await expect(view).not.toContainText("DPS");
   await expect(view).toContainText(/Сортировка по выносливости|Ranked by stamina/);
-  const summary=view.locator("summary").filter({hasText:"SimC"});
+  const warning=view.locator("[data-tank-warning]");
+  await expect(warning).toBeVisible();
+  await expect(warning).toContainText(/Урона больше \(Магия огня\)|More damage taken \(Fire magic\)/);
+  const summary=view.locator("summary").filter({hasText:"SimC"}).first();
   await summary.press("Enter");
   const ru=info.project.metadata.locale==="ru";
-  await expect(view.getByText(ru?/Урона меньше/:/Less damage taken/)).toBeVisible();
+  await expect(view.getByText(ru?/Урона меньше/:/Less damage taken/).first()).toBeVisible();
   await expect(view.getByText(ru?/В пределах погрешности/:/Within margin of error/)).toBeVisible();
-  await expect(view.getByText(/± 59 /)).toHaveCount(2);
+  await expect(view.getByText(/± 59 /).filter({visible:true})).toHaveCount(2);
   if(process.env.FARM_TANK_SHOTS)await view.screenshot({path:process.env.FARM_TANK_SHOTS+"/"+info.project.name+".png"});
   expect(state.posts[0]).toMatchObject({vault:true,dungeonDifficulty:"mythic-plus",mythicKeyLevel:2});
   expect(state.posts[0]).not.toHaveProperty("sources");

@@ -12,3 +12,12 @@ export function compareTankDamage({before,after}:TankTrial) {
   const kind=Math.abs(delta)<=margin?"uncertain":delta<0?"lower":"higher";
   return {kind,delta,margin} as const;
 }
+
+// A positive EHP change alone is insufficient to suggest a dungeon.
+export function tankRouteEligible(trials?:TankTrial[]) {
+  return trials?.length===2&&["melee","magic"].every(profile=>trials.some(t=>{
+    if(t.before.profile!==profile)return false;
+    const {kind}=compareTankDamage(t);
+    return kind==="lower"||kind==="uncertain";
+  }));
+}

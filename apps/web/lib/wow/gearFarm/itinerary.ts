@@ -2,9 +2,16 @@ import {itineraryCopy} from "./itineraryCopy";
 import {isConfirmedFarmUpgrade} from "./recommendations";
 import type {FarmActivity,FarmTarget,GearFarmResult} from "./types";
 
+import {tankRouteEligible} from "./tankComparison";
+
+export function routeTarget(t:FarmTarget) {
+  if(t.roleGain?.metric==="stamina")return tankRouteEligible(t.tank);
+  return !!t.roleGain||isConfirmedFarmUpgrade(t);
+}
+
 export function dungeonPriority(activities:FarmActivity[],done:number[]=[]) {
   return activities.filter(a=>a.group==="dungeon" && a.access==="level_condition_met").map(activity=>{
-    const useful=activity.targets.filter(t=>!done.includes(t.itemId) && (isConfirmedFarmUpgrade(t)||t.roleGain));
+    const useful=activity.targets.filter(t=>!done.includes(t.itemId) && routeTarget(t));
     // Multiple upgrade ranks, ring slots and Catalyst transformations are
     // different uses of a single drop, not additional chances to get loot.
     const count=new Set(useful.map(t=>t.catalyst?.itemId??t.itemId)).size;

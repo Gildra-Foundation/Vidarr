@@ -50,3 +50,14 @@ assert.equal(compare({dtps:18000,deaths:1}).kind,"deaths");
 for(const patch of [{dtpsStandardError:undefined},{dtpsStandardError:NaN},{samples:99},{profile:"melee"}])
   assert.equal(compare(patch).kind,"unknown");
 console.log("PASS conservative damage comparison, deaths and old saved measurements");
+import {routeTarget,dungeonPriority} from "../lib/wow/gearFarm/itinerary.ts";
+const trial=(profile,delta)=>({engine:row.engine,before:{...row.tank,profile},after:{...row.tank,profile,dtps:row.tank.dtps+delta}});
+const safe={itemId:9,roleGain:{metric:"stamina",gain:5},tank:[trial("magic",-500),trial("melee",10)]};
+assert(routeTarget(safe));
+for(const tank of [undefined,[],[trial("magic",0)],[trial("magic",0),trial("magic",0)],
+  [trial("magic",400),trial("melee",-700)],[trial("melee",0),{...trial("magic",0),after:{...row.tank,deaths:1}}]]){
+  const unsafe={...safe,itemId:10,tank};
+  assert(!routeTarget(unsafe));
+  assert.equal(dungeonPriority([{group:"dungeon",access:"level_condition_met",targets:[safe,unsafe]}])[0].count,1);
+}
+console.log("PASS route excludes incomplete tank comparisons, deaths and adverse results in either encounter");
