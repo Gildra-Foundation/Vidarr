@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"math"
+	"strings"
 )
 
 type TankMetrics struct {
@@ -20,9 +21,21 @@ func readTankMetrics(payload []byte, profile string) (*TankMetrics, error) {
 		Mean  float64 `json:"mean"`
 		Count int     `json:"count"`
 	}
-	type stats struct{ DTPS, HPS, APS, Deaths metric }
+	type stats struct {
+		DTPS, HPS, APS, Deaths metric
+		Duration               metric `json:"fight_length"`
+	}
+	type attack struct {
+		Name   string
+		Total  metric `json:"total_amount"`
+		Actual metric `json:"actual_amount"`
+	}
 	var report struct {
 		Sim struct {
+			Targets []struct {
+				Name  string
+				Stats []attack
+			}
 			Players []struct {
 				Role string
 				Data stats `json:"collected_data"`
@@ -36,8 +49,19 @@ func readTankMetrics(payload []byte, profile string) (*TankMetrics, error) {
 		return nil, errors.New("missing tank")
 	}
 	data := report.Sim.Players[0].Data
-	if data.DTPS.Count < 2 || data.DTPS.Mean <= 0 || math.IsNaN(data.DTPS.Mean) || data.Deaths.Count > data.DTPS.Count {
+	if data.Duration.Mean <= 0 || data.Duration.Count != data.DTPS.Count || data.DTPS.Count < 2 || data.DTPS.Mean < 0 || math.IsNaN(data.DTPS.Mean) || data.Deaths.Count > data.DTPS.Count {
 		return nil, errors.New("invalid tank measurement")
 	}
-	return &TankMetrics{profile, data.DTPS.Mean, data.HPS.Mean, data.APS.Mean, data.Deaths.Count, data.DTPS.Count}, nil
+	// This SimC build writes cumulative damage into collected_data.dtps.
+	// Check it independently against the enemy, then normalize by fixed time.
+	targets := report.Sim.Targets
+	if len(targets) != 1 || targets[0].Name != "GearTest" || len(targets[0].Stats) != 1 {
+		return nil, errors.New("missing enemy")
+	}
+	hit := targets[0].Stats[0]
+	prefix := map[string]string{"magic": "spell_nuke_", "melee": "melee_main_hand_"}[profile]
+	if prefix == "" || !strings.HasPrefix(hit.Name, prefix) || hit.Total.Mean <= 0 || math.Abs(hit.Actual.Mean-data.DTPS.Mean) > 0.001 {
+		return nil, errors.New("unverified incoming damage")
+	}
+	return &TankMetrics{profile, data.DTPS.Mean / data.Duration.Mean, data.HPS.Mean, data.APS.Mean, data.Deaths.Count, data.DTPS.Count}, nil
 }

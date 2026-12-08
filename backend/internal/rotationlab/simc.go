@@ -696,7 +696,7 @@ func (e *SimCEngine) iterationBudget(input SimulationInput) int {
 
 func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath string) []string {
 	details := 1
-	if isAuctionMeasurement(input) {
+	if isAuctionMeasurement(input) && input.tankProfile == "" {
 		details = 0
 	}
 	args := []string{
@@ -751,9 +751,9 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 	if input.tankProfile != "" {
 		args = append(args, "role=tank", "enemy=GearTest")
 		if input.tankProfile == "melee" {
-			args = append(args, "actions=auto_attack,damage=45000,attack_speed=2")
+			args = append(args, "actions=auto_attack,damage=275000,attack_speed=2")
 		} else {
-			args = append(args, "actions=spell_nuke,damage=90000,cooldown=10")
+			args = append(args, "actions=spell_nuke,damage=375000,cooldown=4")
 		}
 	}
 	if input.Scenario == "execute" {
