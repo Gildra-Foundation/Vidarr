@@ -5,7 +5,8 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from gear_acceptance import mob_domain, mob_searches, raid_guard
+import gear_hand_audit as h
+from gear_acceptance import live_price_views, mob_domain, mob_searches, raid_guard
 
 
 def verify(d):
@@ -98,6 +99,80 @@ def verify(d):
             ],
         ),
     ]
+    controls = read("native-hands")
+    rows.extend([
+        cases(
+            "handControls", h.reviewed,
+            [read("forever-hands"), controls, read("verified-loot"), native, False],
+            [
+                ("short audit", [0, "iterations"], 1),
+                ("unverified placement", [0, "rows", 0, "slot"], "neck"),
+                ("changed source", [0, "rows", 0, "routes", 0, 1], 0),
+                ("wrong control", [1, "placements", 0, 3], "f" * 64),
+                ("silent exclusion", [0, "excluded"], {}),
+                ("unexpected approval", [0, "rejected"], {}),
+                ("edited observation", [0, "rows", 45, "observed"], "f" * 64),
+            ],
+        ),
+        cases(
+            "handBaselines", h.baseline_proof, [read("forever-baselines"), controls],
+            [
+                ("short replay", [0, "iterations"], 1),
+                ("synthetic primary", [0, "rows", 1, "effective", "main_hand", 1], "Ghost"),
+                ("edited equipment", [0, "rows", 0, "gear", "main_hand"], 0),
+                ("missing states", [0, "rows"], []),
+                ("mismatched observations", [0, "rows", 0, "observed"], "a" * 64),
+            ],
+        ),
+        cases(
+            "handSearches", h.searches,
+            [read("forever-hands-before"), read("forever-hands-dev"),
+             read("forever-hands-primary"), read("forever-hands-replay"),
+             worker, engine, native["revision"], controls],
+            [
+                ("foreign guest", [1, 0, "foreignGuestHTTP"], 200),
+                ("wrong slot", [1, 0, "slots"], [16]),
+                ("wrong profile", [1, 0, "rows", 0, "profileLabel"], "paladin-retribution"),
+                ("missing language", [1, 1, "rows"], []),
+                ("foreign item", [0, 2, "bestDps", "changes", 0, "item", "id"], 0),
+                ("edited gain", [2, "rows", 0, "gain"], 0),
+                ("fake confirmation", [3, "rows", 10, "presetCheck"], {"unsupported": False}),
+                ("wrong revision", [4], h.PREVIOUS),
+            ],
+        ),
+        cases(
+            "hordeControls", h.reviewed,
+            [read("forever-hands-orc"), read("native-horde"), read("verified-loot"), native, True],
+            [
+                ("unreviewed item", [0, "excluded", "9404"], "supported"),
+                ("wrong race", [1, "controls", h.ORC, 1], "Human"),
+                ("wrong source", [0, "rows", 2, "routes", 0, 1], 6907),
+                ("different probe", [0, "rows", 1, "probe"], "0" * 64),
+            ],
+        ),
+        cases(
+            "hordeSearches", h.faction_replay,
+            [read("forever-uldaman-before"), read("forever-uldaman-preview"), engine,
+             native["revision"], read("forever-uldaman-dev"), read("forever-uldaman-replay"), worker],
+            [
+                ("wrong race", [0, 0, "race"], "RaceHuman"),
+                ("wrong trial", [1, "rows", 0, "trials", 1, "id"], 9401),
+                ("missing trial", [1, "rows", 3, "trials"], []),
+                ("reused profile", [4, 2, "native", "preset"], "warrior-fury"),
+                ("forged upgrade", [4, 3, "native"], {"gain": 10}),
+                ("forged label", [4, 0, "rows", 0, "profileLabel"], "Воин, неистовство"),
+                ("edited winner", [5, "rows", 0, "best", "gain"], 0),
+            ],
+        ),
+        cases(
+            "livePaidChoices", live_price_views, [read("forever-set-market-1819")],
+            [
+                ("hidden paid option", [0, "rows", 0, "views", "comparison", "collapsed"], True),
+                ("lower efficiency", [0, "bestValue", "gainPerGold"], 0),
+                ("over budget", [0, "bestDps", "copper"], 10001),
+            ],
+        ),
+    ])
     print("PASS", sum(len(r["rejected"]) for r in rows), "tampered inputs rejected")
     (d / "forever-mob-negative-checks.json").write_text(
         json.dumps(rows, indent=2) + "\n"
