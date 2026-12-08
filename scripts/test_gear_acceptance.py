@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -157,6 +157,22 @@ class Acceptance(unittest.TestCase):
         self.assertFalse(raid_coverage(location,source,run|dict(locations=["elsewhere"])))
         change["item"]["id"]=99
         self.assertFalse(raid_coverage(location,source,run))
+
+    def test_crosscheck_is_bound_to_secondary_routes_dungeon_and_counts(self):
+        path=Path(__file__).parent/"forever-auction"
+        table=json.loads((path/"verified-loot.json").read_bytes())
+        proof=json.loads((path/"dungeon-crosscheck.json").read_bytes())
+        audit=dict(catalog=proof["catalog"],locations={slug:dict(secondary={k:r[k] for k in ("source","sha256","counts")})
+              for slug,r in proof["locations"].items()})
+        self.assertTrue(secondary_coverage(proof,table,audit))
+        for key in ("source","sha256","additions","rejected","total"):
+            wrong=deepcopy(proof)
+            zone=wrong["locations"]["alcaz-prison"]
+            value=zone[key]
+            zone[key]=value[:-1] if key!="total" else value-1
+            self.assertFalse(secondary_coverage(wrong,table,audit),key)
+        next(d for d in table["sources"]["alcaz-prison"]["drops"] if d["id"]==276740)["npcId"]=1
+        self.assertFalse(secondary_coverage(proof,table,audit))
 
     def test_equipment_requires_all_sources_and_a_hostile_recipient(self):
         table={"sources":{"a":{"drops":[dict(id=12,npcId=8,friendly=["alliance"])]},

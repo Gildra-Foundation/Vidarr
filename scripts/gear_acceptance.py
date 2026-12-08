@@ -260,6 +260,36 @@ def native_probe(r, expected, race, repeat):
             r["direct"]==r["probe"] and fullmatch("[a-f0-9]{64}",r["direct"]))
 
 
+def secondary_coverage(proof, table, audit):
+    from collections import Counter
+    from re import fullmatch
+    if not (proof["catalog"]==table["catalog"]==audit["catalog"] and
+            set(proof["locations"])==set(table["sources"])-RAIDS and len(proof["locations"])==28):
+        return False
+    pairs=set()
+    totals=Counter()
+    for slug,zone in proof["locations"].items():
+        summary=audit["locations"][slug]["secondary"]
+        counts=zone["counts"]
+        if not (summary=={k:zone[k] for k in ("source","counts","sha256")}
+                and fullmatch("https://playfulls[.]com/loot-tables/dungeons/[a-z-]+",zone["source"])
+                and fullmatch("[0-9a-f]{64}",zone["sha256"])
+                and sum(counts.values())==zone["total"] and
+                counts.get("additional",0)==len(zone["additions"])):
+            return False
+        rejected=Counter(reason for _,_,reason in zone["rejected"])
+        if rejected!={k:v for k,v in counts.items() if k not in ("existing","alreadyReviewed","additional")}:
+            return False
+        live=sorted([d["id"],d["npcId"]] for d in table["sources"][slug]["drops"]
+                    if d.get("evidence")==zone["source"])
+        if live!=zone["additions"] or any(i<=0 or npc<=0 for i,npc in live):
+            return False
+        pairs.update((slug,i,npc) for i,npc in live)
+        totals.update(counts)
+    return (len(pairs)==totals["additional"]==232 and len({i for _,i,_ in pairs})==105
+            and sum(totals.values())==1754 and totals["existing"]==759 and totals["alreadyReviewed"]==86)
+
+
 def native_vectors(table, report, revision, loot_hash):
     from collections import Counter
     races={"druid-balance":"Night Elf","shaman-elemental":"Dwarf","warrior-fury-orc-control":"Orc",
@@ -276,11 +306,11 @@ def native_vectors(table, report, revision, loot_hash):
     omitted=report["excluded"]
     if not (report["revision"]==revision and report["catalog"]==table["catalog"] and
             report["loot"]==loot_hash and report["seed"]==3241701 and report["seconds"]==120 and
-            len(rows)==len(checked)==362 and len(expected)==827 and
+            len(rows)==len(checked)==399 and len(expected)==926 and
             {str(i) for i in set(expected)-checked}==set(omitted) and checked<=set(expected) and
-            Counter(omitted.values())=={"Weapon or ranged slot":260,"Conditional effect or set":161,
-                "Extra scaling effects":12,"StatBonusArmor has no verified market conversion for spec":22,
-                "StatSpellPiercing has no verified market conversion for spec":10} and
+            Counter(omitted.values())=={"Weapon or ranged slot":292,"Conditional effect or set":187,
+                "Extra scaling effects":14,"StatBonusArmor has no verified market conversion for spec":23,
+                "StatSpellPiercing has no verified market conversion for spec":11} and
             {r["slot"] for r in rows}==slots and {r["spec"] for r in rows}==set(races)):
         return False
     seen=set()
@@ -477,6 +507,26 @@ def evaluate(root):
                 return False
             shown.add(screen)
         return shown==hidden==SCREENS
+    def secondary():
+        return secondary_coverage(read("dungeon-crosscheck"),read("verified-loot"),read("replay-final/drops"))
+    def additional():
+        report=read("forever-additional-dev")
+        rows=report["rows"]
+        winner=report["winner"]
+        change,=winner["changes"]
+        source,=change["sources"]
+        slug="alcaz-prison"
+        sample=read("observed-rates")[slug]["samples"]["257016/276740"]
+        return (sample==[32.6,3248,4] and report["observedRates"]=={slug:dict(source=slug,samples={"257016/276740":sample})}
+                and report["revision"]==read("dev-smoke")["foreverWorker"]
+                and report["engine"]==read("replay-final/wowsims")["engine"]
+                and confirmed(winner,report["baseline"],0) and change["slot"]=="Neck" and change["acquisition"]=="loot"
+                and change["oldItem"]=={"id":6723} and change["item"]=={"id":276740}
+                and source["npcId"]==257016 and source["location"]==slug and
+                source["evidence"]==read("dungeon-crosscheck")["locations"][slug]["source"]
+                and len(rows)==4 and {(r["lang"],r["width"]) for r in rows}==SCREENS
+                and all(not r["errors"] and r["overflow"]==0 and
+                        math.isclose(r["minutes"],2500/sample[0],abs_tol=.05) for r in rows))
     def rare():
         report=read("forever-rare-dev")
         book=read("observed-rates")
@@ -579,7 +629,7 @@ def evaluate(root):
                 all(report[s]=="healthy" for s in ("web","api","forever-market","simulation","postgres","edge")) and
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
-    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
+    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
