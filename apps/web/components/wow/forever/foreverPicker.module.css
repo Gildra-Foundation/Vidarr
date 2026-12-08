@@ -27,3 +27,7 @@
   .weights td small { display:block }
   .weights th { overflow-wrap:anywhere }
 }
+.pick { grid-column:1/-1; min-inline-size:0; border:0; margin:0; padding:0 }
+.pick legend { font-weight:600; color:var(--atlas-text-strong) }
+.pick > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:var(--atlas-space-3); margin-top:var(--atlas-space-3) }
+.result a { color:var(--atlas-accent) }

@@ -7,6 +7,7 @@ import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
 import { AtlasSection } from "@gildra/atlas-ui/AtlasSection";
 import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import type { Lang } from "@/lib/i18n-paths";
+import {instanceName} from "./instanceLocalization";
 import { foreverPickerCopy } from "./foreverPickerCopy";
 import styles from "./foreverPicker.module.css";
 
@@ -44,7 +45,8 @@ function statName(field:string,lang:Lang) {
 
 const slots: readonly string[] = foreverWireSlots;
 const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
-type Options = { houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
+type Location = {id:string;name:string;kind:"dungeon"|"raid";count:number};
+type Options = { locations?:Location[]; houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
 const encounters = {
   "single-target": { en:"Single target", ru:"Одна цель", seconds:120, targets:1 },
   aoe: { en:"Multiple targets", ru:"Несколько целей", seconds:60, targets:5 },
@@ -57,9 +59,10 @@ const preset = (scenario:Scenario):Encounter=>({scenario,fightLengthSeconds:enco
 type Damage = {dps:number;gain:number};
 type Comparison = Encounter & {baselineDps:number;bestDps:Damage;bestValue?:Damage};
 type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardError:number; copper:number;
-  purchases:{name:string;id:number;quantity:number;copper:number}[]; changes:{slot:string;name:string|null;enchantName?:string}[] };
+  purchases:{name:string;id:number;quantity:number;copper:number}[]; changes:{slot:string;name:string|null;oldName?:string;enchantName?:string;
+    item?:{id?:number};oldItem?:{id?:number};acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
-type Job = { slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = { source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -87,7 +90,11 @@ function Recommendation({ row, value, lang, finished }: { row?:Winner|null; valu
       copy.waiting}</p> : <>
       <strong>{value ? fmt(row.gainPerGold ?? 0,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
       <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
-      {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{ru?slotRu[slots.indexOf(c.slot)]??c.slot:c.slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2")} — {c.name??copy.unequip}{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}</li>)}</ul> :
+      {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{ru?slotRu[slots.indexOf(c.slot)]??c.slot:c.slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2")} · {c.oldName??"—"} → {c.name??copy.unequip}{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}
+        {c.sources?.map(route=><div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
+          {instanceName(route.zone,lang)} · {instanceName(route.boss,lang)}</a></div>)}
+        {c.acquisition==="owned" && <small> · {ru?"Уже есть":"Owned"}</small>}
+      </li>)}</ul> :
         <p>{copy.equipped}</p>}
       {!!row.purchases.length && <details><summary>{copy.buyouts}</summary><ul>{row.purchases.map(p=>
         <li key={p.id}>{p.name} ×{p.quantity} · {gold(p.copper)}</li>)}</ul></details>}
@@ -108,9 +115,12 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const sameAsPrimary=(name:Scenario)=>primary?.scenario===name && primary.fightLengthSeconds===encounters[name].seconds && primary.targets===encounters[name].targets;
   const [options,setOptions]=useState<Options|null>(null);
   const [demo,setDemo]=useState("warrior-fury"), [house,setHouse]=useState(0), [budget,setBudget]=useState("10000");
-  const [file,setFile]=useState<File|null>(null), [scope,setScope]=useState("all"), [mode,setMode]=useState("quick");
+  const [file,setFile]=useState<File|null>(null), [selected,setSelected]=useState<number[]>([]), [mode,setMode]=useState("quick");
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState(0);
+  const [source,setSource]=useState("market");
+  const [locations,setLocations]=useState<string[]>([]);
+  const available=options?.locations?.filter(x=>x.count>0)??[];
   const faction=options?.profiles.find(x=>x.id===demo)?.faction;
   useEffect(()=>{
     let live=true;
@@ -152,8 +162,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     try {
       if(!demo && (!file||file.size>250*1024)) throw new Error(t("Select a WoWSims JSON up to 250 KiB.","Выберите JSON WoWSims до 250 КиБ."));
       const profile=demo?undefined:JSON.parse(await file!.text());
-      const selected=scope==="all"?undefined:scope==="rings"?[10,11]:scope==="weapons"?[14,15]:[Number(scope)];
-      const j=await api<Job>(endpoint,"POST",{house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
+      const j=await api<Job>(endpoint,"POST",{source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
         enhanced:mode==="enhanced",slots:selected,encounter:primary,compareScenarios:compare.filter(x=>!sameAsPrimary(x)).map(preset),
         ...(demo?{demo}:{profile})});
       setJob(j); setJobId(j.id); localStorage.setItem(key,j.id);
@@ -200,7 +209,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   }
   const measured=[...(job?.weights??[]),...(job?.weaponWeights??[])];
   return <div className={styles.body}>
-    <AtlasSection id="auction-search" title={t("Character and auction","Персонаж и аукцион")}>
+    <AtlasSection id="auction-search" title={t("Character and gear sources","Персонаж и источники экипировки")}>
       <form className={styles.form} onSubmit={submit}>
         <AtlasField htmlFor="fa-profile" label={t("Character","Персонаж")}>
           <AtlasSelect id="fa-profile" value={demo} onChange={e=>setDemo(e.target.value)}>
@@ -211,6 +220,17 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         {!demo && <AtlasField htmlFor="fa-file" label={t("WoWSims JSON","Файл WoWSims")} hint={t("Include equipment, an explicit APL rotation and encounter settings.","Включите экипировку, ротацию с явным списком действий APL и настройки боя.")}>
           <input required id="fa-file" type="file" accept=".json,application/json" onChange={e=>setFile(e.target.files?.[0]??null)} />
         </AtlasField>}
+        <AtlasField htmlFor="fa-source" label={t("Where to look","Где искать")}>
+          <AtlasSelect id="fa-source" value={source} onChange={e=>{
+            setSource(e.target.value);
+            if(e.target.value==="loot" && mode==="enhanced") setMode("full");
+          }}>
+            <option value="market">{t("Auction house","Аукцион")}</option>
+            <option value="loot">{t("Dungeons and raids","Подземелья и рейды")}</option>
+            <option value="combined">{t("Auction house and drops","Аукцион и добыча")}</option>
+          </AtlasSelect>
+        </AtlasField>
+        {source!=="loot" && <>
         <AtlasField htmlFor="fa-market" label={t("EU · Normal auction house","Аукцион EU · обычные миры")}>
           <AtlasSelect id="fa-market" value={house} onChange={e=>setHouse(Number(e.target.value))}>
             {!options && <option value={0}>{t("Loading markets…","Загружаем аукционы…")}</option>}
@@ -222,13 +242,27 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         <AtlasField htmlFor="fa-budget" label={t("Total budget in gold","Общий бюджет в золоте")}>
           <AtlasInput id="fa-budget" type="number" min={0} max={10000000} step={1} required value={budget} onChange={e=>setBudget(e.target.value)} />
         </AtlasField>
-        <AtlasField htmlFor="fa-slots" label={t("Equipment slots","Слоты экипировки")}>
-          <AtlasSelect id="fa-slots" value={scope} onChange={e=>setScope(e.target.value)}>
-            <option value="all">{t("All slots","Все слоты")}</option><option value="rings">{t("Both rings","Оба кольца")}</option>
-            <option value="weapons">{t("Both hands","Обе руки")}</option>
-            {slots.map((s,i)=><option key={s} value={i}>{ru?slotRu[i]:s}</option>)}
-          </AtlasSelect>
-        </AtlasField>
+        </>}
+        {source!=="market" && <fieldset className={styles.pick}>
+          <legend>{t("Locations","Локации")} · {locations.length}</legend>
+          <AtlasButton type="button" variant="ghost" onClick={()=>setLocations(locations.length===available.length?[]:available.map(x=>x.id))}>
+            {locations.length===available.length?t("Clear locations","Снять все локации"):t("Select all locations","Выбрать все локации")}
+          </AtlasButton>
+          <div>{available.map(x=><AtlasCheckbox key={x.id} id={"fa-location-"+x.id}
+            label={instanceName(x.name,lang)+" · "+x.count} checked={locations.includes(x.id)}
+            onCheckedChange={on=>setLocations(old=>on?[...old,x.id]:old.filter(id=>id!==x.id))}/>)}</div>
+          {options?.locations?.some(x=>!x.count) && <p className={styles.note}>
+            {t("Awaiting verified drops","Ждём подтверждения добычи")} · {options.locations.filter(x=>!x.count).map(x=>instanceName(x.name,lang)).join(", ")}
+          </p>}
+        </fieldset>}
+        <fieldset className={styles.pick} id="fa-slots">
+          <legend>{t("Equipment slots","Слоты экипировки")} · {selected.length} / {slots.length}</legend>
+          <AtlasButton type="button" variant="ghost" onClick={()=>setSelected(selected.length===slots.length?[]:slots.map((_,i)=>i))}>
+            {selected.length===slots.length?t("Clear all slots","Снять все слоты"):t("Select all slots","Выбрать все слоты")}
+          </AtlasButton>
+          <div>{slots.map((name,i)=><AtlasCheckbox key={name} id={"fa-slot-"+i} label={ru?slotRu[i]:name.replace(/([a-z])([A-Z0-9])/g,"$1 $2")}
+            checked={selected.includes(i)} onCheckedChange={on=>setSelected(old=>on?[...old,i]:old.filter(x=>x!==i))}/>)}</div>
+        </fieldset>
         <AtlasField htmlFor="fa-mode" label={copy.searchMode} hint={mode==="quick"?t("Screens up to 72 loadouts in 32 and 100 fights. Finalists get 750. May miss a better option.","До 72 сборок. Отбор за 32 и 100 боёв, финал за 750. Можно пропустить лучший вариант."):
           mode==="enhanced"?t("Includes available permanent enchants, armor kits and scopes in your budget. Can take hours.",
             "Включает в бюджет доступные чары, накладки и прицелы для своих вещей и покупок. Может занять часы."):
@@ -236,7 +270,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
           <AtlasSelect id="fa-mode" value={mode} onChange={e=>setMode(e.target.value)}>
             <option value="quick">{t("Quick · gear","Быстрый · экипировка")}</option>
             <option value="full">{t("Full · gear","Полный · экипировка")}</option>
-            <option value="enhanced">{t("Full · gear and enhancements","Полный · экипировка и улучшения")}</option>
+            {source!=="loot" && <option value="enhanced">{t("Full · gear and enhancements","Полный · экипировка и улучшения")}</option>}
           </AtlasSelect>
         </AtlasField>
         <AtlasField htmlFor="fa-scenario" label={t("Main encounter","Основной бой")}>
@@ -263,7 +297,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
             <AtlasCheckbox key={name} id={"fa-compare-"+name} label={encounterName(preset(name))} checked={compare.includes(name)}
               onCheckedChange={checked=>setCompare(old=>checked?[...old,name]:old.filter(x=>x!==name))}/>)}</div>
         </details>
-        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={!options||!house||busy||pending}>{t("Find gear","Подобрать экипировку")}</AtlasButton></div>
+        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{t("Find gear","Подобрать экипировку")}</AtlasButton></div>
       </form>
       {error && <p role="alert">{error} {!options && <AtlasButton variant="ghost" onClick={()=>{setError("");setReload(n=>n+1)}}>{t("Retry","Повторить")}</AtlasButton>}</p>}
     </AtlasSection>
@@ -282,7 +316,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {job.scored!==undefined && <p>{t("Verified loadouts","Проверено сборок")} · {job.scored.toLocaleString(lang)}
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
-      <div className={styles.results}><Recommendation lang={lang} row={accepted(job.bestDps)} finished={!pending}/><Recommendation lang={lang} row={accepted(job.bestValue)} finished={!pending} value/></div>
+      <div className={styles.results}><Recommendation lang={lang} row={accepted(job.bestDps)} finished={!pending}/>{job.source!=="loot" && <Recommendation lang={lang} row={accepted(job.bestValue)} finished={!pending} value/>}</div>
       {quick && job.bestDps && <div className={styles.weights}>
         <table><caption>{copy.compareTitle}</caption>
           <thead><tr><th>{copy.searchMode}</th><th>{copy.verified}</th>

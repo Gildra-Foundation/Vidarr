@@ -22,7 +22,7 @@ try {
   await page.locator("#fa-file").setInputFiles({name:"hunter.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(profile))});
   await page.locator("#fa-market").selectOption("113");
   await page.locator("#fa-budget").fill("1");
-  await page.locator("#fa-slots").selectOption("16");
+  await page.locator("#fa-slot-16").click();
   await page.locator("#fa-mode").selectOption("enhanced");
   await page.locator("#fa-scenario").selectOption("single-target");
   await page.locator("#fa-seconds").fill("30");

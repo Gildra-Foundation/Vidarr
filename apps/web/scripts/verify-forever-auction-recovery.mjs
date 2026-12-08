@@ -21,6 +21,7 @@ try {
   assert.equal(badOrigin.status(),403);
   const read=id=>context.request.get(api+"?id="+id).then(async r=>r.status()===503?{}:r.json());
   const start=async mode=>{
+    await page.getByRole("button",{name:"Выбрать все слоты"}).click();
     await page.locator("#fa-mode").selectOption(mode);
     const sent=page.waitForResponse(r=>r.url()===api && r.request().method()==="POST");
     await page.getByRole("button",{name:"Подобрать экипировку"}).click();

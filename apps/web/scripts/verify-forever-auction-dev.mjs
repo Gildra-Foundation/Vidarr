@@ -32,7 +32,7 @@ try {
       await page.locator("#fa-file").setInputFiles(path.join(directory,"profiles",file));
       await page.locator("#fa-market").selectOption(String(faction===1?111:113));
       await page.locator("#fa-budget").fill("10000");
-      await page.locator("#fa-slots").selectOption("12");
+      await page.locator("#fa-slot-12").click();
       await page.locator("#fa-mode").selectOption("full");
       const launch = page.waitForResponse(r=>r.url()===endpoint && r.request().method()==="POST");
       const started=Date.now();
