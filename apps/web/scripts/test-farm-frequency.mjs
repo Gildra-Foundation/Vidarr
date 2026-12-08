@@ -81,3 +81,46 @@ assert.equal(dropBossName({npcId:10504,boss:"Lady Illucia Barov"},"ru"),"Lady Il
 console.log("PASS 188 localized Forever bosses and canonical English for all 237 NPCs");
 assert.deepEqual(book["blackrock-spire"].samples["10430/12709"],[19.3,3468,12]);
 assert.deepEqual(book.stratholme.samples["10997/22403"],[17.9,2173,4]);
+
+import {withItemCounts} from "../lib/wow/gear/dropFrequency.ts";
+const counts=read("../data/wow/forever/item-counts.json");
+const reviewed=read("../../../scripts/fixtures/forever-rate-review.json").rows;
+const paired=withItemCounts(book,counts);
+let extra=0;
+for(const {slug:location,id,npcId,url,samples,friendly} of reviewed){
+  const source={location,npcId},target={slot:"MainHand",item:{id},sources:[source]};
+  const subset=selectedRates(paired,[target,target]);
+  assert.equal(frequency(book,source,target.item),undefined);
+  if(!samples.neverff){
+    assert.deepEqual(subset,{});
+    continue;
+  }
+  const [seen,kills]=samples.neverff;
+  assert.deepEqual(friendly,loot.sources[location].drops.find(x=>x.id===id&&x.npcId===npcId).friendly??[]);
+  assert.deepEqual(subset,{[location]:{source:book[location].source,samples:{},counts:{[npcId+"/"+id]:{seen,kills,href:url}}}});
+  const sample=frequency(subset,source,target.item);
+  assert.equal(sample.percent,100*(seen/kills));
+  assert.equal(sample.href,url);
+  assert(sample.lower<sample.percent&&sample.upper>sample.percent&&sample.upper<100);
+  if(id===13505){
+    assert.equal(sample.lower.toFixed(3),"0.028");
+    assert.equal(sample.upper.toFixed(3),"0.368");
+  }
+  const minutes={[location+"/"+npcId]:"25"};
+  assert.equal(farmTimes(subset,[target],minutes,[]).estimates[0].mean,25*kills/seen);
+  assert.equal(farmTimes(subset,[target],minutes,[id]).estimates.length,0);
+  assert.equal(frequency(paired,source,{id,randomSuffix:15}),undefined);
+  assert.equal(frequency(paired,{...source,npcId:1},target.item),undefined);
+  extra++;
+}
+assert.equal(extra,3);
+assert.equal(Object.values(counts).flatMap(zone=>Object.keys(zone)).length,extra);
+assert.throws(()=>withItemCounts(book,{unknown:{}}));
+assert.throws(()=>withItemCounts(book,{stratholme:{"10997/22403":{}}}));
+assert.deepEqual(selectedRates(paired,[a,b]),selectedRates(book,[a,b]));
+for(const diff of [{seen:0},{seen:1.1},{seen:767},{kills:NaN},{kills:-1},{href:"https://azeroth.wiki/forever/items/a?test"}]){
+  const broken=structuredClone(paired);
+  Object.assign(broken.uldaman.counts["6906/9401"],diff);
+  assert.equal(frequency(broken,{location:"uldaman",npcId:6906},{id:9401}),undefined);
+}
+console.log("PASS three item samples, exact times, Wilson limits, 101 gaps and no duplicate or borrowed observations");
