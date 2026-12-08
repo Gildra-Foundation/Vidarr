@@ -152,3 +152,11 @@ When the player selects weapon slots, the picker also measures DPS gained per un
 
 
 Run `node apps/web/scripts/verify-forever-auction-enhancements.mjs "$CHECK"` against dev to test a hunter export with its scope removed. The test checks real price receipts, both winners, three comparisons, a repeated search, keyboard controls and mobile/desktop layout. It needs available scopes on EU 113 within one gold.
+
+## Reconciling dungeon encounter labels
+
+The original dungeon tables can group items under an event or another participant. For rows rejected with `bossOrZone`, `dungeon_evidence.py` reads an offline English Forever item page named `<item-id>.html` in the supplied directory. The checked-in `dungeon-evidence.json` lists each card URL and the SHA-256 of the response captured on 2026-12-08. Only JSON payloads are read. No remote JavaScript is run.
+
+Run `python3 dungeon_evidence.py --database /path/to/db.json --pages /path/to/pages` with the original captures to repeat the extraction. A refreshed page may have a different hash, even for an unchanged drop. For an intentional refresh, use `--write`, inspect the difference, then regenerate with `python3 loot_catalog.py --database /path/to/db.json --write` and check `python3 picker_media.py /path/to/db.json`. Both identity checks must agree on item, levels, zone and creature. A friendly creature is excluded at search time for its own faction and for unknown factions. The auction house faction cannot establish the player's faction.
+
+Observation pairs in the evidence file are counts of occurrences and trials per provider. They belong to that NPC and item. Providers can overlap. Do not combine them or use an NPC sample as a player's probability per dungeon clear.
