@@ -28,3 +28,11 @@ export function checkForeverResult(row:ForeverResult,slots:number[],budget:numbe
       row.purchases.reduce((n,p)=>n+p.copper,0)!==row.copper) throw new Error("invalid_receipt");
   return confirmedGain(row.gain,1.96*row.gainStandardError);
 }
+
+// Zero cost has no DPS/gold ratio. Compare the two accepted results directly.
+type PricedResult = Pick<ForeverResult,"dps"|"copper">;
+export function noPurchaseAdvantage(best?:PricedResult|null, paid?:PricedResult|null) {
+  if (best?.copper!==0 || !paid || !Number.isSafeInteger(paid.copper) || paid.copper<=0 ||
+      !Number.isFinite(best.dps) || !Number.isFinite(paid.dps) || best.dps<paid.dps) return null;
+  return best.dps-paid.dps;
+}

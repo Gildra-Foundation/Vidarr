@@ -10,7 +10,7 @@ import {foreverStorage} from "@/lib/wow/gear/foreverStorage";
 import {parseSimcExport} from "@/lib/wow/gear/simcImport";
 import {useProgress} from "@/lib/wow/gear/useProgress";
 import {foreverWireSlots} from "@/lib/wow/gear/slots";
-import {checkForeverResult} from "@/lib/wow/gear/recommendation";
+import {checkForeverResult,noPurchaseAdvantage} from "@/lib/wow/gear/recommendation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { AtlasCheckbox, AtlasField, AtlasInput, AtlasSelect } from "@gildra/atlas-ui/AtlasField";
 import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
@@ -158,7 +158,7 @@ function SwapItem({name,record,lang,item}:{item?:WornItem;name?:string|null;reco
   </AtlasTooltip>;
 }
 
-function Recommendation({ row, value, lang, finished, records,checks,native,setEffect,observedRates={} }: { setEffect?:SetEffect;native?:NativeCheck;observedRates?:FrequencyBook;checks?:ReturnType<typeof useProgress>;records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
+function Recommendation({ row, freeLead, value, lang, finished, records,checks,native,setEffect,observedRates={} }: { freeLead?:number|null;setEffect?:SetEffect;native?:NativeCheck;observedRates?:FrequencyBook;checks?:ReturnType<typeof useProgress>;records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
   const ru=lang==="ru";
   const copy=foreverPickerCopy[lang];
   const fmt=(n:number,d=2)=>n.toLocaleString(lang,{maximumFractionDigits:d});
@@ -167,9 +167,7 @@ function Recommendation({ row, value, lang, finished, records,checks,native,setE
   const [minutes,setMinutes]=useState<Record<string,string>>({});
   const {attempts,estimates}=farmTimes(observedRates,finished&&row?row.changes:[],minutes,checks?.done??[]);
   const slotLabel=(slot:string)=>ru?slotRu[slots.indexOf(slot)]??slot:slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2");
-  return <article className={styles.result}>
-    <h3>{value ? copy.bestValue : copy.bestDps}</h3>
-    {!row ? <p>{finished ? copy.noGain :
+  const content = !row ? <p>{finished ? copy.noGain :
       copy.waiting}</p> : <>
       <strong>{value ? fmt(row.gainPerGold ?? 0,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
       <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
@@ -237,7 +235,16 @@ function Recommendation({ row, value, lang, finished, records,checks,native,setE
       </details>}
       {!!row.purchases.length && <details><summary>{copy.buyouts}</summary><ul>{row.purchases.map(p=>
         <li key={p.id}>{p.name} ×{p.quantity} · {gold(p.copper)}</li>)}</ul></details>}
-    </>}
+    </>;
+  return <article className={styles.result}>
+    {freeLead!=null && row ? <>
+      <h3>{copy.paidComparison}</h3>
+      <details data-paid-alternative>
+        <summary>{gold(row.copper)} · {fmt(freeLead)==="0" ? copy.matchesFree :
+          (ru?"на ":"")+fmt(freeLead)+" "+copy.belowFree}</summary>
+        {content}
+      </details>
+    </> : <><h3>{value ? copy.bestValue : copy.bestDps}</h3>{content}</>}
   </article>;
 }
 
@@ -377,9 +384,10 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       return checkForeverResult(row,job?.slots??[],job?.budgetCopper??0) ? row : null;
     } catch { return null; }
   }
+  const bestDps=accepted(job?.bestDps), bestValue=accepted(job?.bestValue);
   const checks=useProgress("forever",options?.signedIn?job?.profileKey??"":"");
   const destinations=new Map<string,Destination>();
-  if(job?.state==="done")for(const change of accepted(job.bestDps)?.changes??[]) {
+  if(job?.state==="done")for(const change of bestDps?.changes??[]) {
     const id=foreverProgressId(change.item);
     if(!id||checks.done.includes(id))continue;
     for(const src of change.sources??[]) {
@@ -519,7 +527,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {job.scored!==undefined && <p>{t("Verified loadouts","Проверено сборок")} · {job.scored.toLocaleString(lang)}
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
-      {(pending||job.state==="done")&&<div className={styles.results}><Recommendation key={job.id+"-dps"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.native} setEffect={job.setEffects?.bestDps} row={accepted(job.bestDps)} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation key={job.id+"-value"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.nativeValue} setEffect={job.setEffects?.bestValue} row={accepted(job.bestValue)} finished={job.state==="done"} value/>}</div>}
+      {(pending||job.state==="done")&&<div className={styles.results}><Recommendation key={job.id+"-dps"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.native} setEffect={job.setEffects?.bestDps} row={bestDps} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation key={job.id+"-value"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.nativeValue} setEffect={job.setEffects?.bestValue} row={bestValue} freeLead={noPurchaseAdvantage(bestDps,bestValue)} finished={job.state==="done"} value/>}</div>}
       <RouteJournal sync={options?.signedIn&&job.profileKey?checks:undefined} key={job.id} ru={ru} places={[...destinations.values()]}/>
       {checks.failed && <p role="status">{t("Review the latest checks and retry.","Проверьте отметки и повторите изменение.")}</p>}
       {quick && job.bestDps && <div className={styles.weights}>
