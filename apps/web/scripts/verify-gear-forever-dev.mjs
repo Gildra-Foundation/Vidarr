@@ -85,12 +85,49 @@ async function verify(lang,width){
       await page.mouse.move(0,0);
       await tooltip.waitFor({state:"hidden"});
     }
+    const times=page.locator("#auction-results [data-drop-times]");
+    const rate=page.locator("#auction-results [data-drop-rate]");
+    let observed=null;
+    if(place==="dire-maul"){
+      assert.equal(change.item.id,18397);
+      assert.deepEqual(job.observedRates,{"dire-maul":{source:"dire-maul",samples:{"11487/18397":[19.9,836,8]}}});
+      assert.equal(await rate.innerText(),lang==="ru"?"19,9%":"19.9%");
+      assert.equal(await rate.getAttribute("href"),"https://www.neverff.com/wow-forever/dungeons/dire-maul#boss-8");
+      await times.locator("summary").focus();
+      await page.keyboard.press("Enter");
+      const time=times.locator("input"),estimate=times.locator("li b");
+      await time.waitFor();
+      assert.equal(await estimate.count(),0);
+      assert((await times.innerText()).includes("836"));
+      for(const invalid of ["0","-1","1.5","1441"]){
+        await time.fill(invalid);
+        assert.equal(await estimate.count(),0);
+      }
+      await time.fill("10");
+      await estimate.waitFor();
+      const displayedMinutes=async()=>Number((await estimate.innerText()).replace(",",".").match(/\d+(?:\.\d+)?/)?.[0]);
+      const minutesForTen=await displayedMinutes();
+      assert.equal(minutesForTen,50.3);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+      await page.locator("#auction-results").screenshot({path:out+"-estimate.png"});
+      await time.fill("20");
+      const minutesForTwenty=await displayedMinutes();
+      assert.equal(minutesForTwenty,100.5);
+      await times.locator("summary").click();
+      const [percent,kills]=job.observedRates[place].samples["11487/18397"];
+      observed={npc:change.sources[0].npcId,item:change.item.id,kills,percent,minutesForTen,minutesForTwenty};
+    }else{
+      assert.equal(change.item.id,13960);
+      assert.deepEqual(job.observedRates,{});
+      assert.equal(await rate.count(),0);
+      assert.equal(await times.count(),0);
+    }
     if(!jobs.length)await library.locator("summary").click();
     await library.locator("input:not([type=checkbox])").first().fill(place);
     await library.getByRole("button",{name:/^Save$|^Сохранить$/}).click();
     await library.locator("#fa-saved-"+id).waitFor();
     jobs.push(id);
-    rows.push({lang,width,place,mode:job.mode,state:job.state,winner,baseline:job.baselineDps,engine:job.engineRevision,icons:await pair.count()});
+    rows.push({lang,width,place,observed,mode:job.mode,state:job.state,winner,baseline:job.baselineDps,engine:job.engineRevision,icons:await pair.count()});
   }
   for(const id of jobs)await library.locator("#fa-saved-"+id).click();
   const comparison=library.locator("[data-gear-comparison]");
