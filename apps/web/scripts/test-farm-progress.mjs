@@ -1,3 +1,4 @@
+import {foreverProgressId,isForeverRollId} from "../lib/wow/gear/foreverProgress.ts";
 import assert from "node:assert/strict";
 import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
@@ -34,5 +35,20 @@ try {
   a.change(undefined,undefined,b.read().version,"undo");
   assert.deepEqual(b.read().visits,[]);
   assert.deepEqual(b.read().done,[15]);
+  const f=progressStore("a","forever","same"),device=progressStore("a","forever","same");
+  const pair=[12718,12719].map(randomSuffix=>foreverProgressId({id:9461,randomSuffix}));
+  assert.equal(foreverProgressId({id:9461}),9461);
+  assert(pair.every(isForeverRollId));
+  assert.equal(new Set([...pair,9461,foreverProgressId({id:9462,randomSuffix:12718})]).size,4);
+  for(const id of [2**31,2**31+1,2**31+65536,2**48,NaN])assert.throws(()=>f.change(id,true,f.read().version));
+  for(const randomSuffix of [1.5,-1,65536])assert.equal(foreverProgressId({id:9461,randomSuffix}),undefined);
+  device.change(pair[0],true,device.read().version);
+  assert.deepEqual(f.read().done,[pair[0]]);
+  assert.throws(()=>a.change(pair[0],true,a.read().version));
+  const run={...visit,tracked:pair,drops:[pair[1]]};
+  assert.throws(()=>a.change(undefined,undefined,a.read().version,run));
+  f.change(undefined,undefined,f.read().version,run);
+  assert.deepEqual(device.read().visits,[run]);
+  console.log("PASS specific Forever rolls have distinct progress across devices and cannot enter Retail");
   console.log("PASS progress isolation, stale update, cross-device add/remove and replay rejection");
 } finally {rmSync(dir,{recursive:true,force:true});}

@@ -1,10 +1,11 @@
 import "server-only";
 import {createHmac} from "node:crypto";
 import {farmArchive,archiveLifetime} from "../gearFarm/archive";
+import {isForeverRollId} from "./foreverProgress";
 import type {Visit} from "./routes";
 
-const item=(id:unknown):id is number=>typeof id==="number"&&Number.isSafeInteger(id)&&id>0&&id<=2147483647;
-function visit(raw:unknown):Visit {
+type ItemCheck=(id:unknown)=>id is number;
+function visit(raw:unknown,item:ItemCheck):Visit {
   if(!raw||typeof raw!=="object")throw new Error("invalid_visit");
   const {id,seconds,drops,tracked}=raw as Visit;
   if(typeof id!=="string"||!/^[a-z0-9:-]{1,140}$/.test(id)||!Number.isSafeInteger(seconds)||seconds<=0||seconds>86400||
@@ -16,6 +17,8 @@ function visit(raw:unknown):Visit {
 export function progressStore(owner:string,edition:unknown,profile:unknown) {
   if (!owner || (edition!=="forever" && edition!=="retail") ||
       typeof profile!=="string" || !profile.length || profile.length>1024)throw new Error("invalid_scope");
+  const item:ItemCheck=(id):id is number=>typeof id==="number"&&Number.isSafeInteger(id)&&id>0&&
+    (id<=2147483647||edition==="forever"&&isForeverRollId(id));
   const key=JSON.stringify(["obtained",edition,owner,profile]);
   const archive=farmArchive(key);
   if (!archive || !process.env.AUTH_SECRET)throw new Error("unavailable");
@@ -37,7 +40,7 @@ export function progressStore(owner:string,edition:unknown,profile:unknown) {
       if(run!==undefined){
         if(id!==undefined||obtained!==undefined)throw new Error("invalid_change");
         if(run==="undo")visits.pop();
-        else visits.push(visit(run));
+        else visits.push(visit(run,item));
       }else{
         if(!item(id)||typeof obtained!=="boolean")throw new Error("invalid_change");
         if(obtained)next.add(id);else next.delete(id);
