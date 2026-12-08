@@ -49,6 +49,7 @@ try {
     const result=page.locator("#auction-results");
     const flag=result.locator("[data-rare-kill]");
     await flag.waitFor({timeout:30000});
+    assert((await result.innerText()).includes(lang==="ru"?"Лорд Вальтхалак":"Lord Valthalak"));
     assert.equal((await flag.innerText()).trim(),lang==="ru"?"Редкий · за убийство":"Rare · per kill");
     const rate=result.locator("[data-drop-rate]");
     assert.equal(await rate.innerText(),lang==="ru"?"27,2%":"27.2%");

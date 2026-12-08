@@ -54,3 +54,8 @@ for(const {id,bosses} of foreverRaids){
 }
 assert(raidEncounters["hyjal-summit"].includes("Nythus the Dreambound"));
 console.log("PASS all 22 Forever raid encounters match the loot auditor");
+import {instanceName} from "../components/wow/forever/instanceLocalization.ts";
+assert.equal(instanceName("Lord Valthalak","ru"),"Лорд Вальтхалак");
+assert.equal(instanceName("Lord Valthalak","en"),"Lord Valthalak");
+assert.equal(instanceName("Lord Hel'nurath","ru"),"Лорд Хел'нурат");
+assert.equal(instanceName("Lyn the Ignored","ru"),"Lyn the Ignored");
