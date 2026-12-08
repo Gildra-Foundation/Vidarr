@@ -12,10 +12,14 @@ const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
 const hands=conditional||process.argv.includes("--last-slots");
+const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([hunter,armor,changes,mobs,hands,uldaman].filter(Boolean).length<=1,"Select one control group");
-const prefix=conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const controls=uldaman ? [15,16].flatMap(index=>["RaceOrc","RaceHuman"].map(race=>({
+assert([hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const controls=area ? [false,true].map(pair=>({
+  spec:"warrior-fury",index:0,location:"kroldok-stronghold",item:275006,slot:"head",
+  bossRu:"Nar'gurk",npc:258964,scored:2,companion:pair?275005:null,declined:pair,state:pair?"pair":"single",
+})) : uldaman ? [15,16].flatMap(index=>["RaceOrc","RaceHuman"].map(race=>({
   spec:"warrior-fury",index,race,location:"uldaman",state:race+"-"+index,
   item:index===15?9401:9400,slot:index===15?"off_hand":"ranged",bossRu:"Бейлог",npc:6906,
   scored:race==="RaceOrc"?(index===15?4:3):(index===15?1:2),
@@ -100,7 +104,7 @@ try {
       assert.equal(job.bestDps.changes.length,1);
       assert.deepEqual(job.bestDps.changes[0].item,{id:item});
       assert.deepEqual(job.bestDps.changes[0].oldItem,changes?{id:10410}:old?{id:old}:{});
-      if(hands||uldaman){
+      if(hands||uldaman||area){
         assert.equal(job.scored,scored);
         assert.deepEqual(job.bestDps.changes[0].sources.map(s=>s.npcId),[npc]);
       }
@@ -114,7 +118,7 @@ try {
       assert(!effect.unavailable&&effect.iterations===750);
       assert(Math.abs(effect.gain+effect.withoutGain-job.bestDps.gain)<1e-8);
       assert.deepEqual(effect.lost.map(b=>[b.id,b.count]),changes?[[162,2]]:[]);
-      assert.deepEqual(effect.gained.map(b=>[b.id,b.count]),changes?(state==="exchange"?[[186,3]]:[]):[[hunter?162:122,2]]);
+      assert.deepEqual(effect.gained.map(b=>[b.id,b.count]),changes?(state==="exchange"?[[186,3]]:[]):[[area?2135:hunter?162:122,2]]);
     }
     const rows=[];
     for(const lang of ["ru","en"])for(const width of [390,1440]){
@@ -199,7 +203,7 @@ try {
         setLines.push(await summary.innerText(),...lines);
       }
       await page.evaluate(()=>document.fonts.ready.then(()=>window.scrollTo({top:0,behavior:"instant"})));
-      const bosses=lang==="ru"?hands||uldaman?[bossRu]:mobs?[item===6314?"Командир воргенов Нандос":"Псарь Локси"]:changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
+      const bosses=lang==="ru"?hands||uldaman||area?[bossRu]:mobs?[item===6314?"Командир воргенов Нандос":"Псарь Локси"]:changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
         "Равениан","Сказитель Полкелт","Доктор Теолен Крастинов"]:job.bestDps.changes[0].sources.map(s=>s.boss);
       const text=await result.innerText();
       for(const name of bosses)assert(text.includes(name),name);
@@ -229,12 +233,12 @@ try {
       assert(box&&box.y>100);
       await page.screenshot({fullPage:true,clip:box,path:join(output,prefix+"-"+state+"-"+lang+"-"+width+".png")});
       assert.deepEqual(errors,[]);
-      rows.push({lang,width,overflow,errors,line,bonus,...(hands||uldaman?{profileLabel}:{}),bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
+      rows.push({lang,width,overflow,errors,line,bonus,...(hands||uldaman||area?{profileLabel}:{}),bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
       await page.close();
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
       "bestDps","native","scored","simulationFights","locations","domainExhausted"];
-    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(uldaman?{spec,race}:mobs||conditional?{spec,creature}:armor||changes||hands?{spec}:hunter?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
+    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(uldaman?{spec,race}:mobs||conditional?{spec,creature}:armor||changes||hands?{spec}:hunter||area?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
       ...Object.fromEntries(fields.map(k=>[k,job[k]]))});
     console.log("PASS",state,job.bestDps.gain,job.native?.gain??"unsupported");
     await context.close();
