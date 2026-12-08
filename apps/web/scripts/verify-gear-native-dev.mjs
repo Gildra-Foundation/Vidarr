@@ -24,6 +24,8 @@ try {
     assert(!id);
     const file=new URL("../../../scripts/forever-auction/reference/controls.json.gz",import.meta.url);
     const profile=JSON.parse(gunzipSync(readFileSync(file)))["mage-fire"];
+    // Match market_jobs.demos including the profession required by Robe of the Archmage.
+    Object.assign(profile.raid.parties[0].players[0],{profession1:"Engineering",profession2:"Tailoring"});
     const gear=profile.raid.parties[0].players[0].equipment.items;
     gear[1]={};gear[10]={};
     const post=await api.post(endpoint,{headers:{Origin:host},data:{profile,source:"combined",house:111,
