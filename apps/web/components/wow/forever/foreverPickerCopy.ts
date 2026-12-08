@@ -1,5 +1,11 @@
 export const foreverPickerCopy = {
   en: {
+    effects: {
+      old:"The DPS calculation may miss an effect on your equipped item.",
+      next:"The DPS calculation may miss an effect on the new item.",
+      both:"The DPS calculation may miss effects on both items.",
+      saved:"Some item effects may be missing from the DPS calculation.",
+    },
     manualSaved: "Bags confirmed manually",
     namedProfile: "Use a named WoWSims profile.",
     confirmOwner: "Confirm whose bags these are.",
@@ -62,6 +68,12 @@ export const foreverPickerCopy = {
     buyouts: "Buyout listings",
   },
   ru: {
+    effects: {
+      old:"В расчёте DPS мог не учитываться эффект надетой вещи.",
+      next:"В расчёте DPS мог не учитываться эффект новой вещи.",
+      both:"В расчёте DPS могли не учитываться эффекты обеих вещей.",
+      saved:"Расчёт DPS может не учитывать часть эффектов.",
+    },
     manualSaved: "Сумки подтверждены вручную",
     namedProfile: "Выберите профиль WoWSims с именем персонажа.",
     confirmOwner: "Подтвердите, чьи это сумки.",
