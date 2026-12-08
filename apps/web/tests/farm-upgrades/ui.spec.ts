@@ -671,3 +671,46 @@ test("tank fallback keeps the accepted item in both the slot and dungeon priorit
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
   if(process.env.FARM_FALLBACK_SHOTS)await view.screenshot({path:process.env.FARM_FALLBACK_SHOTS+"/"+info.project.name+".png"});
 });
+
+import holyPriest from "./holy-priest.json";
+test("Holy priest shows selected casts and excludes a single-target loss",async({page},info)=>{
+  const ru=info.project.metadata.locale==="ru";
+  const media=process.env.FARM_HOLY_MEDIA;
+  const activities=holyPriest.map(t=>{
+    const safe=t.itemId===159259;
+    const name=safe?(ru?"Храм Сетралисс":"Temple of Sethraliss"):(ru?"Алтарь Клыков":"Altar of Fangs");
+    const target={...good,...t,entityId:String(t.itemId),deltaDps:undefined,deltaPercent:undefined,name:"Control "+t.itemId,
+      encounterName:"Control "+t.itemId,currentItem:{itemId:t.currentItemId,name:"Control "+t.currentItemId,
+        itemLevel:t.currentItemLevel,slotType:t.slotType}};
+    return {...location,id:String(t.itemId),name,targets:[target]};
+  });
+  await mockFarm(page,{...result([]),role:"healer",activities});
+  if(media)for(const t of holyPriest)for(const id of [t.itemId,t.currentItemId]){
+    await page.route("**/api/wow/transmog/icon?item="+id,route=>
+      route.fulfill({path:media+"/"+id+".jpg",contentType:"image/jpeg"}));
+  }
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  await page.getByRole("button",{name:start}).click();
+  const view=page.locator("[data-farm-role=healer]");
+  const priority=view.locator("[data-farm-priority]");
+  await expect(priority).toContainText(activities[1].name);
+  await expect(priority).not.toContainText(activities[0].name);
+  await expect(view.locator("[data-healing-warning]")).toContainText(/Слабее лечение одной цели|Less single-target healing/);
+  const slot=view.locator("ol > li").filter({hasText:"Control 159259"});
+  await slot.locator("summary").filter({hasText:/Лечение одной цели|Single-target and party/}).press("Enter");
+  await expect(slot).toContainText(ru?"Безмятежность × 5":"Serenity × 5");
+  await expect(slot).toContainText(ru?"Безмятежность на союзников":"Serenity healing on other allies");
+  await expect(slot).not.toContainText(/Молитва исцеления|Prayer of Healing/);
+  await expect(slot).toContainText(ru?"часть выбранных талантов":"some selected talents");
+  if(media)for(const t of holyPriest)for(const id of [t.itemId,t.currentItemId]){
+    const item=view.getByRole("button",{name:new RegExp("^Control "+id+",")});
+    await item.locator("img").evaluate(async img=>{
+      if(!(img instanceof HTMLImageElement))throw Error("Expected an item image");
+      await img.decode();
+      if(img.naturalWidth!==56||img.naturalHeight!==56)throw Error("Wrong Holy priest icon size");
+    });
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+  if(process.env.FARM_HOLY_SHOTS)await view.screenshot({path:process.env.FARM_HOLY_SHOTS+"/"+info.project.name+".png"});
+});
