@@ -17,6 +17,15 @@ CONDITIONAL = ("itemEffects","setName","setId","procRate","mobTypes","creatureFa
                "spellSchool","pseudoStats","areaTypes","weaponSkills","randomSuffixOptions")
 
 
+def engine_id(engine, ident):
+    # The dedicated paladin binary consults a compiled Classic item model
+    # before the supplied catalog. Give verified passive rows a separate,
+    # reversible internal key. Only real Forever IDs cross the API boundary.
+    if engine not in ("spec","paladin") or type(ident) is not int or not 0 < ident < 1_000_000:
+        raise ValueError("Invalid native item identity")
+    return ident + 90_000_000 if engine == "paladin" else ident
+
+
 def passive_row(catalog, ident, engine):
     """Only convert complete, unmodified stat vectors from the pinned database."""
     if type(ident) is not int or ident <= 0 or catalog.resolve({"id":ident})[0] != Variant(ident):
@@ -36,7 +45,7 @@ def passive_row(catalog, ident, engine):
     stats = market_components(catalog.raw_stats(Variant(ident)),engine)
     if not stats:
         raise ValueError("Missing passive stats")
-    return dict(id=ident,name=item["name"],equipSlots=slots,stats=stats,effects=[],
+    return dict(id=engine_id(engine,ident),name=item["name"],equipSlots=slots,stats=stats,effects=[],
                 slot={3:"Shoulder",11:"Finger",12:"Trinket"}.get(kind,slots[0].title()))
 
 
@@ -47,10 +56,14 @@ def combat_data(bundle,engine,catalog,ids):
     if (bundle/"FOREVERSIMS-REVISION").read_text().strip()!=FOREVERSIMS:
         raise ValueError("Unexpected ForeverSims revision")
     source = bundle/"data"
-    if any(row["id"] in ids for row in json.loads((source/"engine-items-extra.json").read_bytes())["items"]):
+    keys = {engine_id(engine,ident) for ident in ids}
+    extra = json.loads((source/"engine-items-extra.json").read_bytes())["items"]
+    if any(row["id"] in keys for row in extra):
         raise ValueError("Conflicting engine item override")
     document = json.loads((source/"items.json").read_bytes())
-    document["items"] = [row for row in document["items"] if row["id"] not in ids]
+    if (keys - ids).intersection(row["id"] for row in document["items"]):
+        raise ValueError("Native key collision")
+    document["items"] = [row for row in document["items"] if row["id"] not in keys]
     document["items"].extend(passive_row(catalog,ident,engine) for ident in sorted(ids))
     with TemporaryDirectory() as working:
         folder = Path(working)
@@ -81,7 +94,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     if not ids or ids.intersection(original.values()) or not EquipLimits(player.catalog.items).valid(original|changed):
         raise ValueError("Incompatible native control")
     control = with_gear(engine,profile,original)
-    trial = with_gear(engine,profile,original|changed)
+    translated = {slot:engine_id(engine,ident) for slot,ident in changed.items()}
+    trial = with_gear(engine,profile,original|translated)
     with combat_data(bundle,engine,player.catalog,ids) as data, Scorer(bundle,data) as scorer:
         before = scorer.score(engine,control)
         after = scorer.score(engine,trial)

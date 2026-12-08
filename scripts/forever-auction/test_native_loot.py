@@ -26,3 +26,29 @@ class NativeDrops(unittest.TestCase):
                       dict(scalingOptions={"0":{"stats":{"12":3}}}),dict(scalingOptions={"0":{}})):
             with self.assertRaises(ValueError):
                 passive_row(MarketCatalog([self.item|patch],[]),30,"spec")
+
+    def test_isolate_paladin_builtin_records_and_reject_collisions(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from inventory import FOREVERSIMS
+        from native_loot import combat_data,engine_id
+        self.assertEqual(engine_id("spec",9479),9479)
+        self.assertEqual(engine_id("paladin",9479),90009479)
+        for key in (-1,0,True,1000000):
+            with self.assertRaises(ValueError):
+                engine_id("paladin",key)
+        with TemporaryDirectory() as working:
+            bundle = Path(working)
+            (bundle/"FOREVERSIMS-REVISION").write_text(FOREVERSIMS)
+            data = bundle/"data"
+            data.mkdir()
+            for filename in ("items.json","engine-items-extra.json"):
+                (data/filename).write_text(json.dumps({"items":[{"id":90000030}]}))
+            with self.assertRaisesRegex(ValueError,"override"):
+                with combat_data(bundle,"paladin",self.catalog,{30}):
+                    self.fail()
+            (data/"engine-items-extra.json").write_text('{"items":[]}')
+            with self.assertRaisesRegex(ValueError,"collision"):
+                with combat_data(bundle,"paladin",self.catalog,{30}):
+                    self.fail()
