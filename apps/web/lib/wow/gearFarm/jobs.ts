@@ -1,4 +1,6 @@
 import "server-only";
+import { farmArchive, archiveLifetime } from "./archive";
+import { farmScopeKey, parseFarmJob } from "./recovery";
 import { randomUUID } from "node:crypto";
 import type { FarmProgress, GearFarmJob, GearFarmResult } from "./types";
 import { farmJobActive, sameFarmScope, validateFarmRequestId, type GearFarmScope } from "./recovery";
@@ -24,6 +26,15 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
   const jobs = new Map<string, Job>(), queue: string[] = [];
   let running = false;
   const retainUntil = (job: Partial<Identity>) => Math.max(now(), Number(job.clientRequestId?.split(":", 1)[0]) || 0) + retention;
+  const archive = (owner: string, scope: GearFarmScope) => farmArchive(JSON.stringify(["job",owner,farmScopeKey(scope)]));
+  function saved(owner: string, scope?: GearFarmScope, id?: string, request?: string) {
+    if (!scope) return null;
+    try {
+      const job = parseFarmJob(archive(owner,scope)?.read(),scope);
+      return job.status === "completed" && job.expiresAt > now() && (!id || job.id === id) &&
+        (!request || job.clientRequestId === request) ? job : null;
+    } catch { return null; }
+  }
   function cleanup() {
     for (const [id, job] of jobs) if (job.expiresAt <= now()) {
       job.controller.abort(new Error("plan_timed_out"));
@@ -80,6 +91,9 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
           if (jobs.get(job.id) !== job || job.status !== "running") continue;
           job.result = result;
           job.status = "completed";
+          if (job.scope && job.clientRequestId) {
+            archive(job.owner,job.scope)?.save({...view(job), expiresAt:now()+archiveLifetime});
+          }
         } catch (error) {
           if (jobs.get(job.id) !== job || !farmJobActive(job)) continue;
           job.status = "failed";
@@ -100,6 +114,8 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
       if (identity) {
         const existing = requestJob(owner, identity);
         if (existing) return view(existing);
+        const completed = saved(owner,identity.scope,undefined,identity.clientRequestId);
+        if (completed) return completed;
         validateFarmRequestId(identity.clientRequestId, now());
       }
       if ([...jobs.values()].some(job => job.owner === owner && farmJobActive(job))) throw new Error("plan_already_running");
@@ -115,14 +131,14 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
     get(owner: string, id: string, scope?: GearFarmScope) {
       cleanup();
       const job = owned(owner, id, scope);
-      return job ? view(job) : null;
+      return job ? view(job) : saved(owner,scope,id);
     },
     discover(owner: string, scope: GearFarmScope, clientRequestId?: string) {
       cleanup();
       const matches = [...jobs.values()].filter(job => job.owner === owner && job.scope && sameFarmScope(job.scope, scope) &&
         (!clientRequestId || job.clientRequestId === clientRequestId)).reverse();
       const job = matches.find(farmJobActive) ?? matches[0];
-      return job ? view(job) : null;
+      return job ? view(job) : saved(owner,scope,undefined,clientRequestId);
     },
     cancel(owner: string, id: string, scope?: GearFarmScope) {
       cleanup();

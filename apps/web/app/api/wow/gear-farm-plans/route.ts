@@ -28,7 +28,7 @@ async function owner() {
   const session = await auth();
   const token = session?.battleNetAccessToken;
   return token ? {
-    id: createHash("sha256").update(`battle-net:${token}`).digest("hex"),
+    id: createHash("sha256").update(session?.farmAccount ? `bnet-account:${process.env.BATTLENET_REGION ?? "eu"}:${session.farmAccount}` : `battle-net:${token}`).digest("hex"),
     token
   } : null;
 }
