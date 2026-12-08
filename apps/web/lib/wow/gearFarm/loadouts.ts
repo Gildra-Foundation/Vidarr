@@ -50,16 +50,34 @@ export function rankFarmSet(a: FarmLoadout, b: FarmLoadout, objective: GearFarmS
   return b.deltaDps - a.deltaDps || a.costCopper - b.costCopper || stops(a) - stops(b);
 }
 
+export type FarmFinalist = { options: Option[]; plan: FarmLoadout; measurement: GearPlanSimulation };
+const stops = (row: FarmFinalist) => row.plan.route.length + Number(row.plan.costCopper > 0);
+export function selectFarmPlans(input: FarmFinalist[], settings: GearFarmSettings) {
+  const valid = input.filter(({plan}) => plan.deltaDps > 0 && plan.deltaPercent > plan.marginPercent);
+  const byDps = (a: FarmFinalist,b: FarmFinalist) => rankFarmSet(a.plan,b.plan,"dps");
+  const winner = valid.sort((a,b) => rankFarmSet(a.plan,b.plan,settings.objective))[0];
+  if (!winner) return {};
+  const cheap = [...valid].sort((a,b) => a.plan.costCopper-b.plan.costCopper || byDps(a,b))[0];
+  const fast = [...valid].sort((a,b) => stops(a)-stops(b) || byDps(a,b))[0];
+  const dps = [...valid].sort(byDps)[0];
+  return { winner, alternatives: {cheap:cheap.plan,fast:fast.plan,dps:dps.plan}, finalists:[...new Set([winner,dps,fast,cheap])] };
+}
+
 export async function measureFarmSets(input: Run) {
   const { settings, baseline } = input;
   const measured = input.options.filter(o => ["simulated", "not_upgrade"].includes(o.target.verification))
     .sort((a,b) => Number(b.target.deltaDps) - Number(a.target.deltaDps) || (a.offer?.costCopper ?? 0) - (b.offer?.costCopper ?? 0));
   const gains = measured.filter(o => o.target.verification === "simulated");
-  const cap = settings.mode === "full" ? 64 : 14;
+  const cap = (settings.mode === "full" ? 64 : 16) * (1 + (settings.depth ?? 0));
+  const plans: FarmFinalist[] = [];
+  for (const o of measured) if (o.measurement) {
+    const {costCopper} = prepareFarmSet(input,[o]);
+    plans.push({options:[o], measurement:o.measurement, plan:describeFarmSet([o],costCopper,baseline,o.measurement)});
+  }
   const proposals = new Map<string, Option[]>();
   let limited = false;
   const propose = (options: Option[]) => {
-    if (!options.length) return;
+    if (!options.length || options.length === 1 && options[0].measurement) return;
     if (settings.vault && options.length !== 1) return;
     const key = JSON.stringify(options.map(o => [o.activityId, o.candidate.slotType, o.variantKey, o.offer?.auctionId]).sort());
     if (proposals.has(key)) return;
@@ -80,32 +98,67 @@ export async function measureFarmSets(input: Run) {
   const best = greedy(gains);
   propose(best);
   if (gains.length) propose([gains[0]]);
-  const places = [...new Set(gains.map(o => o.activityId))];
-  for (const id of places) propose(greedy(gains.filter(o => o.activityId === id)));
-  if (gains.some(o => o.offer)) propose(greedy(gains.filter(o => !o.offer)));
-  // Try alternatives in context, including individually inconclusive items
-  // and paired set pieces. Every reported gain comes from a complete loadout.
-  for (const id of new Set(measured.map(o => o.candidate.constraints.setId).filter(Boolean))) {
-    const pieces = greedy(measured.filter(o => o.candidate.constraints.setId === id));
-    if (pieces.length > 1) propose(greedy(gains, pieces));
-  }
-  for (const option of measured) {
-    if (best.includes(option)) continue;
-    propose(greedy(gains, [option]));
-    if (limited) break;
+  if (!settings.vault) {
+    if (gains.some(o => o.offer)) {
+      propose(greedy(gains.filter(o => !o.offer)));
+      propose(greedy([...gains].sort((a,b) => (a.offer?.costCopper ?? 0) - (b.offer?.costCopper ?? 0))));
+    }
+    // Count surviving worn pieces. Test both a threshold by itself and a
+    // complete setup that keeps the matching worn slots.
+    const worn = (input.equipment.equipped_items ?? []) as {slot?:{type:string}; set?: {item_set?: {id:number}}}[];
+    for (const id of new Set(measured.map(o => o.candidate.constraints.setId).filter(Boolean))) {
+      const keep = new Set(worn.filter(e => e.set?.item_set?.id === id).map(e => e.slot?.type));
+      const pool = measured.filter(o => o.candidate.constraints.setId === id && !keep.has(o.candidate.slotType));
+      const pieces = greedy(pool);
+      for (const threshold of [2,4]) {
+        const needed = threshold - keep.size;
+        if (needed <= 0 || needed > pieces.length) continue;
+        const matching = pieces.slice(0,needed);
+        propose(matching);
+        propose(greedy(gains.filter(o => !keep.has(o.candidate.slotType)), matching));
+      }
+      propose(greedy(gains,greedy(measured.filter(o => o.candidate.constraints.setId === id))));
+    }
+    for (const id of new Set(gains.map(o => o.activityId))) propose(greedy(gains.filter(o => o.activityId === id)));
+    const pools = [...new Set(measured.map(o=>o.candidate.slotType))].map(slot=>measured.filter(o=>o.candidate.slotType===slot));
+    const count = pools.reduce((n,p) => n*(p.length+1),1)-1;
+    if (count <= cap + measured.length) {
+      // Fully enumerate small searches, including pairs with weak singles.
+      const walk = (i:number, picks:Option[]) => {
+        if (i===pools.length) return propose(picks);
+        walk(i+1,picks);
+        for (const o of pools[i]) walk(i+1,[...picks,o]);
+      };
+      walk(0,[]);
+    } else {
+      limited = true;
+      // Try simultaneous swaps before spending the rest on single changes.
+      for (let i=0;i<pools.length && proposals.size < cap/2;i++) {
+        for (let j=i+1;j<pools.length && proposals.size < cap/2;j++) {
+          const pair = [pools[i].find(o=>!best.includes(o)),pools[j].find(o=>!best.includes(o))];
+          if (pair[0] && pair[1]) propose(greedy(gains,[pair[0],pair[1]]));
+        }
+      }
+      for (const option of measured) {
+        if (proposals.size >= cap) break;
+        if (!best.includes(option)) propose(greedy(gains,[option]));
+      }
+      for (const option of best) propose(best.filter(o=>o!==option));
+    }
   }
   const jobs = [...proposals.values()];
-  const plans: { options: Option[]; plan: FarmLoadout; measurement: GearPlanSimulation }[] = [];
+
   let completed = 0;
   const run = async (options: Option[]) => {
     input.signal.throwIfAborted();
     const { prepared, costCopper } = prepareFarmSet(input, options);
     const measurement = await input.simulate(prepared, input.signal);
     const plan = describeFarmSet(options, costCopper, baseline, measurement);
-    if (plan.deltaDps > 0 && plan.deltaPercent > plan.marginPercent) plans.push({ options, plan, measurement });
+    plans.push({ options, plan, measurement });
     input.progress({ phase: "sets", completed: ++completed, total: jobs.length });
   };
   for (let i=0; i<jobs.length; i+=2) await Promise.all(jobs.slice(i,i+2).map(run));
-  plans.sort((a,b) => rankFarmSet(a.plan,b.plan,settings.objective));
-  return { winner: plans[0], simulations: completed, limited: limited || new Set(measured.map(o => o.candidate.slotType)).size > 1 };
+  const ranked = selectFarmPlans(plans,settings);
+  const contenders = [...new Set([...(ranked.finalists ?? []), ...plans.sort((a,b)=>b.plan.dps-a.plan.dps)])];
+  return { ...ranked, plans, contenders, simulations: completed, limited };
 }

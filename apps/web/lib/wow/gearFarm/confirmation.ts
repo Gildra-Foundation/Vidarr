@@ -7,6 +7,7 @@ import type { GearPlanSimulation } from "../auctionGearPlanner";
 import type { FarmActivity, FarmProgress, FarmTarget } from "./types";
 
 export type FarmSimulationOption = {
+  measurement?: GearPlanSimulation;
   offer?: import("../auctionGearTypes").AuctionGearOption;
   activityId: string;
   target: FarmTarget;
@@ -85,6 +86,7 @@ export async function confirmFarmImprovements(input: {
       throw new Error("invalid_simulation_result");
     }
     if (result.engine !== baseline.engine) throw new Error("simulation_version_changed");
+    option.measurement = result;
     const comparison = compareGearSimulationResults(baseline, result);
     // A resolved reward with lower/indeterminate performance is a tested
     // non-upgrade. Only a statistically positive result earns upgrade status.

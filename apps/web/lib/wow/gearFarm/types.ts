@@ -86,6 +86,7 @@ export type GearFarmResult = {
   role?: "tank" | "healer";
   week?: { killed: number[]; resetAt?: string };
   plan?: FarmLoadout;
+  alternatives?: { cheap: FarmLoadout; fast: FarmLoadout; dps: FarmLoadout };
   enhancementStatus?: "unavailable" | "no_gain" | "applied";
   market?: { status: "available" | "unavailable"; updatedAt?: string; variants: number; measured: number };
   character: {
