@@ -11,7 +11,7 @@ export function dungeonPriority(activities:FarmActivity[],done:number[]=[]) {
     return {activity,count,gain};
   }).filter(r=>r.count).sort((a,b)=>b.count-a.count || b.gain-a.gain || a.activity.id.localeCompare(b.activity.id));
 }
-export function otherSources(activities:FarmActivity[],id:string,target:FarmTarget) {
+export function otherSources(activities:FarmActivity[],id:string,target:FarmTarget,expense?:(t:FarmTarget)=>string) {
   const sources=new Set<string>();
   for (const a of activities) {
     if (a.access!=="level_condition_met")continue;
@@ -19,14 +19,14 @@ export function otherSources(activities:FarmActivity[],id:string,target:FarmTarg
       if (t.itemId!==target.itemId || t.slotType!==target.slotType || t.itemLevel!==target.itemLevel ||
           !t.itemLevel || !t.evidence || t.verification==="scaling_unverified" ||
           (a.id===id && t.encounterId===target.encounterId && t.catalyst?.itemId===target.catalyst?.itemId && t.tokenId===target.tokenId)) continue;
-      sources.add([a.name,t.encounterName,t.tokenName??t.catalyst?.name].filter(Boolean).join(" · "));
+      sources.add([a.name,t.encounterName,t.tokenName,expense ? expense(t) : t.catalyst?.name].filter(Boolean).join(" · "));
     }
   }
   return [...sources];
 }
 export function actionList(result:GearFarmResult,done:number[],ru:boolean,cost:(n:number)=>string,expense:(t:FarmTarget,ru:boolean)=>string) {
   const plan=result.plan;
-  if(!plan)return "";
+  if(!plan || result.settings?.vault)return "";
   const lines:string[]=[];
   for(const id of [...plan.route,"auction"]) {
     const name=id==="auction" ? ru?"Рынок":"Market" : result.activities.find(a=>a.id===id)?.name;

@@ -93,7 +93,8 @@ export function FarmRoute({result, ru, exclude, choice, profile}: {
       116670:ru?"Оживить":"Vivify",8936:ru?"Восстановление":"Regrowth",8004:ru?"Исцеляющий всплеск":"Healing Surge",2061:ru?"Быстрое исцеление":"Flash Heal"};
     const spell=spells[top[0]?.t.roleGain?.model?.spell??0];
     return <section className={styles.route} data-farm-role={result.role}>
-      <h4>{metric} · {ru?"Сравнение характеристик":"Stat comparison"}</h4>
+      <h4>{metric} · {ru?"Замены по одному слоту":"Single-slot comparisons"}</h4>
+      {(result.settings?.charges || rows.some(({t})=>t.upgrade)) ? <small>{ru?"Каждая замена рассчитана отдельно с полным запасом ресурсов.":"Each swap is evaluated separately with the full resource balance."}</small> : null}
       {modeled ? <small>{tank
         ? (ru?"Эффективное здоровье против магии. Учтены запас здоровья и универсальность, без защитных способностей.":"Magic effective health from health and versatility, excluding defensive cooldowns.")
         : [spell,ru?"Прямое лечение в секунду с учётом скорости, критов и универсальности. Без талантов, эффектов и избыточного лечения.":"Direct healing per second with haste, crit and versatility. Excludes talents, effects and overhealing."].join(" · ")}</small> :

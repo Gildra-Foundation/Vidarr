@@ -42,7 +42,7 @@ export function FarmTodo({result,ru,done}:{result:GearFarmResult;ru:boolean;done
   </>;
 }
 export function ItemActions({result,ru,target,source,checks}:{result:GearFarmResult;ru:boolean;target:FarmTarget;source:string;checks:ReturnType<typeof useFarmChecks>}) {
-  const alternatives=otherSources(result.activities,source,target);
+  const alternatives=otherSources(result.activities,source,target,t=>expense(t,ru));
   return <>
     <label className={styles.enhance}><input type="checkbox" checked={checks.done.includes(target.itemId)} onChange={()=>checks.toggle(target.itemId)}/>
       {ru?"Уже получил":"Obtained"}</label>
