@@ -44,3 +44,34 @@ try {
   assert.throws(()=>store.read(receipt.importId),/inventory_expired/);
 } finally {Date.now=original;rmSync(dir,{recursive:true,force:true});}
 console.log("Retail NPC import, per-copy binding, privacy and expiration passed");
+
+import {inventoryRanks,matchesEquipped} from "../lib/wow/gearFarm/inventoryRanks.ts";
+import {resourceCost} from "../lib/wow/gearFarm/resources.ts";
+const tracks=[4,5,6].map(level=>({level,bonusId:12840+level,seasonId:37,group:617,itemLevel:303+level*3,currency:{id:3445,amount:20}}));
+const live={tracks:{617:tracks},items:new Map([[159337,{inventoryType:10}]]),
+  bonuses:Object.fromEntries(tracks.map(r=>[r.bonusId,{upgrade:r,itemLevel:{squishEra:2,amount:r.itemLevel}}]))};
+const ranks=(row,hero=40)=>inventoryRanks(live,row,"HANDS",{hero},{8:{character:321,account:321}}).map(r=>r.upgrade);
+for(const {comment,totals} of cases)for(const hero of [0,9,10,19,20,29,30,39,40]){
+  const steps=ranks(parse(comment).bags[0],hero);
+  assert.deepEqual(steps.map(u=>u.cost),totals.filter(t=>t<=hero));
+  assert(steps.every(u=>u.npc&&!u.watermark&&u.crest==="hero"));
+}
+const row=data.bags[0];
+assert.deepEqual(ranks(data.bags[1]).map(u=>u.cost),[0,0]);
+assert.deepEqual(ranks(data.vault[0]).map(u=>u.cost),[0,0]);
+const [a,b]=row.npc;
+for(const npc of [[],[a],[b,a],[a,a],[a,b,b],[a,{...b,currency:3444}],[a,{...b,increment:3}],
+    [{...a,discounted:false},b],[a,{...b,cost:21}],[a,{...b,cost:-1}],[a,{...b,cost:0}],[a,{...b,cost:1.5}]]){
+  assert.deepEqual(ranks({...row,npc},10),[]);
+}
+const pair=ranks(row).map(upgrade=>({upgrade}));
+assert.throws(()=>resourceCost(pair,{hero:39}),/resource_budget/);
+assert.deepEqual(resourceCost(pair,{hero:40}),{hero:40});
+const worn={item:{id:159337},slot:{type:"HANDS"},bonus_list:[12844,88],sockets:[{item:{id:5}},{}],
+  enchantments:[{enchantment_id:7,enchantment_slot:{id:0}}]};
+const good={...row,bonusIds:[88,12844],enchantId:7,gemIds:[5]};
+assert(matchesEquipped(good,[worn]));
+for(const delta of [{slot:"WRIST"},{id:5},{gemIds:[]},{enchantId:6},{bonusIds:[12845,88]}]){
+  assert(!matchesEquipped({...good,...delta},[worn]));
+}
+console.log("PASS NPC totals against Blizzard Lua, 27 budget cases, 12 rejected schedules and exact worn identity");

@@ -37,11 +37,12 @@ export function highWatermark(marks:Marks|undefined,slot:string,inventoryType:nu
   if(![13,14,21,22,23].includes(inventoryType))return 0;
   return Math.max(level(12),Math.min(level(14),level(15)),Math.min(level(13),level(16)));
 }
-export function upgradeSteps(data:FarmSeason,bonusId:number,settings:Resources,watermark=0) {
+export function upgradeSteps(data:FarmSeason,bonusId:number,settings:Resources|null,watermark=0,npc?:import("../gear/simcImport").NpcStep[]) {
   const origin=data.bonuses[bonusId]?.upgrade;
   if (!origin || origin.seasonId!==37) return [];
   const crest=currencies[origin.group-615];
-  if(!crest || (!settings[crest]&&!watermark))return [];
+  if(!crest || (!npc&&!settings?.[crest]&&!watermark))return [];
+  if(npc&&npc.length!==6-origin.level)return [];
   const steps=[];
   let cost=0,baseCost=0;
   for(let n=origin.level+1;n<=6;n++){
@@ -50,11 +51,22 @@ export function upgradeSteps(data:FarmSeason,bonusId:number,settings:Resources,w
     if(!rank || !rank.currency || rank.currency.id!==3443+origin.group-615 ||
         !Number.isSafeInteger(rank.currency.amount) || rank.currency.amount<=0 ||
         bonus?.itemLevel?.squishEra!==2 || bonus.itemLevel.amount!==rank.itemLevel ||
-        bonus.upgrade?.group!==origin.group || bonus.upgrade.level!==n || bonus.upgrade.seasonId!==37) break;
+        bonus.upgrade?.group!==origin.group || bonus.upgrade.level!==n || bonus.upgrade.seasonId!==37) {
+      if(npc)return [];
+      break;
+    }
     baseCost+=rank.currency.amount;
-    if(rank.itemLevel>watermark)cost+=rank.currency.amount;
-    if(cost>(settings[crest]??0))break;
-    steps.push({bonusId:rank.bonusId,level:rank.itemLevel,upgrade:{crest,cost,...(cost<baseCost?{baseCost,watermark}:{}),from:origin.itemLevel,rank:n}});
+    if(npc){
+      const step=npc[n-origin.level-1];
+      if(!step||step.rank!==n||step.increment!==rank.itemLevel-origin.itemLevel||step.currency!==rank.currency.id||
+        !Number.isSafeInteger(step.cost)||step.cost<0||step.cost>rank.currency.amount||
+        step.discounted!==(step.cost<rank.currency.amount))return [];
+      cost+=step.cost;
+    }else if(rank.itemLevel>watermark)cost+=rank.currency.amount;
+    // Check the entire quote even when the last ranks are out of budget.
+    if(settings&&cost>(settings[crest]??0))continue;
+    steps.push({bonusId:rank.bonusId,level:rank.itemLevel,upgrade:{crest,cost,...(npc?{npc:true as const}:{}),
+      ...(cost<baseCost?{baseCost,...(npc?{}:{watermark})}:{}),from:origin.itemLevel,rank:n}});
   }
   return steps;
 }
