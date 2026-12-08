@@ -4,10 +4,28 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_exact_suffix_domain_requires_every_roll_and_a_significant_winner(self):
+        path=Path(__file__).parent
+        domain=json.loads((path/"fixtures/forever-roll-domain.json").read_bytes())
+        sources=json.loads((path/"forever-auction/suffix-drops.json").read_bytes())["sources"]
+        options,=[r["suffixes"] for r in sources["uldaman"] if r["id"]==11118]
+        check=lambda data:roll_domain(data,options,domain["engine"])
+        self.assertTrue(check(domain))
+        self.assertEqual(domain["winner"],13093)
+        self.assertFalse(check(domain|dict(winner=options[0])))
+        self.assertFalse(check(domain|dict(rows=domain["rows"][1:])))
+        self.assertFalse(check(domain|dict(samples=2)))
+        self.assertFalse(check(domain|dict(otherRing=11118)))
+        for key,value in [("dps",-1),("gain",0),("suffix",-1),("error",float("nan")),("confirmed",False)]:
+            changed=deepcopy(domain)
+            next(r for r in changed["rows"] if r["suffix"]==13093)[key]=value
+            self.assertFalse(check(changed),key)
+
+
     def test_healer_outcomes_match_unhealed_damage_and_reject_broken_comparisons(self):
         path=Path(__file__).parent.parent/"apps/web/tests/farm-upgrades/healer-control.json"
         trials=[r["roleGain"]["model"]["trials"] for r in json.loads(path.read_bytes())]

@@ -260,6 +260,87 @@ def native_probe(r, expected, race, repeat):
             r["direct"]==r["probe"] and fullmatch("[a-f0-9]{64}",r["direct"]))
 
 
+def roll_catalog(data, audit, replay, icons):
+    from collections import Counter, defaultdict
+    if not (data["edition"]=="forever" and data["catalog"]==audit["catalog"]==replay["catalog"]
+            and replay["iterations"]>=2 and len(data["excluded"])==30):
+        return False
+    expected=defaultdict(set)
+    unresolved=Counter((r["slug"],r["id"]) for r in audit["excluded"] if r["reason"]=="unresolvedSuffix")
+    for r in data["excluded"]:
+        if r["reason"]!="bossOrZone":
+            return False
+        unresolved[(r["slug"],r["id"])]-=1
+    for slug,rows in data["sources"].items():
+        if slug not in audit["locations"] or slug in RAIDS:
+            return False
+        for row in rows:
+            unresolved[(slug,row["id"])]-=1
+            if (not row["boss"] or not row["npcId"] or not row["suffixes"] or
+                    sorted(set(row["suffixes"]))!=row["suffixes"]):
+                return False
+            for suffix in row["suffixes"]:
+                if type(suffix)!=int or not 1<=suffix<65536:
+                    return False
+                expected[(row["id"],suffix)].add((slug,row["npcId"]))
+    if (any(unresolved.values()) or len(expected)!=1182 or sum(map(len,expected.values()))!=1217 or
+        len(icons)!=40 or {r["id"] for r in icons}!={key[0] for key in expected} or
+        not all(min(r["width"],r["height"])>=32 and len(r["sha256"])==64 and
+                r["path"].startswith("/images/wow/forever/icons/") for r in icons)):
+        return False
+    for r in replay["rows"]:
+        routes=expected.pop((r["id"],r["suffix"]),None)
+        if not routes or sorted(routes)!=sorted(map(tuple,r["routes"])) or len(r["sampleHash"])!=64:
+            return False
+    return (not expected and Counter(r["profile"] for r in replay["rows"])==replay["profiles"]
+            and {k.split("-")[0] for k in replay["profiles"]}==CLASSES)
+
+
+def roll_domain(doc, options, engine):
+    if (doc["engine"]!=engine or doc["item"]!=11118 or doc["samples"]!=750 or doc["seed"]!=3241701 or
+        doc["otherRing"]!=22339 or len(doc["rows"])!=len(options) or len(options)!=35 or
+        {r["suffix"] for r in doc["rows"]}!=set(options)):
+        return False
+    for r in doc["rows"]:
+        if not (math.isfinite(r["dps"]) and r["dps"]>0 and math.isfinite(r["error"]) and r["error"]>=0 and
+                math.isclose(r["dps"]-doc["baseline"],r["gain"],rel_tol=0,abs_tol=1e-8) and
+                r["confirmed"] is (r["gain"]>1.96*r["error"])):
+            return False
+    confirmed_rows=[r for r in doc["rows"] if r["confirmed"]]
+    return bool(confirmed_rows) and min(confirmed_rows,key=lambda r:(-r["dps"],r["suffix"]))["suffix"]==doc["winner"]
+
+
+def conditional_winner(run, control, views, table, smoke, domain):
+    winner=run["bestDps"]
+    change,=winner["changes"]
+    src,=change["sources"]
+    suffix=change["item"]["randomSuffix"]
+    ring,=[r for r in table["sources"]["uldaman"] if r["id"]==11118]
+    if not roll_domain(domain,ring["suffixes"],run["engineRevision"]):
+        return False
+    option,=[r for r in domain["rows"] if r["suffix"]==suffix]
+    if not (run["mode"]=="full" and run["domainExhausted"] and int(run["domainSize"])==run["visited"]==37 and
+            run["scored"]==36 and suffix==domain["winner"] and domain["baseline"]==control["baseline"] and
+            all(math.isclose(option[k],control[k],rel_tol=0,abs_tol=1e-8) for k in ("gain","error","dps")) and
+            run["revision"]==smoke["foreverWorker"] and run["engineRevision"]==control["engine"]
+            and run["source"]=="loot" and run["slots"]==[10] and run["locations"]==["uldaman"]
+            and run["randomProperties"] is True and run["observedRates"]=={} and run["native"]=={"unsupported":True}
+            and change["slot"]=="Finger1" and change["oldItem"]=={} and change["acquisition"]=="loot"
+            and change["item"]==control["item"]==dict(id=11118,randomSuffix=suffix)
+            and src["randomSuffix"]==suffix and src["location"]=="uldaman"
+            and any(row["id"]==11118 and row["npcId"]==src["npcId"] and suffix in row["suffixes"]
+                    for row in table["sources"]["uldaman"])
+            and control["directMatchesInjected"] is True and control["availableByDefault"] is False
+            and control["samples"]==750 and confirmed(winner,run["baselineDps"],0)
+            and all(math.isclose(x,y,abs_tol=1e-8,rel_tol=0) for x,y in (
+                (control["baseline"],run["baselineDps"]),(control["dps"],winner["dps"]),
+                (control["gain"],winner["gain"]),(control["error"],winner["gainStandardError"])))):
+        return False
+    return (len(views)==4 and {(r["lang"],r["width"]) for r in views}==SCREENS and
+            all(r["roll"]==suffix and r["overflow"]==0 and not r["errors"] and
+                all(r[k] is True for k in ("icon","tooltip","journal","conditional","noRate")) for r in views))
+
+
 def healing_outcome(trials):
     # Reconstruct the comparison from unhealed damage rather than reported HPS.
     if len(trials)!=2:
@@ -545,6 +626,13 @@ def evaluate(root):
         return (table["catalog"]==probes["catalog"]==read("replay-final/drops")["catalog"]
                 and probes["loot"]==inputs["verified-loot"] and probes["iterations"]>=2
                 and probes["engine"]==read("replay-final/wowsims")["engine"] and route_coverage(table,probes))
+    def rolls():
+        replay=read("forever-suffix-replay")
+        return (replay["engine"]==read("replay-final/wowsims")["engine"] and
+                roll_catalog(read("suffix-drops"),read("replay-final/drops"),replay,read("forever-roll-icons")))
+    def roll_winner():
+        return conditional_winner(read("forever-roll-dev"),read("forever-roll-winner"),read("forever-roll-ui"),
+                                  read("suffix-drops"),read("dev-smoke"),read("forever-roll-domain"))
     def roster():
         audit=read("replay-final/drops")["locations"]
         reference=read("raid-evidence")
@@ -834,7 +922,7 @@ def evaluate(root):
                 all(report[s]=="healthy" for s in ("web","api","forever-market","simulation","postgres","edge")) and
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
-    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
+    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("setControls",set_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
