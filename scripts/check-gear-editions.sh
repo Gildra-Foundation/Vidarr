@@ -9,10 +9,12 @@ out=$(realpath -m "${GEAR_REPORT_DIR:-.artifacts/gear-editions}")
 mkdir -p "$out"
 python3 -m unittest discover -s scripts/forever-auction
 python3 scripts/forever-auction/picker_media.py "$db"
+python3 scripts/forever-auction/suffix_drops.py --database "$db"
 python3 scripts/forever-auction/loot_catalog.py --database "$db" --report "$out/drops.json"
 (
   cd apps/web
   args=(--experimental-transform-types --no-warnings --import ./tests/auction/resolve.mjs)
+  node "${args[@]}" scripts/verify-gear-roll-icons.mjs "$out"
   for test in scripts/test-{farm-*,gear-farm*}.mjs; do
     [[ "$test" == *test-farm-run-report* ]] && continue
     echo "TEST $test"
@@ -23,5 +25,6 @@ python3 scripts/forever-auction/loot_catalog.py --database "$db" --report "$out/
 if [[ ${1:-} == --replay ]]; then
   python3 "$root/scripts/forever-auction/native_loot.py" --bundle "${FOREVER_NATIVE_BUNDLE:?}" --database "$db" --report "$out/foreversims.json"
   python3 "$root/scripts/forever-auction/verify_loot.py" --bundle "${FOREVER_REFERENCE_BUNDLE:?}" --database "$db" --report "$out/wowsims.json"
+  python3 "$root/scripts/forever-auction/verify_suffix_drops.py" --bundle "$FOREVER_REFERENCE_BUNDLE" --database "$db" --report "$out/forever-suffix-replay.json"
   python3 "$root/scripts/forever-auction/verify_native_drops.py" --bundle "$FOREVER_NATIVE_BUNDLE" --database "$db" --report "$out/native-drops.json"
 fi
