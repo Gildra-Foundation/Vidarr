@@ -5,7 +5,7 @@ checkout=${1:?expected WoWSims Forever Git checkout}
 dest=${2:?expected new reference bundle directory}
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revisions"]["wowSims"])' "$here/../coverage.json")
-case "${3:-}" in ""|--set-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
+case "${3:-}" in ""|--set-control|--stat-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
 test ! -e "$dest"
 mkdir -p "$(dirname "$dest")"
 dest="$(cd "$(dirname "$dest")" && pwd)/$(basename "$dest")"
@@ -23,6 +23,10 @@ if [ "${3:-}" = --set-control ]; then
   sed -i '/^[[:space:]]*sim.RegisterAll()$/a\	disablePair()' "$scratch/cmd/gildra-probe/main.go"
   grep -q '^[[:space:]]*disablePair()$' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-no-pair ./cmd/gildra-probe)
+fi
+if [ "${3:-}" = --stat-control ]; then
+  cp "$here/stat_control.go" "$scratch/cmd/gildra-probe/main.go"
+  (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/stats ./cmd/gildra-probe)
 fi
 cp "$scratch/LICENSE" "$scratch/bundle/LICENSE"
 printf '%s\n' "$revision" > "$scratch/bundle/WOWSIMS-REVISION"

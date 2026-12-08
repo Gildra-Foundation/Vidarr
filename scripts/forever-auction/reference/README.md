@@ -36,3 +36,14 @@ python3 scripts/forever-auction/verify_pair_effects.py --bundle "$CONTROL_BUNDLE
 ```
 
 The mage wears 14626 and 14629. The hunter wears 6473 and 10410. For each profile compare one piece, two pieces, the same gear without the pair effect, restoration via the equivalent stat on the second item, removal via a negative stat on the intact pair and removal of the item. The 750 individual samples must agree for each equivalent pair. Only the difference between identical equipment with and without the callback isolates the bonus. The screenshots and total improvement describe the whole swap.
+
+### Bonus armor
+
+Build the offline stat probe in a fresh directory. It uses ComputeStats on the same nine profiles and the same pinned upstream revision. Run after building the native drop report.
+
+```sh
+scripts/forever-auction/reference/build.sh "$WOWSIMS_CHECKOUT" "$STAT_BUNDLE" --stat-control
+python3 scripts/forever-auction/verify_bonus_armor.py --bundle "$STAT_BUNDLE" --native "$FOREVER_NATIVE_BUNDLE" --database "$FOREVER_DATABASE" --reports "$out"
+```
+
+For each legal placement remove exactly the listed bonus armor, then separately remove the same amount of regular armor. Compare the change in final armor against an independent native slot probe. Only positive matching effects proceed to the offline probe of the complete item and its separate stat vector. The resulting evidence applies to the tested presets and positions only. It never changes the shipped catalog.
