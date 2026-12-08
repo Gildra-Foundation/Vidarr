@@ -190,7 +190,7 @@ def price_matches(run, snapshot):
 
 def matches_replay(run, goal, replay):
     winner=run[goal]
-    index={"Neck":"1","Finger1":"10","Wrist":"5","Legs":"8"}
+    index={"Neck":"1","Finger1":"10","Wrist":"5","Legs":"8","Back":"3","Waist":"7"}
     swaps={index[c["slot"]]:c["item"] for c in winner["changes"]}
     return (replay["spec"]==run.get("spec","mage-fire") and replay["goal"]==goal and
             len(swaps)==len(winner["changes"]) and replay["changes"]==swaps and
@@ -876,7 +876,7 @@ def same_continuation(control, resumed):
 
 def native_match(run, row, goal, revision):
     check=row["presetCheck"]
-    slots={"1":"neck","10":"finger1","5":"wrist","8":"legs"}
+    slots={"1":"neck","10":"finger1","5":"wrist","8":"legs","3":"back","7":"waist"}
     return (matches_replay(run,goal,row) and check==run["native" if goal=="bestDps" else "nativeValue"]
             and check["preset"]==row["spec"] and check["engine"]=="ForeverSims" and check["revision"]==revision
             and all(set(item)=={"id"} for item in row["changes"].values())
@@ -935,6 +935,41 @@ def check_sets(runs, replay, worker, engine, revision, hunter=False):
                     for r in screens)):
             return False
         if pair:
+            if run["native"]!=row["presetCheck"] or run["native"]!={"unsupported":True}:
+                return False
+        elif not native_match(run,row,"bestDps",revision):
+            return False
+    return True
+
+
+def armor_swaps(before,after,proof,worker,engine,revision):
+    controls={"warrior-fury","rogue-combat","paladin-retribution","druid-balance","shaman-elemental"}
+    if not (len(before)==len(after)==len(proof["rows"])==len(controls)
+            and {r["spec"] for r in after}==controls and proof["revision"]==worker
+            and proof["engine"]==engine and proof["iterations"]==750 and proof["seed"]==3241701):
+        return False
+    for old,run,row in zip(before,after,proof["rows"],strict=True):
+        spec=run["spec"]
+        index,slot,location,item,npc=((7,"Waist","the-drowned-city",274605,260042)
+            if spec in ("druid-balance","shaman-elemental") else (3,"Back","scholomance",18689,10503))
+        winner=run["bestDps"]
+        if not (old["revision"]=="20c0290cc2768556d702a1880f6863f7f33bd10d" and
+                old["revision"]!=worker and old["native"]=={"unsupported":True}
+                and run==old|{"native":run["native"],"revision":worker} and run["engineRevision"]==engine
+                and run["engine"]=="WoWSims Forever" and run["source"]=="loot" and run["mode"]=="full"
+                and run["locations"]==[location] and run["slots"]==[index] and run["foreignGuestHTTP"]==404
+                and run["domainExhausted"] is True and run["scored"]==2 and run["simulationFights"]==1500
+                and winner["gain"]>1.96*winner["gainStandardError"]>=0 and winner["copper"]==0
+                and winner["lots"]==winner["purchases"]==[] and len(winner["changes"])==1
+                and math.isclose(winner["gain"],winner["dps"]-run["baselineDps"],rel_tol=0,abs_tol=1e-8)):
+            return False
+        change=winner["changes"][0]
+        if not (change["slot"]==slot and change["item"]=={"id":item} and change["oldItem"]=={}
+                and change["acquisition"]=="loot"
+                and [(s["location"],s["npcId"]) for s in change["sources"]]==[(location,npc)]
+                and matches_replay(run,"bestDps",row)):
+            return False
+        if spec=="rogue-combat":
             if run["native"]!=row["presetCheck"] or run["native"]!={"unsupported":True}:
                 return False
         elif not native_match(run,row,"bestDps",revision):
@@ -1143,6 +1178,10 @@ def evaluate(root):
                 definitions["revision"]==read("replay-final/wowsims")["engine"] and
                 native_vectors(read("verified-loot"),read("replay-final/native-drops"),
                                read("replay-final/foreversims")[0]["revision"],inputs["verified-loot"],membership,definitions))
+    def armor_dev():
+        return armor_swaps(read("forever-armor-before"),read("forever-armor-dev"),read("forever-armor-replay"),
+            read("dev-smoke")["foreverWorker"],read("replay-final/wowsims")["engine"],
+            read("replay-final/foreversims")[0]["revision"])
     def hunter_controls():
         runs=read("forever-hunter-dev")
         before=read("forever-hunter-before")
@@ -1374,7 +1413,7 @@ def evaluate(root):
     for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("itemCountUI",counted),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("controlledBank",controlled_bank),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("armorControls",lambda:armor_controls(read("forever-armor-audit"),
                 read("replay-final/native-drops"),read("replay-final/wowsims")["engine"])),
-            ("setControls",set_controls),("hunterControls",hunter_controls),("pairEffects",pair_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
+            ("setControls",set_controls),("hunterControls",hunter_controls),("armorSwaps",armor_dev),("pairEffects",pair_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
             ("healerRoutes",lambda:healer_routes(read("healer-swaps"),read("healer-routes"))),

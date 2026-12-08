@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -295,6 +295,47 @@ class Acceptance(unittest.TestCase):
             self.assertFalse(same_continuation(control,report|dict(result=control|{key:None})))
         for key in set(report)-{"result"}:
             self.assertFalse(same_continuation(control,report|{key:200}))
+
+    def test_scoped_armor_refuses_wrong_source_revision_and_class(self):
+        before,after,rows=[],[],[]
+        for spec in ("rogue-combat","warrior-fury","paladin-retribution","druid-balance","shaman-elemental"):
+            index,slot,location,item,npc=((7,"Waist","the-drowned-city",274605,260042)
+                if spec in ("druid-balance","shaman-elemental") else (3,"Back","scholomance",18689,10503))
+            choice=dict(slot=slot,item={"id":item},oldItem={},acquisition="loot",
+                        sources=[dict(location=location,npcId=npc)])
+            win=dict(dps=102,gain=2,gainStandardError=.1,copper=0,lots=[],purchases=[],changes=[choice])
+            sample=dict(engine="WoWSims Forever",engineRevision="go",revision="20c0290cc2768556d702a1880f6863f7f33bd10d",
+                        spec=spec,source="loot",mode="full",slots=[index],locations=[location],bestDps=win,
+                        native=dict(unsupported=True),foreignGuestHTTP=404,domainExhausted=True,scored=2,
+                        simulationFights=1500,baselineDps=100)
+            result=sample["native"] if spec=="rogue-combat" else dict(engine="ForeverSims",preset=spec,
+                revision="native",iterations=750,duration=120,seed=3241701,baseline=99,dps=100,gain=1,
+                standardError=.2,changes={slot.lower():item},emptySlots=[slot.lower()])
+            before.append(sample)
+            after.append(sample|dict(revision="dev",native=result))
+            rows.append(dict(spec=spec,goal="bestDps",changes={str(index):{"id":item}},
+                             baseline=100,dps=102,gain=2,standardError=.1,presetCheck=result))
+        proof=dict(rows=rows,revision="dev",engine="go",iterations=750,seed=3241701)
+        def valid():
+            return armor_swaps(before,after,proof,"dev","go","native")
+        self.assertTrue(valid())
+        for path,value in [((0,"revision"),"dev"),((0,"foreignGuestHTTP"),200),
+                           ((1,"bestDps","changes",0,"sources",0,"npcId"),1),
+                           ((1,"bestDps","gain"),8),((4,"slots"),[3])]:
+            target=before
+            for key in path[:-1]:
+                target=target[key]
+            old=target[path[-1]]
+            target[path[-1]]=value
+            self.assertFalse(valid())
+            target[path[-1]]=old
+        for row in rows:
+            native=row["presetCheck"]
+            row["presetCheck"]={"unsupported":False}
+            self.assertFalse(valid())
+            row["presetCheck"]=native
+        rows[0]["presetCheck"]=after[0]["native"]=rows[1]["presetCheck"]
+        self.assertFalse(valid())
 
     def test_bonus_armor_depends_on_actual_class_response(self):
         row=dict(spec="druid-balance",amount=20,fieldDelta=92,baseDelta=92,nativeDelta=92,
