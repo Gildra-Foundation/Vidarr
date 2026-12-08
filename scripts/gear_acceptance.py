@@ -7,6 +7,7 @@ import sys
 
 import gear_effect_audit as effects
 import gear_hand_audit as hands
+import gear_inventory_audit as inventory_audit
 import gear_healing_audit as healing_audit
 
 CLASSES=set("druid hunter mage paladin priest rogue shaman warlock warrior".split())
@@ -1916,6 +1917,10 @@ def evaluate(root):
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("itemCountUI",counted),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("controlledBank",controlled_bank),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
+            ("handArmor",lambda:inventory_audit.measurements(
+                read("inventory-armor/final/hand-armor"),read("inventory-armor/repeat/hand-armor"),read("inventory-armor/native-hand-armor"))),
+            ("inventorySearches",lambda:inventory_audit.inventory(*inventory_audit.inputs(
+                lambda name:read("inventory-armor/"+name),read("dev-smoke")["foreverWorker"],root/"inventory-armor"))),
             ("conditionalControls",lambda:hands.conditional_controls(
                 read("conditional-slots"),read("native-creature-slots"),read("conditional-negative"),
                 read("replay-final/wowsims")["engine"],read("replay-final/native-drops"))),

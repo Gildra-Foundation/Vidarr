@@ -7,6 +7,7 @@ from pathlib import Path
 
 import gear_effect_audit as effects
 import gear_hand_audit as h
+import gear_inventory_audit as inventory_audit
 import gear_healing_audit as healing
 from gear_acceptance import creature_interactions, live_price_views, market_tooltips, mob_domain, mob_searches, raid_guard
 
@@ -35,6 +36,34 @@ def verify(d):
         return dict(group=name, passedOriginal=True, rejected=passed)
 
     rows = [
+        cases(
+            "handArmor", inventory_audit.measurements,
+            [read("inventory-armor/"+k) for k in ("final/hand-armor","repeat/hand-armor","native-hand-armor")],
+            [
+                ("missing bonus contribution", [0, 'rows', 0, 'bonus'], 0),
+                ("changed native armor delta", [1, 'rows', 0, 'nativeDelta'], 0),
+                ("wrong placement slot", [2, 'placements', 0, 2], 'ranged'),
+                ("altered shield fingerprint", [2, 'items', '6447'], '0'),
+            ],
+        ),
+        cases(
+            "inventorySearches", inventory_audit.inventory,
+            inventory_audit.inputs(lambda name: read("inventory-armor/"+name), worker, d/"inventory-armor"),
+            [
+                ("inflated inventory count", [0, 0, 'inventoryCount'], 2),
+                ("wrong DEV release", [1, 0, 'revision'], 'x'),
+                ("changed native gain", [1, 0, 'native', 'gain'], 100),
+                ("charged for owned item", [1, 0, 'bestDps', 'copper'], 1),
+                ("unmeasured rogue conversion", [1, 2, 'native', 'unsupported'], False),
+                ("altered offline estimate", [2, 0, 'gain'], 0),
+                ("different live replay", [3, 3, 'native', 'gain'], 0),
+                ("other guest can read search", [4, 'foreign'], 200),
+                ("wrong search slot", [4, 'slots'], [1]),
+                ("keyboard inaccessible", [5, 1, 'keyboard'], False),
+                ("clipped view", [5, 3, 'overflow'], 1),
+                ("wrong displayed item", [5, 0, 'item'], 0),
+            ],
+        ),
         cases(
             "itemEffects", effects.valid,
             [*(read("effect-searches/"+k) for k in ("before","after","replay","picker-effects")),read("dev-smoke"),d],

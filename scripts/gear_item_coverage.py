@@ -60,7 +60,7 @@ def export(root, database):
     audit = evaluate(root)
     for check in (
         "dungeons", "nativeVectors", "armorControls", "creatureControls",
-        "handControls", "hordeControls", "conditionalControls",
+        "handControls", "hordeControls", "conditionalControls", "handArmor",
     ):
         if audit["checks"][check] != "pass":
             raise ValueError(f"Unverified evidence for {check}")
@@ -91,6 +91,8 @@ def export(root, database):
         controls[ident].append(f"{spec} / {slot} / {TARGETS[target]}")
     for spec, ident, slot, target, _ in read("native-creature-slots")["placements"]:
         controls[ident].append(f"{spec} / {slot} / {TARGETS[target]}")
+    for spec, ident, slot, _ in read("inventory-armor/native-hand-armor")["placements"]:
+        controls[ident].append(f"{spec} / {slot} / броня")
     excluded = read("forever-hands")["excluded"]
     for key in ("native-hands", "native-horde"):
         table = read(key)
