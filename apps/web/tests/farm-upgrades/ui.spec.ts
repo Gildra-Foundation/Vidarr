@@ -508,3 +508,22 @@ head=,id=15
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   });
 });
+
+test("weekly reset hides obsolete personal rewards without submitting a new search",async({page},info)=>{
+  const now=new Date();
+  await page.clock.install({time:now});
+  const state=await mockFarm(page,{...result([good]),inventory:{vault:true,verified:1,skipped:0},
+    week:{killed:[],resetAt:new Date(now.getTime()+120000).toISOString()}});
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  await page.locator("[data-farm-options] summary").click();
+  await page.getByLabel(/^(Источники|Sources)$/).selectOption("vault");
+  await page.getByRole("button",{name:start}).click();
+  await expect(page.locator("[data-farm-verification]")).toHaveCount(1);
+  await expect(page.locator("[data-week-reset]")).toHaveCount(0);
+  await page.clock.fastForward(121000);
+  await expect(page.locator("[data-week-reset]")).toContainText("/simc");
+  await expect(page.locator("[data-farm-verification]")).toHaveCount(0);
+  await expect(page.getByRole("button",{name:start})).toBeEnabled();
+  expect(state.posts).toHaveLength(1);
+});

@@ -33,6 +33,8 @@ import tools from "./characterTools.module.css";
 const copy = {
   ru: {
     title: "Подземелья и рейды",
+    refreshVault:"Хранилище обновилось. Вставьте свежий экспорт /simc и повторите подбор.",
+    refreshWeek:"Началась новая неделя. Повторите подбор.",
     recovering: "Проверяем предыдущий подбор…", reconnecting: "Восстанавливаем соединение…", retry: "Подключиться снова", cancelling: "Отменяем…",
     disconnected: "Связь прервалась. Подключитесь снова, чтобы проверить подбор.", changed: "Профиль изменился. Обновите персонажа и повторите подбор.",
     start: "Проверить добычу", searching: "Подбираем…", cancel: "Отменить", cancelled: "Подбор отменён.",
@@ -49,6 +51,8 @@ const copy = {
     unavailable: "Подбор сейчас недоступен. Попробуйте позже.", equipmentError: "Не хватает данных о надетых вещах.",
   },
   en: {
+    refreshVault:"The Vault has reset. Import a fresh /simc export and run the search again.",
+    refreshWeek:"A new week has started. Run the search again.",
     title: "Dungeons and raids",
     recovering: "Checking the previous search…", reconnecting: "Reconnecting…", retry: "Reconnect", cancelling: "Cancelling…",
     disconnected: "Connection interrupted. Reconnect to check the search.", changed: "The profile changed. Refresh the character and search again.",
@@ -146,6 +150,22 @@ function ResultsSkeleton() {
   return <div className={styles.skeleton} aria-hidden="true">{[0, 1, 2].map(index => <span key={index}><i /><b /><b /></span>)}</div>;
 }
 
+function useWeeklyReset(resetAt?:string) {
+  const reset=Date.parse(resetAt??"");
+  const subscribe=useCallback((notify:()=>void)=>{
+    if(!Number.isFinite(reset))return ()=>{};
+    const timer=window.setTimeout(notify,Math.max(0,reset-Date.now()));
+    document.addEventListener("visibilitychange",notify);
+    window.addEventListener("pageshow",notify);
+    return ()=>{
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange",notify);
+      window.removeEventListener("pageshow",notify);
+    };
+  },[reset]);
+  return useSyncExternalStore(subscribe,()=>Date.now()>=reset,()=>false);
+}
+
 export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/ru", snapshot, request }: { characterSlug: string; snapshotKey: string; localePrefix?: "" | "/ru"; request?: GearSourceRequest; snapshot?: CharacterAuditSnapshot }) {
   const ru = localePrefix === "/ru", c = copy[ru ? "ru" : "en"], titleId = useId();
   const roleStats = snapshot?.specialization.role === "tank" || snapshot?.specialization.role === "healer";
@@ -193,7 +213,9 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   }, [farmScope, scope, preferencesHydrated, opened]);
   const running = Boolean(scope) && Boolean(!current || current.initializing || current.starting || current.cancelling || farmJobActive(current.job) && !current.error);
   const canCancel = Boolean(current?.starting || current?.cancelling || current?.pendingRequest || farmJobActive(current?.job));
-  const original = current?.job?.status === "completed" ? current.job.result : null;
+  const result = current?.job?.status === "completed" ? current.job.result : null;
+  const reset = useWeeklyReset(result?.week?.resetAt);
+  const original = reset ? null : result;
   const choice = original?.alternatives && picked?.scope === scope ? picked.key : undefined;
   const completed = original && original.alternatives && choice ? {...original,plan:original.alternatives[choice]} : original;
   const search = (next: GearFarmSettings) => {
@@ -259,7 +281,9 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     <FarmFilters settings={settings} ru={ru} change={changeSettings} disabled={canCancel}/>
     {noSources && <span className={tools.status}>{ru?"Выбери локацию":"Select a location"}</span>}
     {completed?.inventory && <span className={tools.status}>{ru?"Импорт проверен":"Verified import"} · {completed.inventory.verified} / {ru?"Пропущено":"Skipped"} · {completed.inventory.skipped}</span>}
-    {settings.vault && !completed?.inventory?.vault && <span className={tools.status}>{ru?"Один возможный предмет. Содержимое личного хранилища неизвестно.":"One possible reward. Your personal Vault contents are unknown."}</span>}
+    {reset && <span role="status" data-week-reset className={tools.status}>{result?.inventory?.vault
+      ? c.refreshVault : c.refreshWeek}</span>}
+    {!reset && settings.vault && !completed?.inventory?.vault && <span className={tools.status}>{ru?"Один возможный предмет. Содержимое личного хранилища неизвестно.":"One possible reward. Your personal Vault contents are unknown."}</span>}
     {completed?.week&&settings.vault&&<span className={tools.status}>{completed.week.resetAt?
       (ru?"Сброс хранилища":"Vault reset")+" · "+new Date(completed.week.resetAt).toLocaleString(ru?"ru":"en"):
       ru?"Сброс не подтверждён":"Reset unverified"}</span>}
