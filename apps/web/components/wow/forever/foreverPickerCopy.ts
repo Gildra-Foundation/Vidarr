@@ -124,3 +124,19 @@ export const foreverPickerCopy = {
     buyouts: "Лоты для покупки",
   },
 } as const;
+
+export function pickerFailure(message: string, lang: "ru" | "en") {
+  const ru = lang === "ru";
+  if (message === "Search queue is full") {
+    return { text: ru
+      ? "Очередь заполнена. Повторите подбор чуть позже."
+      : "The queue is full. Try your search again shortly." };
+  }
+  if (message === "You already have an active search") {
+    return {
+      text: ru ? "У вас уже идёт подбор." : "You already have a search in progress.",
+      open: ru ? "Открыть текущий подбор" : "Open current search",
+    };
+  }
+  return { text: message };
+}

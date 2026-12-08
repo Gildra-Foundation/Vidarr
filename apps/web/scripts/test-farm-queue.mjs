@@ -35,3 +35,13 @@ assert(!state.waitingForSpace && !state.error);
 assert.equal(attempts,1);
 cancelled.detach();
 console.log("PASS live queue position, immediate cancellation during admission retry");
+
+import {pickerFailure} from "../components/wow/forever/foreverPickerCopy.ts";
+for (const lang of ["ru","en"]) {
+  const full=pickerFailure("Search queue is full",lang);
+  assert(!full.open && full.text.includes(lang==="ru"?"Повторите подбор":"Try your search"));
+  const duplicate=pickerFailure("You already have an active search",lang);
+  assert.equal(duplicate.open,lang==="ru"?"Открыть текущий подбор":"Open current search");
+  assert.deepEqual(pickerFailure("Bad import",lang),{text:"Bad import"});
+}
+console.log("PASS distinguish capacity, active search and unrelated errors in RU/EN");

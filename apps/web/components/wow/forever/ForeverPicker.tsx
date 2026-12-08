@@ -23,7 +23,7 @@ import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import type { Lang } from "@/lib/i18n-paths";
 import {instanceName} from "./instanceLocalization";
 import {dropBossName} from "./dropBossNames";
-import { foreverPickerCopy } from "./foreverPickerCopy";
+import { foreverPickerCopy, pickerFailure } from "./foreverPickerCopy";
 import styles from "./foreverPicker.module.css";
 
 const endpoint = "/api/wow/forever/auction";
@@ -276,6 +276,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const [file,setFile]=useState<File|null>(null), [selected,setSelected]=useState<number[]>([]), [mode,setMode]=useState("quick");
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState(0);
+  const failure=pickerFailure(error,lang);
   const [source,setSource]=useState("market");
   const [randomProperties,setRandomProperties]=useState(false);
   const [locations,setLocations]=useState<string[]>([]);
@@ -509,7 +510,10 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         </details>
         <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={(!demo&&!!storage&&!confirmedBags)||!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{t("Find gear","Подобрать экипировку")}</AtlasButton></div>
       </form>
-      {error && <p role="alert">{error} {!options && <AtlasButton variant="ghost" onClick={()=>{setError("");setReload(n=>n+1)}}>{t("Retry","Повторить")}</AtlasButton>}</p>}
+      {error && <p role="alert">{failure.text} {(!options||failure.open) &&
+        <AtlasButton variant="ghost" onClick={()=>{setError("");setReload(n=>n+1)}}>
+          {failure.open??t("Retry","Повторить")}
+        </AtlasButton>}</p>}
     </AtlasSection>
     {options?.saved&&<ForeverLibrary initial={options.saved} job={job} ru={ru} open={setJobId}/>}
     {job && <AtlasSection id="auction-results" title={pending?t("Best so far","Лучшие на данный момент"):t("Search results","Результаты подбора")}>
