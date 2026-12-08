@@ -1,5 +1,7 @@
 """Independent ForeverSims sensitivity check for passive drops on its own presets."""
+from collections import Counter
 from contextlib import contextmanager
+from copy import copy
 import json
 from pathlib import Path
 import statistics
@@ -105,6 +107,11 @@ def verified_swaps(player,book,winner,budget,slots):
     gear = list(player.original)
     seen = set()
     swaps = winner["changes"]
+    # Rebuild stock from the same validated import as the primary search.
+    # The caller may have already credited it, so never increment its counter.
+    inventory = Counter(Worn.from_item(x) for x in getattr(book, "inventory", ()))
+    player = copy(player)
+    player.owned = Counter(x for x in player.original if x.base) + inventory
     for change in swaps:
         slot = WIRE.index(change["slot"])
         worn = Worn.from_item(change["item"])
@@ -112,7 +119,8 @@ def verified_swaps(player,book,winner,budget,slots):
                 worn.enchant or worn.suffix or set(change["item"])!={"id"} or
                 change["oldItem"]!=gear[slot].proto() or worn.base not in player.catalog.items or
                 slot not in player.eligible_slots(player.catalog.items[worn.base]) or
-                change["acquisition"] not in ("market","loot")):
+                change["acquisition"] not in ("market","loot","owned") or
+                (change["acquisition"] == "owned" and not inventory[worn])):
             raise ValueError("Unverified source or slot")
         seen.add(slot)
         gear[slot] = worn
