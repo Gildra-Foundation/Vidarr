@@ -1,7 +1,7 @@
 import unittest
 from copy import deepcopy
 
-from native_hands import translate
+from native_hands import require_baseline, translate
 from variants import MarketCatalog
 from verify_native_hands import check_state
 
@@ -27,6 +27,18 @@ class LastSlots(unittest.TestCase):
 
     def row(self, **changes):
         return translate(MarketCatalog([self.item | changes], []), 872, "spec", 872)
+
+    def test_no_invented_or_duplicated_baseline(self):
+        for spec, gear in (
+            ("rogue-combat", {"main_hand": 0, "off_hand": 23456}),
+            ("warrior-fury", {"off_hand": 18838}),
+            ("paladin-retribution", {"main_hand": 0}),
+            ("hunter-marksmanship", {"main_hand": 18838, "ranged": 0}),
+        ):
+            with self.assertRaisesRegex(ValueError, "empty native baseline"):
+                require_baseline(spec, gear)
+        require_baseline("warrior-fury", {"main_hand": 12584, "off_hand": 0})
+        require_baseline("hunter-marksmanship", {"main_hand": 18838, "ranged": 18836})
 
     def test_explicit_placement(self):
         self.assertEqual(self.row()["equipSlots"], ["main_hand"])

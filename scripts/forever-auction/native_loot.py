@@ -13,6 +13,7 @@ from native_sets import isolated
 from mob_placements import creature_type, resolved_stats
 from native_mobs import targeted
 from native_armor import verified_stats
+from native_hands import require_baseline
 from player_gear import SLOTS as WIRE, Worn
 from variants import Variant
 
@@ -176,6 +177,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             original[key] = 0
         changed[key] = ident
         ids.add(ident)
+    require_baseline(spec,original)
     if (not ids or ids.intersection(original.values()) or
             not all(i in player.catalog.items for i in original.values() if i) or
             not EquipLimits(player.catalog.items).valid(original|changed)):

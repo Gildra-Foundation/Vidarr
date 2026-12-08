@@ -99,3 +99,12 @@ def translate(catalog, ident, engine, native_id):
         weaponDamageMin=s["weaponDamageMin"],
         weaponDamageMax=s["weaponDamageMax"],
     )
+
+
+def require_baseline(spec, gear):
+    # With a missing primary the engine may promote the off-hand into BOTH
+    # slots. Other presets silently synthesize damage for missing inputs.
+    if not gear.get("main_hand") or (
+        spec == "hunter-marksmanship" and not gear.get("ranged")
+    ):
+        raise ValueError("Unverified empty native baseline")
