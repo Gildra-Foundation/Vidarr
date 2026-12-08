@@ -14,6 +14,7 @@ from loot_catalog import VERIFIED
 from loot_sources import locations
 from market_jobs import demos
 from native_loot import NATIVE_SLOTS, combat_data, engine_id, passive_row
+from native_sets import isolated
 from player_gear import PlayerGear
 from variants import CATALOG_SHA256, MarketCatalog
 
@@ -67,7 +68,7 @@ def domain(catalog, presets):
     limits = EquipLimits(catalog.items)
     for ident, routes in sorted(sources.items()):
         try:
-            passive_row(catalog,ident,"spec")
+            passive_row(catalog,ident,"spec",[ident])
         except ValueError as exc:
             excluded[ident] = str(exc)
             continue
@@ -84,6 +85,10 @@ def domain(catalog, presets):
             for index in player.eligible_slots(catalog.items[ident]):
                 key = NATIVE_SLOTS[index]
                 if not limits.valid(original | {key:ident}):
+                    continue
+                try:
+                    isolated(catalog,ident,(original|{key:ident}).values())
+                except ValueError:
                     continue
                 choices.append((len(assigned[spec]),counts[key],spec,key))
         if not choices:
@@ -105,20 +110,26 @@ def verify(bundle,database,report):
         ids = {ident for ident,_,_ in group}
         if ids.intersection(original.values()):
             raise ValueError("Candidate changes an unselected slot")
-        with combat_data(bundle,engine,catalog,ids) as data, neutral_data(data,{engine_id(engine,i) for i in ids}) as neutral, \
+        # Both processes wear the same item. No before/after bonus delta is inferred.
+        loadouts = {ident:list((original|{slot:ident}).values())
+                    for ident,slot,_ in group}
+        with combat_data(bundle,engine,catalog,ids,loadouts) as data, neutral_data(data,{engine_id(engine,i) for i in ids}) as neutral, \
                 Scorer(bundle,data) as direct, Scorer(bundle,neutral) as probe:
             for i,(ident,slot,routes) in enumerate(group):
                 # Full-size seed control on each class. Short runs for exact
                 # sample equality only, never for estimating a DPS gain.
                 profile.update(iterations=750 if i==0 else 64,seed=3241701,duration=120)
                 equipped = with_gear(engine,profile,original | {slot:engine_id(engine,ident)})
-                vector = passive_row(catalog,ident,engine)["stats"]
+                vector = passive_row(catalog,ident,engine,loadouts[ident])["stats"]
                 actual = direct.score(engine,equipped)
                 replay = probe.score(engine,equipped,dict(
                     slot=slot if engine=="paladin" else SLOTS[slot],changes=vector))
                 if actual!=replay or not all(n>0 for n in actual["scores"]):
                     raise ValueError(f"{spec} {slot} {ident}: native item/probe mismatch")
-                rows.append(dict(id=ident,slot=slot,spec=spec,race=profile["race"],routes=routes,stats=vector,
+                evidence = {}
+                if catalog.items[ident].get("setId"):
+                    evidence = dict(isolatedSet=catalog.items[ident]["setId"],equipment=original|{slot:ident})
+                rows.append(dict(**evidence,id=ident,slot=slot,spec=spec,race=profile["race"],routes=routes,stats=vector,
                                  iterations=profile["iterations"],direct=digest(actual),probe=digest(replay)))
         print(spec,len(group),flush=True)
     result = dict(revision=FOREVERSIMS,catalog=CATALOG_SHA256,
