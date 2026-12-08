@@ -1,7 +1,7 @@
 --- a/engine-rs/src/bin/gildra_score.rs
 +++ b/engine-rs/src/bin/gildra_score.rs
 @@ -98,3 +98,9 @@
-     Ok(
+     let mut answer =
 -        json!({"scores":scores, "stats":config.stats, "unresolved":config.item_effects_unresolved,
 +        json!({"scores":scores, "stats":config.stats,
 +              "placement": {
@@ -10,7 +10,7 @@
 +                  "twoHand":config.two_hand, "dualWield":config.dual_wield,
 +                  "shield":config.has_shield,
 +              }, "unresolved":config.item_effects_unresolved,
-               "unresolvedSets":config.unresolved_set_bonuses}),
+               "unresolvedSets":config.unresolved_set_bonuses});
 @@ -159,2 +165,3 @@
          json!({"scores":scores, "stats":prep.gear_summary["effective_character"],
 +              "placement":prep.original["gear"],

@@ -13,6 +13,8 @@ test ! -e "$dest"
 git -C "$checkout" archive -o "$scratch/source.tar" "$revision" engine-rs web/data LICENSE
 tar xf "$scratch/source.tar" -C "$scratch"
 (cd "$scratch" && git apply "$here/gear-bonus.patch")
+(cd "$scratch" && git apply "$here/piercing.patch")
+cp "$here/piercing.rs" "$scratch/engine-rs/src/"
 cp "$here/score.rs" "$scratch/engine-rs/src/bin/gildra_score.rs"
 case "${3:-}" in
     "") ;;

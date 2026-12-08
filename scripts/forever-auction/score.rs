@@ -91,14 +91,29 @@ fn spec_scores(
         None => None,
     };
     let config = Config::with_gear_bonus(profile, catalog, delta)?;
-    let scores: Vec<_> = spec_sim::run_range(&config, 0, config.iterations)
+    let results = spec_sim::run_range(&config, 0, config.iterations);
+    let scores: Vec<_> = results
         .iter()
         .map(|r| r.total / r.duration)
         .collect();
-    Ok(
+    let mut answer =
         json!({"scores":scores, "stats":config.stats, "unresolved":config.item_effects_unresolved,
-              "unresolvedSets":config.unresolved_set_bonuses}),
-    )
+              "unresolvedSets":config.unresolved_set_bonuses});
+    if config.piercing > 0 {
+        let mut rolls = [0_u64; 3];
+        let mut skipped = 0;
+        for counts in results.iter().filter_map(|r| r.piercing.as_ref()) {
+            if let Some(name) = &counts.unknown {
+                return Err(format!("Unverified spell piercing event: {name}"));
+            }
+            for (dst, count) in rolls.iter_mut().zip(counts.rolls) {
+                *dst += count;
+            }
+            skipped += counts.skipped;
+        }
+        answer["piercing"] = json!({"points":config.piercing, "rolls":rolls, "skipped":skipped});
+    }
+    Ok(answer)
 }
 
 fn paladin_scores(
