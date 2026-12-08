@@ -266,6 +266,10 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     status["baselineDps"] = base_dps
     status["bestDps"] = dict(changes=[],lots=[],purchases=[],copper=0,dps=base_dps,gain=0,gainPerGold=None,gainStandardError=0)
     status["engineRevision"] = WOWSIMS
+    def fingerprint(value):
+        return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    status["profileKey"] = fingerprint(request["raid"])
+    status["scenarioKey"] = fingerprint(request["encounter"])
     event("weights")
     # Calibration is independent of auction, budget, slots and ranking seed. Include the
     # complete combat profile and measurement contract in its private cache identity.

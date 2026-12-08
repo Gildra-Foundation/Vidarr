@@ -1,6 +1,8 @@
 import { foreverRecord } from "@/lib/forever/database/server";
 import { foreverAuctionUrl } from "@/lib/env";
-import { createHash, randomBytes } from "node:crypto";
+import { auth } from "@/auth";
+import { foreverOwner,gearOwner } from "@/lib/wow/gear/owner";
+import { randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -21,9 +23,10 @@ async function handle(request: NextRequest) {
   if ((id !== null && !/^[a-f0-9]{32}$/.test(id)) || (request.method === "DELETE" && !id) || (request.method === "POST" && id)) {
     return failure("Invalid search ID", 400);
   }
+  const account=gearOwner(await auth());
   const saved = request.cookies.get(cookie)?.value;
   const hasOwner = !!saved && /^[a-f0-9]{64}$/.test(saved);
-  if (!hasOwner && (id || request.method !== "GET")) return failure("Open the picker to start a browser session", 403);
+  if (!account && !hasOwner && (id || request.method !== "GET")) return failure("Open the picker to start a browser session", 403);
   const owner = hasOwner ? saved : randomBytes(32).toString("hex");
   let body: string | undefined;
   if (request.method === "POST") {
@@ -46,9 +49,10 @@ async function handle(request: NextRequest) {
   const path = id ? "/jobs/" + id : request.method === "GET" ? "/options" : "/jobs";
   try {
     const response = await fetch(base + path, { method: request.method, cache: "no-store",
-      headers: { "Content-Type": "application/json", "X-Search-Owner": createHash("sha256").update(owner).digest("hex") },
+      headers: { "Content-Type": "application/json", "X-Search-Owner": foreverOwner(account,owner) },
       body, signal: AbortSignal.timeout(45000) });
     const data = await response.json();
+    if (response.ok && path==="/options") data.signedIn=!!account;
     if (response.ok && id && request.method==="GET" && data.state==="done") {
       const ids = new Set<number>();
       for (const winner of [data.bestDps,data.bestValue]) {
@@ -61,7 +65,7 @@ async function handle(request: NextRequest) {
         [itemId,await foreverRecord("item",itemId).catch(()=>null)])));
     }
     const output = NextResponse.json(data, { status: response.status, headers });
-    if (!hasOwner) output.cookies.set(cookie, owner, { path: "/api/wow/forever/auction", httpOnly: true, secure: true,
+    if (!account && !hasOwner) output.cookies.set(cookie, owner, { path: "/api/wow/forever/auction", httpOnly: true, secure: true,
       sameSite: "strict", maxAge: 7 * 86400 });
     return output;
   } catch {

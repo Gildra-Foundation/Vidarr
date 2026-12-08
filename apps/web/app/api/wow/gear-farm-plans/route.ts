@@ -1,6 +1,6 @@
 import { farmLibrary } from "@/lib/wow/gearFarm/library";
 import {resourceKeys} from "@/lib/wow/gearFarm/resources";
-import { createHash } from "node:crypto";
+import {gearOwner} from "@/lib/wow/gear/owner";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { runGearFarmPlan } from "@/lib/wow/gearFarm/runner";
@@ -30,7 +30,7 @@ async function owner() {
   const session = await auth();
   const token = session?.battleNetAccessToken;
   return token ? {
-    id: createHash("sha256").update(session?.farmAccount ? `bnet-account:${process.env.BATTLENET_REGION ?? "eu"}:${session.farmAccount}` : `battle-net:${token}`).digest("hex"),
+    id: gearOwner(session)!,
     token
   } : null;
 }

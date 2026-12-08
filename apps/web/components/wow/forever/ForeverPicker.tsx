@@ -16,7 +16,7 @@ import { foreverPickerCopy } from "./foreverPickerCopy";
 import styles from "./foreverPicker.module.css";
 
 const endpoint = "/api/wow/forever/auction";
-const key = "forever-auction-search";
+
 const names: Record<string, [string,string]> = {
   "druid-balance":["Balance druid","Друид, баланс"], "hunter-marksmanship":["Marksmanship hunter","Охотник, стрельба"],
   "mage-fire":["Fire mage","Маг, огонь"], "paladin-retribution":["Retribution paladin","Паладин, воздаяние"],
@@ -146,7 +146,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     api<Options>(endpoint).then(o=>{
       if(!live) return;
       setOptions(o);
-      const old=o.latest||localStorage.getItem(key);
+      const old=o.latest;
       if(old) setJobId(old);
     }).catch(e=>{if(live) setError(e.message)});
     return ()=>{live=false};
@@ -169,7 +169,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         if(!live) return;
         const message=(e as Error).message;
         if(message==="Search not found" || message.includes("browser session")) {
-          localStorage.removeItem(key); setJobId(""); setJob(null);
+          setJobId(""); setJob(null);
         } else { setError(message); timer=setTimeout(read,4000); }
       }
     }
@@ -184,14 +184,14 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       const j=await api<Job>(endpoint,"POST",{source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
         enhanced:mode==="enhanced",slots:selected,encounter:primary,compareScenarios:compare.filter(x=>!sameAsPrimary(x)).map(preset),
         ...(demo?{demo}:{profile})});
-      setJob(j); setJobId(j.id); localStorage.setItem(key,j.id);
+      setJob(j); setJobId(j.id);
     } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
   }
   async function resume() {
     setBusy(true); setError("");
     try {
       const j=await api<Job>(endpoint,"POST",{resume:jobId});
-      setJob(j); setJobId(j.id); localStorage.setItem(key,j.id);
+      setJob(j); setJobId(j.id);
     } catch(e) {
       setError((e as Error).message==="Search unavailable or prices expired" ?
         t("Prices or search settings have changed. Start a new search.","Цены или настройки расчёта изменились. Запустите новый подбор."):(e as Error).message);
