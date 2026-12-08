@@ -16,6 +16,8 @@ from native_loot import NATIVE_SLOTS, catalog_data, engine_id
 from variants import CATALOG_SHA256, MarketCatalog
 from verify_native_drops import controls, neutral_data
 
+ITERATIONS = 750
+
 
 def candidates(catalog, horde_only=False):
     routes = defaultdict(list)
@@ -129,7 +131,7 @@ def verify(database, bundle, control, report, horde_only=False):
         print(spec, len(group), flush=True)
         if not ids:
             continue
-        profile.update(seed=3241701, duration=120, iterations=750)
+        profile.update(seed=3241701, duration=120, iterations=ITERATIONS)
         with (
             catalog_data(bundle, engine, ids, list(by_id.values())) as data,
             neutral_data(data, {r["id"] for r in by_id.values()}) as neutral,
@@ -156,7 +158,11 @@ def verify(database, bundle, control, report, horde_only=False):
                         else None
                     )
                     replay = probe.score(engine, equipped, bonus)
-                    if actual != replay or not all(n > 0 for n in actual["scores"]):
+                    if (
+                        len(actual["scores"]) != ITERATIONS
+                        or actual != replay
+                        or not all(n > 0 for n in actual["scores"])
+                    ):
                         raise ValueError("Direct and stat probe differ")
                 except ValueError as exc:
                     rejected[f"{spec}/{i}/{slot}"] = str(exc)
@@ -186,7 +192,7 @@ def verify(database, bundle, control, report, horde_only=False):
         "native": FOREVERSIMS,
         "catalog": CATALOG_SHA256,
         "loot": hashlib.sha256(VERIFIED.read_bytes()).hexdigest(),
-        "iterations": 750,
+        "iterations": ITERATIONS,
         "seconds": 120,
         "seed": 3241701,
         "rows": rows,

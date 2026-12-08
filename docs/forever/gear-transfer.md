@@ -446,3 +446,13 @@ python3 "$f/verify_dev_hands.py" --reports "$out" replay --primary-only --refere
 node apps/web/scripts/verify-gear-sets-dev.mjs "$out" --last-slots
 python3 "$f/verify_dev_hands.py" --reports "$out" replay --reference "$FOREVER_REFERENCE_BUNDLE" --native "$FOREVER_NATIVE_BUNDLE" --database "$FOREVER_DATABASE"
 ```
+
+До публикации результатов запустить следующие проверки. Первая проверяет предыдущую версию DEV и отклонение 21 подмены на копиях данных. Вторая сверяет все исходные профили и отдельный контроль Орды. Для выпуска таблицы разрешённых замен на стандартных профилях передать ей также `--output "$out/native-hands.json"` после завершения всех 750 боёв для каждой допустимой замены. Короткий пробный прогон не подходит для выпуска.
+
+```sh
+f=scripts/forever-auction
+for step in verify_hand_evidence review_native_hands; do
+  python3 "$f/$step.py" --bundle "$FOREVER_NATIVE_BUNDLE" \
+    --database "$FOREVER_DATABASE" --reports "$out"
+done
+```
