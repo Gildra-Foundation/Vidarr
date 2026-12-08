@@ -21,6 +21,9 @@ finger1=,id=20
 # catalyst_currencies=3378:5/3465:2
 # upgrade_currencies=c:3443:25/c:3444:40`;
 const data=parseSimcExport(raw,"retail");
+assert.equal(parseSimcExport(raw+'\nsource="armory"',"retail").name,"Alpha");
+assert.throws(()=>parseSimcExport(raw.replace("mage=","source="),"retail"));
+assert.throws(()=>parseSimcExport(raw+'\npriest="Beta"',"retail"));
 assert.equal(data.bags.length,2);
 assert.equal(data.skipped,1);
 assert.deepEqual(data.bags[0],{id:10,slot:"FINGER_1",enchantId:88,bonusIds:[2,3],gemIds:[44,45]});

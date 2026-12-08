@@ -13,7 +13,7 @@ export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
   if(typeof raw!=="string"||raw.length>256*1024)throw new Error("invalid_export");
   const text=raw.replace(/\r/g,"");
   const build=text.match(/^# WoW ([\d.]+), TOC \d+/m)?.[1];
-  const names=[...text.matchAll(/^[a-z_]+="([^"\n]{1,80})"$/gm)].filter(m=>!m[0].startsWith("name="));
+  const names=[...text.matchAll(/^(?:deathknight|demonhunter|druid|evoker|hunter|mage|monk|paladin|priest|rogue|shaman|warlock|warrior)="([^"\n]{1,80})"$/gm)];
   const get=(k:string)=>text.match(new RegExp("^"+k+"=([^\\n]+)$","m"))?.[1]??"";
   const level=integer(get("level"));
   if(!build?.startsWith(edition==="retail"?"12.":"1.60.")||!level||names.length!==1||!/^# SimC Addon /m.test(text))throw new Error("invalid_export");
