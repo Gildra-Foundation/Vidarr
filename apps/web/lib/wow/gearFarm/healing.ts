@@ -1,4 +1,4 @@
-// PvE effects from SimC 1210-01 18428cd spell_query. Cooldowns in seconds,
+// PvE effects from SimC 1210-01 2353129 spell_query. Cooldowns in seconds,
 // costs in % base mana. Casting and effect IDs can differ.
 type Spell={id:number;effect?:number;cost:number;cast:number;direct:number;cd?:number;charges?:number;
   periodic?:[number,number,number];group?:boolean;shield?:number;urgent?:boolean};
@@ -6,12 +6,12 @@ export const healingBooks:Record<number,Spell[]>={
   1468:[{id:366155,cost:2.2,cast:0,direct:0,periodic:[.4275,2,12],cd:9,charges:2},
     {id:361469,effect:361509,cost:2.2,cast:2,direct:7.8}],
   270:[{id:115151,effect:119611,cost:1.8,cast:0,direct:0,periodic:[.19665,2,20],cd:9,charges:2},
-    {id:124682,cost:3.6,cast:2,direct:0,periodic:[1.248,1,6]},
+    {id:124682,cost:3.6,cast:2,direct:0,periodic:[1.4352,1,6]},
     {id:116670,cost:3,cast:1.5,direct:2.58}],
   65:[{id:20473,effect:25914,cost:2,cast:0,direct:11.17,cd:6},
     {id:82326,cost:7,cast:2,direct:32.5,urgent:true},{id:19750,cost:.6,cast:1.5,direct:3.156}],
   105:[{id:774,cost:1.89,cast:0,direct:0,periodic:[.924,3,12]},
-    {id:8936,cost:2.52,cast:1.5,direct:5.36,periodic:[.224968,2,6]}],
+    {id:8936,cost:2.52,cast:1.5,direct:5.9,periodic:[.2475,2,6]}],
   264:[{id:61295,cost:1.52,cast:0,direct:6,periodic:[.797,3,18],cd:6},
     {id:8004,cost:4.4,cast:1.5,direct:11,urgent:true},{id:77472,cost:2.38,cast:2,direct:15.01}],
   256:[{id:194509,cost:5.4,cast:2,direct:5.75,cd:18,group:true},

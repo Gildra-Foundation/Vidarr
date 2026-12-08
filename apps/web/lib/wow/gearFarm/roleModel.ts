@@ -17,11 +17,11 @@ export async function readRoleProfile(c:BattleNetCharacter,spec:number,token:str
   } catch {signal.throwIfAborted();}
 }
 
-// Direct PvE component only. SimC 1210-01 18428cd spell_query, effect 1.
+// Direct PvE component only. SimC 1210-01 2353129 spell_query, effect 1.
 // Living Flame has a separate cast spell (361469) and heal (361509).
 const spells:Record<number,[number,number,number]>={
   1468:[361509,7.8,2],65:[19750,3.156,1.5],270:[116670,2.58,1.5],
-  105:[8936,5.36,1.5],264:[8004,11,1.5],256:[2061,6.82,1.5],257:[2061,6.82,1.5],
+  105:[8936,5.9,1.5],264:[8004,11,1.5],256:[2061,6.82,1.5],257:[2061,6.82,1.5],
 };
 export function ratingPercent(raw:number) {
   if(!Number.isFinite(raw) || raw<0)return NaN;

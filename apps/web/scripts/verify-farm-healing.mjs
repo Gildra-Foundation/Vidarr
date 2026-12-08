@@ -7,7 +7,7 @@ const files=new Map();
 function read(id){
   if(!files.has(id)){
     const raw=readFileSync(join(process.argv[2],String(id)),"utf8");
-    assert(raw.includes("18428cd")&&raw.includes("(id="+id+")"),"unknown SimC revision or spell ID "+id);
+    assert(raw.includes("12.1.7.71319 Live")&&raw.includes("2353129")&&raw.includes("(id="+id+")"),"unknown SimC revision or spell ID "+id);
     files.set(id,raw);
   }
   return files.get(id);
@@ -31,4 +31,4 @@ for(const [spec,spells] of Object.entries(healingBooks))for(const spell of spell
   }
   rows.push({spec,...spell});
 }
-console.log(JSON.stringify({version:"SimulationCraft 1210-01 18428cd",source:"spell_query",files:files.size,rows},null,2));
+console.log(JSON.stringify({version:"SimulationCraft 1210-01 2353129",source:"spell_query",files:files.size,rows},null,2));
