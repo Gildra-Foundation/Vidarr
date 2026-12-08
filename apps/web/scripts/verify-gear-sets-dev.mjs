@@ -147,10 +147,13 @@ try {
       const line=declined?(lang==="ru"?"На этом примере замену воспроизвести нельзя.":"This preset cannot reproduce the swap."):
         fmt(n.baseline)+" → "+fmt(n.dps)+" DPS · Δ "+fmt(n.gain)+" ± "+fmt(n.standardError);
       assert(content.includes(line));
+      let profileLabel;
       if(!declined){
         assert(!content.includes(n.preset));
-        const label=await view.locator("[data-native-profile]").innerText();
-        assert(label.includes("750")&&label.includes("120")&&!label.startsWith("ForeverSims"));
+        profileLabel=await view.locator("[data-native-profile]").innerText();
+        assert(profileLabel.includes("750")&&profileLabel.includes("120")&&!profileLabel.startsWith("ForeverSims"));
+      }else{
+        assert.equal(await view.locator("[data-native-profile]").count(),0);
       }
       if(uldaman){
         assert(content.includes(lang==="ru"?"Воин-орк, неистовство":"Orc fury warrior"));
@@ -225,7 +228,7 @@ try {
       assert(box&&box.y>100);
       await page.screenshot({fullPage:true,clip:box,path:join(output,prefix+"-"+state+"-"+lang+"-"+width+".png")});
       assert.deepEqual(errors,[]);
-      rows.push({lang,width,overflow,errors,line,bonus,bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
+      rows.push({lang,width,overflow,errors,line,bonus,...(hands||uldaman?{profileLabel}:{}),bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
       await page.close();
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",

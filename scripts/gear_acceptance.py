@@ -5,6 +5,8 @@ import math
 from pathlib import Path
 import sys
 
+import gear_hand_audit as hands
+
 CLASSES=set("druid hunter mage paladin priest rogue shaman warlock warrior".split())
 RAIDS={"barrow-deeps","hyjal-summit","onyxias-lair"}
 SCREENS={(lang,w) for lang in ("ru","en") for w in (390,1440)}
@@ -1582,6 +1584,27 @@ def evaluate(root):
                     read("replay-final/native-drops")["revision"])
                 and all((root/f"forever-mob-{r['spec']}-{r['slots'][0]}-{r['creature']}-{lang}-{width}.png").stat().st_size>10000
                         for r in runs for lang,width in SCREENS))
+    def placement_controls(horde):
+        table=read("native-horde" if horde else "native-hands")
+        return (hands.reviewed(read("forever-hands-orc" if horde else "forever-hands"),table,
+                               read("verified-loot"),read("replay-final/native-drops"),horde)
+                and (horde or hands.baseline_proof(read("forever-baselines"),table)))
+    def slot_results(horde):
+        worker=read("dev-smoke")["foreverWorker"]
+        engine=read("replay-final/wowsims")["engine"]
+        native=read("replay-final/native-drops")["revision"]
+        prefix="forever-uldaman" if horde else "forever-hands"
+        before,after,proof=(read(prefix+"-"+tag) for tag in ("before","dev","replay"))
+        if horde:
+            checked=hands.faction_replay(before,read("forever-uldaman-preview"),engine,native,
+                                         after,proof,worker)
+            states=[f"{race}-{slot}" for race,slot,_ in hands.FACTIONS]
+        else:
+            checked=hands.searches(before,after,read("forever-hands-primary"),proof,worker,engine,
+                                    native,read("native-hands"))
+            states=[c["state"] for c in json.loads((hands.ROOT/"fixtures/forever-last-slots.json").read_bytes())]
+        return checked and all((root/f"{prefix}-{state}-{lang}-{width}.png").stat().st_size>10000
+                               for state in states for lang,width in SCREENS)
     def price_views():
         previous=read("forever-set-market-after-ui")
         free=read("forever-set-market-1718")
@@ -1829,6 +1852,8 @@ def evaluate(root):
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("itemCountUI",counted),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("controlledBank",controlled_bank),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
+            ("handControls",lambda:placement_controls(False)),("hordeControls",lambda:placement_controls(True)),
+            ("handSearches",lambda:slot_results(False)),("hordeSearches",lambda:slot_results(True)),
             ("nativeVectors",vectors),("armorControls",lambda:armor_controls(read("forever-armor-audit"),
                 read("replay-final/native-drops"),read("replay-final/wowsims")["engine"])),
             ("setControls",set_controls),("hunterControls",hunter_controls),("armorSwaps",armor_dev),("armorViews",lambda:armor_views(read("forever-armor-dev"),read("forever-armor-ui-dev"))),("pairEffects",pair_controls),("setTransitions",transitions),("setMarket",set_market),("paidAlternative",price_views),("creatureControls",creature_controls),("creatureSearches",creature_dev),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
