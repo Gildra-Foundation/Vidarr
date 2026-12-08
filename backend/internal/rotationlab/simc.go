@@ -47,6 +47,7 @@ func (DeterministicEngine) Simulate(_ context.Context, input SimulationInput) (S
 }
 
 type SimCEngine struct {
+	roleEngine *SimCEngine
 	binary     string
 	profile    string
 	profileDir string
@@ -58,6 +59,19 @@ type SimCEngine struct {
 	variants   gearVariantCache
 	cacheMu    sync.RWMutex
 	baseline   map[string]int
+}
+
+// ConfigureRoleEngine runs once at worker startup. Admission must be shared
+// even though item facts, reference profiles and baseline caches must not be.
+func (e *SimCEngine) ConfigureRoleEngine(binary string) error {
+	engine, err := NewSimCEngine(binary, "", e.iterations)
+	if err != nil {
+		return err
+	}
+	engine.profileDir = ""
+	engine.limit, engine.waiting, engine.queueWait = e.limit, e.waiting, e.queueWait
+	e.roleEngine = engine
+	return nil
 }
 
 func NewSimCEngine(binary, profile string, iterations int) (*SimCEngine, error) {

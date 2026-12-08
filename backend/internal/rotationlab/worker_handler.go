@@ -18,6 +18,36 @@ type WorkerHandler struct{ engine SimulationEngine }
 
 func NewWorkerHandler(engine SimulationEngine) *WorkerHandler { return &WorkerHandler{engine: engine} }
 
+const roleBuildHeader = "X-Gildra-Farm-Build"
+const roleBuild = "12.1.7.71319"
+const roleEngineLabel = "SimulationCraft 1210-01 · 2353129"
+
+// A request for a specific DBC cannot silently fall back to the market engine.
+func (h *WorkerHandler) farmEngine(w http.ResponseWriter, r *http.Request) SimulationEngine {
+	build := r.Header.Get(roleBuildHeader)
+	if build == "" {
+		return h.engine
+	}
+	primary, ok := h.engine.(*SimCEngine)
+	if !ok || primary.roleEngine == nil || build != roleBuild || len(r.Header.Values(roleBuildHeader)) != 1 {
+		writeProblem(w, http.StatusServiceUnavailable, "farm_build_unavailable", "requested farm build is unavailable")
+		return nil
+	}
+	return primary.roleEngine
+}
+
+func confirmFarmBuild(w http.ResponseWriter, r *http.Request, label string) bool {
+	if r.Header.Get(roleBuildHeader) == "" {
+		return true
+	}
+	if label != roleEngineLabel {
+		writeProblem(w, http.StatusServiceUnavailable, "farm_build_mismatch", "unexpected farm revision")
+		return false
+	}
+	w.Header().Set(roleBuildHeader, roleBuild)
+	return true
+}
+
 func (h *WorkerHandler) Register(mux *http.ServeMux) {
 	h.RegisterNativeRoutes(mux, false)
 	mux.HandleFunc("GET /v1/wow/rotation/{slug}", h.preset)
@@ -101,9 +131,20 @@ func (h *WorkerHandler) simulate(w http.ResponseWriter, r *http.Request) {
 		input.withoutSeasonSet = true
 		w.Header().Set("X-Gildra-Set-Control", mode)
 	}
-	result, err := h.engine.Simulate(r.Context(), input)
+	if r.Header.Get(roleBuildHeader) != "" && (input.tankProfile == "" || input.Armory == nil) {
+		writeProblem(w, http.StatusBadRequest, "invalid_tank_profile", "character tank simulation required")
+		return
+	}
+	engine := h.farmEngine(w, r)
+	if engine == nil {
+		return
+	}
+	result, err := engine.Simulate(r.Context(), input)
 	if err != nil {
 		writeWorkerSimulationError(w, err)
+		return
+	}
+	if !confirmFarmBuild(w, r, result.Engine) {
 		return
 	}
 	w.Header().Set("X-Gildra-Engine", "simulationcraft")

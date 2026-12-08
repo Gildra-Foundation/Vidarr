@@ -38,6 +38,11 @@ func run() error {
 	if err != nil {
 		return err
 	}
+	if path := strings.TrimSpace(os.Getenv("SIMC_ROLE_BINARY")); path != "" {
+		if err := engine.ConfigureRoleEngine(path); err != nil {
+			return err
+		}
+	}
 	mux := http.NewServeMux()
 	databaseURL := strings.TrimSpace(os.Getenv("DATABASE_URL"))
 	var postgres *pgxpool.Pool

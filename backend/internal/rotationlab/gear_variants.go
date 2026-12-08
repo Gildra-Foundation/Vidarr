@@ -601,7 +601,11 @@ func nativeSocketGemMask(socketType int) (int, bool) {
 }
 
 func (h *WorkerHandler) resolveVariants(w http.ResponseWriter, r *http.Request) {
-	resolver, ok := h.engine.(interface {
+	engine := h.farmEngine(w, r)
+	if engine == nil {
+		return
+	}
+	resolver, ok := engine.(interface {
 		ResolveGearVariants(context.Context, GearVariantRequest) (GearVariantResponse, error)
 	})
 	if !ok {
@@ -626,6 +630,18 @@ func (h *WorkerHandler) resolveVariants(w http.ResponseWriter, r *http.Request) 
 			code = "variant_metadata_worker_upgrade_required"
 		}
 		writeProblem(w, http.StatusServiceUnavailable, code, code)
+		return
+	}
+	// Completely unresolved batches carry no facts and no native label.
+	if r.Header.Get(roleBuildHeader) != "" && result.Engine == "" {
+		for _, row := range result.Variants {
+			if row.Error == "" {
+				writeProblem(w, 503, "farm_build_mismatch", "missing farm revision")
+				return
+			}
+		}
+		w.Header().Set(roleBuildHeader, roleBuild)
+	} else if !confirmFarmBuild(w, r, result.Engine) {
 		return
 	}
 	w.Header().Set("X-Gildra-Variant-Batch-Limit", strconv.Itoa(maxVariantBatchSize))
