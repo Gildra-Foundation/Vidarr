@@ -11,9 +11,14 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const mobs=process.argv.includes("--creatures");
 const hands=process.argv.includes("--last-slots");
-assert([hunter,armor,changes,mobs,hands].filter(Boolean).length<=1,"Select one control group");
-const prefix=hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const controls=hands ? JSON.parse(readFileSync(new URL("../../../scripts/fixtures/forever-last-slots.json",import.meta.url))) : mobs ? [
+const uldaman=process.argv.includes("--uldaman");
+assert([hunter,armor,changes,mobs,hands,uldaman].filter(Boolean).length<=1,"Select one control group");
+const prefix=uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const controls=uldaman ? [15,16].flatMap(index=>["RaceOrc","RaceHuman"].map(race=>({
+  spec:"warrior-fury",index,race,location:"uldaman",state:race+"-"+index,
+  item:index===15?9401:9400,slot:index===15?"off_hand":"ranged",bossRu:"Бейлог",npc:6906,
+  scored:race==="RaceOrc"?(index===15?4:3):(index===15?1:2),
+}))) : hands ? JSON.parse(readFileSync(new URL("../../../scripts/fixtures/forever-last-slots.json",import.meta.url))) : mobs ? [
   ["paladin-retribution",3,"Beast"],["paladin-retribution",3,"Dragonkin"],
   ["hunter-marksmanship",6,"Beast"],["paladin-retribution",6,"Beast"],
   ["rogue-combat",6,"Beast"],["rogue-combat",6,"Dragonkin"],
@@ -44,12 +49,13 @@ const file=new URL("../../../scripts/forever-auction/reference/controls.json.gz"
 const browser=await chromium.launch();
 const reports=[];
 try {
-  for(const {spec,index,location,item,slot,companion,declined,state,creature,old,other,bossRu,npc,scored} of controls){
+  for(const {spec,index,location,item,slot,companion,declined,state,creature,old,other,bossRu,npc,scored,race} of controls){
     const context=await browser.newContext({reducedMotion:"reduce"}),api=context.request;
     const profile=JSON.parse(gunzipSync(readFileSync(file)))[spec];
     // Match market_jobs.demos including the profession required by Robe of the Archmage.
     if(spec==="mage-fire")Object.assign(profile.raid.parties[0].players[0],{profession1:"Engineering",profession2:"Tailoring"});
     if(mobs)profile.encounter.targets[0].mobType="MobType"+creature;
+    if(uldaman)profile.raid.parties[0].players[0].race=race;
     const gear=profile.raid.parties[0].players[0].equipment.items;
     gear[index]=changes?{id:10410}:old?{id:old}:{};
     if(other)gear[14]={id:other};
@@ -82,15 +88,25 @@ try {
     assert.deepEqual(job.slots,[index]);
     assert.deepEqual(job.locations,[location]);
     assert.equal(job.source,"loot");
-    assert(job.domainExhausted&&job.bestDps.changes.length===1);
-    assert.deepEqual(job.bestDps.changes[0].item,{id:item});
-    assert.deepEqual(job.bestDps.changes[0].oldItem,changes?{id:10410}:old?{id:old}:{});
-    if(hands){
+    const noGain=uldaman&&race==="RaceHuman";
+    assert(job.domainExhausted);
+    if(noGain){
+      assert.deepEqual(job.bestDps.changes,[]);
+      assert.equal(job.bestDps.gain,0);
+      assert.equal(job.native,undefined);
       assert.equal(job.scored,scored);
-      assert.deepEqual(job.bestDps.changes[0].sources.map(s=>s.npcId),[npc]);
+    }else{
+      assert.equal(job.bestDps.changes.length,1);
+      assert.deepEqual(job.bestDps.changes[0].item,{id:item});
+      assert.deepEqual(job.bestDps.changes[0].oldItem,changes?{id:10410}:old?{id:old}:{});
+      if(hands||uldaman){
+        assert.equal(job.scored,scored);
+        assert.deepEqual(job.bestDps.changes[0].sources.map(s=>s.npcId),[npc]);
+      }
+      if(declined)assert.deepEqual(job.native,{unsupported:true});
+      else assert.deepEqual(job.native.changes,{[slot]:item});
+      if(uldaman)assert.equal(job.native.preset,"warrior-fury-orc-control");
     }
-    if(declined)assert.deepEqual(job.native,{unsupported:true});
-    else assert.deepEqual(job.native.changes,{[slot]:item});
     const effect=job.setEffects?.bestDps;
     assert.equal(Boolean(effect),Boolean(companion));
     if(effect){
@@ -107,6 +123,22 @@ try {
       await page.goto(host+(lang==="ru"?"/ru":"")+"/wow/forever/auction",{waitUntil:"domcontentloaded"});
       if(!rows.length)await page.getByRole("button",{name:"Отклонить"}).click({timeout:15000});
       const result=page.locator("#auction-results"),view=result.locator('[data-native-check="dps"]');
+      if(noGain){
+        const line=lang==="ru"?"В проверенных сборках прирост DPS не подтверждён.":"No confirmed DPS gain in the tested loadouts.";
+        await result.getByText(line,{exact:true}).waitFor({timeout:30000});
+        await page.evaluate(()=>document.fonts.ready);
+        assert.equal(await view.count(),0);
+        const text=await result.innerText();
+        assert(!text.includes("Бейлог")&&!text.includes("Baelog"));
+        const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+        assert.equal(overflow,0);
+        assert.equal(await result.evaluate(el=>el.scrollWidth-el.clientWidth),0);
+        await result.screenshot({path:join(output,prefix+"-"+state+"-"+lang+"-"+width+".png")});
+        assert.deepEqual(errors,[]);
+        rows.push({lang,width,overflow,errors,line});
+        await page.close();
+        continue;
+      }
       await view.waitFor({timeout:30000});
       assert.equal(await view.getAttribute("open"),null);
       await view.locator("summary").press("Enter");
@@ -115,6 +147,10 @@ try {
       const line=declined?(lang==="ru"?"На этом примере замену воспроизвести нельзя.":"This preset cannot reproduce the swap."):
         fmt(n.baseline)+" → "+fmt(n.dps)+" DPS · Δ "+fmt(n.gain)+" ± "+fmt(n.standardError);
       assert(content.includes(line));
+      if(uldaman){
+        assert(content.includes(lang==="ru"?"Воин-орк, неистовство":"Orc fury warrior"));
+        assert(!content.includes("warrior-fury-orc-control"));
+      }
       assert.equal(content.includes("DPS · Δ"),!declined);
       let bonus;
       if(mobs){
@@ -154,7 +190,7 @@ try {
         setLines.push(await summary.innerText(),...lines);
       }
       await page.evaluate(()=>document.fonts.ready.then(()=>window.scrollTo({top:0,behavior:"instant"})));
-      const bosses=lang==="ru"?hands?[bossRu]:mobs?[item===6314?"Командир воргенов Нандос":"Псарь Локси"]:changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
+      const bosses=lang==="ru"?hands||uldaman?[bossRu]:mobs?[item===6314?"Командир воргенов Нандос":"Псарь Локси"]:changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
         "Равениан","Сказитель Полкелт","Доктор Теолен Крастинов"]:job.bestDps.changes[0].sources.map(s=>s.boss);
       const text=await result.innerText();
       for(const name of bosses)assert(text.includes(name),name);
@@ -189,9 +225,9 @@ try {
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
       "bestDps","native","scored","simulationFights","locations","domainExhausted"];
-    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(mobs?{spec,creature}:armor||changes||hands?{spec}:hunter?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
+    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(uldaman?{spec,race}:mobs?{spec,creature}:armor||changes||hands?{spec}:hunter?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
       ...Object.fromEntries(fields.map(k=>[k,job[k]]))});
-    console.log("PASS",state,job.bestDps.gain,job.native.gain??"unsupported");
+    console.log("PASS",state,job.bestDps.gain,job.native?.gain??"unsupported");
     await context.close();
   }
   writeFileSync(join(output,prefix+"-dev.json"),JSON.stringify(reports,null,2)+"\n");

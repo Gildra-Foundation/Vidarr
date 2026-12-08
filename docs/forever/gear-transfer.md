@@ -456,3 +456,22 @@ for step in verify_hand_evidence review_native_hands; do
     --database "$FOREVER_DATABASE" --reports "$out"
 done
 ```
+
+### Ульдаман на двух фракциях
+
+Сохранить таблицу отдельной командой `review_native_hands.py` с параметром `--horde-output "$out/native-horde.json"`. Сравнить её побайтно с `scripts/forever-auction/native-horde.json`. Она содержит контрольные слоты орка и четыре подтверждённых сочетания. До смены версии DEV сохранить четыре поиска для воина Орды и воина Альянса. Для предварительного сравнения с новой локальной версией выполнить повтор с `--preview`.
+
+```sh
+f=scripts/forever-auction
+python3 "$f/verify_dev_uldaman.py" --reports "$out" before
+python3 "$f/verify_dev_uldaman.py" --reports "$out" replay --preview --reference "$FOREVER_REFERENCE_BUNDLE" --native "$FOREVER_NATIVE_BUNDLE" --database "$FOREVER_DATABASE"
+```
+
+После обновления DEV выполнить браузерный поиск и независимую проверку всех доступных предметов для каждого персонажа.
+
+```sh
+node apps/web/scripts/verify-gear-sets-dev.mjs "$out" --uldaman
+python3 "$f/verify_dev_uldaman.py" --reports "$out" replay --reference "$FOREVER_REFERENCE_BUNDLE" --native "$FOREVER_NATIVE_BUNDLE" --database "$FOREVER_DATABASE"
+```
+
+Для Орды проверить источник у Бейлога, расчёт на профиле орка и совпадение результата с предварительным прогоном. Для Альянса проверить отсутствие недоступных предметов и второй оценки. Оба результата проверять на русском и английском языках с шириной окна 390 и 1440 пикселей.
