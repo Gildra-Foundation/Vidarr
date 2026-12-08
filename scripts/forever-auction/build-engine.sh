@@ -6,6 +6,7 @@ dest=${2:?expected new engine bundle directory}
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revisions"]["foreverSims"])' "$here/coverage.json")
 mkdir -p "$(dirname "$dest")"
+dest=$(CDPATH= cd -- "$(dirname "$dest")" && pwd)/$(basename "$dest")
 scratch=$(mktemp -d "$(dirname "$dest")/.forever-build.XXXXXX")
 trap 'rm -rf "$scratch"' EXIT
 test ! -e "$dest"
@@ -13,6 +14,13 @@ git -C "$checkout" archive -o "$scratch/source.tar" "$revision" engine-rs web/da
 tar xf "$scratch/source.tar" -C "$scratch"
 (cd "$scratch" && git apply "$here/gear-bonus.patch")
 cp "$here/score.rs" "$scratch/engine-rs/src/bin/gildra_score.rs"
+case "${3:-}" in
+    "") ;;
+    --slot-control)
+        (cd "$scratch" && git apply "$here/slot-control.patch")
+        ;;
+    *) echo "Unknown build option" >&2; exit 2 ;;
+esac
 target=${CARGO_TARGET_DIR:-"$scratch/target"}
 cargo build --locked --release --target-dir "$target" --manifest-path "$scratch/engine-rs/Cargo.toml" --bin gildra_score
 mkdir "$scratch/bundle"
