@@ -39,7 +39,8 @@ function statName(field:string,lang:Lang) {
   return lang==="ru" && rawStatRu[name] ? rawStatRu[name] : name.replace(/([a-z])([A-Z])/g,"$1 $2");
 }
 
-const slots = ["Head","Neck","Shoulder","Back","Chest","Wrist","Hands","Waist","Legs","Feet","Finger1","Finger2","Trinket1","Trinket2","MainHand","OffHand","Ranged"];
+import {foreverWireSlots} from "@/lib/wow/gear/slots";
+const slots: readonly string[] = foreverWireSlots;
 const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
 type Options = { houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
 const encounters = {
