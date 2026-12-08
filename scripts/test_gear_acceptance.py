@@ -4,10 +4,26 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import role_parity, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_role_coverage_needs_both_encounters_full_equipment_and_exact_worker_numbers(self):
+        report=json.loads((Path(__file__).parent/"fixtures/retail-role-audit.json").read_bytes())
+        self.assertTrue(role_parity(report))
+        self.assertFalse(role_parity(report|dict(rows=report["rows"][:-1])))
+        for i in range(len(report["rows"])):
+            for section,key,value in [("direct","uncertain",["head"]),("direct","missing",{"neck":1}),
+                                      ("direct","engine","18428cd"),("tank","samples",750),
+                                      ("tank","dtpsStandardError",-1),("tank","healing",float("nan"))]:
+                changed=deepcopy(report)
+                changed["rows"][i][section][key]=value
+                self.assertFalse(role_parity(changed),(i,key))
+        for i in range(4):
+            changed=deepcopy(report)
+            changed["variants"][i]["echo"]="invalid"
+            self.assertFalse(role_parity(changed))
+
     def test_replay_requires_exact_modifiers_and_paired_error(self):
         item=dict(id=4,randomSuffix=12)
         winner=dict(changes=[dict(slot="Neck",item=item)],dps=105,gain=5,gainStandardError=.3)

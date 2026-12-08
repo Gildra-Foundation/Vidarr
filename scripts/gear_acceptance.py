@@ -10,6 +10,47 @@ RAIDS={"barrow-deeps","hyjal-summit","onyxias-lair"}
 SCREENS={(lang,w) for lang in ("ru","en") for w in (390,1440)}
 
 
+ROLE_ENGINE="SimulationCraft 1210-01 · 2353129"
+ROLE_BUILD="12.1.7.71319"
+
+
+def role_parity(report):
+    controls={"66":66,"73":73,"104":104,"250":250,"268":268,"581":581,
+              "extended9":66,"extended10":104,"extended11":581,"extended13":268,"extended17":250}
+    rows=report["rows"]
+    pairs={(name,profile) for name in controls for profile in ("melee","magic")}
+    if len(rows)!=len(pairs) or {(r["direct"]["control"],r["direct"]["profile"]) for r in rows}!=pairs:
+        return False
+    first,market,invalid,repeated=report["variants"]
+    if not (first==repeated and first["build"]==first["echo"]==ROLE_BUILD and first["engine"]==ROLE_ENGINE
+            and first["status"]==200 and first["item"]==market["item"]==281029 and first["level"]==334
+            and not first["error"] and market["error"] and market["status"]==200 and market["level"]==0
+            and market["build"] is market["echo"] is None and not market["engine"]
+            and invalid["status"]==503 and invalid["build"]=="12.1.5.00001" and invalid["echo"] is None):
+        return False
+    newer=set()
+    for row in rows:
+        native,tank=row["direct"],row["tank"]
+        extended=native["control"].startswith("extended")
+        if not (native["engine"]=="2353129" and row["engine"]==ROLE_ENGINE and row["echo"]==ROLE_BUILD
+                and row["status"]==201 and native["exit"]==0 and native["spec"]==controls[native["control"]]
+                and native["slots"] in (15,16) and not any(native[k] for k in ("extra","missing","uncertain"))
+                and native["iterations"]==row["iterations"]==750 and native["sampleCount"]==tank["samples"]==749
+                and native["profile"]==tank["profile"] and 0<=native["deaths"]==tank["deaths"]<=749
+                and bool(native["newItems"])==extended and (row["oldExit"]!=0)==extended):
+            return False
+        newer.update(native["newItems"])
+        for key in ["dtps","healing","absorption","dtpsStandardError"]:
+            v=tank[key]
+            if not (math.isfinite(v) and v>=0 and math.isclose(v,native["standardError" if key=="dtpsStandardError" else key],
+                                                              rel_tol=0,abs_tol=1e-6)):
+                return False
+        if not tank["deaths"] and (native["elapsed"]!=120 or not math.isclose(
+                native["damage"]/120,tank["dtps"],rel_tol=0,abs_tol=1e-6)):
+            return False
+    return newer=={281029,281215,281236}
+
+
 def confirmed(winner,base,budget):
     cost=winner["copper"]
     purchases=winner["purchases"]
@@ -352,7 +393,7 @@ def evaluate(root):
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidDrops",raids),("nativePresets",native),
             ("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("publishedRates",rates),("devSmoke",smoke),("foreverPositiveUI",media),
-            ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("queue",load),
+            ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
             ("rankBoundaries",ranks),("importedControl",inventory)]:
         verify(name,fn)
