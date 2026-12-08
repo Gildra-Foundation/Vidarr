@@ -350,7 +350,8 @@ def work(job):
         jobs.finish(job,"error",str(e)[:360])
 
 
-def native_profile(player):
+def native_profile(player,*,allow_creature=False):
+    from mob_placements import matches_encounter
     # A class alone does not distinguish e.g. Fire and Frost. Only show a
     # separate native control for a known specialization, talent layout and
     # encounter. Never feed an uploaded APL to the other simulator.
@@ -361,7 +362,8 @@ def native_profile(player):
     for name,control in demos().items():
         public = control["raid"]["parties"][0]["players"][0]
         if (player.spec in public and public.get("talentsString")==talents
-                and player.request["encounter"]==control["encounter"]):
+                and (player.request["encounter"]==control["encounter"] or
+                     allow_creature and matches_encounter(player.request["encounter"],control["encounter"]))):
             matches.append(name)
     return matches[0] if len(matches)==1 else None
 
@@ -371,14 +373,22 @@ def native_checks(body,catalog,book,result):
         return {}
     from native_loot import compare
     player = PlayerGear(body["profile"],catalog)
-    spec = native_profile(player)
-    if not spec:
-        return {}
+    default_spec = native_profile(player)
     checks = {}
     for goal,field in (("bestDps","native"),("bestValue","nativeValue")):
         winner = result.get(goal)
         if not winner or not winner["changes"]:
             continue
+        spec = default_spec
+        if not spec:
+            # Relax only the target type and only for a single conditional
+            # piece. Other changes still need the exact original encounter.
+            swaps = winner["changes"]
+            if len(swaps)!=1 or not catalog.items.get(swaps[0]["item"].get("id"),{}).get("mobTypes"):
+                continue
+            spec = native_profile(player,allow_creature=True)
+            if not spec:
+                continue
         if goal=="bestValue" and winner==result["bestDps"]:
             checks[field] = checks["native"]
             continue

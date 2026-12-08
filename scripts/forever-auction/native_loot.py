@@ -10,6 +10,8 @@ from calibrate import Scorer, SLOTS, paired, preset
 from inventory import FOREVERSIMS
 from market_stats import market_components
 from native_sets import isolated
+from mob_placements import creature_type, resolved_stats
+from native_mobs import targeted
 from native_armor import verified_stats
 from player_gear import SLOTS as WIRE, Worn
 from variants import Variant
@@ -28,7 +30,7 @@ def engine_id(engine, ident):
     return ident + 90_000_000 if engine == "paladin" else ident
 
 
-def passive_row(catalog, ident, engine, equipped=None, *, spec=None, slot=None):
+def passive_row(catalog, ident, engine, equipped=None, *, spec=None, slot=None, target=None):
     """Only convert complete, unmodified stat vectors from the pinned database."""
     if type(ident) is not int or ident <= 0 or catalog.resolve({"id":ident})[0] != Variant(ident):
         raise ValueError("Unresolved base variant")
@@ -36,16 +38,22 @@ def passive_row(catalog, ident, engine, equipped=None, *, spec=None, slot=None):
     kind = item["type"]
     if not 1 <= kind <= 12:
         raise ValueError("Weapon or ranged slot")
-    if any(item.get(k) for k in CONDITIONAL):
+    conditional = target is not None and item.get("mobTypes")
+    if any(item.get(k) for k in CONDITIONAL if k!="mobTypes" or not conditional):
         raise ValueError("Conditional effect or set")
     isolated(catalog,ident,equipped)
     # Some effects are attached to a scaling row rather than the item itself.
     # Dropping them would turn a partial calculation into a purported replay.
     scaling = item["scalingOptions"]["0"]
-    if set(scaling) - {"stats","ilvl","randPropPoints"}:
+    allowed = {"stats","ilvl","randPropPoints"}
+    if conditional:
+        allowed.add("mobTypeStats")
+    if set(scaling) - allowed:
         raise ValueError("Extra scaling effects")
     slots = {11:["finger1","finger2"],12:["trinket1","trinket2"]}.get(kind,[NATIVE_SLOTS[kind-1]])
     raw = verified_stats(catalog.raw_stats(Variant(ident)),engine,spec,ident,slot)
+    if conditional:
+        raw = resolved_stats(item,raw,engine,spec,slot,target)
     stats = market_components(raw,engine)
     if not stats:
         raise ValueError("Missing passive stats")
@@ -54,7 +62,7 @@ def passive_row(catalog, ident, engine, equipped=None, *, spec=None, slot=None):
 
 
 @contextmanager
-def combat_data(bundle,engine,catalog,ids,loadouts=None,*,placement=None):
+def combat_data(bundle,engine,catalog,ids,loadouts=None,*,placement=None,target=None):
     # The bundled Classic item list predates Forever. Replace candidate rows
     # completely so that no legacy stats, sets or proc text survive.
     if (bundle/"FOREVERSIMS-REVISION").read_text().strip()!=FOREVERSIMS:
@@ -69,7 +77,7 @@ def combat_data(bundle,engine,catalog,ids,loadouts=None,*,placement=None):
         raise ValueError("Native key collision")
     document["items"] = [row for row in document["items"] if row["id"] not in keys]
     spec,slot = placement or (None,None)
-    document["items"].extend(passive_row(catalog,ident,engine,(loadouts or {}).get(ident),spec=spec,slot=slot)
+    document["items"].extend(passive_row(catalog,ident,engine,(loadouts or {}).get(ident),spec=spec,slot=slot,target=target)
                              for ident in sorted(ids))
     with TemporaryDirectory() as working:
         folder = Path(working)
@@ -165,6 +173,13 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         raise ValueError("Incompatible native control")
     validate_set_change(player.catalog,dict(zip(NATIVE_SLOTS,(i.base for i in player.original),strict=True)),changed)
     trial_gear = validate_set_change(player.catalog,original,changed)
+    target = None
+    if any(player.catalog.items[i].get("mobTypes") for i in ids):
+        target = creature_type(player.request["encounter"])
+        if (len(changed)!=1 or target is None or
+                any(player.catalog.items[i].get("mobTypes") for i in original.values() if i)):
+            raise ValueError("Unverified conditional loadout")
+        profile = targeted(profile,engine,target)
     control = with_gear(engine,profile,original)
     translated = {slot:engine_id(engine,ident) for slot,ident in changed.items()}
     trial = with_gear(engine,profile,original|translated)
@@ -172,7 +187,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     # to another loadout by applying multiple conversions in one comparison.
     placement = (spec,next(iter(changed))) if len(changed)==1 else None
     loadouts = {i:trial_gear.values() for i in ids}
-    with combat_data(bundle,engine,player.catalog,ids,loadouts,placement=placement) as data, Scorer(bundle,data) as scorer:
+    with combat_data(bundle,engine,player.catalog,ids,loadouts,placement=placement,target=target) as data, Scorer(bundle,data) as scorer:
         before = scorer.score(engine,control)
         after = scorer.score(engine,trial)
         if verify:
@@ -182,7 +197,11 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     delta = paired(before["scores"],after["scores"],1)
     def limitations(row):
         return dict(effects=row.get("unresolved"),sets=row.get("unresolvedSets"),stats=row.get("unmodeledStats"))
-    return dict(engine="ForeverSims",revision=FOREVERSIMS,preset=spec,iterations=iterations,seed=seed,
+    context = {}
+    if target is not None:
+        ident, = ids
+        context = dict(targetType=target,bonusActive=target in player.catalog.items[ident]["mobTypes"])
+    return dict(**context,engine="ForeverSims",revision=FOREVERSIMS,preset=spec,iterations=iterations,seed=seed,
                 duration=120,baseline=statistics.mean(before["scores"]),dps=statistics.mean(after["scores"]),
                 gain=delta["dpsPerUnit"],standardError=delta["standardError"],changes=changed,
                 controlLimitations=limitations(before),trialLimitations=limitations(after),
