@@ -39,3 +39,6 @@
 .times label { display:grid; grid-template-columns:minmax(0,1fr) min(6rem,36%); gap:var(--atlas-space-2); align-items:center; margin-block:var(--atlas-space-2) }
 .times ol { padding-inline-start:var(--atlas-space-5) }
 .times li + li { margin-block-start:var(--atlas-space-2) }
+.weights .modeTable th { overflow-wrap:normal; white-space:normal }
+.modeTable tr > :not(:first-child) { text-align:end; white-space:nowrap; font-variant-numeric:tabular-nums }
+.modeTable th[scope="row"] { font-weight:normal; color:var(--atlas-text-muted) }

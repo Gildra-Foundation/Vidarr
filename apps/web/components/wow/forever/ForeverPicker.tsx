@@ -458,15 +458,17 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       <RouteJournal sync={options?.signedIn&&job.profileKey?checks:undefined} key={job.id} ru={ru} places={[...destinations.values()]}/>
       {checks.failed && <p role="status">{t("Review the latest checks and retry.","Проверьте отметки и повторите изменение.")}</p>}
       {quick && job.bestDps && <div className={styles.weights}>
-        <table><caption>{copy.compareTitle}</caption>
-          <thead><tr><th>{copy.searchMode}</th><th>{copy.verified}</th>
-            <th>{copy.bestDps}</th><th>{copy.priceGold}</th>
-            <th>{copy.bestPerGold}</th></tr></thead>
-          <tbody>{[quick,job].map((result,index)=><tr key={index}>
-            <th scope="row">{index===0?copy.quickMode:copy.fullMode}</th>
-            <td>{number(result.scored??0)}</td>
-            <td>{number(result.bestDps!.dps)}</td><td>{number(result.bestDps!.copper/10000,4)}</td>
-            <td>{result.bestValue?.gainPerGold!=null?number(result.bestValue.gainPerGold,4):"—"}</td>
+        <table className={styles.modeTable}><caption>{copy.compareTitle}</caption>
+          <thead><tr><th scope="col">{copy.searchMode}</th><th scope="col">{copy.quickMode}</th>
+            <th scope="col">{copy.fullMode}</th></tr></thead>
+          <tbody>{[
+            [copy.verified, number(quick.scored??0), number(job.scored??0)],
+            [copy.bestDps, number(quick.bestDps.dps), number(job.bestDps.dps)],
+            [copy.priceGold, number(quick.bestDps.copper/10000,4), number(job.bestDps.copper/10000,4)],
+            [copy.bestPerGold, ...[quick,job].map(result=>result.bestValue?.gainPerGold!=null
+              ? number(result.bestValue.gainPerGold,4) : "—")],
+          ].map(([label,fast,full])=><tr key={label}>
+            <th scope="row">{label}</th><td>{fast}</td><td>{full}</td>
           </tr>)}</tbody>
         </table>
         <p>{gap>0 ? <>
