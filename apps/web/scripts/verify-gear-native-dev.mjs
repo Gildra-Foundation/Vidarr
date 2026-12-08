@@ -51,6 +51,9 @@ try {
   assert.deepEqual(job.slots,slots);
   if(sets){
     assert.equal(job.budgetCopper,10000);
+    assert.equal(job.bestDps.copper,0);
+    assert.deepEqual(job.bestDps.purchases,[]);
+    assert(job.bestDps.dps>job.bestValue.dps);
     assert.deepEqual(job.locations,["scholomance"]);
     assert(job.setEffects?.bestValue?.gained.some(b=>b.id===122&&b.count===2));
     assert(job.bestValue.copper>0&&job.bestValue.copper<=job.budgetCopper);
@@ -69,6 +72,33 @@ try {
     if(!rows.length)await page.getByRole("button",{name:"Отклонить"}).click({timeout:15000});
     const result=page.locator("#auction-results");
     const views={};
+    const alternative=result.locator("[data-paid-alternative]");
+    await result.locator('[data-native-check="dps"]').waitFor({timeout:30000});
+    if(sets){
+      await alternative.waitFor();
+      assert.equal(await alternative.getAttribute("open"),null);
+      assert.equal(await alternative.locator('[data-set-effect="value"]').isVisible(),false);
+      const summary=alternative.locator(":scope > summary");
+      const price=(job.bestValue.copper/10000).toLocaleString(lang,{maximumFractionDigits:4});
+      const lead=(job.bestDps.dps-job.bestValue.dps).toLocaleString(lang,{maximumFractionDigits:2});
+      const text=await summary.innerText();
+      assert.equal(text,lang==="ru"?price+" зол. · на "+lead+" DPS меньше, чем без покупки":
+        price+" gold · "+lead+" DPS below the no-purchase option");
+      assert(!await result.getByRole("heading",{name:lang==="ru"?"Лучший прирост за золото":"Best gain per gold"}).count());
+      await page.evaluate(()=>document.fonts.ready.then(()=>true));
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+      await page.screenshot({fullPage:true,clip:await result.boundingBox(),
+        path:join(output,"forever-set-collapsed-"+lang+"-"+width+".png")});
+      await summary.press("Enter");
+      assert(await alternative.locator('[data-set-effect="value"]').isVisible());
+      await summary.press("Space");
+      assert.equal(await alternative.getAttribute("open"),null);
+      await summary.press("Enter");
+      views.comparison={text,collapsed:true,reopened:true};
+    }else{
+      assert(job.bestDps.copper>0);
+      assert.equal(await alternative.count(),0);
+    }
     for(const [key,check] of [["dps",job.native],["value",job.nativeValue]]){
       const view=result.locator('[data-native-check="'+key+'"]');
       await view.waitFor({timeout:30000});
