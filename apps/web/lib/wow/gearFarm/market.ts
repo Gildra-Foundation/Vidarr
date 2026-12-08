@@ -1,3 +1,4 @@
+import { fairFarmOrder } from "./fair";
 import "server-only";
 import { advanceAuctionGearDiscovery, auctionGearDiscoveryCoverage, auctionGearDiscoveryOptions } from "../auctionGearDiscovery";
 import { createAuctionGearContextFromSnapshot } from "../auctionGearRunner";
@@ -32,7 +33,7 @@ export async function discoverFarmMarket(input: GearFarmInput, settings: GearFar
     b.candidate.itemLevel - a.candidate.itemLevel || a.costCopper - b.costCopper);
   const limit = full ? 96 : 48;
   let limited = !coverage.discoveryComplete || !coverage.dataComplete;
-  for (const offer of offers) {
+  for (const offer of fairFarmOrder(offers, () => "market", o => o.candidate.slotType, offers.length)) {
     if (options.length >= limit) { limited = true; break; }
     const { candidate, variantKey } = offer;
     const current = equipment.find(e => e.slotType === candidate.slotType);

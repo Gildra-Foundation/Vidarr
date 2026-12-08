@@ -1,3 +1,4 @@
+import { fairFarmOrder } from "./fair";
 import "server-only";
 import { getFarmSeason } from "./season";
 import { matchesFarmSpec, seasonDrop } from "./drops";
@@ -330,7 +331,7 @@ export async function resolveFarmRewards(input: {
   }
   const control = await currentControl(live.build, character.region, input.token, signal);
   const phases = sourceRewardPhases(control.offer.bonusIds);
-  const probes: Array<{ activity: FarmActivity; target: FarmTarget; loot: FarmLoot; offer: AuctionOffer; expectedLevel: number; treeIds: number[]; pickerId: number }> = [];
+  const eligible: Array<{ activity: FarmActivity; target: FarmTarget; loot: FarmLoot; offer: AuctionOffer; expectedLevel: number; treeIds: number[]; pickerId: number }> = [];
   for (const activity of active) {
     const instance = tables.JournalInstance.find(row => row.ID === activity.journalInstanceId);
     const map = instance && tables.MapDifficulty.find(row => row.MapID === instance.MapID && row.DifficultyID === activity.difficultyId);
@@ -342,7 +343,7 @@ export async function resolveFarmRewards(input: {
     for (const target of activity.targets) {
       const loot = input.lootByActivity.get(activity.id)?.find(row => row.entity.externalId === target.itemId && row.encounterId === target.encounterId);
       const drop = seasonDrop(live, activity, target.encounterId, target.itemId, character.level);
-      if (!loot || loot.difficultyMask !== -1 || !drop || probes.length >= MAX_PROBES) { searchLimited = true; continue; }
+      if (!loot || loot.difficultyMask !== -1 || !drop) { searchLimited = true; continue; }
       const registry = loot.entity.tooltip?.blocks?.find(row => row.type === "item_registry");
       const inventoryType = normalizeInventoryType(registry?.inventory_type);
       if (inventoryType !== drop.item.inventoryType || (map && contextFor(map, character.level) !== drop.contextId)) { searchLimited = true; continue; }
@@ -356,11 +357,13 @@ export async function resolveFarmRewards(input: {
         treeIds = first.treeIds;
         drop.bonusIds = first.bonusIds;
       }
-      probes.push({ activity, target, loot, expectedLevel: drop.expectedLevel, treeIds, pickerId: Number(map?.ItemContextPickerID ?? 0),
+      eligible.push({ activity, target, loot, expectedLevel: drop.expectedLevel, treeIds, pickerId: Number(map?.ItemContextPickerID ?? 0),
         offer: { itemId: target.itemId, auctionId: 0, buyoutCopper: 0, quantity: 1, contextId: drop.contextId, bonusIds: drop.bonusIds,
           modifiers: [{ type: 9, value: character.level }] } });
     }
   }
+  const probes = fairFarmOrder(eligible, o=>o.activity.id, o=>o.target.slotType, MAX_PROBES);
+  searchLimited ||= eligible.length > probes.length;
   if (!probes.length) return { options: [], exactVariants: 0, searchLimited: true };
   const ids = [...new Set(probes.map((probe) => probe.target.itemId))];
   const references = await getAuctionItemReferences(ids, character.region, input.token, signal);

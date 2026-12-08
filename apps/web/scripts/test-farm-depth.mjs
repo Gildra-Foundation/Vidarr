@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {fairFarmOrder} from "../lib/wow/gearFarm/fair.ts";
+const rows=Array.from({length:100},(_,i)=>({source:"d1",slot:"head",i}));
+rows.push({source:"d1",slot:"hands"},{source:"market",slot:"head"},{source:"raid",slot:"head"},{source:"world",slot:"feet"});
+const order=fairFarmOrder(rows,x=>x.source,x=>x.slot,5);
+assert.equal(new Set(order.slice(0,4).map(x=>x.source)).size,4);
+assert.equal(new Set(order.map(x=>x.slot)).size,3);
+assert.equal(order[0].i,0);
+assert.deepEqual(fairFarmOrder([],String,String,32),[]);
+console.log("PASS balanced sources, slot coverage and stable rank");

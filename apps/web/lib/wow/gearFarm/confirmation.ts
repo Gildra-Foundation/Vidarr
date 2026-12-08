@@ -1,3 +1,4 @@
+import { fairFarmOrder } from "./fair";
 import { auctionWeightEstimator, type AuctionWeightContext } from "../auctionGearWeights";
 import type { GearCandidate } from "../gearCandidates";
 import type { GearLoadoutItem } from "../gearCompatibility";
@@ -66,22 +67,12 @@ export async function confirmFarmImprovements(input: {
   const estimate = auctionWeightEstimator(baseline, input.weightContext);
   let weighted = 0;
   if (input.weightContext) {
-    // Give each slot a first pass. Unknown procs remain eligible even if a
-    // linear estimate is unavailable. Only native results enter the output.
-    const slots = new Map<string, { option: FarmSimulationOption; score: number }[]>();
-    for (const option of options) {
+    const ranked = options.map(option => {
       const score = estimate?.(option);
       if (score !== undefined) weighted++;
-      const slot = (option.offer ? "auction:" : "loot:") + option.target.slotType;
-      const group = slots.get(slot) ?? [];
-      group.push({ option, score: score ?? baseline.dps });
-      slots.set(slot, group);
-    }
-    selected = [];
-    const groups = [...slots.values()].map(group => group.sort((a, b) => b.score - a.score));
-    for (let i = 0; selected.length < Math.min(limit, options.length); i++) {
-      for (const group of groups) if (group[i] && selected.length < limit) selected.push(group[i].option);
-    }
+      return {option, score:score ?? baseline.dps};
+    }).sort((a,b) => b.score - a.score);
+    selected = fairFarmOrder(ranked.map(row=>row.option), o=>o.activityId, o=>o.target.slotType, limit);
   }
   let simulations = 1;
   const check = async (option: FarmSimulationOption) => {
