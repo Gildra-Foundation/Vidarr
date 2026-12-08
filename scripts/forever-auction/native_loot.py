@@ -63,6 +63,15 @@ def passive_row(catalog, ident, engine, equipped=None, *, spec=None, slot=None, 
 
 @contextmanager
 def combat_data(bundle,engine,catalog,ids,loadouts=None,*,placement=None,target=None):
+    spec,slot = placement or (None,None)
+    rows = [passive_row(catalog,ident,engine,(loadouts or {}).get(ident),spec=spec,slot=slot,target=target)
+            for ident in sorted(ids)]
+    with catalog_data(bundle,engine,ids,rows) as data:
+        yield data
+
+
+@contextmanager
+def catalog_data(bundle,engine,ids,rows):
     # The bundled Classic item list predates Forever. Replace candidate rows
     # completely so that no legacy stats, sets or proc text survive.
     if (bundle/"FOREVERSIMS-REVISION").read_text().strip()!=FOREVERSIMS:
@@ -76,9 +85,9 @@ def combat_data(bundle,engine,catalog,ids,loadouts=None,*,placement=None,target=
     if (keys - ids).intersection(row["id"] for row in document["items"]):
         raise ValueError("Native key collision")
     document["items"] = [row for row in document["items"] if row["id"] not in keys]
-    spec,slot = placement or (None,None)
-    document["items"].extend(passive_row(catalog,ident,engine,(loadouts or {}).get(ident),spec=spec,slot=slot,target=target)
-                             for ident in sorted(ids))
+    if len(rows)!=len(keys) or {r["id"] for r in rows}!=keys:
+        raise ValueError("Unexpected native item rows")
+    document["items"].extend(rows)
     with TemporaryDirectory() as working:
         folder = Path(working)
         for file in source.glob("*.json"):
