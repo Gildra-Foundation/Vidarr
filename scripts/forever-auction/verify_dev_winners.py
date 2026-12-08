@@ -53,22 +53,32 @@ def verify(database, reference, native, reports):
         raise ValueError("Require nine DEV classes")
     if mixed["source"]!="combined" or any(row["source"]!="loot" or row["revision"]!=mixed["revision"] for row in runs):
         raise ValueError("Unexpected sources or different DEV releases")
+    snapshot = json.loads((reports/"forever-mixed-buyouts.json").read_bytes())
+    if (snapshot["house"],snapshot["region"],snapshot["updated"]) != (mixed["house"],mixed["region"],mixed["marketUpdated"]):
+        raise ValueError("Mixed receipt and snapshot are from different markets")
     rows = []
     with Reference(reference/"score") as engine:
-        for goal in ("bestDps","bestValue"):
-            rows.append(replay(engine,catalog,"mage-fire",mixed,goal))
-            print("combined",goal,rows[-1]["gain"],flush=True)
-        for row in runs:
-            spec = row["spec"]
-            result = replay(engine,catalog,spec,row,"bestDps")
-            player = PlayerGear(demos()[spec],catalog)
-            book = Buyouts([])
+        for row in [mixed,*runs]:
+            spec = row.get("spec","mage-fire")
+            control = import_request(demos()[spec])
+            for slot in row["slots"]:
+                control["raid"]["parties"][0]["players"][0]["equipment"]["items"][slot] = {}
+            player = PlayerGear(control,catalog)
+            book = Buyouts(snapshot["auctions"] if row is mixed else [],catalog.resolve)
             add_drops(book,row["locations"],player.faction)
-            # Separate engine, own preset. Only the empty slot and drop are shared.
-            result["presetCheck"] = compare(native,spec,player,book,row["bestDps"]["changes"],
-                                             empty=True,verify=True)
-            rows.append(result)
-            print(spec,result["gain"],result["presetCheck"]["gain"],flush=True)
+            for goal,field in (("bestDps","native"),("bestValue","nativeValue")):
+                if goal=="bestValue" and row is not mixed:
+                    continue
+                result = replay(engine,catalog,spec,row,goal)
+                # Independent preset, same validated slots, sources and purchases.
+                winner = row[goal]
+                check = compare(native,spec,player,book,winner["changes"],winner=winner,
+                                budget=row["budgetCopper"],slots=row["slots"],verify=True)
+                if json.loads(json.dumps(check)) != row[field]:
+                    raise ValueError(f"{spec} {goal} preset does not reproduce")
+                result["presetCheck"] = check
+                rows.append(result)
+                print(spec,goal,result["gain"],check["gain"],flush=True)
     (reports/"forever-winner-replay.json").write_text(json.dumps(
         dict(engine=WOWSIMS,revision=mixed["revision"],iterations=750,seed=3241701,rows=rows),indent=2)+"\n")
 
