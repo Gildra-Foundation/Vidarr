@@ -28,3 +28,8 @@ const table={items:new Map([[10,{contains:[11,12],sources:[{instanceId:1320,enco
 assert.deepEqual(tokenChildren(table,10,9,5),[11]);
 assert.deepEqual(tokenChildren(table,10,9,8),[12]);
 assert.deepEqual(tokenChildren(table,10,7,5),[]);
+import {vaultRank} from "../lib/wow/gearFarm/drops.ts";
+assert.deepEqual([2,3,4,5,6,7,8,9,10,15].map(k=>vaultRank(k).rank),[1,1,2,2,3,4,4,4,1,1]);
+assert.equal(vaultRank(10).group,618);
+assert.equal(vaultRank(1),undefined);
+assert.deepEqual(requestedFarmRules({vault:true}).map(r=>r.slug),["venomous-abyss"]);

@@ -60,6 +60,7 @@ export async function measureFarmSets(input: Run) {
   let limited = false;
   const propose = (options: Option[]) => {
     if (!options.length) return;
+    if (settings.vault && options.length !== 1) return;
     const key = JSON.stringify(options.map(o => [o.activityId, o.candidate.slotType, o.variantKey, o.offer?.auctionId]).sort());
     if (proposals.has(key)) return;
     if (proposals.size >= cap) { limited = true; return; }
@@ -75,6 +76,7 @@ export async function measureFarmSets(input: Run) {
     }
     return picks;
   };
+  if (settings.vault) for (const option of gains) propose([option]);
   const best = greedy(gains);
   propose(best);
   if (gains.length) propose([gains[0]]);

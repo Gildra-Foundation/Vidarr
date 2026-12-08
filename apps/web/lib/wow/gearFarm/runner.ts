@@ -89,6 +89,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     });
     const activity: FarmActivity = {
       ...rule,
+      vault: settings.vault,
       imageUrl: journalInstanceIcon(rule.slug) ?? (rule.slug === "tidebound-grotto" ? getBoss("nymrissa-wavecaller", input.locale)?.portrait : undefined),
       access: farmAccess(rule, character.level, equippedItemLevel),
       targets: [],

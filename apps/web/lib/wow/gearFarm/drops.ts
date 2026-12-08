@@ -1,8 +1,12 @@
 import type { FarmSeason } from "./season";
 import type { FarmActivity } from "./types";
 
-// Midnight S2 end-of-run loot only. Vault, upgrades, crafted variants and
-// token exchanges are different acquisitions. Never interpolate their ranks.
+// Midnight S2. Vault ranks are a separate what-if schedule, not evidence
+// of unlocks. https://www.method.gg/guides/wow-midnight-season-2-great-vault-reward-item-levels-and-upgrade-track
+export function vaultRank(key: number) {
+  if (!Number.isInteger(key) || key < 2 || key > 99) return;
+  return key >= 10 ? { group: 618, rank: 1 } : { group: 617, rank: key >= 7 ? 4 : key >= 6 ? 3 : key >= 4 ? 2 : 1 };
+}
 function dropTrack(activity: FarmActivity, sequence: number, rare: boolean) {
   const { difficulty, difficultyId, mythicKeyLevel: key } = activity;
   if (activity.group === "raid") {
@@ -12,7 +16,16 @@ function dropTrack(activity: FarmActivity, sequence: number, rare: boolean) {
     } as Record<string, number[]>)[difficulty];
     if (!entry || entry[0] !== difficultyId || sequence < 1 || sequence > 4 || !Number.isInteger(sequence)) return;
     if (difficulty === "mythic" && sequence === 4) return { contextId: 6, bonusId: 13848, level: 344 };
+    if (activity.vault) {
+      if (difficulty === "world") return;
+      return { contextId: entry[1], group: Math.min(618, entry[2] + 1), rank: difficulty === "mythic" ? 6 : 1 };
+    }
     return { contextId: entry[1], group: entry[2], rank: sequence + (rare ? 2 : 0) };
+  }
+  if (activity.vault) {
+    if (difficulty === "mythic" && difficultyId === 23) return {contextId: 23, group: 616, rank: 4};
+    const track = difficulty === "mythic-plus" && difficultyId === 8 && key && vaultRank(key);
+    return track ? {contextId: 16, ...track} : undefined;
   }
   if (difficulty === "normal" && difficultyId === 1) return { contextId: 1, bonusId: 13661, level: 259 };
   if (difficulty === "heroic" && difficultyId === 2) return { contextId: 2, bonusId: 13354, level: 276 };

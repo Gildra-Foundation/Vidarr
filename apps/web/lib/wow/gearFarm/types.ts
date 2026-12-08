@@ -49,6 +49,7 @@ export type FarmTarget = GearPlannerItemData & {
   }>;
 };
 export type FarmActivity = {
+  vault?: boolean;
   id: string;
   name: string;
   slug: string;
