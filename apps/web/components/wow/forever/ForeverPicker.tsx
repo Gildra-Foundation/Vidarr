@@ -78,7 +78,7 @@ type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardEr
     item?:WornItem;oldItem?:WornItem;acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type NativeCheck = {unsupported:true;unavailable?:boolean}|{unsupported?:false;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = {observedRates?:FrequencyBook;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = {observedRates?:FrequencyBook;manualBags?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -95,7 +95,7 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
   return result;
 }
 
-type Saved=Pick<Job,"id"|"engineRevision"|"scenarioKey"|"baselineDps"|"profileKey"|"bestDps"|"marketUpdated"|"slots"|"budgetCopper">&{label:string;created:number};
+type Saved=Pick<Job,"id"|"manualBags"|"engineRevision"|"scenarioKey"|"baselineDps"|"profileKey"|"bestDps"|"marketUpdated"|"slots"|"budgetCopper">&{label:string;created:number};
 function snapshot(job:Saved,ru:boolean):Snapshot|undefined {
   const lang=ru?"ru":"en";
   const best=job.bestDps;
@@ -130,6 +130,7 @@ function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:b
       <AtlasButton disabled={busy||!name.trim()} onClick={()=>void change(job.id,name)}>{comparisonCopy[ru?"ru":"en"].save}</AtlasButton></>}
     {rows.map(x=><div key={x.id} className={styles.saved}>
       <AtlasButton variant="ghost" disabled={busy||active(job)} onClick={()=>open(x.id)}>{x.label}</AtlasButton>
+      {x.manualBags&&<span>{ru?"Сумки подтверждены вручную":"Bags confirmed manually"}</span>}
       {!!snapshot(x,ru)&&<AtlasCheckbox id={"fa-saved-"+x.id} label={comparisonCopy[ru?"ru":"en"].compare} checked={chosen.includes(x.id)}
         disabled={!chosen.includes(x.id)&&chosen.length===2} onCheckedChange={on=>setChosen(old=>on?[...old,x.id]:old.filter(id=>id!==x.id))}/>}
       <AtlasButton variant="ghost" disabled={busy} onClick={()=>void change(x.id,null)}>{comparisonCopy[ru?"ru":"en"].remove}</AtlasButton>
@@ -234,6 +235,13 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const [options,setOptions]=useState<Options|null>(null);
   const [demo,setDemo]=useState("warrior-fury"), [preferredHouse,setHouse]=useState(0), [budget,setBudget]=useState("10000");
   const [inventory,setInventory]=useState("");
+  const [confirmedBags,setConfirmedBags]=useState(false);
+  const bagJson=inventory.trimStart().startsWith("{");
+  function resetImport(next:File|null) {
+    setFile(next);
+    setInventory("");
+    setConfirmedBags(false);
+  }
   const [file,setFile]=useState<File|null>(null), [selected,setSelected]=useState<number[]>([]), [mode,setMode]=useState("quick");
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState(0);
@@ -281,9 +289,24 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     try {
       if(!demo && (!file||file.size>250*1024)) throw new Error(t("Select a WoWSims JSON up to 250 KiB.","Выберите JSON WoWSims до 250 КиБ."));
       const profile=demo?undefined:JSON.parse(await file!.text());
+      let owned;
+      if(!demo && inventory.trim()) {
+        if(bagJson) {
+          const name=(profile?.raid?profile.raid.parties?.[0]?.players?.[0]:profile?.player)?.name;
+          if(typeof name!=="string"||!name.trim()) throw new Error(t("Use a named WoWSims profile.","Выберите профиль WoWSims с именем персонажа."));
+          if(!confirmedBags) throw new Error(t("Confirm whose bags these are.","Подтвердите, чьи это сумки."));
+          try {
+            const data=JSON.parse(inventory);
+            if(!Array.isArray(data?.items)||!data.items.length||data.items.length>512||Object.keys(data).length!==1)throw new Error();
+            owned={format:"wowsims-bags",edition:"forever",name,confirmed:true,export:data};
+          } catch {
+            throw new Error(t("Paste the WoWSims Exporter bag JSON with 1–512 items.","Вставьте JSON сумок из WoWSims Exporter с 1–512 предметами."));
+          }
+        } else owned=parseSimcExport(inventory,"forever");
+      }
       const j=await api<Job>(endpoint,"POST",{source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
         ...(hasRolls&&randomProperties?{randomProperties:true}:{}),enhanced:mode==="enhanced",slots:selected,encounter:primary,compareScenarios:compare.filter(x=>!sameAsPrimary(x)).map(preset),
-        ...(demo?{demo}:{profile,inventory:inventory.trim()?parseSimcExport(inventory,"forever"):undefined})});
+        ...(demo?{demo}:{profile,inventory:owned})});
       setJob(j); setJobId(j.id);
     } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
   }
@@ -351,18 +374,24 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     <AtlasSection id="auction-search" title={t("Character and gear sources","Персонаж и источники экипировки")}>
       <form className={styles.form} onSubmit={submit}>
         <AtlasField htmlFor="fa-profile" label={t("Character","Персонаж")}>
-          <AtlasSelect id="fa-profile" value={demo} onChange={e=>setDemo(e.target.value)}>
+          <AtlasSelect id="fa-profile" value={demo} onChange={e=>{resetImport(null);setDemo(e.target.value);}}>
             <option value="">{t("Import my WoWSims JSON","Загрузить свой JSON WoWSims")}</option>
             {(options?.profiles??[]).map(x=><option key={x.id} value={x.id}>{t("Example","Пример")} · {names[x.id]?.[ru?1:0]??x.id}</option>)}
           </AtlasSelect>
         </AtlasField>
         {!demo && <AtlasField htmlFor="fa-file" label={t("WoWSims JSON","Файл WoWSims")} hint={t("Include equipment, an explicit APL rotation and encounter settings.","Включите экипировку, ротацию с явным списком действий APL и настройки боя.")}>
-          <input required id="fa-file" type="file" accept=".json,application/json" onChange={e=>setFile(e.target.files?.[0]??null)} />
+          <input required id="fa-file" type="file" accept=".json,application/json" onChange={e=>resetImport(e.target.files?.[0]??null)} />
         </AtlasField>}
-        {!demo && <details className={styles.compare}>
+        {!demo && file && <details className={styles.compare}>
           <summary>{t("Add bags and bank","Добавить сумки и банк")}</summary>
-          <p>{t("Paste /simc from the same level 60 character with your bank open.","Откройте банк и вставьте /simc того же персонажа 60-го уровня.")}</p>
-          <textarea aria-label="SimC Forever" maxLength={262144} value={inventory} onChange={e=>setInventory(e.target.value)} style={{width:"100%"}}/>
+          <p>{t("Paste bag JSON from WoWSims Exporter or /simc from the same character with the bank open.","Вставьте JSON сумок из WoWSims Exporter или /simc того же персонажа с открытым банком.")}</p>
+          <textarea id="fa-inventory" aria-label={t("WoWSims bags or SimC Forever","Сумки WoWSims или SimC Forever")} maxLength={262144}
+            value={inventory} onChange={e=>{setInventory(e.target.value);setConfirmedBags(false);}} style={{width:"100%"}}/>
+          {bagJson&&<>
+            <p>{t("This JSON omits the character name, realm and bank.","В этом JSON нет имени, сервера и содержимого банка.")}</p>
+            <AtlasCheckbox id="fa-confirm-bags" checked={confirmedBags} onCheckedChange={setConfirmedBags}
+              label={t("These bags belong to the selected Forever character","Это сумки выбранного персонажа Forever")}/>
+          </>}
         </details>}
         <AtlasField htmlFor="fa-source" label={t("Where to look","Где искать")}>
           <AtlasSelect id="fa-source" value={source} onChange={e=>{
@@ -444,7 +473,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
             <AtlasCheckbox key={name} id={"fa-compare-"+name} label={encounterName(preset(name))} checked={compare.includes(name)}
               onCheckedChange={checked=>setCompare(old=>checked?[...old,name]:old.filter(x=>x!==name))}/>)}</div>
         </details>
-        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{t("Find gear","Подобрать экипировку")}</AtlasButton></div>
+        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={(!demo&&bagJson&&!confirmedBags)||!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{t("Find gear","Подобрать экипировку")}</AtlasButton></div>
       </form>
       {error && <p role="alert">{error} {!options && <AtlasButton variant="ghost" onClick={()=>{setError("");setReload(n=>n+1)}}>{t("Retry","Повторить")}</AtlasButton>}</p>}
     </AtlasSection>
@@ -458,6 +487,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         {t("Resume search","Продолжить подбор")}</AtlasButton>}
       {job.primary && <p>{t("Main encounter","Основной бой")} · {encounterName(job.primary)}</p>}
       {job.mode==="full" && job.domainSize && <p>{t("Combinations visited","Просмотрено сочетаний")} · {(job.visited??0).toLocaleString(lang)} / {BigInt(job.domainSize).toLocaleString(lang)}</p>}
+      {job.manualBags&&<p data-manual-bags>{t("WoWSims bags · character confirmed manually · bank excluded","Сумки WoWSims · персонаж подтверждён вручную · без банка")}</p>}
       {((job.inventoryCount??0)+(job.inventorySkipped??0)>0)&&<p>{t("Owned copies","Свои вещи")} · {job.inventoryCount} / {t("Skipped","Пропущено")} · {job.inventorySkipped}</p>}
       {job.marketUpdated && <p>{t("Prices","Цены")} · EU {job.house} · {new Date(job.marketUpdated).toLocaleString(lang)}
         {job.commodityUpdated && job.commodityUpdated!==job.marketUpdated && <> · {t("Enhancements","Улучшения")} {new Date(job.commodityUpdated).toLocaleString(lang)}</>}
