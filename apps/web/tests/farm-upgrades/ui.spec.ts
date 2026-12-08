@@ -29,6 +29,7 @@ async function mockFarm(page: Page, initial: unknown) {
         excludedItems:params.get("excludedItems")?.split(",").map(Number), excludedBosses:params.get("excludedBosses")?.split(",").map(Number),
         excludedSources:params.get("excludedSources")?.split(","), ...(params.has("budgetGold") ? { budgetGold: Number(params.get("budgetGold")) } : {}), ...(params.has("selectedSlots") ? { selectedSlots: params.getAll("selectedSlots") } : {}), ...(params.has("mythicKeyLevel") ? { mythicKeyLevel: Number(params.get("mythicKeyLevel")) } : {}) });
       const owned = state.job;
+      if (params.get("latest")==="1") return route.fulfill({json:{scope:owned?.scope}});
       const matches = owned && sameFarmScope(owned.scope, scope);
       if (request.method() === "DELETE") { state.deletes++; if (matches && owned) { owned.status = "cancelled"; owned.result = null; owned.progress = null; } }
       else if ((params.has("id") || params.has("clientRequestId")) && state.failPolls-- > 0) { await route.abort("failed"); return; }
@@ -240,4 +241,19 @@ test("Vault isolates one possible reward and tank view never reports DPS gain",a
   expect(state.posts[0]).toMatchObject({vault:true,dungeonDifficulty:"mythic-plus",mythicKeyLevel:2});
   expect(state.posts[0]).not.toHaveProperty("sources");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});
+
+test("last search is explicit after a fresh tab and never repeats POST",async({page},info)=>{
+  const state=await mockFarm(page,result([good]));
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  await page.getByRole("button",{name:start}).click();
+  await expect(page.locator("[data-farm-verification]")).toHaveCount(1);
+  await page.evaluate(()=>sessionStorage.clear());
+  await page.reload();
+  await expect(page.locator('[name="selectedSlots"]:checked')).toHaveCount(0);
+  await page.locator("[data-farm-last]").click();
+  await expect(page.locator('[name="selectedSlots"]:checked')).toHaveCount(16);
+  await expect(page.locator("[data-farm-verification]")).toHaveCount(1);
+  expect(state.posts).toHaveLength(1);
 });

@@ -27,6 +27,8 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
   let running = false;
   const retainUntil = (job: Partial<Identity>) => Math.max(now(), Number(job.clientRequestId?.split(":", 1)[0]) || 0) + retention;
   const archive = (owner: string, scope: GearFarmScope) => farmArchive(JSON.stringify(["job",owner,farmScopeKey(scope)]));
+  const last = (owner:string, scope:GearFarmScope) =>
+    farmArchive(JSON.stringify(["last",owner,scope.characterSlug,scope.profileKey,scope.locale]));
   function saved(owner: string, scope?: GearFarmScope, id?: string, request?: string) {
     if (!scope) return null;
     try {
@@ -92,7 +94,10 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
           job.result = result;
           job.status = "completed";
           if (job.scope && job.clientRequestId) {
-            archive(job.owner,job.scope)?.save({...view(job), expiresAt:now()+archiveLifetime});
+            const expiresAt = now()+archiveLifetime;
+            if (archive(job.owner,job.scope)?.save({...view(job), expiresAt})) {
+              last(job.owner,job.scope)?.save({scope:job.scope,expiresAt});
+            }
           }
         } catch (error) {
           if (jobs.get(job.id) !== job || !farmJobActive(job)) continue;
@@ -127,6 +132,10 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
       const result = view(job);
       void drain();
       return result;
+    },
+    latest(owner:string, scope:GearFarmScope): GearFarmScope | null {
+      const row = last(owner,scope)?.read();
+      return row?.expiresAt > now() && saved(owner,row.scope) ? row.scope : null;
     },
     get(owner: string, id: string, scope?: GearFarmScope) {
       cleanup();
@@ -170,6 +179,7 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
 const state = globalThis as typeof globalThis & { __gildraFarmJobStoreV2?: ReturnType<typeof createGearFarmJobStore> };
 const store = state.__gildraFarmJobStoreV2 ??= createGearFarmJobStore();
 export const enqueueGearFarmJob = store.enqueue.bind(store);
+export const latestGearFarmScope = store.latest.bind(store);
 export const getGearFarmJob = store.get.bind(store);
 export const discoverGearFarmJob = store.discover.bind(store);
 export const cancelGearFarmJob = store.cancel.bind(store);

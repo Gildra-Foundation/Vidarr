@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { runGearFarmPlan } from "@/lib/wow/gearFarm/runner";
-import { enqueueGearFarmJob, getGearFarmJob, cancelGearFarmJob, discoverGearFarmJob, cancelGearFarmRequest } from "@/lib/wow/gearFarm/jobs";
+import { latestGearFarmScope, enqueueGearFarmJob, getGearFarmJob, cancelGearFarmJob, discoverGearFarmJob, cancelGearFarmRequest } from "@/lib/wow/gearFarm/jobs";
 import { parseFarmScope, isFarmRequestId, farmJobActive, type GearFarmScope } from "@/lib/wow/gearFarm/recovery";
 export const dynamic = "force-dynamic";
 function reply(body: unknown, status = 200) {
@@ -71,6 +71,7 @@ export async function GET(request: Request) {
   try {
     const params = new URL(request.url).searchParams, scope = scopeFromQuery(params);
     const id = params.get("id"), clientRequestId = params.get("clientRequestId");
+    if (params.get("latest") === "1" && !id && !clientRequestId) return reply({scope:latestGearFarmScope(user.id,scope)});
     if (id && clientRequestId || clientRequestId && !isFarmRequestId(clientRequestId)) throw new Error("invalid_plan_request");
     const job = id ? getGearFarmJob(user.id, id, scope) : discoverGearFarmJob(user.id, scope, clientRequestId ?? undefined);
     if (!id && !clientRequestId) return reply({ job });

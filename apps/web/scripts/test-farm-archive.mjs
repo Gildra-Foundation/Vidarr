@@ -14,6 +14,9 @@ try {
  const job=createGearFarmJobStore().enqueue("alice",async()=>({activities:[],coverage:{}}),{scope,clientRequestId});
  await new Promise(resolve=>setImmediate(resolve));
  const restored=createGearFarmJobStore();
+ assert.deepEqual(restored.latest("alice",scope),scope);
+ assert.equal(restored.latest("alice",{...scope,profileKey:"other"}),null);
+ assert.equal(restored.latest("bob",scope),null);
  assert.equal(restored.get("alice",job.id,scope).status,"completed");
  assert.equal(restored.discover("alice",scope,clientRequestId).id,job.id);
  assert.equal(restored.discover("bob",scope),null);
@@ -21,7 +24,7 @@ try {
  assert.equal(createGearFarmJobStore({now:()=>Date.now()+8*86400000}).discover("alice",scope),null);
  const dir=join(root,"gear-farm-v3"),file=join(dir,readdirSync(dir)[0]);
  assert(!readFileSync(file).includes("secret-slug"));
- writeFileSync(file,"broken");
+ for(const entry of readdirSync(dir))writeFileSync(join(dir,entry),"broken");
  assert.equal(restored.discover("alice",scope),null);
  console.log("PASS encrypted restart, ownership, expiry, scope and corruption");
 } finally {rmSync(root,{recursive:true,force:true})}

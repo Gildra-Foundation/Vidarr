@@ -10,7 +10,8 @@ import type { FarmActivity, FarmTarget, GearFarmResult, GearFarmSettings } from 
 import { farmDungeonDifficulties, farmRaidDifficulties, farmMythicKeyBounds } from "@/lib/wow/gearFarm/settings";
 import { defaultFarmPreferences, farmPreferencesKey, readFarmPreferences, subscribeFarmPreferences, writeFarmPreferences } from "@/lib/wow/gearFarm/preferences";
 import { GearFarmClient, type FarmClientState } from "@/lib/wow/gearFarm/client";
-import { farmJobActive, farmScopeKey, parseFarmScope } from "@/lib/wow/gearFarm/recovery";
+import { auctionGearSlots } from "@/lib/wow/auctionGearSelection";
+import { farmJobActive, farmRecoveryUrl, farmScopeKey, parseFarmScope } from "@/lib/wow/gearFarm/recovery";
 import { farmCoverageMessage } from "@/lib/wow/gearFarm/coverage";
 import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { GearSourceRequest } from "./CharacterEquipment";
@@ -148,9 +149,19 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const rawPreferences = useSyncExternalStore(subscribeFarmPreferences, readPreferences, () => defaultFarmPreferences);
   const preferencesHydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
   const settings = useMemo(() => JSON.parse(rawPreferences) as GearFarmSettings, [rawPreferences]);
+  const [previous,setPrevious] = useState<ReturnType<typeof parseFarmScope>>();
   const [invalidBudget, setInvalidBudget] = useState(false);
   const selected = settings.selectedSlots ?? [];
   const farmScope = useMemo(() => parseFarmScope({ characterSlug, profileKey: snapshotKey, locale: ru ? "ru" : "en", ...settings }), [characterSlug, snapshotKey, ru, settings]);
+  useEffect(()=>{
+    if (!preferencesHydrated || selected.length) return;
+    const controller = new AbortController();
+    void fetch(farmRecoveryUrl(farmScope)+"&latest=1",{cache:"no-store",signal:controller.signal})
+      .then(async r=>r.ok ? r.json() : null).then(data=>{
+        if (!controller.signal.aborted) setPrevious(data?.scope ? parseFarmScope(data.scope) : undefined);
+      }).catch(()=>{});
+    return ()=>controller.abort();
+  },[farmScope,preferencesHydrated,selected.length]);
   const intent = useRef("");
   const changeSettings = (next: GearFarmSettings) => {
     intent.current = "";
@@ -207,6 +218,11 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
         onValueChange={value => changeSettings({ ...settings, mythicKeyLevel: Number(value) })} /></div> : null}
       <FarmObjective settings={settings} ru={ru} change={changeSettings} />
       <div className={tools.actions}>
+        {!selected.length && previous && previous.characterSlug===characterSlug && previous.profileKey===snapshotKey && previous.locale===farmScope.locale &&
+          <button type="button" className={tools.quiet} data-farm-last onClick={()=>{
+            setInvalidBudget(false);
+            writeFarmPreferences(preferenceKey,{...previous,selectedSlots:previous.selectedSlots ?? [...auctionGearSlots]});
+          }}>{ru?"Последний подбор":"Last search"}</button>}
         {canCancel ? <button type="button" className={tools.quiet} disabled={current?.cancelling} onClick={() => void active.current?.cancel()}>{current?.cancelling ? c.cancelling : c.cancel}</button> : null}
         <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length || invalidBudget || noSources} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
       </div>
