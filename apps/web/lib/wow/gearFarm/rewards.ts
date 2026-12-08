@@ -403,12 +403,26 @@ export async function resolveFarmRewards(input: {
   // of a potentially older cached reference.
   references.set(251098, control);
   const slot = (value: string) => ({ FINGER_1: "finger1", FINGER_2: "finger2", TRINKET_1: "trinket1", TRINKET_2: "trinket2" }[value] ?? value.toLowerCase());
-  const metadata = await resolveAuctionVariants({ offers: [
+  const requests = [
     ...ids.flatMap((id) => references.has(id) ? [{ offer: references.get(id)!.offer, slot: slot(probes.find((probe) => probe.target.itemId === id)!.target.slotType) }] : []),
     ...probes.map((probe) => ({ offer: probe.offer, slot: slot(probe.target.slotType) })),
-  ], parallelBatches: true, batchLimit: 64, spec: theme.slug, characterLevel: character.level, signal,
+  ];
+  const metadata = await resolveAuctionVariants({offers:requests, parallelBatches: true, batchLimit: 64, spec: theme.slug, characterLevel: character.level, signal,
   onProgress: (completed, total) => input.onProgress?.({ phase: "rewards", completed, total }) });
   const season = currentGearSeason();
+  // Some healer profiles cannot initialize SimC's attack-only item probe.
+  // Read only static variant facts with a same-class probe in that case.
+  // The actual spec still gates item drops, stats, equipment and the role model.
+  if (["healer","tank"].includes(theme.role) && [...metadata.variants.values()].every(row=>row.error==="item_resolution_failed")) {
+    const sibling=talentSpecThemes.find(t=>t.classId===theme.classId && ["melee","ranged"].includes(t.role));
+    if (sibling) {
+      const retry=await resolveAuctionVariants({offers:requests,parallelBatches:true,batchLimit:64,spec:sibling.slug,characterLevel:character.level,signal});
+      if (retry.engine && (!metadata.engine || retry.engine === metadata.engine)) {
+        metadata.engine = retry.engine;
+        for (const [key,row] of retry.variants) if (!row.error) metadata.variants.set(key,row);
+      }
+    }
+  }
   const options: FarmSimulationOption[] = [];
   for (const probe of [...probes].sort((a,b)=>Number(!!a.target.catalyst)-Number(!!b.target.catalyst))) {
     signal.throwIfAborted();
