@@ -4,6 +4,7 @@ import json
 import unittest
 
 from retail_role_log import analyze
+from retail_echo_timing import APPLY, REFRESH, REMOVE, TICK, timing
 
 
 def record(*fields):
@@ -67,6 +68,48 @@ class TestCombatLog(unittest.TestCase):
                     [*BASE[:-2], event("SPELL_DAMAGE", "boss", "Tank-A", HIT[:-1]), END]):
             with self.assertRaises(ValueError):
                 analyze(log)
+
+
+def echo(kind, second, target="Tank-A"):
+    if kind==TICK:
+        row=event(kind,"Healer-B",target,[90,100,25,0,"nil"]).replace(",2061,",",77489,")
+    else:
+        row=record(kind,"Healer-B","Private",0,0,target,"Private",0,0,77489,"Echo",2,"BUFF")
+    return row.replace("10:00:00.",f"10:00:{second:02d}.")
+
+
+class TestEchoTiming(unittest.TestCase):
+    def test_isolated_and_refreshed(self):
+        rows=[echo(APPLY,0),echo(APPLY,0,"Other"),echo(TICK,2),echo(TICK,2,"Other"),
+              echo(REFRESH,3,"Other"),echo(TICK,4),echo(REMOVE,4),echo(TICK,4,"Other"),
+              echo(TICK,6,"Other"),echo(TICK,8,"Other"),echo(REMOVE,8,"Other")]
+        doc=timing([*BASE[:-1],*rows,END])
+        self.assertEqual(doc["withoutRefresh"],{2:1})
+        self.assertEqual(doc["afterLastRefresh"],{3:1})
+        self.assertEqual(doc["counts"]["effectiveHealing"],390)
+        self.assertEqual(doc["duration"]["medianMs"],4000)
+        self.assertEqual(doc["intervalWithRefresh"]["medianMs"],2000)
+        self.assertEqual(doc["intervalWithoutRefresh"]["count"],2)
+        for text in ("Tank-A","Healer-B","Private","Other","12/2/2026"):
+            self.assertNotIn(text,json.dumps(doc))
+
+    def test_ties_and_truncation(self):
+        rows=[echo(TICK,0),echo(APPLY,1),echo(TICK,3),echo(REFRESH,3),
+              echo(TICK,5),echo(REMOVE,5),echo(APPLY,7)]
+        doc=timing([*BASE[:-1],*rows,END])
+        for key in ("tiedIntervals","unfinished","orphanEvents"):
+            self.assertEqual(doc["counts"][key],1)
+        self.assertEqual(doc["intervalWithRefresh"]["count"],0)
+        self.assertEqual(doc["intervalWithoutRefresh"]["count"],0)
+
+    def test_invalid_or_incompatible(self):
+        for rows in ([],[echo(APPLY,4),echo(TICK,3)],
+                     [echo(APPLY,0).replace(",BUFF", ""),echo(TICK,2)],
+                     [echo(TICK,2).replace("Healer-B","Tank-A")]):
+            with self.assertRaises(ValueError):
+                timing([*BASE[:-1],*rows,END])
+        with self.assertRaises(ValueError):
+            timing([HEADER.replace("12.1.7","12.0.5"),*BASE[1:-1],echo(TICK,2),END])
 
 
 if __name__ == "__main__":
