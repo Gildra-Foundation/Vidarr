@@ -19,7 +19,11 @@ def valid(before, after, replay, registry, smoke, root):
     # The independent replay script measures the complete candidate domain.
     # Pin its input and result so two matching but altered captures cannot pass.
     if not (
-        before["runs"] == after["runs"]
+        [
+            row | {"data": row["data"] | {"revision": smoke["foreverWorker"]}}
+            for row in before["runs"]
+        ]
+        == after["runs"]
         and digest(before["runs"])
         == "bb49669d8dc6f8389100627f42db3ae932cdba58a1fda5a0f3d2dcde7c18b663"
         and digest(replay)

@@ -117,7 +117,15 @@ try {
   }
   assert.equal((await (await other.request.get(endpoint)).json()).saved.length,0);
   const file=join(out,phase+".json");
-  if(!before)assert.deepEqual(runs,JSON.parse(readFileSync(join(out,"before.json"))).runs);
+  if(!before){
+    const baseline=JSON.parse(readFileSync(join(out,"before.json"))).runs;
+    const worker=process.env.EXPECTED_DEV_WORKER;
+    if(worker){
+      assert.match(worker,/^[0-9a-f]{40}$/);
+      for(const row of baseline)row.data.revision=worker;
+    }
+    assert.deepEqual(runs,baseline);
+  }
   writeFileSync(file,JSON.stringify({runs,shots},null,2)+"\n");
 } finally {
   await browser.close();

@@ -108,7 +108,7 @@ def screens(reports, phase, rows):
     require(not expected, "Missing screen")
 
 
-def verify(database, bundle, reports, before_only):
+def verify(database, bundle, reports, before_only, worker=None):
     catalog = MarketCatalog.load(database)
     require(
         (bundle / "WOWSIMS-REVISION").read_text().strip() == WOWSIMS, "Wrong engine"
@@ -174,6 +174,13 @@ def verify(database, bundle, reports, before_only):
     if not before_only:
         after = json.loads((reports / "after.json").read_bytes())
         screens(reports, "after", after["shots"])
+        if worker is not None:
+            require(
+                len(worker) == 40 and all(c in "0123456789abcdef" for c in worker),
+                "Wrong release",
+            )
+            for row in before["runs"]:
+                row["data"]["revision"] = worker
         require(before["runs"] == after["runs"], "Search changed after deployment")
         require(
             json.loads((reports / "replay.json").read_bytes()) == proof,
@@ -188,4 +195,5 @@ if __name__ == "__main__":
     for arg in ("database", "bundle", "reports"):
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--before-only", action="store_true")
+    parser.add_argument("--worker")
     verify(**vars(parser.parse_args()))
