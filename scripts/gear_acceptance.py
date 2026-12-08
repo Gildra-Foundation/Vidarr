@@ -190,7 +190,7 @@ def price_matches(run, snapshot):
 
 def matches_replay(run, goal, replay):
     winner=run[goal]
-    index={"Neck":"1","Finger1":"10"}
+    index={"Neck":"1","Finger1":"10","Wrist":"5"}
     swaps={index[c["slot"]]:c["item"] for c in winner["changes"]}
     return (replay["spec"]==run.get("spec","mage-fire") and replay["goal"]==goal and
             len(swaps)==len(winner["changes"]) and replay["changes"]==swaps and
@@ -310,7 +310,21 @@ def secondary_coverage(proof, table, audit):
             and sum(totals.values())==1754 and totals["existing"]==759 and totals["alreadyReviewed"]==86)
 
 
-def native_vectors(table, report, revision, loot_hash):
+def isolated_member(row, membership, definitions):
+    ident=row["id"]
+    groups=[key for key,ids in membership["members"].items() if ident in ids]
+    if not groups:
+        return "isolatedSet" not in row and "equipment" not in row
+    if groups!=[str(row.get("isolatedSet"))]:
+        return False
+    key=groups[0]
+    gear=row["equipment"]
+    return (min(definitions["sets"][key]["modeledCounts"])>=2 and
+            gear==membership["presets"][row["spec"]]|{row["slot"]:ident} and
+            [i for i in gear.values() if i in membership["members"][key]]==[ident])
+
+
+def native_vectors(table, report, revision, loot_hash, membership, definitions):
     from collections import Counter
     races={"druid-balance":"Night Elf","shaman-elemental":"Dwarf","warrior-fury-orc-control":"Orc",
            **{spec:"Human" for spec in ("hunter-marksmanship","mage-fire","paladin-retribution",
@@ -326,11 +340,15 @@ def native_vectors(table, report, revision, loot_hash):
     omitted=report["excluded"]
     if not (report["revision"]==revision and report["catalog"]==table["catalog"] and
             report["loot"]==loot_hash and report["seed"]==3241701 and report["seconds"]==120 and
-            len(rows)==len(checked)==399 and len(expected)==926 and
+            len(rows)==len(checked)==475 and len(expected)==926 and
+            membership["engine"]==revision and membership["catalog"]==table["catalog"] and
+            sum("isolatedSet" in r for r in rows)==76 and
+            len({r["isolatedSet"] for r in rows if "isolatedSet" in r})==17 and
+            all(isolated_member(r,membership,definitions) for r in rows) and
             {str(i) for i in set(expected)-checked}==set(omitted) and checked<=set(expected) and
-            Counter(omitted.values())=={"Weapon or ranged slot":292,"Conditional effect or set":187,
-                "Extra scaling effects":14,"StatBonusArmor has no verified market conversion for spec":23,
-                "StatSpellPiercing has no verified market conversion for spec":11} and
+            Counter(omitted.values())=={"Weapon or ranged slot":292,"Conditional effect or set":91,"Unverified set definition or equipment":13,
+                "Extra scaling effects":16,"StatBonusArmor has no verified market conversion for spec":25,
+                "StatSpellPiercing has no verified market conversion for spec":14} and
             {r["slot"] for r in rows}==slots and {r["spec"] for r in rows}==set(races)):
         return False
     seen=set()
@@ -353,7 +371,7 @@ def same_continuation(control, resumed):
 
 def native_match(run, row, goal, revision):
     check=row["presetCheck"]
-    slots={"1":"neck","10":"finger1"}
+    slots={"1":"neck","10":"finger1","5":"wrist"}
     return (matches_replay(run,goal,row) and check==run["native" if goal=="bestDps" else "nativeValue"]
             and check["preset"]==row["spec"] and check["engine"]=="ForeverSims" and check["revision"]==revision
             and all(set(item)=={"id"} for item in row["changes"].values())
@@ -363,6 +381,57 @@ def native_match(run, row, goal, revision):
             and check["baseline"]>0 and check["dps"]>0 and check["standardError"]>=0
             and all(math.isfinite(check[k]) for k in ("gain","baseline","dps","standardError"))
             and math.isclose(check["dps"]-check["baseline"],check["gain"],abs_tol=1e-7,rel_tol=0))
+
+
+def localized_comparison(runs, names, table):
+    by_id={row["id"]:row for row in names["rows"]}
+    source={drop["npcId"]:(zone["zoneId"],drop["boss"].strip().replace(chr(92)+'"', '"'))
+            for zone in table["sources"].values() for drop in zone["drops"]}
+    if not (len(names["rows"])==len(by_id)==178 and len(source)==237 and
+            all(source[k]==(r["zone"],r["en"]) and r["ru"]!=r["en"] for k,r in by_id.items())):
+        return False
+    for run in runs:
+        for screen in run["rows"]:
+            ru=screen["lang"]=="ru"
+            expected=[by_id[k]["ru" if ru else "en"] for k in (10502,10504,10505,10507,10901,11261)]
+            matrix=screen["matrix"]
+            dps=("%.2f"%run["bestDps"]["dps"]).rstrip("0").rstrip(".")
+            if (screen["clipped"] is not False or screen["bosses"]!=expected or
+                    screen["headings"]!=(["Режим","Быстрый","Полный"] if ru else ["Search","Quick","Full"]) or
+                    matrix!=[["2","2"],[dps.replace(".",",") if ru else dps]*2,["0","0"],["—","—"]]):
+                return False
+    return len(runs)==2 and all(len(r["rows"])==4 and
+        {(v["lang"],v["width"]) for v in r["rows"]}==SCREENS for r in runs)
+
+
+def check_sets(runs, replay, worker, engine, revision):
+    if not (len(runs)==len(replay["rows"])==2 and replay["engine"]==engine and replay["revision"]==worker and
+            replay["seed"]==3241701 and replay["iterations"]==750 and [r["companion"] for r in runs]==[None,14626]):
+        return False
+    for run,row in zip(runs,replay["rows"],strict=True):
+        pair=bool(run["companion"])
+        w=run["bestDps"]
+        change,=w["changes"]
+        screens=run["rows"]
+        if not (run["revision"]==worker and run["engineRevision"]==engine and run["source"]=="loot" and
+                run["foreignGuestHTTP"]==404 and run["domainExhausted"] and run["mode"]=="full" and
+                run["locations"]==["scholomance"] and run["slots"]==[5] and run["budgetCopper"]==0 and
+                run["scored"]==2 and run["simulationFights"]==1500 and confirmed(w,run["baselineDps"],0) and
+                change["slot"]=="Wrist" and change["oldItem"]=={} and change["item"]=={"id":14629} and
+                change["acquisition"]=="loot" and not w["purchases"] and
+                {s["npcId"] for s in change["sources"]}=={10502,10504,10505,10507,10901,11261} and
+                all(s["location"]=="scholomance" for s in change["sources"]) and
+                row["members"]==([14626,14629] if pair else [14629]) and matches_replay(run,"bestDps",row) and
+                len(screens)==4 and {(r["lang"],r["width"]) for r in screens}==SCREENS and
+                all(not r["errors"] and r["overflow"]==0 and r["line"] and ("DPS · Δ" in r["line"])!=pair
+                    for r in screens)):
+            return False
+        if pair:
+            if run["native"]!=row["presetCheck"] or run["native"]!={"unsupported":True}:
+                return False
+        elif not native_match(run,row,"bestDps",revision):
+            return False
+    return True
 
 
 def evaluate(root):
@@ -459,8 +528,19 @@ def evaluate(root):
         return all(native_match(run,row,"bestDps",revision) and set(row["changes"])=={"1"}
                    for run,row in zip(runs,rows[2:],strict=True))
     def vectors():
-        return native_vectors(read("verified-loot"),read("replay-final/native-drops"),
-                              read("replay-final/foreversims")[0]["revision"],inputs["verified-loot"])
+        membership,definitions=read("native-membership"),read("native-sets")
+        return (membership["sets"]==inputs["native-sets"]=="47b2decae7e5b919d59afa140a65ee7096da41aa78696e3f0f6f152713d14a32" and
+                inputs["native-membership"]=="bdc0f5b3dfaf2efb308111c4948f7523777939cee9b495dc1486e90cd170c4ed" and
+                definitions["revision"]==read("replay-final/wowsims")["engine"] and
+                native_vectors(read("verified-loot"),read("replay-final/native-drops"),
+                               read("replay-final/foreversims")[0]["revision"],inputs["verified-loot"],membership,definitions))
+    def set_controls():
+        return check_sets(read("forever-set-dev"),read("forever-set-replay"),read("dev-smoke")["foreverWorker"],
+                          read("replay-final/wowsims")["engine"],read("replay-final/foreversims")[0]["revision"])
+    def localized():
+        names=read("forever-boss-names")
+        return (inputs["forever-boss-names"]=="919071ec88e774564f176792e7cc68ad79fb176be18552d6fa45b03b3e76423b" and
+                localized_comparison(read("forever-set-dev"),names,read("verified-loot")))
     def native_ui():
         report=read("forever-native-ui")
         run=read("forever-mixed-dev")
@@ -650,7 +730,7 @@ def evaluate(root):
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
-            ("nativeVectors",vectors),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
+            ("nativeVectors",vectors),("setControls",set_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),

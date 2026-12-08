@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -63,6 +63,20 @@ class Acceptance(unittest.TestCase):
             self.assertFalse(same_continuation(control,report|dict(result=control|{key:None})))
         for key in set(report)-{"result"}:
             self.assertFalse(same_continuation(control,report|{key:200}))
+
+    def test_single_set_piece_requires_the_exact_preset_without_a_companion(self):
+        original={"wrist":123,"chest":321}
+        loadout=original|{"wrist":14629}
+        membership=dict(members={"122":[14626,14629]},presets={"mage-fire":original})
+        rules=dict(sets={"122":{"modeledCounts":[2,3]}})
+        row=dict(spec="mage-fire",slot="wrist",id=14629,equipment=loadout,isolatedSet=122)
+        self.assertTrue(isolated_member(row,membership,rules))
+        for patch in (dict(equipment={"wrist":14629}),dict(equipment=original),dict(isolatedSet=185),
+                      dict(id=321),dict(equipment=loadout|{"chest":14626})):
+            self.assertFalse(isolated_member(row|patch,membership,rules))
+        original["chest"]=14626
+        loadout["chest"]=14626
+        self.assertFalse(isolated_member(row,membership,rules))
 
     def test_native_probe_requires_matching_samples_hostile_source_and_finite_stats(self):
         expected={9398:{("uldaman",7):["alliance"]}}
