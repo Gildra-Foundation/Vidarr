@@ -97,7 +97,7 @@ def evaluate(root):
         for run in runs:
             row=by_spec[run["spec"]]
             w=run["bestDps"]
-            if not (run["engineRevision"]==ref["engine"] and run["domainExhausted"] and run["slots"]==[1]
+            if not (run["foreignGuestHTTP"]==404 and run["engineRevision"]==ref["engine"] and run["domainExhausted"] and run["slots"]==[1]
                     and run["source"]=="loot" and run["baselineDps"]==row["baseline"] and row["unmodified"]>0
                     and row["winner"]["dps"]==row["replay"] and row["exhaustive"]
                     and confirmed(w,run["baselineDps"],0) and confirmed(row["winner"],row["baseline"],0)
