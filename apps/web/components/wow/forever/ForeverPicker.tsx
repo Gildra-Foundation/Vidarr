@@ -66,7 +66,8 @@ type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardEr
   purchases:{name:string;id:number;quantity:number;copper:number}[]; changes:{slot:string;name:string|null;oldName?:string;enchantName?:string;
     item?:{id?:number};oldItem?:{id?:number};acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
-type Job = { records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type NativeCheck = {unsupported:true}|{unsupported?:false;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
+type Job = { native?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -335,6 +336,15 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
       <div className={styles.results}><Recommendation records={job.records} lang={lang} row={accepted(job.bestDps)} finished={!pending}/>{job.source!=="loot" && <Recommendation records={job.records} lang={lang} row={accepted(job.bestValue)} finished={!pending} value/>}</div>
+      {job.native && accepted(job.bestDps) && <details className={styles.weights}>
+        <summary>{t("Independent ForeverSims check","Отдельная проверка ForeverSims")}</summary>
+        {job.native.unsupported?<p>{t("This swap cannot be reproduced on the native preset.","На профиле ForeverSims эту замену воспроизвести нельзя.")}</p>:<>
+          <p>{job.native.preset} · {job.native.duration} {t("s","с")} · {job.native.iterations} {t("fights","боёв")} · {job.native.revision.slice(0,9)}</p>
+          <p>{number(job.native.baseline)} → {number(job.native.dps)} DPS · Δ {number(job.native.gain)} ± {number(job.native.standardError)}</p>
+          <p>{t("Separate preset with its own gear and rotation. Some effects may be missing. Do not compare absolute DPS across engines.",
+            "У этого примера своя экипировка и ротация. Часть эффектов может не учитываться. Сравнивайте прирост только внутри одного симулятора.")}</p>
+        </>}
+      </details>}
       {quick && job.bestDps && <div className={styles.weights}>
         <table><caption>{copy.compareTitle}</caption>
           <thead><tr><th>{copy.searchMode}</th><th>{copy.verified}</th>

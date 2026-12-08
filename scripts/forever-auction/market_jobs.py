@@ -77,7 +77,7 @@ def validate(body,catalog,houses):
             permitted_market(player.faction,houses[house]["faction"])
     except (IndexError,KeyError,AttributeError,TypeError) as e:
         raise ValueError("Incomplete WoWSims player, equipment or encounter") from e
-    return dict(source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
+    return dict(demo=demo,source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
                 enhanced=enhanced,primary=primary,comparisons=comparisons)
 
 
@@ -292,9 +292,18 @@ def work(job):
             if time.time()>=expires:
                 raise TimeoutError("Auction prices expired")
         with CombatPool(HERE/"reference-engine/score") as engine:
-            run(engine,body["profile"],catalog,book,faction,body["budget"],body["slots"],body["mode"],publish=publish,
+            result = run(engine,body["profile"],catalog,book,faction,body["budget"],body["slots"],body["mode"],publish=publish,
                 weight_cache=WeightCache(jobs,row["owner"],revision),primary=body.get("primary"),
                 comparisons=body.get("comparisons",[]),resume=previous if "earlyCursor" in previous else None)
+        if body.get("demo") and source!="market" and not body.get("primary"):
+            swaps = result["bestDps"]["changes"]
+            if swaps and all(s["acquisition"]=="loot" for s in swaps):
+                from native_loot import compare
+                try:
+                    native = compare(HERE/"engine",body["demo"],PlayerGear(body["profile"],catalog),book,swaps)
+                except ValueError:
+                    native = dict(unsupported=True)
+                publish(dict(result,native=native))
         jobs.finish(job,"done")
     except InterruptedError:
         pass
