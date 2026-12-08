@@ -1,0 +1,21 @@
+--- a/sim/core/health.go
++++ b/sim/core/health.go
+@@ -4,0 +5 @@
++	"sync/atomic"
+@@ -11,0 +13,2 @@
++
++var ProbeHealthStarts, ProbeHealthLosses atomic.Uint64
+@@ -36,0 +40 @@
++	if hb.unit.Type == PlayerUnit && hb.currentHealth > 0 { ProbeHealthStarts.Add(1) }
+@@ -53,0 +58 @@
++	if hb.unit.Type == PlayerUnit && percent < 1 { ProbeHealthLosses.Add(1) }
+@@ -98,0 +104 @@
++	if hb.unit.Type == PlayerUnit && newHealth < oldHealth { ProbeHealthLosses.Add(1) }
+--- a/cmd/gildra-probe/main.go
++++ b/cmd/gildra-probe/main.go
+@@ -46,0 +47,2 @@
++		core.ProbeHealthStarts.Store(0)
++		core.ProbeHealthLosses.Store(0)
+@@ -51 +53 @@
+-			_ = out.Encode(map[string]any{"scores": scores})
++			_ = out.Encode(map[string]any{"scores": scores, "starts": core.ProbeHealthStarts.Load(), "losses": core.ProbeHealthLosses.Load()})

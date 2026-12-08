@@ -16,6 +16,9 @@ tar xf "$scratch/source.tar" -C "$scratch"
 cp "$here/score.rs" "$scratch/engine-rs/src/bin/gildra_score.rs"
 case "${3:-}" in
     "") ;;
+    --health-control)
+        (cd "$scratch" && git apply "$here/slot-control.patch" && git apply "$here/health-control.patch")
+        ;;
     --slot-control)
         (cd "$scratch" && git apply "$here/slot-control.patch")
         ;;
