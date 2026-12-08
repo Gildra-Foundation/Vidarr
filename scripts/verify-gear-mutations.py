@@ -119,6 +119,42 @@ def verify(d):
     controls = read("native-hands")
     rows.extend([
         cases(
+            "conditionalControls", h.conditional_controls,
+            [read("conditional-slots"), read("native-creature-slots"),
+             read("conditional-negative"), engine, native],
+            [
+                ("inflated domain", [0, "accepted", 0, 3], 12),
+                ("changed refusal", [0, "refused", 0, 1], 0),
+                ("wrong active target", [0, "primary", 0, "creature"], 0),
+                ("edited primary samples", [0, "primary", 0, "restored"], "0" * 64),
+                ("edited native samples", [0, "secondary", 0, "observed"], "f" * 64),
+                ("unmeasured class", [1, "placements", 0, 0], "none"),
+                ("wrong item digest", [1, "items", "273033"], "e" * 64),
+                ("lost mutation", [2, 0, "case"], ""),
+                ("wrong engine", [3], "0" * 40),
+                ("wrong catalog", [4, "catalog"], "0" * 64),
+            ],
+        ),
+        cases(
+            "conditionalSearches", h.conditional_searches,
+            [read("forever-creature-slots-before"), read("forever-creature-slots-dev"),
+             read("forever-creature-slots-primary"), read("forever-creature-slots-replay"),
+             worker, engine, native["revision"], controls, read("native-creature-slots"),
+             read("forever-creature-slots-preview")],
+            [
+                ("wrong baseline release", [0, 0, "revision"], worker),
+                ("different opponent", [1, 0, "creature"], "Undead"),
+                ("wrong displayed bonus", [1, 0, "rows", 0, "bonus"], "inactive"),
+                ("inactive target", [1, 1, "native", "bonusActive"], True),
+                ("unexpected active estimate", [1, 2, "native"], {"unsupported": False}),
+                ("wrong hand", [1, 6, "slots"], [15]),
+                ("missing simulation", [2, "rows"], []),
+                ("substituted primary gain", [3, "rows", 4, "gain"], 0),
+                ("unmeasured conversion", [8, "placements", 0, 3], -1),
+                ("different preview", [9, 0, "native", "gain"], 0),
+            ],
+        ),
+        cases(
             "handControls", h.reviewed,
             [read("forever-hands"), controls, read("verified-loot"), native, False],
             [

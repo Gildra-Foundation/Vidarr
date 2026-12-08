@@ -1,11 +1,13 @@
 """Cross-check last-slot reports without invoking the simulator or the network."""
 
+import hashlib
 import json
 import math
 import re
 from pathlib import Path
 
 PREVIOUS = "341b62ae407a4d4d815517901a785bf578651098"
+PRE_CONDITIONAL = "3a995a9cf9a36f79c8a4772342eaef5f8319dfa1"
 SCREENS = {(lang, w) for lang in ("ru", "en") for w in (390, 1440)}
 ROOT = Path(__file__).parent
 NAMES = {
@@ -215,14 +217,14 @@ def refused(n):
     return set(n) == {"unsupported"} and n["unsupported"] is True
 
 
-def same_search(old, new, worker, engine, index, zone, count):
+def same_search(old, new, worker, engine, index, zone, count, previous=PREVIOUS):
     def primary(r):
         return {k: v for k, v in r.items() if k not in ("revision", "native", "rows")}
 
     w = new["bestDps"]
     return (
-        old["revision"] == PREVIOUS
-        and worker != PREVIOUS
+        old["revision"] == previous
+        and worker != previous
         and new["revision"] == worker
         and primary(old) == primary(new)
         and new["engineRevision"] == engine
@@ -380,19 +382,23 @@ def faction_replay(
     return True
 
 
-def searches(before, after, primary, proof, worker, engine, native, table):
-    cases = json.loads((ROOT / "fixtures/forever-last-slots.json").read_bytes())
+def searches(
+    before, after, primary, proof, worker, engine, native, table, conditional=None
+):
+    special = conditional is not None
+    previous = PRE_CONDITIONAL if special else PREVIOUS
+    cases = slot_cases(special)
     if not (
         len(cases)
         == len(before)
         == len(after)
         == len(primary["rows"])
         == len(proof["rows"])
-        == 11
+        == (8 if special else 11)
         and settings(proof)
         and settings(primary)
         and primary["engine"] == proof["engine"] == engine
-        and primary["revision"] == PREVIOUS
+        and primary["revision"] == previous
         and proof["revision"] == worker
     ):
         return False
@@ -403,7 +409,9 @@ def searches(before, after, primary, proof, worker, engine, native, table):
         slot = NAMES[index][1]
         w = run["bestDps"]
         if not (
-            same_search(old, run, worker, engine, index, c["location"], c["scored"])
+            same_search(
+                old, run, worker, engine, index, c["location"], c["scored"], previous
+            )
             and refused(old["native"])
             and run["spec"] == row["spec"] == spec
             and row["goal"] == "bestDps"
@@ -432,7 +440,20 @@ def searches(before, after, primary, proof, worker, engine, native, table):
             == [(c["location"], c["npc"])]
         ):
             return False
-        registered = any(r[:3] == [spec, ident, slot] for r in table["placements"])
+        if special:
+            active = c["creature"] == "Humanoid"
+            target = 6 if active else 3
+            if (
+                run["creature"] != c["creature"]
+                or row["creature"] != c["creature"]
+                or not target_display(run, target, active)
+            ):
+                return False
+            registered = any(
+                r[:4] == [spec, ident, slot, target] for r in conditional["placements"]
+            )
+        else:
+            registered = any(r[:3] == [spec, ident, slot] for r in table["placements"])
         unsupported = not registered or (
             c["old"] is None
             and (
@@ -450,3 +471,117 @@ def searches(before, after, primary, proof, worker, engine, native, table):
             if not secondary(run["native"], native, spec, index, ident, empty):
                 return False
     return True
+
+
+def slot_cases(special):
+    name = "forever-creature-slots" if special else "forever-last-slots"
+    return json.loads((ROOT / "fixtures" / (name + ".json")).read_bytes())
+
+
+def target_display(run, target, active):
+    n = run["native"]
+    if refused(n):
+        return all("bonus" not in r for r in run["rows"])
+    if n.get("targetType") != target or n.get("bonusActive") is not active:
+        return False
+    for r in run["rows"]:
+        if r["lang"] == "ru":
+            expected = (
+                "Гуманоид · Бонус предмета действует против этой цели"
+                if active
+                else "Дракон · Бонус предмета не действует против этой цели"
+            )
+        else:
+            expected = (
+                "Humanoid · Item bonus active against this target"
+                if active
+                else "Dragonkin · Item bonus inactive against this target"
+            )
+        if r.get("bonus") != expected:
+            return False
+    return True
+
+
+def digest(obj):
+    return hashlib.sha256(
+        json.dumps(obj, sort_keys=True, allow_nan=False).encode()
+    ).hexdigest()
+
+
+def conditional_controls(data, table, negative, engine, base):
+    # Pin all 255 observed records, including samples, NPC routes and refusals.
+    if not (
+        digest(data)
+        == "f58cfd0ebb8550cfcfec9b1a43cdb094cc7e2eea481ea4e380ad235ad5096666"
+        and digest(table)
+        == "b09e8d4cef5d4616a3218b410bfd1b04b3d1ade67c083226031eacbf75e4cafa"
+        and digest(negative)
+        == "3398e3194e1b2c0c540196a24e90248b3aa4d1b0009b0225e4b58d9f465fbfab"
+        and table
+        == json.loads(
+            (ROOT / "forever-auction/native-creature-slots.json").read_bytes()
+        )
+        and data["native"] == table["native"] == base["revision"]
+        and data["reference"] == table["reference"] == engine
+        and data["catalog"] == table["catalog"] == base["catalog"]
+        and settings(data)
+        and len(data["excluded"]) == 14
+        and len(negative) == 29
+        and len(data["primary"]) == 85
+        and len(data["secondary"]) == 170
+        and len(table["items"]) == 17
+        and len(data["accepted"]) == 155
+        and len(data["refused"]) == 15
+        and data["accepted"] == table["placements"]
+    ):
+        return False
+    primary = {(r["spec"], r["id"], r["slot"]): r for r in data["primary"]}
+    expected = {(*key, active) for key in primary for active in (False, True)}
+    seen = set()
+    accepted = []
+    refused_rows = []
+    for r in data["secondary"]:
+        key = r["spec"], r["id"], r["slot"]
+        p = primary[key]
+        active = r["active"]
+        if not (
+            p["disabled"] == p["inactive"]
+            and r["routes"] == p["routes"]
+            and (p["active"] == p["restored"]) == (p["different"] == 0)
+            and r["creature"] == p["creature" if active else "other"]
+            and r["direct"] == r["probe"] == r["observed"]
+        ):
+            return False
+        seen.add((*key, active))
+        target = refused_rows if active and p["different"] else accepted
+        target.append([*key, r["creature"], r["record"]])
+    return (
+        seen == expected
+        and data["accepted"] == accepted
+        and data["refused"] == refused_rows
+    )
+
+
+def conditional_searches(
+    before, after, primary, proof, worker, engine, native, table, conditional, preview
+):
+    if not (
+        digest(primary)
+        == "dbf88a07e4c0997d167890651d468233997b17144cdda869930cb095c9f02d24"
+        and digest(preview)
+        == "2ab5d52e2e5f833d6596ab502d45cc48f898f99589af44493809921395df31fa"
+        and len(after) == len(preview) == 8
+        and conditional
+        == json.loads(
+            (ROOT / "forever-auction/native-creature-slots.json").read_bytes()
+        )
+        and table
+        == json.loads((ROOT / "forever-auction/native-hands.json").read_bytes())
+    ):
+        return False
+    return preview == [
+        {"state": case["state"], "native": r["native"]}
+        for case, r in zip(slot_cases(True), after, strict=True)
+    ] and searches(
+        before, after, primary, proof, worker, engine, native, table, conditional
+    )

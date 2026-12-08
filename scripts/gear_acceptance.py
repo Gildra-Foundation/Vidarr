@@ -1639,6 +1639,15 @@ def evaluate(root):
         return (hands.reviewed(read("forever-hands-orc" if horde else "forever-hands"),table,
                                read("verified-loot"),read("replay-final/native-drops"),horde)
                 and (horde or hands.baseline_proof(read("forever-baselines"),table)))
+    def conditional_slots():
+        prefix="forever-creature-slots"
+        return (hands.conditional_searches(
+                    *(read(prefix+"-"+tag) for tag in ("before","dev","primary","replay")),
+                    read("dev-smoke")["foreverWorker"],read("replay-final/wowsims")["engine"],
+                    read("replay-final/native-drops")["revision"],read("native-hands"),
+                    read("native-creature-slots"),read(prefix+"-preview"))
+                and all((root/f"{prefix}-{case['state']}-{lang}-{width}.png").stat().st_size>10000
+                        for case in hands.slot_cases(True) for lang,width in SCREENS))
     def slot_results(horde):
         worker=read("dev-smoke")["foreverWorker"]
         engine=read("replay-final/wowsims")["engine"]
@@ -1906,6 +1915,10 @@ def evaluate(root):
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("itemCountUI",counted),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("controlledBank",controlled_bank),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
+            ("conditionalControls",lambda:hands.conditional_controls(
+                read("conditional-slots"),read("native-creature-slots"),read("conditional-negative"),
+                read("replay-final/wowsims")["engine"],read("replay-final/native-drops"))),
+            ("conditionalSearches",conditional_slots),
             ("handControls",lambda:placement_controls(False)),("hordeControls",lambda:placement_controls(True)),
             ("handSearches",lambda:slot_results(False)),("hordeSearches",lambda:slot_results(True)),
             ("nativeVectors",vectors),("armorControls",lambda:armor_controls(read("forever-armor-audit"),
