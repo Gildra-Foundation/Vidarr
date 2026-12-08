@@ -122,6 +122,18 @@ def verify(database, bundle, reports):
             (["excluded", "9404"], "approved"),
         ],
     )
+    checks["placements"] = mutations(
+        read("hands"),
+        lambda d: review(d, catalog, profiles, False),
+        [
+            (["rows", 0, "observed"], "f" * 64),
+            (["excluded", "6447"], "Additional item effects"),
+            (["excluded", "9401"], "Additional scaling effects"),
+            (["excluded", "15964"], "No verified native placement"),
+            (["rejected", "rogue-combat/5196/off_hand"], "Unknown"),
+            (["rows", 5, "routes"], []),
+        ],
+    )
     checks["primary"] = mutations(
         [read("hands-before"), read("hands-primary")],
         lambda d: primary(*d),

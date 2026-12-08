@@ -9,7 +9,7 @@ from pathlib import Path
 from calibrate import digest
 from inventory import FOREVERSIMS
 from loot_catalog import VERIFIED
-from native_hands import require_baseline
+from native_hands import require_baseline, translate
 from variants import CATALOG_SHA256, MarketCatalog
 from verify_native_drops import controls
 from verify_native_hands import candidates, prepared
@@ -152,10 +152,15 @@ def review(report, catalog, profiles, horde):
         == ((4, 3, 0) if horde else (500, 119, 15)),
         "Missing placements",
     )
-    require(
-        set(report["excluded"]) == {str(i) for i in routes.keys() - items},
-        "Incomplete exclusions",
-    )
+    excluded = {}
+    for ident in routes.keys() - items:
+        try:
+            translate(catalog, ident, "spec", ident)
+        except ValueError as exc:
+            excluded[str(ident)] = str(exc)
+        else:
+            excluded[str(ident)] = "No verified native placement"
+    require(report["excluded"] == excluded, "Incorrect exclusion or reason")
     if horde:
         require(
             report["excluded"] == {"9404": "Additional item effects"},
