@@ -23,3 +23,8 @@ const period={start_timestamp:100,end_timestamp:604800099};
 assert.deepEqual(weeklyRaidKills(history,period,5,"heroic",101).killed,[11,12]);
 assert.throws(()=>weeklyRaidKills(history,period,6,"normal",101));
 assert.throws(()=>weeklyRaidKills(history,period,5,"normal",99));
+import {tokenChildren} from "../lib/wow/gearFarm/tokens.ts";
+const table={items:new Map([[10,{contains:[11,12],sources:[{instanceId:1320,encounterId:9}]}],[11,{itemClass:4,itemSetId:15,allowableClasses:[5]}],[12,{itemClass:4,itemSetId:16,allowableClasses:[8]}]])};
+assert.deepEqual(tokenChildren(table,10,9,5),[11]);
+assert.deepEqual(tokenChildren(table,10,9,8),[12]);
+assert.deepEqual(tokenChildren(table,10,7,5),[]);

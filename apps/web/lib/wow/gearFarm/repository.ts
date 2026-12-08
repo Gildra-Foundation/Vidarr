@@ -4,6 +4,7 @@ import { apiInternalUrl } from "@/lib/env";
 import type { CatalogGearEntity } from "../gearCandidates";
 import type { FarmRule } from "./rules";
 export type FarmLoot = {
+  tokenId?: number; tokenName?: string;
   entity: CatalogGearEntity;
   encounterId: number;
   encounterName: string;

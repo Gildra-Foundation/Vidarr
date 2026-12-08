@@ -342,7 +342,7 @@ export async function resolveFarmRewards(input: {
     }
     for (const target of activity.targets) {
       const loot = input.lootByActivity.get(activity.id)?.find(row => row.entity.externalId === target.itemId && row.encounterId === target.encounterId);
-      const drop = seasonDrop(live, activity, target.encounterId, target.itemId, character.level);
+      const drop = seasonDrop(live, activity, target.encounterId, target.itemId, character.level, target.tokenId);
       if (!loot || loot.difficultyMask !== -1 || !drop) { searchLimited = true; continue; }
       const registry = loot.entity.tooltip?.blocks?.find(row => row.type === "item_registry");
       const inventoryType = normalizeInventoryType(registry?.inventory_type);

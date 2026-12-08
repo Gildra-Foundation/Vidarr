@@ -24,6 +24,7 @@ export type FarmProgress = {
   total: number;
 };
 export type FarmTarget = GearPlannerItemData & {
+  tokenId?: number; tokenName?: string;
   itemId: number;
   entityId: string;
   name: string;

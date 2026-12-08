@@ -1,3 +1,4 @@
+import { expandRaidTokens } from "./tokens";
 import { readRaidWeek } from "./weekly";
 import "server-only";
 import { createHash } from "node:crypto";
@@ -120,8 +121,13 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     const loot = memberships.filter(row => row.membership === "included").map(row => row.loot);
     sourceSearchLimited ||= memberships.some(row => row.membership === "unknown") || !farmSourceCoverageComplete(activity.journalInstanceId, loot);
     activity.bosses = [...new Map(loot.map(l => [l.encounterId, { id: l.encounterId, name: l.encounterName }])).values()];
-    const allowed = loot.filter(l => !settings.excludedItems?.includes(l.entity.externalId) && !settings.excludedBosses?.includes(l.encounterId) &&
+    let allowed = loot.filter(l => !settings.excludedItems?.includes(l.entity.externalId) && !settings.excludedBosses?.includes(l.encounterId) &&
       !(activity.journalInstanceId === 1320 && week?.killed.includes(l.encounterId)));
+    if (activity.journalInstanceId === 1320 && character.level === 90 && !settings.vault) {
+      const expanded = await expandRaidTokens(allowed, character.playableClass.id, input.locale, signal);
+      allowed = expanded.loot.filter(l => !settings.excludedItems?.includes(l.entity.externalId));
+      sourceSearchLimited ||= expanded.incomplete;
+    }
     lootByActivity.set(activity.id, allowed);
     activity.lootItemsChecked = new Set(loot.map(l => l.entity.externalId)).size;
     lootItemsChecked += activity.lootItemsChecked;

@@ -67,6 +67,7 @@ export function sourceTargets(input: {
       && !supportsTitanGrip(input.context.specId, candidate.itemSubclassId)) continue;
     targets.push({
       itemId: candidate.itemId,
+      ...(loot.tokenId ? {tokenId: loot.tokenId, tokenName: loot.tokenName} : {}),
       entityId: candidate.entityId,
       name: candidate.name,
       ...(candidate.iconUrl ? { iconUrl: candidate.iconUrl } : {}),
