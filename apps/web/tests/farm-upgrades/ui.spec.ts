@@ -1,3 +1,4 @@
+import {randomUUID} from "node:crypto";
 import { test, expect, type Page } from "playwright/test";
 import { parseFarmScope, sameFarmScope, type GearFarmScope } from "../../lib/wow/gearFarm/recovery";
 const start = /^(Проверить добычу|Check the loot)$/;
@@ -16,6 +17,7 @@ const result = (targets: unknown[]) => ({ character: { name: "Synthetic", level:
   checkedAt: "2026-10-24T17:00:00Z", baselineDps: 10000, engine: "SimulationCraft synthetic-ui", profileFingerprint: "synthetic" });
 type FixtureJob = { id: string; scope: GearFarmScope; clientRequestId: string; createdAt: number; expiresAt: number; status: string; result: unknown; progress: unknown; error: string | null };
 async function mockFarm(page: Page, initial: unknown) {
+  await page.setExtraHTTPHeaders({"x-fixture-user":randomUUID()});
   let saved: Record<string,unknown>[]=[];
   const state = { refusals:0, staleSaved:false, value: initial, job: null as FixtureJob | null, posts: [] as Record<string, unknown>[], deletes: 0, failPolls: 0 };
   await page.route("**/api/wow/gear-farm-plans**", async route => {
@@ -369,4 +371,27 @@ test("continue with only combinations left and stop when exhausted",async({page}
   await expect(next).toHaveCount(0);
   expect(state.posts.map(row=>row.depth??0)).toEqual([0,1]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});
+
+test("two browsers, conflict, logout and edition isolation",async({browser,baseURL})=>{
+  const alice=randomUUID(), bob=randomUUID();
+  const first=await browser.newContext({baseURL}),second=await browser.newContext({baseURL});
+  try {
+    const read=async(context:typeof first,account:string,change:object={},edition="retail")=>{
+      const response=await context.request.post("/api/wow/gear-progress",{headers:{"x-fixture-user":account},
+        data:{edition,profile:"shared",...change}});
+      return {code:response.status(),...await response.json()};
+    };
+    const stale=await read(second,alice);
+    expect(stale.code).toBe(200);
+    expect((await read(first,alice,{version:stale.version,id:130,obtained:true})).done).toEqual([130]);
+    expect((await read(second,alice,{version:stale.version,id:14,obtained:true})).code).toBe(409);
+    expect((await read(second,bob)).done).toEqual([]);
+    expect((await read(second,alice,{},"forever")).done).toEqual([]);
+    expect((await read(first,"")).code).toBe(401);
+    const fresh=await read(second,alice);
+    expect(fresh.done).toEqual([130]);
+    expect((await read(second,alice,{version:fresh.version,id:130,obtained:false})).code).toBe(200);
+    expect((await read(first,alice)).done).toEqual([]);
+  } finally {await first.close();await second.close();}
 });

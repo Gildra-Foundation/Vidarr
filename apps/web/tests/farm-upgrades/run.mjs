@@ -1,4 +1,5 @@
 // Loopback-only Next harness of the actual component; every HTTP result is synthetic.
+import {randomUUID} from "node:crypto";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync, symlinkSync, copyFileSync } from "node:fs";
@@ -12,6 +13,12 @@ const harness = path.join(root, "harness");
 const port = Number(process.env.FARM_UI_PORT ?? 58127), url = `http://127.0.0.1:${port}`;
 if (!Number.isSafeInteger(port) || port < 1024 || port > 65535) throw Error("Invalid private port");
 mkdirSync(path.join(harness, "app"), { recursive: true });
+// The actual API and encrypted archive run on loopback. Only authentication
+// uses an isolated fixture ID. No real account, token or state root is used.
+mkdirSync(path.join(harness,"app/api/wow/gear-progress"),{recursive:true});
+writeFileSync(path.join(harness,"app/api/wow/gear-progress/route.ts"),
+  readFileSync(path.join(web,"app/api/wow/gear-progress/route.ts"),"utf8").replace('import {auth} from "@/auth";',
+    'import {headers} from "next/headers"; async function auth(){const id=(await headers()).get("x-fixture-user");return id?{farmAccount:id,battleNetAccessToken:"fixture"}:null;}'));
 symlinkSync(path.join(project, "node_modules"), path.join(harness, "node_modules"));
 writeFileSync(path.join(harness, "package.json"), JSON.stringify({ private: true, name: "private-synthetic-farm-tests" }));
 writeFileSync(path.join(harness, "next.config.mjs"), `export default {reactStrictMode:true,devIndicators:false,outputFileTracingRoot:${JSON.stringify(project)},webpack(c){c.resolve.alias['@']=${JSON.stringify(web)};return c}};`);
@@ -31,7 +38,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const net = await import("node:net");
 await new Promise((resolve, reject) => { const probe = net.createServer(); probe.once("error", reject); probe.listen(port, "127.0.0.1", () => probe.close(resolve)); });
 const server = spawn(process.execPath, [require.resolve("next/dist/bin/next"), "dev", "--webpack", "--hostname", "127.0.0.1", "--port", String(port)],
-  { cwd: harness, detached: true, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" }, stdio: ["ignore", "pipe", "pipe"] });
+  { cwd: harness, detached: true, env: { ...process.env, AUTH_SECRET:randomUUID(), GILDRA_AUCTION_STATE_DIR:path.join(root,"private"), NEXT_TELEMETRY_DISABLED: "1" }, stdio: ["ignore", "pipe", "pipe"] });
 const stopped = finish(server);
 let log = ""; server.stdout.on("data", data => { log += data; }); server.stderr.on("data", data => { log += data; });
 try {

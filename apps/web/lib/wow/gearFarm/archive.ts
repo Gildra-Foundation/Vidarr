@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash, createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { closeSync,openSync,unlinkSync,statSync,mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { readdir, stat, unlink } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
@@ -30,6 +30,16 @@ export function farmArchive(identity: string) {
   const key = createHash("sha256").update(JSON.stringify(["gear-farm-v3",secret,identity])).digest();
   const path = join(dir,createHash("sha256").update(key).digest("hex"));
   return {
+    exclusive<T>(work:()=>T) {
+      mkdirSync(dir,{recursive:true,mode:0o700});
+      const lock=path+".lock";
+      try {
+        if (Date.now()-statSync(lock).mtimeMs>60000) unlinkSync(lock);
+      } catch { /* No abandoned writer. */ }
+      const fd=openSync(lock,"wx",0o600);
+      try { return work(); }
+      finally { closeSync(fd); unlinkSync(lock); }
+    },
     read() {
       try {
         const bytes = readFileSync(path);

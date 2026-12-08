@@ -1,4 +1,5 @@
 "use client";
+import {useProgress} from "@/lib/wow/gear/useProgress";
 import {foreverWireSlots} from "@/lib/wow/gear/slots";
 import {checkForeverResult} from "@/lib/wow/gear/recommendation";
 import { useEffect, useState, type FormEvent } from "react";
@@ -50,7 +51,7 @@ function statName(field:string,lang:Lang) {
 const slots: readonly string[] = foreverWireSlots;
 const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
 type Location = {id:string;name:string;kind:"dungeon"|"raid";count:number};
-type Options = { locations?:Location[]; houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
+type Options = { signedIn?:boolean;locations?:Location[]; houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
 const encounters = {
   "single-target": { en:"Single target", ru:"Одна цель", seconds:120, targets:1 },
   aoe: { en:"Multiple targets", ru:"Несколько целей", seconds:60, targets:5 },
@@ -67,7 +68,7 @@ type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardEr
     item?:{id?:number};oldItem?:{id?:number};acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type NativeCheck = {unsupported:true}|{unsupported?:false;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = { native?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = { profileKey?:string;native?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -95,7 +96,7 @@ function SwapItem({name,record,lang}:{name?:string|null;record?:ForeverRecord|nu
   </AtlasTooltip>;
 }
 
-function Recommendation({ row, value, lang, finished, records }: { records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
+function Recommendation({ row, value, lang, finished, records,checks }: { checks?:ReturnType<typeof useProgress>;records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
   const ru=lang==="ru";
   const copy=foreverPickerCopy[lang];
   const fmt=(n:number,d=2)=>n.toLocaleString(lang,{maximumFractionDigits:d});
@@ -112,6 +113,9 @@ function Recommendation({ row, value, lang, finished, records }: { records?:Job[
         </span>{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}
         {c.sources?.map(route=><div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
           {instanceName(route.zone,lang)} · {instanceName(route.boss,lang)}</a></div>)}
+        {finished && checks && c.item?.id && c.acquisition!=="owned" && <AtlasCheckbox id={"fa-done-"+(value?"value":"dps")+c.slot}
+          label={ru?"Уже получил":"Obtained"} checked={checks.done.includes(c.item.id)}
+          onCheckedChange={()=>checks.toggle(c.item!.id!)}/>}
         {c.acquisition==="owned" && <small> · {ru?"Уже есть":"Owned"}</small>}
       </li>)}</ul> :
         <p>{copy.equipped}</p>}
@@ -226,6 +230,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       return checkForeverResult(row,job?.slots??[],job?.budgetCopper??0) ? row : null;
     } catch { return null; }
   }
+  const checks=useProgress("forever",options?.signedIn?job?.profileKey??"":"");
   const measured=[...(job?.weights??[]),...(job?.weaponWeights??[])];
   return <div className={styles.body}>
     <AtlasSection id="auction-search" title={t("Character and gear sources","Персонаж и источники экипировки")}>
@@ -335,7 +340,8 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {job.scored!==undefined && <p>{t("Verified loadouts","Проверено сборок")} · {job.scored.toLocaleString(lang)}
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
-      <div className={styles.results}><Recommendation records={job.records} lang={lang} row={accepted(job.bestDps)} finished={!pending}/>{job.source!=="loot" && <Recommendation records={job.records} lang={lang} row={accepted(job.bestValue)} finished={!pending} value/>}</div>
+      <div className={styles.results}><Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestDps)} finished={!pending}/>{job.source!=="loot" && <Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestValue)} finished={!pending} value/>}</div>
+      {checks.failed && <p role="status">{t("Review the latest checks and retry.","Проверьте отметки и повторите изменение.")}</p>}
       {job.native && accepted(job.bestDps) && <details className={styles.weights}>
         <summary>{t("Independent ForeverSims check","Отдельная проверка ForeverSims")}</summary>
         {job.native.unsupported?<p>{t("This swap cannot be reproduced on the native preset.","На профиле ForeverSims эту замену воспроизвести нельзя.")}</p>:<>
