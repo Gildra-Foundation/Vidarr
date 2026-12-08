@@ -272,11 +272,13 @@ export function independentlyMatchesStats(entity: CatalogGearEntity, metadata: R
  * an arbitrary mismatch or alter any drop/simulation input: verify the exact
  * client squish transform and the independent stat budgets at BOTH levels.
  * Weapon damage needs a separate control, so weapons cannot use this bridge. */
-export function matchesFarmModernReference(entity: CatalogGearEntity, reference: AuctionItemReference | undefined, native: ResolvedAuctionVariant | undefined): boolean {
+export function matchesFarmModernReference(entity: CatalogGearEntity, reference: AuctionItemReference | undefined, native: ResolvedAuctionVariant | undefined, tier?: { itemSetId?: number; bonusLists?: number[] }): boolean {
   if (!reference || !native || native.error || reference.itemLevel !== 219 || reference.requiredLevel !== 90 ||
     reference.offer.contextId !== 0 || reference.weapon || native.itemClassId !== 4 ||
     native.itemId !== reference.offer.itemId || native.requiredLevel !== reference.requiredLevel) return false;
   for (const id of reference.offer.bonusIds) {
+    if (tier?.itemSetId && native.setId === tier.itemSetId && tier.bonusLists?.includes(id) &&
+        [13690,13691,13692,13693,13694,13697,13698].includes(id)) continue;
     const bonuses = tables.ItemBonus.filter(row => row.ParentItemBonusListID === id);
     if (!bonuses.length || bonuses.some(row => row.Type !== 0 && row.Type !== 6)) return false;
   }
@@ -383,7 +385,7 @@ export async function resolveFarmRewards(input: {
     const reference = references.get(probe.target.itemId);
     const baseline = reference && metadata.variants.get(auctionVariantKey(reference.offer));
     const actual = metadata.variants.get(auctionVariantKey(probe.offer));
-    if (!reference || (!nativeMatchesItemReference(reference, baseline) && !matchesFarmModernReference(probe.loot.entity, reference, baseline)) || !actual || actual.error ||
+    if (!reference || (!nativeMatchesItemReference(reference, baseline) && !matchesFarmModernReference(probe.loot.entity, reference, baseline, probe.target.tokenId ? live.items.get(probe.target.itemId) : undefined)) || !actual || actual.error ||
       actual.itemLevel !== probe.expectedLevel || actual.requiredLevel !== (character.level === 90 ? 90 : reference.requiredLevel) || actual.requiredLevel > character.level ||
       !independentlyMatchesStats(probe.loot.entity, actual)) { searchLimited = true; continue; }
     const entity = withVariant(probe.loot.entity, probe.offer, actual);
