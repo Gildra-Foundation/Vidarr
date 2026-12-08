@@ -16,15 +16,26 @@ const result = (targets: unknown[]) => ({ character: { name: "Synthetic", level:
   checkedAt: "2026-10-24T17:00:00Z", baselineDps: 10000, engine: "SimulationCraft synthetic-ui", profileFingerprint: "synthetic" });
 type FixtureJob = { id: string; scope: GearFarmScope; clientRequestId: string; createdAt: number; expiresAt: number; status: string; result: unknown; progress: unknown; error: string | null };
 async function mockFarm(page: Page, initial: unknown) {
+  let saved: Record<string,unknown>[]=[];
   const state = { value: initial, job: null as FixtureJob | null, posts: [] as Record<string, unknown>[], deletes: 0, failPolls: 0 };
   await page.route("**/api/wow/gear-farm-plans**", async route => {
     const request = route.request(), params = new URL(request.url()).searchParams;
+    if (params.has("library")) return route.fulfill({json:{saved}});
+    if (params.has("savedId") && request.method()==="DELETE") {
+      saved=[]; return route.fulfill({json:{removed:true}});
+    }
     if (request.method() === "POST") {
-      const body = request.postDataJSON() as Record<string, unknown>; state.posts.push(body);
+      const body = request.postDataJSON() as Record<string, unknown>;
+      if(body.saveJobId){
+        saved.push({id:"saved",jobId:body.saveJobId,label:body.label,choice:body.choice,scope:parseFarmScope(body)});
+        return route.fulfill({json:{saved}});
+      }
+      state.posts.push(body);
       state.job = { id: `synthetic-job-${state.posts.length}`, scope: parseFarmScope(body), clientRequestId: String(body.clientRequestId),
         createdAt: Date.now(), expiresAt: Date.now() + 30 * 60_000, status: "completed", result: state.value, progress: null, error: null };
     } else {
       const scope = parseFarmScope({ ...Object.fromEntries(params),
+        ...Object.fromEntries(["hero","myth","champion","veteran","charges"].filter(k=>params.has(k)).map(k=>[k,Number(params.get(k))])),
         depth: Number(params.get("depth")??0), thisWeek:params.has("thisWeek"), vault:params.has("vault"),
         excludedItems:params.get("excludedItems")?.split(",").map(Number), excludedBosses:params.get("excludedBosses")?.split(",").map(Number),
         excludedSources:params.get("excludedSources")?.split(","), ...(params.has("budgetGold") ? { budgetGold: Number(params.get("budgetGold")) } : {}), ...(params.has("selectedSlots") ? { selectedSlots: params.getAll("selectedSlots") } : {}), ...(params.has("mythicKeyLevel") ? { mythicKeyLevel: Number(params.get("mythicKeyLevel")) } : {}) });
@@ -257,4 +268,42 @@ test("last search is explicit after a fresh tab and never repeats POST",async({p
   await expect(page.locator('[name="selectedSlots"]:checked')).toHaveCount(16);
   await expect(page.locator("[data-farm-verification]")).toHaveCount(1);
   expect(state.posts).toHaveLength(1);
+});
+
+test("crests, Catalyst, both targets, copy, obtained and named restore",async({page},info)=>{
+  const t={...good,upgrade:{from:135,crest:"hero",cost:20},catalyst:{itemId:555,name:"Original"}};
+  const plan={deltaDps:1000,route:["synthetic"],costCopper:0,items:[{activityId:"synthetic",target:t}],
+    comparisons:{"single-target":{deltaDps:1000,significant:true},aoe:{deltaDps:832,significant:true}}};
+  const state=await mockFarm(page,{...result([t]),plan,alternatives:{cheap:plan,fast:{...plan,deltaDps:632},dps:plan}});
+  await page.addInitScript(()=>Object.defineProperty(navigator,"clipboard",{value:{writeText:async(text:string)=>sessionStorage.setItem("copied",text)}}));
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  const resources=page.locator("[data-farm-resources]");
+  await resources.locator("summary").click();
+  await resources.locator("input").nth(2).fill("20");
+  await resources.locator("input").last().fill("1");
+  await page.getByRole("button",{name:start}).click();
+  await expect(page.locator("[data-farm-compare]")).toContainText("832");
+  expect(state.posts[0]).toMatchObject({hero:20,charges:1});
+  await expect(page.locator("[data-farm-priority]")).toBeVisible();
+  await page.locator("[data-copy-plan]").click();
+  expect(await page.evaluate(()=>sessionStorage.getItem("copied"))).toContain("Original");
+  await page.getByLabel(/Уже получил|Obtained/).check();
+  await expect(page.locator("[data-copy-plan]")).toHaveCount(0);
+  await page.locator("[data-farm-choice=fast]").click();
+  const library=page.locator("[data-farm-library]");
+  await library.locator("summary").click();
+  await library.locator("input").fill("My set");
+  await library.getByRole("button",{name:/^(Сохранить|Save)$/}).click();
+  await expect(library.getByText("My set",{exact:true})).toBeVisible();
+  await page.evaluate(()=>sessionStorage.clear());
+  await page.reload();
+  await library.locator("summary").click();
+  await library.getByText("My set",{exact:true}).click();
+  await expect(page.locator("[data-farm-plan]")).toContainText("632");
+  await expect(page.getByLabel(/Уже получил|Obtained/)).toBeChecked();
+  await library.getByRole("button",{name:/Удалить My set|Delete My set/}).click();
+  await expect(library.getByText("My set",{exact:true})).toHaveCount(0);
+  expect(state.posts).toHaveLength(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
 });
