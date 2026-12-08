@@ -14,6 +14,7 @@ from mob_placements import creature_type, resolved_stats
 from native_mobs import targeted
 from native_armor import verified_stats
 from native_hands import require_baseline
+from native_hand_controls import bind, checked_row
 from player_gear import SLOTS as WIRE, Worn
 from variants import Variant
 
@@ -132,13 +133,14 @@ def verified_swaps(player,book,winner,budget,slots):
 
 def preset_can_acquire(profile, item, sources):
     from loot_sources import locations
-    # Current native presets are Alliance. A valid Horde route on the
-    # original character does not imply the same route on a native control.
-    if profile["race"] not in ("Dwarf","Human","Night Elf") or item.get("factionRestriction",0) not in (0,1):
+    # A primary route may be inaccessible to the independent preset.
+    faction = {"Dwarf":1,"Human":1,"Night Elf":1,"Orc":2}.get(profile["race"])
+    if not faction or item.get("factionRestriction",0) not in (0,faction):
         return False
     if not sources:
         return True
-    return any(d["id"]==item["id"] and d["npcId"]==src["npcId"] and "alliance" not in d.get("friendly",[])
+    side = "alliance" if faction==1 else "horde"
+    return any(d["id"]==item["id"] and d["npcId"]==src["npcId"] and side not in d.get("friendly",[])
                for src in sources for d in locations()[src["location"]]["drops"])
 
 
@@ -162,6 +164,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     engine,profile = preset(bundle/"data",spec)
     profile.update(iterations=iterations,seed=seed,duration=120)
     original = equipment(engine,profile)
+    spec,profile,original,hand_table = bind(spec,engine,profile,original,player,book,swaps)
     ids = set()
     changed = {}
     for swap in swaps:
@@ -198,7 +201,14 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     # to another loadout by applying multiple conversions in one comparison.
     placement = (spec,next(iter(changed))) if len(changed)==1 else None
     loadouts = {i:trial_gear.values() for i in ids}
-    with combat_data(bundle,engine,player.catalog,ids,loadouts,placement=placement,target=target) as data, Scorer(bundle,data) as scorer:
+    if hand_table is not None:
+        slot, = changed
+        ident, = ids
+        row = checked_row(hand_table,player.catalog,engine,spec,slot,ident,translated[slot])
+        source = catalog_data(bundle,engine,ids,[row])
+    else:
+        source = combat_data(bundle,engine,player.catalog,ids,loadouts,placement=placement,target=target)
+    with source as data, Scorer(bundle,data) as scorer:
         before = scorer.score(engine,control)
         after = scorer.score(engine,trial)
         if verify:

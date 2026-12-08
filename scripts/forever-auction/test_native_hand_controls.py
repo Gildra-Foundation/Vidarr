@@ -1,0 +1,122 @@
+import json
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+
+from auctions import Buyouts
+from loot_sources import add_drops
+from native_hand_controls import (
+    HORDE_HASH,
+    HORDE_TABLE,
+    ORC,
+    bind,
+    checked_row,
+    read_table,
+)
+from native_loot import preset_can_acquire
+from variants import MarketCatalog, Variant
+
+
+class HordePlacement(unittest.TestCase):
+    def setUp(self):
+        self.book = Buyouts([])
+        add_drops(self.book, ["uldaman"], 2)
+        self.table = read_table(HORDE_TABLE, HORDE_HASH)
+        self.gear = dict(self.table["controls"][ORC][2])
+        self.profile = {"race": "Human"}
+        self.player = SimpleNamespace(
+            faction=2,
+            catalog=SimpleNamespace(items={i: {} for i in self.gear.values() if i}),
+        )
+        self.swap = {"slot": "OffHand", "item": {"id": 9401}, "acquisition": "loot"}
+
+    def compare(self, *, target="warrior-fury", engine="spec", swaps=None):
+        return bind(
+            target,
+            engine,
+            self.profile,
+            {"main_hand": 12584},
+            self.player,
+            self.book,
+            swaps or [self.swap],
+        )
+
+    def test_matched_profile_is_faction_specific(self):
+        name, p, gear, t = self.compare()
+        self.assertEqual(
+            (name, p["race"], gear, t), (ORC, "Orc", self.gear, self.table)
+        )
+        self.assertEqual(self.profile, {"race": "Human"})
+        sources = self.book.drops[Variant(9401)]
+        self.assertFalse(preset_can_acquire(self.profile, {"id": 9401}, sources))
+        self.assertTrue(preset_can_acquire(p, {"id": 9401}, sources))
+        self.assertFalse(
+            preset_can_acquire(p, {"id": 9401, "factionRestriction": 1}, sources)
+        )
+        self.assertEqual(
+            {(r[1], r[2]) for r in t["placements"]},
+            {
+                (9400, "ranged"),
+                (9401, "main_hand"),
+                (9401, "off_hand"),
+                (9403, "off_hand"),
+            },
+        )
+
+    def test_other_race_or_wrong_receipt_cannot_borrow_the_control(self):
+        for changed in [
+            {"target": "rogue-combat"},
+            {"engine": "paladin"},
+            {"swaps": [self.swap, self.swap]},
+            {"swaps": [self.swap | {"acquisition": "market"}]},
+            {"swaps": [self.swap | {"item": {"id": 9401, "enchant": 1}}]},
+        ]:
+            with self.assertRaises(ValueError):
+                self.compare(**changed)
+        self.player.faction = 1
+        with self.assertRaises(ValueError):
+            self.compare()
+        self.player.faction = 2
+        self.player.catalog.items[16345]["factionRestriction"] = 1
+        with self.assertRaises(ValueError):
+            self.compare()
+        self.player.catalog.items[16345].clear()
+        self.book.drops[Variant(9401)][0]["npcId"] = 6908
+        with self.assertRaises(ValueError):
+            self.compare()
+
+    def test_item_digest_and_table_integrity(self):
+        item = {
+            "id": 9401,
+            "name": "Other",
+            "type": 13,
+            "handType": 2,
+            "weaponType": 9,
+            "weaponSpeed": 2.5,
+            "scalingOptions": {
+                "0": {"weaponDamageMin": 1, "weaponDamageMax": 10, "unroundedDps": 2.2}
+            },
+        }
+        with self.assertRaisesRegex(ValueError, "Unverified native placement"):
+            checked_row(
+                self.table,
+                MarketCatalog([item], []),
+                "spec",
+                ORC,
+                "off_hand",
+                9401,
+                9401,
+            )
+        with TemporaryDirectory() as tmp:
+            file = Path(tmp) / "placements.json"
+            for data in (
+                None,
+                b"{}",
+                b"[",
+                json.dumps(self.table | {"placements": []}).encode(),
+            ):
+                if data is not None:
+                    file.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    read_table(file, HORDE_HASH)

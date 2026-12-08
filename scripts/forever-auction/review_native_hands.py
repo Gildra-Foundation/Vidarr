@@ -164,7 +164,25 @@ def review(report, catalog, profiles, horde):
     return sorted(approved)
 
 
-def verify(database, bundle, reports, output):
+def export_table(profiles, placements, output):
+    # Include the exact initial equipment. Its iteration order determines the
+    # native simulator's gear array, including paired slots.
+    bindings = {
+        name: [engine, p["race"], list(gear.items())]
+        for name, (engine, p, gear, _) in profiles.items()
+        if any(r[0] == name for r in placements)
+    }
+    table = {
+        "native": FOREVERSIMS,
+        "catalog": CATALOG_SHA256,
+        "controls": bindings,
+        "placements": placements,
+    }
+    output.write_text(json.dumps(table, separators=(",", ":")) + "\n")
+    print("Reviewed", len(placements), digest(table))
+
+
+def verify(database, bundle, reports, output, horde_output=None):
     catalog = MarketCatalog.load(database)
     profiles = dict(controls(bundle, catalog))
 
@@ -174,12 +192,12 @@ def verify(database, bundle, reports, output):
     print("Blocked baselines", validate_baselines(read("baselines"), profiles))
     orc = review(read("hands-orc"), catalog, profiles, True)
     print("Horde controls", len(orc))
+    if horde_output:
+        export_table(profiles, orc, horde_output)
     if output is None:
         return
     placements = review(read("hands"), catalog, profiles, False)
-    table = {"native": FOREVERSIMS, "catalog": CATALOG_SHA256, "placements": placements}
-    output.write_text(json.dumps(table, separators=(",", ":")) + "\n")
-    print("Reviewed", len(placements), digest(table))
+    export_table(profiles, placements, output)
 
 
 if __name__ == "__main__":
@@ -190,5 +208,10 @@ if __name__ == "__main__":
         "--output",
         type=Path,
         help="Also review all Alliance controls and export their placements",
+    )
+    parser.add_argument(
+        "--horde-output",
+        type=Path,
+        help="Export restricted Horde placements separately",
     )
     verify(**vars(parser.parse_args()))
