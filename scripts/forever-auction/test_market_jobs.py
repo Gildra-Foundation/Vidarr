@@ -59,3 +59,22 @@ class Persistence(unittest.TestCase):
 
     def test_prices_expire_relative_to_publication(self):
         self.assertEqual(price_expiry("Thu, 01 Jan 1970 01:00:00 GMT"),7*3600)
+
+
+class Saved(unittest.TestCase):
+    def test_owner_and_removal(self):
+        with TemporaryDirectory() as path:
+            jobs=Jobs(path)
+            jobs.initialize()
+            job=jobs.add("alice",{})
+            with self.assertRaises(ValueError):
+                jobs.library("alice",job,"pending")
+            jobs.take()
+            jobs.checkpoint(job,dict(profileKey="profile",bestDps={"gain":1},private="hidden"))
+            jobs.finish(job,"done")
+            self.assertEqual(len(jobs.library("alice",job,"A")),1)
+            self.assertNotIn("private",jobs.library("alice")[0])
+            self.assertEqual(jobs.library("bob"),[])
+            with self.assertRaises(ValueError):
+                jobs.library("bob",job)
+            self.assertEqual(jobs.library("alice",job),[])

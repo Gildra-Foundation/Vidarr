@@ -1,4 +1,6 @@
 "use client";
+import {GearComparison} from "../shared/GearComparison";
+import type {Snapshot} from "@/lib/wow/gear/comparison";
 import {useProgress} from "@/lib/wow/gear/useProgress";
 import {foreverWireSlots} from "@/lib/wow/gear/slots";
 import {checkForeverResult} from "@/lib/wow/gear/recommendation";
@@ -51,7 +53,7 @@ function statName(field:string,lang:Lang) {
 const slots: readonly string[] = foreverWireSlots;
 const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
 type Location = {id:string;name:string;kind:"dungeon"|"raid";count:number};
-type Options = { signedIn?:boolean;locations?:Location[]; houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
+type Options = { saved?:Saved[];signedIn?:boolean;locations?:Location[]; houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
 const encounters = {
   "single-target": { en:"Single target", ru:"Одна цель", seconds:120, targets:1 },
   aoe: { en:"Multiple targets", ru:"Несколько целей", seconds:60, targets:5 },
@@ -68,7 +70,7 @@ type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardEr
     item?:{id?:number};oldItem?:{id?:number};acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type NativeCheck = {unsupported:true}|{unsupported?:false;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = { profileKey?:string;native?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = { engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -83,6 +85,49 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
   const result = await res.json();
   if (!res.ok) throw new Error(result.error ?? String(res.status));
   return result;
+}
+
+type Saved=Pick<Job,"id"|"engineRevision"|"scenarioKey"|"baselineDps"|"profileKey"|"bestDps"|"marketUpdated"|"slots"|"budgetCopper">&{label:string;created:number};
+function snapshot(job:Saved):Snapshot|undefined {
+  const best=job.bestDps;
+  if (!best||!job.engineRevision||!job.profileKey||!job.scenarioKey||!job.baselineDps)return;
+  try {
+    if (best.changes.length&&!checkForeverResult(best,job.slots??[],job.budgetCopper??0))return;
+  } catch {return;}
+  return {edition:"forever",engine:job.engineRevision,scenario:job.scenarioKey,profile:job.profileKey,
+    baseline:job.baselineDps,dps:best.dps,cost:best.copper,asOf:job.marketUpdated??new Date(job.created*1000).toISOString(),
+    changes:best.changes.map(c=>({name:[c.name,c.enchantName].filter(Boolean).join(" · ")||"—",slot:c.slot,
+      variant:JSON.stringify(c.item),source:c.sources?.map(r=>r.zone+" · "+r.boss).join(" / ")||
+        (c.acquisition==="market"?best.purchases.filter(p=>p.name===c.name).map(p=>"#"+p.id).join(", "):"—")}))};
+}
+
+function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:boolean;open:(id:string)=>void}) {
+  const [rows,setRows]=useState(initial),[name,setName]=useState(""),[busy,setBusy]=useState(false);
+  const [chosen,setChosen]=useState<string[]>([]),[failed,setFailed]=useState(false);
+  const [a,b]=chosen.map(id=>rows.find(x=>x.id===id));
+  const left=a&&snapshot(a),right=b&&snapshot(b);
+  async function change(savedId:string,label:string|null) {
+    setBusy(true);setFailed(false);
+    try {
+      const result=await api<{saved:Saved[]}>(endpoint,"POST",{savedId,label});
+      setRows(result.saved);setChosen(old=>old.filter(id=>result.saved.some(x=>x.id===id)));setName("");
+    } catch {setFailed(true);} finally {setBusy(false);}
+  }
+  return <details className={styles.weights} data-forever-library>
+    <summary>{ru?"Сохранённые подборы":"Saved searches"} · {rows.length} / 6</summary>
+    <p>{ru?"Хранятся 7 дней с начала поиска. Цены на момент расчёта.":"Kept for 7 days from search start. Prices are historical."}</p>
+    {job?.state==="done"&&rows.length<6&&!rows.some(x=>x.id===job.id)&&<>
+      <AtlasInput aria-label={ru?"Название":"Name"} maxLength={48} value={name} onChange={e=>setName(e.target.value)}/>
+      <AtlasButton disabled={busy||!name.trim()} onClick={()=>void change(job.id,name)}>{ru?"Сохранить":"Save"}</AtlasButton></>}
+    {rows.map(x=><div key={x.id} className={styles.saved}>
+      <AtlasButton variant="ghost" disabled={busy||active(job)} onClick={()=>open(x.id)}>{x.label}</AtlasButton>
+      {!!snapshot(x)&&<AtlasCheckbox id={"fa-saved-"+x.id} label={ru?"Сравнить":"Compare"} checked={chosen.includes(x.id)}
+        disabled={!chosen.includes(x.id)&&chosen.length===2} onCheckedChange={on=>setChosen(old=>on?[...old,x.id]:old.filter(id=>id!==x.id))}/>}
+      <AtlasButton variant="ghost" disabled={busy} onClick={()=>void change(x.id,null)}>{ru?"Удалить":"Delete"}</AtlasButton>
+    </div>)}
+    {left&&right&&a&&b&&<GearComparison left={{label:a.label,snapshot:left}} right={{label:b.label,snapshot:right}} ru={ru}/>}
+    {failed&&<p role="alert">{ru?"Не удалось обновить сохранения":"Could not update saved searches"}</p>}
+  </details>;
 }
 
 function SwapItem({name,record,lang}:{name?:string|null;record?:ForeverRecord|null;lang:Lang}) {
@@ -325,6 +370,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       </form>
       {error && <p role="alert">{error} {!options && <AtlasButton variant="ghost" onClick={()=>{setError("");setReload(n=>n+1)}}>{t("Retry","Повторить")}</AtlasButton>}</p>}
     </AtlasSection>
+    {options?.saved&&<ForeverLibrary initial={options.saved} job={job} ru={ru} open={setJobId}/>}
     {job && <AtlasSection id="auction-results" title={pending?t("Best so far","Лучшие на данный момент"):t("Search results","Результаты подбора")}>
       {pending ? <div className={styles.status}><AuctionProgress key={job.id} stageKey={(job.stage??job.state)+String(job.roundIterations??"")} locale={lang} label={stage} counted={progress}/>
         <AtlasButton variant="secondary" disabled={busy} onClick={cancel}>{t("Stop search","Остановить")}</AtlasButton></div> :

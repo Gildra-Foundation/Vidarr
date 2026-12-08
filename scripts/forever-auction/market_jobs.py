@@ -99,6 +99,7 @@ class Jobs:
     def initialize(self):
         with self.connect() as db:
             db.execute("PRAGMA journal_mode=WAL")
+            db.execute("CREATE TABLE IF NOT EXISTS saved(job TEXT PRIMARY KEY, label TEXT NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS drain(revision TEXT PRIMARY KEY)")
             db.execute("DELETE FROM drain WHERE revision=?",(self.revision,))
             db.execute("""CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, owner TEXT NOT NULL, created REAL NOT NULL,
@@ -157,6 +158,7 @@ class Jobs:
             db.execute("DELETE FROM resume WHERE expiry<=? OR revision!=?",(now,self.revision))
             db.execute("DELETE FROM snapshots WHERE expiry<=? OR digest NOT IN (SELECT digest FROM resume)",(now,))
             db.execute("DELETE FROM fights WHERE created<?",(now-86400,))
+            db.execute("DELETE FROM saved WHERE job NOT IN (SELECT id FROM jobs)")
             db.execute("DELETE FROM weights WHERE created<?",(now-7*86400,))
             db.execute("DELETE FROM jobs WHERE created<? AND state NOT IN ('running','queued')",(now-7*86400,))
 
@@ -169,6 +171,33 @@ class Jobs:
             db.execute("INSERT INTO jobs VALUES (?,?,?,'queued',?,'{}',NULL)",
                        (job,owner,time.time(),json.dumps(body,allow_nan=False)))
             return job
+
+    def library(self,owner,job=None,label=None):
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            cutoff = time.time()-7*86400
+            sql = """SELECT j.id,s.label,j.created,j.result FROM jobs j JOIN saved s ON j.id=s.job
+                     WHERE owner=? AND created>? ORDER BY created DESC"""
+            if job is not None:
+                if not isinstance(job,str) or not db.execute(
+                        "SELECT 1 FROM jobs WHERE id=? AND owner=? AND state='done' AND created>?",
+                        (job,owner,cutoff)).fetchone():
+                    raise ValueError("Search not found")
+                if label is None:
+                    db.execute("DELETE FROM saved WHERE job=?",(job,))
+                else:
+                    if not isinstance(label,str) or not label.strip() or len(label)>48:
+                        raise ValueError("Invalid name")
+                    if len(db.execute(sql,(owner,cutoff)).fetchall())>=6:
+                        raise ValueError("Six saved searches maximum")
+                    db.execute("INSERT OR REPLACE INTO saved VALUES (?,?)",(job,label.strip()))
+            result = []
+            for row in db.execute(sql,(owner,cutoff)):
+                data = json.loads(row["result"])
+                result.append(dict(id=row["id"],label=row["label"],created=row["created"],
+                    **{k:data.get(k) for k in ("engineRevision","profileKey","scenarioKey","baselineDps",
+                                               "bestDps","marketUpdated","slots","budgetCopper")}))
+            return result
 
     def latest(self,owner):
         with self.connect() as db:
@@ -227,6 +256,7 @@ class WeightCache:
 
     def put_weights(self,digest,rows):
         with self.jobs.connect() as db:
+            db.execute("DELETE FROM saved WHERE job NOT IN (SELECT id FROM jobs)")
             db.execute("DELETE FROM weights WHERE created<?",(time.time()-7*86400,))
             db.execute("INSERT OR REPLACE INTO weights VALUES(?,?,?,?)",(self.owner,self.release+digest,
                        time.time(),json.dumps(rows,allow_nan=False)))

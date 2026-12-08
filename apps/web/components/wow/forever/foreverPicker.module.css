@@ -34,3 +34,4 @@
 .swap { display:inline-flex; vertical-align:middle; align-items:center; gap:var(--atlas-space-2); max-width:100% }
 .item img { display:block; border:1px solid var(--atlas-line); border-radius:var(--atlas-radius) }
 .tip { width:min(19rem,calc(100vw - 5rem)); text-align:start }
+.saved { display:flex; flex-wrap:wrap; gap:var(--atlas-space-3); align-items:center; overflow-wrap:anywhere }

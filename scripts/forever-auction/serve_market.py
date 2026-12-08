@@ -43,13 +43,16 @@ class Handler(BaseHTTPRequestHandler):
                     houses = list(service.market.houses().values())
                 except (OSError,ValueError,RuntimeError):
                     houses = []
-                result=dict(houses=houses,locations=choices(),profiles=service.profiles,latest=service.jobs.latest(owner))
+                result=dict(houses=houses,saved=service.jobs.library(owner),locations=choices(),profiles=service.profiles,latest=service.jobs.latest(owner))
             elif self.command=="POST" and path=="/jobs":
                 size=int(self.headers.get("Content-Length",-1))
                 if not 0<size<=MAX_BODY:
                     self.send_json(413,dict(error="Maximum JSON size is 256 KiB"))
                     return
                 body=json.loads(self.rfile.read(size))
+                if isinstance(body,dict) and set(body)=={"savedId","label"}:
+                    self.send_json(200,dict(saved=service.jobs.library(owner,body["savedId"],body["label"])))
+                    return
                 if isinstance(body,dict) and set(body)=={"resume"} and isinstance(body["resume"],str):
                     job=service.jobs.resume(owner,body["resume"])
                 else:
