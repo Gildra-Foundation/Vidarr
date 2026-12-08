@@ -10,8 +10,9 @@ from inventory import WOWSIMS, blob
 
 SOURCE = "sim/common/forever/items_sets.go"
 GENERATED = "sim/common/forever/item_sets_auto_gen.go"
-# Only these three definitions have a reviewed loot and preset control.
-GENERATED_NAMES = {"81":"The Postmaster", "162":"Embrace of the Viper", "520":"Ironweave Battlesuit"}
+# Each definition requires reviewed loot and preset controls.
+GENERATED_NAMES = {"81":"The Postmaster", "162":"Embrace of the Viper", "520":"Ironweave Battlesuit",
+                   "467":"The Highlander's Resolution","468":"The Highlander's Resolve"}
 OUTPUT = Path(__file__).with_name("native-sets.json")
 
 

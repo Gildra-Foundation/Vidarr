@@ -14,7 +14,8 @@ class SetEvidence(unittest.TestCase):
             return "\n".join(
                 f'\tshared.NewParsedItemSet({key}, "{label}", []proto.ItemSlot{{proto.ItemSlot_ItemSlotChest}}, map[int32][]int32{{\n'
                 f'\t\t// Effect details\n\t\t{first}\n\t\t3: {{7, 9}},\n\t}})'
-                for key,label in [(81,name),(162,"Embrace of the Viper"),(520,"Ironweave Battlesuit")])
+                for key,label in [(81,name),(162,"Embrace of the Viper"),(520,"Ironweave Battlesuit"),
+                                  (467,"The Highlander's Resolution"),(468,"The Highlander's Resolve")])
         rules=include_generated({"sets":{}},source())["sets"]
         self.assertEqual(rules["81"],dict(name="The Postmaster",modeledCounts=[3],unsupportedCounts=[2]))
         for row in ["1: {5},","// 1: {5},","// 3: {5},","variable: {3},","// dynamic: {5},","2: values,"]:
@@ -29,6 +30,7 @@ class SetEvidence(unittest.TestCase):
     def test_postmaster_two_piece_and_generated_sets(self):
         from native_loot import validate_set_change
         for key,name,counts,skipped in [(81,"The Postmaster",[3,5],[2,4]),
+                (467,"The Highlander's Resolution",[2,3],[]),(468,"The Highlander's Resolve",[2,3],[]),
                 (162,"Embrace of the Viper",[2,3],[4,5]),(520,"Ironweave Battlesuit",[2,3,5],[4,6])]:
             self.assertEqual(RULES[str(key)],dict(name=name,modeledCounts=counts,unsupportedCounts=skipped))
             for ident in (42,43):
