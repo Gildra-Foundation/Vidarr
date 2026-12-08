@@ -76,6 +76,43 @@ def role_swaps(report, swaps):
     return True
 
 
+def role_routes(swaps, extra, decisions):
+    if (len(extra)!=5 or {r["spec"] for r in extra}!={66,104,250,268,581}
+            or len(swaps)!=6 or len(decisions)!=17):
+        return False
+    expected=[]
+    for controls,empty in ((swaps,False),(extra,True)):
+        for model in controls:
+            if len(model["measured"])!=(1 if empty else 2) or model["checked"]["executions"]!=(4 if empty else 6):
+                return False
+            for t in model["measured"]:
+                if empty and (t["currentItemId"],t["itemId"],t["slotType"])!=(0,251142,"NECK"):
+                    return False
+                if len(t["tank"])!=2 or {z["before"]["profile"] for z in t["tank"]}!={"magic","melee"}:
+                    return False
+                encounters=[]
+                for z in t["tank"]:
+                    a,b=z["before"],z["after"]
+                    if z["engine"]!=ROLE_ENGINE or a["profile"]!=b["profile"]:
+                        return False
+                    for reading in (a,b):
+                        if (reading["samples"]!=749 or type(reading["deaths"])!=int or not 0<=reading["deaths"]<=749
+                                or not all(math.isfinite(reading[k]) and reading[k]>=0
+                                           for k in ("dtps","dtpsStandardError","healing","absorption"))):
+                            return False
+                    if a["deaths"] or b["deaths"]:
+                        encounters.append(dict(profile=a["profile"],kind="deaths"))
+                    else:
+                        delta=b["dtps"]-a["dtps"]
+                        margin=1.96*(a["dtpsStandardError"]+b["dtpsStandardError"])
+                        kind="uncertain" if abs(delta)<=margin else "lower" if delta<0 else "higher"
+                        encounters.append(dict(profile=a["profile"],kind=kind,delta=delta,margin=margin))
+                expected.append(dict(spec=model["spec"],extra=empty,itemId=t["itemId"],slot=t["slotType"],
+                                    eligible=all(e["kind"] in {"lower","uncertain"} for e in encounters),encounters=encounters))
+    return decisions==expected and {(d["spec"],d["itemId"]) for d in decisions if not d["eligible"] and
+                                    not d["extra"]}=={(268,159327),(581,159327)}
+
+
 def confirmed(winner,base,budget):
     cost=winner["copper"]
     purchases=winner["purchases"]
@@ -422,6 +459,8 @@ def evaluate(root):
         return ({(r["spec"],r["profile"]) for r in rows}=={(s,p) for s in (66,73,104,250,268,581)
                 for p in ("melee","magic")} and all(r["hits"]>0 and
                 max(abs(v) for v in r["difference"].values())<1e-6 for r in rows))
+    def routes():
+        return role_routes(read("tank-swaps"),read("tank-extra-swaps"),read("role-route-check"))
     def load():
         return all(verified_load(read(name),count,live) for name,count,live in [
             ("retail-burst-dev",16,True),("retail-burst20-dev",20,True),("queue-20",20,False)])
@@ -439,7 +478,7 @@ def evaluate(root):
     for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidDrops",raids),("nativePresets",native),
             ("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
-            ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("queue",load),
+            ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
             ("rankBoundaries",ranks),("importedControl",inventory)]:
         verify(name,fn)
