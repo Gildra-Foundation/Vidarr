@@ -1,0 +1,106 @@
+// PvE effects from SimC 1210-01 18428cd spell_query. Cooldowns in seconds,
+// costs in % base mana. Casting and effect IDs can differ.
+type Spell={id:number;effect?:number;cost:number;cast:number;direct:number;cd?:number;charges?:number;
+  periodic?:[number,number,number];group?:boolean;shield?:number;urgent?:boolean};
+export const healingBooks:Record<number,Spell[]>={
+  1468:[{id:366155,cost:2.2,cast:0,direct:0,periodic:[.4275,2,12],cd:9,charges:2},
+    {id:361469,effect:361509,cost:2.2,cast:2,direct:7.8}],
+  270:[{id:115151,effect:119611,cost:1.8,cast:0,direct:0,periodic:[.19665,2,20],cd:9,charges:2},
+    {id:124682,cost:3.6,cast:2,direct:0,periodic:[1.248,1,6]},
+    {id:116670,cost:3,cast:1.5,direct:2.58}],
+  65:[{id:20473,effect:25914,cost:2,cast:0,direct:11.17,cd:6},
+    {id:82326,cost:7,cast:2,direct:32.5,urgent:true},{id:19750,cost:.6,cast:1.5,direct:3.156}],
+  105:[{id:774,cost:1.89,cast:0,direct:0,periodic:[.924,3,12]},
+    {id:8936,cost:2.52,cast:1.5,direct:5.36,periodic:[.224968,2,6]}],
+  264:[{id:61295,cost:1.52,cast:0,direct:6,periodic:[.797,3,18],cd:6},
+    {id:8004,cost:4.4,cast:1.5,direct:11,urgent:true},{id:77472,cost:2.38,cast:2,direct:15.01}],
+  256:[{id:194509,cost:5.4,cast:2,direct:5.75,cd:18,group:true},
+    {id:17,cost:2.6,cast:0,direct:0,shield:4.638,cd:7.5},{id:2061,cost:3.6,cast:1.5,direct:6.82}],
+  257:[{id:17,cost:3.1,cast:0,direct:0,shield:4.638,cd:7.5},
+    {id:2061,cost:2.61,cast:1.5,direct:6.82,urgent:true},{id:2060,cost:2.28,cast:2.5,direct:9.72861}],
+};
+type Factors={power:number;haste:number;crit:number;vers:number};
+type Hot={perTick:number;interval:number;next:number;until:number};
+type Patient={debt:number;absorb:number;expires:number;hots:Map<number,Hot>};
+
+// A repeatable stress test, not a reconstruction of a raid log. All inputs
+// except the caster stats are identical for the two loadouts. Deficits are
+// unbounded work queues, so a failed heal cannot reduce the incoming load.
+export function healingTrial(spec:number,stats:Factors,group:boolean) {
+  const book=healingBooks[spec];
+  if(!book||![stats.power,stats.haste,stats.crit,stats.vers].every(Number.isFinite)||
+    stats.power<=0||stats.haste<.5||stats.haste>5||stats.crit<0||stats.crit>1||stats.vers<0)return;
+  const seconds=group?180:30;
+  const patients:Patient[]=Array.from({length:group?5:1},()=>({debt:0,absorb:0,expires:0,hots:new Map()}));
+  const recharge=book.map(()=>[] as number[]);
+  const casts:Record<number,number>={};
+  let mana=100,spent=0,healed=0,overheal=0,absorbed=0,incoming=0,periodic=0;
+  let time=0,hit=0,ready=0;
+  let pending:{at:number;spell:Spell;patient:Patient}|undefined;
+  const scale=stats.power*(1+stats.vers);
+  const heal=(p:Patient,raw:number)=>{
+    const actual=Math.min(p.debt,raw);
+    p.debt-=actual;healed+=actual;overheal+=raw-actual;
+    return actual;
+  };
+  const apply=(s:Spell,p:Patient)=>{
+    for(const target of s.group?patients:[p])heal(target,s.direct*scale*(1+stats.crit));
+    if(s.shield){p.absorb=s.shield*scale;p.expires=time+15;}
+    if(s.periodic){
+      const [coeff,period,duration]=s.periodic;
+      const interval=period/stats.haste;
+      const next=p.hots.get(s.id)?.next??time+interval;
+      p.hots.set(s.id,{perTick:coeff*scale*(1+stats.crit),interval,next,until:time+duration});
+    }
+  };
+  while(time<seconds){
+    if(hit<=time){
+      for(const [i,p] of patients.entries()){
+        const raw=group?(i===hit/2%5?24000:5000):32000;
+        const blocked=p.expires>time?Math.min(raw,p.absorb):0;
+        p.absorb-=blocked;absorbed+=blocked;incoming+=raw;p.debt+=raw-blocked;
+      }
+      hit+=2;
+    }
+    for(const p of patients)for(const [id,h] of p.hots){
+      if(h.next<=time){periodic+=heal(p,h.perTick);h.next+=h.interval;}
+      if(h.until<=time){
+        const fraction=1-(h.next-h.until)/h.interval;
+        periodic+=heal(p,h.perTick*Math.max(0,fraction));p.hots.delete(id);
+      }
+    }
+    if(pending&&pending.at<=time){apply(pending.spell,pending.patient);pending=undefined;}
+    if(ready<=time){
+      const targets=[...patients].sort((a,b)=>b.debt-a.debt);
+      ready=time+.25;
+      for(const [index,s] of book.entries()){
+        const queue=recharge[index];
+        while(queue.length&&queue[0]<=time)queue.shift();
+        if(queue.length>=(s.charges??1)||s.cost>mana||s.group&&!group)continue;
+        const p=targets.find(t=>t.debt>0&&(!s.urgent||t.debt>=30000)&&
+          (s.direct||!t.hots.has(s.id))&&(!s.shield||t.expires<=time||t.absorb<=0));
+        if(!p)continue;
+        if(s.cd)queue.push((queue.at(-1)??time)+s.cd);
+        casts[s.id]=(casts[s.id]??0)+1;
+        spent+=s.cost;mana-=s.cost;
+        ready=time+Math.max(.75,1.5/stats.haste,s.cast/stats.haste);
+        if(s.cast)pending={at:time+s.cast/stats.haste,spell:s,patient:p};
+        else apply(s,p);
+        break;
+      }
+    }
+    let next=Math.min(ready,hit,pending?.at??seconds,seconds);
+    for(const p of patients)for(const h of p.hots.values())next=Math.min(next,h.next,h.until);
+    if(!(next>time))throw new Error("invalid_healing_event");
+    mana=Math.min(100,mana+(next-time)*.5);
+    time=next;
+  }
+  // Accept a cast or tick that lands exactly at the encounter boundary.
+  for(const p of patients)for(const h of p.hots.values()){
+    if(h.next===seconds)periodic+=heal(p,h.perTick);
+    else if(h.until===seconds)periodic+=heal(p,h.perTick*Math.max(0,1-(h.next-seconds)/h.interval));
+  }
+  if(pending?.at===seconds)apply(pending.spell,pending.patient);
+  const deficit=patients.reduce((sum,p)=>sum+p.debt,0);
+  return {seconds,targets:patients.length,casts,spent,mana,healed,overheal,absorbed,periodic,incoming,deficit,hps:(healed+absorbed)/seconds};
+}

@@ -1,3 +1,4 @@
+import {healingTrial} from "./healing";
 import type {BattleNetCharacter} from "../battleNetCharacters";
 
 type Rating={rating_normalized:number;value:number};
@@ -37,6 +38,7 @@ export function modelChange(profile:RoleProfile,role:string,delta:{gain:number;h
   const {stats:s,spec}=profile;
   const spell=spells[spec];
   const rate=(stat:Rating,change:number,divisor:number)=>ratingPercent((stat.rating_normalized+change)/divisor)-ratingPercent(stat.rating_normalized/divisor);
+  const factors:{power:number;haste:number;crit:number;vers:number}[]=[];
   const evaluate=(change:number)=>{
     const vers=ratingPercent((s.versatility+change*delta.versatility)/54)-ratingPercent(s.versatility/54);
     if(role==="tank") {
@@ -49,9 +51,14 @@ export function modelChange(profile:RoleProfile,role:string,delta:{gain:number;h
     const haste=(1+s.spell_haste.value/100)*(100+ratingPercent((s.spell_haste.rating_normalized+change*delta.haste)/44))/(100+ratingPercent(s.spell_haste.rating_normalized/44));
     const crit=Math.min(100,s.spell_crit.value+rate(s.spell_crit,change*delta.crit,46));
     const power=s.spell_power+change*delta.gain;
+    factors.push({power,haste,crit:crit/100,vers:(s.versatility_healing_done_bonus+vers)/100});
     return power*spell[1]*(1+crit/100)*(1+(s.versatility_healing_done_bonus+vers)/100)/Math.max(0.75,spell[2]/haste);
   };
   const before=evaluate(0), after=evaluate(1);
   if(!Number.isFinite(before+after) || !(before>0 && after>0))return;
-  return {before,after,percent:100*(after/before-1),spell:spell?.[0]};
+  const trials=role==="healer"?[false,true].flatMap(group=>{
+    const base=healingTrial(spec,factors[0],group),swap=healingTrial(spec,factors[1],group);
+    return base&&swap?[{base,swap}]:[];
+  }):undefined;
+  return {before,after,percent:100*(after/before-1),spell:spell?.[0],trials};
 }

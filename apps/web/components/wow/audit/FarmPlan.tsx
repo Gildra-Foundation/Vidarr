@@ -1,6 +1,7 @@
 "use client";
 
 import {rankRoleTargets} from "@/lib/wow/gearFarm/role";
+import {HealingReadings} from "./HealingReadings";
 import {TankReadings} from "./TankReadings";
 import {FarmTodo,ItemActions,useFarmChecks} from "./FarmActions";
 import {expense} from "./FarmResources";
@@ -109,7 +110,7 @@ export function FarmRoute({result, ru, exclude, choice, profile}: {
           {t.currentItem && <><GearPlannerItem item={t.currentItem} locale={lang} compact/> → </>}
           <GearPlannerItem item={t} locale={lang} compact/><strong>{t.roleGain!.model ? <>≈ {Math.round(t.roleGain!.model.before)} → {Math.round(t.roleGain!.model.after)} {tank?"EHP":"HPS"} · {signed.format(t.roleGain!.model.percent)}%</> : <>+{t.roleGain!.gain} · {metric}</>}</strong><ItemActions result={result} target={t} source={a.id} checks={checks} ru={ru}/>{remove(t.itemId,t.name)}
         </div><small>{metric+" "+signed.format(t.roleGain!.gain)+" · "}{(ru?["Скорость","Искусность","Универсальность","Крит"]:["Haste","Mastery","Versatility","Crit"])
-          .map((label,i)=>label+" "+signed.format([t.roleGain!.haste,t.roleGain!.mastery,t.roleGain!.versatility,t.roleGain!.crit][i])).join(" · ")}</small>{tank&&<TankReadings trials={t.tank} ru={ru}/>}</div>
+          .map((label,i)=>label+" "+signed.format([t.roleGain!.haste,t.roleGain!.mastery,t.roleGain!.versatility,t.roleGain!.crit][i])).join(" · ")}</small>{tank?<TankReadings trials={t.tank} ru={ru}/>:<HealingReadings trials={t.roleGain?.model?.trials} ru={ru}/>}</div>
       </li>)}</ol>
     </section>;
   }
