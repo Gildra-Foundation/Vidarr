@@ -85,6 +85,11 @@ def translate(catalog, ident, engine, native_id):
         ):
             raise ValueError("Unverified off-hand")
         return row
+    return with_damage(row, item)
+
+
+def with_damage(row, item):
+    s = item["scalingOptions"]["0"]
     if (
         not all(
             type(v) in (float, int) and math.isfinite(v) and v > 0

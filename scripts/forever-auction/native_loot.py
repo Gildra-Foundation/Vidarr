@@ -8,7 +8,7 @@ import statistics
 from tempfile import TemporaryDirectory
 
 from auctions import equipment, with_gear, EquipLimits
-from calibrate import Scorer, SLOTS, paired, preset
+from calibrate import Scorer, SLOTS, digest, paired, preset
 from inventory import FOREVERSIMS
 from market_stats import market_components
 from native_sets import area_piece, isolated
@@ -229,6 +229,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         native_regen.verify(row,expected_row)
         source = catalog_data(bundle,engine,ids,[row])
     elif hand_table is not None:
+        if "rangedTrial" in hand_table and digest(trial)!=hand_table["rangedTrial"]:
+            raise ValueError("Different passive ranged trial")
         slot, = changed
         ident, = ids
         row = checked_row(hand_table,player.catalog,engine,spec,slot,ident,translated[slot],target=target)
@@ -242,6 +244,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             with Scorer(bundle,data) as replay:
                 if replay.score(engine,trial)!=after or replay.score(engine,control)!=before:
                     raise ValueError("Native replay mismatch")
+    if hand_table and "rangedResult" in hand_table and digest(after)!=hand_table["rangedResult"]:
+        raise ValueError("Different passive ranged result")
     delta = paired(before["scores"],after["scores"],1)
     def limitations(row):
         return dict(effects=row.get("unresolved"),sets=row.get("unresolvedSets"),stats=row.get("unmodeledStats"))
