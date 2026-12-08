@@ -191,9 +191,16 @@ try {
           assert(line.endsWith("± "+native));
         }
       }
-      let profileLabel;
+      let profileLabel,profileCaveat;
       if(!declined){
         assert(!content.includes(n.preset));
+        if(highland){
+          profileCaveat=lang==="ru"?"У примера своя экипировка и ротация. Часть эффектов может не учитываться.":
+            "This preset uses its own gear and rotation. Some effects may be missing.";
+          assert(content.includes(profileCaveat));
+          assert.equal(n.gain<0,Boolean(old));
+          assert(job.bestDps.gain>0);
+        }
         profileLabel=await view.locator("[data-native-profile]").innerText();
         assert(profileLabel.includes("750")&&profileLabel.includes("120")&&!profileLabel.startsWith("ForeverSims"));
       }else{
@@ -272,7 +279,7 @@ try {
       assert(box&&box.y>100);
       await page.screenshot({fullPage:true,clip:box,path:join(output,prefix+"-"+state+"-"+lang+"-"+width+".png")});
       assert.deepEqual(errors,[]);
-      rows.push({lang,width,overflow,errors,line,bonus,primaryError,...(hands||uldaman||area||piercing||highland?{profileLabel}:{}),bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
+      rows.push({lang,width,overflow,errors,line,bonus,primaryError,profileCaveat,...(hands||uldaman||area||piercing||highland?{profileLabel}:{}),bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
       await page.close();
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
