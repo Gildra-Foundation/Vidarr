@@ -1,3 +1,4 @@
+import {healingComparison} from "./healingComparison";
 import {modelChange,type RoleProfile} from "./roleModel";
 import type { FarmTarget } from "./types";
 
@@ -20,7 +21,14 @@ export function roleComparison(target: FarmTarget, role: string, profile?:RolePr
   return {...change,model};
 }
 
+export function supportsHealerRoute(t:FarmTarget) {
+  const model=t.roleGain?.model;
+  return t.verification==="variant_verified"&&t.roleGain?.metric==="intellect"&&!!model&&
+    Number.isFinite(model.percent)&&model.percent>0.001&&healingComparison(model.trials)==="gain";
+}
+
 export function rankRoleTargets(x:FarmTarget,y:FarmTarget) {
-  return (y.roleGain?.model?.percent??0)-(x.roleGain?.model?.percent??0) ||
+  return Number(supportsHealerRoute(y))-Number(supportsHealerRoute(x)) ||
+    (y.roleGain?.model?.percent??0)-(x.roleGain?.model?.percent??0) ||
     (y.roleGain?.gain??0)-(x.roleGain?.gain??0) || x.itemId-y.itemId;
 }

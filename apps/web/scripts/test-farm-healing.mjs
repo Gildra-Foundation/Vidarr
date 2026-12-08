@@ -23,3 +23,30 @@ assert(Math.abs(control.absorbed-4*4.638)<1e-7);
 assert(Math.abs(control.healed-control.casts[2061]*6.82)<1e-8);
 assert.equal(control.overheal,0);
 console.log("PASS seven healing specs, two damage schedules, cast limits, periodic effects, shields, mana and damage conservation");
+import {readFileSync} from "node:fs";
+import {healingComparison} from "../lib/wow/gearFarm/healingComparison.ts";
+import {routeTarget,dungeonPriority} from "../lib/wow/gearFarm/itinerary.ts";
+import {rankRoleTargets} from "../lib/wow/gearFarm/role.ts";
+const controls=JSON.parse(readFileSync(new URL("../tests/farm-upgrades/healer-control.json",import.meta.url)))
+  .map(t=>({...t,verification:"variant_verified"}));
+const [both,single,party,safe]=controls;
+const readings=t=>t.roleGain.model.trials;
+assert.deepEqual(controls.map(t=>healingComparison(readings(t))),["both","single","party","gain"]);
+assert.deepEqual(controls.map(routeTarget),[false,false,false,true]);
+assert.equal([...controls].sort(rankRoleTargets)[0],safe);
+const activity={id:"test",group:"dungeon",access:"level_condition_met",targets:controls};
+assert.equal(dungeonPriority([activity])[0].count,1);
+assert.deepEqual(dungeonPriority([activity],[safe.itemId]),[]);
+assert(!routeTarget({...safe,roleGain:{metric:"intellect",gain:500}}));
+assert(!routeTarget({...safe,verification:"scaling_unverified"}));
+const trials=readings(safe);
+assert.equal(healingComparison([...trials].reverse()),"gain");
+assert.equal(healingComparison(trials.map(({base})=>({base,swap:base}))),"flat");
+for(const invalid of [undefined,[],[trials[0]],[trials[1],trials[1]],[...trials,trials[0]]])
+  assert.equal(healingComparison(invalid),"unknown");
+for(const fields of [{hps:NaN},{hps:80000},{mana:101},{incoming:0},{deficit:-1},{targets:4},{seconds:181}]){
+  const copy=structuredClone(safe);
+  Object.assign(readings(copy)[1].swap,fields);
+  assert(!routeTarget(copy));
+}
+console.log("PASS healer routes reject weaker, incomplete, duplicate, inconsistent and unmeasured scenarios");
