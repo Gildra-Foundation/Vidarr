@@ -47,3 +47,14 @@ python3 scripts/forever-auction/verify_bonus_armor.py --bundle "$STAT_BUNDLE" --
 ```
 
 For each legal placement remove exactly the listed bonus armor, then separately remove the same amount of regular armor. Compare the change in final armor against an independent native slot probe. Only positive matching effects proceed to the offline probe of the complete item and its separate stat vector. The resulting evidence applies to the tested presets and positions only. It never changes the shipped catalog.
+
+### Bonuses against a creature type
+
+Build the optional control in its own directory. The regular scorer and the set comparator do not include the control hook.
+
+```sh
+scripts/forever-auction/reference/build.sh "$WOWSIMS_CHECKOUT" "$MOB_BUNDLE" --mob-control
+python3 scripts/forever-auction/verify_mob_effects.py --bundle "$MOB_BUNDLE" --native "$FOREVER_NATIVE_BUNDLE" --database "$FOREVER_DATABASE" --report "$out/forever-mob-reference.json"
+```
+
+For each of 11 drops, a fresh process removes only its versus-creature row. All 66 eligible preset placements are measured for 750 seeds against a dragonkin and again against the matching creature. The third matching-target run injects the stated stats through the ordinary player channel. Any sample mismatch disqualifies that placement from the active bonus conversion. A match with no observed damage effect is recorded separately from a positive increase.
