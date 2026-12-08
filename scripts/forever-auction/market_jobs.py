@@ -43,6 +43,9 @@ def validate(body,catalog,houses):
         raise ValueError("Expected a JSON object")
     house,budget,mode = (body.get(k) for k in ("house","budgetGold","mode"))
     source,locations = selection(body)
+    rolls=body.get("randomProperties",False)
+    if type(rolls) is not bool or (rolls and source=="market"):
+        raise ValueError("Random dungeon properties require a loot source")
     if source=="loot":
         house,budget = None,0
     elif type(house) is not int or house not in houses:
@@ -81,7 +84,7 @@ def validate(body,catalog,houses):
             permitted_market(player.faction,houses[house]["faction"])
     except (IndexError,KeyError,AttributeError,TypeError) as e:
         raise ValueError("Incomplete WoWSims player, equipment or encounter") from e
-    return dict(owned=owned,skipped=skipped,demo=demo,source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
+    return dict(owned=owned,skipped=skipped,demo=demo,randomProperties=rolls,source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
                 enhanced=enhanced,primary=primary,comparisons=comparisons)
 
 
@@ -315,9 +318,10 @@ def work(job):
         catalog = MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
         book = market_book(snap,catalog,enhanced)
         if source!="market":
-            add_drops(book,body["locations"],PlayerGear(body["profile"],catalog).faction)
+            add_drops(book,body["locations"],PlayerGear(body["profile"],catalog).faction,
+                      random_properties=body.get("randomProperties",False))
         book.inventory = body.get("owned",[])
-        meta = dict(inventoryCount=len(book.inventory),inventorySkipped=body.get("skipped",0),source=source,locations=body.get("locations",[]),house=house,
+        meta = dict(randomProperties=body.get("randomProperties",False),inventoryCount=len(book.inventory),inventorySkipped=body.get("skipped",0),source=source,locations=body.get("locations",[]),house=house,
                     region=snap.get("region"),ruleset=snap.get("ruleset"),marketUpdated=snap.get("updated"),
                     commodityUpdated=snap.get("commodityUpdated"),enhanced=enhanced,expiresAt=expires,
                     totalListings=len(snap["auctions"]),revision=revision)

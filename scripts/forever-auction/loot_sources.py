@@ -4,6 +4,7 @@ from functools import lru_cache
 import json
 
 from loot_catalog import VERIFIED
+from suffix_drops import OUTPUT as SUFFIXES
 from player_gear import SLOTS
 from variants import CATALOG_SHA256, Variant
 
@@ -16,8 +17,16 @@ def locations():
     return data["sources"]
 
 
+@lru_cache(maxsize=1)
+def conditional_drops():
+    data=json.loads(SUFFIXES.read_bytes())
+    if data["catalog"]!=CATALOG_SHA256 or data["edition"]!="forever":
+        raise ValueError("Incompatible random property catalog")
+    return data["sources"]
+
+
 def choices():
-    return [dict(id=k,kind=v["kind"],name=v["name"],count=len(v["drops"]))
+    return [dict(id=k,kind=v["kind"],name=v["name"],count=len(v["drops"]),randomCount=len(conditional_drops().get(k,[])))
             for k,v in locations().items()]
 
 
@@ -32,7 +41,7 @@ def selection(body):
     return mode,sorted(ids)
 
 
-def add_drops(book,ids,faction=None):
+def add_drops(book,ids,faction=None,*,random_properties=False):
     routes = defaultdict(list)
     for slug in ids:
         source = locations()[slug]
@@ -43,6 +52,12 @@ def add_drops(book,ids,faction=None):
                     continue
             routes[Variant(row["id"])].append(dict(location=slug,kind=source["kind"],zone=source["name"],
                 zoneId=source["zoneId"],boss=row["boss"],npcId=row["npcId"],evidence=row.get("evidence",source["source"])))
+        if random_properties:
+            for row in conditional_drops().get(slug,[]):
+                for suffix in row["suffixes"]:
+                    routes[Variant(row["id"],suffix)].append(dict(location=slug,kind=source["kind"],zone=source["name"],
+                        zoneId=source["zoneId"],boss=row["boss"],npcId=row["npcId"],evidence=source["source"],
+                        randomSuffix=suffix))
     book.drops = dict(routes)
     book.quote.cache_clear()
     book.counts["dropVariants"] = len(routes)
