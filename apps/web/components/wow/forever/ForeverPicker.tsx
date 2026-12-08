@@ -1,5 +1,5 @@
 "use client";
-import {effectScope} from "@/lib/wow/gear/foreverEffects";
+import {effectScope,regenScope} from "@/lib/wow/gear/foreverEffects";
 import {foreverProgressId} from "@/lib/wow/gear/foreverProgress";
 import {farmTimes,frequency,type FrequencyBook} from "@/lib/wow/gear/dropFrequency";
 import {comparisonCopy} from "@/lib/wow/gear/comparisonCopy";
@@ -113,7 +113,7 @@ function snapshot(job:Saved,ru:boolean):Snapshot|undefined {
     baseline:job.baselineDps,dps:best.dps,cost:best.copper,asOf:job.marketUpdated??new Date(job.created*1000).toISOString(),
     changes:best.changes.map(c=>{
       const scope=effectScope(job.engineRevision,c);
-      return {name:[c.name,c.enchantName,scope&&foreverPickerCopy[lang].effects[scope]].filter(Boolean).join(" · ")||"—",slot:c.slot,
+      return {name:[c.name,c.enchantName,scope&&foreverPickerCopy[lang].effects[scope],regenScope(job.engineRevision,c)&&foreverPickerCopy[lang].regen].filter(Boolean).join(" · ")||"—",slot:c.slot,
       variant:JSON.stringify(c.item),source:c.sources?.map(r=>instanceName(r.zone,lang)+" · "+dropBossName(r,lang)+(c.item?.randomSuffix?" · "+foreverPickerCopy[lang].randomProperty:"")).join(" / ")||
         (c.acquisition==="owned"?comparisonCopy[lang].owned:c.acquisition==="market"?best.purchases.filter(p=>p.name===c.name).map(p=>"#"+p.id).join(", "):"—")};})};
 }
@@ -141,6 +141,8 @@ function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:b
         <AtlasButton variant="ghost" disabled={busy||active(job)} onClick={()=>open(x.id)}>{x.label}</AtlasButton>
         {x.bestDps?.changes.some(c=>effectScope(x.engineRevision,c))&&
           <small className={styles.note} data-saved-effects>{foreverPickerCopy[ru?"ru":"en"].effects.saved}</small>}
+        {x.bestDps?.changes.some(c=>regenScope(x.engineRevision,c))&&
+          <small className={styles.note} data-saved-regen>{foreverPickerCopy[ru?"ru":"en"].regen}</small>}
       </div>
       {x.bankImport&&<span>{foreverPickerCopy[ru?"ru":"en"].bankResult}</span>}
       {x.manualBags&&<span>{foreverPickerCopy[ru?"ru":"en"].manualSaved}</span>}
@@ -182,11 +184,13 @@ function Recommendation({ engineRevision, row, freeLead, value, lang, finished, 
       {row.changes.length ? <ul>{row.changes.map(c=>{
         const progressId=foreverProgressId(c.item);
         const scope=effectScope(engineRevision,c);
+        const regen=regenScope(engineRevision,c);
         return <li key={c.slot}>{slotLabel(c.slot)} · <span className={styles.swap}>
           <SwapItem item={c.oldItem} name={c.oldName} record={c.oldItem?.id?records?.[c.oldItem.id]:null} lang={lang}/> →
           <SwapItem item={c.item} name={c.name} record={c.item?.id?records?.[c.item.id]:null} lang={lang}/>
         </span>{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}
         {scope&&<div data-item-effects={scope} className={styles.note}>{copy.effects[scope]}</div>}
+        {regen&&<div data-item-regen={regen} className={styles.note}>{copy.regen}</div>}
         {c.item?.randomSuffix&&c.acquisition==="loot"&&<div data-conditional-roll={c.item.randomSuffix}>
           {copy.randomChance}
         </div>}

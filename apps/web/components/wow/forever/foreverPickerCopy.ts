@@ -1,5 +1,6 @@
 export const foreverPickerCopy = {
   en: {
+    regen:"DPS excludes health regeneration.",
     effects: {
       old:"The DPS calculation may miss an effect on your equipped item.",
       next:"The DPS calculation may miss an effect on the new item.",
@@ -68,6 +69,7 @@ export const foreverPickerCopy = {
     buyouts: "Buyout listings",
   },
   ru: {
+    regen:"Расчёт DPS не учитывает восстановление здоровья.",
     effects: {
       old:"В расчёте DPS мог не учитываться эффект надетой вещи.",
       next:"В расчёте DPS мог не учитываться эффект новой вещи.",

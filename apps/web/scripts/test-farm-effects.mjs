@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {effectScope} from "../lib/wow/gear/foreverEffects.ts";
+import {effectScope,regenScope} from "../lib/wow/gear/foreverEffects.ts";
 import {foreverPickerCopy} from "../components/wow/forever/foreverPickerCopy.ts";
 
 const raw=readFileSync(new URL("../data/wow/forever/picker-effects.json",import.meta.url));
@@ -26,3 +26,25 @@ for(const lang of ["en","ru"]){
   for(const key of ["next","old","both"])assert(copy[key].includes("DPS"));
 }
 console.log("PASS 496 effects, old/new/both, empty slots, build isolation and localized copy");
+
+const regen=readFileSync(new URL("../data/wow/forever/picker-regen.json",import.meta.url));
+assert.equal(createHash("sha256").update(regen).digest("hex"),"3fbe6a85b60bddef58907874c4c6e245a01332537cba67961929d04e7e4ad699");
+const {hp5,catalog,engine:build}=JSON.parse(regen);
+assert.equal(build,engine);
+assert.equal(catalog,JSON.parse(raw).catalog);
+assert.equal(Object.keys(hp5).length,70);
+for(const id of Object.keys(hp5).map(Number)){
+  assert(Number.isInteger(hp5[id])&&hp5[id]>0);
+  assert.equal(regenScope(engine,swap(13960,id)),"next");
+  assert.equal(regenScope(engine,swap(id,13960)),"old");
+  assert.equal(regenScope(engine,swap(id,6461)),"both");
+  assert.equal(regenScope(engine,{item:{id,randomSuffix:1}}),"next");
+  assert.equal(regenScope("another engine",swap(id,id)),undefined);
+  assert.equal(regenScope(engine,swap(String(id),true)),undefined);
+}
+for(const change of [{},{oldItem:{}},swap(13960,3078),{item:{id:13960,hp5:10}}]){
+  assert.equal(regenScope(engine,change),undefined);
+}
+assert.match(foreverPickerCopy.ru.regen,/восстановление здоровья/);
+assert.match(foreverPickerCopy.en.regen,/health regeneration/);
+console.log("PASS 70 health regeneration caveats");
