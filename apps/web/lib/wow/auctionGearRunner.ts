@@ -1,3 +1,4 @@
+import {snapshotLoadout} from "./snapshotLoadout";
 import "server-only";
 import { finalizeMarket } from "./auctionGearMarketFinal";
 import { createAuctionGearDiagnostics, logAuctionGearDiagnostics } from "./auctionGearDiagnostics";
@@ -118,7 +119,7 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
   const currentBySlot = new Map<string, AuctionEquippedItem>();
   const loadout = equipped.map(item => {
     const entity = baselineEntities.find(e => e.externalId === item.item!.id);
-    if (!entity) throw new Error("equipment_constraints_unverified");
+    const constraints = entity ? catalogLoadoutItem(entity, item.slot!.type!) : snapshotLoadout(item);
     // Snapshot stats and levels describe the actual equipped variant. Catalog
     // defaults supply presentation only and never substitute their stats.
     const stats = Object.fromEntries((item.stats ?? []).flatMap(stat => {
@@ -129,9 +130,9 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
     const weapon = item.weapon ? { minDamage: Number(item.weapon.damage?.min_value), maxDamage: Number(item.weapon.damage?.max_value),
       dps: Number(item.weapon.dps?.value), speedSeconds: Number(item.weapon.attack_speed?.value) / 1000 } : undefined;
     currentBySlot.set(item.slot!.type!, {
-      itemId: item.item!.id!, name: localizedEquipped.get(item.slot!.type!)?.name || item.name || entity.name, slotType: item.slot!.type!,
-      iconUrl: entity.iconUrl, quality: qualityIds[item.quality?.type ?? ""] ?? entity.quality,
-      itemClassId: [13, 15, 17, 21, 22, 26].includes(catalogLoadoutItem(entity, item.slot!.type!).inventoryType) ? 2 : undefined,
+      itemId: item.item!.id!, name: localizedEquipped.get(item.slot!.type!)?.name || item.name || entity?.name || String(item.item!.id), slotType: item.slot!.type!,
+      iconUrl: entity?.iconUrl, quality: qualityIds[item.quality?.type ?? ""] ?? entity?.quality,
+      itemClassId: [13, 15, 17, 21, 22, 26].includes(constraints.inventoryType) ? 2 : undefined,
       ...(Number.isInteger(item.level?.value) ? { itemLevel: Number(item.level!.value) } : {}),
       ...(Number.isInteger(item.requirements?.level?.value) ? { requiredLevel: Number(item.requirements!.level!.value) } : {}),
       ...(Object.keys(stats).length ? { stats } : {}),
@@ -139,7 +140,7 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
       effectsVerified: true,
       ...(validAuctionWeapon(weapon) ? { weapon } : {}),
     });
-    return catalogLoadoutItem(entity, item.slot!.type!);
+    return constraints;
   });
   const season = currentGearSeason();
   const discovery = createAuctionGearDiscovery(market, input.budgetCopper);

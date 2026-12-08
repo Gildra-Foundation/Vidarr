@@ -2,6 +2,7 @@ import { roleComparison } from "./role";
 import { expandRaidTokens } from "./tokens";
 import { readRaidWeek } from "./weekly";
 import "server-only";
+import {snapshotLoadout} from "../snapshotLoadout";
 import { createHash } from "node:crypto";
 import { talentSpecThemes } from "@/lib/talentSpecThemes";
 import { journalInstanceIcon } from "@/lib/games/wow/assets";
@@ -65,9 +66,9 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   signal.throwIfAborted();
   const loadout = equipment.map(e => {
     const entity = entities.find(i => i.externalId === e.itemId);
-    if (!entity) throw new Error("equipment_constraints_unverified");
-    e.presentation = equippedFarmItemPresentation(raw.find(item => item.item?.id === e.itemId && item.slot?.type === e.slotType), entity);
-    return catalogLoadoutItem(entity, e.slotType);
+    const instance = raw.find(item => item.item?.id === e.itemId && item.slot?.type === e.slotType);
+    e.presentation = equippedFarmItemPresentation(instance, entity);
+    return entity ? catalogLoadoutItem(entity, e.slotType) : snapshotLoadout(instance);
   });
   // Missing slots are search coordinates only. The baseline and compatibility
   // checks above retain the actual equipped items, including an empty off hand.
