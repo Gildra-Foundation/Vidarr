@@ -17,6 +17,8 @@ import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { GearSourceRequest } from "./CharacterEquipment";
 import { requestedFarmRules } from "@/lib/wow/gearFarm/rules";
 import {FarmResources,expense} from "./FarmResources";
+import {FarmLibrary} from "./FarmLibrary";
+import type {SavedFarm} from "@/lib/wow/gearFarm/library";
 import { FarmFilters } from "./FarmFilters";
 import { FarmObjective, FarmOptions, FarmRoute } from "./FarmPlan";
 import { UpgradeOverview } from "./UpgradeOverview";
@@ -164,12 +166,15 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       }).catch(()=>{});
     return ()=>controller.abort();
   },[farmScope,preferencesHydrated,selected.length]);
+  const [opened,setOpened] = useState<SavedFarm>();
   const intent = useRef("");
   const changeSettings = (next: GearFarmSettings) => {
+    setOpened(undefined);
     intent.current = "";
     writeFarmPreferences(preferenceKey, {...next,depth:undefined});
   };
   const search = (next: GearFarmSettings) => {
+    setOpened(undefined);
     const updated = parseFarmScope({...next,characterSlug,profileKey:snapshotKey,locale:ru?"ru":"en"});
     intent.current = farmScopeKey(updated);
     writeFarmPreferences(preferenceKey,next);
@@ -181,14 +186,14 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     if (!preferencesHydrated || !scope) return;
     const client = new GearFarmClient(farmScope, next => setState({ ...next, scope }));
     active.current = client;
-    void client.recover().then(() => {
+    void client.recover(opened && farmScopeKey(opened.scope)===scope ? opened.id : undefined).then(() => {
       if (active.current === client && intent.current === scope) {
         intent.current = "";
         void client.start();
       }
     });
     return () => { client.detach(); if (active.current === client) active.current = null; };
-  }, [farmScope, scope, preferencesHydrated]);
+  }, [farmScope, scope, preferencesHydrated, opened]);
   const running = Boolean(scope) && Boolean(!current || current.initializing || current.starting || current.cancelling || farmJobActive(current.job) && !current.error);
   const canCancel = Boolean(current?.starting || current?.cancelling || current?.pendingRequest || farmJobActive(current?.job));
   const [picked, pick] = useState<{job:string; key:"cheap"|"fast"|"dps"}>();
@@ -232,6 +237,14 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     </div>
     <FarmOptions roleStats={roleStats} settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
     <FarmResources settings={settings} change={changeSettings} ru={ru} disabled={canCancel}/>
+    <FarmLibrary key={preferenceKey+farmScope.locale} scope={farmScope} disabled={running || canCancel} ru={ru}
+      jobId={completed && !invalidBudget ? current?.job?.id : undefined} choice={choice} open={row=>{
+        intent.current="";
+        setInvalidBudget(false);
+        pick(row.choice ? {job:row.jobId,key:row.choice} : undefined);
+        setOpened({...row});
+        writeFarmPreferences(preferenceKey,{...row.scope,selectedSlots:row.scope.selectedSlots ?? [...auctionGearSlots]});
+      }}/>
     <FarmFilters settings={settings} ru={ru} change={changeSettings} disabled={canCancel}/>
     {noSources && <span className={tools.status}>{ru?"Выбери локацию":"Select a location"}</span>}
     {settings.vault && <span className={tools.status}>{ru?"Один возможный предмет. Содержимое личного хранилища неизвестно.":"One possible reward. Your personal Vault contents are unknown."}</span>}

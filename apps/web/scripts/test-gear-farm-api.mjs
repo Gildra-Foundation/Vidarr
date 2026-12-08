@@ -14,6 +14,11 @@ const hooks=registerHooks({resolve(specifier,context,next){
  if(specifier==='next/server')return next('next/server.js',context);
  return next(specifier,context);
 }});
+import {mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+const dir=mkdtempSync(tmpdir()+"/farm-api-");
+process.env.GILDRA_AUCTION_STATE_DIR=dir;
+process.env.AUTH_SECRET=randomUUID();
 const originalFetch=globalThis.fetch;
 globalThis.fetch=async()=>{throw Error('Unexpected network in synthetic API test')};
 try {
@@ -76,10 +81,20 @@ try {
  state.session={battleNetAccessToken:'synthetic-owner-c'};
  const previousScope={...scope,profileKey:'previous-profile'};
  const previous=await send('POST',{...previousScope,clientRequestId:nonce()});assert.equal(previous.status,202);
- state.resolve({synthetic:'completed'});await new Promise(r=>setTimeout(r,1));
+ state.resolve({synthetic:'completed',activities:[],coverage:{}});await new Promise(r=>setTimeout(r,1));
+ const pin=await send('POST',{...previousScope,saveJobId:previous.payload.id,label:'test',result:{forged:true}});
+ assert.equal(pin.status,201);
+ const savedId=pin.payload.saved[0].id, url=farmRecoveryUrl(previousScope)+'&savedId='+savedId;
+ assert.equal((await send('GET',undefined,url)).payload.job.result.synthetic,'completed');
+ state.session={battleNetAccessToken:'synthetic-owner-b'};
+ assert.equal((await send('GET',undefined,url)).status,404);
+ assert.equal((await send('DELETE',undefined,url)).status,404);
+ state.session={battleNetAccessToken:'synthetic-owner-c'};
+ assert.equal((await send('DELETE',undefined,url)).status,200);
+ assert.equal((await send('GET',undefined,url)).status,404);
  const active=await send('POST',{...scope,clientRequestId:nonce()});assert.equal(active.status,202);
  const blocked=await send('POST',{...previousScope,clientRequestId:nonce()});
  assert.equal(blocked.status,409);assert.equal(blocked.payload.job,null,'A completed result in another scope is not the active conflicting request');
  await send('DELETE',undefined,farmRecoveryUrl(scope,{id:active.payload.id}));state.resolve({});
  console.log(JSON.stringify({status:'passed',checks:['same-origin/auth guards','validated request settings','no private owner/token exposure','idempotency/conflict adoption','scoped owner discovery/read/cancel','cancel-before-POST','expired nonce','settings passed to runner']}));
-} finally {hooks.deregister();globalThis.fetch=originalFetch;delete globalThis.__farmApiTest;}
+} finally {rmSync(dir,{recursive:true,force:true});hooks.deregister();globalThis.fetch=originalFetch;delete globalThis.__farmApiTest;}

@@ -130,7 +130,7 @@ export class GearFarmClient {
     // An expired/logged-out owner must never leave their old result visible.
     this.publish({ ...(recoverable ? { job: this.state.job } : {}), error: code, recoverable, pendingRequest: Boolean(this.handle()) });
   }
-  async recover() {
+  async recover(savedId?: string) {
     const handle = this.handle();
     if (handle?.cancellationRequested) { await this.cancel(); return; }
     const controller = this.operation();
@@ -153,7 +153,7 @@ export class GearFarmClient {
           missingRequest = true;
         }
       }
-      if (!job) job = (await restore(farmRecoveryUrl(this.scope))).job;
+      if (!job) job = (await restore(farmRecoveryUrl(this.scope) + (savedId ? "&savedId=" + encodeURIComponent(savedId) : ""))).job;
       if (!this.current(controller)) return;
       if (missingRequest && !farmJobActive(job as RecoverableGearFarmJob | null)) throw new FarmTransportError("plan_not_found");
       if (job === null) { this.publish(handle ? { error: "plan_not_found" } : {}); return; }
