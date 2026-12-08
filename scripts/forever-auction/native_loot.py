@@ -9,11 +9,12 @@ from auctions import equipment, with_gear, EquipLimits
 from calibrate import Scorer, SLOTS, paired, preset
 from inventory import FOREVERSIMS
 from market_stats import market_components
+from native_sets import isolated
 from player_gear import SLOTS as WIRE, Worn
 from variants import Variant
 
 NATIVE_SLOTS = list(SLOTS)[:17]
-CONDITIONAL = ("itemEffects","setName","setId","procRate","mobTypes","creatureFamilies",
+CONDITIONAL = ("itemEffects","procRate","mobTypes","creatureFamilies",
                "spellSchool","pseudoStats","areaTypes","weaponSkills","randomSuffixOptions")
 
 
@@ -26,7 +27,7 @@ def engine_id(engine, ident):
     return ident + 90_000_000 if engine == "paladin" else ident
 
 
-def passive_row(catalog, ident, engine):
+def passive_row(catalog, ident, engine, equipped=None):
     """Only convert complete, unmodified stat vectors from the pinned database."""
     if type(ident) is not int or ident <= 0 or catalog.resolve({"id":ident})[0] != Variant(ident):
         raise ValueError("Unresolved base variant")
@@ -36,6 +37,7 @@ def passive_row(catalog, ident, engine):
         raise ValueError("Weapon or ranged slot")
     if any(item.get(k) for k in CONDITIONAL):
         raise ValueError("Conditional effect or set")
+    isolated(catalog,ident,equipped)
     # Some effects are attached to a scaling row rather than the item itself.
     # Dropping them would turn a partial calculation into a purported replay.
     scaling = item["scalingOptions"]["0"]
@@ -50,7 +52,7 @@ def passive_row(catalog, ident, engine):
 
 
 @contextmanager
-def combat_data(bundle,engine,catalog,ids):
+def combat_data(bundle,engine,catalog,ids,loadouts=None):
     # The bundled Classic item list predates Forever. Replace candidate rows
     # completely so that no legacy stats, sets or proc text survive.
     if (bundle/"FOREVERSIMS-REVISION").read_text().strip()!=FOREVERSIMS:
@@ -64,7 +66,8 @@ def combat_data(bundle,engine,catalog,ids):
     if (keys - ids).intersection(row["id"] for row in document["items"]):
         raise ValueError("Native key collision")
     document["items"] = [row for row in document["items"] if row["id"] not in keys]
-    document["items"].extend(passive_row(catalog,ident,engine) for ident in sorted(ids))
+    document["items"].extend(passive_row(catalog,ident,engine,(loadouts or {}).get(ident))
+                             for ident in sorted(ids))
     with TemporaryDirectory() as working:
         folder = Path(working)
         for file in source.glob("*.json"):
@@ -118,6 +121,18 @@ def preset_can_acquire(profile, item, sources):
                for src in sources for d in locations()[src["location"]]["drops"])
 
 
+def validate_set_change(catalog, before, changes):
+    # The primary player and the native preset can have different companions.
+    # Check every changed slot against the full before and after states,
+    # including two simultaneous acquisitions or a lost set bonus.
+    after = before | changes
+    for slot,ident in changes.items():
+        if before.get(slot):
+            isolated(catalog,before[slot],before.values())
+        isolated(catalog,ident,after.values())
+    return after
+
+
 def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=False,verify=False,
             *,winner=None,budget=0,slots=None):
     if winner is not None:
@@ -145,10 +160,12 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             not all(i in player.catalog.items for i in original.values() if i) or
             not EquipLimits(player.catalog.items).valid(original|changed)):
         raise ValueError("Incompatible native control")
+    validate_set_change(player.catalog,dict(zip(NATIVE_SLOTS,(i.base for i in player.original),strict=True)),changed)
+    trial_gear = validate_set_change(player.catalog,original,changed)
     control = with_gear(engine,profile,original)
     translated = {slot:engine_id(engine,ident) for slot,ident in changed.items()}
     trial = with_gear(engine,profile,original|translated)
-    with combat_data(bundle,engine,player.catalog,ids) as data, Scorer(bundle,data) as scorer:
+    with combat_data(bundle,engine,player.catalog,ids,{i:trial_gear.values() for i in ids}) as data, Scorer(bundle,data) as scorer:
         before = scorer.score(engine,control)
         after = scorer.score(engine,trial)
         if verify:

@@ -39,3 +39,22 @@ class SetEvidence(unittest.TestCase):
             self.assertFalse(definitions(source.replace("2:",key+":"))["sets"])
         with self.assertRaises(ValueError):
             definitions(source+"\n"+source)
+
+    def test_simultaneous_and_lost_bonuses(self):
+        from native_loot import validate_set_change
+        before=dict(head=44,waist=0)
+        self.assertEqual(validate_set_change(self.catalog,before,dict(waist=42)),dict(head=44,waist=42))
+        for gear,change in ((before,dict(head=42,waist=43)),(dict(head=42,waist=43),dict(head=44)),
+                            (dict(head=42,waist=0),dict(waist=43))):
+            with self.assertRaises(ValueError):
+                validate_set_change(self.catalog,gear,change)
+
+    def test_conversion_requires_context_and_rejects_procs(self):
+        from native_loot import passive_row
+        self.catalog.items[42].update(type=1,name="Example",scalingOptions={"0":{"stats":{"0":8}}})
+        with self.assertRaises(ValueError):
+            passive_row(self.catalog,42,"spec")
+        self.assertEqual(passive_row(self.catalog,42,"spec",[42])["stats"],dict(strength=8))
+        self.catalog.items[42]["itemEffects"]=[987]
+        with self.assertRaises(ValueError):
+            passive_row(self.catalog,42,"spec",[42])
