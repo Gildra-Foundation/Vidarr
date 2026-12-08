@@ -664,7 +664,13 @@ def evaluate(root):
                     and r["exhaustive"] and r["gain"]==0 and r["changes"]==0 for r in rows))
     def retail_ui():
         report=read("retail-browser")
-        for key,n in [("farm",19),("auction",10)]:
+        stats=report["farmStats"]
+        if stats["expected"]!=80 or any(stats[k]!=0 for k in ("flaky","skipped","unexpected")):
+            return False
+        title="reimport and deletion replace all crest balances without resetting slot choices"
+        if {r["project"] for r in report["farm"] if r["title"]==title}!={f"{lang}-{width}" for lang,width in SCREENS}:
+            return False
+        for key,n in [("farm",20),("auction",10)]:
             rows=report[key]
             if len(rows)!=4*n or not all(r["status"]=="passed" for r in rows):
                 return False

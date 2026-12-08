@@ -527,3 +527,57 @@ test("weekly reset hides obsolete personal rewards without submitting a new sear
   await expect(page.getByRole("button",{name:start})).toBeEnabled();
   expect(state.posts).toHaveLength(1);
 });
+
+test("reimport and deletion replace all crest balances without resetting slot choices",async({page},info)=>{
+  const state=await mockFarm(page,result([good]));
+  const ru=info.project.metadata.locale==="ru";
+  let release!:()=>void;
+  const gate=new Promise<void>(resolve=>{release=resolve;});
+  let first=true;
+  await page.route("**/api/wow/gear-inventory?*",async route=>{
+    if(first){first=false;await gate;}
+    await route.continue();
+  });
+  await page.goto("/?lang="+info.project.metadata.locale);
+  const panel=page.locator("details").filter({has:page.locator('textarea[aria-label="SimC"]')}).last();
+  await panel.locator("summary").first().click();
+  const field=panel.locator("textarea");
+  const save=panel.getByRole("button",{name:ru?"Импортировать":"Import",exact:true});
+  const resources=page.locator("[data-farm-resources]");
+  await resources.locator("summary").click();
+  const counts=resources.locator("input");
+  await counts.nth(1).fill("80");
+  const raw=`# SimC Addon 12.1.0
+# WoW 12.1.7.71319, TOC 120107
+mage="Alpha"
+level=90
+region=eu
+server=test_realm
+head=,id=15
+`;
+  await field.fill(raw+"# upgrade_currencies=c:3445:40/c:3446:60\n# catalyst_currencies=3465:2");
+  await save.click();
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  release();
+  await expect(field).toHaveValue("");
+  await expect(counts.nth(1)).toHaveValue("");
+  await expect(counts.nth(2)).toHaveValue("40");
+  await expect(counts.last()).toHaveValue("2");
+  await field.fill(raw+"# upgrade_currencies=c:3443:20/c:3443:70");
+  await save.click();
+  await expect(panel.getByRole("status")).toContainText(/Не удалось|Could not/);
+  await expect(counts.nth(2)).toHaveValue("40");
+  await field.fill(raw+"# upgrade_currencies=c:3443:20\n# catalyst_currencies=3465:0");
+  await save.click();
+  await expect(counts.first()).toHaveValue("20");
+  for(let i=1;i<5;i++)await expect(counts.nth(i)).toHaveValue("");
+  await page.reload();
+  await expect(resources.locator("summary")).toContainText(/20/);
+  await panel.locator("summary").first().click();
+  await panel.getByRole("button",{name:ru?"Удалить импорт":"Remove import"}).click();
+  await expect(resources.locator("summary")).not.toContainText(/20/);
+  await page.getByRole("button",{name:start}).click();
+  await expect.poll(()=>state.posts.length).toBe(1);
+  for(const key of ["importId","veteran","champion","hero","myth","charges"])expect(state.posts[0]).not.toHaveProperty(key);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
