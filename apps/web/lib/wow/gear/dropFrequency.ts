@@ -33,3 +33,19 @@ export function farmTimes(book:FrequencyBook,targets:Target[],minutes:Record<str
   estimates.sort((a,b)=>(a.mean??Infinity)-(b.mean??Infinity));
   return {attempts,estimates};
 }
+
+// Only send the measurements used by this result to a browser.
+export function selectedRates(book:FrequencyBook,targets:Target[]){
+  const result:FrequencyBook={};
+  for(const {item,sources} of targets){
+    if(!item?.id)continue;
+    for(const src of sources??[]){
+      if(!frequency(book,src,item))continue;
+      const place=book[src.location];
+      const key=src.npcId+"/"+item.id;
+      const zone=result[src.location]??={source:place.source,samples:{}};
+      zone.samples[key]=place.samples[key];
+    }
+  }
+  return result;
+}

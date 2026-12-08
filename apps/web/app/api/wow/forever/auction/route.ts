@@ -1,3 +1,4 @@
+import {foreverDropRates} from "@/lib/data/wow/foreverDropRates";
 import { pickerRecord } from "@/lib/forever/database/picker";
 import { foreverAuctionUrl } from "@/lib/env";
 import { auth } from "@/auth";
@@ -54,6 +55,7 @@ async function handle(request: NextRequest) {
     const data = await response.json();
     if (response.ok && path==="/options") data.signedIn=!!account;
     if (response.ok && id && request.method==="GET" && data.state==="done") {
+      data.observedRates=foreverDropRates(data.bestDps?.changes??[],data.bestValue?.changes??[]);
       const ids = new Set<number>();
       for (const winner of [data.bestDps,data.bestValue]) {
         for (const change of winner?.changes??[]) {

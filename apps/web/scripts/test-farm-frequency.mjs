@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {farmTimes,frequency} from "../lib/wow/gear/dropFrequency.ts";
+import {farmTimes,frequency,selectedRates} from "../lib/wow/gear/dropFrequency.ts";
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)));
 const book=read("../data/wow/forever/observed-rates.json");
 const loot=read("../../../scripts/forever-auction/verified-loot.json");
@@ -19,6 +19,8 @@ for(const [location,zone] of Object.entries(book)){
 }
 const a={slot:"Neck",item:{id:18397},sources:[{location:"dire-maul",npcId:11487}]};
 const b={slot:"Finger1",item:{id:18314},sources:[{location:"dire-maul",npcId:11492}]};
+assert.deepEqual(selectedRates(book,[a,a]),{"dire-maul":{source:"dire-maul",samples:{"11487/18397":[19.9,836,8]}}});
+assert.deepEqual(selectedRates(book,[{...a,item:{id:18397,randomSuffix:5}}]),{});
 const table=(x,y)=>farmTimes(book,[a,b],{"dire-maul/11487":x,"dire-maul/11492":y},[]).estimates;
 assert.deepEqual(table("","0").map(x=>x.mean),[null,null]);
 assert.equal(table("10","20")[0].slot,"Neck");
