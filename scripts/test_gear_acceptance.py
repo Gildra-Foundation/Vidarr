@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import role_parity, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -23,6 +23,23 @@ class Acceptance(unittest.TestCase):
             changed=deepcopy(report)
             changed["variants"][i]["echo"]="invalid"
             self.assertFalse(role_parity(changed))
+
+    def test_role_swaps_require_the_actual_baseline_and_both_attacks(self):
+        report=json.loads((Path(__file__).parent/"fixtures/retail-role-audit.json").read_bytes())
+        swaps=[]
+        for spec in (66,73,104,250,268,581):
+            trials=[dict(before=r["tank"],after=r["tank"].copy(),engine=r["engine"]) for r in report["rows"]
+                    if r["direct"]["control"]==str(spec)]
+            row=dict(slotType="FEET",currentItemId=1,itemId=2,tank=trials)
+            swaps.append(dict(spec=spec,checked=dict(executions=4),measured=[row]))
+        self.assertTrue(role_swaps(report,swaps))
+        for section,key,value in [("before","dtps",1),("before","samples",99),("after","dtpsStandardError",-0.1),
+                                  ("after","deaths",750),("after","healing",float("inf")),("after","samples",99)]:
+            changed=deepcopy(swaps)
+            changed[0]["measured"][0]["tank"][0][section][key]=value
+            self.assertFalse(role_swaps(report,changed))
+        swaps[0]["measured"][0]["tank"].pop()
+        self.assertFalse(role_swaps(report,swaps))
 
     def test_replay_requires_exact_modifiers_and_paired_error(self):
         item=dict(id=4,randomSuffix=12)

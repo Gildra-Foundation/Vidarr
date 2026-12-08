@@ -51,6 +51,31 @@ def role_parity(report):
     return newer=={281029,281215,281236}
 
 
+def role_swaps(report, swaps):
+    controls={int(r["direct"]["control"]) for r in report["rows"] if r["direct"]["control"].isdigit()}
+    base={(int(r["direct"]["control"]),r["tank"]["profile"]):r["tank"] for r in report["rows"]
+          if r["direct"]["control"].isdigit()}
+    if not (len(swaps)==len(controls)==6 and {m["spec"] for m in swaps}==controls):
+        return False
+    for model in swaps:
+        rows=model["measured"]
+        if not rows or len({r["slotType"] for r in rows})!=len(rows) or model["checked"]["executions"]!=2*(len(rows)+1):
+            return False
+        for row in rows:
+            if not (row["slotType"] in {"NECK","FEET","WRIST"} and row["currentItemId"]>0
+                    and row["itemId"]>0 and row["currentItemId"]!=row["itemId"]
+                    and len(row["tank"])==2 and {t["before"]["profile"] for t in row["tank"]}=={"melee","magic"}):
+                return False
+            for t in row["tank"]:
+                a,b=t["before"],t["after"]
+                if not (t["engine"]==ROLE_ENGINE and a==base[model["spec"],a["profile"]]
+                        and b["profile"]==a["profile"] and b["samples"]==749
+                        and type(b["deaths"])==int and 0<=b["deaths"]<=749 and
+                        all(math.isfinite(b[k]) and b[k]>=0 for k in ("dtps","dtpsStandardError","healing","absorption"))):
+                    return False
+    return True
+
+
 def confirmed(winner,base,budget):
     cost=winner["copper"]
     purchases=winner["purchases"]
@@ -395,7 +420,8 @@ def evaluate(root):
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidDrops",raids),("nativePresets",native),
             ("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("publishedRates",rates),("devSmoke",smoke),("foreverPositiveUI",media),
-            ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),("queue",load),
+            ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
+            ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
             ("rankBoundaries",ranks),("importedControl",inventory)]:
         verify(name,fn)
