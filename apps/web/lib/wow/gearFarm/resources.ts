@@ -16,15 +16,24 @@ export function resourceCost(items:FarmTarget[],settings:GearFarmSettings) {
   return used;
 }
 
-// Charge the full base cost. Armory doesn't expose the character's
-// high-water marks or account discounts. Never assume a free rank.
-export function upgradeSteps(data:FarmSeason,bonusId:number,settings:Resources) {
+// Enum.ItemRedundancySlot, not inventory indices. The game already
+// computes a shared high watermark for each pair of rings or trinkets.
+const redundancy:Record<string,number>={HEAD:0,NECK:1,SHOULDER:2,CHEST:3,WAIST:4,LEGS:5,FEET:6,WRIST:7,HANDS:8,
+  FINGER_1:9,FINGER_2:9,TRINKET_1:10,TRINKET_2:10,BACK:11};
+type Marks=import("../gear/simcImport").InventoryExport["marks"];
+export function highWatermark(marks:Marks|undefined,slot:string,inventoryType:number) {
+  // Do not assume partial two-hand or account-wide discounts.
+  const key=redundancy[slot]??({17:12,21:13,14:16,23:16} as Record<number,number>)[inventoryType];
+  const mark=marks?.[key]?.character;
+  return mark&&Number.isInteger(mark)&&mark>0?mark:0;
+}
+export function upgradeSteps(data:FarmSeason,bonusId:number,settings:Resources,watermark=0) {
   const origin=data.bonuses[bonusId]?.upgrade;
   if (!origin || origin.seasonId!==37) return [];
   const crest=currencies[origin.group-615];
-  if(!crest || !settings[crest])return [];
+  if(!crest || (!settings[crest]&&!watermark))return [];
   const steps=[];
-  let cost=0;
+  let cost=0,baseCost=0;
   for(let n=origin.level+1;n<=6;n++){
     const rank=data.tracks[origin.group]?.find(r=>r.level===n && r.group===origin.group && r.seasonId===37);
     const bonus=rank && data.bonuses[rank.bonusId];
@@ -32,9 +41,10 @@ export function upgradeSteps(data:FarmSeason,bonusId:number,settings:Resources) 
         !Number.isSafeInteger(rank.currency.amount) || rank.currency.amount<=0 ||
         bonus?.itemLevel?.squishEra!==2 || bonus.itemLevel.amount!==rank.itemLevel ||
         bonus.upgrade?.group!==origin.group || bonus.upgrade.level!==n || bonus.upgrade.seasonId!==37) break;
-    cost+=rank.currency.amount;
-    if(cost>settings[crest]!)break;
-    steps.push({bonusId:rank.bonusId,level:rank.itemLevel,upgrade:{crest,cost,from:origin.itemLevel,rank:n}});
+    baseCost+=rank.currency.amount;
+    if(rank.itemLevel>watermark)cost+=rank.currency.amount;
+    if(cost>(settings[crest]??0))break;
+    steps.push({bonusId:rank.bonusId,level:rank.itemLevel,upgrade:{crest,cost,...(cost<baseCost?{baseCost,watermark}:{}),from:origin.itemLevel,rank:n}});
   }
   return steps;
 }

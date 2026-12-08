@@ -165,7 +165,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     });
     activities.push(activity);
   }
-  const context={ locale:input.locale, settings, activities, lootByActivity, equipment, loadout, character, armory, token, signal, onProgress: progress };
+  const context={ marks:inventory?.marks,locale:input.locale, settings, activities, lootByActivity, equipment, loadout, character, armory, token, signal, onProgress: progress };
   const rewards = await resolveFarmRewards(context);
   const owned=inventory?await resolveInventory(inventory,context):undefined;
   if(owned) {

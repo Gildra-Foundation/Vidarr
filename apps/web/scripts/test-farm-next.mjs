@@ -52,3 +52,15 @@ assert.deepEqual(dungeonPriority([a,b],[5]).map(x=>x.activity.id),["two"]);
 assert.deepEqual(otherSources([a,b,{...b,name:"locked",access:"gear_locked"}],"one",t),["Second · A"]);
 assert.equal(actionList({activities:[a],plan:{route:["one"],items:[{activityId:"one",target:t}]}},[5],false,String,()=>""),"");
 console.log("PASS distinct useful drops, alternate sources and tracked actions");
+import {highWatermark} from "../lib/wow/gearFarm/resources.ts";
+const marks={0:{character:301,account:350},9:{character:302,account:340},10:{character:303,account:310}};
+for (const slot of ["FINGER_1","FINGER_2"]) {
+  const mark=highWatermark(marks,slot,11);
+  assert.deepEqual(upgradeSteps(data,1,{hero:20},mark).map(x=>x.upgrade.cost),[0,20]);
+  assert.deepEqual(upgradeSteps(data,1,{},mark).map(x=>x.upgrade.cost),[0]);
+}
+for (const slot of ["TRINKET_1","TRINKET_2"])
+  assert.deepEqual(upgradeSteps(data,1,{},highWatermark(marks,slot,12)).map(x=>x.upgrade.cost),[0,0]);
+assert.deepEqual(upgradeSteps(data,1,{},highWatermark(marks,"HEAD",1)),[]);
+assert.equal(highWatermark(marks,"MAIN_HAND",13),0);
+console.log("PASS exported paired thresholds, paid ranks above threshold and no account discount inference");

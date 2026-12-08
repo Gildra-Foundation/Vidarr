@@ -1,4 +1,4 @@
-import { catalystOutputs, upgradeSteps } from "./resources";
+import { catalystOutputs, upgradeSteps,highWatermark } from "./resources";
 import { fairFarmOrder } from "./fair";
 import "server-only";
 import { getFarmSeason } from "./season";
@@ -309,6 +309,7 @@ export function withVariant(entity: CatalogGearEntity, offer: AuctionOffer, meta
 }
 
 export async function resolveFarmRewards(input: {
+  marks?:import("../gear/simcImport").InventoryExport["marks"];
   locale?:string; settings?: import("./types").GearFarmSettings; activities: FarmActivity[]; lootByActivity: Map<string, FarmLoot[]>; equipment: EquippedFarmItem[];
   loadout: GearLoadoutItem[]; character: BattleNetCharacter; armory: BattleNetSimulationSnapshot;
   token: string; signal: AbortSignal; onProgress?: (progress: FarmProgress) => void;
@@ -365,7 +366,7 @@ export async function resolveFarmRewards(input: {
           modifiers: [{ type: 9, value: character.level }] } });
       if (character.level===90 && input.settings) {
         const original=eligible[eligible.length-1];
-        for (const step of upgradeSteps(live,drop.bonusIds[0],input.settings)) {
+        for (const step of upgradeSteps(live,drop.bonusIds[0],input.settings,highWatermark(input.marks,target.slotType,inventoryType))) {
           const upgraded={...target,upgrade:step.upgrade};
           activity.targets.push(upgraded);
           eligible.push({...original,target:upgraded,expectedLevel:step.level,
