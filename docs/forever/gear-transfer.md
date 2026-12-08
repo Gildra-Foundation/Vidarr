@@ -244,3 +244,28 @@ python3 scripts/forever-auction/verify_bag_replay.py --database "$FOREVER_DATABA
 ```
 
 Браузер должен запросить подтверждение повторно после изменения ввода. Проверить отказ при другой версии, чужом имени, отсутствии согласия и подмене формата. Для двух свойств одного кольца и двух копий ожерелья при выборе только первого кольца проверить точное свойство победителя, нулевой чек, отсутствие маршрута фарма и совпадение с независимым расчётом. На двух пустых слотах проверить одну и две обычные копии и два свойства уникального предмета. Сверить допустимые комбинации и результаты прямого вызова WoWSims по 750 боёв. Эти проверки покрывают контролируемые входные данные. Для приёмки личного импорта нужны отдельные игровые экспорты и сверка банка в клиенте.
+
+## Сверка переименованных предметов и неполных таблиц Forever
+
+Для 12709 и 22403 сопоставить ID и имя в текущем симуляторе, карточку Azeroth Wiki, таблицу Playfulls, уровень, слот, подземелье и конкретного босса. Старые названия хранятся в `renamed-drops.json`. Изменение имени не разрешает автоматически сопоставлять другие предметы по сходству строк. Наблюдения из карточки могут пересекаться с данными на странице подземелья. Для прогноза использовать один источник на пару босса и предмета.
+
+Пусть `ITEM_PAGES` содержит исходные страницы Azeroth Wiki, по одному файлу `ID.html`. Для 82 предметов без основной частоты ссылки и контрольные суммы записаны в `scripts/fixtures/forever-rate-review.json`. Для двух переименованных предметов они находятся в `scripts/forever-auction/renamed-drops.json`. В `BOSS_PAGES` нужны снимки Playfulls для всех 28 подземелий. Изменение источника требует сверки содержимого перед обновлением эталона.
+
+```sh
+python3 scripts/forever-auction/verify_renamed_drops.py --database "$FOREVER_DATABASE" --pages "$ITEM_PAGES" --bosses "$BOSS_PAGES"
+python3 scripts/forever-auction/dungeon_crosscheck.py --database "$FOREVER_DATABASE" --pages "$BOSS_PAGES"
+python3 scripts/forever-auction/review_missing_rates.py --database "$FOREVER_DATABASE" --pages "$ITEM_PAGES" --report "$GEAR_REPORT_DIR/forever-rate-review.json"
+cmp scripts/fixtures/forever-rate-review.json "$GEAR_REPORT_DIR/forever-rate-review.json"
+python3 scripts/forever-auction/verify_renamed_search.py --dev --out "$GEAR_REPORT_DIR"
+node apps/web/scripts/verify-gear-renamed-dev.mjs "$GEAR_REPORT_DIR"
+python3 scripts/forever-auction/verify_renamed_search.py --out "$GEAR_REPORT_DIR" --database "$FOREVER_DATABASE" --bundle "$FOREVER_REFERENCE_BUNDLE"
+python3 scripts/forever-auction/verify_renamed_search.py --out "$GEAR_REPORT_DIR" --database "$FOREVER_DATABASE" --bundle "$FOREVER_REFERENCE_BUNDLE" --ui
+```
+
+В четырёх поисках проверить исходную вещь и все допустимые альтернативы по 750 боёв без оптимизатора. Для одноручного предмета второй слот остаётся занятым. Нельзя повторно использовать эту копию. Сверить также имена, источники, иконки, подсказки, отсутствие прокрутки по горизонтали и русскую локализацию босса. Просмотр отдельной карточки и отказ от неподтверждённой частоты учитываются независимо от готовности прогноза.
+
+Проверка иконок запускается из `apps/web`. Каталог отчётов передавать абсолютным путём. Для каждого уникального адреса проверяются публичный ответ DEV без перенаправления, тип содержимого, декодирование, размер изображения и SHA-256 исходного файла.
+
+```sh
+node --experimental-transform-types --no-warnings --import ./tests/auction/resolve.mjs scripts/verify-gear-art-dev.mjs "$GEAR_REPORT_DIR"
+```
