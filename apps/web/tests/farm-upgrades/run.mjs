@@ -15,10 +15,12 @@ if (!Number.isSafeInteger(port) || port < 1024 || port > 65535) throw Error("Inv
 mkdirSync(path.join(harness, "app"), { recursive: true });
 // The actual API and encrypted archive run on loopback. Only authentication
 // uses an isolated fixture ID. No real account, token or state root is used.
-mkdirSync(path.join(harness,"app/api/wow/gear-progress"),{recursive:true});
-writeFileSync(path.join(harness,"app/api/wow/gear-progress/route.ts"),
-  readFileSync(path.join(web,"app/api/wow/gear-progress/route.ts"),"utf8").replace('import {auth} from "@/auth";',
-    'import {headers} from "next/headers"; async function auth(){const id=(await headers()).get("x-fixture-user");return id?{farmAccount:id,battleNetAccessToken:"fixture"}:null;}'));
+for(const route of ["gear-progress","gear-inventory"]){
+  mkdirSync(path.join(harness,"app/api/wow",route),{recursive:true});
+  writeFileSync(path.join(harness,"app/api/wow",route,"route.ts"),
+    readFileSync(path.join(web,"app/api/wow",route,"route.ts"),"utf8").replace('import {auth} from "@/auth";',
+      'import {headers} from "next/headers"; async function auth(){const id=(await headers()).get("x-fixture-user");return id?{farmAccount:id,battleNetAccessToken:"fixture"}:null;}'));
+}
 symlinkSync(path.join(project, "node_modules"), path.join(harness, "node_modules"));
 writeFileSync(path.join(harness, "package.json"), JSON.stringify({ private: true, name: "private-synthetic-farm-tests" }));
 writeFileSync(path.join(harness, "next.config.mjs"), `export default {reactStrictMode:true,devIndicators:false,outputFileTracingRoot:${JSON.stringify(project)},webpack(c){c.resolve.alias['@']=${JSON.stringify(web)};return c}};`);

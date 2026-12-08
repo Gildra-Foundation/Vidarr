@@ -469,3 +469,42 @@ test("saved loadouts show localized slot, sources and costs, and suppress incomp
   await expect(comparison).toContainText("Item 2");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
 });
+
+test.describe("Weekly reward import",()=>{
+  test.use({timezoneId:"Europe/Warsaw"});
+  test("the browser sends its timezone and the inventory route keeps the export private",async({page},info)=>{
+    await mockFarm(page,result([good]));
+    const ru=info.project.metadata.locale==="ru";
+    await page.route("**/api/wow/gear-inventory?*",route=>route.continue());
+    await page.goto(`/?lang=${info.project.metadata.locale}`);
+    const panel=page.locator("details").filter({has:page.locator('textarea[aria-label="SimC"]')}).last();
+    await panel.locator("summary").first().click();
+    const text=panel.locator("textarea");
+    await text.fill(`# Alpha - Fire - 2026-12-09 05:00 - EU/Test Realm
+# SimC Addon 12.1.0
+# WoW 12.1.7.71319, TOC 120107
+mage="Alpha"
+level=90
+region=eu
+server=test_realm
+head=,id=15
+### Gear from Bags
+# hands=,id=159337,bonus_id=12844
+### Weekly Reward Choices
+# neck=,id=99,bonus_id=70`);
+    const reply=page.waitForResponse(r=>r.url().includes("/api/wow/gear-inventory?"));
+    await panel.getByRole("button",{name:ru?"Импортировать":"Import",exact:true}).click();
+    const response=await reply;
+    expect(response.status()).toBe(200);
+    expect(response.request().headers()["x-export-timezone"]).toBe("Europe/Warsaw");
+    expect(response.headers()["cache-control"]).toContain("no-store");
+    const payload=await response.json();
+    expect(payload).toMatchObject({bags:1,vault:1,skipped:0});
+    expect(JSON.stringify(payload)).not.toMatch(/Alpha|Test Realm|159337|exportedAt/);
+    await expect(text).toHaveValue("");
+    await expect(panel.getByRole("status")).toContainText(ru?"Хранилище · 1":"Vault · 1");
+    await panel.getByRole("button",{name:ru?"Удалить импорт":"Remove import"}).click();
+    await expect(panel.getByRole("status")).toHaveCount(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  });
+});
