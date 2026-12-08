@@ -1,11 +1,11 @@
-import { upgradeSteps } from "./resources";
+import { catalystOutputs, upgradeSteps } from "./resources";
 import { fairFarmOrder } from "./fair";
 import "server-only";
 import { getFarmSeason } from "./season";
 import { matchesFarmSpec, seasonDrop } from "./drops";
 import rewardData from "@/data/wow/gear-farm-rewards.json";
 import { talentSpecThemes } from "@/lib/talentSpecThemes";
-import { currentGearSeason } from "../gearCandidateRepository";
+import { currentGearSeason, lookupGearEntities } from "../gearCandidateRepository";
 import type { BattleNetCharacter } from "../battleNetCharacters";
 import type { BattleNetSimulationSnapshot } from "../battleNetCharacterDetails";
 import type { AuctionOffer } from "../auctionMarket";
@@ -309,7 +309,7 @@ function withVariant(entity: CatalogGearEntity, offer: AuctionOffer, metadata: R
 }
 
 export async function resolveFarmRewards(input: {
-  settings?: import("./types").GearFarmSettings; activities: FarmActivity[]; lootByActivity: Map<string, FarmLoot[]>; equipment: EquippedFarmItem[];
+  locale?:string; settings?: import("./types").GearFarmSettings; activities: FarmActivity[]; lootByActivity: Map<string, FarmLoot[]>; equipment: EquippedFarmItem[];
   loadout: GearLoadoutItem[]; character: BattleNetCharacter; armory: BattleNetSimulationSnapshot;
   token: string; signal: AbortSignal; onProgress?: (progress: FarmProgress) => void;
 }): Promise<{ options: FarmSimulationOption[]; exactVariants: number; searchLimited: boolean }> {
@@ -374,6 +374,26 @@ export async function resolveFarmRewards(input: {
       }
     }
   }
+  if (input.settings?.charges && character.level===90) {
+    const outputs=catalystOutputs(live,character.playableClass.id);
+    const entities=await lookupGearEntities([...outputs.values()],input.locale==="ru"?"ru_RU":"en_US",signal);
+    for(const entry of [...eligible]) {
+      const {target,offer,activity}=entry;
+      const itemId=outputs.get(target.slotType);
+      const track=live.bonuses[offer.bonusIds[0]]?.upgrade;
+      if (!itemId || input.settings.excludedItems?.includes(itemId) || !track || track.seasonId!==37 ||
+          ![615,616,617,618].includes(track.group) || target.tokenId || live.items.get(target.itemId)?.itemSetId) continue;
+      const entity=entities.find(e=>e.externalId===itemId);
+      const output=live.items.get(itemId);
+      if(!entity || !output?.bonusLists || !matchesFarmSpec(theme.specId,output) ||
+        output.bonusLists.some(id=>![13690,13691,13692,13693,13694,13697,13698].includes(id))) {searchLimited=true;continue;}
+      const converted={...target,itemId,entityId:entity.id,name:entity.name,iconUrl:entity.iconUrl,
+        catalyst:{itemId:target.itemId,name:target.name}};
+      activity.targets.push(converted);
+      eligible.push({...entry,target:converted,loot:{...entry.loot,entity},
+        offer:{...offer,itemId,bonusIds:[offer.bonusIds[0],...output.bonusLists]}});
+    }
+  }
   const probes = fairFarmOrder(eligible, o=>o.activity.id, o=>o.target.slotType, eligible.length);
   searchLimited ||= eligible.length > probes.length;
   if (!probes.length) return { options: [], exactVariants: 0, searchLimited: true };
@@ -390,14 +410,19 @@ export async function resolveFarmRewards(input: {
   onProgress: (completed, total) => input.onProgress?.({ phase: "rewards", completed, total }) });
   const season = currentGearSeason();
   const options: FarmSimulationOption[] = [];
-  for (const probe of probes) {
+  for (const probe of [...probes].sort((a,b)=>Number(!!a.target.catalyst)-Number(!!b.target.catalyst))) {
     signal.throwIfAborted();
     const reference = references.get(probe.target.itemId);
     const baseline = reference && metadata.variants.get(auctionVariantKey(reference.offer));
     const actual = metadata.variants.get(auctionVariantKey(probe.offer));
-    if (!reference || (!nativeMatchesItemReference(reference, baseline) && !matchesFarmModernReference(probe.loot.entity, reference, baseline, probe.target.tokenId ? live.items.get(probe.target.itemId) : undefined)) || !actual || actual.error ||
+    if (!reference || (!nativeMatchesItemReference(reference, baseline) && !matchesFarmModernReference(probe.loot.entity, reference, baseline, probe.target.tokenId || probe.target.catalyst ? live.items.get(probe.target.itemId) : undefined)) || !actual || actual.error ||
       actual.itemLevel !== probe.expectedLevel || actual.requiredLevel !== (character.level === 90 ? 90 : reference.requiredLevel) || actual.requiredLevel > character.level ||
       !independentlyMatchesStats(probe.loot.entity, actual)) { searchLimited = true; continue; }
+    if (probe.target.catalyst && (actual.setId!==live.items.get(probe.target.itemId)?.itemSetId ||
+        !options.some(o=>o.activityId===probe.activity.id && o.target.itemId===probe.target.catalyst?.itemId &&
+          o.target.encounterId===probe.target.encounterId && o.target.itemLevel===actual.itemLevel))) {
+      searchLimited=true;continue;
+    }
     const entity = withVariant(probe.loot.entity, probe.offer, actual);
     const candidate = farmCandidate(entity, { classId: character.playableClass.id, specId: input.armory.activeSpecializationId,
       characterLevel: character.level, raceId: character.playableRace.id, faction: character.faction.type,

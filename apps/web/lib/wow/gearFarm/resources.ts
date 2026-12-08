@@ -38,3 +38,15 @@ export function upgradeSteps(data:FarmSeason,bonusId:number,settings:Resources) 
   }
   return steps;
 }
+
+export function catalystOutputs(data: FarmSeason,classId:number) {
+  const slots:Record<number,string>={1:"HEAD",3:"SHOULDER",5:"CHEST",20:"CHEST",7:"LEGS",10:"HANDS"};
+  const outputs=new Map<string,number[]>();
+  for (const item of data.items.values()) {
+    const slot=slots[item.inventoryType];
+    if (!slot || !item.itemSetId || !item.allowableClasses?.includes(classId) ||
+        !item.sources?.some(s=>s.instanceId===-100 && s.encounterId===-100)) continue;
+    outputs.set(slot,[...(outputs.get(slot)??[]),item.id]);
+  }
+  return new Map([...outputs].flatMap(([slot,ids])=>ids.length===1 ? [[slot,ids[0]] as const] : []));
+}

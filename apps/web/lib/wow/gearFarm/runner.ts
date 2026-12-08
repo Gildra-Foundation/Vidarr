@@ -156,7 +156,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     });
     activities.push(activity);
   }
-  const rewards = await resolveFarmRewards({ settings, activities, lootByActivity, equipment, loadout, character, armory, token, signal, onProgress: progress });
+  const rewards = await resolveFarmRewards({ locale:input.locale, settings, activities, lootByActivity, equipment, loadout, character, armory, token, signal, onProgress: progress });
   const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
   if (!theme) throw new Error("specialization_unresolved");
   // Damage simulation only confirms damage specializations. Exact rewards for
