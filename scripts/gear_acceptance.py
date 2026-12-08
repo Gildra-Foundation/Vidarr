@@ -567,6 +567,53 @@ def missing_rates(proof,loot,book,loot_hash,rate_hash):
     return True
 
 
+def count_controls(counts,review,before,after,proof,engine,release):
+    expected={}
+    for row in review["rows"]:
+        if "neverff" in row["samples"]:
+            seen,kills=row["samples"]["neverff"]
+            expected.setdefault(row["slug"],{})[f'{row["npcId"]}/{row["id"]}']=dict(seen=seen,kills=kills,href=row["url"])
+    if not (counts==expected and sum(map(len,counts.values()))==3 and len(before)==len(after)==len(proof)==2):
+        return False
+    for old,run,replay,race in zip(before,after,proof,("RaceOrc","RaceHuman"),strict=True):
+        horde=race=="RaceOrc"
+        winner=run["bestDps"]
+        seen=counts["uldaman"]["6906/9401"]
+        rates={"uldaman":dict(source="uldaman",samples={},counts={"6906/9401":seen})} if horde else {}
+        views=run["views"]
+        if not (old["observedRates"]=={} and run["observedRates"]==rates
+                and run==old|dict(observedRates=rates,views=views) and run["race"]==replay["race"]==race
+                and run["engineRevision"]==engine and run["revision"]==release and run["mode"]=="full"
+                and run["domainExhausted"] is True and run["locations"]==["uldaman"] and run["slots"]==[15]
+                and int(run["domainSize"])==run["visited"]==(3 if horde else 2) and run["scored"]==(2 if horde else 1)
+                and run["simulationFights"]==750*run["scored"] and replay["iterations"]==750 and replay["slot"]==15
+                and replay["faction"]==(2 if horde else 1) and replay["allowed"]==([9401] if horde else [])
+                and winner["copper"]==0 and not winner["lots"] and not winner["purchases"]
+                and len(views)==4 and {(v["lang"],v["width"]) for v in views}==SCREENS
+                and all(math.isclose(a,b,abs_tol=1e-8,rel_tol=0) for a,b in (
+                    (winner["gain"],replay["gain"]),(winner["gainStandardError"],replay["error"]),
+                    (winner["dps"],replay["dps"]),(run["baselineDps"],replay["baseline"])))):
+            return False
+        if horde:
+            change,=winner["changes"]
+            route,=change["sources"]
+            if not (change["slot"]=="OffHand" and change["oldItem"]=={} and change["item"]=={"id":9401}
+                    and change["acquisition"]=="loot" and route["npcId"]==6906 and route["location"]=="uldaman"
+                    and route["evidence"]==seen["href"] and confirmed(winner,run["baselineDps"],0)):
+                return False
+        elif winner["changes"] or winner["gain"]!=0 or winner["dps"]!=run["baselineDps"]:
+            return False
+        for v in views:
+            if v["errors"]!=[] or v["overflow"]!=0:
+                return False
+            ru=v["lang"]=="ru"
+            expected_view=(("48,43%","Выпадения 371 / 766","95%-й доверительный интервал · 44,911–51,971%",51.6)
+                           if ru else ("48.43%","Drops 371 / 766","95% confidence interval · 44.911–51.971%",51.6))
+            if (v["percent"],v["raw"],v["interval"],v["minutes"])!=(expected_view if horde else (None,)*4):
+                return False
+    return True
+
+
 def restored_domain(job,trial,engine,release,spec,old,slot,slug,expected,visited):
     rows=trial["rows"]
     w=job["bestDps"]
@@ -943,6 +990,10 @@ def evaluate(root):
                 all(c["sources"] and all(s["location"] in run["locations"] and
                     s["evidence"].startswith("https://") and s["npcId"]>0 for s in c["sources"])
                     for c in w["changes"] if c["acquisition"]=="loot"))
+    def counted():
+        return count_controls(read("item-counts"),read("forever-rate-review"),read("forever-counts-before"),
+                              read("forever-counts-dev"),read("forever-counts-replay"),
+                              read("replay-final/wowsims")["engine"],read("dev-smoke")["foreverWorker"])
     def rate_review():
         return missing_rates(read("forever-rate-review"),read("verified-loot"),read("observed-rates"),
                              inputs["verified-loot"],inputs["observed-rates"])
@@ -1121,7 +1172,7 @@ def evaluate(root):
                 all(report[s]=="healthy" for s in ("web","api","forever-market","simulation","postgres","edge")) and
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
-    for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
+    for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("itemCountUI",counted),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("setControls",set_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),

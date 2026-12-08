@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -58,6 +58,31 @@ class Acceptance(unittest.TestCase):
             bad=deepcopy(doc)
             next(r for r in bad["rows"] if r["id"]==9400).update(diff)
             self.assertFalse(check(bad))
+
+    def test_count_controls_deny_faction_leak_changed_search_and_false_precision(self):
+        src=Path(__file__).parent
+        counts=json.loads((src.parent/"apps/web/data/wow/forever/item-counts.json").read_bytes())
+        review=json.loads((src/"fixtures/forever-rate-review.json").read_bytes())
+        proof=json.loads((src/"fixtures/forever-counts.json").read_bytes())
+        engine=proof["before"][0]["engineRevision"]
+        release=proof["before"][0]["revision"]
+        def check(data,book=counts):
+            return count_controls(book,review,data["before"],data["dev"],data["replay"],engine,release)
+        self.assertTrue(check(proof))
+        for index,changes in ((0,dict(raw="371 / 767")),(1,dict(percent="48%")),(0,dict(minutes=52)),
+                              (0,dict(interval=None)),(0,dict(errors=["failed"])),(1,dict(overflow=5))):
+            bad=deepcopy(proof)
+            bad["dev"][index]["views"][0].update(changes)
+            self.assertFalse(check(bad))
+        for section,index,changes in (("dev",1,dict(observedRates=proof["dev"][0]["observedRates"])),
+                                      ("before",0,dict(scored=8)),("replay",1,dict(allowed=[9401])),
+                                      ("replay",0,dict(iterations=10)),("replay",0,dict(error=100))):
+            bad=deepcopy(proof)
+            bad[section][index].update(changes)
+            self.assertFalse(check(bad))
+        altered=deepcopy(counts)
+        altered["stratholme"]["10440/13505"]["seen"]=3
+        self.assertFalse(check(proof,altered))
 
     def test_exact_ring_stock_and_full_independent_domain(self):
         path=Path(__file__).parent/"fixtures"
