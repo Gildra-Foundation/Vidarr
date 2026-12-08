@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import confirmed, evaluate, verified_load, raid_coverage
+from gear_acceptance import confirmed, evaluate, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -43,6 +43,14 @@ class Acceptance(unittest.TestCase):
         self.assertFalse(raid_coverage(location,source,run|dict(locations=["elsewhere"])))
         change["item"]["id"]=99
         self.assertFalse(raid_coverage(location,source,run))
+
+    def test_equipment_requires_all_sources_and_a_hostile_recipient(self):
+        table={"sources":{"a":{"drops":[dict(id=12,npcId=8,friendly=["alliance"])]},
+                          "b":{"drops":[dict(id=12,npcId=9)]}}}
+        row=dict(id=12,faction=2,routes=[["a",8],["b",9]],sampleHash="a"*64)
+        self.assertTrue(route_coverage(table,dict(rows=[row],missing=[])))
+        for diff in (dict(faction=1),dict(routes=[["a",8]]),dict(routes=[["a",8],["a",8]]),dict(id=13)):
+            self.assertFalse(route_coverage(table,dict(rows=[row|diff],missing=[])))
 
     def test_missing_and_corrupt_evidence_never_pass(self):
         with tempfile.TemporaryDirectory() as d:

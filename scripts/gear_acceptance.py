@@ -50,6 +50,24 @@ def raid_coverage(location, source, run):
                     for src in change["sources"]) for change in winner["changes"]))
 
 
+def route_coverage(table, probes):
+    expected={(slug,d["id"],d["npcId"]):d.get("friendly",[])
+              for slug,source in table["sources"].items() for d in source["drops"]}
+    actual=[]
+    seen=set()
+    for row in probes["rows"]:
+        if row["id"] in seen or len(row["sampleHash"])!=64 or not row["routes"]:
+            return False
+        seen.add(row["id"])
+        side={1:"alliance",2:"horde"}[row["faction"]]
+        for slug,npc in row["routes"]:
+            pair=(slug,row["id"],npc)
+            if pair not in expected or side in expected[pair]:
+                return False
+            actual.append(pair)
+    return bool(expected) and not probes["missing"] and len(actual)==len(set(actual)) and set(actual)==set(expected)
+
+
 def evaluate(root):
     checks={}
     inputs={}
@@ -69,6 +87,12 @@ def evaluate(root):
         return (len(zones)==28 and all(r["source"].startswith("https://") and
                 0<r["counts"].get("verified",0)<=r["total"]==sum(r["counts"].values()) for r in zones)
                 and len(audit["excluded"])==sum(r["total"]-r["counts"].get("verified",0) for r in audit["locations"].values()))
+    def equipment():
+        table=read("verified-loot")
+        probes=read("forever-drop-equipment")
+        return (table["catalog"]==probes["catalog"]==read("replay-final/drops")["catalog"]
+                and probes["loot"]==inputs["verified-loot"] and probes["iterations"]>=2
+                and probes["engine"]==read("replay-final/wowsims")["engine"] and route_coverage(table,probes))
     def raids():
         audit=read("replay-final/drops")
         if any(audit["locations"][k]["status"]!="verifiedDrops" for k in RAIDS):
@@ -186,7 +210,7 @@ def evaluate(root):
                 all(report[s]=="healthy" for s in ("web","api","forever-market","simulation","postgres","edge")) and
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
-    for name,fn in [("dungeons",dungeons),("raidDrops",raids),("nativePresets",native),
+    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidDrops",raids),("nativePresets",native),
             ("nineClasses",nine),("mixedReceipt",combined),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
