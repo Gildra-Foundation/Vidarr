@@ -217,7 +217,8 @@ def raid_coverage(location, source, run):
     if not (encounters and location["status"]=="verifiedDrops" and source["kind"]=="raid"
             and location["source"]==source["source"] and source["source"].startswith("https://")
             and len(drops)==location["counts"]["verified"]==location["total"]
-            and {boss for _,_,boss in drops}==encounters and all((npc,boss) in npcs for _,npc,boss in drops)):
+            and {boss for _,_,boss in drops}==encounters and all((npc,boss) in npcs and
+                location["identifiers"][boss].get("creatureId")==npc for _,npc,boss in drops)):
         return False
     winner=run["bestDps"]
     return (run["source"]=="loot" and run["engine"]=="WoWSims Forever" and run["domainExhausted"]
@@ -339,6 +340,26 @@ def evaluate(root):
         return (table["catalog"]==probes["catalog"]==read("replay-final/drops")["catalog"]
                 and probes["loot"]==inputs["verified-loot"] and probes["iterations"]>=2
                 and probes["engine"]==read("replay-final/wowsims")["engine"] and route_coverage(table,probes))
+    def roster():
+        audit=read("replay-final/drops")["locations"]
+        reference=read("raid-evidence")
+        report=read("forever-roster-dev")
+        rows=report["rows"]
+        if not (set(reference)==RAIDS and report["origin"]=="https://dev.wowarcana.com" and len(rows)==4
+                and {(r["lang"],r["width"]) for r in rows}==SCREENS):
+            return False
+        for slug,count in (("barrow-deeps",8),("hyjal-summit",13),("onyxias-lair",1)):
+            raid=reference[slug]
+            if not (raid["rosterSource"]=="https://foreverdb.net/raids/"+slug and
+                    all(raid[key]==audit[slug][key] for key in ("rosterSource","encounters","identifiers")) and
+                    len(raid["encounters"])==len(raid["identifiers"])==count and
+                    set(raid["encounters"])==set(raid["identifiers"])):
+                return False
+        return (reference["barrow-deeps"]["identifiers"]["Chillhowl"]==dict(creatureId=259867,encounterId=3491)
+                and reference["hyjal-summit"]["identifiers"]["Time-Lost Battalion"].get("encounterId")==3339
+                and all(r["names"]=={k:reference[k]["encounters"] for k in RAIDS} and not r["errors"]
+                        and r["overflow"]==0 and
+                        (root/f"forever-roster-{r['lang']}-{r['width']}.png").stat().st_size>10000 for r in rows))
     def raids():
         audit=read("replay-final/drops")
         if any(audit["locations"][k]["status"]!="verifiedDrops" for k in RAIDS):
@@ -558,7 +579,7 @@ def evaluate(root):
                 all(report[s]=="healthy" for s in ("web","api","forever-market","simulation","postgres","edge")) and
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
-    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidDrops",raids),("nativePresets",native),
+    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
