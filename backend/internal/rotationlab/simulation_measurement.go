@@ -15,6 +15,7 @@ func isAuctionMeasurement(input SimulationInput) bool {
 // Keep the established result envelope so database-backed workers can persist
 // these runs with the same ID, context and engine metadata as full simulations.
 func (e *SimCEngine) simulateMeasurement(ctx context.Context, input SimulationInput) (SimulationResult, error) {
+	var tank *TankMetrics
 	m, weights := e.weightedBaseline(ctx, input)
 	if weights == nil {
 		if err := ctx.Err(); err != nil {
@@ -29,10 +30,16 @@ func (e *SimCEngine) simulateMeasurement(ctx context.Context, input SimulationIn
 			return SimulationResult{}, err
 		}
 		m = measurements[0]
+		if input.tankProfile != "" {
+			tank, err = readTankMetrics(payload, input.tankProfile)
+			if err != nil {
+				return SimulationResult{}, err
+			}
+		}
 	}
 	baselineIncluded := false
 	return SimulationResult{
-		AuctionWeights: weights, ID: uuid.NewString(), Status: "completed", Engine: m.Engine,
+		Tank: tank, AuctionWeights: weights, ID: uuid.NewString(), Status: "completed", Engine: m.Engine,
 		Scenario: input.Scenario, FightLengthSeconds: input.FightLengthSeconds, Targets: input.Targets,
 		DPS: m.DPS, DPSMean: m.DPSMean, DPSError: m.DPSError, Iterations: m.Iterations, Confidence: m.Confidence,
 		FuryWithoutLeechHealing: input.Armory != nil && input.GearChange == nil && len(input.GearChanges) == 0 && m.furyWithoutLeechHealing,

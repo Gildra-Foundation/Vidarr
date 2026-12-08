@@ -37,6 +37,7 @@ const (
 )
 
 type SimulationInput struct {
+	tankProfile        string
 	withoutSeasonSet   bool            // Only the private native worker may request this counterfactual.
 	auctionWeights     bool            // Internal worker header only.
 	Spec               string          `json:"spec"`
@@ -190,6 +191,7 @@ type SimulatedCombatStats struct {
 }
 
 type SimulationResult struct {
+	Tank                *TankMetrics         `json:"tank,omitempty"`
 	AuctionWeights      *auctionStatWeights  `json:"auctionWeightsV1,omitempty"`
 	ID                  string               `json:"id"`
 	Status              string               `json:"status"`

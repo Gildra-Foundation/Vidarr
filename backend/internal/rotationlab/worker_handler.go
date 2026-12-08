@@ -86,6 +86,13 @@ func (h *WorkerHandler) simulate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	input.auctionWeights = r.Header.Get("X-Gildra-Auction-Weights") == "1"
+	if mode := r.Header.Get("X-Gildra-Tank-Profile"); mode != "" {
+		if (mode != "melee" && mode != "magic") || supportedSpecs[input.Spec].Role != "tank" || !isAuctionMeasurement(input) || input.auctionWeights || input.Targets != 1 || r.Header.Get("X-Gildra-Set-Control") != "" {
+			writeProblem(w, http.StatusBadRequest, "invalid_tank_profile", "invalid tank profile")
+			return
+		}
+		input.tankProfile = mode
+	}
 	if mode := r.Header.Get("X-Gildra-Set-Control"); mode != "" {
 		if mode != "midnight-season-2" || input.Armory == nil || !isAuctionMeasurement(input) || input.auctionWeights {
 			writeProblem(w, http.StatusBadRequest, "invalid_set_control", "invalid set control")
