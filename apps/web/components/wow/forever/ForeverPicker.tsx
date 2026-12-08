@@ -1,6 +1,7 @@
 "use client";
 import {GearComparison} from "../shared/GearComparison";
 import type {Snapshot} from "@/lib/wow/gear/comparison";
+import {parseSimcExport} from "@/lib/wow/gear/simcImport";
 import {useProgress} from "@/lib/wow/gear/useProgress";
 import {foreverWireSlots} from "@/lib/wow/gear/slots";
 import {checkForeverResult} from "@/lib/wow/gear/recommendation";
@@ -70,7 +71,7 @@ type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardEr
     item?:{id?:number};oldItem?:{id?:number};acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type NativeCheck = {unsupported:true}|{unsupported?:false;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = { engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = {inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -183,6 +184,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const sameAsPrimary=(name:Scenario)=>primary?.scenario===name && primary.fightLengthSeconds===encounters[name].seconds && primary.targets===encounters[name].targets;
   const [options,setOptions]=useState<Options|null>(null);
   const [demo,setDemo]=useState("warrior-fury"), [house,setHouse]=useState(0), [budget,setBudget]=useState("10000");
+  const [inventory,setInventory]=useState("");
   const [file,setFile]=useState<File|null>(null), [selected,setSelected]=useState<number[]>([]), [mode,setMode]=useState("quick");
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState(0);
@@ -232,7 +234,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       const profile=demo?undefined:JSON.parse(await file!.text());
       const j=await api<Job>(endpoint,"POST",{source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
         enhanced:mode==="enhanced",slots:selected,encounter:primary,compareScenarios:compare.filter(x=>!sameAsPrimary(x)).map(preset),
-        ...(demo?{demo}:{profile})});
+        ...(demo?{demo}:{profile,inventory:inventory.trim()?parseSimcExport(inventory,"forever"):undefined})});
       setJob(j); setJobId(j.id);
     } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
   }
@@ -289,6 +291,11 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         {!demo && <AtlasField htmlFor="fa-file" label={t("WoWSims JSON","Файл WoWSims")} hint={t("Include equipment, an explicit APL rotation and encounter settings.","Включите экипировку, ротацию с явным списком действий APL и настройки боя.")}>
           <input required id="fa-file" type="file" accept=".json,application/json" onChange={e=>setFile(e.target.files?.[0]??null)} />
         </AtlasField>}
+        {!demo && <details className={styles.compare}>
+          <summary>{t("Add bags and bank","Добавить сумки и банк")}</summary>
+          <p>{t("Paste /simc from the same level 60 character with your bank open.","Откройте банк и вставьте /simc того же персонажа 60-го уровня.")}</p>
+          <textarea aria-label="SimC Forever" maxLength={262144} value={inventory} onChange={e=>setInventory(e.target.value)} style={{width:"100%"}}/>
+        </details>}
         <AtlasField htmlFor="fa-source" label={t("Where to look","Где искать")}>
           <AtlasSelect id="fa-source" value={source} onChange={e=>{
             setSource(e.target.value);
@@ -380,6 +387,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         {t("Resume search","Продолжить подбор")}</AtlasButton>}
       {job.primary && <p>{t("Main encounter","Основной бой")} · {encounterName(job.primary)}</p>}
       {job.mode==="full" && job.domainSize && <p>{t("Combinations visited","Просмотрено сочетаний")} · {(job.visited??0).toLocaleString(lang)} / {BigInt(job.domainSize).toLocaleString(lang)}</p>}
+      {((job.inventoryCount??0)+(job.inventorySkipped??0)>0)&&<p>{t("Owned copies","Свои вещи")} · {job.inventoryCount} / {t("Skipped","Пропущено")} · {job.inventorySkipped}</p>}
       {job.marketUpdated && <p>{t("Prices","Цены")} · EU {job.house} · {new Date(job.marketUpdated).toLocaleString(lang)}
         {job.commodityUpdated && job.commodityUpdated!==job.marketUpdated && <> · {t("Enhancements","Улучшения")} {new Date(job.commodityUpdated).toLocaleString(lang)}</>}
         {job.expiresAt && (pending||job.canResume) && <> · {t("Valid until","Действуют до")} {new Date(job.expiresAt*1000).toLocaleTimeString(lang)}</>}</p>}

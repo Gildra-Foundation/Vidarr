@@ -20,6 +20,7 @@ from improvements import market_book
 from live_market import LiveMarket, price_expiry
 from loot_sources import add_drops, selection
 from market_search import import_request, permitted_market, run
+from owned_items import inventory
 from player_gear import PlayerGear
 from reference_calibrate import CONTROLS
 from variants import MarketCatalog
@@ -68,6 +69,9 @@ def validate(body,catalog,houses):
     try:
         req = import_request(profile)
         player = PlayerGear(req,catalog)
+        if demo and body.get("inventory") is not None:
+            raise ValueError("Import your own WoWSims profile first")
+        owned,skipped = inventory(body.get("inventory"),player)
         p = player.player
         if p.get("database") or p.get("level",60)!=60 or len(req["encounter"]["targets"])>10:
             raise ValueError("Use a level-60 profile, the standard item database and up to ten targets")
@@ -77,7 +81,7 @@ def validate(body,catalog,houses):
             permitted_market(player.faction,houses[house]["faction"])
     except (IndexError,KeyError,AttributeError,TypeError) as e:
         raise ValueError("Incomplete WoWSims player, equipment or encounter") from e
-    return dict(demo=demo,source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
+    return dict(owned=owned,skipped=skipped,demo=demo,source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
                 enhanced=enhanced,primary=primary,comparisons=comparisons)
 
 
@@ -312,7 +316,8 @@ def work(job):
         book = market_book(snap,catalog,enhanced)
         if source!="market":
             add_drops(book,body["locations"])
-        meta = dict(source=source,locations=body.get("locations",[]),house=house,
+        book.inventory = body.get("owned",[])
+        meta = dict(inventoryCount=len(book.inventory),inventorySkipped=body.get("skipped",0),source=source,locations=body.get("locations",[]),house=house,
                     region=snap.get("region"),ruleset=snap.get("ruleset"),marketUpdated=snap.get("updated"),
                     commodityUpdated=snap.get("commodityUpdated"),enhanced=enhanced,expiresAt=expires,
                     totalListings=len(snap["auctions"]),revision=revision)

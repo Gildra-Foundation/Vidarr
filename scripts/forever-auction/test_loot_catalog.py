@@ -50,3 +50,26 @@ class Sources(unittest.TestCase):
             self.assertEqual(sum(r["copper"] for r in row["purchases"]),expected)
             self.assertEqual(row["lots"],(11,) if expected else ())
             self.assertEqual([r["sources"][0]["boss"] for r in row["changes"] if r["acquisition"]=="loot"],["fixture"])
+
+
+class Owned(unittest.TestCase):
+    def test_matched_profile_exact_copies(self):
+        from test_market_search import Picker, Fights
+        from market_search import run
+        from player_gear import PlayerGear
+        from owned_items import inventory
+        case=Picker()
+        case.setUp()
+        case.p["raid"]["parties"][0]["players"][0]["name"]="Example"
+        player=PlayerGear(case.p,case.catalog)
+        data=dict(name="Example",level=60,edition="forever",equipped={"FINGER_1":1},
+                  bags=[dict(id=3,slot="FINGER_1",enchantId=22),dict(id=3,slot="FINGER_1",invalid=1)])
+        case.book.inventory,skipped=inventory(data,player)
+        self.assertEqual(skipped,1)
+        self.assertEqual(case.book.inventory,[dict(id=3,enchant=22)])
+        result=run(Fights(),case.p,case.catalog,case.book,1,0,slots=[11],mode="full",iterations=4)
+        self.assertEqual(result["bestDps"]["copper"],0)
+        self.assertEqual(result["bestDps"]["changes"][0]["acquisition"],"owned")
+        for diff in (dict(edition="retail"),dict(name="Wrong"),dict(equipped={})):
+            with self.assertRaises(ValueError):
+                inventory({**data,**diff},player)

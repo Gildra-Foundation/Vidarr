@@ -235,6 +235,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     request["encounter"] = apply(request["encounter"],primary)
     request["simOptions"] = dict(iterations=iterations,randomSeed=str(seed),useLabeledRands=True)
     player = PlayerGear(request,catalog)
+    player.owned.update(Worn.from_item(x) for x in getattr(book,"inventory",()))
     permitted_market(player.faction,house_faction)
     slots = list(range(17)) if slots is None else list(slots)
     if not slots or len(set(slots))!=len(slots) or any(type(s) is not int or not 0<=s<17 for s in slots):
