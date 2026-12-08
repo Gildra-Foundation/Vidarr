@@ -287,7 +287,9 @@ def evaluate(root):
             pairs={str(d["npcId"])+"/"+str(d["id"]) for d in table[location]["drops"]}
             if not zone["samples"] or not set(zone["samples"])<=pairs:
                 return False
-            for percent,kills,section in zone["samples"].values():
+            for percent,kills,section,*flags in zone["samples"].values():
+                if flags and (flags!=[1] or type(flags[0]) is not int):
+                    return False
                 if not (0<percent<=100 and type(kills) is int and kills>0 and type(section) is int and section>0):
                     return False
         rows=read("forever-positive-final")
@@ -307,7 +309,7 @@ def evaluate(root):
                     return False
                 hidden.add(screen)
                 continue
-            percent,kills,_=rate
+            percent,kills,_=rate[:3]
             sample=row["observed"]
             if (sample["item"]!=item or sample["npc"]!=route["npcId"] or sample["kills"]!=kills
                     or sample["percent"]!=percent or abs(sample["minutesForTen"]-1000/percent)>.050001

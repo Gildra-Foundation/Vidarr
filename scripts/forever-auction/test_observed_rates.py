@@ -23,6 +23,13 @@ class PublishedRates(unittest.TestCase):
         with self.assertRaises(ValueError):
             samples(self.html.replace(BASE, "https://example.invalid/"))
 
+    def test_rare_badge_is_distinct_from_the_boss_name(self):
+        def samples(title):
+            return extract("sample", self.html.replace("Bob",title),self.rows)["samples"]
+        self.assertEqual(samples('Bob<span class="dgb-rare">Rare</span>'),{"10/15":[12.5,1200,3,1]})
+        for title in ("BobRare", "Bob Rare", 'Bob<span>Rare</span>', 'Alice<span class="dgb-rare">Rare</span>'):
+            self.assertEqual(samples(title),{})
+
     def test_conflicting_samples_not_added_or_overwritten(self):
         other = self.html[self.html.index("<article"):].replace("12.5%", "25%")
         with self.assertRaises(ValueError):

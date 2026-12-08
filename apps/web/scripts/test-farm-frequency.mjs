@@ -32,3 +32,16 @@ assert.equal(farmTimes(book,[a,{...a,slot:"Neck2"}],{},[]).attempts.size,1);
 assert.equal(frequency(book,{location:"dire-maul",npcId:11492},a.item),undefined);
 assert.equal(frequency(book,{location:"__proto__",npcId:11487},a.item),undefined);
 console.log("PASS",count,"exact source frequencies, missing inputs, owned items, time and ordering");
+const rare={slot:"Finger1",item:{id:18345},sources:[{location:"dire-maul",npcId:11467}]};
+const subset=selectedRates(book,[rare]);
+assert.deepEqual(subset,{"dire-maul":{source:"dire-maul",samples:{"11467/18345":[36.2,814,19,1]}}});
+const path="dire-maul/11467";
+const times=farmTimes(subset,[rare],{[path]:"25"},[]);
+assert.equal(times.attempts.get(path).rare,true);
+assert.equal(times.estimates[0].mean,2500/36.2);
+assert.equal(farmTimes(subset,[rare],{},[]).estimates[0].mean,null);
+for(const suffix of [[0],[2],[1,1],["1"]]){
+  subset["dire-maul"].samples["11467/18345"]=[36.2,814,19,...suffix];
+  assert.equal(frequency(subset,rare.sources[0],rare.item),undefined);
+}
+console.log("PASS rare boss sample, per-kill duration and invalid flags");

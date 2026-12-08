@@ -172,7 +172,7 @@ function Recommendation({ row, value, lang, finished, records,checks,observedRat
           const sample=frequency(observedRates,route,c.item);
           return <div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
             {instanceName(route.zone,lang)} · {instanceName(route.boss,lang)}</a>
-            {sample&&<> · <a data-drop-rate href={sample.href} target="_blank" rel="noreferrer"
+            {sample&&<> · {sample.rare&&<span data-rare-kill>{copy.rareKill} </span>}<a data-drop-rate href={sample.href} target="_blank" rel="noreferrer"
               aria-label={copy.observed+" "+fmt(sample.percent)+"% · "+fmt(sample.kills)+" "+copy.kills}>
               {fmt(sample.percent)}%</a></>}
           </div>;
@@ -187,7 +187,7 @@ function Recommendation({ row, value, lang, finished, records,checks,observedRat
         <summary>{copy.farmTime}</summary>
         <p>{copy.farmBasis}</p>
         {[...attempts].map(([key,route])=><label key={key}>
-          <span>{instanceName(route.boss,lang)} · {copy.attemptMinutes}</span>
+          <span>{instanceName(route.boss,lang)} · {route.rare?copy.rareMinutes:copy.attemptMinutes}</span>
           <AtlasInput type="number" min={1} max={1440} step={1} value={minutes[key]??""}
             onChange={event=>{const value=event.target.value;setMinutes(prev=>({...prev,[key]:value}));}}/>
         </label>)}

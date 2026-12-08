@@ -30,7 +30,11 @@ def extract(slug, page, drops):
         if len(totals) != 1 or len(headings) != 1:
             continue
         kills = int(totals[0].replace(",", ""))
-        boss = key(html.unescape(re.sub(r"<[^>]*>", "", headings[0])))
+        # A separate Rare badge is not part of the name. Never trim a
+        # literal suffix or infer the chance of meeting this boss on a run.
+        badge = '<span class="dgb-rare">Rare</span>'
+        rare = headings[0].endswith(badge)
+        boss = key(html.unescape(re.sub(r"<[^>]*>", "", headings[0].removesuffix(badge))))
         for cell in re.findall(r'<li class="dgi">(.*?)</li>', section, re.S):
             ids = re.findall(r' id="tip-(\d+)"', cell)
             rates = re.findall(r'<span class="dgi-chance">Drop chance: (\d+(?:\.\d+)?)%</span>', cell)
@@ -42,7 +46,7 @@ def extract(slug, page, drops):
             if len(npcs) != 1 or not 0 < percent <= 100:
                 continue
             npc, = npcs
-            record = [percent, kills, int(anchor)]
+            record = [percent, kills, int(anchor)] + ([1] if rare else [])
             if result.setdefault(f"{npc}/{item}", record) != record:
                 raise ValueError(f"Conflicting observations for {npc}/{item}")
     return dict(source=source, samples=result)

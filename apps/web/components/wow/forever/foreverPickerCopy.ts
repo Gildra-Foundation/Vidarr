@@ -1,6 +1,7 @@
 export const foreverPickerCopy = {
   en: {
     observed:"Observed drop rate",kills:"boss kills",farmTime:"Time to a drop",min:"min",average:"about",
+    rareKill:"Rare · per kill",rareMinutes:"average minutes per kill, including runs without a spawn",
     attemptMinutes:"minutes per attempt",
     farmBasis:"Include travel and resets. The estimate uses the observed drop rate per kill, before the group divides the loot.",
     fullHint: "Checks all affordable combinations and compares the result with quick search on the same prices. This can take hours.",
@@ -30,6 +31,7 @@ export const foreverPickerCopy = {
   },
   ru: {
     observed:"Частота выпадения",kills:"убийств босса",farmTime:"Время до выпадения",min:"мин",average:"в среднем",
+    rareKill:"Редкий · за убийство",rareMinutes:"минут на убийство в среднем, включая заходы без босса",
     attemptMinutes:"минут на попытку",
     farmBasis:"Включи дорогу и сброс подземелья. Расчёт учитывает выпадение с босса до распределения добычи в группе.",
     fullHint: "Перебирает все доступные сочетания в бюджете и сравнивает результат с быстрым поиском по тем же ценам. Может занять часы.",
