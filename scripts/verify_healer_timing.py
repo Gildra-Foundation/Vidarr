@@ -52,7 +52,7 @@ def factors(s, delta):
     return power, haste, crit, vers
 
 
-def replay(book, params, party):
+def replay(book, params, party, holy=None):
     power, haste, crit, vers = params
     length = 180 if party else 30
     n = 5 if party else 1
@@ -84,9 +84,23 @@ def replay(book, params, party):
         if tick:
             result["periodic"] += taken
 
+    def critical(spell):
+        bonus = Q(6, 5) if holy and 1250565 in holy else 1
+        return 1 + bonus * min(1, crit + spell.get("critBonus", 0))
+
     def apply(t, idx, spell):
         for j in range(n) if spell.get("group") else [idx]:
-            heal(j, spell["direct"] * scale * (1 + crit))
+            heal(j, spell["direct"] * scale * critical(spell))
+        if "splash" in spell:
+            for j in range(n):
+                if idx != j and missing[j]:
+                    value = spell["splash"] * scale * critical(spell)
+                    result["splash"] += min(value, missing[j])
+                    heal(j, value)
+        if holy and 2050 in holy and (
+            spell["id"] == 2061 or (spell["id"] == 596 and 1246517 in holy)
+        ):
+            charges[2050] = [end - 6 for end in charges[2050] if end > t + 6]
         if "shield" in spell:
             shield[idx] = (spell["shield"] * scale, t + 15)
         if "periodic" in spell:
@@ -147,11 +161,17 @@ def replay(book, params, party):
                     or (spell.get("group") and not party)
                 ):
                     continue
+                if sid == 596 and sum(hp > 0 for hp in missing) < 2:
+                    continue
+                urgent = 30000
+                if "splash" in spell:
+                    capacity = spell["splash"] * scale * critical(spell)
+                    urgent -= sum(min(hp, capacity) for hp in sorted(missing)[:-1])
                 targets = [
                     j
                     for j in range(n)
                     if missing[j] > 0
-                    and (not spell.get("urgent") or missing[j] >= 30000)
+                    and (not spell.get("urgent") or missing[j] >= urgent)
                     and (spell["direct"] or (j, sid) not in hot)
                     and (
                         not spell.get("shield") or not shield[j][0] or shield[j][1] <= t
@@ -178,6 +198,7 @@ def replay(book, params, party):
         seconds=length,
         targets=n,
         casts=dict(casts),
+        **({"splash": float(result["splash"]), "holyTalents": holy} if holy is not None else {}),
         mana=float(pool),
         deficit=float(sum(missing)),
         hps=float(Q(result["healed"] + result["absorbed"], length)),

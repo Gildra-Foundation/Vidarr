@@ -10,6 +10,7 @@ import gear_hand_audit as h
 import gear_inventory_audit as inventory_audit
 import gear_tank_alternatives as tank_alternatives
 import gear_healing_audit as healing
+import verify_holy_priest as holy
 from gear_acceptance import creature_interactions, live_price_views, market_tooltips, mob_domain, mob_searches, raid_guard
 
 
@@ -37,6 +38,24 @@ def verify(d):
         return dict(group=name, passedOriginal=True, rejected=passed)
 
     rows = [
+        cases(
+            "holyTalents", holy.verified,
+            [read("holy-"+k) for k in ("comparisons","grid","dbc")],
+            [
+                ("talent no longer selected", [0,"talents",0],596),
+                ("positive direct estimate inflated", [0,"rows",0,"model","percent"],50),
+                ("single-target loss recommended", [0,"rows",0,"eligible"],True),
+                ("group loss masked", [0,"rows",2,"result"],"gain"),
+                ("wrong healing spell", [0,"rows",0,"model","spell"],2050),
+                ("different loadouts", [0,"rows",0,"model","trials",1,"swap","holyTalents"],[]),
+                ("invented secondary healing", [0,"rows",0,"model","trials",0,"base","splash"],100),
+                ("extra cooldown use", [0,"rows",0,"model","trials",0,"base","casts","2050"],12),
+                ("missing workload", [1,0,"trial","casts"],{}),
+                ("changed timing", [1,2,"stats","haste"],1.1),
+                ("wrong game build", [2,"build"],"12.0.5"),
+                ("wrong prayer cost", [2,"spells","596","mana"],1),
+            ],
+        ),
         cases(
             "tankAlternatives", tank_alternatives.verified,
             [read("tank-direct-alternatives"), read("tank-alternatives")],

@@ -10,6 +10,7 @@ import gear_hand_audit as hands
 import gear_inventory_audit as inventory_audit
 import gear_tank_alternatives as tank_alternatives
 import gear_healing_audit as healing_audit
+import verify_holy_priest as holy
 
 CLASSES=set("druid hunter mage paladin priest rogue shaman warlock warrior".split())
 RAIDS={"barrow-deeps","hyjal-summit","onyxias-lair"}
@@ -1937,6 +1938,7 @@ def evaluate(root):
             ("itemEffects",lambda:effects.valid(
                 *(read("effect-searches/"+name) for name in ("before","after","replay","picker-effects")),
                 read("dev-smoke"),root)),
+            ("holyTalents",lambda:holy.verified(*(read("holy-"+k) for k in ("comparisons","grid","dbc")))),
             ("healerTiming",lambda:healing_audit.valid(
                 *(read("healer-"+key) for key in healing_audit.FIELDS), read("retail-healer-dbc"))),
             ("healerRoutes",lambda:healer_routes(read("healer-swaps"),read("healer-routes"))),
