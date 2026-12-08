@@ -41,19 +41,31 @@ export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
       sections.add(area);
       continue;
     }
-    if(line.startsWith("# slot_high_watermarks=")) {
-      for (const part of line.split("=")[1].split("/").filter(Boolean)) {
-        const [slot,character,account,...rest]=part.split(":").map(integer);
-        if(rest.length||![slot,character,account].every(Number.isInteger)||slot>16||character>1000||account>1000||data.marks[slot])
-          throw new Error("invalid_watermark");
-        data.marks[slot]={character,account};
+    const header=line.match(/^# (slot_high_watermarks|upgrade_currencies|catalyst_currencies)=(.*)$/);
+    if(header) {
+      const [,kind,body]=header;
+      if(sections.has(kind))throw new Error("repeated_section");
+      sections.add(kind);
+      if(!body)continue;
+      for(const token of body.split("/")) {
+        if(kind==="slot_high_watermarks"){
+          const [slot,character,account,...rest]=token.split(":").map(integer);
+          if(rest.length||![slot,character,account].every(Number.isInteger)||slot>16||character>1000||account>1000||data.marks[slot])
+            throw new Error("invalid_watermark");
+          data.marks[slot]={character,account};
+          continue;
+        }
+        // GetUpgradeCurrencies also exports item counts in a different ID namespace.
+        const catalyst=kind==="catalyst_currencies";
+        const entry=(catalyst?"c:"+token:token).match(/^([ci]):(\d{1,8}):(\d{1,8})$/);
+        if(!entry||!Number(entry[2]))throw new Error("invalid_currency");
+        if(entry[1]==="i")continue;
+        const id=Number(entry[2]);
+        if(Object.hasOwn(data.currencies,id)||(catalyst?id>=3443&&id<=3446:id===3465))
+          throw new Error("invalid_currency");
+        data.currencies[id]=Number(entry[3]);
       }
-    }
-    if(line.startsWith("# upgrade_currencies=")||line.startsWith("# catalyst_currencies=")) {
-      for(const token of line.split("=")[1].split("/")) {
-        const m=(line.startsWith("# catalyst_currencies=")?"c:"+token:token).match(/^c:(\d{1,8}):(\d{1,8})$/);
-        if(m)data.currencies[Number(m[1])]=Number(m[2]);
-      }
+      continue;
     }
     const match=line.match(/^(# )?([a-z0-9_]+)=,id=(\d+)(.*)$/);
     if(!match)continue;

@@ -115,3 +115,14 @@ for(const now of [importTime-1,reset+604800000])
   assert.throws(()=>requireVaultWeek(current,period,now),/vault_week_unverified/);
 assert.throws(()=>requireVaultWeek({exportedAt:reset},period,importTime),/vault_week_unverified/);
 console.log("PASS Vault export time across five zones, weekly reset, DST gaps and repeated minutes, stale and future imports");
+
+const balances=tail=>parseSimcExport(raw.slice(0,raw.indexOf("# catalyst_currencies="))+tail,"retail");
+assert.deepEqual(balances("# upgrade_currencies=\n# catalyst_currencies=").currencies,{});
+assert.deepEqual(balances("# upgrade_currencies=i:3445:120/c:3445:20\n# catalyst_currencies=3465:0").currencies,
+  {3445:20,3465:0});
+for(const invalid of ["# upgrade_currencies=c:3445:2/c:3445:60","# upgrade_currencies=c:3445:1=c:3446:50",
+  "# upgrade_currencies=c:3465:3","# catalyst_currencies=3445:60","# catalyst_currencies=3465:0/3465:4",
+  "# upgrade_currencies=c:3445:40\n# upgrade_currencies=c:3446:20","# slot_high_watermarks=2:321:324",
+  "# upgrade_currencies=c:3443:5/","# upgrade_currencies=c:3445:-1"])
+  assert.throws(()=>balances(invalid),/invalid_currency|repeated_section/);
+console.log("PASS empty resource sections, item namespaces, invalid currencies and conflicting SimC records");
