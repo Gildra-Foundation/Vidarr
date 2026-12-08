@@ -343,6 +343,8 @@ class Acceptance(unittest.TestCase):
                  for lang in ("ru","en") for w in (390,1440)]
         run=dict(native=dict(unsupported=True),creature="Beast",rows=screens)
         self.assertTrue(mob_views(run))
+        for wrong in (dict(unsupported=False),dict(unsupported=True,gain=2),dict(unsupported=1),{},None):
+            self.assertFalse(mob_views(run|dict(native=wrong)))
         screens[1]["bonus"]="Зверь · Бонус предмета действует против этой цели"
         self.assertFalse(mob_views(run))
 

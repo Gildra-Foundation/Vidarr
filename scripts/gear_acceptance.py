@@ -1254,6 +1254,15 @@ def mob_views(run):
     if len(rows)!=4 or {(r["lang"],r["width"]) for r in rows}!=SCREENS:
         return False
     n=run["native"]
+    if not isinstance(n,dict):
+        return False
+    if "unsupported" in n:
+        if set(n)!={"unsupported"} or n["unsupported"] is not True:
+            return False
+    elif any(
+            type(n.get(k)) not in (int,float) or not math.isfinite(n[k])
+            for k in ("baseline","dps","gain","standardError")):
+        return False
     for row in rows:
         ru=row["lang"]=="ru"
         if row["overflow"]!=0 or row["clipped"] is not False or row["errors"]:
