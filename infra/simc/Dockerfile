@@ -1,13 +1,14 @@
 # syntax=docker/dockerfile:1.7
 ARG SIMC_REF=18428cd3902412abc8ee274d19567d603e674e66
 
-FROM debian:bookworm-slim AS simc-build
-ARG SIMC_REF
+FROM debian:bookworm-slim AS simc-toolchain
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates g++ git make \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src/simc
 COPY infra/simc/gear-metadata.patch infra/simc/batch-initialization.patch infra/simc/auction-armor-reads.patch /tmp/
+FROM simc-toolchain AS simc-build
+ARG SIMC_REF
 RUN git init \
     && git remote add origin https://github.com/simulationcraft/simc.git \
     && git fetch --depth 1 origin "${SIMC_REF}" \
@@ -15,6 +16,23 @@ RUN git init \
     && git apply --check /tmp/gear-metadata.patch /tmp/batch-initialization.patch /tmp/auction-armor-reads.patch \
     && git apply /tmp/gear-metadata.patch /tmp/batch-initialization.patch /tmp/auction-armor-reads.patch \
     && make -C engine release -j4 SC_NO_NETWORKING=1
+
+# The market uses proofs tied to its exact DBC. Role simulations use the
+# season's newer DBC in a separate executable and never share item caches.
+FROM simc-toolchain AS role-build
+ARG ROLE_SIMC_REF=23531295509a45365c45538c209a764583879d9b
+# Upstream already initializes content_tuning_id and now sums repeated
+# stat fields. Verify both patched translation units against the audited tree.
+RUN git init \
+    && git remote add origin https://github.com/simulationcraft/simc.git \
+    && git fetch --depth 1 origin "${ROLE_SIMC_REF}" \
+    && git checkout --detach FETCH_HEAD \
+    && grep -Fq 'CLIENT_DATA_WOW_VERSION "12.1.7.71319"' engine/dbc/generated/client_data_version.inc \
+    && git apply --exclude=engine/item/item.cpp -C1 /tmp/gear-metadata.patch \
+    && git apply /tmp/batch-initialization.patch /tmp/auction-armor-reads.patch \
+    && echo 'cb930a135d8b5ed71e82008a8e81fe5074f3493f4e06a7c28ef47da7c1d88748  engine/report/json/report_json.cpp' | sha256sum -c - \
+    && echo 'feb7f88b03b8460e36e360053f2496a2c24c66335cf875eb9acd0b33324d1681  engine/dbc/sc_item_data.cpp' | sha256sum -c - \
+    && make -C engine release -j3 SC_NO_NETWORKING=1
 
 FROM golang:1.26.6-bookworm AS worker-build
 WORKDIR /src
@@ -34,8 +52,11 @@ RUN apt-get update \
 COPY --from=simc-build /src/simc/engine/simc /opt/simc/simc
 COPY --from=simc-build /src/simc/COPYING /opt/simc/COPYING
 COPY --from=simc-build /src/simc/profiles/MID2 /opt/gildra/profiles/MID2
+COPY --from=role-build /src/simc/engine/simc /opt/simc/roles/simc
+COPY --from=role-build /src/simc/COPYING /opt/simc/roles/COPYING
 COPY --from=worker-build /out/rotation-sim-worker /usr/local/bin/rotation-sim-worker
 ENV SIMC_BINARY=/opt/simc/simc \
+    SIMC_ROLE_BINARY=/opt/simc/roles/simc \
     SIMC_FURY_PROFILE=/opt/gildra/profiles/MID2/MID2_Warrior_Fury.simc \
     SIMC_PROFILE_DIR=/opt/gildra/profiles/MID2 \
     SIMC_ITERATIONS=750 \
