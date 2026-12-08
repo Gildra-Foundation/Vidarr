@@ -398,8 +398,13 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             (-value,-dps,cost,g)<(-efficient["gainPerGold"],-efficient["dps"],efficient["copper"],restore(efficient)))
         if not wins and not saves:
             return
-        changes = changes_for(player,g,book)
         paired = [b-a for a,b in zip(baseline,samples,strict=True)]
+        error = statistics.stdev(paired)/math.sqrt(iterations)
+        # Match the web acceptance criterion before replacing either leader.
+        # Otherwise a noisy outlier can hide an already confirmed improvement.
+        if not math.isfinite(gain) or not math.isfinite(error) or gain <= 1.96*error:
+            return
+        changes = changes_for(player,g,book)
         wanted = set(ids)
         purchased = [dict(id=lot.id,name=catalog.name(v),copper=lot.copper,quantity=lot.quantity)
                      for v in sorted({x.variant for x in g if x.base})
@@ -411,7 +416,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 if w.enchant:
                     change["enchantName"] = player.enchant_effect(w)["name"]
         row = dict(changes=changes,lots=ids,purchases=purchased,copper=cost,dps=dps,gain=gain,gainPerGold=value,
-                   gainStandardError=statistics.stdev(paired)/math.sqrt(iterations))
+                   gainStandardError=error)
         if wins:
             leaders["bestDps"] = row
         if saves:

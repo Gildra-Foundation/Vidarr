@@ -50,6 +50,18 @@ class Parity(unittest.TestCase):
             self.assertEqual(quick[key],full[key])
         self.assertLess(full["simulationFights"],full["scored"]*750)
 
+    def test_uncertain_maximum_cannot_hide_a_confirmed_winner(self):
+        class Spiky(Combat):
+            def score(self, req):
+                samples = super().score(req)
+                if samples[0] == 130:
+                    return [100]*(len(samples)-1)+[100+len(samples)*100]
+                return samples
+        result = run(Spiky(),self.p,self.catalog,self.book,1,110000,[10],"full")
+        for key in ("bestDps","bestValue"):
+            self.assertEqual(result[key]["gain"],8)
+            self.assertEqual(result[key]["copper"],10000)
+
     def test_keep_close_outcomes_and_protect_free_upgrades(self):
         rows=[(k,(c,())) for k,c in enumerate([0,100,1,3])]
         self.assertEqual(survivors(rows,[[n]*32 for n in (140,132,110,20)],[100]*750),rows[:3])
