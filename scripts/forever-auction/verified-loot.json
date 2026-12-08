@@ -1067,6 +1067,18 @@
           "id": 8157,
           "npcId": 3977,
           "boss": "High Inquisitor Whitemane"
+        },
+        {
+          "id": 10330,
+          "npcId": 3975,
+          "boss": "Herod",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scarlet-monastery"
+        },
+        {
+          "id": 274295,
+          "npcId": 3975,
+          "boss": "Herod",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scarlet-monastery"
         }
       ]
     },
@@ -1199,6 +1211,48 @@
           "id": 8144,
           "npcId": 4854,
           "boss": "Grimlok"
+        },
+        {
+          "id": 274425,
+          "npcId": 7023,
+          "boss": "Obsidian Sentinel",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/uldaman"
+        },
+        {
+          "id": 274428,
+          "npcId": 7023,
+          "boss": "Obsidian Sentinel",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/uldaman"
+        },
+        {
+          "id": 274430,
+          "npcId": 7023,
+          "boss": "Obsidian Sentinel",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/uldaman"
+        },
+        {
+          "id": 274431,
+          "npcId": 7206,
+          "boss": "Ancient Stone Keeper",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/uldaman"
+        },
+        {
+          "id": 274432,
+          "npcId": 2748,
+          "boss": "Archaedas",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/uldaman"
+        },
+        {
+          "id": 274484,
+          "npcId": 7228,
+          "boss": "Ironaya",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/uldaman"
+        },
+        {
+          "id": 274485,
+          "npcId": 7023,
+          "boss": "Obsidian Sentinel",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/uldaman"
         }
       ]
     },
@@ -1292,6 +1346,24 @@
           "id": 10765,
           "npcId": 7358,
           "boss": "Amnennar the Coldbringer"
+        },
+        {
+          "id": 274380,
+          "npcId": 7356,
+          "boss": "Plaguemaw the Rotting",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/razorfen-downs"
+        },
+        {
+          "id": 274381,
+          "npcId": 7358,
+          "boss": "Amnennar the Coldbringer",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/razorfen-downs"
+        },
+        {
+          "id": 274385,
+          "npcId": 8567,
+          "boss": "Glutton",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/razorfen-downs"
         }
       ]
     },
@@ -1405,6 +1477,72 @@
           "id": 15964,
           "npcId": 7272,
           "boss": "Theka the Martyr"
+        },
+        {
+          "id": 274638,
+          "npcId": 7272,
+          "boss": "Theka the Martyr",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/zulfarrak"
+        },
+        {
+          "id": 274639,
+          "npcId": 7272,
+          "boss": "Theka the Martyr",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/zulfarrak"
+        },
+        {
+          "id": 274641,
+          "npcId": 7272,
+          "boss": "Theka the Martyr",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/zulfarrak"
+        },
+        {
+          "id": 274642,
+          "npcId": 7271,
+          "boss": "Witch Doctor Zum'rah",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/zulfarrak"
+        },
+        {
+          "id": 274643,
+          "npcId": 7796,
+          "boss": "Nekrum Gutchewer",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/zulfarrak"
+        },
+        {
+          "id": 274644,
+          "npcId": 7796,
+          "boss": "Nekrum Gutchewer",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/zulfarrak"
+        },
+        {
+          "id": 274645,
+          "npcId": 7796,
+          "boss": "Nekrum Gutchewer",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/zulfarrak"
+        },
+        {
+          "id": 274651,
+          "npcId": 7795,
+          "boss": "Hydromancer Velratha",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/zulfarrak"
+        },
+        {
+          "id": 274652,
+          "npcId": 7795,
+          "boss": "Hydromancer Velratha",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/zulfarrak"
+        },
+        {
+          "id": 274653,
+          "npcId": 7795,
+          "boss": "Hydromancer Velratha",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/zulfarrak"
+        },
+        {
+          "id": 274657,
+          "npcId": 7273,
+          "boss": "Gahz'rilla",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/zulfarrak"
         }
       ]
     },
@@ -1543,6 +1681,60 @@
           "id": 14794,
           "npcId": 12203,
           "boss": "Landslide"
+        },
+        {
+          "id": 17707,
+          "npcId": 12201,
+          "boss": "Princess Theradras",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/maraudon"
+        },
+        {
+          "id": 17710,
+          "npcId": 12201,
+          "boss": "Princess Theradras",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/maraudon"
+        },
+        {
+          "id": 17711,
+          "npcId": 12201,
+          "boss": "Princess Theradras",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/maraudon"
+        },
+        {
+          "id": 17713,
+          "npcId": 12201,
+          "boss": "Princess Theradras",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/maraudon"
+        },
+        {
+          "id": 17714,
+          "npcId": 12201,
+          "boss": "Princess Theradras",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/maraudon"
+        },
+        {
+          "id": 17715,
+          "npcId": 12201,
+          "boss": "Princess Theradras",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/maraudon"
+        },
+        {
+          "id": 17766,
+          "npcId": 12201,
+          "boss": "Princess Theradras",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/maraudon"
+        },
+        {
+          "id": 17780,
+          "npcId": 12201,
+          "boss": "Princess Theradras",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/maraudon"
+        },
+        {
+          "id": 275864,
+          "npcId": 12236,
+          "boss": "Lord Vyletongue",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/maraudon"
         }
       ]
     },
@@ -1594,6 +1786,222 @@
           "npcId": 5711,
           "boss": "Ogom the Wretched",
           "evidence": "https://azeroth.wiki/forever/items/eater-of-the-dead"
+        },
+        {
+          "id": 10797,
+          "npcId": 5719,
+          "boss": "Morphaz",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10797,
+          "npcId": 5720,
+          "boss": "Weaver",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10797,
+          "npcId": 5721,
+          "boss": "Dreamscythe",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10797,
+          "npcId": 5722,
+          "boss": "Hazzas",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10829,
+          "npcId": 5709,
+          "boss": "Shade of Eranikus",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10833,
+          "npcId": 5709,
+          "boss": "Shade of Eranikus",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10835,
+          "npcId": 5709,
+          "boss": "Shade of Eranikus",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10836,
+          "npcId": 5709,
+          "boss": "Shade of Eranikus",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10837,
+          "npcId": 5709,
+          "boss": "Shade of Eranikus",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10838,
+          "npcId": 8443,
+          "boss": "Avatar of Hakkar",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10842,
+          "npcId": 8443,
+          "boss": "Avatar of Hakkar",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10843,
+          "npcId": 8443,
+          "boss": "Avatar of Hakkar",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10844,
+          "npcId": 8443,
+          "boss": "Avatar of Hakkar",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10845,
+          "npcId": 8443,
+          "boss": "Avatar of Hakkar",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10846,
+          "npcId": 8443,
+          "boss": "Avatar of Hakkar",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 10847,
+          "npcId": 5709,
+          "boss": "Shade of Eranikus",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12243,
+          "npcId": 5719,
+          "boss": "Morphaz",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12243,
+          "npcId": 5720,
+          "boss": "Weaver",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12243,
+          "npcId": 5721,
+          "boss": "Dreamscythe",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12243,
+          "npcId": 5722,
+          "boss": "Hazzas",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12463,
+          "npcId": 5719,
+          "boss": "Morphaz",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12463,
+          "npcId": 5720,
+          "boss": "Weaver",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12463,
+          "npcId": 5721,
+          "boss": "Dreamscythe",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12463,
+          "npcId": 5722,
+          "boss": "Hazzas",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12464,
+          "npcId": 5719,
+          "boss": "Morphaz",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12464,
+          "npcId": 5720,
+          "boss": "Weaver",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12464,
+          "npcId": 5721,
+          "boss": "Dreamscythe",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12464,
+          "npcId": 5722,
+          "boss": "Hazzas",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12465,
+          "npcId": 5719,
+          "boss": "Morphaz",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12465,
+          "npcId": 5720,
+          "boss": "Weaver",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12465,
+          "npcId": 5721,
+          "boss": "Dreamscythe",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12465,
+          "npcId": 5722,
+          "boss": "Hazzas",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12466,
+          "npcId": 5719,
+          "boss": "Morphaz",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12466,
+          "npcId": 5720,
+          "boss": "Weaver",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12466,
+          "npcId": 5721,
+          "boss": "Dreamscythe",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
+        },
+        {
+          "id": 12466,
+          "npcId": 5722,
+          "boss": "Hazzas",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/sunken-temple"
         }
       ]
     },
@@ -2102,6 +2510,18 @@
           "id": 11684,
           "npcId": 9019,
           "boss": "Emperor Dagran Thaurissan"
+        },
+        {
+          "id": 11841,
+          "npcId": 9033,
+          "boss": "General Angerforge",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/blackrock-depths"
+        },
+        {
+          "id": 276879,
+          "npcId": 9502,
+          "boss": "Phalanx",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/blackrock-depths"
         }
       ]
     },
@@ -2570,6 +2990,12 @@
           "id": 22343,
           "npcId": 16042,
           "boss": "Lord Valthalak"
+        },
+        {
+          "id": 13164,
+          "npcId": 9568,
+          "boss": "Overlord Wyrmthalak",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/blackrock-spire"
         }
       ]
     },
@@ -2999,6 +3425,54 @@
           "id": 18507,
           "npcId": 14325,
           "boss": "Captain Kromcrush"
+        },
+        {
+          "id": 18451,
+          "npcId": 14323,
+          "boss": "Guard Slip'kik",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/dire-maul"
+        },
+        {
+          "id": 18451,
+          "npcId": 14326,
+          "boss": "Guard Mol'dar",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/dire-maul"
+        },
+        {
+          "id": 18462,
+          "npcId": 14323,
+          "boss": "Guard Slip'kik",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/dire-maul"
+        },
+        {
+          "id": 18462,
+          "npcId": 14326,
+          "boss": "Guard Mol'dar",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/dire-maul"
+        },
+        {
+          "id": 18463,
+          "npcId": 14323,
+          "boss": "Guard Slip'kik",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/dire-maul"
+        },
+        {
+          "id": 18463,
+          "npcId": 14326,
+          "boss": "Guard Mol'dar",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/dire-maul"
+        },
+        {
+          "id": 18464,
+          "npcId": 14323,
+          "boss": "Guard Slip'kik",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/dire-maul"
+        },
+        {
+          "id": 18464,
+          "npcId": 14326,
+          "boss": "Guard Mol'dar",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/dire-maul"
         }
       ]
     },
@@ -3522,6 +3996,48 @@
           "id": 22409,
           "npcId": 10440,
           "boss": "Baron Rivendare"
+        },
+        {
+          "id": 276394,
+          "npcId": 11058,
+          "boss": "Ezra Grimm",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/stratholme"
+        },
+        {
+          "id": 276395,
+          "npcId": 11058,
+          "boss": "Ezra Grimm",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/stratholme"
+        },
+        {
+          "id": 276396,
+          "npcId": 11058,
+          "boss": "Ezra Grimm",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/stratholme"
+        },
+        {
+          "id": 276397,
+          "npcId": 11032,
+          "boss": "Malor the Zealous",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/stratholme"
+        },
+        {
+          "id": 276398,
+          "npcId": 11032,
+          "boss": "Malor the Zealous",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/stratholme"
+        },
+        {
+          "id": 276399,
+          "npcId": 11032,
+          "boss": "Malor the Zealous",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/stratholme"
+        },
+        {
+          "id": 276419,
+          "npcId": 11120,
+          "boss": "Crimson Hammersmith",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/stratholme"
         }
       ]
     },
@@ -3821,6 +4337,792 @@
           "id": 22433,
           "npcId": 1853,
           "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 14340,
+          "npcId": 10508,
+          "boss": "Ras Frostwhisper",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14502,
+          "npcId": 10508,
+          "boss": "Ras Frostwhisper",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14525,
+          "npcId": 10508,
+          "boss": "Ras Frostwhisper",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14611,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14611,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14611,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14611,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14611,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14611,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14612,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14612,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14612,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14612,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14612,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14612,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14614,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14614,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14614,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14614,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14614,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14614,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14615,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14615,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14615,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14615,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14615,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14615,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14616,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14616,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14616,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14616,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14616,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14616,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14620,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14620,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14620,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14620,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14620,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14620,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14621,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14621,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14621,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14621,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14621,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14621,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14622,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14622,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14622,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14622,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14622,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14622,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14623,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14623,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14623,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14623,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14623,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14623,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14624,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14624,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14624,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14624,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14624,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14624,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14626,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14626,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14626,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14626,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14626,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14626,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14629,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14629,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14629,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14629,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14629,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14629,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14631,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14631,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14631,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14631,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14631,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14631,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14632,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14632,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14632,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14632,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14632,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14632,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14633,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14633,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14633,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14633,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14633,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14633,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14636,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14636,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14636,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14636,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14636,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14636,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14637,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14637,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14637,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14637,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14637,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14637,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14638,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14638,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14638,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14638,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14638,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14638,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14640,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14640,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14640,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14640,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14640,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14640,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14641,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14641,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14641,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14641,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14641,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 14641,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 18694,
+          "npcId": 10508,
+          "boss": "Ras Frostwhisper",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 18695,
+          "npcId": 10508,
+          "boss": "Ras Frostwhisper",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 23201,
+          "npcId": 10502,
+          "boss": "Lady Illucia Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 23201,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 23201,
+          "npcId": 10505,
+          "boss": "Instructor Malicia",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 23201,
+          "npcId": 10507,
+          "boss": "The Ravenian",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 23201,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+        },
+        {
+          "id": 23201,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
         }
       ]
     },
@@ -4218,6 +5520,30 @@
           "id": 276743,
           "npcId": 256236,
           "boss": "The Questioner"
+        },
+        {
+          "id": 276732,
+          "npcId": 255391,
+          "boss": "Overseer Wrex",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/alcaz-prison"
+        },
+        {
+          "id": 276737,
+          "npcId": 255997,
+          "boss": "Tidemistress Ca'zass",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/alcaz-prison"
+        },
+        {
+          "id": 276738,
+          "npcId": 257016,
+          "boss": "Katerina the Cleaner",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/alcaz-prison"
+        },
+        {
+          "id": 276740,
+          "npcId": 257016,
+          "boss": "Katerina the Cleaner",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/alcaz-prison"
         }
       ]
     },
@@ -4291,6 +5617,18 @@
           "id": 280068,
           "npcId": 247209,
           "boss": "Elder Shaman Bloodmane"
+        },
+        {
+          "id": 280059,
+          "npcId": 247198,
+          "boss": "Bonesnout the Unbroken",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/blackmaw-hold"
+        },
+        {
+          "id": 280062,
+          "npcId": 247195,
+          "boss": "Withermaw",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/blackmaw-hold"
         }
       ]
     },
@@ -4359,6 +5697,24 @@
           "id": 274608,
           "npcId": 260243,
           "boss": "Min'loth the Serpent"
+        },
+        {
+          "id": 274610,
+          "npcId": 260243,
+          "boss": "Min'loth the Serpent",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/drowned-city"
+        },
+        {
+          "id": 274611,
+          "npcId": 263886,
+          "boss": "Primeval Elemental",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/drowned-city"
+        },
+        {
+          "id": 274613,
+          "npcId": 258924,
+          "boss": "Var'Taka",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/drowned-city"
         }
       ]
     },
@@ -4402,6 +5758,18 @@
           "id": 275005,
           "npcId": 258964,
           "boss": "Nar'gurk"
+        },
+        {
+          "id": 274999,
+          "npcId": 258972,
+          "boss": "Twilight Commander Zarmok",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/kroldok-stronghold"
+        },
+        {
+          "id": 275006,
+          "npcId": 258964,
+          "boss": "Nar'gurk",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/kroldok-stronghold"
         }
       ]
     },
@@ -4460,6 +5828,30 @@
           "id": 280021,
           "npcId": 262127,
           "boss": "Direhorn Matriarch"
+        },
+        {
+          "id": 280026,
+          "npcId": 262297,
+          "boss": "Snowtalon",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/shapers-terrace"
+        },
+        {
+          "id": 280027,
+          "npcId": 272561,
+          "boss": "Vitrix",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/shapers-terrace"
+        },
+        {
+          "id": 280031,
+          "npcId": 262081,
+          "boss": "Bolt",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/shapers-terrace"
+        },
+        {
+          "id": 280045,
+          "npcId": 262127,
+          "boss": "Direhorn Matriarch",
+          "evidence": "https://playfulls.com/loot-tables/dungeons/shapers-terrace"
         }
       ]
     },

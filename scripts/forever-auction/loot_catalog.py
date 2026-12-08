@@ -114,7 +114,7 @@ def raid_npcs(identities, zone, npcs):
             and identities.get(key(npc["name"]))==npc["id"]]
 
 
-def audit(database):
+def audit(database,secondary=True):
     catalog = MarketCatalog.load(database)
     raw = json.loads(database.read_bytes())
     npcs = {n["id"]:n for n in raw["npcs"]}
@@ -149,6 +149,9 @@ def audit(database):
         result["sources"][slug] = dict(zoneId=zone,name=zones[zone],kind="dungeon",source=data["source"],drops=drops)
     if proofs:
         raise ValueError("Unused dungeon evidence, review changed source rows")
+    if secondary:
+        from dungeon_crosscheck import apply, OUTPUT
+        apply(result,report,catalog,npcs,json.loads(OUTPUT.read_bytes()))
     raids = json.loads((HERE/"raid-evidence.json").read_bytes())
     if set(raids)!={"barrow-deeps","hyjal-summit","onyxias-lair"}:
         raise ValueError("Review changed raid list")

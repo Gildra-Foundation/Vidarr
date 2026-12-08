@@ -1,0 +1,4751 @@
+{
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "locations": {
+    "ragefire-chasm": {
+      "source": "https://playfulls.com/loot-tables/dungeons/ragefire-chasm",
+      "total": 24,
+      "counts": {
+        "outsideCatalog": 12,
+        "existing": 12
+      },
+      "sha256": "f07132b003a3967e1ba1c1f3ad05f21b45a7a565d72c09be3a272426b9161cf9",
+      "additions": [],
+      "rejected": [
+        [
+          252780,
+          "Bazzalan",
+          "outsideCatalog"
+        ],
+        [
+          252782,
+          "Bazzalan",
+          "outsideCatalog"
+        ],
+        [
+          253908,
+          "Bazzalan",
+          "outsideCatalog"
+        ],
+        [
+          253910,
+          "Bazzalan",
+          "outsideCatalog"
+        ],
+        [
+          251360,
+          "Jergosh the Invoker",
+          "outsideCatalog"
+        ],
+        [
+          253906,
+          "Jergosh the Invoker",
+          "outsideCatalog"
+        ],
+        [
+          252781,
+          "Oggleflint",
+          "outsideCatalog"
+        ],
+        [
+          252782,
+          "Oggleflint",
+          "outsideCatalog"
+        ],
+        [
+          251361,
+          "Taragaman the Hungerer",
+          "outsideCatalog"
+        ],
+        [
+          251362,
+          "Taragaman the Hungerer",
+          "outsideCatalog"
+        ],
+        [
+          251363,
+          "Taragaman the Hungerer",
+          "outsideCatalog"
+        ],
+        [
+          252782,
+          "Taragaman the Hungerer",
+          "outsideCatalog"
+        ]
+      ]
+    },
+    "the-deadmines": {
+      "source": "https://playfulls.com/loot-tables/dungeons/deadmines",
+      "total": 69,
+      "counts": {
+        "existing": 25,
+        "outsideCatalog": 34,
+        "alreadyReviewed": 3,
+        "bossOrZone": 7
+      },
+      "sha256": "3ed00f80a6c716dae00343eabdcc9f47ff71a8879898afd2638fe3eed12a7b42",
+      "additions": [],
+      "rejected": [
+        [
+          8490,
+          "Cookie",
+          "outsideCatalog"
+        ],
+        [
+          251360,
+          "Cookie",
+          "outsideCatalog"
+        ],
+        [
+          252778,
+          "Cookie",
+          "outsideCatalog"
+        ],
+        [
+          252779,
+          "Cookie",
+          "outsideCatalog"
+        ],
+        [
+          253910,
+          "Cookie",
+          "outsideCatalog"
+        ],
+        [
+          253912,
+          "Cookie",
+          "outsideCatalog"
+        ],
+        [
+          273102,
+          "Cookie",
+          "outsideCatalog"
+        ],
+        [
+          2874,
+          "Edwin VanCleef",
+          "outsideCatalog"
+        ],
+        [
+          252799,
+          "Edwin VanCleef",
+          "outsideCatalog"
+        ],
+        [
+          252800,
+          "Edwin VanCleef",
+          "outsideCatalog"
+        ],
+        [
+          252801,
+          "Edwin VanCleef",
+          "outsideCatalog"
+        ],
+        [
+          252803,
+          "Edwin VanCleef",
+          "outsideCatalog"
+        ],
+        [
+          253938,
+          "Edwin VanCleef",
+          "outsideCatalog"
+        ],
+        [
+          253948,
+          "Edwin VanCleef",
+          "outsideCatalog"
+        ],
+        [
+          252777,
+          "Gilnid",
+          "outsideCatalog"
+        ],
+        [
+          252778,
+          "Gilnid",
+          "outsideCatalog"
+        ],
+        [
+          252780,
+          "Gilnid",
+          "outsideCatalog"
+        ],
+        [
+          252782,
+          "Gilnid",
+          "outsideCatalog"
+        ],
+        [
+          253904,
+          "Gilnid",
+          "outsideCatalog"
+        ],
+        [
+          253906,
+          "Gilnid",
+          "outsideCatalog"
+        ],
+        [
+          273086,
+          "Gilnid",
+          "outsideCatalog"
+        ],
+        [
+          251362,
+          "Mr. Smite",
+          "outsideCatalog"
+        ],
+        [
+          252779,
+          "Mr. Smite",
+          "outsideCatalog"
+        ],
+        [
+          252780,
+          "Mr. Smite",
+          "outsideCatalog"
+        ],
+        [
+          252781,
+          "Mr. Smite",
+          "outsideCatalog"
+        ],
+        [
+          252782,
+          "Mr. Smite",
+          "outsideCatalog"
+        ],
+        [
+          251362,
+          "Rhahk'Zor",
+          "outsideCatalog"
+        ],
+        [
+          251364,
+          "Rhahk'Zor",
+          "outsideCatalog"
+        ],
+        [
+          253906,
+          "Rhahk'Zor",
+          "outsideCatalog"
+        ],
+        [
+          251360,
+          "Sneed",
+          "outsideCatalog"
+        ],
+        [
+          251364,
+          "Sneed",
+          "outsideCatalog"
+        ],
+        [
+          253902,
+          "Sneed",
+          "outsideCatalog"
+        ],
+        [
+          273092,
+          "Sneed",
+          "outsideCatalog"
+        ],
+        [
+          1929,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1934,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1936,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1951,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          8492,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          10400,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10401,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10402,
+          "Trash",
+          "bossOrZone"
+        ]
+      ]
+    },
+    "wailing-caverns": {
+      "source": "https://playfulls.com/loot-tables/dungeons/wailing-caverns",
+      "total": 28,
+      "counts": {
+        "existing": 25,
+        "alreadyReviewed": 1,
+        "outsideCatalog": 1,
+        "bossOrZone": 1
+      },
+      "sha256": "7587c0c26d3d50cd68c56da321822070930509e4aea86fb7f75619c1a4244fd6",
+      "additions": [],
+      "rejected": [
+        [
+          10441,
+          "Mutanus the Devourer",
+          "outsideCatalog"
+        ],
+        [
+          10413,
+          "Trash",
+          "bossOrZone"
+        ]
+      ]
+    },
+    "shadowfang-keep": {
+      "source": "https://playfulls.com/loot-tables/dungeons/shadowfang-keep",
+      "total": 41,
+      "counts": {
+        "existing": 24,
+        "alreadyReviewed": 1,
+        "outsideCatalog": 4,
+        "bossOrZone": 12
+      },
+      "sha256": "49e0cedbecc46bd1b7073e05aeb511375a25b88b60fe2f44e5e8568ce21e7ef8",
+      "additions": [],
+      "rejected": [
+        [
+          277490,
+          "Baron Silverlaine",
+          "outsideCatalog"
+        ],
+        [
+          6341,
+          "Commander Springvale",
+          "bossOrZone"
+        ],
+        [
+          273105,
+          "Commander Springvale",
+          "outsideCatalog"
+        ],
+        [
+          251380,
+          "Fenrus the Devourer",
+          "outsideCatalog"
+        ],
+        [
+          273096,
+          "Razorclaw the Butcher",
+          "outsideCatalog"
+        ],
+        [
+          1318,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1482,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1483,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1484,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1489,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1935,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1974,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          2205,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          2292,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          2807,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          3194,
+          "Trash",
+          "bossOrZone"
+        ]
+      ]
+    },
+    "blackfathom-deeps": {
+      "source": "https://playfulls.com/loot-tables/dungeons/blackfathom-deeps",
+      "total": 88,
+      "counts": {
+        "existing": 23,
+        "outsideCatalog": 36,
+        "alreadyReviewed": 9,
+        "bossOrZone": 16,
+        "noDrop": 4
+      },
+      "sha256": "e950615f648f618eb8f0e4c59ae0eddb199027a917b1b8fb74f54b45798fd644",
+      "additions": [],
+      "rejected": [
+        [
+          251376,
+          "Aku'mai",
+          "outsideCatalog"
+        ],
+        [
+          251377,
+          "Aku'mai",
+          "outsideCatalog"
+        ],
+        [
+          251378,
+          "Aku'mai",
+          "outsideCatalog"
+        ],
+        [
+          252515,
+          "Aku'mai",
+          "bossOrZone"
+        ],
+        [
+          252821,
+          "Aku'mai",
+          "outsideCatalog"
+        ],
+        [
+          252824,
+          "Aku'mai",
+          "outsideCatalog"
+        ],
+        [
+          253980,
+          "Aku'mai",
+          "outsideCatalog"
+        ],
+        [
+          253984,
+          "Aku'mai",
+          "outsideCatalog"
+        ],
+        [
+          1470,
+          "Gelihast",
+          "outsideCatalog"
+        ],
+        [
+          251375,
+          "Gelihast",
+          "outsideCatalog"
+        ],
+        [
+          252456,
+          "Gelihast",
+          "bossOrZone"
+        ],
+        [
+          252512,
+          "Gelihast",
+          "bossOrZone"
+        ],
+        [
+          252513,
+          "Gelihast",
+          "noDrop"
+        ],
+        [
+          252514,
+          "Gelihast",
+          "bossOrZone"
+        ],
+        [
+          252515,
+          "Gelihast",
+          "bossOrZone"
+        ],
+        [
+          252820,
+          "Gelihast",
+          "outsideCatalog"
+        ],
+        [
+          252821,
+          "Gelihast",
+          "outsideCatalog"
+        ],
+        [
+          252825,
+          "Gelihast",
+          "outsideCatalog"
+        ],
+        [
+          253978,
+          "Gelihast",
+          "outsideCatalog"
+        ],
+        [
+          253980,
+          "Gelihast",
+          "outsideCatalog"
+        ],
+        [
+          273141,
+          "Gelihast",
+          "outsideCatalog"
+        ],
+        [
+          251382,
+          "Ghamoo-ra",
+          "outsideCatalog"
+        ],
+        [
+          252801,
+          "Ghamoo-ra",
+          "outsideCatalog"
+        ],
+        [
+          253940,
+          "Ghamoo-ra",
+          "outsideCatalog"
+        ],
+        [
+          253942,
+          "Ghamoo-ra",
+          "outsideCatalog"
+        ],
+        [
+          251382,
+          "Lady Sarevess",
+          "outsideCatalog"
+        ],
+        [
+          251383,
+          "Lady Sarevess",
+          "outsideCatalog"
+        ],
+        [
+          252798,
+          "Lady Sarevess",
+          "outsideCatalog"
+        ],
+        [
+          253944,
+          "Lady Sarevess",
+          "outsideCatalog"
+        ],
+        [
+          251377,
+          "Lorgus Jett",
+          "outsideCatalog"
+        ],
+        [
+          252513,
+          "Lorgus Jett",
+          "noDrop"
+        ],
+        [
+          253978,
+          "Lorgus Jett",
+          "outsideCatalog"
+        ],
+        [
+          253982,
+          "Lorgus Jett",
+          "outsideCatalog"
+        ],
+        [
+          251375,
+          "Old Serra'kis",
+          "outsideCatalog"
+        ],
+        [
+          252825,
+          "Old Serra'kis",
+          "outsideCatalog"
+        ],
+        [
+          253978,
+          "Old Serra'kis",
+          "outsideCatalog"
+        ],
+        [
+          253982,
+          "Old Serra'kis",
+          "outsideCatalog"
+        ],
+        [
+          1454,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1481,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1486,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1491,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          2034,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          2271,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          2567,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          3413,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          3414,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          3415,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          3416,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          3417,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          252513,
+          "Twilight Lord Kelris",
+          "noDrop"
+        ],
+        [
+          252820,
+          "Twilight Lord Kelris",
+          "outsideCatalog"
+        ],
+        [
+          252821,
+          "Twilight Lord Kelris",
+          "outsideCatalog"
+        ],
+        [
+          252822,
+          "Twilight Lord Kelris",
+          "outsideCatalog"
+        ],
+        [
+          252823,
+          "Twilight Lord Kelris",
+          "outsideCatalog"
+        ],
+        [
+          252825,
+          "Twilight Lord Kelris",
+          "outsideCatalog"
+        ],
+        [
+          253982,
+          "Twilight Lord Kelris",
+          "outsideCatalog"
+        ]
+      ]
+    },
+    "the-stockade": {
+      "source": "https://playfulls.com/loot-tables/dungeons/stormwind-stockade",
+      "total": 43,
+      "counts": {
+        "alreadyReviewed": 6,
+        "bossOrZone": 6,
+        "outsideCatalog": 13,
+        "existing": 16,
+        "noDrop": 2
+      },
+      "sha256": "8d4f1d55a543d840ec263e94060bc805591ca1b923af726c5607b4973c3bb307",
+      "additions": [],
+      "rejected": [
+        [
+          252515,
+          "Bazil Thredd",
+          "bossOrZone"
+        ],
+        [
+          252824,
+          "Bazil Thredd",
+          "outsideCatalog"
+        ],
+        [
+          253976,
+          "Bazil Thredd",
+          "outsideCatalog"
+        ],
+        [
+          253986,
+          "Bazil Thredd",
+          "outsideCatalog"
+        ],
+        [
+          251375,
+          "Dextren Ward",
+          "outsideCatalog"
+        ],
+        [
+          251376,
+          "Dextren Ward",
+          "outsideCatalog"
+        ],
+        [
+          252514,
+          "Dextren Ward",
+          "bossOrZone"
+        ],
+        [
+          252515,
+          "Dextren Ward",
+          "bossOrZone"
+        ],
+        [
+          252820,
+          "Dextren Ward",
+          "outsideCatalog"
+        ],
+        [
+          252821,
+          "Dextren Ward",
+          "outsideCatalog"
+        ],
+        [
+          251377,
+          "Hamhock",
+          "outsideCatalog"
+        ],
+        [
+          252513,
+          "Hamhock",
+          "noDrop"
+        ],
+        [
+          251379,
+          "Kam Deepfury",
+          "outsideCatalog"
+        ],
+        [
+          252513,
+          "Kam Deepfury",
+          "noDrop"
+        ],
+        [
+          252515,
+          "Kam Deepfury",
+          "bossOrZone"
+        ],
+        [
+          252825,
+          "Kam Deepfury",
+          "outsideCatalog"
+        ],
+        [
+          251380,
+          "Targorr the Dread",
+          "outsideCatalog"
+        ],
+        [
+          251382,
+          "Targorr the Dread",
+          "outsideCatalog"
+        ],
+        [
+          253942,
+          "Targorr the Dread",
+          "outsideCatalog"
+        ],
+        [
+          1076,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          274092,
+          "Trash",
+          "bossOrZone"
+        ]
+      ]
+    },
+    "gnomeregan": {
+      "source": "https://playfulls.com/loot-tables/dungeons/gnomeregan",
+      "total": 43,
+      "counts": {
+        "existing": 15,
+        "outsideCatalog": 17,
+        "alreadyReviewed": 1,
+        "bossOrZone": 10
+      },
+      "sha256": "37bb9d79299e1ffd736374836d6050163f35620ba25bce3c8ab3db4a9da4b7e1",
+      "additions": [],
+      "rejected": [
+        [
+          274049,
+          "Crowd Pummeler 9-60",
+          "outsideCatalog"
+        ],
+        [
+          6893,
+          "Electrocutioner 6000",
+          "outsideCatalog"
+        ],
+        [
+          4411,
+          "Mekgineer Thermaplugg",
+          "outsideCatalog"
+        ],
+        [
+          4413,
+          "Mekgineer Thermaplugg",
+          "outsideCatalog"
+        ],
+        [
+          4415,
+          "Mekgineer Thermaplugg",
+          "outsideCatalog"
+        ],
+        [
+          7742,
+          "Mekgineer Thermaplugg",
+          "outsideCatalog"
+        ],
+        [
+          11828,
+          "Mekgineer Thermaplugg",
+          "outsideCatalog"
+        ],
+        [
+          7191,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          9279,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          9280,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          9281,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          9282,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          9308,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          9316,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          9326,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          9327,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          9485,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9486,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9487,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9488,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9489,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9490,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9491,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9508,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9509,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9510,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          11827,
+          "Trash",
+          "outsideCatalog"
+        ]
+      ]
+    },
+    "razorfen-kraul": {
+      "source": "https://playfulls.com/loot-tables/dungeons/razorfen-kraul",
+      "total": 49,
+      "counts": {
+        "existing": 18,
+        "outsideCatalog": 6,
+        "alreadyReviewed": 9,
+        "noDrop": 2,
+        "bossOrZone": 14
+      },
+      "sha256": "8ebc51999e165335ac52fbffdfea74bef86da63e0ad5318a5f8a7a813ec4c65c",
+      "additions": [],
+      "rejected": [
+        [
+          251378,
+          "Agathelos the Raging",
+          "outsideCatalog"
+        ],
+        [
+          252513,
+          "Agathelos the Raging",
+          "noDrop"
+        ],
+        [
+          252820,
+          "Aggem Thorncurse",
+          "outsideCatalog"
+        ],
+        [
+          17008,
+          "Charlga Razorflank",
+          "outsideCatalog"
+        ],
+        [
+          252515,
+          "Charlga Razorflank",
+          "bossOrZone"
+        ],
+        [
+          273103,
+          "Charlga Razorflank",
+          "outsideCatalog"
+        ],
+        [
+          252515,
+          "Death Speaker Jargba",
+          "bossOrZone"
+        ],
+        [
+          251379,
+          "Overlord Ramtusk",
+          "outsideCatalog"
+        ],
+        [
+          252512,
+          "Overlord Ramtusk",
+          "bossOrZone"
+        ],
+        [
+          252513,
+          "Overlord Ramtusk",
+          "noDrop"
+        ],
+        [
+          252515,
+          "Overlord Ramtusk",
+          "bossOrZone"
+        ],
+        [
+          252821,
+          "Overlord Ramtusk",
+          "outsideCatalog"
+        ],
+        [
+          776,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1488,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1727,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1975,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1976,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          1978,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          2039,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          2264,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          2549,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          4438,
+          "Trash",
+          "bossOrZone"
+        ]
+      ]
+    },
+    "scarlet-monastery": {
+      "source": "https://playfulls.com/loot-tables/dungeons/scarlet-monastery",
+      "total": 62,
+      "counts": {
+        "alreadyReviewed": 6,
+        "existing": 22,
+        "noDrop": 2,
+        "outsideCatalog": 2,
+        "additional": 2,
+        "bossOrZone": 28
+      },
+      "sha256": "3cd7b106c606429bebae14d3d0a2b64265b8fa45b0977fb233499fd90049e9e6",
+      "additions": [
+        [
+          10330,
+          3975
+        ],
+        [
+          274295,
+          3975
+        ]
+      ],
+      "rejected": [
+        [
+          252513,
+          "Bloodmage Thalnos",
+          "noDrop"
+        ],
+        [
+          252822,
+          "Bloodmage Thalnos",
+          "outsideCatalog"
+        ],
+        [
+          252513,
+          "Interrogator Vishas",
+          "noDrop"
+        ],
+        [
+          1992,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          2262,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          5756,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          5819,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7727,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7728,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7729,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7730,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7736,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7752,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7753,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7754,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7755,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7757,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7758,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7759,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7760,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7761,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7786,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          7787,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          8225,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          8226,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10328,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10329,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10330,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10331,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10332,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10333,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          23192,
+          "Trash",
+          "outsideCatalog"
+        ]
+      ]
+    },
+    "uldaman": {
+      "source": "https://playfulls.com/loot-tables/dungeons/uldaman",
+      "total": 53,
+      "counts": {
+        "alreadyReviewed": 7,
+        "existing": 12,
+        "additional": 7,
+        "outsideCatalog": 4,
+        "bossOrZone": 22,
+        "variant": 1
+      },
+      "sha256": "9937a24b7008672542f6a6929feed2e2ff89a9b4fcb6c64117dcec9e471feefd",
+      "additions": [
+        [
+          274425,
+          7023
+        ],
+        [
+          274428,
+          7023
+        ],
+        [
+          274430,
+          7023
+        ],
+        [
+          274431,
+          7206
+        ],
+        [
+          274432,
+          2748
+        ],
+        [
+          274484,
+          7228
+        ],
+        [
+          274485,
+          7023
+        ]
+      ],
+      "rejected": [
+        [
+          7670,
+          "Grimlok",
+          "outsideCatalog"
+        ],
+        [
+          8053,
+          "Obsidian Sentinel",
+          "outsideCatalog"
+        ],
+        [
+          7741,
+          "Revelosh",
+          "outsideCatalog"
+        ],
+        [
+          7666,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          9381,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9383,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9384,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9386,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9391,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9392,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9393,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9396,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9397,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9406,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9420,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9422,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9423,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9424,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9425,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9426,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9427,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9428,
+          "Trash",
+          "variant"
+        ],
+        [
+          9429,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9430,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9431,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9432,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9465,
+          "Trash",
+          "bossOrZone"
+        ]
+      ]
+    },
+    "razorfen-downs": {
+      "source": "https://playfulls.com/loot-tables/dungeons/razorfen-downs",
+      "total": 32,
+      "counts": {
+        "existing": 17,
+        "additional": 3,
+        "bossOrZone": 11,
+        "alreadyReviewed": 1
+      },
+      "sha256": "8fea7e3547512324e6352d525f08e377ddd3648b91c5c79fe0d5c1c3d0b85827",
+      "additions": [
+        [
+          274380,
+          7356
+        ],
+        [
+          274381,
+          7358
+        ],
+        [
+          274385,
+          8567
+        ]
+      ],
+      "rejected": [
+        [
+          10567,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10570,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10571,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10572,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10573,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10574,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10578,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10581,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10582,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10583,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10584,
+          "Trash",
+          "bossOrZone"
+        ]
+      ]
+    },
+    "zul-farrak": {
+      "source": "https://playfulls.com/loot-tables/dungeons/zulfarrak",
+      "total": 46,
+      "counts": {
+        "existing": 16,
+        "alreadyReviewed": 1,
+        "bossOrZone": 10,
+        "additional": 11,
+        "outsideCatalog": 4,
+        "variant": 1,
+        "missingClientRecord": 3
+      },
+      "sha256": "e5a27273e879c1a91946b1a1901ab45566bb007cd6cec8839eb711c4096ad541",
+      "additions": [
+        [
+          274638,
+          7272
+        ],
+        [
+          274639,
+          7272
+        ],
+        [
+          274641,
+          7272
+        ],
+        [
+          274642,
+          7271
+        ],
+        [
+          274643,
+          7796
+        ],
+        [
+          274644,
+          7796
+        ],
+        [
+          274645,
+          7796
+        ],
+        [
+          274651,
+          7795
+        ],
+        [
+          274652,
+          7795
+        ],
+        [
+          274653,
+          7795
+        ],
+        [
+          274657,
+          7273
+        ]
+      ],
+      "rejected": [
+        [
+          274654,
+          "Chief Ukorz Sandscalp",
+          "bossOrZone"
+        ],
+        [
+          274655,
+          "Chief Ukorz Sandscalp",
+          "bossOrZone"
+        ],
+        [
+          9234,
+          "Hydromancer Velratha",
+          "outsideCatalog"
+        ],
+        [
+          10661,
+          "Hydromancer Velratha",
+          "outsideCatalog"
+        ],
+        [
+          9471,
+          "Nekrum Gutchewer",
+          "outsideCatalog"
+        ],
+        [
+          10660,
+          "Theka the Martyr",
+          "outsideCatalog"
+        ],
+        [
+          862,
+          "Trash",
+          "variant"
+        ],
+        [
+          2040,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          5616,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          6440,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9243,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9480,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9481,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9482,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9483,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          9484,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          9511,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          9512,
+          "Trash",
+          "bossOrZone"
+        ]
+      ]
+    },
+    "maraudon": {
+      "source": "https://playfulls.com/loot-tables/dungeons/maraudon",
+      "total": 41,
+      "counts": {
+        "existing": 26,
+        "alreadyReviewed": 6,
+        "additional": 9
+      },
+      "sha256": "48efcbeab6e0b6fef8ce519c24dbd7bdabd9fe102d95ed82ba436d5c36770d63",
+      "additions": [
+        [
+          17707,
+          12201
+        ],
+        [
+          17710,
+          12201
+        ],
+        [
+          17711,
+          12201
+        ],
+        [
+          17713,
+          12201
+        ],
+        [
+          17714,
+          12201
+        ],
+        [
+          17715,
+          12201
+        ],
+        [
+          17766,
+          12201
+        ],
+        [
+          17780,
+          12201
+        ],
+        [
+          275864,
+          12236
+        ]
+      ],
+      "rejected": []
+    },
+    "sunken-temple": {
+      "source": "https://playfulls.com/loot-tables/dungeons/sunken-temple",
+      "total": 70,
+      "counts": {
+        "existing": 5,
+        "alreadyReviewed": 1,
+        "additional": 36,
+        "missingClientRecord": 6,
+        "variant": 9,
+        "outsideCatalog": 3,
+        "bossOrZone": 10
+      },
+      "sha256": "b8f94e90ca9280a19c55c43a0bde7cfa4eb115f9cece4a5e35477ca2171c3794",
+      "additions": [
+        [
+          10797,
+          5719
+        ],
+        [
+          10797,
+          5720
+        ],
+        [
+          10797,
+          5721
+        ],
+        [
+          10797,
+          5722
+        ],
+        [
+          10829,
+          5709
+        ],
+        [
+          10833,
+          5709
+        ],
+        [
+          10835,
+          5709
+        ],
+        [
+          10836,
+          5709
+        ],
+        [
+          10837,
+          5709
+        ],
+        [
+          10838,
+          8443
+        ],
+        [
+          10842,
+          8443
+        ],
+        [
+          10843,
+          8443
+        ],
+        [
+          10844,
+          8443
+        ],
+        [
+          10845,
+          8443
+        ],
+        [
+          10846,
+          8443
+        ],
+        [
+          10847,
+          5709
+        ],
+        [
+          12243,
+          5719
+        ],
+        [
+          12243,
+          5720
+        ],
+        [
+          12243,
+          5721
+        ],
+        [
+          12243,
+          5722
+        ],
+        [
+          12463,
+          5719
+        ],
+        [
+          12463,
+          5720
+        ],
+        [
+          12463,
+          5721
+        ],
+        [
+          12463,
+          5722
+        ],
+        [
+          12464,
+          5719
+        ],
+        [
+          12464,
+          5720
+        ],
+        [
+          12464,
+          5721
+        ],
+        [
+          12464,
+          5722
+        ],
+        [
+          12465,
+          5719
+        ],
+        [
+          12465,
+          5720
+        ],
+        [
+          12465,
+          5721
+        ],
+        [
+          12465,
+          5722
+        ],
+        [
+          12466,
+          5719
+        ],
+        [
+          12466,
+          5720
+        ],
+        [
+          12466,
+          5721
+        ],
+        [
+          12466,
+          5722
+        ]
+      ],
+      "rejected": [
+        [
+          12462,
+          "Avatar of Hakkar",
+          "missingClientRecord"
+        ],
+        [
+          10795,
+          "Dreamscythe",
+          "variant"
+        ],
+        [
+          10796,
+          "Dreamscythe",
+          "variant"
+        ],
+        [
+          10795,
+          "Hazzas",
+          "variant"
+        ],
+        [
+          10796,
+          "Hazzas",
+          "variant"
+        ],
+        [
+          10795,
+          "Morphaz",
+          "variant"
+        ],
+        [
+          10796,
+          "Morphaz",
+          "variant"
+        ],
+        [
+          10454,
+          "Shade of Eranikus",
+          "outsideCatalog"
+        ],
+        [
+          10828,
+          "Shade of Eranikus",
+          "variant"
+        ],
+        [
+          10623,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          10624,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10625,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10626,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10627,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          10628,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          10629,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          10630,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          10631,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10632,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10633,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10634,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10780,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10781,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          10782,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          15733,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16216,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          10795,
+          "Weaver",
+          "variant"
+        ],
+        [
+          10796,
+          "Weaver",
+          "variant"
+        ]
+      ]
+    },
+    "blackrock-depths": {
+      "source": "https://playfulls.com/loot-tables/dungeons/blackrock-depths",
+      "total": 115,
+      "counts": {
+        "existing": 64,
+        "outsideCatalog": 22,
+        "alreadyReviewed": 6,
+        "additional": 2,
+        "bossOrZone": 10,
+        "variant": 1,
+        "missingClientRecord": 10
+      },
+      "sha256": "22c1a932d0aa88257577a0f32d12dc211d1a083496637339fa27c7a09bd94e8e",
+      "additions": [
+        [
+          11841,
+          9033
+        ],
+        [
+          276879,
+          9502
+        ]
+      ],
+      "rejected": [
+        [
+          23320,
+          "Ambassador Flamelash",
+          "outsideCatalog"
+        ],
+        [
+          273122,
+          "Ambassador Flamelash",
+          "outsideCatalog"
+        ],
+        [
+          12033,
+          "Emperor Dagran Thaurissan",
+          "outsideCatalog"
+        ],
+        [
+          272019,
+          "Emperor Dagran Thaurissan",
+          "outsideCatalog"
+        ],
+        [
+          11840,
+          "Fineous Darkvire",
+          "outsideCatalog"
+        ],
+        [
+          273113,
+          "Golem Lord Argelmach",
+          "outsideCatalog"
+        ],
+        [
+          273127,
+          "Golem Lord Argelmach",
+          "outsideCatalog"
+        ],
+        [
+          11140,
+          "High Interrogator Gerstahn",
+          "outsideCatalog"
+        ],
+        [
+          19268,
+          "Lord Incendius",
+          "outsideCatalog"
+        ],
+        [
+          11813,
+          "Lord Roccor",
+          "outsideCatalog"
+        ],
+        [
+          11207,
+          "Pyromancer Loregrain",
+          "outsideCatalog"
+        ],
+        [
+          11920,
+          "The Seven",
+          "bossOrZone"
+        ],
+        [
+          11921,
+          "The Seven",
+          "bossOrZone"
+        ],
+        [
+          11922,
+          "The Seven",
+          "bossOrZone"
+        ],
+        [
+          11923,
+          "The Seven",
+          "bossOrZone"
+        ],
+        [
+          11925,
+          "The Seven",
+          "bossOrZone"
+        ],
+        [
+          11926,
+          "The Seven",
+          "bossOrZone"
+        ],
+        [
+          11927,
+          "The Seven",
+          "bossOrZone"
+        ],
+        [
+          11929,
+          "The Seven",
+          "bossOrZone"
+        ],
+        [
+          11611,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          11614,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          11615,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          12527,
+          "Trash",
+          "variant"
+        ],
+        [
+          12528,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          12531,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          12532,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          12535,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          12542,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          12546,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          12547,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          12549,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          12550,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          12551,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          12552,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          12555,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          15770,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          15781,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16048,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16049,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16053,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          18654,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          18661,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          251467,
+          "Trash",
+          "outsideCatalog"
+        ]
+      ]
+    },
+    "blackrock-spire": {
+      "source": "https://playfulls.com/loot-tables/dungeons/blackrock-spire",
+      "total": 125,
+      "counts": {
+        "existing": 84,
+        "outsideCatalog": 24,
+        "additional": 1,
+        "alreadyReviewed": 4,
+        "missingClientRecord": 1,
+        "bossOrZone": 11
+      },
+      "sha256": "fb60a89705edb812247f773556a60a55111427fefb7537776def1c5b21894fe1",
+      "additions": [
+        [
+          13164,
+          9568
+        ]
+      ],
+      "rejected": [
+        [
+          13519,
+          "General Drakkisath",
+          "outsideCatalog"
+        ],
+        [
+          15730,
+          "General Drakkisath",
+          "outsideCatalog"
+        ],
+        [
+          12336,
+          "Highlord Omokk",
+          "outsideCatalog"
+        ],
+        [
+          12534,
+          "Highlord Omokk",
+          "outsideCatalog"
+        ],
+        [
+          12337,
+          "Overlord Wyrmthalak",
+          "outsideCatalog"
+        ],
+        [
+          12780,
+          "Overlord Wyrmthalak",
+          "outsideCatalog"
+        ],
+        [
+          23320,
+          "Pyroguard Emberseer",
+          "outsideCatalog"
+        ],
+        [
+          12835,
+          "Quartermaster Zigris",
+          "outsideCatalog"
+        ],
+        [
+          13247,
+          "Quartermaster Zigris",
+          "outsideCatalog"
+        ],
+        [
+          19227,
+          "The Beast",
+          "outsideCatalog"
+        ],
+        [
+          24101,
+          "The Beast",
+          "outsideCatalog"
+        ],
+        [
+          9214,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          12219,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          12586,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          13260,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          13494,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          14513,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          15749,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          15775,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16244,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16247,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16250,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16673,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16680,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16681,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16683,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16685,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16696,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16703,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16713,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16716,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16735,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16736,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          24102,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          18784,
+          "Urok Doomhowl",
+          "outsideCatalog"
+        ],
+        [
+          12335,
+          "War Master Voone",
+          "outsideCatalog"
+        ]
+      ]
+    },
+    "dire-maul": {
+      "source": "https://playfulls.com/loot-tables/dungeons/dire-maul",
+      "total": 146,
+      "counts": {
+        "existing": 83,
+        "alreadyReviewed": 6,
+        "outsideCatalog": 24,
+        "missingClientRecord": 23,
+        "additional": 8,
+        "bossOrZone": 1,
+        "variant": 1
+      },
+      "sha256": "10aff5182ec8d5ba33ab293463ee868d28d836701642012a5195de5f67a375b7",
+      "additions": [
+        [
+          18451,
+          14323
+        ],
+        [
+          18451,
+          14326
+        ],
+        [
+          18462,
+          14323
+        ],
+        [
+          18462,
+          14326
+        ],
+        [
+          18463,
+          14323
+        ],
+        [
+          18463,
+          14326
+        ],
+        [
+          18464,
+          14323
+        ],
+        [
+          18464,
+          14326
+        ]
+      ],
+      "rejected": [
+        [
+          18250,
+          "Guard Fengus",
+          "outsideCatalog"
+        ],
+        [
+          18266,
+          "Guard Fengus",
+          "outsideCatalog"
+        ],
+        [
+          18250,
+          "Guard Mol'dar",
+          "outsideCatalog"
+        ],
+        [
+          18268,
+          "Guard Mol'dar",
+          "outsideCatalog"
+        ],
+        [
+          18450,
+          "Guard Mol'dar",
+          "missingClientRecord"
+        ],
+        [
+          18458,
+          "Guard Mol'dar",
+          "missingClientRecord"
+        ],
+        [
+          18459,
+          "Guard Mol'dar",
+          "missingClientRecord"
+        ],
+        [
+          18460,
+          "Guard Mol'dar",
+          "missingClientRecord"
+        ],
+        [
+          18493,
+          "Guard Mol'dar",
+          "missingClientRecord"
+        ],
+        [
+          18494,
+          "Guard Mol'dar",
+          "missingClientRecord"
+        ],
+        [
+          18496,
+          "Guard Mol'dar",
+          "missingClientRecord"
+        ],
+        [
+          18497,
+          "Guard Mol'dar",
+          "missingClientRecord"
+        ],
+        [
+          18498,
+          "Guard Mol'dar",
+          "missingClientRecord"
+        ],
+        [
+          18250,
+          "Guard Slip'kik",
+          "outsideCatalog"
+        ],
+        [
+          18450,
+          "Guard Slip'kik",
+          "missingClientRecord"
+        ],
+        [
+          18458,
+          "Guard Slip'kik",
+          "missingClientRecord"
+        ],
+        [
+          18459,
+          "Guard Slip'kik",
+          "missingClientRecord"
+        ],
+        [
+          18460,
+          "Guard Slip'kik",
+          "missingClientRecord"
+        ],
+        [
+          18493,
+          "Guard Slip'kik",
+          "missingClientRecord"
+        ],
+        [
+          18494,
+          "Guard Slip'kik",
+          "missingClientRecord"
+        ],
+        [
+          18496,
+          "Guard Slip'kik",
+          "missingClientRecord"
+        ],
+        [
+          18497,
+          "Guard Slip'kik",
+          "missingClientRecord"
+        ],
+        [
+          18498,
+          "Guard Slip'kik",
+          "missingClientRecord"
+        ],
+        [
+          19268,
+          "Hydrospawn",
+          "outsideCatalog"
+        ],
+        [
+          18780,
+          "King Gordok",
+          "outsideCatalog"
+        ],
+        [
+          19258,
+          "King Gordok",
+          "outsideCatalog"
+        ],
+        [
+          22309,
+          "Magister Kalendris",
+          "outsideCatalog"
+        ],
+        [
+          18249,
+          "Pusillin",
+          "outsideCatalog"
+        ],
+        [
+          18267,
+          "Pusillin",
+          "outsideCatalog"
+        ],
+        [
+          9260,
+          "Stomper Kreeg",
+          "outsideCatalog"
+        ],
+        [
+          18269,
+          "Stomper Kreeg",
+          "outsideCatalog"
+        ],
+        [
+          18284,
+          "Stomper Kreeg",
+          "outsideCatalog"
+        ],
+        [
+          18287,
+          "Stomper Kreeg",
+          "outsideCatalog"
+        ],
+        [
+          18288,
+          "Stomper Kreeg",
+          "outsideCatalog"
+        ],
+        [
+          273120,
+          "Tendris Warpwood",
+          "outsideCatalog"
+        ],
+        [
+          18250,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          18255,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          18289,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          18295,
+          "Trash",
+          "variant"
+        ],
+        [
+          18296,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18297,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          18298,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18332,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          18333,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          18334,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          18338,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18340,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18344,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18640,
+          "Trash",
+          "outsideCatalog"
+        ]
+      ]
+    },
+    "stratholme": {
+      "source": "https://playfulls.com/loot-tables/dungeons/stratholme",
+      "total": 179,
+      "counts": {
+        "outsideCatalog": 34,
+        "existing": 103,
+        "alreadyReviewed": 12,
+        "missingClientRecord": 12,
+        "additional": 7,
+        "nonEquipment": 1,
+        "bossOrZone": 10
+      },
+      "sha256": "5eb4c997e02854a0f2e1a58496e5b3e626c89b939739a54a0b035a09b5909af0",
+      "additions": [
+        [
+          276394,
+          11058
+        ],
+        [
+          276395,
+          11058
+        ],
+        [
+          276396,
+          11058
+        ],
+        [
+          276397,
+          11032
+        ],
+        [
+          276398,
+          11032
+        ],
+        [
+          276399,
+          11032
+        ],
+        [
+          276419,
+          11120
+        ]
+      ],
+      "rejected": [
+        [
+          12811,
+          "Archivist Galford",
+          "outsideCatalog"
+        ],
+        [
+          22897,
+          "Archivist Galford",
+          "outsideCatalog"
+        ],
+        [
+          13250,
+          "Balnazzar",
+          "outsideCatalog"
+        ],
+        [
+          13520,
+          "Balnazzar",
+          "outsideCatalog"
+        ],
+        [
+          14512,
+          "Balnazzar",
+          "outsideCatalog"
+        ],
+        [
+          22334,
+          "Balnazzar",
+          "missingClientRecord"
+        ],
+        [
+          13335,
+          "Baron Rivendare",
+          "outsideCatalog"
+        ],
+        [
+          13514,
+          "Baroness Anastari",
+          "outsideCatalog"
+        ],
+        [
+          273124,
+          "Baroness Anastari",
+          "outsideCatalog"
+        ],
+        [
+          273131,
+          "Baroness Anastari",
+          "outsideCatalog"
+        ],
+        [
+          18783,
+          "Black Guard Swordsmith",
+          "outsideCatalog"
+        ],
+        [
+          276434,
+          "Black Guard Swordsmith",
+          "missingClientRecord"
+        ],
+        [
+          276455,
+          "Black Guard Swordsmith",
+          "missingClientRecord"
+        ],
+        [
+          276456,
+          "Black Guard Swordsmith",
+          "missingClientRecord"
+        ],
+        [
+          12839,
+          "Cannon Master Willey",
+          "outsideCatalog"
+        ],
+        [
+          18781,
+          "Crimson Hammersmith",
+          "outsideCatalog"
+        ],
+        [
+          276403,
+          "Crimson Hammersmith",
+          "missingClientRecord"
+        ],
+        [
+          276404,
+          "Crimson Hammersmith",
+          "missingClientRecord"
+        ],
+        [
+          273117,
+          "Ezra Grimm",
+          "outsideCatalog"
+        ],
+        [
+          273129,
+          "Ezra Grimm",
+          "outsideCatalog"
+        ],
+        [
+          13379,
+          "Hearthsinger Forresten",
+          "nonEquipment"
+        ],
+        [
+          12382,
+          "Magistrate Barthilas",
+          "outsideCatalog"
+        ],
+        [
+          12833,
+          "Maleki the Pallid",
+          "outsideCatalog"
+        ],
+        [
+          13509,
+          "Maleki the Pallid",
+          "outsideCatalog"
+        ],
+        [
+          12845,
+          "Malor the Zealous",
+          "outsideCatalog"
+        ],
+        [
+          13508,
+          "Nerub'enkan",
+          "outsideCatalog"
+        ],
+        [
+          12735,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          12811,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          12840,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          12841,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          12843,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          14495,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          15768,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          15777,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16052,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16248,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16249,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16671,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16681,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16685,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16697,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16702,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16710,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16714,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16723,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16736,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          17061,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18658,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          18736,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18741,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18742,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18743,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18744,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18745,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          249524,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          252937,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          254140,
+          "Trash",
+          "outsideCatalog"
+        ]
+      ]
+    },
+    "scholomance": {
+      "source": "https://playfulls.com/loot-tables/dungeons/scholomance",
+      "total": 272,
+      "counts": {
+        "existing": 56,
+        "outsideCatalog": 25,
+        "additional": 131,
+        "missingClientRecord": 46,
+        "variant": 6,
+        "bossOrZone": 8
+      },
+      "sha256": "faa746c19749f23e8af928cc8caee7900a68262fd879c31537c7ee3f66c8150c",
+      "additions": [
+        [
+          14340,
+          10508
+        ],
+        [
+          14502,
+          10508
+        ],
+        [
+          14525,
+          10508
+        ],
+        [
+          14611,
+          10502
+        ],
+        [
+          14611,
+          10504
+        ],
+        [
+          14611,
+          10505
+        ],
+        [
+          14611,
+          10507
+        ],
+        [
+          14611,
+          10901
+        ],
+        [
+          14611,
+          11261
+        ],
+        [
+          14612,
+          10502
+        ],
+        [
+          14612,
+          10504
+        ],
+        [
+          14612,
+          10505
+        ],
+        [
+          14612,
+          10507
+        ],
+        [
+          14612,
+          10901
+        ],
+        [
+          14612,
+          11261
+        ],
+        [
+          14614,
+          10502
+        ],
+        [
+          14614,
+          10504
+        ],
+        [
+          14614,
+          10505
+        ],
+        [
+          14614,
+          10507
+        ],
+        [
+          14614,
+          10901
+        ],
+        [
+          14614,
+          11261
+        ],
+        [
+          14615,
+          10502
+        ],
+        [
+          14615,
+          10504
+        ],
+        [
+          14615,
+          10505
+        ],
+        [
+          14615,
+          10507
+        ],
+        [
+          14615,
+          10901
+        ],
+        [
+          14615,
+          11261
+        ],
+        [
+          14616,
+          10502
+        ],
+        [
+          14616,
+          10504
+        ],
+        [
+          14616,
+          10505
+        ],
+        [
+          14616,
+          10507
+        ],
+        [
+          14616,
+          10901
+        ],
+        [
+          14616,
+          11261
+        ],
+        [
+          14620,
+          10502
+        ],
+        [
+          14620,
+          10504
+        ],
+        [
+          14620,
+          10505
+        ],
+        [
+          14620,
+          10507
+        ],
+        [
+          14620,
+          10901
+        ],
+        [
+          14620,
+          11261
+        ],
+        [
+          14621,
+          10502
+        ],
+        [
+          14621,
+          10504
+        ],
+        [
+          14621,
+          10505
+        ],
+        [
+          14621,
+          10507
+        ],
+        [
+          14621,
+          10901
+        ],
+        [
+          14621,
+          11261
+        ],
+        [
+          14622,
+          10502
+        ],
+        [
+          14622,
+          10504
+        ],
+        [
+          14622,
+          10505
+        ],
+        [
+          14622,
+          10507
+        ],
+        [
+          14622,
+          10901
+        ],
+        [
+          14622,
+          11261
+        ],
+        [
+          14623,
+          10502
+        ],
+        [
+          14623,
+          10504
+        ],
+        [
+          14623,
+          10505
+        ],
+        [
+          14623,
+          10507
+        ],
+        [
+          14623,
+          10901
+        ],
+        [
+          14623,
+          11261
+        ],
+        [
+          14624,
+          10502
+        ],
+        [
+          14624,
+          10504
+        ],
+        [
+          14624,
+          10505
+        ],
+        [
+          14624,
+          10507
+        ],
+        [
+          14624,
+          10901
+        ],
+        [
+          14624,
+          11261
+        ],
+        [
+          14626,
+          10502
+        ],
+        [
+          14626,
+          10504
+        ],
+        [
+          14626,
+          10505
+        ],
+        [
+          14626,
+          10507
+        ],
+        [
+          14626,
+          10901
+        ],
+        [
+          14626,
+          11261
+        ],
+        [
+          14629,
+          10502
+        ],
+        [
+          14629,
+          10504
+        ],
+        [
+          14629,
+          10505
+        ],
+        [
+          14629,
+          10507
+        ],
+        [
+          14629,
+          10901
+        ],
+        [
+          14629,
+          11261
+        ],
+        [
+          14631,
+          10502
+        ],
+        [
+          14631,
+          10504
+        ],
+        [
+          14631,
+          10505
+        ],
+        [
+          14631,
+          10507
+        ],
+        [
+          14631,
+          10901
+        ],
+        [
+          14631,
+          11261
+        ],
+        [
+          14632,
+          10502
+        ],
+        [
+          14632,
+          10504
+        ],
+        [
+          14632,
+          10505
+        ],
+        [
+          14632,
+          10507
+        ],
+        [
+          14632,
+          10901
+        ],
+        [
+          14632,
+          11261
+        ],
+        [
+          14633,
+          10502
+        ],
+        [
+          14633,
+          10504
+        ],
+        [
+          14633,
+          10505
+        ],
+        [
+          14633,
+          10507
+        ],
+        [
+          14633,
+          10901
+        ],
+        [
+          14633,
+          11261
+        ],
+        [
+          14636,
+          10502
+        ],
+        [
+          14636,
+          10504
+        ],
+        [
+          14636,
+          10505
+        ],
+        [
+          14636,
+          10507
+        ],
+        [
+          14636,
+          10901
+        ],
+        [
+          14636,
+          11261
+        ],
+        [
+          14637,
+          10502
+        ],
+        [
+          14637,
+          10504
+        ],
+        [
+          14637,
+          10505
+        ],
+        [
+          14637,
+          10507
+        ],
+        [
+          14637,
+          10901
+        ],
+        [
+          14637,
+          11261
+        ],
+        [
+          14638,
+          10502
+        ],
+        [
+          14638,
+          10504
+        ],
+        [
+          14638,
+          10505
+        ],
+        [
+          14638,
+          10507
+        ],
+        [
+          14638,
+          10901
+        ],
+        [
+          14638,
+          11261
+        ],
+        [
+          14640,
+          10502
+        ],
+        [
+          14640,
+          10504
+        ],
+        [
+          14640,
+          10505
+        ],
+        [
+          14640,
+          10507
+        ],
+        [
+          14640,
+          10901
+        ],
+        [
+          14640,
+          11261
+        ],
+        [
+          14641,
+          10502
+        ],
+        [
+          14641,
+          10504
+        ],
+        [
+          14641,
+          10505
+        ],
+        [
+          14641,
+          10507
+        ],
+        [
+          14641,
+          10901
+        ],
+        [
+          14641,
+          11261
+        ],
+        [
+          18694,
+          10508
+        ],
+        [
+          18695,
+          10508
+        ],
+        [
+          23201,
+          10502
+        ],
+        [
+          23201,
+          10504
+        ],
+        [
+          23201,
+          10505
+        ],
+        [
+          23201,
+          10507
+        ],
+        [
+          23201,
+          10901
+        ],
+        [
+          23201,
+          11261
+        ]
+      ],
+      "rejected": [
+        [
+          13501,
+          "Darkmaster Gandling",
+          "outsideCatalog"
+        ],
+        [
+          14514,
+          "Darkmaster Gandling",
+          "outsideCatalog"
+        ],
+        [
+          19276,
+          "Darkmaster Gandling",
+          "outsideCatalog"
+        ],
+        [
+          14617,
+          "Doctor Theolen Krastinov",
+          "outsideCatalog"
+        ],
+        [
+          18680,
+          "Doctor Theolen Krastinov",
+          "missingClientRecord"
+        ],
+        [
+          18681,
+          "Doctor Theolen Krastinov",
+          "missingClientRecord"
+        ],
+        [
+          18682,
+          "Doctor Theolen Krastinov",
+          "missingClientRecord"
+        ],
+        [
+          18683,
+          "Doctor Theolen Krastinov",
+          "missingClientRecord"
+        ],
+        [
+          18684,
+          "Doctor Theolen Krastinov",
+          "variant"
+        ],
+        [
+          23200,
+          "Doctor Theolen Krastinov",
+          "missingClientRecord"
+        ],
+        [
+          273118,
+          "Doctor Theolen Krastinov",
+          "outsideCatalog"
+        ],
+        [
+          18680,
+          "Instructor Malicia",
+          "missingClientRecord"
+        ],
+        [
+          18681,
+          "Instructor Malicia",
+          "missingClientRecord"
+        ],
+        [
+          18682,
+          "Instructor Malicia",
+          "missingClientRecord"
+        ],
+        [
+          18683,
+          "Instructor Malicia",
+          "missingClientRecord"
+        ],
+        [
+          18684,
+          "Instructor Malicia",
+          "variant"
+        ],
+        [
+          23200,
+          "Instructor Malicia",
+          "missingClientRecord"
+        ],
+        [
+          13523,
+          "Jandice Barov",
+          "outsideCatalog"
+        ],
+        [
+          18680,
+          "Lady Illucia Barov",
+          "missingClientRecord"
+        ],
+        [
+          18681,
+          "Lady Illucia Barov",
+          "missingClientRecord"
+        ],
+        [
+          18682,
+          "Lady Illucia Barov",
+          "missingClientRecord"
+        ],
+        [
+          18683,
+          "Lady Illucia Barov",
+          "missingClientRecord"
+        ],
+        [
+          18684,
+          "Lady Illucia Barov",
+          "variant"
+        ],
+        [
+          23200,
+          "Lady Illucia Barov",
+          "missingClientRecord"
+        ],
+        [
+          18680,
+          "Lord Alexei Barov",
+          "missingClientRecord"
+        ],
+        [
+          18681,
+          "Lord Alexei Barov",
+          "missingClientRecord"
+        ],
+        [
+          18682,
+          "Lord Alexei Barov",
+          "missingClientRecord"
+        ],
+        [
+          18683,
+          "Lord Alexei Barov",
+          "missingClientRecord"
+        ],
+        [
+          18684,
+          "Lord Alexei Barov",
+          "variant"
+        ],
+        [
+          23200,
+          "Lord Alexei Barov",
+          "missingClientRecord"
+        ],
+        [
+          18680,
+          "Lorekeeper Polkelt",
+          "missingClientRecord"
+        ],
+        [
+          18681,
+          "Lorekeeper Polkelt",
+          "missingClientRecord"
+        ],
+        [
+          18682,
+          "Lorekeeper Polkelt",
+          "missingClientRecord"
+        ],
+        [
+          18683,
+          "Lorekeeper Polkelt",
+          "missingClientRecord"
+        ],
+        [
+          18684,
+          "Lorekeeper Polkelt",
+          "variant"
+        ],
+        [
+          23200,
+          "Lorekeeper Polkelt",
+          "missingClientRecord"
+        ],
+        [
+          276069,
+          "Marduk Blackpool",
+          "missingClientRecord"
+        ],
+        [
+          276071,
+          "Marduk Blackpool",
+          "missingClientRecord"
+        ],
+        [
+          13521,
+          "Ras Frostwhisper",
+          "outsideCatalog"
+        ],
+        [
+          13952,
+          "Ras Frostwhisper",
+          "missingClientRecord"
+        ],
+        [
+          14487,
+          "Ras Frostwhisper",
+          "missingClientRecord"
+        ],
+        [
+          14503,
+          "Ras Frostwhisper",
+          "missingClientRecord"
+        ],
+        [
+          14522,
+          "Ras Frostwhisper",
+          "missingClientRecord"
+        ],
+        [
+          18693,
+          "Ras Frostwhisper",
+          "missingClientRecord"
+        ],
+        [
+          18696,
+          "Ras Frostwhisper",
+          "missingClientRecord"
+        ],
+        [
+          273112,
+          "Ras Frostwhisper",
+          "outsideCatalog"
+        ],
+        [
+          273125,
+          "Ras Frostwhisper",
+          "outsideCatalog"
+        ],
+        [
+          13873,
+          "Rattlegore",
+          "outsideCatalog"
+        ],
+        [
+          18782,
+          "Rattlegore",
+          "outsideCatalog"
+        ],
+        [
+          18680,
+          "The Ravenian",
+          "missingClientRecord"
+        ],
+        [
+          18681,
+          "The Ravenian",
+          "missingClientRecord"
+        ],
+        [
+          18682,
+          "The Ravenian",
+          "missingClientRecord"
+        ],
+        [
+          18683,
+          "The Ravenian",
+          "missingClientRecord"
+        ],
+        [
+          18684,
+          "The Ravenian",
+          "variant"
+        ],
+        [
+          23200,
+          "The Ravenian",
+          "missingClientRecord"
+        ],
+        [
+          12753,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          12840,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          12841,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          12843,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          13920,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          14536,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          15773,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          15776,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16254,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16255,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          16671,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16685,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16702,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16710,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16714,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16716,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          16722,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          18697,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18698,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18699,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18700,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          18701,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          18702,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          20520,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          249523,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          252940,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          273121,
+          "Vectus",
+          "outsideCatalog"
+        ],
+        [
+          273130,
+          "Vectus",
+          "outsideCatalog"
+        ],
+        [
+          276072,
+          "Vectus",
+          "missingClientRecord"
+        ],
+        [
+          276073,
+          "Vectus",
+          "missingClientRecord"
+        ]
+      ]
+    },
+    "hall-of-thanes": {
+      "source": "https://playfulls.com/loot-tables/dungeons/hall-of-thanes",
+      "total": 13,
+      "counts": {
+        "existing": 12,
+        "outsideCatalog": 1
+      },
+      "sha256": "5f2a0183ba763402a8983e0caaec207ac75f983ce04001bff33a5ed642f7586c",
+      "additions": [],
+      "rejected": [
+        [
+          274286,
+          "Durgen Dirgehammer",
+          "outsideCatalog"
+        ]
+      ]
+    },
+    "ruins-of-lordaeron": {
+      "source": "https://playfulls.com/loot-tables/dungeons/ruins-of-lordaeron",
+      "total": 20,
+      "counts": {
+        "existing": 18,
+        "alreadyReviewed": 1,
+        "bossOrZone": 1
+      },
+      "sha256": "4073e3e93b0deaaa149753897aae7b6ff0290ab2525885602d6f86796eaba6cf",
+      "additions": [],
+      "rejected": [
+        [
+          6642,
+          "Lordaeron Captain",
+          "bossOrZone"
+        ]
+      ]
+    },
+    "excavation-site": {
+      "source": "https://playfulls.com/loot-tables/dungeons/excavation-site-wetlands",
+      "total": 18,
+      "counts": {
+        "outsideCatalog": 3,
+        "existing": 9,
+        "bossOrZone": 6
+      },
+      "sha256": "1d25c2cf049be663dbcb1adf45c13db785d497be43e0e965374943f6f289bf11",
+      "additions": [],
+      "rejected": [
+        [
+          270865,
+          "Relic Guardian",
+          "outsideCatalog"
+        ],
+        [
+          273097,
+          "Relic Guardian",
+          "outsideCatalog"
+        ],
+        [
+          273106,
+          "Shadetooth",
+          "outsideCatalog"
+        ],
+        [
+          286982,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286983,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286984,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286985,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286986,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          287068,
+          "Trash",
+          "bossOrZone"
+        ]
+      ]
+    },
+    "city-of-dalaran": {
+      "source": "https://playfulls.com/loot-tables/dungeons/city-of-dalaran",
+      "total": 37,
+      "counts": {
+        "existing": 24,
+        "outsideCatalog": 3,
+        "bossOrZone": 9,
+        "noDrop": 1
+      },
+      "sha256": "6897a63a7f19ff3c1d15b0fd1834bd14c4f34e40e91a7ba31d2af0f6dc61c34d",
+      "additions": [],
+      "rejected": [
+        [
+          251961,
+          "Shade of the Archmage",
+          "outsideCatalog"
+        ],
+        [
+          273103,
+          "Shade of the Archmage",
+          "outsideCatalog"
+        ],
+        [
+          286987,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286988,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286989,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286990,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286991,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286992,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          286993,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286994,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286995,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286996,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          273099,
+          "Unstable Sentinel",
+          "outsideCatalog"
+        ]
+      ]
+    },
+    "alcaz-prison": {
+      "source": "https://playfulls.com/loot-tables/dungeons/alcaz-prison",
+      "total": 27,
+      "counts": {
+        "missingClientRecord": 2,
+        "outsideCatalog": 2,
+        "additional": 4,
+        "existing": 8,
+        "bossOrZone": 1,
+        "noDrop": 9,
+        "alreadyReviewed": 1
+      },
+      "sha256": "f3aff331fb78444387efadc509a22e571e8abaa8198c2e5a47027c4ca853f52a",
+      "additions": [
+        [
+          276732,
+          255391
+        ],
+        [
+          276737,
+          255997
+        ],
+        [
+          276738,
+          257016
+        ],
+        [
+          276740,
+          257016
+        ]
+      ],
+      "rejected": [
+        [
+          276744,
+          "Blazeroar",
+          "missingClientRecord"
+        ],
+        [
+          276745,
+          "Blazeroar",
+          "missingClientRecord"
+        ],
+        [
+          276890,
+          "Blazeroar",
+          "outsideCatalog"
+        ],
+        [
+          274029,
+          "The Questioner",
+          "outsideCatalog"
+        ],
+        [
+          276746,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          287017,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287018,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287019,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287020,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287022,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287023,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287024,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287025,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287026,
+          "Trash",
+          "noDrop"
+        ]
+      ]
+    },
+    "blackmaw-hold": {
+      "source": "https://playfulls.com/loot-tables/dungeons/blackmaw-hold",
+      "total": 35,
+      "counts": {
+        "existing": 13,
+        "missingClientRecord": 16,
+        "additional": 2,
+        "outsideCatalog": 3,
+        "bossOrZone": 1
+      },
+      "sha256": "00a1feed185d8dddee7655f218cbdab771c83f7f54da65a3b517cc3ee52ed5c4",
+      "additions": [
+        [
+          280059,
+          247198
+        ],
+        [
+          280062,
+          247195
+        ]
+      ],
+      "rejected": [
+        [
+          280067,
+          "Blackmaw Behemoth",
+          "missingClientRecord"
+        ],
+        [
+          280061,
+          "Bonesnout the Unbroken",
+          "missingClientRecord"
+        ],
+        [
+          280057,
+          "Impaan the Imprisoner",
+          "missingClientRecord"
+        ],
+        [
+          251453,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          252893,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          264231,
+          "Trash",
+          "outsideCatalog"
+        ],
+        [
+          280081,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          280082,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287028,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287029,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287030,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287031,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287032,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287033,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287034,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287035,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287036,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          280072,
+          "Unbound Spirit",
+          "missingClientRecord"
+        ],
+        [
+          280076,
+          "Varrox Bleakhoof",
+          "missingClientRecord"
+        ],
+        [
+          280063,
+          "Withermaw",
+          "missingClientRecord"
+        ]
+      ]
+    },
+    "the-drowned-city": {
+      "source": "https://playfulls.com/loot-tables/dungeons/drowned-city",
+      "total": 26,
+      "counts": {
+        "existing": 12,
+        "additional": 3,
+        "bossOrZone": 1,
+        "noDrop": 10
+      },
+      "sha256": "383238728dff619ed0b4d6aefd0af25e96ee4d52a83259ff1dcd0333331b16fa",
+      "additions": [
+        [
+          274610,
+          260243
+        ],
+        [
+          274611,
+          263886
+        ],
+        [
+          274613,
+          258924
+        ]
+      ],
+      "rejected": [
+        [
+          271718,
+          "Trash",
+          "bossOrZone"
+        ],
+        [
+          286997,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          286998,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          286999,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287000,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287001,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287002,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287003,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287004,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287005,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287006,
+          "Trash",
+          "noDrop"
+        ]
+      ]
+    },
+    "kroldok-stronghold": {
+      "source": "https://playfulls.com/loot-tables/dungeons/kroldok-stronghold",
+      "total": 16,
+      "counts": {
+        "noDrop": 6,
+        "existing": 7,
+        "additional": 2,
+        "outsideCatalog": 1
+      },
+      "sha256": "2fd3623937c4c6a3516ba2e5887b9afa4c32eeaec0aeb68448d3d760e90a5ce1",
+      "additions": [
+        [
+          274999,
+          258972
+        ],
+        [
+          275006,
+          258964
+        ]
+      ],
+      "rejected": [
+        [
+          275001,
+          "Handler Ashka",
+          "noDrop"
+        ],
+        [
+          275002,
+          "Handler Ashka",
+          "noDrop"
+        ],
+        [
+          275003,
+          "Handler Ashka",
+          "noDrop"
+        ],
+        [
+          275007,
+          "Overseer Mugg",
+          "noDrop"
+        ],
+        [
+          275008,
+          "Overseer Mugg",
+          "noDrop"
+        ],
+        [
+          275009,
+          "Overseer Mugg",
+          "noDrop"
+        ],
+        [
+          273101,
+          "Slavecrusher Grox",
+          "outsideCatalog"
+        ]
+      ]
+    },
+    "shapers-terrace": {
+      "source": "https://playfulls.com/loot-tables/dungeons/shapers-terrace",
+      "total": 36,
+      "counts": {
+        "additional": 4,
+        "existing": 10,
+        "missingClientRecord": 11,
+        "outsideCatalog": 2,
+        "alreadyReviewed": 4,
+        "noDrop": 4,
+        "bossOrZone": 1
+      },
+      "sha256": "9c09e219c3a301dee29b37671f2a4cb39e1bfab4747a268d132adcf2c28dbe0b",
+      "additions": [
+        [
+          280026,
+          262297
+        ],
+        [
+          280027,
+          272561
+        ],
+        [
+          280031,
+          262081
+        ],
+        [
+          280045,
+          262127
+        ]
+      ],
+      "rejected": [
+        [
+          280028,
+          "Cinder",
+          "missingClientRecord"
+        ],
+        [
+          280029,
+          "Cinder",
+          "missingClientRecord"
+        ],
+        [
+          273116,
+          "Nanaya",
+          "outsideCatalog"
+        ],
+        [
+          273128,
+          "Nanaya",
+          "outsideCatalog"
+        ],
+        [
+          280012,
+          "Ravasaur Hunters",
+          "noDrop"
+        ],
+        [
+          280013,
+          "Ravasaur Hunters",
+          "noDrop"
+        ],
+        [
+          280014,
+          "Ravasaur Hunters",
+          "noDrop"
+        ],
+        [
+          280018,
+          "Thunderhoof",
+          "missingClientRecord"
+        ],
+        [
+          287037,
+          "Trash",
+          "noDrop"
+        ],
+        [
+          287038,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287039,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287040,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287041,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287043,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287044,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287045,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          287046,
+          "Trash",
+          "missingClientRecord"
+        ],
+        [
+          280031,
+          "Vitrix",
+          "bossOrZone"
+        ]
+      ]
+    }
+  }
+}
