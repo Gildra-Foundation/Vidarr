@@ -27,6 +27,7 @@ export type FarmTarget = GearPlannerItemData & {
   imported?:import('../gearSimulation').GearCustomization;
   upgrade?: {crest:import("./resources").Crest; cost:number; baseCost?:number;watermark?:number; from:number; rank:number};
   catalyst?: {itemId:number;name:string};
+  tank?:import("./tank").TankTrial[];
   roleGain?: ReturnType<typeof import("./role").roleComparison>;
   tokenId?: number; tokenName?: string;
   itemId: number;

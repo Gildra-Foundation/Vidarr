@@ -19,3 +19,8 @@ export function roleComparison(target: FarmTarget, role: string, profile?:RolePr
   if (model ? model.percent<=0.001 : gain<=0)return;
   return {...change,model};
 }
+
+export function rankRoleTargets(x:FarmTarget,y:FarmTarget) {
+  return (y.roleGain?.model?.percent??0)-(x.roleGain?.model?.percent??0) ||
+    (y.roleGain?.gain??0)-(x.roleGain?.gain??0) || x.itemId-y.itemId;
+}
