@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -568,17 +568,39 @@ class Acceptance(unittest.TestCase):
         self.assertFalse(verified_load(report,2,True))
         self.assertTrue(verified_load(report,2,False))
 
+    def test_unavailable_raids_need_valid_profiles_and_both_selection_orders(self):
+        names=["barrow-deeps","hyjal-summit","onyxias-lair"]
+        raids=[dict(id=k,kind="raid",count=0,randomCount=0) for k in names]
+        refusals=[dict(source=s,locations=order,status=400,reason="Select verified Forever locations")
+                  for s in ("loot","combined") for k in names
+                  for order in ([k],["scholomance",k],[k,"scholomance"])]
+        winner=dict(changes=[dict(slot="Wrist")],copper=0,lots=[],purchases=[],dps=105,gain=5,gainStandardError=1)
+        good=dict(source="loot",mode="full",slots=[5],budgetCopper=0,revision="worker",engineRevision="engine",
+                  locations=["scholomance"],domainExhausted=True,baselineDps=100,bestDps=winner)
+        report=dict(raids=raids,origin="https://dev.wowarcana.com",refusals=refusals,createdByRefusals=0,
+                    controls=[good,good|dict(source="combined")])
+        self.assertTrue(raid_guard(report,"worker","engine",good))
+        for patch in (dict(createdByRefusals=1),dict(refusals=refusals[1:]),dict(controls=[good,good]),
+                      dict(refusals=[refusals[0]|dict(reason="Invalid profile"),*refusals[1:]]),
+                      dict(refusals=[refusals[0]|dict(status=429),*refusals[1:]]),
+                      dict(controls=[good,good|dict(source="combined",slots=[1])])):
+            self.assertFalse(raid_guard(report|patch,"worker","engine",good))
+
     def test_raid_requires_confirmed_swaps_and_matching_boss_loot_for_all_encounters(self):
         url="https://example.invalid/fixture"
         source=dict(zoneId=1,kind="raid",source=url,drops=[dict(id=12,npcId=8,boss="One")])
         location=dict(encounters=["One"],identifiers={"One":{"creatureId":8}},status="verifiedDrops",source=url,counts=dict(verified=1),total=1,
                       matchingNpcs=[dict(id=8,name="One",zoneId=1)])
         link=dict(kind="raid",location="fixture",evidence=url,zoneId=1,npcId=8,boss="One")
-        change=dict(acquisition="loot",sources=[link],item=dict(id=12))
+        change=dict(slot="Wrist",acquisition="loot",sources=[link],item=dict(id=12))
         winner=dict(changes=[change],copper=0,lots=[],purchases=[],dps=105,gain=5,gainStandardError=1)
         run=dict(source="loot",engine="WoWSims Forever",locations=["fixture"],baselineDps=100,
-                 bestDps=winner,domainExhausted=True)
+                 bestDps=winner,domainExhausted=True,mode="full",slots=[5],budgetCopper=0,foreignGuestHTTP=404)
         self.assertTrue(raid_coverage(location,source,run))
+        for wrong in (dict(slots=[]),dict(slots=[1]),dict(slots=[5,5]),dict(slots=[5,17]),dict(slots=[True,5]),
+                      dict(foreignGuestHTTP=200),dict(mode="quick"),dict(budgetCopper=10),
+                      dict(bestDps=winner|dict(changes=[change,change]))):
+            self.assertFalse(raid_coverage(location,source,run|wrong))
         for wrong in ({"encounterId":8},{"creatureId":9}):
             self.assertFalse(raid_coverage(location|dict(identifiers={"One":wrong}),source,run))
         self.assertFalse(raid_coverage(location|dict(encounters=["One","Two"]),source,run))

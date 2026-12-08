@@ -209,6 +209,26 @@ def verified_load(data, count, live):
                              and sum(r["coverage"]["executions"] for r in rows)>0)))
 
 
+def raid_guard(report,worker,engine,control):
+    if (report["origin"]!="https://dev.wowarcana.com" or report["createdByRefusals"]!=0
+            or len(report["raids"])!=3 or {s["id"] for s in report["raids"]}!=RAIDS
+            or any(s["kind"]!="raid" or s["count"]!=0 or s["randomCount"]!=0 for s in report["raids"])):
+        return False
+    expected={(source,order) for source in ("loot","combined") for key in RAIDS
+              for order in ((key,),(key,"scholomance"),("scholomance",key))}
+    rows=report["refusals"]
+    if (len(rows)!=len(expected) or {(r["source"],tuple(r["locations"])) for r in rows}!=expected
+            or any(r["status"]!=400 or r["reason"]!="Select verified Forever locations" for r in rows)):
+        return False
+    good=report["controls"]
+    return (len(good)==2 and good[0]["source"]=="loot" and good[0]|{"source":"combined"}==good[1]
+            and good[0]["revision"]==worker and good[0]["engineRevision"]==engine
+            and good[0]["slots"]==[5] and good[0]["locations"]==["scholomance"]
+            and good[0]["domainExhausted"] is True and good[0]["mode"]=="full" and good[0]["budgetCopper"]==0
+            and all(control[k]==v for k,v in good[0].items())
+            and confirmed(good[0]["bestDps"],good[0]["baselineDps"],0))
+
+
 def raid_coverage(location, source, run):
     # This gate measures encounter coverage, not just the presence of a raid in the database.
     encounters=set(location["encounters"])
@@ -221,7 +241,15 @@ def raid_coverage(location, source, run):
                 location["identifiers"][boss].get("creatureId")==npc for _,npc,boss in drops)):
         return False
     winner=run["bestDps"]
-    return (run["source"]=="loot" and run["engine"]=="WoWSims Forever" and run["domainExhausted"]
+    slots=("Head","Neck","Shoulder","Back","Chest","Wrist","Hands","Waist","Legs","Feet",
+           "Finger1","Finger2","Trinket1","Trinket2","MainHand","OffHand","Ranged")
+    selected=run.get("slots",[])
+    changes=[c.get("slot") for c in winner["changes"]]
+    return (run["source"]=="loot" and run["engine"]=="WoWSims Forever" and run["domainExhausted"] is True
+            and run.get("mode")=="full" and run.get("budgetCopper")==0 and run.get("foreignGuestHTTP")==404
+            and all(type(i) is int and 0<=i<len(slots) for i in selected) and len(selected)==len(set(selected))
+            and len(changes)==len(set(changes)) and set(changes)<={slots[i] for i in selected}
+            and winner["purchases"]==winner["lots"]==[]
             and confirmed(winner,run["baselineDps"],0) and all(
                 change["acquisition"]=="loot" and change["sources"] and all(
                     src["kind"]=="raid" and [src["location"]]==run["locations"]
@@ -1412,6 +1440,10 @@ def evaluate(root):
         audit=read("replay-final/drops")["locations"]
         reference=read("raid-evidence")
         indirect=read("onyxia-sources")
+        if all(audit[k]["status"]=="awaitingEvidence" for k in RAIDS):
+            if not raid_guard(read("forever-raid-guard"),read("dev-smoke")["foreverWorker"],
+                              read("replay-final/wowsims")["engine"],read("forever-set-dev")[0]):
+                return False
         expected={15138:{19093},15141:{19106},18403:{7491,7496},18404:{7491,7496},18406:{7491,7496}}
         if (indirect["catalog"]!=read("verified-loot")["catalog"] or indirect["zone"]!=2159 or
             len(indirect["controls"])!=5 or {r["id"] for r in indirect["controls"]}!=set(expected)):
