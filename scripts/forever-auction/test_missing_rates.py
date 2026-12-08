@@ -1,6 +1,6 @@
 import unittest
 
-from review_missing_rates import observations
+from review_missing_rates import item_counts, observations
 
 
 class MissingRates(unittest.TestCase):
@@ -28,3 +28,15 @@ class MissingRates(unittest.TestCase):
                 self.rates([self.sample|diff])
         with self.assertRaises(ValueError):
             self.rates([self.sample,self.sample|dict(seen=314)])
+
+    def test_only_item_page_neverff_counts_without_pooling_other_sources(self):
+        row=dict(slug="uldaman",npcId=6906,id=9401,url="https://azeroth.wiki/forever/items/nordic-longshank",
+                 samples={"neverff":[371,766],"recorder":[1,4]})
+        recorder=row|dict(id=9402,samples={"recorder":[2,4]})
+        self.assertEqual(item_counts(dict(rows=[row,recorder])),{
+            "uldaman":{"6906/9401":dict(seen=371,kills=766,href=row["url"])}})
+        with self.assertRaises(ValueError):
+            item_counts(dict(rows=[row,row]))
+        for pair in ([0,766],[767,766],[2,True],[1,1.5]):
+            with self.assertRaises(ValueError):
+                item_counts(dict(rows=[row|dict(samples={"neverff":pair})]))

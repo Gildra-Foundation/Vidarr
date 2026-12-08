@@ -56,11 +56,32 @@ def review(database,pages):
                 rates=hashlib.sha256(RATES.read_bytes()).hexdigest(),rows=rows)
 
 
+def item_counts(evidence):
+    """Keep only observed NeverFF counts. Recorder observations are a separate population."""
+    counts={}
+    for row in evidence["rows"]:
+        pair=row["samples"].get("neverff")
+        if pair is None:
+            continue
+        seen,kills=pair
+        if type(seen) is not int or type(kills) is not int or not 0<seen<=kills:
+            raise ValueError("Invalid item counts")
+        key=f'{row["npcId"]}/{row["id"]}'
+        zone=counts.setdefault(row["slug"],{})
+        if key in zone:
+            raise ValueError("Duplicate item count")
+        zone[key]=dict(seen=seen,kills=kills,href=row["url"])
+    return counts
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("database","pages","report"):
         parser.add_argument("--"+name,type=Path,required=True)
+    parser.add_argument("--counts",type=Path)
     args=parser.parse_args()
     evidence=review(args.database,args.pages)
     args.report.write_text(json.dumps(evidence,indent=2,ensure_ascii=False)+"\n")
+    if args.counts:
+        args.counts.write_text(json.dumps(item_counts(evidence),indent=2)+"\n")
     print(len(evidence["rows"]),"routes",Counter(tuple(r["samples"]) for r in evidence["rows"]))
