@@ -232,7 +232,7 @@ def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None,m
 
 def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick",iterations=750,
         limit=72,seed=3241701,allowed=None,publish=None,check_cancel=None,weight_cache=None,
-        primary=None,comparisons=(),resume=None):
+        primary=None,comparisons=(),resume=None,set_bundle=None):
     if mode not in ("quick","full") or type(budget) is not int or budget<0:
         raise ValueError("Invalid search mode or copper budget")
     if type(iterations) is not int or iterations<2 or type(limit) is not int or limit<1:
@@ -265,7 +265,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         if check_cancel:
             check_cancel()
         status.update(stage=stage,elapsedSeconds=(resume or {}).get("elapsedSeconds",0)+time.monotonic()-start,**counts)
-        if publish and (not resume or stage in ("simulate","compare","done")):
+        if publish and (not resume or stage in ("simulate","compare","sets","done")):
             publish(status)
     event("profile")
     battles = Battles(scorer,player,weight_cache,counts)
@@ -573,6 +573,11 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             damage = statistics.mean(values)
             row[label] = dict(dps=damage,gain=damage-base)
         status["comparisons"].append(row)
+    if set_bundle is not None:
+        from set_effects import compare_winners
+        effects = compare_winners(set_bundle,player,status,baseline,restore,battles,lambda:event("sets",True))
+        if effects:
+            status["setEffects"] = effects
     event("done",True)
     return status
 

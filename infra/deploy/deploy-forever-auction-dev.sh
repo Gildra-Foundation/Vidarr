@@ -31,6 +31,7 @@ PY
 fi
 if test -f "$release/reference_calibrate.py"; then
     cp -aT "${FOREVER_REFERENCE_BUNDLE:?expected pinned WoWSims probe bundle}" "$release/reference-engine"
+    if test -f "$release/set_effects.py"; then test -x "$release/reference-engine/set-delta"; fi
 fi
 printf '%s\n' "$rev" > "$release/REVISION"
 run_test() {
