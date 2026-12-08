@@ -2294,10 +2294,10 @@
       "source": "https://playfulls.com/loot-tables/dungeons/blackrock-spire",
       "total": 125,
       "counts": {
-        "existing": 84,
+        "existing": 85,
         "outsideCatalog": 24,
         "additional": 1,
-        "alreadyReviewed": 4,
+        "alreadyReviewed": 3,
         "missingClientRecord": 1,
         "bossOrZone": 11
       },
@@ -2791,8 +2791,8 @@
       "total": 179,
       "counts": {
         "outsideCatalog": 34,
-        "existing": 103,
-        "alreadyReviewed": 12,
+        "existing": 104,
+        "alreadyReviewed": 11,
         "missingClientRecord": 12,
         "additional": 7,
         "nonEquipment": 1,

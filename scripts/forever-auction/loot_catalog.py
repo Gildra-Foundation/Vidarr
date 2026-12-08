@@ -117,6 +117,15 @@ def raid_npcs(identities, zone, npcs):
             and identities.get(key(npc["name"]))==npc["id"]]
 
 
+def checked_name(row, slug, match, proof):
+    if (not isinstance(match,dict) or any(match[k]!=proof[k] for k in ("id","npcId","boss"))
+            or proof["slug"]!=slug or proof["name"]!=row["name"]["en"]
+            or proof["previousName"]==proof["name"] or not re.fullmatch("[0-9a-f]{64}",proof["sha256"])
+            or proof["url"]!="https://azeroth.wiki/forever/items/"+re.sub("[^a-z0-9]+","-",proof["name"].lower()).strip("-")):
+        raise ValueError("Unverified renamed item")
+    return dict(match,evidence=proof["url"])
+
+
 def audit(database,secondary=True):
     catalog = MarketCatalog.load(database)
     raw = json.loads(database.read_bytes())
@@ -129,6 +138,10 @@ def audit(database,secondary=True):
     proofs = {(row["slug"], row["id"], row["previous"]): row for row in evidence}
     if len(proofs) != len(evidence):
         raise ValueError("Duplicate dungeon item proof")
+    names=json.loads((HERE/"renamed-drops.json").read_bytes())
+    renamed={r["id"]:r for r in names}
+    if set(renamed)!={12709,22403} or len(names)!=len(renamed):
+        raise ValueError("Review renamed Forever items")
     result = dict(edition="forever", catalog=CATALOG_SHA256, sources={})
     report = dict(catalog=CATALOG_SHA256, locations={}, excluded=[], reconciled=[])
     for slug, data in tables.items():
@@ -137,6 +150,8 @@ def audit(database,secondary=True):
         drops = []
         for index,row in enumerate(data["loot"]):
             match = reconcile(row,zone,catalog,npcs)
+            if row["id"] in renamed:
+                match=checked_name(row,slug,match,renamed.pop(row["id"]))
             if match == "bossOrZone":
                 proof = proofs.pop((slug, row["id"], row["boss"]), None)
                 if proof:
@@ -150,11 +165,15 @@ def audit(database,secondary=True):
                 report["excluded"].append(dict(slug=slug,row=index,id=row["id"],boss=row["boss"],reason=reason))
         report["locations"][slug] = dict(total=len(data["loot"]),counts=counts,source=data["source"])
         result["sources"][slug] = dict(zoneId=zone,name=zones[zone],kind="dungeon",source=data["source"],drops=drops)
-    if proofs:
+    if proofs or renamed:
         raise ValueError("Unused dungeon evidence, review changed source rows")
     if secondary:
         from dungeon_crosscheck import apply, OUTPUT
         apply(result,report,catalog,npcs,json.loads(OUTPUT.read_bytes()))
+        for proof in names:
+            table=report["locations"][proof["slug"]]["secondary"]
+            if table["source"]!=proof["playfulls"] or table["sha256"]!=proof["bossTableSHA256"]:
+                raise ValueError("Renamed item boss table changed")
     raids = json.loads((HERE/"raid-evidence.json").read_bytes())
     if set(raids)!={"barrow-deeps","hyjal-summit","onyxias-lair"}:
         raise ValueError("Review changed raid list")

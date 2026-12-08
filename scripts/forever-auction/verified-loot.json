@@ -2872,6 +2872,12 @@
           "boss": "Warchief Rend Blackhand"
         },
         {
+          "id": 12709,
+          "npcId": 10430,
+          "boss": "The Beast",
+          "evidence": "https://azeroth.wiki/forever/items/pip-s-skinner"
+        },
+        {
           "id": 12963,
           "npcId": 10430,
           "boss": "The Beast"
@@ -3846,6 +3852,12 @@
           "id": 18721,
           "npcId": 10997,
           "boss": "Cannon Master Willey"
+        },
+        {
+          "id": 22403,
+          "npcId": 10997,
+          "boss": "Cannon Master Willey",
+          "evidence": "https://azeroth.wiki/forever/items/nacreous-shell-necklace"
         },
         {
           "id": 22406,
