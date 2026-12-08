@@ -20,6 +20,16 @@ def confirmed(winner,base,budget):
             winner["gain"]>1.96*winner["gainStandardError"]>=0 and bool(winner["changes"]))
 
 
+def verified_load(data, count, live):
+    rows=data["rows"]
+    return (len(rows)==data["users"]==count and data["peak"]==2 and
+            {r["index"] for r in rows}==set(range(count)) and any(r["refused"]>0 for r in rows) and
+            all(r["starts"]==1 and r["status"]=="completed" and not r.get("error")
+                and r["posts"]==r["refused"]+1 and 0<=r["waitMs"]<=r["endMs"]<=data["elapsedMs"] for r in rows)
+            and (not live or (all(r["coverage"]["instancesChecked"]>0 for r in rows)
+                             and sum(r["coverage"]["executions"] for r in rows)>0)))
+
+
 def evaluate(root):
     checks={}
     inputs={}
@@ -75,13 +85,15 @@ def evaluate(root):
                 {c["acquisition"] for c in w["changes"]}=={"loot","market"})
     def media():
         rows=read("forever-positive-final")
-        return ({(r["lang"],r["width"],r["place"]) for r in rows}==
+        return (len(rows)==8 and {(r["lang"],r["width"],r["place"]) for r in rows}==
                 {(lang,width,zone) for lang,width in SCREENS for zone in ("dire-maul","scholomance")} and
                 all(r["state"]=="done" and r["icons"]==2 and confirmed(r["winner"],r["baseline"],0) for r in rows))
     def ui():
         rows=read("forever-ui")
-        return {(r["lang"],r["width"]) for r in rows}==SCREENS and all(
-            r["state"]=="done" and not r["errors"] and not r["overflow"] and r["slots"]==[1] for r in rows)
+        return (len(rows)==4 and {(r["lang"],r["width"]) for r in rows}==SCREENS and
+                any(r["resumed"] for r in rows) and all(
+                    r["state"]=="done" and not r["errors"] and not r["overflow"] and r["slots"]==[1]
+                    and r["exhaustive"] and r["gain"]==0 and r["changes"]==0 for r in rows))
     def retail_ui():
         report=read("retail-browser")
         for key,n in [("farm",16),("auction",10)]:
@@ -133,11 +145,21 @@ def evaluate(root):
                 for p in ("melee","magic")} and all(r["hits"]>0 and
                 max(abs(v) for v in r["difference"].values())<1e-6 for r in rows))
     def load():
-        return all(len(d["rows"])==d["users"]==count and all(r["starts"]==1 and
-            r["status"]=="completed" and not r.get("error") for r in d["rows"]) for d,count in
-            [(read("retail-burst-dev"),16),(read("queue-20"),20)])
+        return all(verified_load(read(name),count,live) for name,count,live in [
+            ("retail-burst-dev",16,True),("retail-burst20-dev",20,True),("queue-20",20,False)])
+    def smoke():
+        report=read("dev-smoke")
+        expected={path:200 for path in ("/ru/wow/characters","/wow/characters","/ru/wow/forever/auction","/wow/forever/auction")}
+        for path in ("/api/wow/gear-progress","/api/wow/gear-inventory?character=qa"):
+            expected[path+" anonymous"]=401
+            expected[path+" cross origin"]=403
+        return (report["origin"]=="https://dev.wowarcana.com" and report["guestSaved"]==0 and
+                report["status"]==expected and report["locations"]==31 and
+                all(report[s]=="healthy" for s in ("web","api","forever-market","simulation","postgres","edge")) and
+                report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
+                all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("raidDrops",raids),("nativePresets",native),
-            ("nineClasses",nine),("mixedReceipt",combined),("foreverPositiveUI",media),
+            ("nineClasses",nine),("mixedReceipt",combined),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
             ("rankBoundaries",ranks),("importedControl",inventory)]:
