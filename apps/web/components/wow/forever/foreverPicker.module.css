@@ -34,6 +34,7 @@
 .swap { display:inline-flex; vertical-align:middle; align-items:center; gap:var(--atlas-space-2); max-width:100% }
 .item img { display:block; border:1px solid var(--atlas-line); border-radius:var(--atlas-radius) }
 .tip { width:min(16rem,calc(100vw - 3rem)); max-width:100%; overflow-wrap:anywhere; text-align:start }
+.savedName { display:grid; justify-items:start; min-width:0; max-width:100% }
 .saved { display:flex; flex-wrap:wrap; gap:var(--atlas-space-3); align-items:center; overflow-wrap:anywhere }
 .times { margin-block:var(--atlas-space-3) }
 .times label { display:grid; grid-template-columns:minmax(0,1fr) min(6rem,36%); gap:var(--atlas-space-2); align-items:center; margin-block:var(--atlas-space-2) }

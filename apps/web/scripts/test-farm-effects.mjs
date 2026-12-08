@@ -22,6 +22,7 @@ for(const change of [{},{oldItem:{}},swap(13960,3078),swap(1447,7717)]){
 for(const lang of ["en","ru"]){
   const copy=foreverPickerCopy[lang].effects;
   assert.equal(new Set(Object.values(copy)).size,4);
-  for(const key of ["next","old","both","saved"])assert(copy[key].includes("DPS"));
+  assert.equal(copy.saved,lang==="ru"?"Эффект не проверен":"Unverified effect");
+  for(const key of ["next","old","both"])assert(copy[key].includes("DPS"));
 }
 console.log("PASS 496 effects, old/new/both, empty slots, build isolation and localized copy");

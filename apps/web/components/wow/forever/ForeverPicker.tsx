@@ -137,8 +137,11 @@ function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:b
       <AtlasInput aria-label={comparisonCopy[ru?"ru":"en"].name} maxLength={48} value={name} onChange={e=>setName(e.target.value)}/>
       <AtlasButton disabled={busy||!name.trim()} onClick={()=>void change(job.id,name)}>{comparisonCopy[ru?"ru":"en"].save}</AtlasButton></>}
     {rows.map(x=><div key={x.id} className={styles.saved}>
-      <AtlasButton variant="ghost" disabled={busy||active(job)} onClick={()=>open(x.id)}>{x.label}</AtlasButton>
-      {x.bestDps?.changes.some(c=>effectScope(x.engineRevision,c))&&<span data-saved-effects>{foreverPickerCopy[ru?"ru":"en"].effects.saved}</span>}
+      <div className={styles.savedName}>
+        <AtlasButton variant="ghost" disabled={busy||active(job)} onClick={()=>open(x.id)}>{x.label}</AtlasButton>
+        {x.bestDps?.changes.some(c=>effectScope(x.engineRevision,c))&&
+          <small className={styles.note} data-saved-effects>{foreverPickerCopy[ru?"ru":"en"].effects.saved}</small>}
+      </div>
       {x.bankImport&&<span>{foreverPickerCopy[ru?"ru":"en"].bankResult}</span>}
       {x.manualBags&&<span>{foreverPickerCopy[ru?"ru":"en"].manualSaved}</span>}
       {!!snapshot(x,ru)&&<AtlasCheckbox id={"fa-saved-"+x.id} label={comparisonCopy[ru?"ru":"en"].compare} checked={chosen.includes(x.id)}
