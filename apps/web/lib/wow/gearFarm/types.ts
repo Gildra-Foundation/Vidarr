@@ -69,6 +69,7 @@ export type FarmActivity = {
   sourceUrl: string;
   sourceVerifiedAt: string;
   targets: FarmTarget[];
+  bosses?: { id: number; name: string }[];
   lootItemsChecked: number;
   variantsUnverified: number;
 };
@@ -79,6 +80,7 @@ export type FarmLoadout = {
   items: { activityId: string; target: FarmTarget; auctionId?: number; priceCopper?: number }[];
 };
 export type GearFarmResult = {
+  week?: { killed: number[]; resetAt?: string };
   plan?: FarmLoadout;
   enhancementStatus?: "unavailable" | "no_gain" | "applied";
   market?: { status: "available" | "unavailable"; updatedAt?: string; variants: number; measured: number };

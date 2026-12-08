@@ -1,3 +1,4 @@
+import { readRaidWeek } from "./weekly";
 import "server-only";
 import { createHash } from "node:crypto";
 import { talentSpecThemes } from "@/lib/talentSpecThemes";
@@ -77,6 +78,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   let instancesChecked = 0;
   let sourceSearchLimited = false;
   const rules = requestedFarmRules(settings);
+  const week = settings.thisWeek && rules.some(r => r.slug === "venomous-abyss") ? await readRaidWeek(character, settings.raidDifficulty, token, signal) : undefined;
   for (const [index, rule] of rules.entries()) {
     signal.throwIfAborted();
     progress({
@@ -117,7 +119,9 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     const memberships = source.loot.map(loot => ({ loot, membership: farmLootDifficultyMembership(loot.difficultyMask, rule.difficultyId) }));
     const loot = memberships.filter(row => row.membership === "included").map(row => row.loot);
     sourceSearchLimited ||= memberships.some(row => row.membership === "unknown") || !farmSourceCoverageComplete(activity.journalInstanceId, loot);
-    const allowed = loot.filter(l => !settings.excludedItems?.includes(l.entity.externalId) && !settings.excludedBosses?.includes(l.encounterId));
+    activity.bosses = [...new Map(loot.map(l => [l.encounterId, { id: l.encounterId, name: l.encounterName }])).values()];
+    const allowed = loot.filter(l => !settings.excludedItems?.includes(l.entity.externalId) && !settings.excludedBosses?.includes(l.encounterId) &&
+      !(activity.journalInstanceId === 1320 && week?.killed.includes(l.encounterId)));
     lootByActivity.set(activity.id, allowed);
     activity.lootItemsChecked = new Set(loot.map(l => l.entity.externalId)).size;
     lootItemsChecked += activity.lootItemsChecked;
@@ -221,7 +225,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       equippedItemLevel,
       specId: armory.activeSpecializationId
     },
-    market, enhancementStatus: enhanced?.status, plan: enhanced?.plan ?? sets?.winner?.plan,
+    week, market, enhancementStatus: enhanced?.status, plan: enhanced?.plan ?? sets?.winner?.plan,
     activities: sortFarmActivities(activities),
     ...(confirmation.engine ? { engine: confirmation.engine, baselineDps: confirmation.baselineDps } : {}),
     checkedAt: new Date().toISOString(),
