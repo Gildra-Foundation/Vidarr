@@ -4,6 +4,10 @@ import {checkForeverResult} from "@/lib/wow/gear/recommendation";
 import { useEffect, useState, type FormEvent } from "react";
 import { AtlasCheckbox, AtlasField, AtlasInput, AtlasSelect } from "@gildra/atlas-ui/AtlasField";
 import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
+import { AtlasTooltip } from "@gildra/atlas-ui/AtlasTooltip";
+import { ResilientImage } from "@/components/media/ResilientImage";
+import { foreverIconUrl, type ForeverRecord } from "@/lib/forever/database/contract";
+import { RecordTooltip } from "./library/RecordTooltip";
 import { AtlasSection } from "@gildra/atlas-ui/AtlasSection";
 import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import type { Lang } from "@/lib/i18n-paths";
@@ -62,7 +66,7 @@ type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardEr
   purchases:{name:string;id:number;quantity:number;copper:number}[]; changes:{slot:string;name:string|null;oldName?:string;enchantName?:string;
     item?:{id?:number};oldItem?:{id?:number};acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
-type Job = { source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = { records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -79,7 +83,18 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
   return result;
 }
 
-function Recommendation({ row, value, lang, finished }: { row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
+function SwapItem({name,record,lang}:{name?:string|null;record?:ForeverRecord|null;lang:Lang}) {
+  if (!name) return <span aria-label={lang==="ru"?"Пусто":"Empty"}>—</span>;
+  if (!record?.icon) return <span>{name}</span>;
+  const label=record.name[lang]??name;
+  return <AtlasTooltip content={<div className={styles.tip}><RecordTooltip record={record} lang={lang}/></div>} focusable>
+    <span className={styles.item} aria-label={label} role="img">
+      <ResilientImage width={40} height={40} alt="" src={foreverIconUrl(record.icon)} fallback={<span>{label}</span>}/>
+    </span>
+  </AtlasTooltip>;
+}
+
+function Recommendation({ row, value, lang, finished, records }: { records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
   const ru=lang==="ru";
   const copy=foreverPickerCopy[lang];
   const fmt=(n:number,d=2)=>n.toLocaleString(lang,{maximumFractionDigits:d});
@@ -90,7 +105,10 @@ function Recommendation({ row, value, lang, finished }: { row?:Winner|null; valu
       copy.waiting}</p> : <>
       <strong>{value ? fmt(row.gainPerGold ?? 0,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
       <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
-      {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{ru?slotRu[slots.indexOf(c.slot)]??c.slot:c.slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2")} · {c.oldName??"—"} → {c.name??copy.unequip}{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}
+      {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{ru?slotRu[slots.indexOf(c.slot)]??c.slot:c.slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2")} · <span className={styles.swap}>
+          <SwapItem name={c.oldName} record={c.oldItem?.id?records?.[c.oldItem.id]:null} lang={lang}/> →
+          <SwapItem name={c.name} record={c.item?.id?records?.[c.item.id]:null} lang={lang}/>
+        </span>{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}
         {c.sources?.map(route=><div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
           {instanceName(route.zone,lang)} · {instanceName(route.boss,lang)}</a></div>)}
         {c.acquisition==="owned" && <small> · {ru?"Уже есть":"Owned"}</small>}
@@ -316,7 +334,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {job.scored!==undefined && <p>{t("Verified loadouts","Проверено сборок")} · {job.scored.toLocaleString(lang)}
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
-      <div className={styles.results}><Recommendation lang={lang} row={accepted(job.bestDps)} finished={!pending}/>{job.source!=="loot" && <Recommendation lang={lang} row={accepted(job.bestValue)} finished={!pending} value/>}</div>
+      <div className={styles.results}><Recommendation records={job.records} lang={lang} row={accepted(job.bestDps)} finished={!pending}/>{job.source!=="loot" && <Recommendation records={job.records} lang={lang} row={accepted(job.bestValue)} finished={!pending} value/>}</div>
       {quick && job.bestDps && <div className={styles.weights}>
         <table><caption>{copy.compareTitle}</caption>
           <thead><tr><th>{copy.searchMode}</th><th>{copy.verified}</th>

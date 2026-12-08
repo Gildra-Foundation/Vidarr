@@ -1,3 +1,4 @@
+import { foreverRecord } from "@/lib/forever/database/server";
 import { foreverAuctionUrl } from "@/lib/env";
 import { createHash, randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
@@ -47,7 +48,19 @@ async function handle(request: NextRequest) {
     const response = await fetch(base + path, { method: request.method, cache: "no-store",
       headers: { "Content-Type": "application/json", "X-Search-Owner": createHash("sha256").update(owner).digest("hex") },
       body, signal: AbortSignal.timeout(45000) });
-    const output = NextResponse.json(await response.json(), { status: response.status, headers });
+    const data = await response.json();
+    if (response.ok && id && request.method==="GET" && data.state==="done") {
+      const ids = new Set<number>();
+      for (const winner of [data.bestDps,data.bestValue]) {
+        for (const change of winner?.changes??[]) {
+          for (const item of [change.oldItem,change.item]) if (item?.id) ids.add(item.id);
+        }
+      }
+      // A missing library record must not invalidate a finished simulation.
+      data.records=Object.fromEntries(await Promise.all([...ids].map(async itemId=>
+        [itemId,await foreverRecord("item",itemId).catch(()=>null)])));
+    }
+    const output = NextResponse.json(data, { status: response.status, headers });
     if (!hasOwner) output.cookies.set(cookie, owner, { path: "/api/wow/forever/auction", httpOnly: true, secure: true,
       sameSite: "strict", maxAge: 7 * 86400 });
     return output;
