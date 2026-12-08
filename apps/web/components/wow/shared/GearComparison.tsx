@@ -7,7 +7,7 @@ export function GearComparison({left,right,ru}:{left:{label:string;snapshot:Snap
   const a=left.snapshot,b=right.snapshot,diff=differences(a,b);
   const slotLabel=(slot:string)=>{
     const key=a.edition==="forever"?foreverSlots[foreverWireSlots.findIndex(name=>name===slot)]??slot:slot;
-    return key==="RANGED"?(ru?"Дальний бой":"Ranged"):upgradeSlotName(key,ru);
+    return key==="RANGED"?comparisonCopy[ru?"ru":"en"].ranged:upgradeSlotName(key,ru);
   };
   const number=(n:number)=>n.toLocaleString(ru?"ru":"en",{maximumFractionDigits:4});
   const gold=(n:number)=>number(n/10000)+(comparisonCopy[ru?"ru":"en"].gold);
