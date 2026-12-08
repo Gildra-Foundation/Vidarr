@@ -40,22 +40,37 @@ try{
     let {id}=await res.json();
     let resumed=false;
     if(width===390&&lang==="ru"){
-     for(let i=0;i<80;i++){
-       const j=await (await context.request.get(url+"?id="+id)).json();
-       if(j.stage&&j.stage!=="market")break;
-       await page.waitForTimeout(150);
+     // Queued jobs have no pinned snapshot. Wait for this job's own
+     // checkpoint before stopping it, even when a long search is ahead.
+     const deadline=Date.now()+600000;
+     let checkpoint=false;
+     while(Date.now()<deadline){
+       const response=await context.request.get(url+"?id="+id);
+       assert(response.ok());
+       const j=await response.json();
+       assert(["queued","running"].includes(j.state),"Search ended before the cancellation check");
+       if(j.state==="running"&&j.stage&&j.stage!=="market"&&j.expiresAt){
+         checkpoint=true;
+         break;
+       }
+       await page.waitForTimeout(j.state==="queued"?1000:150);
      }
+     assert(checkpoint,"No resumable checkpoint before the deadline");
      const stop=page.waitForResponse(r=>r.request().method()==="DELETE");
      await page.getByRole("button",{name:"Остановить"}).click();
      const cancel=await (await stop).json();assert.equal(cancel.state,"cancelled");
+     assert(cancel.canResume,"Cancellation must retain a resumable search");
      const restart=page.waitForResponse(r=>r.url()===url&&r.request().method()==="POST");
-     if(cancel.canResume)await page.getByRole("button",{name:"Продолжить подбор"}).click({timeout:30000});
-     else await go.click();
-     id=(await (await restart).json()).id;
-     resumed=cancel.canResume;
-     assert(resumed,"Cancellation must retain a resumable search");
+     await page.getByRole("button",{name:"Продолжить подбор"}).click({timeout:30000});
+     const continuation=await restart;
+     assert.equal(continuation.status(),202);
+     assert.deepEqual(continuation.request().postDataJSON(),{resume:id});
+     const next=(await continuation.json()).id;
+     assert(next&&next!==id);
+     id=next;
+     resumed=true;
     }
-    await page.waitForFunction(()=>document.querySelector("#auction-results [role=status]")?.textContent?.match(/completed|complete|checked|завершён|сочетания/i),undefined,{timeout:150000});
+    await page.waitForFunction(()=>document.querySelector("#auction-results [role=status]")?.textContent?.match(/completed|complete|checked|завершён|сочетания/i),undefined,{timeout:600000});
     await page.getByText(lang==="ru"?"В проверенных сборках прирост DPS не подтверждён.":"No confirmed DPS gain in the tested loadouts.",{exact:true}).waitFor();
     const job=await (await context.request.get(url+"?id="+id)).json();
     assert.equal(job.state,"done");
