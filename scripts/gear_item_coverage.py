@@ -18,7 +18,9 @@ TARGETS = {
     8: "Нежить",
 }
 REASONS = {
-    "Weapon or ranged slot": "Оружие или дальний бой",
+    "Unverified off-hand": "Не подтверждены характеристики левой руки",
+    "Unsupported slot type": "Тип предмета не поддержан",
+    "StatExpertiseRating has no verified market conversion for spec": "Рейтинг мастерства",
     "Conditional effect or set": "Условный эффект или комплект",
     "StatBonusArmor has no verified market conversion for spec": "Дополнительная броня",
     "StatSpellPiercing has no verified market conversion for spec": "Пробивание заклинаниями",
@@ -26,8 +28,20 @@ REASONS = {
 
 
 def reason(code, item):
-    if code == "Extra scaling effects":
+    if code == "Additional item effects":
+        if item.get("itemEffects"):
+            return "Особый эффект предмета"
+        if item.get("mobTypes"):
+            return "Бонус против типа цели в последних трёх слотах"
+        if item.get("spellSchool"):
+            return "Школа урона"
+        if item.get("setId"):
+            return "Бонус комплекта в последних трёх слотах"
+        raise ValueError(f"Unknown effect for {item['id']}")
+    if code in ("Additional scaling effects", "Extra scaling effects"):
         extra = set(item["scalingOptions"]["0"]) - {"ilvl", "stats", "randPropPoints"}
+        if code == "Additional scaling effects":
+            extra -= {"weaponDamageMin", "weaponDamageMax", "unroundedDps"}
         if extra == {"hp5"}:
             return "Восстановление здоровья за 5 секунд"
         if extra == {"weaponSkills"}:
@@ -44,7 +58,10 @@ def text(value):
 
 def export(root, database):
     audit = evaluate(root)
-    for check in ("dungeons", "nativeVectors", "armorControls", "creatureControls"):
+    for check in (
+        "dungeons", "nativeVectors", "armorControls", "creatureControls",
+        "handControls", "hordeControls",
+    ):
         if audit["checks"][check] != "pass":
             raise ValueError(f"Unverified evidence for {check}")
 
@@ -72,13 +89,24 @@ def export(root, database):
             controls[r["id"]].append(f"{r['spec']} / {r['slot']} / броня")
     for spec, ident, slot, target in read("native-mobs")["placements"]:
         controls[ident].append(f"{spec} / {slot} / {TARGETS[target]}")
+    excluded = read("forever-hands")["excluded"]
+    for key in ("native-hands", "native-horde"):
+        table = read(key)
+        for spec, ident, slot, _ in table["placements"]:
+            race = table["controls"][spec][1]
+            controls[ident].append(f"{spec} / {slot} / {race}")
     if not controls.keys() <= routes.keys():
         raise ValueError("Check without a dungeon source")
     rows = []
     for ident, sources in sorted(routes.items()):
         item = items[ident]
         examples = sorted(controls.get(ident, []))
-        why = "" if examples else reason(base["excluded"][str(ident)], item)
+        why = ""
+        if not examples:
+            code = base["excluded"][str(ident)]
+            if code == "Weapon or ranged slot":
+                code = excluded[str(ident)]
+            why = reason(code, item)
         rows.append(
             [
                 ident,
