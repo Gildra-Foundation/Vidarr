@@ -7,6 +7,7 @@ import type { GearPlanSimulation } from "../auctionGearPlanner";
 import type { FarmActivity, FarmProgress, FarmTarget } from "./types";
 
 export type FarmSimulationOption = {
+  copy?:number; customization?:import('../gearSimulation').GearCustomization;
   measurement?: GearPlanSimulation;
   offer?: import("../auctionGearTypes").AuctionGearOption;
   activityId: string;
@@ -49,7 +50,7 @@ export async function confirmFarmImprovements(input: {
   input.signal.throwIfAborted();
   input.onProgress?.({ phase: "simulating", completed: 0, total: selected.length + 1 });
   const prepare = (option?: FarmSimulationOption) => prepareGearLoadout({
-    selections: option ? [{ candidate: option.candidate, variantKey: option.variantKey }] : [],
+    selections: option ? [option] : [],
     equipment: input.equipment, loadout: input.loadout, specId: input.specId,
   });
   const metadataEngines = new Set(options.map(option => {

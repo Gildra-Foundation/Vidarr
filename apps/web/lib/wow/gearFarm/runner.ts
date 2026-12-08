@@ -1,3 +1,6 @@
+import {inventoryStore} from "./inventoryStore";
+import {resolveInventory} from "./inventory";
+import {assertInventoryProfile,type InventoryExport} from "../gear/simcImport";
 import {readRoleProfile} from "./roleModel";
 import { roleComparison } from "./role";
 import { expandRaidTokens } from "./tokens";
@@ -30,16 +33,17 @@ import { confirmFarmImprovements } from "./confirmation";
 import type { GearPlanSimulation } from "../auctionGearPlanner";
 import { nativeGearSimulationMeasurement } from "../gearSimulation";
 import type { FarmActivity, FarmProgress, GearFarmInput, GearFarmResult } from "./types";
-export async function runGearFarmPlan(input: GearFarmInput, token: string, signal: AbortSignal, progress: (p: FarmProgress) => void): Promise<GearFarmResult> {
+export async function runGearFarmPlan(input: GearFarmInput, token: string, signal: AbortSignal, progress: (p: FarmProgress) => void,owner?:string): Promise<GearFarmResult> {
   signal.throwIfAborted();
   normalizeFarmSettings(input);
   const character = await getBattleNetCharacterBySlug(token, input.locale, input.characterSlug);
   if (!character) throw new Error("character_not_found");
   const armory = await getBattleNetSimulationSnapshot(token, character);
-  return runGearFarmFromSnapshot(input, character, armory, token, signal, progress);
+  const inventory=input.importId&&owner?inventoryStore(owner,input.characterSlug).read(input.importId):undefined;
+  return runGearFarmFromSnapshot(input, character, armory, token, signal, progress,inventory,owner);
 }
 /** Internal trusted-snapshot entry point. The HTTP route resolves ownership. */
-export async function runGearFarmFromSnapshot(input: GearFarmInput, character: BattleNetCharacter, armory: BattleNetSimulationSnapshot, token: string, signal: AbortSignal, progress: (p: FarmProgress) => void): Promise<GearFarmResult> {
+export async function runGearFarmFromSnapshot(input: GearFarmInput, character: BattleNetCharacter, armory: BattleNetSimulationSnapshot, token: string, signal: AbortSignal, progress: (p: FarmProgress) => void,inventory?:InventoryExport,owner?:string): Promise<GearFarmResult> {
   const settings = normalizeFarmSettings(input);
   const season = currentGearSeason();
   if (season.id !== "midnight-season-2") throw new Error("farm_rules_update_required");
@@ -77,12 +81,15 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   for (const slotType of settings.selectedSlots ?? Object.keys(gearSlotCategoryPaths)) {
     if (!equipment.some(e => e.slotType === slotType)) equipment.push({ slotType, itemId: 0, itemLevel: 0 });
   }
+  if(settings.importId&&!inventory)throw new Error("inventory_expired");
+  if(inventory)assertInventoryProfile(inventory,character,equipment);
+  const personalVault=!!(settings.vault&&inventory?.vault.length);
   const activities: FarmActivity[] = [];
   const lootByActivity = new Map<string, FarmLoot[]>();
   let lootItemsChecked = 0;
   let instancesChecked = 0;
   let sourceSearchLimited = false;
-  const rules = requestedFarmRules(settings);
+  const rules = personalVault?[]:requestedFarmRules(settings);
   const week = settings.thisWeek && rules.some(r => r.slug === "venomous-abyss") ? await readRaidWeek(character, settings.raidDifficulty, token, signal) : undefined;
   for (const [index, rule] of rules.entries()) {
     signal.throwIfAborted();
@@ -158,7 +165,15 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     });
     activities.push(activity);
   }
-  const rewards = await resolveFarmRewards({ locale:input.locale, settings, activities, lootByActivity, equipment, loadout, character, armory, token, signal, onProgress: progress });
+  const context={ locale:input.locale, settings, activities, lootByActivity, equipment, loadout, character, armory, token, signal, onProgress: progress };
+  const rewards = await resolveFarmRewards(context);
+  const owned=inventory?await resolveInventory(inventory,context):undefined;
+  if(owned) {
+    activities.push(owned.activity);
+    rewards.options.push(...owned.options);
+    rewards.exactVariants+=new Set(owned.options.map(o=>o.variantKey)).size;
+    sourceSearchLimited ||= owned.skipped>0;
+  }
   const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
   if (!theme) throw new Error("specialization_unresolved");
   // Damage simulation only confirms damage specializations. Exact rewards for
@@ -170,7 +185,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     for(const option of rewards.options) option.target.roleGain=roleComparison(option.target,role,profile);
   }
   const encounter = parseAuctionGearEncounter(settings);
-  const profileFingerprint = createHash("sha256").update(JSON.stringify(armory)).digest("hex");
+  const profileFingerprint = createHash("sha256").update(JSON.stringify(["retail",owner??character.accountId,armory])).digest("hex");
   const precision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
   const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>) => farmMeasurements(JSON.stringify([profileFingerprint, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
     async (prepared, simSignal): Promise<GearPlanSimulation> => {
@@ -255,6 +270,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   sets?.save(ranked?.finalists ?? []);
   if (enhanced?.plans.length && !valid.some(p=>p.plan.consumables?.length)) enhanced.status = "unavailable";
   return {
+    inventory:owned?{verified:new Set(owned.options.map(o=>o.copy)).size,skipped:owned.skipped,vault:personalVault}:undefined,
     removedPlans: verified?.removed,
     character: {
       name: character.name,

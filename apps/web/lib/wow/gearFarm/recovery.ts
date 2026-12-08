@@ -19,7 +19,7 @@ export function parseFarmScope(input: Record<string, unknown>): GearFarmScope {
   return { characterSlug, profileKey, locale, ...normalizeFarmSettings(input) };
 }
 import {resourceKeys} from "./resources";
-const planFields = [...resourceKeys,"depth", "vault", "thisWeek", "mode", "scenario", "objective", "sources", "enhancementMode", "budgetGold"] as const;
+const planFields = [...resourceKeys,"importId","depth", "vault", "thisWeek", "mode", "scenario", "objective", "sources", "enhancementMode", "budgetGold"] as const;
 export function farmScopeKey(scope: GearFarmScope) {
   return JSON.stringify([scope.characterSlug, scope.profileKey, scope.locale, scope.dungeonDifficulty, scope.raidDifficulty, scope.mythicKeyLevel ?? null, scope.excludedSources ?? null, scope.excludedItems ?? null, scope.excludedBosses ?? null, ...planFields.map(key => scope[key] ?? null), ...(scope.selectedSlots ? [scope.selectedSlots] : [])]);
 }

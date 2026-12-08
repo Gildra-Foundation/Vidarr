@@ -19,7 +19,7 @@ type Input = {
 };
 export async function enhanceFarmSet(input: Input) {
   const count = (input.settings.mode === "full" ? 5 : 3) + Math.min(3,input.settings.depth ?? 0);
-  const contenders = [...new Map(input.contenders.map(c => [
+  const contenders = [...new Map(input.contenders.filter(c=>!c.options.some(o=>o.customization?.enchantId||o.customization?.gemIds?.length)).map(c => [
     JSON.stringify(c.options.map(o => [o.candidate.slotType,o.variantKey,o.offer?.auctionId]).sort()),c])).values()].slice(0,count);
   const pool = [...contenders, undefined];
   const state: AuctionEnhancementStageState = {checkpoints:{}};

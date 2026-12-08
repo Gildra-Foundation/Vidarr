@@ -167,7 +167,7 @@ export async function POST(request: Request) {
     }
     if (!isFarmRequestId(body.clientRequestId)) throw new Error("invalid_plan_request");
     const { profileKey: _profileKey, ...input } = scope;
-    return reply(enqueueGearFarmJob(user.id, (signal, progress) => runGearFarmPlan(input, user.token, signal, progress),
+    return reply(enqueueGearFarmJob(user.id, (signal, progress) => runGearFarmPlan(input, user.token, signal, progress,user.id),
       { scope, clientRequestId: body.clientRequestId }), 202);
   } catch (error) { return failure(error, user.id, scope); }
 }

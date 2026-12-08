@@ -34,3 +34,24 @@ assert.throws(()=>assertInventoryProfile(data,c,g.slice(1)));
 assert.throws(()=>parseSimcExport(raw,"forever"));
 assert.throws(()=>parseSimcExport(raw+"\n### Gear from Bags","retail"));
 console.log("PASS SimC inventory preserves copies and separates weekly choices, edition and character");
+import {inventoryStore} from "../lib/wow/gearFarm/inventoryStore.ts";
+import {mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {randomUUID} from "node:crypto";
+const dir=mkdtempSync(tmpdir()+"/inventory-");
+process.env.GILDRA_AUCTION_STATE_DIR=dir;
+process.env.AUTH_SECRET=randomUUID();
+try {
+  const store=inventoryStore("alice","char");
+  const {importId}=store.save(raw);
+  assert.deepEqual(store.read(importId),data);
+  assert.throws(()=>inventoryStore("bob","char").read(importId));
+  assert.throws(()=>inventoryStore("alice","other").read(importId));
+  store.clear();
+  assert.throws(()=>store.read(importId));
+} finally {rmSync(dir,{recursive:true,force:true});}
+import {farmSetCost} from "../lib/wow/gearFarm/loadouts.ts";
+const owned={copy:0,target:{}};
+assert.throws(()=>farmSetCost([owned,owned],{}),/inventory_copy_reused/);
+assert.equal(farmSetCost([owned,{...owned,copy:1}],{}),0);
+assert.throws(()=>farmSetCost([owned,{...owned,copy:1}],{vault:true}),/multiple_vault_choices/);

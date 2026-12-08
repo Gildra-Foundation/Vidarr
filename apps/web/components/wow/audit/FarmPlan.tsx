@@ -122,7 +122,7 @@ export function FarmRoute({result, ru, exclude, choice, profile}: {
       : (ru ? "В рамках бюджета улучшений от чар и камней не найдено." : "No better enchant or gem setup found within budget.")}</span>}
     {plan && <section className={styles.route} data-farm-plan>
       <div className={tools.head}>
-        <h4>{result.settings?.vault ? (ru?"Возможная награда":"Potential reward") : (ru ? "Комплект" : "Loadout")} · <strong>{auctionFormats[lang].signed.format(plan.deltaDps)} DPS</strong></h4>
+        <h4>{result.inventory?.vault?(ru?"Выбор из хранилища":"Vault choice"):result.settings?.vault ? (ru?"Возможная награда":"Potential reward") : (ru ? "Комплект" : "Loadout")} · <strong>{auctionFormats[lang].signed.format(plan.deltaDps)} DPS</strong></h4>
         <span>{plan.costCopper ? formatGold(plan.costCopper, lang) : (ru ? "Без покупок" : "No purchases")}</span>
       </div>
       <FarmTodo result={result} ru={ru} done={checks.done}/>
@@ -143,7 +143,7 @@ export function FarmRoute({result, ru, exclude, choice, profile}: {
             <GearPlannerItem item={{...target, source: priceCopper ? formatGold(priceCopper,lang) : target.source}} locale={lang} compact />
             <span>{[upgradeSlotName(target.slotType,ru),priceCopper ? formatGold(priceCopper,lang) : target.encounterName,
               target.tokenName ? (ru?"Обменять ":"Exchange ")+target.tokenName : "",expense(target,ru)].filter(Boolean).join(" · ")}</span>
-            <ItemActions result={result} target={target} source={id} checks={checks} ru={ru}/>
+            {id!=="inventory" && <ItemActions result={result} target={target} source={id} checks={checks} ru={ru}/>}
             {remove(target.itemId,target.name)}
           </div>)}
           {id === "auction" && plan.consumables?.map(c => <div key={c.itemId}>{c.quantity} × {c.name ?? `#${c.itemId}`} · {formatGold(c.priceCopper,lang)}</div>)}

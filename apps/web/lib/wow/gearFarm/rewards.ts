@@ -299,7 +299,7 @@ export function matchesFarmModernReference(entity: CatalogGearEntity, reference:
   return nativeMatchesItemReference(reference, { ...native, itemLevel: reference.itemLevel, stats: expected });
 }
 
-function withVariant(entity: CatalogGearEntity, offer: AuctionOffer, metadata: ResolvedAuctionVariant): CatalogGearEntity {
+export function withVariant(entity: CatalogGearEntity, offer: AuctionOffer, metadata: ResolvedAuctionVariant): CatalogGearEntity {
   return { ...entity, tooltip: { blocks: [
     ...(entity.tooltip?.blocks ?? []).filter((row) => !["item_variants", "item_requirements"].includes(String(row.type))),
     { ...entity.tooltip?.blocks?.find((row) => row.type === "item_requirements"), type: "item_requirements", required_level: metadata.requiredLevel },

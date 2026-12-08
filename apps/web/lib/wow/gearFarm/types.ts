@@ -3,7 +3,7 @@ import type { GearPlannerItemData } from "../gearPlannerPresentation";
 export type FarmDungeonDifficulty = "normal" | "heroic" | "mythic" | "mythic-plus";
 export type FarmRaidDifficulty = "raid-finder" | "normal" | "heroic" | "mythic";
 export type GearFarmSettings = import("./resources").Resources & {
-  depth?: number; excludedSources?: string[]; excludedItems?: number[]; excludedBosses?: number[];
+  importId?:string; depth?: number; excludedSources?: string[]; excludedItems?: number[]; excludedBosses?: number[];
   thisWeek?: boolean; vault?: boolean;
   mode?: "quick" | "full";
   scenario?: import("../gearSimulation").GearSimulationScenario;
@@ -24,6 +24,7 @@ export type FarmProgress = {
   total: number;
 };
 export type FarmTarget = GearPlannerItemData & {
+  imported?:import('../gearSimulation').GearCustomization;
   upgrade?: {crest:import("./resources").Crest; cost:number; from:number; rank:number};
   catalyst?: {itemId:number;name:string};
   roleGain?: ReturnType<typeof import("./role").roleComparison>;
@@ -70,7 +71,7 @@ export type FarmActivity = {
   recommendedItemLevel?: number;
   queueMinItemLevel?: number;
   queueGearSatisfied?: boolean;
-  group: "dungeon" | "raid";
+  group: "dungeon" | "raid" | "inventory";
   sourceUrl: string;
   sourceVerifiedAt: string;
   targets: FarmTarget[];
@@ -86,6 +87,7 @@ export type FarmLoadout = {
   items: { activityId: string; target: FarmTarget; auctionId?: number; priceCopper?: number; quantity?: number; variantKey?: string }[];
 };
 export type GearFarmResult = {
+  inventory?:{verified:number;skipped:number;vault:boolean};
   removedPlans?: number;
   role?: "tank" | "healer";
   week?: { killed: number[]; resetAt?: string };

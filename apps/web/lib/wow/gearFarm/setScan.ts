@@ -19,7 +19,7 @@ export function setScan(options:Option[],settings:GearFarmSettings,baseline:Gear
   const scope = digest(["farm-sets-v1",profile,rules,baseline.engine,baseline.iterations]);
   const disk = profile ? farmArchive(scope) : undefined;
   const ids = new Map(options.map(o=>[o,digest([o.activityId,o.target.encounterId,o.candidate.slotType,
-    o.candidate.itemId,o.variantKey,o.target.upgrade,o.target.catalyst?.itemId,o.target.tokenId,
+    o.candidate.itemId,o.variantKey,o.copy,o.customization,o.target.upgrade,o.target.catalyst?.itemId,o.target.tokenId,
     o.offer?.auctionId,o.offer?.costCopper,o.offer?.quantity])]));
   const byId = new Map(options.map(o=>[ids.get(o)!,o]));
   const keys = [...byId.keys()].sort();

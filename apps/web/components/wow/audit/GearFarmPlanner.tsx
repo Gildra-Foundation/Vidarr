@@ -17,6 +17,7 @@ import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { GearSourceRequest } from "./CharacterEquipment";
 import { requestedFarmRules } from "@/lib/wow/gearFarm/rules";
 import {FarmResources,expense} from "./FarmResources";
+import {FarmImport} from "./FarmImport";
 import {FarmLibrary} from "./FarmLibrary";
 import type {SavedFarm} from "@/lib/wow/gearFarm/library";
 import { FarmFilters } from "./FarmFilters";
@@ -96,7 +97,7 @@ function Target({ target, activityName, c, ru }: { target: FarmTarget; activityN
 function Activity({ activity, c, ru }: { activity: FarmActivity; c: Copy; ru: boolean }) {
   const key = (target: FarmTarget) => `${target.itemId}:${target.slotType}:${target.encounterId}:${target.catalyst?.itemId}:${target.itemLevel}`;
   const facts = [
-    activity.difficulty === "world" ? c.world : activity.group === "raid" ? c.groupRaid : c.groupDungeon,
+    activity.group==="inventory"?activity.name:activity.difficulty === "world" ? c.world : activity.group === "raid" ? c.groupRaid : c.groupDungeon,
     activity.difficulty === "world" ? "" : difficultyLabel(activity.difficulty, c, activity.mythicKeyLevel),
     activity.minLevel !== undefined ? `${c.requiresLevel} ${activity.minLevel}+` : "",
     activity.minItemLevel !== undefined ? `${c.requiresGear} ${activity.minItemLevel}+` : "",
@@ -202,10 +203,12 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     if (choice) pick({scope:intent.current,key:choice});
     writeFarmPreferences(preferenceKey,next);
   };
-  const noSources = !requestedFarmRules(settings).length && !settings.sources;
+  const noSources = !requestedFarmRules(settings).length && !settings.sources && !settings.importId;
   const exclude = (itemId:number) => search({...settings,excludedItems:[...(settings.excludedItems ?? []),itemId]});
   const failure = current?.error || (current?.job?.status === "failed" ? current.job.error : null);
   const messages: Record<string, string> = { session_expired: c.session, plan_already_running: c.running, plan_rate_limited: c.rateLimit,
+    inventory_expired:ru?"Импорт устарел. Загрузите /simc заново.":"Import expired. Upload a fresh /simc export.",
+    inventory_profile_changed:ru?"Персонаж или надетые вещи не совпадают с экспортом.":"Character or equipped gear differs from the export.",
     plan_not_found: c.expired, plan_request_expired: c.expired, plan_timed_out: c.expired,
     plan_connection_interrupted: c.disconnected, character_snapshot_changed: c.changed, equipment_constraints_unverified: c.equipmentError };
   const progress = current?.job?.progress, phase = progress?.phase;
@@ -242,6 +245,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       </div>
     </div>
     <FarmOptions roleStats={roleStats} settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
+    <FarmImport key={characterSlug} character={characterSlug} settings={settings} change={changeSettings} ru={ru} disabled={canCancel}/>
     <FarmResources settings={settings} change={changeSettings} ru={ru} disabled={canCancel}/>
     <FarmLibrary key={preferenceKey+farmScope.locale} scope={farmScope} disabled={running || canCancel} ru={ru}
       jobId={completed && !invalidBudget ? current?.job?.id : undefined} choice={choice} open={row=>{
@@ -253,7 +257,8 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       }}/>
     <FarmFilters settings={settings} ru={ru} change={changeSettings} disabled={canCancel}/>
     {noSources && <span className={tools.status}>{ru?"Выбери локацию":"Select a location"}</span>}
-    {settings.vault && <span className={tools.status}>{ru?"Один возможный предмет. Содержимое личного хранилища неизвестно.":"One possible reward. Your personal Vault contents are unknown."}</span>}
+    {completed?.inventory && <span className={tools.status}>{ru?"Импорт проверен":"Verified import"} · {completed.inventory.verified} / {ru?"Пропущено":"Skipped"} · {completed.inventory.skipped}</span>}
+    {settings.vault && !completed?.inventory?.vault && <span className={tools.status}>{ru?"Один возможный предмет. Содержимое личного хранилища неизвестно.":"One possible reward. Your personal Vault contents are unknown."}</span>}
     {completed?.week && <span className={tools.status}>{completed.week.resetAt
       ? (ru?"Убито в рейде за неделю":"Raid kills this week")+" · "+completed.week.killed.length+" · "+(ru?"Сброс ":"Reset ")+new Date(completed.week.resetAt).toLocaleString(ru?"ru":"en")
       : ru?"История убийств недоступна. Боссы не скрыты.":"Kill history unavailable. All selected bosses are included."}</span>}

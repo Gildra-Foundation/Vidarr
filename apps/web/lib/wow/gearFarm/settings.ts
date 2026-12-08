@@ -12,7 +12,7 @@ export const farmMythicKeyBounds = { min: 2, max: 99 } as const;
  * Omitted settings preserve the original Normal/LFR scope. Coercion, unknown
  * difficulties and keys attached to another mode are rejected, never ignored. */
 export function normalizeFarmSettings(input: Partial<Record<typeof resourceKeys[number],unknown>> & {
-  mode?: unknown; scenario?: unknown; objective?: unknown;
+  importId?:unknown; mode?: unknown; scenario?: unknown; objective?: unknown;
   sources?: unknown; enhancementMode?: unknown; budgetGold?: unknown;
   depth?: unknown; excludedSources?: unknown; excludedItems?: unknown; excludedBosses?: unknown;
   thisWeek?: unknown; vault?: unknown;
@@ -35,6 +35,10 @@ export function normalizeFarmSettings(input: Partial<Record<typeof resourceKeys[
     catch { throw new Error("invalid_farm_settings"); }
   }
   const extra: Partial<GearFarmSettings> = {};
+  if(input.importId!==undefined) {
+    if(typeof input.importId!=="string"||!/^([a-f0-9]{8})-([a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(input.importId))throw new Error("invalid_farm_settings");
+    extra.importId=input.importId;
+  }
   for (const key of ["thisWeek", "vault"] as const) {
     if (input[key] !== undefined && typeof input[key] !== "boolean") throw new Error("invalid_farm_settings");
     if (input[key]) extra[key] = true;

@@ -15,6 +15,9 @@ type Run = {
   signal: AbortSignal; simulate: FarmSimulation; progress: (p: FarmProgress) => void;
 };
 export function farmSetCost(options: Option[], settings: GearFarmSettings) {
+  if(settings.vault&&options.length>1)throw new Error("multiple_vault_choices");
+  const copies=options.flatMap(o=>o.copy===undefined?[]:[o.copy]);
+  if(copies.length!==new Set(copies).size)throw new Error("inventory_copy_reused");
   resourceCost(options.map(o=>o.target),settings);
   const prices = options.flatMap(o => o.offer ? [o.offer] : []);
   if (prices.length && settings.sources !== "combined") throw new Error("market_disabled");
