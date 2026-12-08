@@ -6,6 +6,10 @@ import {gunzipSync} from "node:zlib";
 import {chromium} from "playwright";
 
 const output=process.argv[2];
+const hunter=process.argv.includes("--hunter");
+const {spec,index,location,item,other,slot,prefix}=hunter
+  ? {spec:"hunter-marksmanship",index:8,location:"wailing-caverns",item:10410,other:6473,slot:"legs",prefix:"forever-hunter"}
+  : {spec:"mage-fire",index:5,location:"scholomance",item:14629,other:14626,slot:"wrist",prefix:"forever-set"};
 assert(output,"Specify an output directory");
 mkdirSync(output,{recursive:true});
 const host="https://dev.wowarcana.com",endpoint=host+"/api/wow/forever/auction";
@@ -15,16 +19,16 @@ const reports=[];
 try {
   for(const companion of [false,true]){
     const context=await browser.newContext({reducedMotion:"reduce"}),api=context.request;
-    const profile=JSON.parse(gunzipSync(readFileSync(file)))["mage-fire"];
+    const profile=JSON.parse(gunzipSync(readFileSync(file)))[spec];
     // Match market_jobs.demos including the profession required by Robe of the Archmage.
-    Object.assign(profile.raid.parties[0].players[0],{profession1:"Engineering",profession2:"Tailoring"});
+    if(!hunter)Object.assign(profile.raid.parties[0].players[0],{profession1:"Engineering",profession2:"Tailoring"});
     const gear=profile.raid.parties[0].players[0].equipment.items;
-    gear[5]={};
-    if(companion)gear[4]={id:14626};
+    gear[index]={};
+    if(companion)gear[4]={id:other};
     const options=await (await api.get(endpoint)).json();
     assert(!options.signedIn&&!options.latest&&!options.saved.length);
     const post=await api.post(endpoint,{headers:{Origin:host},
-      data:{profile,source:"loot",mode:"full",slots:[5],locations:["scholomance"]}});
+      data:{profile,source:"loot",mode:"full",slots:[index],locations:[location]}});
     assert.equal(post.status(),202,post.ok()?undefined:(await post.json()).error);
     const {id}=await post.json(),query=endpoint+"?id="+encodeURIComponent(id);
     const guest=await browser.newContext();
@@ -42,14 +46,14 @@ try {
       await new Promise(resolve=>setTimeout(resolve,2000));
     }while(Date.now()<deadline);
     assert.equal(job.state,"done");
-    assert.deepEqual(job.slots,[5]);
-    assert.deepEqual(job.locations,["scholomance"]);
+    assert.deepEqual(job.slots,[index]);
+    assert.deepEqual(job.locations,[location]);
     assert.equal(job.source,"loot");
     assert(job.domainExhausted&&job.bestDps.changes.length===1);
-    assert.deepEqual(job.bestDps.changes[0].item,{id:14629});
+    assert.deepEqual(job.bestDps.changes[0].item,{id:item});
     assert.deepEqual(job.bestDps.changes[0].oldItem,{});
     if(companion)assert.deepEqual(job.native,{unsupported:true});
-    else assert.deepEqual(job.native.changes,{wrist:14629});
+    else assert.deepEqual(job.native.changes,{[slot]:item});
     const rows=[];
     for(const lang of ["ru","en"])for(const width of [390,1440]){
       const page=await context.newPage(),errors=[];
@@ -68,7 +72,7 @@ try {
       assert(content.includes(line));
       assert.equal(content.includes("DPS · Δ"),!companion);
       await page.evaluate(()=>document.fonts.ready.then(()=>window.scrollTo({top:0,behavior:"instant"})));
-      const bosses=lang==="ru"?["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
+      const bosses=lang==="ru"?hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
         "Равениан","Сказитель Полкелт","Доктор Теолен Крастинов"]:job.bestDps.changes[0].sources.map(s=>s.boss);
       const text=await result.innerText();
       for(const name of bosses)assert(text.includes(name),name);
@@ -97,19 +101,19 @@ try {
       const box=await result.boundingBox();
       assert(box&&box.y>100);
       const state=companion?"pair":"single";
-      await page.screenshot({fullPage:true,clip:box,path:join(output,"forever-set-"+state+"-"+lang+"-"+width+".png")});
+      await page.screenshot({fullPage:true,clip:box,path:join(output,prefix+"-"+state+"-"+lang+"-"+width+".png")});
       assert.deepEqual(errors,[]);
       rows.push({lang,width,overflow,errors,line,bosses,headings,matrix,clipped});
       await page.close();
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
       "bestDps","native","scored","simulationFights","locations","domainExhausted"];
-    reports.push({companion:companion?14626:null,foreignGuestHTTP:404,rows,
+    reports.push({...(hunter?{spec}:{}),companion:companion?other:null,foreignGuestHTTP:404,rows,
       ...Object.fromEntries(fields.map(k=>[k,job[k]]))});
     console.log("PASS",companion?"pair":"single",job.bestDps.gain,job.native.gain??"unsupported");
     await context.close();
   }
-  writeFileSync(join(output,"forever-set-dev.json"),JSON.stringify(reports,null,2)+"\n");
+  writeFileSync(join(output,prefix+"-dev.json"),JSON.stringify(reports,null,2)+"\n");
 }finally{
   await browser.close();
 }
