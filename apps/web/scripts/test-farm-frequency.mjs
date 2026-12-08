@@ -52,6 +52,7 @@ for(const {id,bosses} of foreverRaids){
   assert.equal(new Set(raidEncounters[id]).size,bosses);
   assert.deepEqual(raids[id].encounters,raidEncounters[id]);
 }
+assert.equal(raidEncounters["barrow-deeps"][0],"Chillhowl");
 assert(raidEncounters["hyjal-summit"].includes("Nythus the Dreambound"));
 console.log("PASS all 22 Forever raid encounters match the loot auditor");
 import {instanceName} from "../components/wow/forever/instanceLocalization.ts";
