@@ -35,7 +35,7 @@ export function ratingPercent(raw:number) {
 }
 
 export function modelChange(profile:RoleProfile,role:string,delta:{gain:number;haste:number;crit:number;versatility:number}) {
-  const {stats:s,spec}=profile;
+  const {stats:s,spec,holy}=profile;
   const spell=spells[spec];
   const rate=(stat:Rating,change:number,divisor:number)=>ratingPercent((stat.rating_normalized+change)/divisor)-ratingPercent(stat.rating_normalized/divisor);
   const factors:{power:number;haste:number;crit:number;vers:number}[]=[];
@@ -56,8 +56,8 @@ export function modelChange(profile:RoleProfile,role:string,delta:{gain:number;h
   };
   const before=evaluate(0), after=evaluate(1);
   if(!Number.isFinite(before+after) || !(before>0 && after>0))return;
-  const trials=role==="healer"&&profile.holy!==null?[false,true].flatMap(group=>{
-    const base=healingTrial(spec,factors[0],group,profile.holy),swap=healingTrial(spec,factors[1],group,profile.holy);
+  const trials=role==="healer"&&holy!==null?[false,true].flatMap(group=>{
+    const base=healingTrial(spec,factors[0],group,holy),swap=healingTrial(spec,factors[1],group,holy);
     return base&&swap?[{base,swap}]:[];
   }):undefined;
   return {before,after,percent:100*(after/before-1),spell:spell?.[0],trials};
