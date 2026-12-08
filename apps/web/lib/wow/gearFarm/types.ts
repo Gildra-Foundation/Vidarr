@@ -24,6 +24,7 @@ export type FarmProgress = {
   total: number;
 };
 export type FarmTarget = GearPlannerItemData & {
+  roleGain?: ReturnType<typeof import("./role").roleComparison>;
   tokenId?: number; tokenName?: string;
   itemId: number;
   entityId: string;
@@ -82,6 +83,7 @@ export type FarmLoadout = {
   items: { activityId: string; target: FarmTarget; auctionId?: number; priceCopper?: number }[];
 };
 export type GearFarmResult = {
+  role?: "tank" | "healer";
   week?: { killed: number[]; resetAt?: string };
   plan?: FarmLoadout;
   enhancementStatus?: "unavailable" | "no_gain" | "applied";

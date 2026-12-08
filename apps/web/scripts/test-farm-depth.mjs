@@ -33,3 +33,10 @@ assert.deepEqual([2,3,4,5,6,7,8,9,10,15].map(k=>vaultRank(k).rank),[1,1,2,2,3,4,
 assert.equal(vaultRank(10).group,618);
 assert.equal(vaultRank(1),undefined);
 assert.deepEqual(requestedFarmRules({vault:true}).map(r=>r.slug),["venomous-abyss"]);
+import {roleComparison} from "../lib/wow/gearFarm/role.ts";
+const item={verification:"variant_verified",currentItemId:55,currentItem:{stats:{stamina:10,intellect:4,haste_rating:7}},stats:{stamina:12,stragiint:9}};
+assert.equal(roleComparison(item,"tank").gain,2);
+assert.equal(roleComparison(item,"healer").gain,5);
+assert.equal(roleComparison(item,"healer").haste,-7);
+assert.equal(roleComparison({...item,currentItem:undefined},"tank"),undefined);
+assert.equal(roleComparison(item,"ranged"),undefined);

@@ -1,3 +1,4 @@
+import { roleComparison } from "./role";
 import { expandRaidTokens } from "./tokens";
 import { readRaidWeek } from "./weekly";
 import "server-only";
@@ -160,6 +161,8 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   // Damage simulation only confirms damage specializations. Exact rewards for
   // tanks and healers stay explicitly unmeasured instead of claiming readiness.
   const supportsDamage = ["melee", "ranged"].includes(theme.role);
+  const role = theme.role === "tank" || theme.role === "healer" ? theme.role : undefined;
+  if (role) for (const option of rewards.options) option.target.roleGain = roleComparison(option.target, role);
   const encounter = parseAuctionGearEncounter(settings);
   const profileFingerprint = createHash("sha256").update(JSON.stringify(armory)).digest("hex");
   const precision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
@@ -232,7 +235,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       equippedItemLevel,
       specId: armory.activeSpecializationId
     },
-    week, market, enhancementStatus: enhanced?.status, plan: enhanced?.plan ?? sets?.winner?.plan,
+    role, week, market, enhancementStatus: enhanced?.status, plan: enhanced?.plan ?? sets?.winner?.plan,
     activities: sortFarmActivities(activities),
     ...(confirmation.engine ? { engine: confirmation.engine, baselineDps: confirmation.baselineDps } : {}),
     checkedAt: new Date().toISOString(),
