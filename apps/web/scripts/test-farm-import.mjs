@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import {parseSimcExport,assertInventoryProfile} from "../lib/wow/gear/simcImport.ts";
+const raw=`# SimC Addon 12.1.0
+# WoW 12.1.0.71000, TOC 120100
+mage="Alpha"
+level=90
+region=eu
+server=Test_Realm
+### Offspec Loadouts: Frost
+head=,id=15
+finger1=,id=20
+### Gear from Bags
+# finger1=,id=10,enchant_id=88,bonus_id=2/3,gem_id=44/45
+# finger1=,id=10,bonus_id=2/3
+# head=,id=51,unmodeled=9
+### Weekly Reward Choices
+# neck=,id=99,bonus_id=70
+### Other
+# wrist=,id=33
+# slot_high_watermarks=9:248:252/10:250:250
+# upgrade_currencies=c:3443:25/c:3444:40`;
+const data=parseSimcExport(raw,"retail");
+assert.equal(data.bags.length,2);
+assert.equal(data.skipped,1);
+assert.deepEqual(data.bags[0],{id:10,slot:"FINGER_1",enchantId:88,bonusIds:[2,3],gemIds:[44,45]});
+assert.equal(data.vault[0].id,99);
+assert.equal(data.marks[9].character,248);
+assert.equal(data.currencies[3444],40);
+const c={name:"alpha",region:"eu",level:90,realm:{name:"Test Realm",slug:"test-realm"}};
+const g=[{itemId:15,slotType:"HEAD"},{itemId:20,slotType:"FINGER_1"}];
+assertInventoryProfile(data,c,g);
+for(const diff of [{name:"other"},{region:"us"},{level:89}])assert.throws(()=>assertInventoryProfile(data,{...c,...diff},g));
+assert.throws(()=>assertInventoryProfile(data,c,g.slice(1)));
+assert.throws(()=>parseSimcExport(raw,"forever"));
+assert.throws(()=>parseSimcExport(raw+"\n### Gear from Bags","retail"));
+console.log("PASS SimC inventory preserves copies and separates weekly choices, edition and character");
