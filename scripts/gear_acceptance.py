@@ -548,6 +548,16 @@ def evaluate(root):
     def roster():
         audit=read("replay-final/drops")["locations"]
         reference=read("raid-evidence")
+        indirect=read("onyxia-sources")
+        expected={15138:{19093},15141:{19106},18403:{7491,7496},18404:{7491,7496},18406:{7491,7496}}
+        if (indirect["catalog"]!=read("verified-loot")["catalog"] or indirect["zone"]!=2159 or
+            len(indirect["controls"])!=5 or {r["id"] for r in indirect["controls"]}!=set(expected)):
+            return False
+        for row in indirect["controls"]:
+            key,field=("crafted","spellId") if row["id"] in (15138,15141) else ("quest","id")
+            if (row["result"]!="noDrop" or any(set(x)!={key} for x in row["sources"]) or
+                {x[key][field] for x in row["sources"]}!=expected[row["id"]]):
+                return False
         report=read("forever-roster-dev")
         rows=report["rows"]
         if not (set(reference)==RAIDS and report["origin"]=="https://dev.wowarcana.com" and len(rows)==4
