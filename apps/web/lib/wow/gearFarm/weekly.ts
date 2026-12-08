@@ -41,6 +41,6 @@ export async function readRaidWeek(c: BattleNetCharacter, difficulty: FarmRaidDi
     return weeklyRaidKills(history, period, c.id, difficulty, Date.now());
   } catch {
     signal.throwIfAborted();
-    return { killed: [], resetAt: undefined };
+    return { killed: [] as number[], resetAt: undefined };
   }
 }
