@@ -91,6 +91,29 @@ def include_drop(drops, match):
     return True
 
 
+def raid_roster(slug, data):
+    ids = data["identifiers"]
+    names = data["encounters"]
+    if (data["rosterSource"] != "https://foreverdb.net/raids/" + slug
+            or set(ids) != set(names) or len({key(n) for n in names}) != len(names)):
+        raise ValueError("Incomplete raid roster")
+    seen = {"creatureId":set(), "encounterId":set()}
+    for row in ids.values():
+        if not row:
+            raise ValueError("Missing raid identity")
+        for field,value in row.items():
+            if field not in seen or type(value) is not int or value <= 0 or value in seen[field]:
+                raise ValueError("Invalid raid identity")
+            seen[field].add(value)
+    # An encounter may be a group. Never use a journal encounter ID as a drop NPC.
+    return {key(name):row.get("creatureId") for name,row in ids.items()}
+
+
+def raid_npcs(identities, zone, npcs):
+    return [npc for npc in npcs.values() if zone and npc.get("zoneId")==zone
+            and identities.get(key(npc["name"]))==npc["id"]]
+
+
 def audit(database):
     catalog = MarketCatalog.load(database)
     raw = json.loads(database.read_bytes())
@@ -132,14 +155,16 @@ def audit(database):
     for slug,data in raids.items():
         matches = [z for z,name in zones.items() if key(name)==key(data["name"])]
         zone = matches[0] if len(matches)==1 else None
-        encounters = {key(name) for name in data["encounters"]}
-        npcs_in_zone = [npc for npc in npcs.values() if zone and npc.get("zoneId")==zone and key(npc["name"]) in encounters]
+        encounters = raid_roster(slug,data)
+        npcs_in_zone = raid_npcs(encounters,zone,npcs)
         counts = Counter()
         drops = []
         if data["loot"] and not re.fullmatch(r"https://(?:azeroth\.wiki/forever/raids/|foreverdb\.net/)[^ ]+",data["source"] or ""):
             raise ValueError("Raid evidence requires a Forever source")
         for index,row in enumerate(data["loot"]):
             match = reconcile(row,zone,catalog,npcs) if zone and key(row["boss"]) in encounters else "unknownEncounter"
+            if isinstance(match,dict) and encounters[key(row["boss"])] != match["npcId"]:
+                match = "unverifiedCreature"
             if include_drop(drops, match):
                 counts["verified"] += 1
             else:
@@ -147,7 +172,8 @@ def audit(database):
                 counts[reason] += 1
                 report["excluded"].append(dict(slug=slug,row=index,id=row["id"],boss=row["boss"],reason=reason))
         report["locations"][slug] = dict(total=len(data["loot"]),counts=counts,source=data["source"],
-            matchingNpcs=npcs_in_zone,encounters=data["encounters"],status="verifiedDrops" if drops else "awaitingEvidence")
+            matchingNpcs=npcs_in_zone,encounters=data["encounters"],rosterSource=data["rosterSource"],
+            identifiers=data["identifiers"],status="verifiedDrops" if drops else "awaitingEvidence")
         result["sources"][slug] = dict(zoneId=zone,name=data["name"],kind="raid",source=data["source"],drops=drops)
     return result,report
 

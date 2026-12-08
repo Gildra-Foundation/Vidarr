@@ -12,7 +12,42 @@
       "Sonya Darkhallow"
     ],
     "loot": [],
-    "source": null
+    "source": null,
+    "rosterSource": "https://foreverdb.net/raids/barrow-deeps",
+    "identifiers": {
+      "Chillhowl": {
+        "creatureId": 259867,
+        "encounterId": 3491
+      },
+      "Elder Tangleclaw": {
+        "creatureId": 259904,
+        "encounterId": 3486
+      },
+      "Khalith the Dreadspinner": {
+        "creatureId": 259902,
+        "encounterId": 3489
+      },
+      "Well of Sorrow": {
+        "creatureId": 259866,
+        "encounterId": 3483
+      },
+      "Amethrax": {
+        "creatureId": 259907,
+        "encounterId": 3484
+      },
+      "Del’lynar Songwood": {
+        "creatureId": 259911,
+        "encounterId": 3487
+      },
+      "Ravus and Darlissa": {
+        "creatureId": 259905,
+        "encounterId": 3485
+      },
+      "Sonya Darkhallow": {
+        "creatureId": 259912,
+        "encounterId": 3490
+      }
+    }
   },
   "hyjal-summit": {
     "name": "Hyjal Summit",
@@ -32,7 +67,54 @@
       "The Wild King"
     ],
     "loot": [],
-    "source": null
+    "source": null,
+    "rosterSource": "https://foreverdb.net/raids/hyjal-summit",
+    "identifiers": {
+      "Bandalar": {
+        "creatureId": 249790
+      },
+      "Ancient of Decay": {
+        "creatureId": 250076
+      },
+      "Time-Lost Battalion": {
+        "encounterId": 3339
+      },
+      "Sylvestris Dusksong": {
+        "creatureId": 257638,
+        "encounterId": 3340
+      },
+      "Old Gloomlurker": {
+        "creatureId": 250070
+      },
+      "Gharalis the Abyssal": {
+        "creatureId": 250075,
+        "encounterId": 3345
+      },
+      "Kathris the Haunted": {
+        "creatureId": 250077
+      },
+      "Anara Chillwind": {
+        "creatureId": 249787
+      },
+      "Elder Minderel": {
+        "creatureId": 253861,
+        "encounterId": 3342
+      },
+      "Tracker Stillwind": {
+        "creatureId": 250074
+      },
+      "Council of Thorns": {
+        "creatureId": 250082,
+        "encounterId": 3347
+      },
+      "Nythus the Dreambound": {
+        "creatureId": 250078,
+        "encounterId": 3348
+      },
+      "The Wild King": {
+        "creatureId": 250079
+      }
+    }
   },
   "onyxias-lair": {
     "name": "Onyxia’s Lair",
@@ -40,6 +122,13 @@
       "Onyxia"
     ],
     "loot": [],
-    "source": null
+    "source": null,
+    "rosterSource": "https://foreverdb.net/raids/onyxias-lair",
+    "identifiers": {
+      "Onyxia": {
+        "creatureId": 10184,
+        "encounterId": 1084
+      }
+    }
   }
 }

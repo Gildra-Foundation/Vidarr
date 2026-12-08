@@ -5,6 +5,32 @@ from loot_catalog import VERIFIED, ZONES, reconcile, MarketCatalog, CATALOG_SHA2
 
 
 class LootAudit(unittest.TestCase):
+    def test_raid_names_and_encounters_alone_cannot_authorize_creature_drops(self):
+        from loot_catalog import raid_npcs, raid_roster
+        data = json.loads(VERIFIED.with_name("raid-evidence.json").read_bytes())
+        names = {slug:raid_roster(slug,row) for slug,row in data.items()}
+        self.assertEqual(sum(map(len,names.values())),22)
+        self.assertEqual(names["barrow-deeps"]["chillhowl"],259867)
+        self.assertIsNone(names["hyjal-summit"]["timelostbattalion"])
+        npcs = {i:dict(id=i,zoneId=4,name=n) for i,n in
+                [(3339,"Time-Lost Battalion"),(3491,"Chillhowl"),(259867,"Chillhowl")]}
+        self.assertEqual(raid_npcs(names["hyjal-summit"],4,npcs),[])
+        self.assertEqual(raid_npcs(names["barrow-deeps"],4,npcs),[npcs[259867]])
+        self.assertEqual(raid_npcs(names["barrow-deeps"],9,npcs),[])
+        npcs[259867]["name"] = "Deepscar Matriarch"
+        self.assertEqual(raid_npcs(names["barrow-deeps"],4,npcs),[])
+
+    def test_raid_identifiers_require_unique_typed_ids_and_the_correct_source(self):
+        from loot_catalog import raid_roster
+        slug = "barrow-deeps"
+        row = json.loads(VERIFIED.with_name("raid-evidence.json").read_bytes())[slug]
+        with self.assertRaises(ValueError):
+            raid_roster("hyjal-summit",row)
+        for invalid in ({}, {"creatureId":259904}, {"creatureId":True}, {"id":3491}, {"encounterId":0}):
+            row["identifiers"]["Chillhowl"] = invalid
+            with self.assertRaises(ValueError):
+                raid_roster(slug,row)
+
     def test_locations(self):
         data = json.loads(VERIFIED.read_bytes())
         self.assertEqual(data["catalog"], CATALOG_SHA256)
