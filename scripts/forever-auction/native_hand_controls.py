@@ -10,6 +10,9 @@ from variants import CATALOG_SHA256, Variant
 
 ORC = "warrior-fury-orc-control"
 HORDE_ROUTES = {9400: 6906, 9401: 6906, 9403: 6908}
+STANDARD_TABLE = Path(__file__).with_name("native-hands.json")
+STANDARD_HASH = "63119e424ea1dc18489928cbd8aa30ab448d58724a46fbedf1e216b68416d56f"
+PLACEMENT_SLOTS = {"MainHand": "main_hand", "OffHand": "off_hand", "Ranged": "ranged"}
 HORDE_TABLE = Path(__file__).with_name("native-horde.json")
 HORDE_HASH = "e96789b07c97460a18945d30793bfa6e64835fe5bea267e5ec29fc558558673a"
 
@@ -30,7 +33,7 @@ def read_table(path, expected):
 
 def bind(spec, engine, profile, original, player, book, swaps):
     """Select the secondary control before clearing intentionally empty slots."""
-    last = [s for s in swaps if s["slot"] in ("MainHand", "OffHand", "Ranged")]
+    last = [s for s in swaps if s["slot"] in PLACEMENT_SLOTS]
     if not last:
         return spec, profile, original, None
     if len(swaps) != 1:
@@ -65,6 +68,9 @@ def bind(spec, engine, profile, original, player, book, swaps):
         ):
             raise ValueError("Incompatible Horde profile")
     else:
+        table = read_table(STANDARD_TABLE, STANDARD_HASH)
+    slot = PLACEMENT_SLOTS[change["slot"]]
+    if not any(row[:3] == [spec, ident, slot] for row in table["placements"]):
         raise ValueError("Unverified native placement")
     if table["controls"].get(spec) != [
         engine,

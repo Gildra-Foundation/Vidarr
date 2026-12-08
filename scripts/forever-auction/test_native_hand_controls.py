@@ -8,6 +8,9 @@ from auctions import Buyouts
 from loot_sources import add_drops
 from native_hand_controls import (
     HORDE_HASH,
+    PLACEMENT_SLOTS,
+    STANDARD_HASH,
+    STANDARD_TABLE,
     HORDE_TABLE,
     ORC,
     bind,
@@ -120,3 +123,40 @@ class HordePlacement(unittest.TestCase):
                     file.write_bytes(data)
                 with self.assertRaises(ValueError):
                     read_table(file, HORDE_HASH)
+
+
+class StandardPlacements(unittest.TestCase):
+    def setUp(self):
+        self.table = read_table(STANDARD_TABLE, STANDARD_HASH)
+        self.book = Buyouts([])
+
+    def match(self, spec, ident, slot, reverse=False, extra=None):
+        engine, race, items = self.table["controls"][spec]
+        gear = dict(reversed(items) if reverse else items)
+        return bind(
+            spec, engine, {"race": race}, gear, None, self.book,
+            [{"item": {"id": ident}, "slot": slot}, *(extra or [])],
+        )
+
+    def test_exact_profiles_and_empty_slots_before_comparison(self):
+        self.assertEqual(len(self.table["controls"]), 9)
+        self.assertEqual(len(self.table["placements"]), 500)
+        names = {v: k for k, v in PLACEMENT_SLOTS.items()}
+        for spec, ident, slot, _ in self.table["placements"]:
+            with self.subTest(spec=spec, ident=ident, slot=slot):
+                self.assertEqual(self.match(spec, ident, names[slot])[3], self.table)
+
+    def test_no_extrapolation_to_a_different_state(self):
+        for spec, ident, slot in [
+            ("druid-balance", 274601, "MainHand"),
+            ("rogue-combat", 5196, "OffHand"),
+            ("hunter-marksmanship", 17717, "MainHand"),
+            ("warrior-fury", 9404, "OffHand"),
+        ]:
+            with self.assertRaisesRegex(ValueError, "Unverified native placement"):
+                self.match(spec, ident, slot)
+        case = ("paladin-retribution", 276732, "MainHand")
+        with self.assertRaisesRegex(ValueError, "Unexpected native profile"):
+            self.match(*case, reverse=True)
+        with self.assertRaisesRegex(ValueError, "Unverified native placement"):
+            self.match(*case, extra=[{"slot": "Neck", "item": {"id": 1}}])
