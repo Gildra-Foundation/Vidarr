@@ -154,6 +154,7 @@ test("only checked equipment slots go to the loot search and recovery", async ({
   await page.reload();
   await expect(checked).toHaveCount(0);
   await expect(page.getByRole("button", { name: start })).toBeDisabled();
+  await expect(page.locator('[data-upgrade-slot=FINGER_2] input')).toBeEnabled();
   await page.locator('[data-upgrade-slot=FINGER_2] label').click();
   await page.locator('[data-upgrade-slot=WRIST] label').click();
   await page.getByRole("button", { name: start }).click();

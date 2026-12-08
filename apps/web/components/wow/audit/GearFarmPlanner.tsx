@@ -256,7 +256,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       </div>}
       <FarmRoute result={completed} ru={ru} exclude={(settings.excludedItems?.length ?? 0)<48 ? exclude : undefined} choice={choice}/>
     </>}
-    <UpgradeOverview request={request} snapshot={snapshot} selected={selected} disabled={canCancel} ru={ru} farm={invalidBudget ? null : completed}
+    <UpgradeOverview request={request} snapshot={snapshot} selected={selected} disabled={!preferencesHydrated || canCancel} ru={ru} farm={invalidBudget ? null : completed}
       onChange={next => changeSettings({ ...settings, selectedSlots: next.length ? next : undefined })} />
     {completed && !completed.role && !invalidBudget ? <Results result={completed} c={c} ru={ru} /> : null}
   </section>;
