@@ -79,6 +79,7 @@ export type FarmActivity = {
   variantsUnverified: number;
 };
 export type FarmLoadout = {
+  comparisons?: Partial<Record<"single-target"|"aoe",{deltaDps:number;percent:number;significant:boolean}>>;
   consumables?: {itemId: number; name?: string; kind: "gem" | "enchant"; quantity: number; priceCopper: number}[];
   enhancements?: {slotType: string; enchant?: string; gems: string[]}[];
   route: string[]; costCopper: number; deltaDps: number; deltaPercent: number; marginPercent: number; dps: number;

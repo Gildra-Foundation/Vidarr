@@ -22,6 +22,7 @@ import { enhanceFarmSet } from "./enhancements";
 import { discoverFarmMarket } from "./market";
 import { recheckFarmPlans } from "./recheck";
 import { measureFarmSets, selectFarmPlans } from "./loadouts";
+import {compareEncounters} from "./compare";
 import { farmMeasurements } from "./measurement";
 import { parseAuctionGearEncounter } from "../auctionGearScenarios";
 import { confirmFarmImprovements } from "./confirmation";
@@ -167,7 +168,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const encounter = parseAuctionGearEncounter(settings);
   const profileFingerprint = createHash("sha256").update(JSON.stringify(armory)).digest("hex");
   const precision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
-  const measurements = farmMeasurements(JSON.stringify([profileFingerprint, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
+  const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>) => farmMeasurements(JSON.stringify([profileFingerprint, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
     async (prepared, simSignal): Promise<GearPlanSimulation> => {
       const response = await fetch(`${(process.env.ROTATION_WORKER_URL ?? "http://127.0.0.1:58082").replace(/\/$/, "")}/v1/wow/rotation/simulations`, {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json",
@@ -183,6 +184,13 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       if (!response.ok || response.headers.get("x-gildra-engine") !== "simulationcraft") throw new Error("simulation_unavailable");
       return nativeGearSimulationMeasurement(await response.json());
     });
+  const measurements=createMeasurements(encounter);
+  const preparedByResult=new WeakMap<GearPlanSimulation,Parameters<typeof measurements.simulate>[0]>();
+  const simulate:typeof measurements.simulate=async (prepared,child)=>{
+    const result=await measurements.simulate(prepared,child);
+    preparedByResult.set(result,prepared);
+    return result;
+  };
   const equipped = new Map(equipment.flatMap(e => e.presentation ? [[e.slotType, { ...e.presentation, slotType: e.slotType }] as const] : []));
   let market: GearFarmResult["market"];
   let marketLimited = false, moreMarket = false;
@@ -203,20 +211,20 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const confirmation = await confirmFarmImprovements({
     activities, options: supportsDamage ? rewards.options : [], equipment: armory.equipment, loadout,
     specId: armory.activeSpecializationId, characterLevel: character.level, signal, onProgress: progress,
-    simulate: measurements.simulate, weightContext: { spec: theme.slug, equipped },
+    simulate, weightContext: { spec: theme.slug, equipped },
     concurrency: 2, limit: settings.mode === "full" ? 128 : 32, cached: settings.depth ? measurements.cached : undefined,
   });
   if (market) market.measured = rewards.options.filter(o => o.offer && o.target.deltaDps !== undefined).length;
   const sets = confirmation.baseline ? await measureFarmSets({
     options: rewards.options, baseline: confirmation.baseline, settings, loadout, equipment: armory.equipment,
-    specId: armory.activeSpecializationId, signal, simulate: measurements.simulate, progress,
+    specId: armory.activeSpecializationId, signal, simulate, progress,
   }) : undefined;
   let enhanced: Awaited<ReturnType<typeof enhanceFarmSet>> | undefined;
   if (settings.enhancementMode === "enhanced" && confirmation.baseline) {
     progress({ phase: "enhancements", completed: 0, total: 12 });
     try {
       enhanced = await enhanceFarmSet({ contenders: sets?.contenders ?? [], settings, baseline: confirmation.baseline,
-        simulate: measurements.simulate, encounter, armory, character, loadout, signal, profileFingerprint, progress });
+        simulate, encounter, armory, character, loadout, signal, profileFingerprint, progress });
     } catch {
       signal.throwIfAborted();
       enhanced = { status: "unavailable", simulations: 0, plans: [], checked:0 };
@@ -237,6 +245,9 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   if (market && verified?.unavailable) market.status = "unavailable";
   const valid = verified?.plans ?? pool;
   const ranked = valid.length ? selectFarmPlans(valid,settings) : undefined;
+  const extra=ranked?.finalists && confirmation.baseline ? await compareEncounters(ranked.finalists,preparedByResult,confirmation.baseline,
+    settings.scenario,scenario=>createMeasurements(parseAuctionGearEncounter({scenario})),signal) : {executions:0,cacheHits:0};
+  const stats=measurements.stats();
   if (enhanced?.plans.length && !valid.some(p=>p.plan.consumables?.length)) enhanced.status = "unavailable";
   return {
     removedPlans: verified?.removed,
@@ -253,11 +264,11 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     profileFingerprint,
     settings,
     coverage: {
-      ...measurements.stats(), moreMarket, enhancedSets: enhanced?.checked, remaining: supportsDamage ? rewards.options.filter(o=>!o.measurement).length : 0, weighted: confirmation.weighted ?? 0,
+      executions:stats.executions+extra.executions, cacheHits:stats.cacheHits+extra.cacheHits, moreMarket, enhancedSets: enhanced?.checked, remaining: supportsDamage ? rewards.options.filter(o=>!o.measurement).length : 0, weighted: confirmation.weighted ?? 0,
       instancesChecked,
       lootItemsChecked,
       exactVariants: rewards.exactVariants,
-      simulations: confirmation.simulations + (sets?.simulations ?? 0) + (enhanced?.simulations ?? 0), sets: sets?.simulations ?? 0,
+      simulations: extra.executions + extra.cacheHits + confirmation.simulations + (sets?.simulations ?? 0) + (enhanced?.simulations ?? 0), sets: sets?.simulations ?? 0,
       searchLimited: settings.enhancementMode === "enhanced" || marketLimited || Boolean(sets?.limited) || sourceSearchLimited || rewards.searchLimited || confirmation.searchLimited || !supportsDamage ||
         activities.some(activity => activity.targets.some(target => target.verification === "scaling_unverified" || target.verification === "variant_verified")),
       unsupportedSources: activities.filter(activity => activity.unsupportedReason &&
