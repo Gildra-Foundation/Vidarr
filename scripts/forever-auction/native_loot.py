@@ -1,7 +1,7 @@
 """Independent ForeverSims sensitivity check for passive drops on its own presets."""
 from collections import Counter
 from contextlib import contextmanager
-from copy import copy
+from copy import copy, deepcopy
 import json
 from pathlib import Path
 import statistics
@@ -15,10 +15,11 @@ from native_sets import area_piece, isolated
 from mob_placements import creature_type, resolved_stats
 from native_mobs import targeted
 from native_armor import verified_stats
-from native_hands import require_baseline
+from native_hands import require_baseline, translate
+import native_regen
 from native_hand_controls import bind, checked_row
 from player_gear import SLOTS as WIRE, Worn
-from variants import Variant
+from variants import Variant, MarketCatalog
 
 NATIVE_SLOTS = list(SLOTS)[:17]
 CONDITIONAL = ("itemEffects","procRate","mobTypes","creatureFamilies",
@@ -174,7 +175,12 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     engine,profile = preset(bundle/"data",spec)
     profile.update(iterations=iterations,seed=seed,duration=120)
     original = equipment(engine,profile)
-    spec,profile,original,hand_table = bind(spec,engine,profile,original,player,book,swaps)
+    # HP5 has a separate, single-placement table, including the final three slots.
+    candidate = swaps[0]["item"].get("id") if len(swaps)==1 else None
+    regen = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get("hp5")
+    hand_table = None
+    if not regen:
+        spec,profile,original,hand_table = bind(spec,engine,profile,original,player,book,swaps)
     ids = set()
     changed = {}
     for swap in swaps:
@@ -211,7 +217,18 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     # to another loadout by applying multiple conversions in one comparison.
     placement = (spec,next(iter(changed))) if len(changed)==1 else None
     loadouts = {i:trial_gear.values() for i in ids}
-    if hand_table is not None:
+    if regen:
+        slot, = changed
+        ident, = ids
+        item = deepcopy(player.catalog.items[ident])
+        expected_row, expected_result = native_regen.check(spec,ident,slot,item,trial)
+        item["scalingOptions"]["0"].pop("hp5")
+        plain = MarketCatalog([item],[])
+        row = (translate(plain,ident,engine,translated[slot]) if NATIVE_SLOTS.index(slot)>=14
+               else passive_row(plain,ident,engine,[ident],spec=spec,slot=slot))
+        native_regen.verify(row,expected_row)
+        source = catalog_data(bundle,engine,ids,[row])
+    elif hand_table is not None:
         slot, = changed
         ident, = ids
         row = checked_row(hand_table,player.catalog,engine,spec,slot,ident,translated[slot],target=target)
@@ -229,6 +246,9 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     def limitations(row):
         return dict(effects=row.get("unresolved"),sets=row.get("unresolvedSets"),stats=row.get("unmodeledStats"))
     context = {}
+    if regen:
+        native_regen.verify(after,expected_result)
+        context["unmodeledHealthPer5"] = regen
     if target is not None:
         ident, = ids
         context = dict(targetType=target,bonusActive=target in player.catalog.items[ident]["mobTypes"])
