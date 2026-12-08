@@ -23,6 +23,13 @@ type Factors={power:number;haste:number;crit:number;vers:number};
 type Hot={perTick:number;interval:number;next:number;until:number};
 type Patient={debt:number;absorb:number;expires:number;hots:Map<number,Hot>};
 
+// A cast, periodic tick and hit can land together even if accumulated
+// floating-point intervals differ by a few picoseconds. Process them in the
+// same order as an exact tie. Retain the original patient order at equal debt.
+const clockTolerance = 1e-9;
+const resourceTolerance = 1e-9;
+const healthTolerance = 1e-7;
+
 // A repeatable stress test, not a reconstruction of a raid log. All inputs
 // except the caster stats are identical for the two loadouts. Deficits are
 // unbounded work queues, so a failed heal cannot reduce the incoming load.
@@ -54,35 +61,36 @@ export function healingTrial(spec:number,stats:Factors,group:boolean) {
     }
   };
   while(time<seconds){
-    if(hit<=time){
+    const now=time+clockTolerance;
+    if(hit<=now){
       for(const [i,p] of patients.entries()){
         const raw=group?(i===hit/2%5?24000:5000):32000;
-        const blocked=p.expires>time?Math.min(raw,p.absorb):0;
+        const blocked=p.expires>now?Math.min(raw,p.absorb):0;
         p.absorb-=blocked;absorbed+=blocked;incoming+=raw;p.debt+=raw-blocked;
       }
       hit+=2;
     }
     for(const p of patients)for(const [id,h] of p.hots){
-      if(h.next<=time){periodic+=heal(p,h.perTick);h.next+=h.interval;}
-      if(h.until<=time){
+      if(h.next<=now){periodic+=heal(p,h.perTick);h.next+=h.interval;}
+      if(h.until<=now){
         const fraction=1-(h.next-h.until)/h.interval;
         periodic+=heal(p,h.perTick*Math.max(0,fraction));p.hots.delete(id);
       }
     }
-    if(pending&&pending.at<=time){apply(pending.spell,pending.patient);pending=undefined;}
-    if(ready<=time){
-      const targets=[...patients].sort((a,b)=>b.debt-a.debt);
+    if(pending&&pending.at<=now){apply(pending.spell,pending.patient);pending=undefined;}
+    if(ready<=now){
+      const targets=[...patients].sort((a,b)=>Math.abs(b.debt-a.debt)<=healthTolerance?0:b.debt-a.debt);
       ready=time+.25;
       for(const [index,s] of book.entries()){
         const queue=recharge[index];
-        while(queue.length&&queue[0]<=time)queue.shift();
-        if(queue.length>=(s.charges??1)||s.cost>mana||s.group&&!group)continue;
-        const p=targets.find(t=>t.debt>0&&(!s.urgent||t.debt>=30000)&&
-          (s.direct||!t.hots.has(s.id))&&(!s.shield||t.expires<=time||t.absorb<=0));
+        while(queue.length&&queue[0]<=now)queue.shift();
+        if(queue.length>=(s.charges??1)||s.cost>mana+resourceTolerance||s.group&&!group)continue;
+        const p=targets.find(t=>t.debt>healthTolerance&&(!s.urgent||t.debt>=30000-healthTolerance)&&
+          (s.direct||!t.hots.has(s.id))&&(!s.shield||t.expires<=now||t.absorb<=healthTolerance));
         if(!p)continue;
         if(s.cd)queue.push((queue.at(-1)??time)+s.cd);
         casts[s.id]=(casts[s.id]??0)+1;
-        spent+=s.cost;mana-=s.cost;
+        spent+=s.cost;mana=Math.max(0,mana-s.cost);
         ready=time+Math.max(.75,1.5/stats.haste,s.cast/stats.haste);
         if(s.cast)pending={at:time+s.cast/stats.haste,spell:s,patient:p};
         else apply(s,p);
@@ -91,16 +99,17 @@ export function healingTrial(spec:number,stats:Factors,group:boolean) {
     }
     let next=Math.min(ready,hit,pending?.at??seconds,seconds);
     for(const p of patients)for(const h of p.hots.values())next=Math.min(next,h.next,h.until);
+    if(seconds-next<=clockTolerance)next=seconds;
     if(!(next>time))throw new Error("invalid_healing_event");
     mana=Math.min(100,mana+(next-time)*.5);
     time=next;
   }
   // Accept a cast or tick that lands exactly at the encounter boundary.
   for(const p of patients)for(const h of p.hots.values()){
-    if(h.next===seconds)periodic+=heal(p,h.perTick);
-    else if(h.until===seconds)periodic+=heal(p,h.perTick*Math.max(0,1-(h.next-seconds)/h.interval));
+    if(Math.abs(h.next-seconds)<=clockTolerance)periodic+=heal(p,h.perTick);
+    else if(Math.abs(h.until-seconds)<=clockTolerance)periodic+=heal(p,h.perTick*Math.max(0,1-(h.next-seconds)/h.interval));
   }
-  if(pending?.at===seconds)apply(pending.spell,pending.patient);
+  if(pending&&Math.abs(pending.at-seconds)<=clockTolerance)apply(pending.spell,pending.patient);
   const deficit=patients.reduce((sum,p)=>sum+p.debt,0);
   return {seconds,targets:patients.length,casts,spent,mana,healed,overheal,absorbed,periodic,incoming,deficit,hps:(healed+absorbed)/seconds};
 }

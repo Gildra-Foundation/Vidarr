@@ -50,3 +50,23 @@ for(const fields of [{hps:NaN},{hps:80000},{mana:101},{incoming:0},{deficit:-1},
   assert(!routeTarget(copy));
 }
 console.log("PASS healer routes reject weaker, incomplete, duplicate, inconsistent and unmeasured scenarios");
+
+// Independently computed with the rational-time priority queue. These seven
+// schedules all disagreed with the old floating-point comparison rules.
+const timingProfiles=JSON.parse(readFileSync(new URL("../tests/farm-upgrades/healer-profiles.json",import.meta.url)));
+const schedules=[
+  [65,0.75,true,{"20473":29,"19750":41,"82326":15},13153.207857669027],
+  [105,1.05,false,{"774":3,"8936":18},11588.399017731153],
+  [256,1.05,false,{"17":4,"2061":17},13041.29058385718],
+  [257,1.25,false,{"17":4,"2061":13,"2060":5},14833.572436632749],
+  [264,0.75,true,{"61295":27,"77472":14,"8004":26},12320.12620340547],
+  [270,0.75,false,{"115151":2,"124682":4,"116670":8},4286.511924420129],
+  [1468,0.75,false,{"366155":3,"361469":9},7878.82716585972],
+];
+for(const [spec,haste,group,casts,hps] of schedules){
+  const {stats:s}=timingProfiles.find(p=>p.spec===spec);
+  const x=healingTrial(spec,{power:s.spell_power,crit:s.spell_crit.value/100,vers:s.versatility_healing_done_bonus/100,haste},group);
+  assert.deepEqual(x.casts,casts);
+  assert(Math.abs(x.hps-hps)<1e-6);
+}
+console.log("PASS exact healing event order and endpoint casts for all seven specializations");
