@@ -7,7 +7,6 @@ import re
 
 from loot_catalog import VERIFIED, ZONES, key
 
-OUT = Path(__file__).resolve().parents[2]/"apps/web/data/wow/forever/observed-rates.json"
 NAMES = {"the-deadmines":"deadmines", "the-stockade":"stormwind-stockade",
          "excavation-site":"excavation-site-wetlands", "the-drowned-city":"drowned-city",
          "kroldok-stronghold":"krol-dok-stronghold"}
@@ -59,6 +58,7 @@ def build(directory):
 
 
 if __name__ == "__main__":
+    OUT = Path(__file__).resolve().parents[2]/"apps/web/data/wow/forever/observed-rates.json"
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pages", type=Path, required=True)
     parser.add_argument("--write", action="store_true")
