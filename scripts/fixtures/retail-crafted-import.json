@@ -1,0 +1,251 @@
+{
+  "basis": "Constructed SimC export using the observed bonuses and crafting stats of a public ring, optional quality marker 5. EU balance druid, first ring removed. No personal bank, Vault or NPC receipt.",
+  "rows": [
+    {
+      "itemId": 240949,
+      "itemLevel": 331,
+      "slotType": "FINGER_1",
+      "currentItemId": 0,
+      "verification": "simulated",
+      "deltaDps": 8429.219262105427,
+      "bonusIds": [
+        12214,
+        13667,
+        12497,
+        13751,
+        14001,
+        8791,
+        13836
+      ],
+      "modifiers": [
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        }
+      ],
+      "marginPercent": 1.5014409528947676,
+      "engine": "SimulationCraft 1210-01 \u00b7 18428cd",
+      "iterations": 100,
+      "baseline": 126525.04634487962,
+      "source": "personal-vault",
+      "planCost": 0,
+      "planSource": "personal-vault",
+      "aoe": 28957.673917896056
+    },
+    {
+      "itemId": 240949,
+      "itemLevel": 331,
+      "slotType": "FINGER_1",
+      "currentItemId": 0,
+      "verification": "simulated",
+      "deltaDps": 8429.219262105427,
+      "bonusIds": [
+        12214,
+        13667,
+        12497,
+        13751,
+        14001,
+        8791,
+        13836
+      ],
+      "modifiers": [
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        }
+      ],
+      "marginPercent": 1.5014409528947676,
+      "engine": "SimulationCraft 1210-01 \u00b7 18428cd",
+      "iterations": 100,
+      "baseline": 126525.04634487962,
+      "source": "inventory",
+      "planCost": 0,
+      "planSource": "inventory",
+      "aoe": 28957.673917896056,
+      "dpsSource": "the-blinding-vale:mythic-plus:10",
+      "fastSource": "inventory",
+      "cheapSource": "inventory",
+      "dungeonDelta": 8454.72591943368
+    },
+    {
+      "itemId": 240949,
+      "itemLevel": 331,
+      "slotType": "FINGER_1",
+      "currentItemId": 0,
+      "verification": "simulated",
+      "deltaDps": 9235.024919278367,
+      "bonusIds": [
+        12214,
+        13667,
+        12497,
+        13751,
+        14001,
+        8791,
+        13836
+      ],
+      "modifiers": [
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        }
+      ],
+      "marginPercent": 0.5454860956954202,
+      "engine": "SimulationCraft 1210-01 \u00b7 18428cd",
+      "iterations": 750,
+      "baseline": 125604.49211235993,
+      "source": "personal-vault",
+      "planCost": 0,
+      "planSource": "personal-vault",
+      "aoe": 26356.67522185843
+    },
+    {
+      "itemId": 240949,
+      "itemLevel": 331,
+      "slotType": "FINGER_1",
+      "currentItemId": 0,
+      "verification": "simulated",
+      "deltaDps": 9235.024919278367,
+      "bonusIds": [
+        12214,
+        13667,
+        12497,
+        13751,
+        14001,
+        8791,
+        13836
+      ],
+      "modifiers": [
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        }
+      ],
+      "marginPercent": 0.5454860956954202,
+      "engine": "SimulationCraft 1210-01 \u00b7 18428cd",
+      "iterations": 750,
+      "baseline": 125604.49211235993,
+      "source": "inventory",
+      "planCost": 0,
+      "planSource": "inventory",
+      "aoe": 26356.67522185843,
+      "dpsSource": "inventory",
+      "fastSource": "inventory",
+      "cheapSource": "inventory",
+      "dungeonDelta": 8386.5747915479
+    }
+  ],
+  "direct": [
+    {
+      "label": "empty",
+      "iterations": 100,
+      "seconds": 120,
+      "targets": 1,
+      "dps": 126525.04634487962,
+      "engine": "18428cd"
+    },
+    {
+      "label": "variant",
+      "iterations": 100,
+      "seconds": 120,
+      "targets": 1,
+      "dps": 134954.26560698505,
+      "engine": "18428cd"
+    },
+    {
+      "label": "withQuality",
+      "iterations": 100,
+      "seconds": 120,
+      "targets": 1,
+      "dps": 134954.26560698505,
+      "engine": "18428cd"
+    },
+    {
+      "label": "empty",
+      "iterations": 100,
+      "seconds": 60,
+      "targets": 5,
+      "dps": 337157.48200511106,
+      "engine": "18428cd"
+    },
+    {
+      "label": "variant",
+      "iterations": 100,
+      "seconds": 60,
+      "targets": 5,
+      "dps": 366115.1559230071,
+      "engine": "18428cd"
+    },
+    {
+      "label": "withQuality",
+      "iterations": 100,
+      "seconds": 60,
+      "targets": 5,
+      "dps": 366115.1559230071,
+      "engine": "18428cd"
+    },
+    {
+      "label": "empty",
+      "iterations": 750,
+      "seconds": 120,
+      "targets": 1,
+      "dps": 125604.49211235993,
+      "engine": "18428cd"
+    },
+    {
+      "label": "variant",
+      "iterations": 750,
+      "seconds": 120,
+      "targets": 1,
+      "dps": 134839.5170316383,
+      "engine": "18428cd"
+    },
+    {
+      "label": "withQuality",
+      "iterations": 750,
+      "seconds": 120,
+      "targets": 1,
+      "dps": 134839.5170316383,
+      "engine": "18428cd"
+    },
+    {
+      "label": "empty",
+      "iterations": 750,
+      "seconds": 60,
+      "targets": 5,
+      "dps": 336849.7011012429,
+      "engine": "18428cd"
+    },
+    {
+      "label": "variant",
+      "iterations": 750,
+      "seconds": 60,
+      "targets": 5,
+      "dps": 363206.37632310134,
+      "engine": "18428cd"
+    },
+    {
+      "label": "withQuality",
+      "iterations": 750,
+      "seconds": 60,
+      "targets": 5,
+      "dps": 363206.37632310134,
+      "engine": "18428cd"
+    }
+  ]
+}

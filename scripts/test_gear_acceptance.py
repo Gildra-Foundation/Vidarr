@@ -1,9 +1,10 @@
+from copy import deepcopy
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import confirmed, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -30,6 +31,22 @@ class Acceptance(unittest.TestCase):
             self.assertFalse(price_matches(run,snap|dict(auctions=[lot|diff])))
         self.assertFalse(price_matches(run,snap|dict(updated="later")))
         self.assertFalse(price_matches(run|dict(bestValue=winner|dict(gainPerGold=401)),snap))
+
+    def test_crafting_rejects_drift_in_receipts_rankings_and_every_direct_run(self):
+        path=Path(__file__).parent/"fixtures/retail-crafted-import.json"
+        report=json.loads(path.read_bytes())
+        self.assertTrue(crafting_matches(report))
+        for key,value in dict(deltaDps=1,aoe=1,planCost=1,slotType="NECK",itemLevel=332,currentItemId=77,
+                              modifiers=[],bonusIds=[],fastSource="market",planSource="dungeon",
+                              dpsSource="inventory",verification="unverified").items():
+            changed=deepcopy(report)
+            row=next(r for r in changed["rows"] if r["source"]=="inventory" and r["iterations"]==100)
+            row[key]=value
+            self.assertFalse(crafting_matches(changed),key)
+        for i in range(len(report["direct"])):
+            changed=deepcopy(report)
+            changed["direct"][i]["dps"]+=1
+            self.assertFalse(crafting_matches(changed),i)
 
     def test_receipt_rejects_mismatches_and_noise(self):
         row=dict(copper=3,lots=[1],purchases=[dict(id=1,copper=3)],dps=105,gain=5,

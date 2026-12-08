@@ -20,6 +20,43 @@ def confirmed(winner,base,budget):
             winner["gain"]>1.96*winner["gainStandardError"]>=0 and bool(winner["changes"]))
 
 
+def crafting_matches(report):
+    rows=report["rows"]
+    direct=report["direct"]
+    if len(rows)!=4 or len(direct)!=12:
+        return False
+    if {(r["iterations"],r["source"]) for r in rows}!={(n,s) for n in (100,750) for s in ("inventory","personal-vault")}:
+        return False
+    samples={(r["iterations"],r["seconds"],r["targets"],r["label"]):r["dps"] for r in direct}
+    if len(samples)!=12 or any(r["engine"]!="18428cd" or not math.isfinite(r["dps"]) or r["dps"]<=0 for r in direct):
+        return False
+    for row in rows:
+        if not (row["itemId"]==240949 and row["itemLevel"]==331 and row["currentItemId"]==0 and
+                row["slotType"]=="FINGER_1" and row["verification"]=="simulated" and row["planCost"]==0 and
+                row["engine"].endswith(" · 18428cd") and row["bonusIds"]==[12214,13667,12497,13751,14001,8791,13836]
+                and row["modifiers"]==[dict(type=29,value=32),dict(type=30,value=40)]):
+            return False
+        for seconds,targets in ((120,1),(60,5)):
+            key=row["iterations"],seconds,targets
+            before,after,quality=(samples[key+(name,)] for name in ("empty","variant","withQuality"))
+            if not (quality==after>before):
+                return False
+            if targets==1 and (row["baseline"]!=before or not math.isclose(after-before,row["deltaDps"],rel_tol=0,abs_tol=1e-7)):
+                return False
+            if targets==5 and (row["planSource"]!=row["source"] or
+                    not math.isclose(after-before,row["aoe"],rel_tol=0,abs_tol=1e-7)):
+                return False
+        if row["source"]=="inventory":
+            if row["fastSource"]!="inventory" or row["cheapSource"]!="inventory":
+                return False
+            if row["iterations"]==100:
+                if row["dpsSource"]!="the-blinding-vale:mythic-plus:10" or not row["dungeonDelta"]>row["deltaDps"]:
+                    return False
+            elif row["dpsSource"]!="inventory" or not row["deltaDps"]>row["dungeonDelta"]:
+                return False
+    return True
+
+
 def price_matches(run, snapshot):
     if (run["house"],run["region"],run["marketUpdated"])!=(snapshot["house"],snapshot["region"],snapshot["updated"]):
         return False
@@ -285,7 +322,8 @@ def evaluate(root):
     def inventory():
         rows=read("retail-import-check")["rows"]
         matches=[r for r in rows if r["source"] in ("personal-vault","inventory")]
-        return ({r["source"] for r in matches}=={"inventory","personal-vault"} and
+        return (crafting_matches(read("retail-crafted-import")) and
+                {r["source"] for r in matches}=={"inventory","personal-vault"} and
                 len({(r["itemId"],tuple(r["bonusIds"]),r["deltaDps"]) for r in matches})==1 and
                 all(r["verification"]=="simulated" and r["deltaDps"]>0 for r in matches))
     def tier():
