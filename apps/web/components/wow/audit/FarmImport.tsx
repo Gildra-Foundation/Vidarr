@@ -14,12 +14,13 @@ export function FarmImport({character,importId,change,ru,disabled}:{character:st
       setText("");
       change(clear?undefined:{importId:data.importId,resources:data.resources});
       setMessage(clear?"":(ru?"Сумки и банк":"Bags and bank")+" · "+data.bags+" / "+(ru?"Хранилище":"Vault")+" · "+data.vault+
-        " / "+(ru?"Пропущено":"Skipped")+" · "+data.skipped);
-    } catch {setMessage(ru?"Не удалось обновить импорт. Проверьте текст /simc.":"Could not update inventory. Check the /simc text.");}
+        " / "+(ru?"Пропущено":"Skipped")+" · "+data.skipped+
+        (data.npcPrices!==undefined?" / "+(ru?"Цены NPC":"NPC prices")+" · "+data.npcPrices:""));
+    } catch {setMessage(ru?"Не удалось обновить импорт. Проверьте текст и дату экспорта /simc.":"Could not update inventory. Check the /simc text and export date.");}
     finally {setBusy(false);}
   }
   return <details className={styles.moreTargets}><summary>{ru?"Сумки и банк":"Bags and bank"}{importId?" ✓":""}</summary>
-    <p>{ru?"Откройте банк в игре, введите /simc и вставьте экспорт этого персонажа. Импорт на 24 часа заменит запас гербов и зарядов. Удаление обнулит его.":"Open your bank, run /simc and paste this character’s export. Import replaces crest and charge balances for 24 hours. Removing the import clears them."}</p>
+    <p>{ru?"Для банка введите /simc у банкира. Для цен в гербах откройте окно улучшения и введите /simc debug. Вставьте свежий экспорт. Он заменит предыдущие данные на срок до 24 часов. Удаление обнулит запас.":"Run /simc at the bank or /simc debug with the upgrade window open for crest prices. Paste a fresh export. It replaces the previous import for up to 24 hours. Removing it clears balances."}</p>
     <textarea aria-label="SimC" maxLength={262144} style={{width:"100%"}} value={text} onChange={e=>setText(e.target.value)}/>
     <button className={styles.filter} type="button" disabled={disabled||busy||!text.trim()} onClick={()=>void send()}>{ru?"Импортировать":"Import"}</button>
     {importId&&<button className={styles.filter} type="button" disabled={disabled||busy} onClick={()=>void send(true)}>{ru?"Удалить импорт":"Remove import"}</button>}

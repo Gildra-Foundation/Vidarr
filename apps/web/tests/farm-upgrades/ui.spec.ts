@@ -309,7 +309,7 @@ test("last search is explicit after a fresh tab and never repeats POST",async({p
 });
 
 test("crests, Catalyst, both targets, copy, obtained and named restore",async({page},info)=>{
-  const t={...good,upgrade:{from:135,crest:"hero",cost:20},catalyst:{itemId:555,name:"Original"}};
+  const t={...good,upgrade:{from:135,crest:"hero",cost:20,baseCost:40,npc:true},catalyst:{itemId:555,name:"Original"}};
   const plan={deltaDps:1000,route:["synthetic"],costCopper:0,items:[{activityId:"synthetic",target:t}],
     comparisons:{"single-target":{deltaDps:1000,significant:true},aoe:{deltaDps:832,significant:true}}};
   const state=await mockFarm(page,{...result([t]),plan,alternatives:{cheap:plan,fast:{...plan,deltaDps:632},dps:plan}});
@@ -323,6 +323,7 @@ test("crests, Catalyst, both targets, copy, obtained and named restore",async({p
   await page.getByRole("button",{name:start}).click();
   await expect(page.locator("[data-farm-compare]")).toContainText("832");
   expect(state.posts[0]).toMatchObject({hero:20,charges:1});
+  await expect(page.getByText(/40 → 20.*(Цена NPC|NPC price)/).first()).toBeVisible();
   await expect(page.locator("[data-farm-priority]")).toBeVisible();
   await page.locator("[data-copy-plan]").click();
   expect(await page.evaluate(()=>sessionStorage.getItem("copied"))).toContain("Original");
@@ -480,7 +481,9 @@ test.describe("Weekly reward import",()=>{
     const panel=page.locator("details").filter({has:page.locator('textarea[aria-label="SimC"]')}).last();
     await panel.locator("summary").first().click();
     const text=panel.locator("textarea");
-    await text.fill(`# Alpha - Fire - 2026-12-09 05:00 - EU/Test Realm
+    await expect(panel).toContainText("/simc debug");
+    const now=await page.evaluate(()=>new Date().toLocaleString("sv-SE").slice(0,16));
+    const sample=`# Alpha - Fire - ${now} - EU/Test Realm
 # SimC Addon 12.1.0
 # WoW 12.1.7.71319, TOC 120107
 mage="Alpha"
@@ -489,9 +492,16 @@ region=eu
 server=test_realm
 head=,id=15
 ### Gear from Bags
+# upgrade_levels=5:3:c#3445#10#1:/6:6:c#3445#20#0:
 # hands=,id=159337,bonus_id=12844
 ### Weekly Reward Choices
-# neck=,id=99,bonus_id=70`);
+# neck=,id=99,bonus_id=70`;
+    await text.fill(sample.replace(now,"2020-01-01 10:00"));
+    const stale=page.waitForResponse(r=>r.url().includes("/api/wow/gear-inventory?"));
+    await panel.getByRole("button",{name:ru?"Импортировать":"Import",exact:true}).click();
+    expect((await stale).status()).toBe(400);
+    await expect(panel.getByRole("status")).toContainText(ru?"дату экспорта":"export date");
+    await text.fill(sample);
     const reply=page.waitForResponse(r=>r.url().includes("/api/wow/gear-inventory?"));
     await panel.getByRole("button",{name:ru?"Импортировать":"Import",exact:true}).click();
     const response=await reply;
@@ -499,10 +509,12 @@ head=,id=15
     expect(response.request().headers()["x-export-timezone"]).toBe("Europe/Warsaw");
     expect(response.headers()["cache-control"]).toContain("no-store");
     const payload=await response.json();
-    expect(payload).toMatchObject({bags:1,vault:1,skipped:0});
-    expect(JSON.stringify(payload)).not.toMatch(/Alpha|Test Realm|159337|exportedAt/);
+    expect(payload).toMatchObject({bags:1,vault:1,skipped:0,npcPrices:1});
+    expect(JSON.stringify(payload)).not.toMatch(/Alpha|Test Realm|159337|exportedAt|upgrade_levels|discounted/);
     await expect(text).toHaveValue("");
     await expect(panel.getByRole("status")).toContainText(ru?"Хранилище · 1":"Vault · 1");
+    await expect(panel.getByRole("status")).toContainText(ru?"Цены NPC · 1":"NPC prices · 1");
+    if(process.env.FARM_NPC_SHOTS)await panel.screenshot({path:process.env.FARM_NPC_SHOTS+"/"+info.project.name+".png"});
     await panel.getByRole("button",{name:ru?"Удалить импорт":"Remove import"}).click();
     await expect(panel.getByRole("status")).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

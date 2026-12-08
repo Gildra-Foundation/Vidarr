@@ -9,7 +9,7 @@ const labels={
 export function expense(t:FarmTarget,ru:boolean) {
   const u=t.upgrade;
   return [t.catalyst && (ru?"Катализатор · ":"Catalyst · ")+t.catalyst.name,
-    u && [u.from+" → "+t.itemLevel, (u.baseCost?u.baseCost+" → ":"")+u.cost+" "+(ru?"гербов":"crests")+" · "+labels[ru?"ru":"en"][u.crest]].join(" · ")].filter(Boolean).join(" · ");
+    u && [u.from+" → "+t.itemLevel, (u.baseCost?u.baseCost+" → ":"")+u.cost+" "+(ru?"гербов":"crests")+" · "+labels[ru?"ru":"en"][u.crest]+(u.npc?(ru?" · Цена NPC":" · NPC price"):"")].join(" · ")].filter(Boolean).join(" · ");
 }
 export function FarmResources({settings,change,ru,disabled}:{
   settings:GearFarmSettings;change:(s:GearFarmSettings)=>void;ru:boolean;disabled:boolean;
@@ -24,6 +24,6 @@ export function FarmResources({settings,change,ru,disabled}:{
           const v=event.target;
           if(v.validity.valid)change({...settings,[k]:v.value?Number(v.value):undefined} satisfies Resources & GearFarmSettings);
         }}/></label>)}</div>
-    <small>{settings.importId?(ru?"Учтены известные пороги персонажа из /simc. Скидки отряда и частичные скидки на оружие не учтены.":"Uses exported character thresholds. Excludes Warband and partial weapon discounts."):ru?"Укажи доступный запас. Стоимость без персональных скидок.":"Enter your available balance. Costs exclude personal discounts."}</small>
+    <small>{settings.importId?(ru?"Цены NPC действуют только для своих предметов из экспорта. Для остальных учитываем пороги персонажа.":"NPC prices apply only to the exported copies. Other items use character thresholds."):ru?"Укажи доступный запас. Стоимость без персональных скидок.":"Enter your available balance. Costs exclude personal discounts."}</small>
   </details>;
 }
