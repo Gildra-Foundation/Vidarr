@@ -7,11 +7,14 @@ from pathlib import Path
 from calibrate import digest
 from inventory import FOREVERSIMS, WOWSIMS
 from mob_placements import creature_type
+from native_armor import ARMOR, BONUS
 from native_hands import translate
 from variants import CATALOG_SHA256, MarketCatalog, Variant
 
 ORC = "warrior-fury-orc-control"
 HORDE_ROUTES = {9400: 6906, 9401: 6906, 9403: 6908}
+ARMOR_TABLE = Path(__file__).with_name("native-hand-armor.json")
+ARMOR_HASH = "b35e7fb990db2e0b5f37dd7f1b2e72f10564932223f780b16db2ad44f3658fb7"
 CREATURE_TABLE = Path(__file__).with_name("native-creature-slots.json")
 CREATURE_HASH = "b09e8d4cef5d4616a3218b410bfd1b04b3d1ade67c083226031eacbf75e4cafa"
 STANDARD_TABLE = Path(__file__).with_name("native-hands.json")
@@ -33,6 +36,18 @@ def read_table(path, expected):
     except (OSError, ValueError, TypeError, KeyError):
         pass
     raise ValueError("Invalid native placement controls")
+
+
+def armor_table(table, spec, ident, slot, item):
+    measured = read_table(ARMOR_TABLE, ARMOR_HASH)
+    matches = [row for row in measured["placements"] if row[:3] == [spec, ident, slot]]
+    if (
+        len(matches) != 1
+        or measured["reference"] != WOWSIMS
+        or measured["items"].get(str(ident)) != digest(item)
+    ):
+        raise ValueError("Unverified bonus armor placement")
+    return table | {"placements": matches, "armorItem": digest(item)}
 
 
 def conditional_table(table, spec, ident, slot, player):
@@ -99,7 +114,13 @@ def bind(spec, engine, profile, original, player, book, swaps):
         table = read_table(STANDARD_TABLE, STANDARD_HASH)
     slot = PLACEMENT_SLOTS[change["slot"]]
     if not any(row[:3] == [spec, ident, slot] for row in table["placements"]):
-        table = conditional_table(table, spec, ident, slot, player)
+        item = player.catalog.items.get(ident) if player else None
+        if item and str(BONUS) in item.get("scalingOptions", {}).get("0", {}).get(
+            "stats", {}
+        ):
+            table = armor_table(table, spec, ident, slot, item)
+        else:
+            table = conditional_table(table, spec, ident, slot, player)
     if table["controls"].get(spec) != [
         engine,
         profile["race"],
@@ -110,7 +131,22 @@ def bind(spec, engine, profile, original, player, book, swaps):
 
 
 def checked_row(table, catalog, engine, spec, slot, ident, native_id, *, target=None):
-    if target is not None or "target" in table:
+    if "armorItem" in table:
+        item = deepcopy(catalog.items[ident])
+        if (
+            target is not None
+            or "target" in table
+            or digest(item) != table["armorItem"]
+            or table["controls"][spec][0] != engine
+        ):
+            raise ValueError("Different armor control")
+        stats = item["scalingOptions"]["0"]["stats"]
+        bonus = stats.pop(str(BONUS))
+        if type(bonus) is not int or bonus <= 0:
+            raise ValueError("Invalid armor amount")
+        stats[str(ARMOR)] = stats.get(str(ARMOR), 0) + bonus
+        catalog = MarketCatalog([item], [])
+    elif target is not None or "target" in table:
         item = deepcopy(catalog.items[ident])
         if (
             type(target) is not int
