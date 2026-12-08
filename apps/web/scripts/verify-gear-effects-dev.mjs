@@ -11,7 +11,16 @@ const out=process.argv[2],before=process.argv.includes("--before");
 const phase=before?"before":"after";
 mkdirSync(out,{recursive:true});
 const controls=JSON.parse(gunzipSync(readFileSync(new URL("../../../scripts/forever-auction/reference/controls.json.gz",import.meta.url))));
-const cases=[
+const regen=process.argv.includes("--regen");
+const noteAttr=regen?"data-item-regen":"data-item-effects";
+const savedAttr=regen?"data-saved-regen":"data-saved-effects";
+const cases=regen?[
+  ["new",10,null,"alcaz-prison",276734,"next","hunter-marksmanship"],
+  ["both",10,18315,"alcaz-prison",276734,"both","warrior-fury"],
+  ["old",2,6461,"alcaz-prison",276741,"old","rogue-combat"],
+  ["life",7,null,"city-of-dalaran",273039,"next","warlock-destruction"],
+  ["clean",1,null,"scholomance",13960,null],
+]:[
   ["new",2,null,"shadowfang-keep",3748,"next"],
   ["old",1,273457,"scholomance",13960,"old"],
   ["both",0,273645,"gnomeregan",9492,"both"],
@@ -32,10 +41,10 @@ async function fresh(client){
 try {
   await fresh(api);
   await fresh(other.request);
-  for(const [name,index,old,location,target,scope] of cases){
-    const profile=structuredClone(controls["mage-fire"]);
+  for(const [name,index,old,location,target,scope,spec="mage-fire"] of cases){
+    const profile=structuredClone(controls[spec]);
     const player=profile.raid.parties[0].players[0];
-    Object.assign(player,{profession1:"Engineering",profession2:"Tailoring"});
+    if(spec==="mage-fire")Object.assign(player,{profession1:"Engineering",profession2:"Tailoring"});
     player.equipment.items[index]=old?{id:old}:{};
     const post=await api.post(endpoint,{headers:{Origin:host},maxRedirects:0,
       data:{profile,source:"loot",mode:"full",slots:[index],locations:[location]}});
@@ -74,20 +83,31 @@ try {
       await page.setViewportSize({width,height:width===390?844:960});
       await page.goto(host+(lang==="ru"?"/ru":"")+"/wow/forever/auction",{waitUntil:"domcontentloaded"});
       if(!shots.length)await page.getByRole("button",{name:"Отклонить"}).click({timeout:15000});
-      const result=page.locator("#auction-results"),note=result.locator("[data-item-effects]");
+      const result=page.locator("#auction-results"),note=result.locator(`[${noteAttr}]`);
       await result.locator("article [role=img] img").first().waitFor();
       await page.evaluate(()=>document.fonts.ready);
       await page.waitForFunction(count=>[...document.querySelectorAll("#auction-results article [role=img] img")]
         .filter(x=>x.complete&&x.naturalWidth>0).length===count,old?2:1);
       const expected=before?null:scope;
       assert.equal(await note.count(),expected?1:0);
+      const regenLabel=lang==="ru"?"Расчёт DPS не учитывает восстановление здоровья.":"DPS excludes health regeneration.";
       if(expected){
-        assert.equal(await note.getAttribute("data-item-effects"),expected);
+        assert.equal(await note.getAttribute(noteAttr),expected);
         const wording=lang==="ru"?{next:"новой вещи",old:"надетой вещи",both:"обеих вещей"}:{next:"new item",old:"equipped item",both:"both items"};
-        assert((await note.innerText()).includes(wording[scope]));
+        assert((await note.innerText()).includes(regen?regenLabel:wording[scope]));
       }
       const text=expected?await note.innerText():null;
       assert((await result.innerText()).includes(best.gain.toLocaleString(lang,{maximumFractionDigits:2})));
+      if(regen&&!before){
+        const native=result.locator('[data-native-check="dps"]');
+        await native.locator("summary").press("Enter");
+        const supported=name!=="life";
+        assert.equal(await native.locator("[data-native-profile]").count(),Number(supported));
+        if(supported){
+          const body=await native.innerText();
+          assert(body.includes("750")&&body.includes("Δ")&&body.includes("120"));
+        }else assert.equal(data.native.unsupported,true);
+      }
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
       assert.equal(overflow,0);
       assert.equal(await result.evaluate(el=>el.scrollWidth-el.clientWidth),0);
@@ -96,16 +116,16 @@ try {
       const library=page.locator("[data-forever-library]");
       await library.locator("summary").press("Enter");
       await library.locator("#fa-saved-"+id).waitFor();
-      const saved=await library.locator("[data-saved-effects]").count();
+      const saved=await library.locator(`[${savedAttr}]`).count();
       assert.equal(saved,before?0:Math.min(ids.length,4));
-      const labels=await library.locator("[data-saved-effects]").allInnerTexts();
-      assert.deepEqual(labels,Array(saved).fill(lang==="ru"?"Эффект не проверен":"Unverified effect"));
+      const labels=await library.locator(`[${savedAttr}]`).allInnerTexts();
+      assert.deepEqual(labels,Array(saved).fill(regen?regenLabel:lang==="ru"?"Эффект не проверен":"Unverified effect"));
       if(name==="clean"){
         for(const pos of [0,4])await library.locator("#fa-saved-"+ids[pos]).click();
         const comparison=library.locator("[data-gear-comparison]");
         await comparison.waitFor();
         const body=await comparison.innerText();
-        assert.equal(body.includes(lang==="ru"?"новой вещи":"new item"),!before);
+        assert.equal(body.includes(regen?regenLabel:lang==="ru"?"новой вещи":"new item"),!before);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
         await library.screenshot({path:path+"-compare.png",animations:"disabled"});
       }
@@ -123,6 +143,14 @@ try {
     if(worker){
       assert.match(worker,/^[0-9a-f]{40}$/);
       for(const row of baseline)row.data.revision=worker;
+      if(regen)for(const {name,data} of runs){
+        if(!["new","both"].includes(name))continue;
+        const old=baseline.find(r=>r.name===name);
+        assert.deepEqual(old.data.native,{unsupported:true});
+        assert.equal(data.native.engine,"ForeverSims");
+        assert(data.native.unmodeledHealthPer5>0);
+        old.data.native=data.native;
+      }
     }
     assert.deepEqual(runs,baseline);
   }
