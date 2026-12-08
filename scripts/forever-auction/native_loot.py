@@ -17,6 +17,7 @@ from native_mobs import targeted
 from native_armor import verified_stats
 from native_hands import require_baseline, translate
 import native_regen
+import native_piercing
 from native_hand_controls import bind, checked_row
 from player_gear import SLOTS as WIRE, Worn
 from variants import Variant, MarketCatalog
@@ -178,8 +179,10 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     # HP5 has a separate, single-placement table, including the final three slots.
     candidate = swaps[0]["item"].get("id") if len(swaps)==1 else None
     regen = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get("hp5")
+    piercing = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get(
+        "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
-    if not regen:
+    if not regen and not piercing:
         spec,profile,original,hand_table = bind(spec,engine,profile,original,player,book,swaps)
     ids = set()
     changed = {}
@@ -217,7 +220,14 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     # to another loadout by applying multiple conversions in one comparison.
     placement = (spec,next(iter(changed))) if len(changed)==1 else None
     loadouts = {i:trial_gear.values() for i in ids}
-    if regen:
+    if piercing:
+        if regen or target is not None or native_piercing.total(player.catalog,original)>=6:
+            raise ValueError("Unverified piercing baseline")
+        native_piercing.validate_target(player.request["encounter"])
+        slot, = changed
+        row, expected_result = native_piercing.checked_row(player.catalog,spec,trial_gear,slot,trial)
+        source = catalog_data(bundle,engine,ids,[row])
+    elif regen:
         slot, = changed
         ident, = ids
         item = deepcopy(player.catalog.items[ident])
@@ -244,6 +254,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             with Scorer(bundle,data) as replay:
                 if replay.score(engine,trial)!=after or replay.score(engine,control)!=before:
                     raise ValueError("Native replay mismatch")
+    if piercing and digest(after)!=expected_result:
+        raise ValueError("Different piercing result")
     if hand_table and "rangedResult" in hand_table and digest(after)!=hand_table["rangedResult"]:
         raise ValueError("Different passive ranged result")
     delta = paired(before["scores"],after["scores"],1)
