@@ -3,7 +3,7 @@ import unittest
 
 from auctions import Buyouts
 from dungeon_evidence import EVIDENCE, creatures, item_document
-from loot_catalog import MarketCatalog, verified_correction
+from loot_catalog import MarketCatalog, verified_correction, include_drop
 from loot_sources import add_drops
 from variants import Variant
 
@@ -44,6 +44,16 @@ class CreatureEvidence(unittest.TestCase):
         for diff in (dict(level=51), dict(itemLevel=58), dict(id=11727), dict(boss="Other")):
             with self.assertRaises(ValueError):
                 check(row | diff, proof)
+
+    def test_second_citation_does_not_duplicate_a_drop_or_erase_restrictions(self):
+        base = dict(id=1, npcId=2, boss="Boss")
+        proof = dict(base, friendly=["alliance"], evidence="https://example.invalid/item")
+        for first, second in [(base, proof), (proof, base)]:
+            drops = []
+            self.assertTrue(include_drop(drops, first.copy()))
+            self.assertFalse(include_drop(drops, second.copy()))
+            self.assertEqual(drops, [proof])
+            self.assertTrue(include_drop(drops, dict(base, npcId=3, boss="Other")))
 
     def test_wrong_item_page_and_other_types_never_used(self):
         data = {"drops":[dict(kind="Creature",method="corpse",group={"href":"/other"}),

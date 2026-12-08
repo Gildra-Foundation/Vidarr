@@ -46,7 +46,8 @@
         {
           "id": 14151,
           "npcId": 11518,
-          "boss": "Jergosh the Invoker"
+          "boss": "Jergosh the Invoker",
+          "evidence": "https://azeroth.wiki/forever/items/chanting-blade"
         },
         {
           "id": 273003,
@@ -57,12 +58,6 @@
           "id": 273007,
           "npcId": 11519,
           "boss": "Bazzalan"
-        },
-        {
-          "id": 14151,
-          "npcId": 11518,
-          "boss": "Jergosh the Invoker",
-          "evidence": "https://azeroth.wiki/forever/items/chanting-blade"
         },
         {
           "id": 273005,

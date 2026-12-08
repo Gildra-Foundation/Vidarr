@@ -75,6 +75,22 @@ def verified_correction(row, slug, proof, catalog, npcs):
     return match
 
 
+def include_drop(drops, match):
+    if not isinstance(match, dict):
+        return False
+    for existing in drops:
+        if (existing["id"], existing["npcId"]) == (match["id"], match["npcId"]):
+            # A second citation is not another drop. Retain the per-item
+            # citation and any restriction even if the generic row came first.
+            if existing["boss"] != match["boss"] or (
+                    "friendly" in existing and "friendly" in match and existing["friendly"] != match["friendly"]):
+                raise ValueError("Conflicting creature evidence")
+            existing.update(match)
+            return False
+    drops.append(match)
+    return True
+
+
 def audit(database):
     catalog = MarketCatalog.load(database)
     raw = json.loads(database.read_bytes())
@@ -100,8 +116,7 @@ def audit(database):
                 if proof:
                     match = verified_correction(row, slug, proof, catalog, npcs)
                     report["reconciled"].append(proof)
-            if isinstance(match,dict) and match not in drops:
-                drops.append(match)
+            if include_drop(drops, match):
                 counts["verified"] += 1
             else:
                 reason = "duplicate" if isinstance(match,dict) else match
@@ -125,8 +140,7 @@ def audit(database):
             raise ValueError("Raid evidence requires a Forever source")
         for index,row in enumerate(data["loot"]):
             match = reconcile(row,zone,catalog,npcs) if zone and key(row["boss"]) in encounters else "unknownEncounter"
-            if isinstance(match,dict) and match not in drops:
-                drops.append(match)
+            if include_drop(drops, match):
                 counts["verified"] += 1
             else:
                 reason = "duplicate" if isinstance(match,dict) else match
