@@ -134,7 +134,49 @@ def evaluate(root):
         w=run["bestValue"]
         return (run["foreignGuestHTTP"]==404 and run["source"]=="combined" and
                 confirmed(w,run["baselineDps"],run["budgetCopper"]) and w["copper"]>0 and
-                {c["acquisition"] for c in w["changes"]}=={"loot","market"})
+                run["slots"]==[1,10] and len(w["changes"])==2 and
+                {c["slot"] for c in w["changes"]}=={"Neck","Finger1"} and
+                {c["acquisition"] for c in w["changes"]}=={"loot","market"} and
+                all(c["sources"] and all(s["location"] in run["locations"] and
+                    s["evidence"].startswith("https://") and s["npcId"]>0 for s in c["sources"])
+                    for c in w["changes"] if c["acquisition"]=="loot"))
+    def rates():
+        book=read("observed-rates")
+        table=read("verified-loot")["sources"]
+        if len(book)!=28 or set(book)!=set(table)-RAIDS:
+            return False
+        for location,zone in book.items():
+            pairs={str(d["npcId"])+"/"+str(d["id"]) for d in table[location]["drops"]}
+            if not zone["samples"] or not set(zone["samples"])<=pairs:
+                return False
+            for percent,kills,section in zone["samples"].values():
+                if not (0<percent<=100 and type(kills) is int and kills>0 and type(section) is int and section>0):
+                    return False
+        rows=read("forever-positive-final")
+        if len(rows)!=8:
+            return False
+        shown=set()
+        hidden=set()
+        for row in rows:
+            change,=row["winner"]["changes"]
+            route,=change["sources"]
+            item=change["item"]["id"]
+            index=str(route["npcId"])+"/"+str(item)
+            rate=book[route["location"]]["samples"].get(index)
+            screen=row["lang"],row["width"]
+            if not rate:
+                if row["observed"] is not None:
+                    return False
+                hidden.add(screen)
+                continue
+            percent,kills,_=rate
+            sample=row["observed"]
+            if (sample["item"]!=item or sample["npc"]!=route["npcId"] or sample["kills"]!=kills
+                    or sample["percent"]!=percent or abs(sample["minutesForTen"]-1000/percent)>.050001
+                    or abs(sample["minutesForTwenty"]-2000/percent)>.050001):
+                return False
+            shown.add(screen)
+        return shown==hidden==SCREENS
     def media():
         rows=read("forever-positive-final")
         return (len(rows)==8 and {(r["lang"],r["width"],r["place"]) for r in rows}==
@@ -211,7 +253,7 @@ def evaluate(root):
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidDrops",raids),("nativePresets",native),
-            ("nineClasses",nine),("mixedReceipt",combined),("devSmoke",smoke),("foreverPositiveUI",media),
+            ("nineClasses",nine),("mixedReceipt",combined),("publishedRates",rates),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
             ("rankBoundaries",ranks),("importedControl",inventory)]:
