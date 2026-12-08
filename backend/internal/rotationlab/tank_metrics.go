@@ -37,8 +37,9 @@ func readTankMetrics(payload []byte, profile string) (*TankMetrics, error) {
 				Stats []attack
 			}
 			Players []struct {
-				Role string
-				Data stats `json:"collected_data"`
+				Stats []attack
+				Role  string
+				Data  stats `json:"collected_data"`
 			}
 		}
 	}
@@ -60,7 +61,14 @@ func readTankMetrics(payload []byte, profile string) (*TankMetrics, error) {
 	}
 	hit := targets[0].Stats[0]
 	prefix := map[string]string{"magic": "spell_nuke_", "melee": "melee_main_hand_"}[profile]
-	if prefix == "" || !strings.HasPrefix(hit.Name, prefix) || hit.Total.Mean <= 0 || math.Abs(hit.Actual.Mean-data.DTPS.Mean) > 0.001 {
+	// Brewmasters absorb and defer part of a hit, then take Stagger damage.
+	actual := hit.Actual.Mean
+	for _, source := range report.Sim.Players[0].Stats {
+		if source.Name == "stagger" {
+			actual += source.Actual.Mean
+		}
+	}
+	if prefix == "" || !strings.HasPrefix(hit.Name, prefix) || hit.Total.Mean <= 0 || math.Abs(actual-data.DTPS.Mean) > 0.001 {
 		return nil, errors.New("unverified incoming damage")
 	}
 	return &TankMetrics{profile, data.DTPS.Mean / data.Duration.Mean, data.HPS.Mean, data.APS.Mean, data.Deaths.Count, data.DTPS.Count}, nil

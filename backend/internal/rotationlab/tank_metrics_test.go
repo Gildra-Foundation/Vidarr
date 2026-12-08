@@ -1,6 +1,7 @@
 package rotationlab
 
 import (
+	"bytes"
 	"fmt"
 	"slices"
 	"testing"
@@ -17,6 +18,14 @@ func TestTankProfiles(t *testing.T) {
 		attack := map[string]string{"melee": "melee_main_hand_QA", "magic": "spell_nuke_QA"}[mode]
 		payload := []byte(fmt.Sprintf(`{"sim":{"targets":[{"name":"GearTest","stats":[{"name":"%s","total_amount":{"mean":40000},"actual_amount":{"mean":10200}}]}],"players":[{"role":"tank","collected_data":{"fight_length":{"count":749,"mean":120},"dtps":{"mean":10200,"count":749},"hps":{"mean":10},"aps":{"mean":5}}}]}}`, attack))
 		result, err := readTankMetrics(payload, mode)
+		stagger := bytes.Replace(payload, []byte(`"actual_amount":{"mean":10200}`), []byte(`"actual_amount":{"mean":9200}`), 1)
+		if _, err := readTankMetrics(stagger, mode); err == nil {
+			t.Fatal("unexplained damage accepted")
+		}
+		stagger = bytes.Replace(stagger, []byte(`"role":"tank"`), []byte(`"role":"tank","stats":[{"name":"stagger","actual_amount":{"mean":1000}}]`), 1)
+		if row, err := readTankMetrics(stagger, mode); err != nil || row.DTPS != 85 {
+			t.Fatal(row, err)
+		}
 		if _, err := readTankMetrics(payload, "unknown"); err == nil {
 			t.Fatal("accepted incorrect attack")
 		}
