@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -295,6 +295,47 @@ class Acceptance(unittest.TestCase):
             self.assertFalse(same_continuation(control,report|dict(result=control|{key:None})))
         for key in set(report)-{"result"}:
             self.assertFalse(same_continuation(control,report|{key:200}))
+
+    def test_bonus_armor_depends_on_actual_class_response(self):
+        row=dict(spec="druid-balance",amount=20,fieldDelta=92,baseDelta=92,nativeDelta=92,
+                 bonusDelta=92,direct="a"*64,probe="a"*64,iterations=750)
+        self.assertTrue(armor_placement(row,True))
+        for patch in (dict(bonusDelta=20),dict(nativeDelta=20),dict(baseDelta=20),dict(iterations=64),
+                      dict(probe="b"*64),dict(spec="mage-fire"),dict(fieldDelta=0)):
+            self.assertFalse(armor_placement(row|patch,True))
+        unsupported=dict(spec="mage-fire",amount=20,fieldDelta=20,baseDelta=20,nativeDelta=20,bonusDelta=0)
+        self.assertTrue(armor_placement(unsupported,False))
+        self.assertFalse(armor_placement(unsupported|dict(bonusDelta=20),False))
+        self.assertFalse(armor_placement(unsupported|dict(iterations=64,probe="a"*64,direct="a"*64),False))
+
+    def test_isolated_bonus_needs_raw_matching_samples_and_reversal(self):
+        import hashlib
+        from struct import pack
+        def stamp(values):
+            return hashlib.sha256(pack("<750d",*values)).hexdigest()
+        samples={k:[value]*750 for k,value in dict(single=110,active=102,disabled=100,restored=102,
+                                                    removed=100,baseline=90,lost=90).items()}
+        row=dict(samples=samples,digests={k:stamp(v) for k,v in samples.items()},gain=2,standardError=0,
+                 loss=-12,lossStandardError=0,single=110,active=102,disabled=100)
+        self.assertTrue(paired_samples(row))
+        for key in ("gain","standardError","loss","lossStandardError","active","disabled","single"):
+            self.assertFalse(paired_samples(row|{key:row[key]+1}))
+        for key in samples:
+            changed=deepcopy(row)
+            changed["samples"][key][1]+=1
+            self.assertFalse(paired_samples(changed))
+            changed["digests"][key]=stamp(changed["samples"][key])
+            self.assertFalse(paired_samples(changed))
+            changed["samples"][key].pop()
+            self.assertFalse(paired_samples(changed))
+
+    def test_commented_single_piece_still_disqualifies_a_generated_set(self):
+        membership=dict(members={"81":[13388,13389]},presets={"druid-balance":{"legs":42}})
+        row=dict(spec="druid-balance",slot="legs",id=13389,equipment={"legs":13389},isolatedSet=81)
+        def eligible(counts):
+            return isolated_member(row,membership,dict(sets={"81":dict(modeledCounts=[3,5],unsupportedCounts=counts)}))
+        self.assertTrue(eligible([2,4]))
+        self.assertFalse(eligible([1,4]))
 
     def test_single_set_piece_requires_the_exact_preset_without_a_companion(self):
         original={"wrist":123,"chest":321}
