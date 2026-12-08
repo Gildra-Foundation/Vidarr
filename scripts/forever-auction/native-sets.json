@@ -1,0 +1,298 @@
+{
+  "revision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "path": "sim/common/forever/items_sets.go",
+  "sha256": "7926144eea424520cbf555d96d95845668b66cb26710020e0e17cfeaa7574dbc",
+  "sets": {
+    "321": {
+      "name": "Imperial Plate",
+      "modeledCounts": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    "1968": {
+      "name": "Blessed Plate",
+      "modeledCounts": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    "181": {
+      "name": "Magister's Regalia",
+      "modeledCounts": [
+        3,
+        5,
+        6
+      ]
+    },
+    "1671": {
+      "name": "Sorcerer's Regalia",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "182": {
+      "name": "Vestments of the Devout",
+      "modeledCounts": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    "1675": {
+      "name": "Vestments of the Virtuous",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "183": {
+      "name": "Dreadmist Raiment",
+      "modeledCounts": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    "1681": {
+      "name": "Deathmist Raiment",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "185": {
+      "name": "Wildheart Raiment",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "186": {
+      "name": "Beaststalker Armor",
+      "modeledCounts": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    "187": {
+      "name": "The Elements",
+      "modeledCounts": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    "188": {
+      "name": "Lightforge Armor",
+      "modeledCounts": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    "189": {
+      "name": "Battlegear of Valor",
+      "modeledCounts": [
+        2,
+        3,
+        5
+      ]
+    },
+    "1667": {
+      "name": "Feralheart Raiment",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "184": {
+      "name": "Shadowcraft Armor",
+      "modeledCounts": [
+        2,
+        3,
+        5
+      ]
+    },
+    "1676": {
+      "name": "Darkmantle Armor",
+      "modeledCounts": [
+        2,
+        4,
+        6
+      ]
+    },
+    "1669": {
+      "name": "Beastmaster Armor",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "1673": {
+      "name": "Soulforge Armor",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "1679": {
+      "name": "The Five Thunders",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "1778": {
+      "name": "Battlegear of Heroism",
+      "modeledCounts": [
+        2,
+        4,
+        6
+      ]
+    },
+    "121": {
+      "name": "Cadaverous Garb",
+      "modeledCounts": [
+        3,
+        4,
+        5
+      ]
+    },
+    "2135": {
+      "name": "Krol'dok Battlegear",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "2071": {
+      "name": "Teachings of the Furbolgs",
+      "modeledCounts": [
+        2
+      ]
+    },
+    "161": {
+      "name": "Defias Leather",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "163": {
+      "name": "Chain of the Scarlet Crusade",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "124": {
+      "name": "Deathbone Guardian",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "2133": {
+      "name": "Rotmender's Raiment",
+      "modeledCounts": [
+        2,
+        3,
+        4
+      ]
+    },
+    "65": {
+      "name": "Spider's Kiss",
+      "modeledCounts": [
+        2
+      ]
+    },
+    "2131": {
+      "name": "Partners in Crime",
+      "modeledCounts": [
+        2
+      ]
+    },
+    "1": {
+      "name": "The Gladiator",
+      "modeledCounts": [
+        3,
+        4,
+        5
+      ]
+    },
+    "123": {
+      "name": "Bloodmail Regalia",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "122": {
+      "name": "Necropile Raiment",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "2134": {
+      "name": "Violet Sorcerer's Vestments",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "2136": {
+      "name": "Defias Enforcer's Garb",
+      "modeledCounts": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  }
+}
