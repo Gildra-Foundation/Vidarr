@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -50,6 +50,19 @@ class Acceptance(unittest.TestCase):
         for diff in (dict(changes={"1":{"id":4}}),dict(standardError=.31),dict(dps=105.0001),
                      dict(baseline=90),dict(goal="bestValue"),dict(spec="rogue-combat")):
             self.assertFalse(matches_replay(run,"bestDps",replay|diff))
+
+    def test_resume_requires_both_receipts_the_same_snapshot_and_guest_isolation(self):
+        control=dict(source="combined",revision="r",engineRevision="e",slots=[1,10],locations=["a"],mode="quick",
+                     marketUpdated="stamp",expiresAt=500,house=111,region="eu",budgetCopper=100,baselineDps=20,
+                     bestDps={"lots":[42]},bestValue={"lots":[43]},native={"gain":3},nativeValue={"gain":2},
+                     domainExhausted=False,scored=70)
+        report=dict(checkpoint="simulate",stopped="cancelled",continuation="done",foreignStop=404,foreignRead=404,
+                    foreignResume=400,duplicate=400,result=control)
+        self.assertTrue(same_continuation(control,report))
+        for key in control:
+            self.assertFalse(same_continuation(control,report|dict(result=control|{key:None})))
+        for key in set(report)-{"result"}:
+            self.assertFalse(same_continuation(control,report|{key:200}))
 
     def test_native_probe_requires_matching_samples_hostile_source_and_finite_stats(self):
         expected={9398:{("uldaman",7):["alliance"]}}

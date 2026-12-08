@@ -290,6 +290,16 @@ def native_vectors(table, report, revision, loot_hash):
     return True
 
 
+def same_continuation(control, resumed):
+    keys=("source","revision","engineRevision","slots","locations","mode","marketUpdated","expiresAt",
+          "house","region","budgetCopper","baselineDps","bestDps","bestValue","native","nativeValue",
+          "domainExhausted","scored")
+    return (resumed["checkpoint"]=="simulate" and resumed["stopped"]=="cancelled" and resumed["continuation"]=="done"
+            and resumed["foreignStop"]==resumed["foreignRead"]==404
+            and resumed["foreignResume"]==resumed["duplicate"]==400
+            and resumed["result"]=={k:control[k] for k in keys})
+
+
 def native_match(run, row, goal, revision):
     check=row["presetCheck"]
     slots={"1":"neck","10":"finger1"}
@@ -393,6 +403,8 @@ def evaluate(root):
                     all(r["views"][key]["changes"]==run[field]["changes"] and
                         r["views"][key]["gain"]==run[field]["gain"] and "DPS · Δ" in r["views"][key]["line"]
                         for key,field in (("dps","native"),("value","nativeValue"))) for r in rows))
+    def continuation():
+        return same_continuation(read("forever-mixed-dev"),read("forever-mixed-resume"))
     def combined():
         run=read("forever-mixed-dev")
         w=run["bestValue"]
@@ -541,7 +553,7 @@ def evaluate(root):
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidDrops",raids),("nativePresets",native),
-            ("nativeVectors",vectors),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
+            ("nativeVectors",vectors),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
