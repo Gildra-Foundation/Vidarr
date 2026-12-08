@@ -17,6 +17,29 @@ CONDITIONAL = ("itemEffects","setName","setId","procRate","mobTypes","creatureFa
                "spellSchool","pseudoStats","areaTypes","weaponSkills","randomSuffixOptions")
 
 
+def passive_row(catalog, ident, engine):
+    """Only convert complete, unmodified stat vectors from the pinned database."""
+    if type(ident) is not int or ident <= 0 or catalog.resolve({"id":ident})[0] != Variant(ident):
+        raise ValueError("Unresolved base variant")
+    item = catalog.items[ident]
+    kind = item["type"]
+    if not 1 <= kind <= 12:
+        raise ValueError("Weapon or ranged slot")
+    if any(item.get(k) for k in CONDITIONAL):
+        raise ValueError("Conditional effect or set")
+    # Some effects are attached to a scaling row rather than the item itself.
+    # Dropping them would turn a partial calculation into a purported replay.
+    scaling = item["scalingOptions"]["0"]
+    if set(scaling) - {"stats","ilvl","randPropPoints"}:
+        raise ValueError("Extra scaling effects")
+    slots = {11:["finger1","finger2"],12:["trinket1","trinket2"]}.get(kind,[NATIVE_SLOTS[kind-1]])
+    stats = market_components(catalog.raw_stats(Variant(ident)),engine)
+    if not stats:
+        raise ValueError("Missing passive stats")
+    return dict(id=ident,name=item["name"],equipSlots=slots,stats=stats,effects=[],
+                slot={3:"Shoulder",11:"Finger",12:"Trinket"}.get(kind,slots[0].title()))
+
+
 @contextmanager
 def combat_data(bundle,engine,catalog,ids):
     # The bundled Classic item list predates Forever. Replace candidate rows
@@ -24,17 +47,11 @@ def combat_data(bundle,engine,catalog,ids):
     if (bundle/"FOREVERSIMS-REVISION").read_text().strip()!=FOREVERSIMS:
         raise ValueError("Unexpected ForeverSims revision")
     source = bundle/"data"
+    if any(row["id"] in ids for row in json.loads((source/"engine-items-extra.json").read_bytes())["items"]):
+        raise ValueError("Conflicting engine item override")
     document = json.loads((source/"items.json").read_bytes())
     document["items"] = [row for row in document["items"] if row["id"] not in ids]
-    for ident in sorted(ids):
-        item = catalog.items[ident]
-        kind = item["type"]
-        if not 1<=kind<=12 or any(item.get(k) for k in CONDITIONAL):
-            raise ValueError("This drop requires a full effect model")
-        slots = {11:["finger1","finger2"],12:["trinket1","trinket2"]}.get(kind,[NATIVE_SLOTS[kind-1]])
-        stats = market_components(catalog.raw_stats(Variant(ident)),engine)
-        document["items"].append(dict(id=ident,name=item["name"],equipSlots=slots,stats=stats,effects=[],
-            slot={11:"Finger",12:"Trinket"}.get(kind,slots[0].title())))
+    document["items"].extend(passive_row(catalog,ident,engine) for ident in sorted(ids))
     with TemporaryDirectory() as working:
         folder = Path(working)
         for file in source.glob("*.json"):
