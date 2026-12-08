@@ -126,6 +126,10 @@ export function FarmRoute({result, ru, exclude, choice, profile}: {
         <span>{plan.costCopper ? formatGold(plan.costCopper, lang) : (ru ? "Без покупок" : "No purchases")}</span>
       </div>
       <FarmTodo result={result} ru={ru} done={checks.done}/>
+      {plan.tier&&<p data-tier-change>{ru?"Сезонный комплект":"Season tier"} · {plan.tier.before} → {plan.tier.after} · {plan.tier.crossed.join(" / ")}
+        {ru?" предмета":" pieces"} · {plan.tier.effect?(Math.abs(plan.tier.effect.delta)>plan.tier.effect.margin?
+          (ru?"Вклад бонусов ":"Set contribution ")+auctionFormats[lang].signed.format(plan.tier.effect.delta)+" DPS":
+          ru?"Вклад бонусов в пределах погрешности":"Set effect within error"):ru?"Нет контрольного замера":"Control unavailable"}</p>}
       {plan.comparisons && <div className={styles.filters} data-farm-compare>
         {(["single-target","aoe"] as const).map(s=>{
           const comparison=plan.comparisons?.[s];

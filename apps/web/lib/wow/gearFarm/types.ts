@@ -80,6 +80,7 @@ export type FarmActivity = {
   variantsUnverified: number;
 };
 export type FarmLoadout = {
+  tier?:{id:number;before:number;after:number;crossed:number[];effect?:ReturnType<typeof import("./setBonus").isolatedEffect>};
   comparisons?: Partial<Record<"single-target"|"aoe",{deltaDps:number;percent:number;significant:boolean}>>;
   consumables?: {itemId: number; name?: string; kind: "gem" | "enchant"; quantity: number; priceCopper: number}[];
   enhancements?: {slotType: string; enchant?: string; gems: string[]}[];

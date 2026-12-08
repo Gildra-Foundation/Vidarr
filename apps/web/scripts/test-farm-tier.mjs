@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {thresholds,isolatedEffect} from "../lib/wow/gearFarm/setBonus.ts";
+const worn=(...items)=>({equipped_items:items.map(type=>({slot:{type},set:{item_set:{id:5}}}))});
+const swap=(slotType,setId)=>({candidate:{slotType,constraints:{setId}}});
+assert.deepEqual(thresholds(5,worn("HEAD"),[swap("CHEST",5)]).crossed,[2]);
+assert.deepEqual(thresholds(5,worn("HEAD","CHEST","LEGS","HANDS"),[swap("CHEST",2)]).crossed,[4]);
+assert.equal(thresholds(5,worn("HEAD","CHEST"),[swap("HEAD",5)]),undefined);
+const sim=dps=>({engine:"SimulationCraft test",iterations:750,dps,confidence:95,dpsError:1});
+assert.deepEqual(isolatedEffect(...[100,130,100,110].map(sim)),{delta:20,margin:4,before:0,after:20});
+assert.equal(isolatedEffect(...[130,100,110,100].map(sim)).delta,-20);
+assert.throws(()=>isolatedEffect(sim(1),sim(2),sim(3),{...sim(4),iterations:200}));
+console.log("PASS tier acquisition, loss, same-set swaps and counterfactual contribution");

@@ -1,3 +1,5 @@
+import {measureTier,tierId} from "./setBonus";
+import {getFarmSeason} from "./season";
 import {inventoryStore} from "./inventoryStore";
 import {resolveInventory} from "./inventory";
 import {assertInventoryProfile,type InventoryExport} from "../gear/simcImport";
@@ -189,11 +191,12 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const encounter = parseAuctionGearEncounter(settings);
   const profileFingerprint = createHash("sha256").update(JSON.stringify(["retail",owner??character.accountId,armory])).digest("hex");
   const precision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
-  const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>) => farmMeasurements(JSON.stringify([profileFingerprint, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
+  const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>,withoutTier=false) => farmMeasurements(JSON.stringify([profileFingerprint,withoutTier, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
     async (prepared, simSignal): Promise<GearPlanSimulation> => {
       const response = await fetch(`${(process.env.ROTATION_WORKER_URL ?? "http://127.0.0.1:58082").replace(/\/$/, "")}/v1/wow/rotation/simulations`, {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json",
-          ...(!prepared.changes.length && precision === "auction-candidate" ? { "X-Gildra-Auction-Weights": "1" } : {}) }, cache: "no-store",
+          ...(withoutTier?{"X-Gildra-Set-Control":"midnight-season-2"}:{}),
+          ...(!withoutTier && !prepared.changes.length && precision === "auction-candidate" ? { "X-Gildra-Auction-Weights": "1" } : {}) }, cache: "no-store",
         signal: AbortSignal.any([simSignal, AbortSignal.timeout(50_000)]),
         body: JSON.stringify({
           spec: theme.slug, ...encounter, precision,
@@ -202,6 +205,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
           ...(prepared.changes.length ? { gearChanges: prepared.changes } : {}),
         }),
       });
+      if(withoutTier&&response.headers.get("x-gildra-set-control")!=="midnight-season-2")throw new Error("unverified_set_control");
       if (!response.ok || response.headers.get("x-gildra-engine") !== "simulationcraft") throw new Error("simulation_unavailable");
       return nativeGearSimulationMeasurement(await response.json());
     });
@@ -268,6 +272,16 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const ranked = valid.length ? selectFarmPlans(valid,settings) : undefined;
   const extra=ranked?.finalists && confirmation.baseline ? await compareEncounters(ranked.finalists,preparedByResult,confirmation.baseline,
     settings.scenario,scenario=>createMeasurements(parseAuctionGearEncounter({scenario})),signal) : {executions:0,cacheHits:0};
+  if(ranked?.finalists&&confirmation.baseline&&character.level===90) {
+    const control=createMeasurements(encounter,true);
+    try {
+      const id=tierId(await getFarmSeason(signal),character.playableClass.id);
+      if(id)await measureTier(id,armory.equipment,confirmation.baseline,ranked.finalists,preparedByResult,control.simulate,signal);
+    } catch {signal.throwIfAborted();}
+    const probes=control.stats();
+    extra.executions+=probes.executions;
+    extra.cacheHits+=probes.cacheHits;
+  }
   const stats=measurements.stats();
   sets?.save(ranked?.finalists ?? []);
   if (enhanced?.plans.length && !valid.some(p=>p.plan.consumables?.length)) enhanced.status = "unavailable";
