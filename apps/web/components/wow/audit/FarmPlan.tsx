@@ -1,5 +1,6 @@
 "use client";
 
+import {FarmTodo,ItemActions,useFarmChecks} from "./FarmActions";
 import {expense} from "./FarmResources";
 import { useId } from "react";
 import { AtlasValyroSelect } from "@gildra/atlas-ui/AtlasValyroSelect";
@@ -71,14 +72,15 @@ export function FarmOptions({settings, ru, change, invalid, setInvalid, roleStat
   </details>;
 }
 
-export function FarmRoute({result, ru, exclude, choice}: {
-  result: GearFarmResult; ru: boolean; exclude?: (id:number)=>void; choice?: "cheap"|"fast"|"dps";
+export function FarmRoute({result, ru, exclude, choice, profile}: {
+  profile:string; result: GearFarmResult; ru: boolean; exclude?: (id:number)=>void; choice?: "cheap"|"fast"|"dps";
 }) {
+  const checks=useFarmChecks(profile);
   const {plan, market, enhancementStatus} = result;
   const lang = ru ? "ru" : "en";
   const places = new Map(result.activities.map(a => [a.id, a.name]));
   const remove = (id:number, name:string) => exclude && <button className={tools.quiet} type="button" onClick={()=>exclude(id)}
-    aria-label={(ru?"Исключить и пересчитать ":"Exclude and recalculate ")+name}>{ru?"Исключить":"Exclude"}</button>;
+    aria-label={(ru?"Исключить и пересчитать ":"Exclude and recalculate ")+name}>{ru?"Не хочу фармить":"Skip item"}</button>;
   if (result.role) {
     const tank = result.role === "tank";
     const metric = tank ? (ru?"Выносливость":"Stamina") : (ru?"Интеллект":"Intellect");
@@ -96,12 +98,13 @@ export function FarmRoute({result, ru, exclude, choice}: {
         ? (ru?"Эффективное здоровье против магии. Учтены запас здоровья и универсальность, без защитных способностей.":"Magic effective health from health and versatility, excluding defensive cooldowns.")
         : [spell,ru?"Прямое лечение в секунду с учётом скорости, критов и универсальности. Без талантов, эффектов и избыточного лечения.":"Direct healing per second with haste, crit and versatility. Excludes talents, effects and overhealing."].join(" · ")}</small> :
       <small>{ru?"По доступной добыче. Эффекты, бонусы сета, лечение и снижение урона не оценивались.":"Verified loot stats only. Effects, set bonuses, healing and mitigation were not modeled."}</small>}
+      <FarmTodo result={result} ru={ru} done={checks.done}/>
       {!top.length && <span>{ru?"Прироста по проверенным предметам нет":"No gain among verified items"}</span>}
       <ol>{top.map(({t,a})=><li key={t.slotType}>
         <span>{upgradeSlotName(t.slotType,ru)} · {a.name} · {t.encounterName}{t.tokenName && " · "+t.tokenName}{expense(t,ru) && " · "+expense(t,ru)}</span>
         <div className={styles.steps}><div className={styles.step}>
           {t.currentItem && <><GearPlannerItem item={t.currentItem} locale={lang} compact/> → </>}
-          <GearPlannerItem item={t} locale={lang} compact/><strong>{t.roleGain!.model ? <>≈ {Math.round(t.roleGain!.model.before)} → {Math.round(t.roleGain!.model.after)} {tank?"EHP":"HPS"} · {signed.format(t.roleGain!.model.percent)}%</> : <>+{t.roleGain!.gain} · {metric}</>}</strong>{remove(t.itemId,t.name)}
+          <GearPlannerItem item={t} locale={lang} compact/><strong>{t.roleGain!.model ? <>≈ {Math.round(t.roleGain!.model.before)} → {Math.round(t.roleGain!.model.after)} {tank?"EHP":"HPS"} · {signed.format(t.roleGain!.model.percent)}%</> : <>+{t.roleGain!.gain} · {metric}</>}</strong><ItemActions result={result} target={t} source={a.id} checks={checks} ru={ru}/>{remove(t.itemId,t.name)}
         </div><small>{metric+" "+signed.format(t.roleGain!.gain)+" · "}{(ru?["Скорость","Искусность","Универсальность","Крит"]:["Haste","Mastery","Versatility","Crit"])
           .map((label,i)=>label+" "+signed.format([t.roleGain!.haste,t.roleGain!.mastery,t.roleGain!.versatility,t.roleGain!.crit][i])).join(" · ")}</small></div>
       </li>)}</ol>
@@ -121,6 +124,7 @@ export function FarmRoute({result, ru, exclude, choice}: {
         <h4>{result.settings?.vault ? (ru?"Возможная награда":"Potential reward") : (ru ? "Комплект" : "Loadout")} · <strong>{auctionFormats[lang].signed.format(plan.deltaDps)} DPS</strong></h4>
         <span>{plan.costCopper ? formatGold(plan.costCopper, lang) : (ru ? "Без покупок" : "No purchases")}</span>
       </div>
+      <FarmTodo result={result} ru={ru} done={checks.done}/>
       {plan.comparisons && <div className={styles.filters} data-farm-compare>
         {(["single-target","aoe"] as const).map(s=>{
           const comparison=plan.comparisons?.[s];
@@ -138,6 +142,7 @@ export function FarmRoute({result, ru, exclude, choice}: {
             <GearPlannerItem item={{...target, source: priceCopper ? formatGold(priceCopper,lang) : target.source}} locale={lang} compact />
             <span>{[upgradeSlotName(target.slotType,ru),priceCopper ? formatGold(priceCopper,lang) : target.encounterName,
               target.tokenName ? (ru?"Обменять ":"Exchange ")+target.tokenName : "",expense(target,ru)].filter(Boolean).join(" · ")}</span>
+            <ItemActions result={result} target={target} source={id} checks={checks} ru={ru}/>
             {remove(target.itemId,target.name)}
           </div>)}
           {id === "auction" && plan.consumables?.map(c => <div key={c.itemId}>{c.quantity} × {c.name ?? `#${c.itemId}`} · {formatGold(c.priceCopper,lang)}</div>)}

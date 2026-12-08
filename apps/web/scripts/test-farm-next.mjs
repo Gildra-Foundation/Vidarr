@@ -43,3 +43,12 @@ assert(Math.abs(modelChange({stats,spec:1468},"healer",delta).after-4290*1.01**3
 assert(Math.abs(modelChange({stats,spec:66},"tank",delta).after-202000/0.995)<1e-6);
 assert.equal(modelChange({stats,spec:0},"healer",delta),undefined);
 console.log("PASS direct spell throughput, magic EHP, rating penalties and missing spec");
+import {otherSources,dungeonPriority,actionList} from "../lib/wow/gearFarm/itinerary.ts";
+const t={itemId:5,name:"X",itemLevel:311,evidence:{},slotType:"HEAD",encounterId:1,encounterName:"A",verification:"simulated",deltaDps:10,deltaPercent:1,marginPercent:0.1};
+const a={id:"one",name:"First",group:"dungeon",access:"level_condition_met",targets:[t,{...t,itemLevel:315}]};
+const b={...a,id:"two",name:"Second",targets:[t,{...t,itemId:6}]};
+assert.deepEqual(dungeonPriority([a,b]).map(x=>x.count),[2,1]);
+assert.deepEqual(dungeonPriority([a,b],[5]).map(x=>x.activity.id),["two"]);
+assert.deepEqual(otherSources([a,b,{...b,name:"locked",access:"gear_locked"}],"one",t),["Second · A"]);
+assert.equal(actionList({activities:[a],plan:{route:["one"],items:[{activityId:"one",target:t}]}},[5],false,String,()=>""),"");
+console.log("PASS distinct useful drops, alternate sources and tracked actions");

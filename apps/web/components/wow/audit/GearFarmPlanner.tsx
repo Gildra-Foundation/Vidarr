@@ -256,7 +256,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
           aria-pressed={choice ? choice===key : key==="dps" && settings.objective==="dps"}
           onClick={()=>pick({key,job:current!.job!.id})}>{({cheap:ru?"Дешевле":"Cheapest",fast:ru?"Меньше локаций":"Fewest stops",dps:ru?"Макс. DPS":"Max DPS"})[key]}</button>)}
       </div>}
-      <FarmRoute result={completed} ru={ru} exclude={(settings.excludedItems?.length ?? 0)<48 ? exclude : undefined} choice={choice}/>
+      <FarmRoute profile={preferenceKey} result={completed} ru={ru} exclude={(settings.excludedItems?.length ?? 0)<48 ? exclude : undefined} choice={choice}/>
     </>}
     <UpgradeOverview request={request} snapshot={snapshot} selected={selected} disabled={!preferencesHydrated || canCancel} ru={ru} farm={invalidBudget ? null : completed}
       onChange={next => changeSettings({ ...settings, selectedSlots: next.length ? next : undefined })} />
