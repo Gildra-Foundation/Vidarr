@@ -6,11 +6,12 @@ import {RouteJournal} from "../shared/RouteJournal";
 import type {Destination} from "@/lib/wow/gear/routes";
 import {GearComparison} from "../shared/GearComparison";
 import type {Snapshot} from "@/lib/wow/gear/comparison";
+import {foreverStorage} from "@/lib/wow/gear/foreverStorage";
 import {parseSimcExport} from "@/lib/wow/gear/simcImport";
 import {useProgress} from "@/lib/wow/gear/useProgress";
 import {foreverWireSlots} from "@/lib/wow/gear/slots";
 import {checkForeverResult} from "@/lib/wow/gear/recommendation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { AtlasCheckbox, AtlasField, AtlasInput, AtlasSelect } from "@gildra/atlas-ui/AtlasField";
 import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
 import { AtlasTooltip } from "@gildra/atlas-ui/AtlasTooltip";
@@ -78,7 +79,7 @@ type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardEr
     item?:WornItem;oldItem?:WornItem;acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type NativeCheck = {unsupported:true;unavailable?:boolean}|{unsupported?:false;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = {observedRates?:FrequencyBook;manualBags?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = {observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -95,7 +96,7 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
   return result;
 }
 
-type Saved=Pick<Job,"id"|"manualBags"|"engineRevision"|"scenarioKey"|"baselineDps"|"profileKey"|"bestDps"|"marketUpdated"|"slots"|"budgetCopper">&{label:string;created:number};
+type Saved=Pick<Job,"id"|"manualBags"|"bankImport"|"engineRevision"|"scenarioKey"|"baselineDps"|"profileKey"|"bestDps"|"marketUpdated"|"slots"|"budgetCopper">&{label:string;created:number};
 function snapshot(job:Saved,ru:boolean):Snapshot|undefined {
   const lang=ru?"ru":"en";
   const best=job.bestDps;
@@ -130,6 +131,7 @@ function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:b
       <AtlasButton disabled={busy||!name.trim()} onClick={()=>void change(job.id,name)}>{comparisonCopy[ru?"ru":"en"].save}</AtlasButton></>}
     {rows.map(x=><div key={x.id} className={styles.saved}>
       <AtlasButton variant="ghost" disabled={busy||active(job)} onClick={()=>open(x.id)}>{x.label}</AtlasButton>
+      {x.bankImport&&<span>{foreverPickerCopy[ru?"ru":"en"].bankResult}</span>}
       {x.manualBags&&<span>{foreverPickerCopy[ru?"ru":"en"].manualSaved}</span>}
       {!!snapshot(x,ru)&&<AtlasCheckbox id={"fa-saved-"+x.id} label={comparisonCopy[ru?"ru":"en"].compare} checked={chosen.includes(x.id)}
         disabled={!chosen.includes(x.id)&&chosen.length===2} onCheckedChange={on=>setChosen(old=>on?[...old,x.id]:old.filter(id=>id!==x.id))}/>}
@@ -239,7 +241,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const [demo,setDemo]=useState("warrior-fury"), [preferredHouse,setHouse]=useState(0), [budget,setBudget]=useState("10000");
   const [inventory,setInventory]=useState("");
   const [confirmedBags,setConfirmedBags]=useState(false);
-  const bagJson=inventory.trimStart().startsWith("{");
+  const storage=useMemo(()=>foreverStorage(inventory),[inventory]);
   function resetImport(next:File|null) {
     setFile(next);
     setInventory("");
@@ -294,17 +296,15 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       const profile=demo?undefined:JSON.parse(await file!.text());
       let owned;
       if(!demo && inventory.trim()) {
-        if(bagJson) {
+        if(storage) {
           const name=(profile?.raid?profile.raid.parties?.[0]?.players?.[0]:profile?.player)?.name;
           if(typeof name!=="string"||!name.trim()) throw new Error(copy.namedProfile);
           if(!confirmedBags) throw new Error(copy.confirmOwner);
-          try {
-            const data=JSON.parse(inventory);
-            if(!Array.isArray(data?.items)||!data.items.length||data.items.length>512||Object.keys(data).length!==1)throw new Error();
-            owned={format:"wowsims-bags",edition:"forever",name,confirmed:true,export:data};
-          } catch {
-            throw new Error(copy.bagError);
-          }
+          if(storage.kind==="invalid")throw new Error(copy.bagError);
+          if(storage.kind==="bank"){
+            if(storage.name.toLowerCase()!==name.toLowerCase())throw new Error(copy.bankMismatch);
+            owned={...storage.data,confirmed:true};
+          }else owned={format:"wowsims-bags",edition:"forever",name,confirmed:true,export:storage.data};
         } else owned=parseSimcExport(inventory,"forever");
       }
       const j=await api<Job>(endpoint,"POST",{source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
@@ -387,13 +387,16 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         </AtlasField>}
         {!demo && file && <details className={styles.compare}>
           <summary>{t("Add bags and bank","Добавить сумки и банк")}</summary>
+          <p><a download href="/downloads/WowArcanaForever-1.0.0.zip">{copy.bankAddon}</a> · {copy.bankCommand} <code>/warcanabank</code></p>
           <p>{copy.bagHint}</p>
           <textarea id="fa-inventory" aria-label={copy.bagLabel} maxLength={262144}
             value={inventory} onChange={e=>{setInventory(e.target.value);setConfirmedBags(false);}} style={{width:"100%"}}/>
-          {bagJson&&<>
-            <p>{copy.bagMissing}</p>
+          {storage?.kind==="invalid"&&<p role="alert">{copy.bagError}</p>}
+          {storage&&storage.kind!=="invalid"&&<>
+            {storage.kind==="bank"?<p data-bank-preview><bdi>{storage.name} · {storage.realm}</bdi>
+              <br/>{copy.bags} · {storage.bags} / {copy.bank} · {storage.bank}</p>:<p>{copy.bagMissing}</p>}
             <AtlasCheckbox id="fa-confirm-bags" checked={confirmedBags} onCheckedChange={setConfirmedBags}
-              label={copy.bagConfirm}/>
+              label={storage.kind==="bank"?copy.bankConfirm:copy.bagConfirm}/>
           </>}
         </details>}
         <AtlasField htmlFor="fa-source" label={t("Where to look","Где искать")}>
@@ -476,7 +479,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
             <AtlasCheckbox key={name} id={"fa-compare-"+name} label={encounterName(preset(name))} checked={compare.includes(name)}
               onCheckedChange={checked=>setCompare(old=>checked?[...old,name]:old.filter(x=>x!==name))}/>)}</div>
         </details>
-        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={(!demo&&bagJson&&!confirmedBags)||!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{t("Find gear","Подобрать экипировку")}</AtlasButton></div>
+        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={(!demo&&!!storage&&!confirmedBags)||!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{t("Find gear","Подобрать экипировку")}</AtlasButton></div>
       </form>
       {error && <p role="alert">{error} {!options && <AtlasButton variant="ghost" onClick={()=>{setError("");setReload(n=>n+1)}}>{t("Retry","Повторить")}</AtlasButton>}</p>}
     </AtlasSection>
@@ -490,6 +493,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         {t("Resume search","Продолжить подбор")}</AtlasButton>}
       {job.primary && <p>{t("Main encounter","Основной бой")} · {encounterName(job.primary)}</p>}
       {job.mode==="full" && job.domainSize && <p>{t("Combinations visited","Просмотрено сочетаний")} · {(job.visited??0).toLocaleString(lang)} / {BigInt(job.domainSize).toLocaleString(lang)}</p>}
+      {job.bankImport&&<p data-bank-import>{copy.bankResult}</p>}
       {job.manualBags&&<p data-manual-bags>{copy.bagResult}</p>}
       {((job.inventoryCount??0)+(job.inventorySkipped??0)>0)&&<p>{t("Owned copies","Свои вещи")} · {job.inventoryCount} / {t("Skipped","Пропущено")} · {job.inventorySkipped}</p>}
       {job.marketUpdated && <p>{t("Prices","Цены")} · EU {job.house} · {new Date(job.marketUpdated).toLocaleString(lang)}
