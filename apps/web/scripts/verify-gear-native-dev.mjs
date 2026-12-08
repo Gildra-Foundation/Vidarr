@@ -51,13 +51,19 @@ try {
   assert.deepEqual(job.slots,slots);
   if(sets){
     assert.equal(job.budgetCopper,10000);
-    assert.equal(job.bestDps.copper,0);
-    assert.deepEqual(job.bestDps.purchases,[]);
+    for(const choice of [job.bestDps,job.bestValue]){
+      assert(Number.isSafeInteger(choice.copper)&&choice.copper>=0&&choice.copper<=job.budgetCopper);
+      assert.equal(choice.purchases.length,choice.copper===0?0:1);
+      assert.equal(choice.purchases.reduce((sum,p)=>sum+p.copper,0),choice.copper);
+      assert.deepEqual(choice.changes.map(c=>c.acquisition),["loot",choice.copper===0?"loot":"market"]);
+    }
+    if(job.bestDps.copper){
+      assert(job.bestValue.gain*job.bestDps.copper>job.bestDps.gain*job.bestValue.copper);
+    }
     assert(job.bestDps.dps>job.bestValue.dps);
     assert.deepEqual(job.locations,["scholomance"]);
     assert(job.setEffects?.bestValue?.gained.some(b=>b.id===122&&b.count===2));
     assert(job.bestValue.copper>0&&job.bestValue.copper<=job.budgetCopper);
-    assert.deepEqual(job.bestValue.changes.map(c=>c.acquisition),["loot","market"]);
     const guest=await browser.newContext();
     assert((await guest.request.get(endpoint)).ok());
     assert.equal((await guest.request.get(endpoint+"?id="+encodeURIComponent(id))).status(),404);
@@ -74,7 +80,7 @@ try {
     const views={};
     const alternative=result.locator("[data-paid-alternative]");
     await result.locator('[data-native-check="dps"]').waitFor({timeout:30000});
-    if(sets){
+    if(sets&&!job.bestDps.copper){
       await alternative.waitFor();
       assert.equal(await alternative.getAttribute("open"),null);
       assert.equal(await alternative.locator('[data-set-effect="value"]').isVisible(),false);
@@ -98,6 +104,12 @@ try {
     }else{
       assert(job.bestDps.copper>0);
       assert.equal(await alternative.count(),0);
+      if(sets){
+        const heading=result.getByRole("heading",{name:lang==="ru"?"Лучший прирост за золото":"Best gain per gold",exact:true});
+        assert(await heading.isVisible());
+        assert(await result.locator('[data-set-effect="value"]').isVisible());
+        views.comparison={heading:await heading.innerText(),collapsed:false};
+      }
     }
     for(const [key,check] of [["dps",job.native],["value",job.nativeValue]]){
       const view=result.locator('[data-native-check="'+key+'"]');

@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -356,6 +356,8 @@ class Acceptance(unittest.TestCase):
             text="0,21 зол. · на 2,02 DPS меньше, чем без покупки" if v["lang"]=="ru" else
             "0.21 gold · 2.02 DPS below the no-purchase option"))) for v in rows])
         self.assertTrue(price_comparison(before,after))
+        self.assertTrue(live_price_views(after))
+        self.assertFalse(live_price_views(before))
         self.assertFalse(price_comparison(before,after|dict(rows=after["rows"][:3])))
         self.assertFalse(price_comparison(before,after|dict(bestValue=dict(dps=510.616,copper=2100))))
         for patch in (dict(collapsed=False),dict(reopened=False),dict(text="0,21 зол. · на 2,01 DPS меньше, чем без покупки")):
@@ -365,6 +367,20 @@ class Acceptance(unittest.TestCase):
         for patch in (dict(copper=1),dict(purchases=[{}]),dict(dps=508)):
             changed=dict(bestDps=before["bestDps"]|patch)
             self.assertFalse(price_comparison(before|changed,after|changed))
+
+    def test_two_paid_choices_require_visible_localized_value_and_correct_order(self):
+        rows=[dict(lang=lang,width=w,errors=[],overflow=0,views=dict(comparison=dict(collapsed=False,
+                heading="Лучший прирост за золото" if lang=="ru" else "Best gain per gold")))
+              for lang in ("ru","en") for w in (390,1440)]
+        result=dict(rows=rows,budgetCopper=10000,bestDps=dict(copper=9999,dps=512.84,gainPerGold=26.84),
+                    bestValue=dict(copper=2100,dps=510.61,gainPerGold=117.19))
+        self.assertTrue(live_price_views(result))
+        for patch in (dict(copper=2099),dict(copper=10001),dict(dps=510),dict(gainPerGold=120)):
+            self.assertFalse(live_price_views(result|dict(bestDps=result["bestDps"]|patch)))
+        for patch in (dict(overflow=5),dict(errors=["failure"]),dict(views={}),rows[3]):
+            self.assertFalse(live_price_views(result|dict(rows=[rows[0]|patch,*rows[1:]])))
+        rows[0]["views"]["comparison"]["collapsed"]=True
+        self.assertFalse(live_price_views(result))
 
     def test_set_effect_requires_paired_samples_and_same_units(self):
         import hashlib

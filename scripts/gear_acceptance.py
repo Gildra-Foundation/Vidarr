@@ -1355,6 +1355,22 @@ def price_comparison(before,after):
     return True
 
 
+def live_price_views(run):
+    # A refreshed auction can move the fastest result from free to paid.
+    # Preserve the keyboard disclosure test when free wins.
+    fast,value=run["bestDps"],run["bestValue"]
+    if not fast["copper"]:
+        original=[v|{"views":{k:x for k,x in v["views"].items() if k!="comparison"}} for v in run["rows"]]
+        return price_comparison(run|{"rows":original},run)
+    return (0<value["copper"]<fast["copper"]<=run["budgetCopper"]
+            and fast["dps"]>value["dps"] and value["gainPerGold"]>fast["gainPerGold"]>0
+            and len(run["rows"])==4 and {(v["lang"],v["width"]) for v in run["rows"]}==SCREENS
+            and all(not v["errors"] and not v["overflow"] and
+                    v["views"].get("comparison")==dict(collapsed=False,heading=(
+                        "Лучший прирост за золото" if v["lang"]=="ru" else "Best gain per gold"))
+                    for v in run["rows"]))
+
+
 def market_set_results(run,proof,snapshot,worker,engine):
     if not (run["revision"]==proof["revision"]==worker and run["engineRevision"]==proof["engine"]==engine
             and run["marketUpdated"]==proof["marketUpdated"] and price_matches(run,snapshot)
@@ -1568,13 +1584,24 @@ def evaluate(root):
                         for r in runs for lang,width in SCREENS))
     def price_views():
         previous=read("forever-set-market-after-ui")
+        free=read("forever-set-market-1718")
+        paid=read("forever-set-market-1819")
         current=read("forever-set-market")
+        worker="341b62ae407a4d4d815517901a785bf578651098"
+        engine=read("replay-final/wowsims")["engine"]
         return (price_comparison(read("forever-set-market-before-ui"),previous)
                 and previous["revision"]=="32602613f796c977b8c66d4c0bc8d01608b817c2"
-                and current["revision"]==read("dev-smoke")["foreverWorker"]
-                and previous|{"revision":current["revision"]}==current
+                and previous|{"revision":worker}==free and paid["bestDps"]["copper"]>0
+                and free["marketUpdated"]!=paid["marketUpdated"]
+                and all(live_price_views(run) and market_set_results(run,
+                    read("forever-set-market-replay-"+stamp),read("forever-set-buyouts-"+stamp),worker,engine)
+                    for run,stamp in ((free,"1718"),(paid,"1819")))
+                and current["revision"]==read("dev-smoke")["foreverWorker"] and live_price_views(current)
+                and all(current["marketUpdated"]!=old["marketUpdated"] or
+                        old|{"revision":current["revision"]}==current for old in (free,paid))
                 and all((root/f"forever-set-{state}-{lang}-{width}.png").stat().st_size>10000
-                        for lang,width in SCREENS for state in ("collapsed","market-before","market")))
+                        for lang,width in SCREENS for state in
+                        ("collapsed","market-before","market-1718","market-1819","market")))
     def set_market():
         return market_set_results(read("forever-set-market"),read("forever-set-market-replay"),
             read("forever-set-buyouts"),read("dev-smoke")["foreverWorker"],read("replay-final/wowsims")["engine"])
