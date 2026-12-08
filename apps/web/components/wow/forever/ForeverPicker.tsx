@@ -1,5 +1,7 @@
 "use client";
 import {comparisonCopy} from "@/lib/wow/gear/comparisonCopy";
+import {RouteJournal} from "../shared/RouteJournal";
+import type {Destination} from "@/lib/wow/gear/routes";
 import {GearComparison} from "../shared/GearComparison";
 import type {Snapshot} from "@/lib/wow/gear/comparison";
 import {parseSimcExport} from "@/lib/wow/gear/simcImport";
@@ -277,6 +279,16 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     } catch { return null; }
   }
   const checks=useProgress("forever",options?.signedIn?job?.profileKey??"":"");
+  const destinations=new Map<string,Destination>();
+  if(job?.state==="done")for(const change of accepted(job.bestDps)?.changes??[]) {
+    const id=change.item?.id;
+    if(!id||checks.done.includes(id))continue;
+    for(const src of change.sources??[]) {
+      const place=destinations.get(src.location)??{id:src.location,name:instanceName(src.zone,lang),items:[]};
+      if(!place.items.some(x=>x.id===id))place.items.push({id,name:change.name??String(id)});
+      destinations.set(src.location,place);
+    }
+  }
   const measured=[...(job?.weights??[]),...(job?.weaponWeights??[])];
   return <div className={styles.body}>
     <AtlasSection id="auction-search" title={t("Character and gear sources","Персонаж и источники экипировки")}>
@@ -394,6 +406,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
       <div className={styles.results}><Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestDps)} finished={!pending}/>{job.source!=="loot" && <Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestValue)} finished={!pending} value/>}</div>
+      <RouteJournal key={job.id} ru={ru} places={[...destinations.values()]}/>
       {checks.failed && <p role="status">{t("Review the latest checks and retry.","Проверьте отметки и повторите изменение.")}</p>}
       {job.native && accepted(job.bestDps) && <details className={styles.weights}>
         <summary>{t("Independent ForeverSims check","Отдельная проверка ForeverSims")}</summary>

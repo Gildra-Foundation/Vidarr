@@ -1,3 +1,5 @@
+import {RouteJournal} from "../shared/RouteJournal";
+import {isConfirmedFarmUpgrade} from "@/lib/wow/gearFarm/recommendations";
 import {useProgress} from "@/lib/wow/gear/useProgress";
 import {useState} from "react";
 import {actionList,dungeonPriority,otherSources} from "@/lib/wow/gearFarm/itinerary";
@@ -19,6 +21,10 @@ export function FarmTodo({result,ru,done}:{result:GearFarmResult;ru:boolean;done
       try{await navigator.clipboard.writeText(text);setCopied(text);setManual("");}catch{setManual(text);}
     }}>{text===copied ? ru?"Скопировано":"Copied" : ru?"Скопировать маршрут и покупки":"Copy route and shopping list"}</button>}
     {text && manual===text && <textarea readOnly aria-label={ru?"Список для копирования":"List to copy"} value={text} onFocus={e=>e.currentTarget.select()}/>}
+    {!result.settings?.vault && order.length>0 && <RouteJournal key={result.checkedAt} ru={ru} places={order.map(({activity})=>({
+      id:activity.id,name:activity.name,items:[...new Map(activity.targets.filter(t=>!done.includes(t.itemId)&&(isConfirmedFarmUpgrade(t)||t.roleGain))
+        .map(t=>{const id=t.tokenId??t.catalyst?.itemId??t.itemId;return [id,{id,name:t.tokenName??t.catalyst?.name??t.name}];})).values()]
+    }))}/>}
     {!result.settings?.vault && order.length>0 && <details className={styles.moreTargets} data-farm-priority>
       <summary>{ru?"Куда идти сначала":"Where to start"} · {order[0].activity.name}</summary>
       <div className={styles.steps}>{order.map(({activity,count},index)=><div className={styles.step} key={activity.id}>
