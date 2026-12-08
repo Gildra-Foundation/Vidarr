@@ -102,7 +102,7 @@ export function FarmRoute({result, ru, exclude, choice, profile}: {
         ? (ru?"Эффективное здоровье против магии. Учтены запас здоровья и универсальность, без защитных способностей.":"Magic effective health from health and versatility, excluding defensive cooldowns.")
         : [spell,ru?"Прямое лечение в секунду с учётом скорости, критов и универсальности. Без талантов, эффектов и избыточного лечения.":"Direct healing per second with haste, crit and versatility. Excludes talents, effects and overhealing."].join(" · ")}</small> :
       <small>{ru?"По доступной добыче. Эффекты, бонусы сета, лечение и снижение урона не оценивались.":"Verified loot stats only. Effects, set bonuses, healing and mitigation were not modeled."}</small>}
-      <FarmTodo result={result} ru={ru} done={checks.done}/>
+      <FarmTodo result={result} ru={ru} checks={checks}/>
       {!top.length && <span>{ru?"Прироста по проверенным предметам нет":"No gain among verified items"}</span>}
       <ol>{top.map(({t,a})=><li key={t.slotType}>
         <span>{upgradeSlotName(t.slotType,ru)} · {a.name} · {t.encounterName}{t.tokenName && " · "+t.tokenName}{expense(t,ru) && " · "+expense(t,ru)}</span>
@@ -128,7 +128,7 @@ export function FarmRoute({result, ru, exclude, choice, profile}: {
         <h4>{result.inventory?.vault?(ru?"Выбор из хранилища":"Vault choice"):result.settings?.vault ? (ru?"Возможная награда":"Potential reward") : (ru ? "Комплект" : "Loadout")} · <strong>{auctionFormats[lang].signed.format(plan.deltaDps)} DPS</strong></h4>
         <span>{plan.costCopper ? formatGold(plan.costCopper, lang) : (ru ? "Без покупок" : "No purchases")}</span>
       </div>
-      <FarmTodo result={result} ru={ru} done={checks.done}/>
+      <FarmTodo result={result} ru={ru} checks={checks}/>
       {plan.tier&&<p data-tier-change>{ru?"Сезонный комплект":"Season tier"} · {plan.tier.before} → {plan.tier.after} · {plan.tier.crossed.join(" / ")}
         {ru?" предмета":" pieces"} · {plan.tier.effect?(Math.abs(plan.tier.effect.delta)>plan.tier.effect.margin?
           (ru?"Вклад бонусов ":"Set contribution ")+auctionFormats[lang].signed.format(plan.tier.effect.delta)+" DPS":

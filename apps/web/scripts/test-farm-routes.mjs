@@ -9,3 +9,7 @@ assert.equal(observedRoute(places,[...runs,{id:"b",seconds:1200,drops:[]}])[0].i
 assert.equal(observedRoute(places,[{id:"a",seconds:300,drops:[]}])[0].timePerSuccess,null);
 assert.throws(()=>observedRoute(places,[{id:"a",seconds:-1,drops:[]}]));
 console.log("PASS observed time and eligible drops, missing data, joint drops, route reorder");
+
+// An untracked item cannot be counted as a failed drop after the goal changes.
+assert.equal(observedRoute(places,[{id:"a",seconds:600,drops:[],tracked:[1]}])[0].runs,0);
+assert.equal(observedRoute(places,[{id:"a",seconds:600,drops:[],tracked:[1,2]}])[0].runs,1);

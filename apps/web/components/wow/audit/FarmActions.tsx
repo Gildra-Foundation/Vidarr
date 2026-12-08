@@ -12,7 +12,8 @@ import tools from "./characterTools.module.css";
 export function useFarmChecks(key:string) {
   return useProgress("retail",key);
 }
-export function FarmTodo({result,ru,done}:{result:GearFarmResult;ru:boolean;done:number[]}) {
+export function FarmTodo({result,ru,checks}:{result:GearFarmResult;ru:boolean;checks:ReturnType<typeof useFarmChecks>}) {
+  const {done}=checks;
   const [copied,setCopied]=useState(""), [manual,setManual]=useState("");
   const order=dungeonPriority(result.activities,done);
   const text=actionList(result,done,ru,n=>formatGold(n,ru?"ru":"en"),t=>expense(t,ru));
@@ -21,7 +22,7 @@ export function FarmTodo({result,ru,done}:{result:GearFarmResult;ru:boolean;done
       try{await navigator.clipboard.writeText(text);setCopied(text);setManual("");}catch{setManual(text);}
     }}>{text===copied ? ru?"Скопировано":"Copied" : ru?"Скопировать маршрут и покупки":"Copy route and shopping list"}</button>}
     {text && manual===text && <textarea readOnly aria-label={ru?"Список для копирования":"List to copy"} value={text} onFocus={e=>e.currentTarget.select()}/>}
-    {!result.settings?.vault && order.length>0 && <RouteJournal key={result.checkedAt} ru={ru} places={order.map(({activity})=>({
+    {!result.settings?.vault && order.length>0 && <RouteJournal sync={checks} key={result.checkedAt} ru={ru} places={order.map(({activity})=>({
       id:activity.id,name:activity.name,items:[...new Map(activity.targets.filter(t=>!done.includes(t.itemId)&&(isConfirmedFarmUpgrade(t)||t.roleGain))
         .map(t=>{const id=t.tokenId??t.catalyst?.itemId??t.itemId;return [id,{id,name:t.tokenName??t.catalyst?.name??t.name}];})).values()]
     }))}/>}

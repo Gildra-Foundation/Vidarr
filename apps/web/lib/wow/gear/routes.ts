@@ -1,4 +1,4 @@
-export type Visit={id:string;seconds:number;drops:number[]};
+export type Visit={id:string;seconds:number;drops:number[];tracked?:number[]};
 export type Destination={id:string;name:string;items:{id:number;name:string}[]};
 
 export function observedRoute(destinations:Destination[],log:Visit[]) {
@@ -6,7 +6,7 @@ export function observedRoute(destinations:Destination[],log:Visit[]) {
     !Array.isArray(r.drops)||r.drops.some(n=>!Number.isSafeInteger(n)||n<=0)))throw new Error("invalid_run");
   return destinations.map((destination,index)=>{
     const targets=new Set(destination.items.map(item=>item.id));
-    const visits=log.filter(r=>r.id===destination.id);
+    const visits=log.filter(r=>r.id===destination.id&&(!r.tracked||[...targets].every(id=>r.tracked!.includes(id))));
     const runs=visits.length;
     const successes=visits.filter(r=>r.drops.some(id=>targets.has(id))).length;
     const seconds=visits.reduce((n,r)=>n+r.seconds,0);

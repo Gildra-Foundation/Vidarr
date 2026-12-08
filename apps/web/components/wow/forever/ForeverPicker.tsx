@@ -416,7 +416,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
       {(pending||job.state==="done")&&<div className={styles.results}><Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestDps)} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestValue)} finished={job.state==="done"} value/>}</div>}
-      <RouteJournal key={job.id} ru={ru} places={[...destinations.values()]}/>
+      <RouteJournal sync={options?.signedIn&&job.profileKey?checks:undefined} key={job.id} ru={ru} places={[...destinations.values()]}/>
       {checks.failed && <p role="status">{t("Review the latest checks and retry.","Проверьте отметки и повторите изменение.")}</p>}
       {job.native && accepted(job.bestDps) && <details className={styles.weights}>
         <summary>{t("Independent ForeverSims check","Отдельная проверка ForeverSims")}</summary>

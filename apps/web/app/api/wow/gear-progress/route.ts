@@ -14,10 +14,10 @@ export async function POST(request:Request) {
   const text=await request.text();
   if(text.length>8192)return reply({},413);
   try {
-    const {edition,profile,id,obtained,version}=JSON.parse(text)??{};
+    const {edition,profile,id,obtained,version,visit}=JSON.parse(text)??{};
     const store=progressStore(owner,edition,profile);
-    if(id===undefined)return reply(store.read());
-    const result=store.change(id,obtained,version);
+    if(id===undefined&&visit===undefined)return reply(store.read());
+    const result=store.change(id,obtained,version,visit);
     return reply(result,result.conflict?409:200);
   } catch(error) {
     return reply({},error instanceof SyntaxError || error instanceof Error && error.message.startsWith("invalid_")?400:503);

@@ -397,6 +397,15 @@ test("two browsers, conflict, logout and edition isolation",async({browser,baseU
     const fresh=await read(second,alice);
     expect(fresh.done).toEqual([130]);
     expect((await read(second,alice,{version:fresh.version,id:130,obtained:false})).code).toBe(200);
-    expect((await read(first,alice)).done).toEqual([]);
+    const clear=await read(first,alice);
+    expect(clear.done).toEqual([]);
+    const visit={id:"test:heroic",seconds:480,tracked:[130,14],drops:[14]};
+    const recorded=await read(second,alice,{version:clear.version,visit});
+    expect(recorded.code).toBe(200);
+    expect((await read(first,alice)).visits).toEqual([visit]);
+    expect((await read(first,bob)).visits).toEqual([]);
+    expect((await read(second,alice,{},"forever")).visits).toEqual([]);
+    expect((await read(first,alice,{version:clear.version,visit:"undo"})).code).toBe(409);
+    expect((await read(first,alice,{version:recorded.version,visit:"undo"})).visits).toEqual([]);
   } finally {await first.close();await second.close();}
 });
