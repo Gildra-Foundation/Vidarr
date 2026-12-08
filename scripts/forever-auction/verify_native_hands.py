@@ -17,7 +17,7 @@ from variants import CATALOG_SHA256, MarketCatalog
 from verify_native_drops import controls, neutral_data
 
 
-def candidates(catalog):
+def candidates(catalog, horde_only=False):
     routes = defaultdict(list)
     for slug, zone in locations().items():
         for d in zone["drops"]:
@@ -27,6 +27,19 @@ def candidates(catalog):
                 )
     if len(routes) != 293:
         raise ValueError("Dungeon catalog changed")
+    if horde_only:
+        restricted = {
+            i for i, sources in routes.items() if not any(r[2] for r in sources)
+        }
+        if restricted != {9400, 9401, 9403, 9404}:
+            raise ValueError("Recheck faction-specific drops")
+        routes = defaultdict(list)
+        for slug, zone in locations().items():
+            for d in zone["drops"]:
+                if d["id"] in restricted and "horde" not in d.get("friendly", []):
+                    routes[d["id"]].append([slug, d["npcId"], True])
+        if set(routes) != restricted:
+            raise ValueError("Missing Horde route")
     return routes
 
 
@@ -90,16 +103,26 @@ def check_state(engine, gear, slot, record, item, actual, observed):
         raise ValueError("Different native range or timing")
 
 
-def verify(database, bundle, control, report):
+def verify(database, bundle, control, report, horde_only=False):
     catalog = MarketCatalog.load(database)
-    routes = candidates(catalog)
+    routes = candidates(catalog, horde_only)
     if (control / "FOREVERSIMS-REVISION").read_text().strip() != FOREVERSIMS:
         raise ValueError("Wrong diagnostic engine")
     rows = []
     rejected = {}
     for spec, (engine, profile, original, player) in controls(bundle, catalog):
-        if spec.endswith("-orc-control"):
+        if spec.endswith("-orc-control") != horde_only:
             continue
+        if horde_only and (
+            profile["race"] != "Orc"
+            or player.faction != 2
+            or any(
+                catalog.items[i].get("factionRestriction", 0) not in (0, 2)
+                for i in original.values()
+                if i
+            )
+        ):
+            raise ValueError("Incompatible Horde profile")
         group = list(prepared(engine, original, player, catalog, routes))
         ids = {i for i, _, _ in group}
         by_id = {i: r for i, _, r in group}
@@ -185,4 +208,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("database", "bundle", "control", "report"):
         parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument("--horde-only", action="store_true")
     verify(**vars(parser.parse_args()))
