@@ -8,6 +8,18 @@ from gear_acceptance import live_price_views, raid_guard, mob_views, price_compa
 
 
 class Acceptance(unittest.TestCase):
+    def test_healer_timing_distinguishes_ticks_and_cast_counts(self):
+        from gear_healing_audit import differences
+        ref = {"hps": 8000, "casts": {"774": 12}}
+        self.assertEqual(differences(ref, ref | {"hps": 8000.0000001}), [])
+        self.assertEqual(differences(ref, ref | {"casts": {"774": 11}}), ["casts"])
+        self.assertEqual(differences(ref, ref | {"hps": 8000.001}), ["hps"])
+        for bad in [{"hps": float("inf")}, {"hps": False}, {"casts": {"774": True}}]:
+            with self.assertRaises(ValueError):
+                differences(ref, ref | bad)
+        with self.assertRaises(ValueError):
+            differences(ref, {"hps": 8000})
+
     def test_controlled_npc_receipts_do_not_transfer(self):
         def read(name):
             return json.loads((Path(__file__).parent/"fixtures"/f"retail-{name}.json").read_bytes())

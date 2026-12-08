@@ -6,6 +6,7 @@ from copy import deepcopy
 from pathlib import Path
 
 import gear_hand_audit as h
+import gear_healing_audit as healing
 from gear_acceptance import creature_interactions, live_price_views, market_tooltips, mob_domain, mob_searches, raid_guard
 
 
@@ -33,6 +34,22 @@ def verify(d):
         return dict(group=name, passedOriginal=True, rejected=passed)
 
     rows = [
+        cases(
+            "healerTiming", healing.valid,
+            [*(read("healer-"+k) for k in healing.FIELDS),read("retail-healer-dbc")],
+            [
+                ("changed workload", [0, 0, "spec"], 0),
+                ("changed HPS", [1, 0, "measured", 0, "roleGain", "model", "trials", 1, "swap", "hps"], 0),
+                ("replaced old item", [1, 0, "measured", 0, "currentItemId"], 0),
+                ("edited haste", [2, 0, "stats", "spell_haste", "value"], 0),
+                ("changed ability", [3, "65", 0, "id"], 0),
+                ("changed boundary", [4, 0, "haste"], 0),
+                ("missing casts", [5, 0, "trial", "casts"], {}),
+                ("changed debt", [5, 7, "trial", "deficit"], 999),
+                ("edited reference", [6, 0, "expected", "mana"], 999),
+                ("missing spells", [7, "rows"], []),
+            ],
+        ),
         cases(
             "creatureControls",
             mob_domain,

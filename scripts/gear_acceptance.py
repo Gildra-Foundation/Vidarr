@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 import gear_hand_audit as hands
+import gear_healing_audit as healing_audit
 
 CLASSES=set("druid hunter mage paladin priest rogue shaman warlock warrior".split())
 RAIDS={"barrow-deeps","hyjal-summit","onyxias-lair"}
@@ -1912,6 +1913,8 @@ def evaluate(root):
             ("setControls",set_controls),("hunterControls",hunter_controls),("armorSwaps",armor_dev),("armorViews",lambda:armor_views(read("forever-armor-dev"),read("forever-armor-ui-dev"))),("pairEffects",pair_controls),("setTransitions",transitions),("setMarket",set_market),("paidAlternative",price_views),("creatureControls",creature_controls),("creatureSearches",creature_dev),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
+            ("healerTiming",lambda:healing_audit.valid(
+                *(read("healer-"+key) for key in healing_audit.FIELDS), read("retail-healer-dbc"))),
             ("healerRoutes",lambda:healer_routes(read("healer-swaps"),read("healer-routes"))),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
             ("vaultExportWeek",lambda:vault_export_week(read("retail-vault-week"),read("retail-import-check"))),
