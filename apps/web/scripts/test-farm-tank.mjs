@@ -41,3 +41,12 @@ try{
   assert.equal((await resolveAuctionVariants({...input,farmBuild:undefined})).engine,"SimulationCraft 1210-01 · 18428cd");
 }finally{globalThis.fetch=original;}
 console.log("PASS isolated farm variant batches, missing build header, wrong revision and ordinary market path");
+import {compareTankDamage} from "../lib/wow/gearFarm/tankComparison.ts";
+const compare=patch=>compareTankDamage({engine:row.engine,before:row.tank,after:{...row.tank,...patch}});
+assert.deepEqual(compare({dtps:21700}),{kind:"lower",delta:-300,margin:1.96*130});
+assert.equal(compare({dtps:22255}).kind,"higher");
+assert.equal(compare({dtps:22254}).kind,"uncertain");
+assert.equal(compare({dtps:18000,deaths:1}).kind,"deaths");
+for(const patch of [{dtpsStandardError:undefined},{dtpsStandardError:NaN},{samples:99},{profile:"melee"}])
+  assert.equal(compare(patch).kind,"unknown");
+console.log("PASS conservative damage comparison, deaths and old saved measurements");

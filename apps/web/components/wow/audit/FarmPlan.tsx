@@ -101,7 +101,9 @@ export function FarmRoute({result, ru, exclude, choice, profile}: {
       {modeled ? <small>{tank
         ? (ru?"Эффективное здоровье против магии. Учтены запас здоровья и универсальность, без защитных способностей.":"Magic effective health from health and versatility, excluding defensive cooldowns.")
         : [spell,ru?"Прямое лечение в секунду с учётом скорости, критов и универсальности. Без талантов, эффектов и избыточного лечения.":"Direct healing per second with haste, crit and versatility. Excludes talents, effects and overhealing."].join(" · ")}</small> :
-      <small>{ru?"По доступной добыче. Эффекты, бонусы сета, лечение и снижение урона не оценивались.":"Verified loot stats only. Effects, set bonuses, healing and mitigation were not modeled."}</small>}
+      <small>{tank&&top.some(({t})=>t.tank?.length)
+        ? (ru?"Сортировка по выносливости. Урон по танку показан отдельно.":"Ranked by stamina. Damage taken is shown separately.")
+        : (ru?"По доступной добыче. Эффекты, бонусы сета, лечение и снижение урона не оценивались.":"Verified loot stats only. Effects, set bonuses, healing and mitigation were not modeled.")}</small>}
       <FarmTodo result={result} ru={ru} checks={checks}/>
       {!top.length && <span>{ru?"Прироста по проверенным предметам нет":"No gain among verified items"}</span>}
       <ol>{top.map(({t,a})=><li key={t.slotType}>

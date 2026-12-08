@@ -261,7 +261,11 @@ test("filter bosses, switch sets locally, go deeper and skip one item",async({pa
 });
 
 test("Vault isolates one possible reward and tank view never reports DPS gain",async({page},info)=>{
-  const state=await mockFarm(page,{...result([{...good,verification:"variant_verified",roleGain:{gain:123,crit:-5,mastery:3,haste:4,versatility:0}}]),role:"tank"});
+  const tank=["melee","magic"].map(profile=>{
+    const before={profile,dtps:1100,dtpsStandardError:15,healing:420,absorption:78,deaths:0,samples:749};
+    return {engine:"SimulationCraft synthetic-ui",before,after:{...before,dtps:profile==="magic"?1090:950}};
+  });
+  const state=await mockFarm(page,{...result([{...good,verification:"variant_verified",tank,roleGain:{gain:123,crit:-5,mastery:3,haste:4,versatility:0}}]),role:"tank"});
   await page.goto("/?lang="+info.project.metadata.locale);
   await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
   await page.locator("[data-farm-options] summary").click();
@@ -270,6 +274,14 @@ test("Vault isolates one possible reward and tank view never reports DPS gain",a
   const view=page.locator("[data-farm-role=tank]");
   await expect(view).toContainText("+123");
   await expect(view).not.toContainText("DPS");
+  await expect(view).toContainText(/Сортировка по выносливости|Ranked by stamina/);
+  const summary=view.locator("summary").filter({hasText:"SimC"});
+  await summary.press("Enter");
+  const ru=info.project.metadata.locale==="ru";
+  await expect(view.getByText(ru?/Урона меньше/:/Less damage taken/)).toBeVisible();
+  await expect(view.getByText(ru?/В пределах погрешности/:/Within margin of error/)).toBeVisible();
+  await expect(view.getByText(/± 59 /)).toHaveCount(2);
+  if(process.env.FARM_TANK_SHOTS)await view.screenshot({path:process.env.FARM_TANK_SHOTS+"/"+info.project.name+".png"});
   expect(state.posts[0]).toMatchObject({vault:true,dungeonDifficulty:"mythic-plus",mythicKeyLevel:2});
   expect(state.posts[0]).not.toHaveProperty("sources");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
