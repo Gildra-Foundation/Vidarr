@@ -47,10 +47,16 @@ export function describeFarmSet(options: Option[], costCopper: number, baseline:
       ...(o.offer ? { auctionId: o.offer.auctionId, priceCopper: o.offer.costCopper, quantity:o.offer.quantity, variantKey:o.offer.variantKey } : {}) })) };
 }
 
+// Keep inventory in the displayed route so its items stay visible. Equipping
+// an owned item adds no dungeon visit or auction trip.
+function visits(plan: FarmLoadout) {
+  return plan.route.filter(id=>id!=="inventory").length + Number(plan.costCopper>0);
+}
+
 export function rankFarmSet(a: FarmLoadout, b: FarmLoadout, objective: GearFarmSettings["objective"]) {
   // No guessed probabilities or run lengths. One visit per distinct location,
   // and one trip to the market if any purchases are needed.
-  const stops = (set: FarmLoadout) => Math.max(1, set.route.length + Number(set.costCopper > 0));
+  const stops = (set: FarmLoadout) => Math.max(1, visits(set));
   if (objective !== "dps") {
     const efficiency = b.deltaDps / stops(b) - a.deltaDps / stops(a);
     if (efficiency) return efficiency;
@@ -59,14 +65,23 @@ export function rankFarmSet(a: FarmLoadout, b: FarmLoadout, objective: GearFarmS
 }
 
 export type FarmFinalist = { options: Option[]; plan: FarmLoadout; measurement: GearPlanSimulation };
-const stops = (row: FarmFinalist) => row.plan.route.length + Number(row.plan.costCopper > 0);
+// Compare just the two measured leaders. A pairwise "close enough" sort
+// comparator would be non-transitive and make the result depend on input order.
+function preferOwned(leader: FarmFinalist, owned?: FarmFinalist) {
+  if (!owned || leader===owned || leader.measurement.engine!==owned.measurement.engine ||
+      leader.measurement.iterations!==owned.measurement.iterations ||
+      leader.measurement.confidence!==95 || owned.measurement.confidence!==95) return leader;
+  return compareGearSimulationResults(owned.measurement,leader.measurement).uncertainty.significant ? leader : owned;
+}
 export function selectFarmPlans(input: FarmFinalist[], settings: GearFarmSettings) {
   const valid = input.filter(({plan}) => plan.deltaDps > 0 && confirmedGain(plan.deltaPercent,plan.marginPercent));
   const byDps = (a: FarmFinalist,b: FarmFinalist) => rankFarmSet(a.plan,b.plan,"dps");
-  const winner = valid.sort((a,b) => rankFarmSet(a.plan,b.plan,settings.objective))[0];
-  if (!winner) return {};
-  const cheap = [...valid].sort((a,b) => a.plan.costCopper-b.plan.costCopper || byDps(a,b))[0];
-  const fast = [...valid].sort((a,b) => stops(a)-stops(b) || byDps(a,b))[0];
+  const first = valid.sort((a,b) => rankFarmSet(a.plan,b.plan,settings.objective))[0];
+  if (!first) return {};
+  const owned = valid.filter(({plan})=>!plan.costCopper && plan.route.length===1 && plan.route[0]==="inventory").sort(byDps)[0];
+  const winner = settings.objective==="dps" ? first : preferOwned(first,owned);
+  const cheap = preferOwned([...valid].sort((a,b) => a.plan.costCopper-b.plan.costCopper || byDps(a,b))[0],owned);
+  const fast = [...valid].sort((a,b) => visits(a.plan)-visits(b.plan) || byDps(a,b))[0];
   const dps = [...valid].sort(byDps)[0];
   return { winner, alternatives: {cheap:cheap.plan,fast:fast.plan,dps:dps.plan}, finalists:[...new Set([winner,dps,fast,cheap])] };
 }
