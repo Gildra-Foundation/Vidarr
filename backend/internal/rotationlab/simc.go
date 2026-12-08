@@ -708,6 +708,9 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 		"calculate_scale_factors=0", fmt.Sprintf("report_details=%d", details), "fight_style=Patchwerk",
 		fmt.Sprintf("json=%s,version=2,full_states=%d", reportPath, details),
 	}
+	if input.withoutSeasonSet {
+		args = append(args, "set_bonus=midnight_season_2_2pc=0/midnight_season_2_4pc=0")
+	}
 	if input.TalentLoadout != "" {
 		args = append(args, "talents="+input.TalentLoadout)
 	}

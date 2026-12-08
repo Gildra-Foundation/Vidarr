@@ -86,6 +86,14 @@ func (h *WorkerHandler) simulate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	input.auctionWeights = r.Header.Get("X-Gildra-Auction-Weights") == "1"
+	if mode := r.Header.Get("X-Gildra-Set-Control"); mode != "" {
+		if mode != "midnight-season-2" || input.Armory == nil || !isAuctionMeasurement(input) || input.auctionWeights {
+			writeProblem(w, http.StatusBadRequest, "invalid_set_control", "invalid set control")
+			return
+		}
+		input.withoutSeasonSet = true
+		w.Header().Set("X-Gildra-Set-Control", mode)
+	}
 	result, err := h.engine.Simulate(r.Context(), input)
 	if err != nil {
 		writeWorkerSimulationError(w, err)

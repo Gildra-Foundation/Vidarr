@@ -37,6 +37,7 @@ const (
 )
 
 type SimulationInput struct {
+	withoutSeasonSet   bool            // Only the private native worker may request this counterfactual.
 	auctionWeights     bool            // Internal worker header only.
 	Spec               string          `json:"spec"`
 	Scenario           string          `json:"scenario"`
