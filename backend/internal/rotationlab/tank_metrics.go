@@ -8,12 +8,13 @@ import (
 )
 
 type TankMetrics struct {
-	Profile    string  `json:"profile"`
-	DTPS       float64 `json:"dtps"`
-	Healing    float64 `json:"healing"`
-	Absorption float64 `json:"absorption"`
-	Deaths     int     `json:"deaths"`
-	Samples    int     `json:"samples"`
+	DTPSStandardError *float64 `json:"dtpsStandardError,omitempty"`
+	Profile           string   `json:"profile"`
+	DTPS              float64  `json:"dtps"`
+	Healing           float64  `json:"healing"`
+	Absorption        float64  `json:"absorption"`
+	Deaths            int      `json:"deaths"`
+	Samples           int      `json:"samples"`
 }
 
 func readTankMetrics(payload []byte, profile string, input *SimulationInput) (*TankMetrics, error) {
@@ -22,6 +23,7 @@ func readTankMetrics(payload []byte, profile string, input *SimulationInput) (*T
 		Count int     `json:"count"`
 	}
 	type stats struct {
+		Rates                  []*float64 `json:"gildra_tank_rates_v1"`
 		DTPS, HPS, APS, Deaths metric
 		Duration               metric `json:"fight_length"`
 	}
@@ -77,5 +79,40 @@ func readTankMetrics(payload []byte, profile string, input *SimulationInput) (*T
 	if prefix == "" || !strings.HasPrefix(hit.Name, prefix) || hit.Total.Mean <= 0 || math.Abs(actual-data.DTPS.Mean) > 0.001 {
 		return nil, errors.New("unverified incoming damage")
 	}
-	return &TankMetrics{profile, data.DTPS.Mean / data.Duration.Mean, data.HPS.Mean, data.APS.Mean, data.Deaths.Count, data.DTPS.Count}, nil
+	result := &TankMetrics{Profile: profile, DTPS: data.DTPS.Mean / data.Duration.Mean, Healing: data.HPS.Mean, Absorption: data.APS.Mean, Deaths: data.Deaths.Count, Samples: data.DTPS.Count}
+	if data.Rates != nil {
+		mean, se, err := tankRateStats(data.Rates, result.Samples)
+		if err != nil {
+			return nil, err
+		}
+		// A death can end a fight early. In that case the mean of per-fight
+		// rates differs from the ratio of total damage and total time.
+		if result.Deaths == 0 && math.Abs(mean-result.DTPS) > .001 {
+			return nil, errors.New("inconsistent tank rates")
+		}
+		result.DTPS, result.DTPSStandardError = mean, &se
+	}
+	return result, nil
+}
+
+// Calculate a sample standard error from the exact per-fight DTPS. The
+// native report omits the warm-up iteration and may contain genuine zeros.
+func tankRateStats(rates []*float64, count int) (float64, float64, error) {
+	if count < 2 || len(rates) != count {
+		return 0, 0, errors.New("incomplete tank samples")
+	}
+	var mean, m2 float64
+	for i, x := range rates {
+		if x == nil || *x < 0 || math.IsNaN(*x) || math.IsInf(*x, 0) {
+			return 0, 0, errors.New("invalid tank sample")
+		}
+		d := *x - mean
+		mean += d / float64(i+1)
+		m2 += d * (*x - mean)
+	}
+	se := math.Sqrt(m2 / float64(count-1) / float64(count))
+	if math.IsNaN(se) || math.IsInf(se, 0) {
+		return 0, 0, errors.New("invalid tank dispersion")
+	}
+	return mean, se, nil
 }

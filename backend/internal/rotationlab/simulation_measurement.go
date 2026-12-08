@@ -2,6 +2,7 @@ package rotationlab
 
 import (
 	"context"
+	"errors"
 
 	"github.com/google/uuid"
 )
@@ -32,6 +33,9 @@ func (e *SimCEngine) simulateMeasurement(ctx context.Context, input SimulationIn
 		m = measurements[0]
 		if input.tankProfile != "" {
 			tank, err = readTankMetrics(payload, input.tankProfile, &input)
+			if err == nil && m.Engine == roleEngineLabel && (tank.DTPSStandardError == nil || tank.Samples != m.Iterations-1) {
+				return SimulationResult{}, errors.New("unverified native tank samples")
+			}
 			if err != nil {
 				return SimulationResult{}, err
 			}
