@@ -269,3 +269,19 @@ python3 scripts/forever-auction/verify_renamed_search.py --out "$GEAR_REPORT_DIR
 ```sh
 node --experimental-transform-types --no-warnings --import ./tests/auction/resolve.mjs scripts/verify-gear-art-dev.mjs "$GEAR_REPORT_DIR"
 ```
+
+### Частоты из карточек предметов Forever
+
+Основная таблица содержит 961 частоту. Для 104 оставшихся пар сверить карточки с таблицей добычи по ID предмета, уровню, названию, NPC, зоне и фракции. Отдельно воспроизвести 315/766 и 371/766 у Бейлога и 2/1977 у Барона Ривендера. Не складывать разные выборки. Время в минутах равно длительности попытки, умноженной на число убийств и делённой на число выпадений. Для исходных счётчиков показан 95%-й интервал Уилсона для доли убийств с выпадением. Интервал не учитывает смещение при сборе данных и распределение добычи внутри группы.
+
+```sh
+python3 scripts/forever-auction/review_missing_rates.py --database "$FOREVER_DATABASE" --pages "$ITEM_PAGES" \
+  --report "$GEAR_REPORT_DIR/forever-rate-review.json" --counts "$GEAR_REPORT_DIR/item-counts.json"
+cmp "$GEAR_REPORT_DIR/item-counts.json" apps/web/data/wow/forever/item-counts.json
+python3 scripts/forever-auction/verify_item_counts.py --database "$FOREVER_DATABASE" \
+  --bundle "$FOREVER_REFERENCE_BUNDLE" --out "$GEAR_REPORT_DIR"
+node apps/web/scripts/verify-gear-counts-dev.mjs "$GEAR_REPORT_DIR"
+python3 -c 'import json,sys,pathlib as p; (p.Path(sys.argv[1])/"forever-counts-before.json").write_text(json.dumps(json.load(open("scripts/fixtures/forever-counts.json"))["before"],indent=2)+"\n")' "$GEAR_REPORT_DIR"
+```
+
+Контроль до обновления снят на DEV с веб-приложением 99fe2b5fb. Для обоих запусков использован разбойник с пустой левой рукой, полный поиск в Ульдамане и одинаковая экипировка. У орка перед обновлением проверить отсутствие частоты при выборе 9401. После обновления сверить те же предметы, цену, средний DPS и погрешность с исходным результатом и отдельным запуском WoWSims. Для человека предмет Бейлога недоступен. На обеих ширинах и языках проверить отсутствие частоты у человека и 51,6 минуты при 25 минутах на попытку у орка. Интервал в интерфейсе должен составлять 44,911–51,971%. При очистке поля, нуле, дробной длительности или превышении 1 440 минут прогноз скрыт.
