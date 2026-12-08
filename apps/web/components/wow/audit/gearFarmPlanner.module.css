@@ -45,6 +45,12 @@
 .enhance input { width:var(--atlas-space-4); height:var(--atlas-space-4); accent-color:var(--atlas-accent); }
 .route { display:grid; gap:var(--atlas-space-2); border-block:1px solid var(--atlas-line-soft); padding-block:var(--atlas-space-3); min-width:0; overflow-wrap:anywhere; }
 .route strong { color:var(--atlas-positive); }
+.route [data-healing-warning] {
+  display:block;
+  margin-block:var(--atlas-space-1);
+  color:var(--atlas-caution);
+}
+.route [data-healing-limited] { color:var(--atlas-text-muted); }
 .route ol { padding:0; list-style:none; margin:0; }
 .route li { display:flex; align-items:center; flex-wrap:wrap; gap:var(--atlas-space-3); padding-block:var(--atlas-space-2); }
 .route li + li { border-top:1px solid var(--atlas-line-soft); }

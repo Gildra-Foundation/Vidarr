@@ -581,3 +581,37 @@ head=,id=15
   for(const key of ["importId","veteran","champion","hero","myth","charges"])expect(state.posts[0]).not.toHaveProperty(key);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+import healerControl from "./healer-control.json";
+test("healer routes omit weaker swaps and prefer the safe item in the same slot",async({page},info)=>{
+  const candidates=healerControl.map(row=>({...good,...row,verification:"variant_verified",deltaDps:undefined,deltaPercent:undefined,
+    name:"Control "+row.itemId, encounterName:"Control "+row.itemId}));
+  const safe=candidates.filter(t=>t.itemId===251125);
+  const risks=candidates.filter(t=>t.itemId!==251125);
+  const response={...result([]),role:"healer",activities:[{...location,name:"Risk only",targets:risks},
+    {...location,id:"second",name:"Safe",targets:safe}]};
+  await mockFarm(page,response);
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  await page.getByRole("button",{name:start}).click();
+  const view=page.locator("[data-farm-role=healer]");
+  await expect(view).toBeVisible();
+  await expect(view).not.toContainText("DPS");
+  const priority=view.locator("[data-farm-priority]");
+  await expect(priority).toContainText("Safe");
+  await expect(priority).not.toContainText("Risk only");
+  await expect(view.locator("ol > li").filter({hasText:"Control 251125"})).toHaveCount(1);
+  await expect(view.locator("ol > li").filter({hasText:"Control 251145"})).toHaveCount(0);
+  const warning=view.locator("[data-healing-warning]");
+  await expect(warning).toHaveCount(2);
+  await expect(warning.first()).toHaveCSS("display","block");
+  const gain=view.locator("strong").filter({hasText:"HPS"}).first();
+  expect(await warning.first().evaluate(e=>getComputedStyle(e).color)).not.toBe(await gain.evaluate(e=>getComputedStyle(e).color));
+  await expect(view.locator("[data-healing-limited]")).toHaveCount(2);
+  await expect(warning.filter({hasText:/Слабее лечение в обоих|Less healing in both/})).toBeVisible();
+  await expect(warning.filter({hasText:/Слабее лечение одной цели|Less single-target healing/})).toBeVisible();
+  await view.locator("summary").filter({hasText:/Лечение одной цели|Single-target and party/}).first().press("Enter");
+  await expect(view.getByText(/Лечение и поглощение|Healing and absorbs/).filter({visible:true})).toHaveCount(2);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+  if(process.env.FARM_HEALER_SHOTS)await view.screenshot({path:process.env.FARM_HEALER_SHOTS+"/"+info.project.name+".png"});
+});

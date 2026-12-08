@@ -1,6 +1,6 @@
 "use client";
 
-import {rankRoleTargets} from "@/lib/wow/gearFarm/role";
+import {rankRoleTargets,supportsHealerRoute} from "@/lib/wow/gearFarm/role";
 import {HealingReadings} from "./HealingReadings";
 import {TankReadings} from "./TankReadings";
 import {FarmTodo,ItemActions,useFarmChecks} from "./FarmActions";
@@ -110,7 +110,7 @@ export function FarmRoute({result, ru, exclude, choice, profile}: {
         <span>{upgradeSlotName(t.slotType,ru)} · {a.name} · {t.encounterName}{t.tokenName && " · "+t.tokenName}{expense(t,ru) && " · "+expense(t,ru)}</span>
         <div className={styles.steps}><div className={styles.step}>
           {t.currentItem && <><GearPlannerItem item={t.currentItem} locale={lang} compact/> → </>}
-          <GearPlannerItem item={t} locale={lang} compact/><strong>{t.roleGain!.model ? <>≈ {Math.round(t.roleGain!.model.before)} → {Math.round(t.roleGain!.model.after)} {tank?"EHP":"HPS"} · {signed.format(t.roleGain!.model.percent)}%</> : <>+{t.roleGain!.gain} · {metric}</>}</strong><ItemActions result={result} target={t} source={a.id} checks={checks} ru={ru}/>{remove(t.itemId,t.name)}
+          <GearPlannerItem item={t} locale={lang} compact/><strong data-healing-limited={!tank&&!supportsHealerRoute(t)||undefined}>{t.roleGain!.model ? <>≈ {Math.round(t.roleGain!.model.before)} → {Math.round(t.roleGain!.model.after)} {tank?"EHP":"HPS"} · {signed.format(t.roleGain!.model.percent)}%</> : <>+{t.roleGain!.gain} · {metric}</>}</strong><ItemActions result={result} target={t} source={a.id} checks={checks} ru={ru}/>{remove(t.itemId,t.name)}
         </div><small>{metric+" "+signed.format(t.roleGain!.gain)+" · "}{(ru?["Скорость","Искусность","Универсальность","Крит"]:["Haste","Mastery","Versatility","Crit"])
           .map((label,i)=>label+" "+signed.format([t.roleGain!.haste,t.roleGain!.mastery,t.roleGain!.versatility,t.roleGain!.crit][i])).join(" · ")}</small>{tank?<TankReadings trials={t.tank} ru={ru}/>:<HealingReadings trials={t.roleGain?.model?.trials} ru={ru}/>}</div>
       </li>)}</ol>
