@@ -8,7 +8,7 @@ export function FarmImport({character,settings,change,ru,disabled}:{character:st
     setBusy(true);
     try {
       const res=await fetch("/api/wow/gear-inventory?character="+encodeURIComponent(character),{
-        method:"POST",body:clear?"clear":text,headers:{"Content-Type":"text/plain"},signal:AbortSignal.timeout(15000)});
+        method:"POST",body:clear?"clear":text,headers:{"Content-Type":"text/plain","X-Export-Timezone":Intl.DateTimeFormat().resolvedOptions().timeZone},signal:AbortSignal.timeout(15000)});
       if(!res.ok)throw new Error();
       const data=await res.json();
       setText("");

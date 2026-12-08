@@ -84,3 +84,34 @@ for(const bad of ["crafted_stats=1","crafted_stats=40/40","crafted_stats=36/49/4
 }
 assert.equal(parseSimcExport(raw.replace("id=99,bonus_id=70","id=99,crafting_quality=4"),"retail").vault.length,0);
 assert.equal(parseSimcExport(raw.replace("id=99,","id=99oops,"),"retail").vault.length,0);
+
+import {exportMinute,requireVaultWeek} from "../lib/wow/gearFarm/vaultExport.ts";
+const stamp=(wall,zone="Europe/Warsaw",header="Alpha - Fire")=>
+  exportMinute("# "+header+" - "+wall+" - EU/Test Realm\r\n"+raw,data,zone);
+const reset=Date.parse("2026-12-09T04:00:00Z");
+const period={startAt:reset,resetAt:new Date(reset+604800000).toISOString()};
+const importTime=reset+90000;
+for(const [wall,zone] of [["2026-12-09 05:00","Europe/Warsaw"],["2026-12-08 20:00","America/Los_Angeles"],
+  ["2026-12-09 09:45","Asia/Kathmandu"],["2026-12-09 17:00","Pacific/Auckland"],["2026-12-09 04:00","UTC"]]){
+  const exportedAt=stamp(wall,zone);
+  assert.equal(exportedAt,reset);
+  assert.doesNotThrow(()=>requireVaultWeek({exportedAt,importedAt:importTime},period,importTime));
+}
+assert.equal(stamp("2026-12-09 05:00","Europe/Warsaw","Alpha"),reset);
+assert.equal(stamp("2026-12-09 04:59"),reset-60000);
+for(const [wall,zone] of [["2026-02-31 12:00","Europe/Warsaw"],["2026-12-08 25:00","Europe/Warsaw"],
+  ["2026-03-29 02:30","Europe/Warsaw"],["2026-10-25 02:30","Europe/Warsaw"],["2026-12-09 04:00","Invalid/Zone"]])
+  assert.equal(stamp(wall,zone),undefined);
+assert.equal(stamp("2026-12-09 05:00","Europe/Warsaw","Beta - Fire"),undefined);
+assert.equal(exportMinute(raw,data,"UTC"),undefined);
+assert.equal(exportMinute("# Alpha - 2026-12-09 05:00 - US/Test Realm",data,"UTC"),undefined);
+for(const exportedAt of [undefined,reset-60000,importTime+60000,Infinity,NaN]){
+  assert.throws(()=>requireVaultWeek({exportedAt,importedAt:importTime},period,importTime),/vault_week_unverified/);
+}
+const current={exportedAt:reset,importedAt:importTime};
+for(const invalid of [undefined,{}, {startAt:reset}, {...period,resetAt:"invalid"}])
+  assert.throws(()=>requireVaultWeek(current,invalid,importTime),/vault_week_unverified/);
+for(const now of [importTime-1,reset+604800000])
+  assert.throws(()=>requireVaultWeek(current,period,now),/vault_week_unverified/);
+assert.throws(()=>requireVaultWeek({exportedAt:reset},period,importTime),/vault_week_unverified/);
+console.log("PASS Vault export time across five zones, weekly reset, DST gaps and repeated minutes, stale and future imports");

@@ -24,6 +24,6 @@ export async function POST(request:Request) {
     }
     const text=Buffer.concat(parts).toString("utf8"), store=inventoryStore(owner,slug);
     if(text==="clear"){store.clear();return reply({});}
-    return reply(store.save(text));
+    return reply(store.save(text,request.headers.get("X-Export-Timezone")??undefined));
   } catch {return reply({},400);}
 }

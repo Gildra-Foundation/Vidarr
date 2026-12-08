@@ -19,7 +19,7 @@ export function inventoryModifiers(row:ExportItem) {
   if(row.redirectedBaseStats)values.push({type:64,value:row.redirectedBaseStats});
   return values;
 }
-export type InventoryExport={importedAt?:number;edition:Edition;name:string;server:string;region:string;level:number;build:string;
+export type InventoryExport={exportedAt?:number;importedAt?:number;edition:Edition;name:string;server:string;region:string;level:number;build:string;
   equipped:Partial<Record<GearSlot,number>>;bags:ExportItem[];vault:ExportItem[];skipped:number;
   marks:Record<number,{character:number;account:number}>;currencies:Record<number,number>};
 export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
