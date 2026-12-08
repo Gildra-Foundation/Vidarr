@@ -51,6 +51,8 @@ const blocker = enqueueGearFarmJob('queue-blocker', async signal => {
   signal.throwIfAborted();
   return {};
 });
+const secondBlocker=enqueueGearFarmJob('queue-second-blocker',async signal=>new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true})));
+assert.equal(getGearFarmJob('queue-second-blocker',secondBlocker.id).status,'running');
 let cancelledTasksRun = 0;
 for (let index = 0; index < 16; index++) {
   const owner = `cancelled-queue-owner-${index}`;
@@ -62,6 +64,7 @@ const afterCancellations = enqueueGearFarmJob('queue-next-owner', async () => ({
 assert.equal(afterCancellations.status, 'queued', 'Cancelled queued jobs must immediately release capacity');
 cancelGearFarmJob('queue-next-owner', afterCancellations.id);
 cancelGearFarmJob('queue-blocker', blocker.id);
+cancelGearFarmJob('queue-second-blocker',secondBlocker.id);
 releaseBlocker();
 await new Promise(resolve => setTimeout(resolve, 20));
 assert.equal(cancelledTasksRun, 0, 'Cancelled jobs must never start a simulation');
