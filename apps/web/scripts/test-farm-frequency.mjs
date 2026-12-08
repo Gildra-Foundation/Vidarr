@@ -45,3 +45,12 @@ for(const suffix of [[0],[2],[1,1],["1"]]){
   assert.equal(frequency(subset,rare.sources[0],rare.item),undefined);
 }
 console.log("PASS rare boss sample, per-kill duration and invalid flags");
+import {foreverRaids,raidEncounters} from "../components/wow/forever/instanceData.ts";
+const raids=read("../../../scripts/forever-auction/raid-evidence.json");
+assert.deepEqual(Object.keys(raids).sort(),foreverRaids.map(r=>r.id).sort());
+for(const {id,bosses} of foreverRaids){
+  assert.equal(new Set(raidEncounters[id]).size,bosses);
+  assert.deepEqual(raids[id].encounters,raidEncounters[id]);
+}
+assert(raidEncounters["hyjal-summit"].includes("Nythus the Dreambound"));
+console.log("PASS all 22 Forever raid encounters match the loot auditor");
