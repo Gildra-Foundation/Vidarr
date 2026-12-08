@@ -6,16 +6,19 @@ import {gunzipSync} from "node:zlib";
 import {chromium} from "playwright";
 
 const output=process.argv[2];
+const armor=process.argv[3]==="--armor";
+const slot=armor?14:10,zone=armor?"excavation-site":"uldaman";
+const prefix=armor?"inventory-armor":"forever-bag";
 assert(output,"Specify an existing report directory");
 const host="https://dev.wowarcana.com",endpoint=host+"/api/wow/forever/auction";
 const file=new URL("../../../scripts/forever-auction/reference/controls.json.gz",import.meta.url);
-const profile=JSON.parse(gunzipSync(readFileSync(file)))["mage-fire"];
+const profile=JSON.parse(gunzipSync(readFileSync(file)))[armor?"druid-balance":"mage-fire"];
 const player=profile.raid.parties[0].players[0];
-Object.assign(player,{profession1:"Engineering",profession2:"Tailoring"});
-player.equipment.items[10]={};
+if(!armor)Object.assign(player,{profession1:"Engineering",profession2:"Tailoring"});
+player.equipment.items[slot]=armor?{id:14151}:{};
 player.name="Control";
-const bags=JSON.parse(readFileSync(join(output,"forever-bag-format.json"),"utf8")).export;
-const upload={name:"mage.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(profile))};
+const bags=armor?{items:[{id:274432}]}:JSON.parse(readFileSync(join(output,"forever-bag-format.json"),"utf8")).export;
+const upload={name:"control.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(profile))};
 const browser=await chromium.launch();
 const rows=[];
 try {
@@ -32,8 +35,8 @@ try {
       await page.locator("#fa-profile").selectOption("");
       await page.locator("#fa-file").setInputFiles(upload);
       await page.locator("#fa-source").selectOption("loot");
-      await page.locator("#fa-location-uldaman").click();
-      await page.locator("#fa-slot-10").click();
+      await page.locator("#fa-location-"+zone).click();
+      await page.locator("#fa-slot-"+slot).click();
       await page.locator("#fa-mode").selectOption("full");
       const area=page.locator("#fa-inventory"),confirm=page.locator("#fa-confirm-bags");
       const submit=page.locator("#auction-search button[type=submit]");
@@ -55,7 +58,7 @@ try {
       assert(await submit.isDisabled());
       await confirm.click();
       const rejected={};
-      const custom={source:"loot",mode:"full",slots:[10],locations:["uldaman"],profile};
+      const custom={source:"loot",mode:"full",slots:[slot],locations:[zone],profile};
       const input={format:"wowsims-bags",edition:"forever",name:player.name,confirmed:true,export:bags};
       for(const [key,value] of Object.entries({name:"Other",confirmed:false,edition:"retail",export:{items:[{id:11118,bonusIds:[13093]}]}})) {
         const response=await context.request.post(endpoint,{headers:{Origin:host},data:{...custom,inventory:{...input,[key]:value}}});
@@ -68,7 +71,7 @@ try {
       const res=await post,request=res.request().postDataJSON();
       assert.equal(res.status(),202);
       assert.deepEqual(request.inventory,input);
-      assert.deepEqual(request.slots,[10]);
+      assert.deepEqual(request.slots,[slot]);
       const {id}=await res.json();
       const other=await browser.newContext();
       await other.request.get(endpoint);
@@ -86,21 +89,22 @@ try {
       assert.equal(job.randomProperties,false);
       assert.equal(job.mode,"full");
       assert.equal(job.domainExhausted,true);
-      assert.equal(Number(job.domainSize),4);
-      assert.equal(job.visited,4);
-      assert.equal(job.scored,3);
-      assert(job.manualBags===true&&job.inventoryCount===4&&job.inventorySkipped===0);
+      assert.equal(Number(job.domainSize),armor?2:4);
+      assert.equal(job.visited,armor?2:4);
+      assert.equal(job.scored,armor?2:3);
+      assert(job.manualBags===true&&job.inventoryCount===(armor?1:4)&&job.inventorySkipped===0);
       const w=job.bestDps;
       assert.equal(w.changes.length,1);
       assert(w.gain>1.96*w.gainStandardError&&w.copper===0&&w.purchases.length===0);
       const c=w.changes[0];
-      assert.deepEqual(c.item,{id:11118,randomSuffix:13093});
-      assert.equal(c.slot,"Finger1");
+      assert.deepEqual(c.item,armor?{id:274432}:{id:11118,randomSuffix:13093});
+      assert.equal(c.slot,armor?"MainHand":"Finger1");
       assert.equal(c.acquisition,"owned");
       assert(!c.sources);
       const fields=["revision","mode","domainSize","visited","source","engineRevision","slots","locations","randomProperties","baselineDps","bestDps","domainExhausted","scored","manualBags","inventoryCount","inventorySkipped","simulationFights"];
+      if(armor)fields.push("native");
       const proof={...Object.fromEntries(fields.map(k=>[k,job[k]])),foreign,rejected,resetOnEdit:true,resetOnUpload:true};
-      writeFileSync(join(output,"forever-bag-dev.json"),JSON.stringify(proof,null,2)+"\n");
+      writeFileSync(join(output,prefix+"-dev.json"),JSON.stringify(proof,null,2)+"\n");
     }
     const change=job.bestDps.changes[0],roll=change.item.randomSuffix;
     const result=page.locator("#auction-results");
@@ -112,17 +116,31 @@ try {
     await icon.locator("img").evaluate(async img=>{await img.decode();if(!img.naturalWidth)throw Error("Icon not loaded");});
     await icon.hover();
     await page.getByText(change.name,{exact:true}).filter({visible:true}).first().waitFor({timeout:6000});
-    await result.screenshot({path:join(output,"forever-bag-tip-"+lang+"-"+width+".png")});
+    await result.screenshot({path:join(output,prefix+"-tip-"+lang+"-"+width+".png")});
     await page.mouse.move(1,1);
     await page.keyboard.press("Escape");
     await page.getByText(change.name,{exact:true}).filter({visible:true}).first().waitFor({state:"hidden",timeout:6000});
+    if(armor){
+      const check=job.native;
+      assert.equal(check.preset,"druid-balance");
+      assert.equal(check.iterations,750);
+      const view=result.locator('[data-native-check="dps"]');
+      assert.equal(await view.getAttribute("open"),null);
+      await view.locator("summary").press("Enter");
+      const content=await view.innerText();
+      const fmt=n=>n.toLocaleString(lang,{maximumFractionDigits:2});
+      const line=fmt(check.baseline)+" → "+fmt(check.dps)+" DPS · Δ "+fmt(check.gain)+" ± "+fmt(check.standardError);
+      assert(content.includes(line)&&content.includes("750"));
+      assert(content.includes(lang==="ru"?"своя экипировка и ротация":"its own gear and rotation"));
+      assert.equal(await view.evaluate(el=>el.scrollWidth-el.clientWidth),0);
+    }
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
     assert.equal(overflow,0);
     assert.deepEqual(errors,[]);
-    await result.screenshot({path:join(output,"forever-bag-"+lang+"-"+width+".png")});
-    rows.push({lang,width,roll,overflow,errors,icon:true,tooltip:true,manual:true,noBank:true,noFarming:true});
+    await result.screenshot({path:join(output,prefix+"-"+lang+"-"+width+".png")});
+    rows.push({lang,width,...(armor?{item:change.item.id,keyboard:true,native:job.native.gain}:{roll}),overflow,errors,icon:true,tooltip:true,manual:true,noBank:true,noFarming:true});
     console.log(lang,width,roll,change.name);
     await page.close();
   }
-  writeFileSync(join(output,"forever-bag-ui.json"),JSON.stringify(rows,null,2)+"\n");
+  writeFileSync(join(output,prefix+"-ui.json"),JSON.stringify(rows,null,2)+"\n");
 } finally {await browser.close();}
