@@ -269,11 +269,20 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     job?.stage==="simulate"&&total&&Number.isSafeInteger(total)?{completed:job.visited??0,total}:null;
   const unresolved=Object.entries(job?.marketCounts??{}).filter(([k])=>k.startsWith("unresolved")).reduce((n,[,v])=>n+v,0);
   const pending=active(job);
+  const [expiredJob,setExpiredJob]=useState("");
+  const expires=job?.marketUpdated?job.expiresAt:undefined;
+  const displayed=job?.id;
+  useEffect(()=>{
+    if(!expires||!displayed)return;
+    const timer=setTimeout(()=>setExpiredJob(displayed),Math.max(0,expires*1000-Date.now()));
+    return ()=>clearTimeout(timer);
+  },[displayed,expires]);
+  const historical=!!expires&&expiredJob===displayed;
   const quick=job?.state==="done" && job.domainExhausted ? job.quickComparison : undefined;
   const gap=quick && job?.bestDps ? job.bestDps.dps-quick.bestDps.dps : 0;
   const number=(n:number,digits=2)=>n.toLocaleString(lang,{maximumFractionDigits:digits});
   function accepted(row?:Winner|null) {
-    if (!row?.changes.length) return row;
+    if (!row?.changes.length) return null;
     try {
       return checkForeverResult(row,job?.slots??[],job?.budgetCopper??0) ? row : null;
     } catch { return null; }
@@ -401,11 +410,12 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {((job.inventoryCount??0)+(job.inventorySkipped??0)>0)&&<p>{t("Owned copies","Свои вещи")} · {job.inventoryCount} / {t("Skipped","Пропущено")} · {job.inventorySkipped}</p>}
       {job.marketUpdated && <p>{t("Prices","Цены")} · EU {job.house} · {new Date(job.marketUpdated).toLocaleString(lang)}
         {job.commodityUpdated && job.commodityUpdated!==job.marketUpdated && <> · {t("Enhancements","Улучшения")} {new Date(job.commodityUpdated).toLocaleString(lang)}</>}
-        {job.expiresAt && (pending||job.canResume) && <> · {t("Valid until","Действуют до")} {new Date(job.expiresAt*1000).toLocaleTimeString(lang)}</>}</p>}
+        {historical && <strong> · {t("Historical prices. Search again to check availability.","Цены устарели. Запустите подбор заново для проверки лотов.")}</strong>}
+        {job.expiresAt && !historical && <> · {t("Valid until","Действуют до")} {new Date(job.expiresAt*1000).toLocaleTimeString(lang)}</>}</p>}
       {job.scored!==undefined && <p>{t("Verified loadouts","Проверено сборок")} · {job.scored.toLocaleString(lang)}
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
-      <div className={styles.results}><Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestDps)} finished={!pending}/>{job.source!=="loot" && <Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestValue)} finished={!pending} value/>}</div>
+      {(pending||job.state==="done")&&<div className={styles.results}><Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestDps)} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestValue)} finished={job.state==="done"} value/>}</div>}
       <RouteJournal key={job.id} ru={ru} places={[...destinations.values()]}/>
       {checks.failed && <p role="status">{t("Review the latest checks and retry.","Проверьте отметки и повторите изменение.")}</p>}
       {job.native && accepted(job.bestDps) && <details className={styles.weights}>
