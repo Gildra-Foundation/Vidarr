@@ -1,6 +1,7 @@
+import {modelChange,type RoleProfile} from "./roleModel";
 import type { FarmTarget } from "./types";
 
-export function roleComparison(target: FarmTarget, role: string) {
+export function roleComparison(target: FarmTarget, role: string, profile?:RoleProfile) {
   if (role !== "tank" && role !== "healer") return;
   if (target.verification !== "variant_verified" || !target.stats ||
       target.currentItemId && !target.currentItem?.stats) return;
@@ -11,7 +12,10 @@ export function roleComparison(target: FarmTarget, role: string) {
     return value(target.stats!) - value(target.currentItem?.stats ?? {});
   };
   const gain = delta(metric);
-  if (!Number.isFinite(gain) || gain <= 0) return;
-  return { metric, gain, haste: delta("haste_rating"), mastery: delta("mastery_rating"),
+  if (!Number.isFinite(gain)) return;
+  const change={ metric, gain, haste: delta("haste_rating"), mastery: delta("mastery_rating"),
     versatility: delta("versatility_rating"), crit: delta("crit_rating") } as const;
+  const model=profile && modelChange(profile,role,change);
+  if (model ? model.percent<=0.001 : gain<=0)return;
+  return {...change,model};
 }

@@ -1,3 +1,4 @@
+import {readRoleProfile} from "./roleModel";
 import { roleComparison } from "./role";
 import { expandRaidTokens } from "./tokens";
 import { readRaidWeek } from "./weekly";
@@ -164,7 +165,10 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   // tanks and healers stay explicitly unmeasured instead of claiming readiness.
   const supportsDamage = ["melee", "ranged"].includes(theme.role);
   const role = theme.role === "tank" || theme.role === "healer" ? theme.role : undefined;
-  if (role) for (const option of rewards.options) option.target.roleGain = roleComparison(option.target, role);
+  if (role) {
+    const profile=await readRoleProfile(character,armory.activeSpecializationId,token,signal);
+    for(const option of rewards.options) option.target.roleGain=roleComparison(option.target,role,profile);
+  }
   const encounter = parseAuctionGearEncounter(settings);
   const profileFingerprint = createHash("sha256").update(JSON.stringify(armory)).digest("hex");
   const precision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";

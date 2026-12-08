@@ -33,3 +33,13 @@ assert.equal(catalystOutputs(live,5).get("CHEST"),20);
 assert.equal(catalystOutputs(live,1).size,0);
 live.items.set(21,{...item,id:21});
 assert.equal(catalystOutputs(live,5).size,0);
+import {modelChange,ratingPercent} from "../lib/wow/gearFarm/roleModel.ts";
+const stats={health:200000,stamina:{effective:10000},spell_power:1000,versatility:0,versatility_damage_taken_bonus:0,versatility_healing_done_bonus:0,
+ spell_crit:{value:0,rating_normalized:0},spell_haste:{value:0,rating_normalized:0}};
+const delta={gain:100,haste:44,crit:46,versatility:54};
+assert.equal(ratingPercent(40),39);
+assert.equal(modelChange({stats,spec:1468},"healer",delta).before,3900);
+assert(Math.abs(modelChange({stats,spec:1468},"healer",delta).after-4290*1.01**3)<1e-6);
+assert(Math.abs(modelChange({stats,spec:66},"tank",delta).after-202000/0.995)<1e-6);
+assert.equal(modelChange({stats,spec:0},"healer",delta),undefined);
+console.log("PASS direct spell throughput, magic EHP, rating penalties and missing spec");

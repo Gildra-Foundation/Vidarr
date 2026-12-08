@@ -1,0 +1,57 @@
+import type {BattleNetCharacter} from "../battleNetCharacters";
+
+type Rating={rating_normalized:number;value:number};
+type Stats={character:{id:number};health:number;stamina:{effective:number};spell_power:number;
+  versatility:number;versatility_damage_taken_bonus:number;versatility_healing_done_bonus:number;
+  spell_haste:Rating;spell_crit:Rating};
+export type RoleProfile={spec:number; stats:Stats};
+export async function readRoleProfile(c:BattleNetCharacter,spec:number,token:string,signal:AbortSignal) {
+  if(c.level!==90)return;
+  try {
+    const url=`https://${c.region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(c.realm.slug)}/${encodeURIComponent(c.name.toLowerCase())}/statistics?namespace=profile-${c.region}&locale=en_GB`;
+    const res=await fetch(url,{headers:{Authorization:"Bearer "+token},cache:"no-store",redirect:"error",signal:AbortSignal.any([signal,AbortSignal.timeout(6000)])});
+    if(!res.ok)return;
+    const stats=await res.json() as Stats;
+    if(stats.character?.id===c.id)return {spec,stats};
+  } catch {signal.throwIfAborted();}
+}
+
+// Direct PvE component only. SimC 1210-01 18428cd spell_query, effect 1.
+// Living Flame has a separate cast spell (361469) and heal (361509).
+const spells:Record<number,[number,number,number]>={
+  1468:[361509,7.8,2],65:[19750,3.156,1.5],270:[116670,2.58,1.5],
+  105:[8936,5.36,1.5],264:[8004,11,1.5],256:[2061,6.82,1.5],257:[2061,6.82,1.5],
+};
+export function ratingPercent(raw:number) {
+  if(!Number.isFinite(raw) || raw<0)return NaN;
+  let value=0,from=0;
+  for(const [to,scale] of [[30,1],[40,0.9],[50,0.8],[60,0.7],[80,0.6],[200,0.5]]) {
+    value+=(Math.min(raw,to)-from)*scale;
+    if(raw<=to) break;
+    from=to;
+  }
+  return value;
+}
+
+export function modelChange(profile:RoleProfile,role:string,delta:{gain:number;haste:number;crit:number;versatility:number}) {
+  const {stats:s,spec}=profile;
+  const spell=spells[spec];
+  const rate=(stat:Rating,change:number,divisor:number)=>ratingPercent((stat.rating_normalized+change)/divisor)-ratingPercent(stat.rating_normalized/divisor);
+  const evaluate=(change:number)=>{
+    const vers=ratingPercent((s.versatility+change*delta.versatility)/54)-ratingPercent(s.versatility/54);
+    if(role==="tank") {
+      // Unblocked magic hit. Scale stamina by the actual health/stamina ratio.
+      const health=s.health*(1+change*delta.gain/s.stamina.effective);
+      const reduction=(s.versatility_damage_taken_bonus+vers/2)/100;
+      return health/(1-reduction);
+    }
+    if(!spell || !s.spell_haste || !s.spell_crit)return NaN;
+    const haste=(1+s.spell_haste.value/100)*(100+ratingPercent((s.spell_haste.rating_normalized+change*delta.haste)/44))/(100+ratingPercent(s.spell_haste.rating_normalized/44));
+    const crit=Math.min(100,s.spell_crit.value+rate(s.spell_crit,change*delta.crit,46));
+    const power=s.spell_power+change*delta.gain;
+    return power*spell[1]*(1+crit/100)*(1+(s.versatility_healing_done_bonus+vers)/100)/Math.max(0.75,spell[2]/haste);
+  };
+  const before=evaluate(0), after=evaluate(1);
+  if(!Number.isFinite(before+after) || !(before>0 && after>0))return;
+  return {before,after,percent:100*(after/before-1),spell:spell?.[0]};
+}
