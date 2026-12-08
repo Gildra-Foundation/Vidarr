@@ -23,4 +23,5 @@ python3 scripts/forever-auction/loot_catalog.py --database "$db" --report "$out/
 if [[ ${1:-} == --replay ]]; then
   python3 "$root/scripts/forever-auction/native_loot.py" --bundle "${FOREVER_NATIVE_BUNDLE:?}" --database "$db" --report "$out/foreversims.json"
   python3 "$root/scripts/forever-auction/verify_loot.py" --bundle "${FOREVER_REFERENCE_BUNDLE:?}" --database "$db" --report "$out/wowsims.json"
+  python3 "$root/scripts/forever-auction/verify_native_drops.py" --bundle "$FOREVER_NATIVE_BUNDLE" --database "$db" --report "$out/native-drops.json"
 fi
