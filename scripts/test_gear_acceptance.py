@@ -4,10 +4,37 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_bag_format_cannot_attest_to_personal_export_or_farm_owned_items(self):
+        path=Path(__file__).parent
+        domain=json.loads((path/"fixtures/forever-roll-domain.json").read_bytes())
+        fmt=json.loads((path/"fixtures/forever-bag-format.json").read_bytes())
+        best=next(r for r in domain["rows"] if r["suffix"]==13093)
+        change=dict(slot="Finger1",oldItem={},item=dict(id=11118,randomSuffix=13093),acquisition="owned")
+        w=dict(dps=best["dps"],gain=best["gain"],gainStandardError=best["error"],
+               changes=[change],copper=0,lots=[],purchases=[])
+        job=dict(baselineDps=domain["baseline"],bestDps=w,revision="dev",engineRevision=domain["engine"],
+                 manualBags=True,inventoryCount=4,inventorySkipped=0,resetOnEdit=True,resetOnUpload=True,foreign=404,
+                 rejected=dict(name=400,confirmed=400,edition=400,export=400),source="loot",mode="full",
+                 locations=["uldaman"],slots=[10],randomProperties=False,domainExhausted=True,domainSize="4",
+                 scored=3,visited=4,simulationFights=2250)
+        views=[dict(lang=lang,width=width,roll=13093,overflow=0,errors=[],manual=True,noBank=True,
+                    noFarming=True,icon=True,tooltip=True) for lang in ("ru","en") for width in (390,1440)]
+        def check(data=fmt,run=job,rows=views):
+            return bag_proof(data,run,rows,dict(foreverWorker="dev"),domain)
+        self.assertTrue(check())
+        for diff in (dict(modules={}),dict(personalExport=True),dict(export={"items":fmt["export"]["items"][:-1]})):
+            self.assertFalse(check(data=fmt|diff))
+        for diff in (dict(manualBags=False),dict(inventoryCount=3),dict(foreign=200),dict(resetOnEdit=False),
+                     dict(randomProperties=True),dict(simulationFights=0),dict(rejected={}),dict(revision="old"),
+                     dict(bestDps=w|dict(changes=[change|dict(acquisition="loot")])),dict(bestDps=w|dict(gain=99))):
+            self.assertFalse(check(run=job|diff))
+        self.assertFalse(check(rows=views[1:]))
+        self.assertFalse(check(rows=[views[0]|dict(noBank=False)]+views[1:]))
+
     def test_exact_suffix_domain_requires_every_roll_and_a_significant_winner(self):
         path=Path(__file__).parent
         domain=json.loads((path/"fixtures/forever-roll-domain.json").read_bytes())

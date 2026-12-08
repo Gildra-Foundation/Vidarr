@@ -310,6 +310,41 @@ def roll_domain(doc, options, engine):
     return bool(confirmed_rows) and min(confirmed_rows,key=lambda r:(-r["dps"],r["suffix"]))["suffix"]==doc["winner"]
 
 
+def bag_proof(fmt,run,views,smoke,domain):
+    # This proves interoperability on the controlled links only. It cannot
+    # attest to an account, a live personal export or actual bank contents.
+    expected=[dict(id=11118,enchant=0,random_suffix=x) for x in (13093,13089)]
+    expected.extend([dict(id=18397),dict(id=18397,enchant=0,random_suffix=0)])
+    if not (fmt["exporter"]=="v3.2.22" and fmt["personalExport"] is False and fmt["controlledContainers"] is True
+            and fmt["export"]=={"items":expected}
+            and hashlib.sha256(json.dumps(fmt["modules"],sort_keys=True).encode()).hexdigest()==
+                "e52f4749f203ae92ab90a7796c47b1eeb3f301b2acbaea5a27df270fdfee8d6a"
+            and run["revision"]==smoke["foreverWorker"] and run["engineRevision"]==domain["engine"]
+            and run["manualBags"] is True and run["inventoryCount"]==4 and run["inventorySkipped"]==0
+            and run["resetOnEdit"] is True and run["resetOnUpload"] is True and run["foreign"]==404
+            and run["rejected"]==dict(name=400,confirmed=400,edition=400,export=400)
+            and run["source"]=="loot" and run["mode"]=="full" and run["locations"]==["uldaman"]
+            and run["slots"]==[10] and run["randomProperties"] is False and run["domainExhausted"] is True
+            and run["visited"]==int(run["domainSize"])==4 and run["scored"]==3
+            and run["simulationFights"]==2250 and domain["samples"]==750 and domain["otherRing"]==22339):
+        return False
+    winner=run["bestDps"]
+    change,=winner["changes"]
+    choices=[r for r in domain["rows"] if r["suffix"] in {13089,13093}]
+    if len(choices)!=2 or {r["suffix"] for r in choices}!={13089,13093}:
+        return False
+    best=max(choices,key=lambda r:r["dps"])
+    return (best["confirmed"] is True and change["item"]==dict(id=11118,randomSuffix=best["suffix"])
+            and change["slot"]=="Finger1" and change["oldItem"]=={} and change["acquisition"]=="owned"
+            and not change.get("sources") and not winner["lots"] and confirmed(winner,run["baselineDps"],0)
+            and run["baselineDps"]==domain["baseline"]
+            and all(math.isclose(x,y,abs_tol=1e-8,rel_tol=0) for x,y in (
+                (winner["dps"],best["dps"]),(winner["gain"],best["gain"]),(winner["gainStandardError"],best["error"])))
+            and len(views)==4 and {(r["lang"],r["width"]) for r in views}==SCREENS
+            and all(r["roll"]==best["suffix"] and r["overflow"]==0 and r["errors"]==[] and
+                    all(r[k] is True for k in ("manual","noBank","noFarming","icon","tooltip")) for r in views))
+
+
 def conditional_winner(run, control, views, table, smoke, domain):
     winner=run["bestDps"]
     change,=winner["changes"]
@@ -630,6 +665,9 @@ def evaluate(root):
         replay=read("forever-suffix-replay")
         return (replay["engine"]==read("replay-final/wowsims")["engine"] and
                 roll_catalog(read("suffix-drops"),read("replay-final/drops"),replay,read("forever-roll-icons")))
+    def bags():
+        return bag_proof(read("forever-bag-format"),read("forever-bag-dev"),read("forever-bag-ui"),
+                         read("dev-smoke"),read("forever-roll-domain"))
     def roll_winner():
         return conditional_winner(read("forever-roll-dev"),read("forever-roll-winner"),read("forever-roll-ui"),
                                   read("suffix-drops"),read("dev-smoke"),read("forever-roll-domain"))
@@ -922,7 +960,7 @@ def evaluate(root):
                 all(report[s]=="healthy" for s in ("web","api","forever-market","simulation","postgres","edge")) and
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
-    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
+    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("setControls",set_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
