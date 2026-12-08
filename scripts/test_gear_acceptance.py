@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -295,6 +295,31 @@ class Acceptance(unittest.TestCase):
             self.assertFalse(same_continuation(control,report|dict(result=control|{key:None})))
         for key in set(report)-{"result"}:
             self.assertFalse(same_continuation(control,report|{key:200}))
+
+    def test_armor_views_reject_missing_translation_or_crossed_preset(self):
+        controls=[dict(spec=spec,revision="dev") for spec in ("rogue-combat","warrior-fury")]
+        views=[]
+        for row in controls:
+            screens=[]
+            for lang in ("ru","en"):
+                ru=lang=="ru"
+                line="На этом примере замену воспроизвести нельзя." if ru else "This preset cannot reproduce the swap."
+                for width in (390,1440):
+                    screens.append(dict(lang=lang,width=width,errors=[],overflow=0,clipped=False,
+                        line=line if row==controls[0] else "100 → 104 DPS · Δ 4 ± 1",
+                        bosses=["Джандис Баров" if ru else "Jandice Barov"],
+                        headings=["Режим","Быстрый","Полный"] if ru else ["Search","Quick","Full"],
+                        matrix=[["2","2"],["102","102"],["0","0"],["—","—"]]))
+            views.append(row|dict(rows=screens))
+        self.assertTrue(armor_views(controls,views))
+        for patch in (dict(lang="en"),dict(bosses=["Jandice Barov"]),dict(overflow=5),
+                      dict(line=views[1]["rows"][0]["line"]),dict(clipped=True)):
+            copy=deepcopy(views)
+            copy[0]["rows"][0].update(patch)
+            self.assertFalse(armor_views(controls,copy))
+        self.assertFalse(armor_views(controls,views[:1]))
+        views[0]["revision"]="stale"
+        self.assertFalse(armor_views(controls,views))
 
     def test_scoped_armor_refuses_wrong_source_revision_and_class(self):
         before,after,rows=[],[],[]

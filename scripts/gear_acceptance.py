@@ -942,6 +942,31 @@ def check_sets(runs, replay, worker, engine, revision, hunter=False):
     return True
 
 
+def armor_views(controls,views):
+    expected={r["spec"]:r for r in controls if r["spec"] in ("warrior-fury","rogue-combat")}
+    if len(views)!=len(expected) or len(expected)!=2 or {r["spec"] for r in views}!=set(expected):
+        return False
+    for view in views:
+        screens=view["rows"]
+        if ({k:v for k,v in view.items() if k!="rows"}!=expected[view["spec"]] or
+                len(screens)!=4 or {(s["lang"],s["width"]) for s in screens}!=SCREENS):
+            return False
+        for screen in screens:
+            ru=screen["lang"]=="ru"
+            if (screen["errors"] or screen["overflow"]!=0 or screen["clipped"] is not False
+                    or screen["bosses"]!=(["Джандис Баров"] if ru else ["Jandice Barov"])
+                    or screen["headings"]!=(["Режим","Быстрый","Полный"] if ru else ["Search","Quick","Full"])
+                    or screen["matrix"][0]!=["2","2"] or screen["matrix"][2:]!=[["0","0"],["—","—"]]):
+                return False
+            line=screen["line"]
+            if view["spec"]=="rogue-combat":
+                if line!=("На этом примере замену воспроизвести нельзя." if ru else "This preset cannot reproduce the swap."):
+                    return False
+            elif "DPS · Δ" not in line or " ± " not in line or " → " not in line:
+                return False
+    return True
+
+
 def armor_swaps(before,after,proof,worker,engine,revision):
     controls={"warrior-fury","rogue-combat","paladin-retribution","druid-balance","shaman-elemental"}
     if not (len(before)==len(after)==len(proof["rows"])==len(controls)
@@ -1413,7 +1438,7 @@ def evaluate(root):
     for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("itemCountUI",counted),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("controlledBank",controlled_bank),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("armorControls",lambda:armor_controls(read("forever-armor-audit"),
                 read("replay-final/native-drops"),read("replay-final/wowsims")["engine"])),
-            ("setControls",set_controls),("hunterControls",hunter_controls),("armorSwaps",armor_dev),("pairEffects",pair_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
+            ("setControls",set_controls),("hunterControls",hunter_controls),("armorSwaps",armor_dev),("armorViews",lambda:armor_views(read("forever-armor-dev"),read("forever-armor-ui-dev"))),("pairEffects",pair_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
             ("healerRoutes",lambda:healer_routes(read("healer-swaps"),read("healer-routes"))),
