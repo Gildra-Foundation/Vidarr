@@ -147,6 +147,11 @@ try {
       const line=declined?(lang==="ru"?"На этом примере замену воспроизвести нельзя.":"This preset cannot reproduce the swap."):
         fmt(n.baseline)+" → "+fmt(n.dps)+" DPS · Δ "+fmt(n.gain)+" ± "+fmt(n.standardError);
       assert(content.includes(line));
+      if(!declined){
+        assert(!content.includes(n.preset));
+        const label=await view.locator("[data-native-profile]").innerText();
+        assert(label.includes("750")&&label.includes("120")&&!label.startsWith("ForeverSims"));
+      }
       if(uldaman){
         assert(content.includes(lang==="ru"?"Воин-орк, неистовство":"Orc fury warrior"));
         assert(!content.includes("warrior-fury-orc-control"));

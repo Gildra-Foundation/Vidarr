@@ -34,6 +34,7 @@ const names: Record<string, [string,string]> = {
   "priest-shadow":["Shadow priest","Жрец, тьма"], "rogue-combat":["Combat rogue","Разбойник, бой"],
   "shaman-elemental":["Elemental shaman","Шаман, стихии"], "warlock-destruction":["Destruction warlock","Чернокнижник, разрушение"],
   "warrior-fury":["Fury warrior","Воин, неистовство"],
+  "warrior-fury-orc-control":["Orc fury warrior","Воин-орк, неистовство"],
 };
 const rawStatRu: Record<string,string> = {
   Strength:"Сила",Agility:"Ловкость",Stamina:"Выносливость",Intellect:"Интеллект",HealingPower:"Сила исцеления",
@@ -228,7 +229,7 @@ function Recommendation({ row, freeLead, value, lang, finished, records,checks,n
         {native.unsupported?<p>{native.unavailable
           ? (copy.presetUnavailable)
           : (copy.presetUnsupported)}</p>:<>
-          <p>{native.preset} · {fmt(native.duration)} {copy.secondsShort} · {fmt(native.iterations)} {copy.presetFights}</p>
+          <p data-native-profile>{names[native.preset]?.[ru?1:0]??"ForeverSims"} · {fmt(native.duration)} {copy.secondsShort} · {fmt(native.iterations)} {copy.presetFights}</p>
           {native.targetType && typeof native.bonusActive==="boolean" && <p data-creature-bonus>
             {copy.targets[native.targetType]} · {native.bonusActive ? copy.bonusOn : copy.bonusOff}
           </p>}

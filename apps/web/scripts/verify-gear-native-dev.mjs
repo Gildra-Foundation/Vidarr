@@ -126,7 +126,8 @@ try {
       const content=await view.innerText();
       const fmt=n=>n.toLocaleString(lang,{maximumFractionDigits:2});
       const line=fmt(check.baseline)+" → "+fmt(check.dps)+" DPS · Δ "+fmt(check.gain)+" ± "+fmt(check.standardError);
-      assert(content.includes(line)&&content.includes(check.preset)&&content.includes("750"));
+      assert(content.includes(line)&&content.includes(lang==="ru"?"Маг, огонь":"Fire mage")&&content.includes("750"));
+      assert(!content.includes(check.preset));
       assert(content.includes(lang==="ru"?"своя экипировка и ротация":"its own gear and rotation"));
       assert.equal(await view.evaluate(el=>el.scrollWidth-el.clientWidth),0);
       views[key]={line,gain:check.gain,changes:check.changes};
