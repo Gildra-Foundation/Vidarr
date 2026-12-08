@@ -25,3 +25,14 @@ All nine complete RaidSimRequest inputs are frozen in controls.json.gz. These ar
 | Fire mage | mage/dps preraidFire gear, deepFire APL, Fire talents and Mage Armor |
 
 The last three controls use a human character and the class options stored in the frozen requests. Slot numbers use the ItemSlot enum in the pinned common.proto. Player-level slopes use 4 and 14 units on two disjoint 48-fight ranges per step. The slot comparison checks a 4-unit bonus on one 24-fight range and a 14-unit bonus on a second independent range. Every slot result reports how many individual fights exactly matched the player-level bonus, along with the maximum absolute difference. The comparison records genuine differences wherever the engine distinguishes item slots. A flat response on these inputs applies to this encounter and character.
+
+### Two-piece controls
+
+The optional build below adds a separate executable for offline verification. Only that executable removes the two-piece callback of the selected set after the pinned registrations. The normal score executable keeps all effects. Keep the control bundle outside the deployed engine directory.
+
+```sh
+scripts/forever-auction/reference/build.sh "$WOWSIMS_CHECKOUT" "$CONTROL_BUNDLE" --set-control
+python3 scripts/forever-auction/verify_pair_effects.py --bundle "$CONTROL_BUNDLE" --reports "$out"
+```
+
+The mage wears 14626 and 14629. The hunter wears 6473 and 10410. For each profile compare one piece, two pieces, the same gear without the pair effect, restoration via the equivalent stat on the second item, removal via a negative stat on the intact pair and removal of the item. The 750 individual samples must agree for each equivalent pair. Only the difference between identical equipment with and without the callback isolates the bonus. The screenshots and total improvement describe the whole swap.
