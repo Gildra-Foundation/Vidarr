@@ -27,7 +27,10 @@ def export(reports):
             covered.add(r["spec"])
             rows.append([*key, r["item"], r["trial"], r["row"], r["direct"]])
     require(excluded=={"warlock-destruction"} and covered==specs-excluded, "Changed health control population")
-    require(len(keys) == 113 and len(rows) == 103 and len({r[1] for r in rows}) == 17,
+    shoulders = {(spec, ident, "shoulders") for spec in ("paladin-retribution", "warrior-fury")
+                 for ident in (6461, 7684, 9476)}
+    require(shoulders <= {tuple(row[:3]) for row in rows}, "Missing Highlander controls")
+    require(len(keys) == 119 and len(rows) == 109 and len({r[1] for r in rows}) == 18,
             "Incomplete health measurement domain")
     return dict(**REVISIONS, rows=sorted(rows))
 

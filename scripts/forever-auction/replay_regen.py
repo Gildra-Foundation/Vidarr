@@ -31,7 +31,7 @@ def validate(rows, profiles, empty_sets):
         refusal = blocked(profiles[spec][-1], slot, ident)
         if not empty_sets or refusal:
             expected[spec,ident,slot] = None if empty_sets else refusal
-    require(len(rows) == len(actual) == (17 if empty_sets else 103) and actual == expected,
+    require(len(rows) == len(actual) == (20 if empty_sets else 109) and actual == expected,
             "Unexpected placement or missing set protection")
 
 

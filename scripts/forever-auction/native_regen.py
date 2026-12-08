@@ -9,7 +9,7 @@ from inventory import FOREVERSIMS, WOWSIMS
 from variants import CATALOG_SHA256
 
 TABLE = Path(__file__).with_name("native-regen.json")
-SHA256 = "508a2d04e42f7054a7bb2631c5951fef6d776c5b844f2b9650ae35ae1c08e1af"
+SHA256 = "3abfd05f4c08d9da0df7863a957e893c279a34aa9e508f58a431dc386585dcba"
 REVISIONS = dict(native=FOREVERSIMS, reference=WOWSIMS, catalog=CATALOG_SHA256)
 
 

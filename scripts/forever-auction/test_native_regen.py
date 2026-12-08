@@ -19,6 +19,14 @@ class HealthControls(unittest.TestCase):
             for value in record:
                 self.assertRegex(value, r"^[0-9a-f]{64}$")
 
+    def test_plate_shoulders(self):
+        rows = measurements()
+        for spec in ("paladin-retribution", "warrior-fury"):
+            for ident in (6461, 7684, 9476):
+                self.assertIn((spec, ident, "shoulders"), rows)
+        self.assertEqual({(s, k) for s, i, k in rows if i == 9476},
+                         {("paladin-retribution", "shoulders"), ("warrior-fury", "shoulders")})
+
     def test_table_integrity(self):
         raw = TABLE.read_bytes()
         for key in (b"native", b"catalog", b"reference", b"rows"):
