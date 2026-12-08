@@ -1,6 +1,6 @@
 import unittest
 
-from native_sets import definitions, isolated
+from native_sets import definitions, isolated, include_generated, RULES
 from variants import MarketCatalog
 
 
@@ -8,6 +8,36 @@ class SetEvidence(unittest.TestCase):
     def setUp(self):
         item=dict(id=42,setId=185,setName="Wildheart Raiment")
         self.catalog=MarketCatalog([item,item|dict(id=43),dict(id=44)],[])
+
+    def test_generated_bonus_rows_include_unimplemented_thresholds(self):
+        def source(first="// 2: {5},",name="The Postmaster"):
+            return "\n".join(
+                f'\tshared.NewParsedItemSet({key}, "{label}", []proto.ItemSlot{{proto.ItemSlot_ItemSlotChest}}, map[int32][]int32{{\n'
+                f'\t\t// Effect details\n\t\t{first}\n\t\t3: {{7, 9}},\n\t}})'
+                for key,label in [(81,name),(162,"Embrace of the Viper"),(520,"Ironweave Battlesuit")])
+        rules=include_generated({"sets":{}},source())["sets"]
+        self.assertEqual(rules["81"],dict(name="The Postmaster",modeledCounts=[3],unsupportedCounts=[2]))
+        for row in ["1: {5},","// 1: {5},","// 3: {5},","variable: {3},","// dynamic: {5},","2: values,"]:
+            with self.subTest(row=row),self.assertRaises(ValueError):
+                include_generated({"sets":{}},source(row))
+        for bad in [source()+source(),source(name="Other"),""]:
+            with self.assertRaises(ValueError):
+                include_generated({"sets":{}},bad)
+        with self.assertRaises(ValueError):
+            include_generated({"sets":{"81":{}}},source())
+
+    def test_postmaster_two_piece_and_generated_sets(self):
+        from native_loot import validate_set_change
+        for key,name,counts,skipped in [(81,"The Postmaster",[3,5],[2,4]),
+                (162,"Embrace of the Viper",[2,3],[4,5]),(520,"Ironweave Battlesuit",[2,3,5],[4,6])]:
+            self.assertEqual(RULES[str(key)],dict(name=name,modeledCounts=counts,unsupportedCounts=skipped))
+            for ident in (42,43):
+                self.catalog.items[ident].update(setId=key,setName=name)
+            self.assertEqual(isolated(self.catalog,42,[42,44]),key)
+            for before,change in [({"head":42},{"chest":43}),({"head":42,"chest":43},{"head":44}),
+                                  ({"head":44},{"head":42,"chest":43})]:
+                with self.assertRaisesRegex(ValueError,"Set bonus cannot be excluded"):
+                    validate_set_change(self.catalog,before,change)
 
     def test_exact_member_only(self):
         self.assertEqual(isolated(self.catalog,42,[44,0,42]),185)

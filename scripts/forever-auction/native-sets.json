@@ -293,6 +293,44 @@
         4,
         5
       ]
+    },
+    "81": {
+      "name": "The Postmaster",
+      "modeledCounts": [
+        3,
+        5
+      ],
+      "unsupportedCounts": [
+        2,
+        4
+      ]
+    },
+    "162": {
+      "name": "Embrace of the Viper",
+      "modeledCounts": [
+        2,
+        3
+      ],
+      "unsupportedCounts": [
+        4,
+        5
+      ]
+    },
+    "520": {
+      "name": "Ironweave Battlesuit",
+      "modeledCounts": [
+        2,
+        3,
+        5
+      ],
+      "unsupportedCounts": [
+        4,
+        6
+      ]
     }
+  },
+  "generated": {
+    "path": "sim/common/forever/item_sets_auto_gen.go",
+    "sha256": "c7eb83e5e36ead8e33a79e2ea3530d0cabe67fdf5d7b1a1970c198d1a526200a"
   }
 }

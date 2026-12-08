@@ -8,6 +8,9 @@ import re
 from inventory import WOWSIMS, blob
 
 SOURCE = "sim/common/forever/items_sets.go"
+GENERATED = "sim/common/forever/item_sets_auto_gen.go"
+# Only these three definitions have a reviewed loot and preset control.
+GENERATED_NAMES = {"81":"The Postmaster", "162":"Embrace of the Viper", "520":"Ironweave Battlesuit"}
 OUTPUT = Path(__file__).with_name("native-sets.json")
 
 
@@ -31,9 +34,41 @@ def definitions(source):
     return dict(revision=WOWSIMS,path=SOURCE,sha256=hashlib.sha256(source.encode()).hexdigest(),sets=sets)
 
 
+def include_generated(data,source):
+    """Preserve unsupported thresholds as exclusions, never as implemented bonuses."""
+    selected={}
+    pattern=(r'^\tshared\.NewParsedItemSet\((\d+), "([^"\\]+)", \[\]proto\.ItemSlot\{[^}\n]+\}, '
+             r'map\[int32\]\[\]int32\{\n(.*?)^\t\}\)$')
+    for key,name,body in re.findall(pattern,source,re.M|re.S):
+        if key not in GENERATED_NAMES:
+            continue
+        if key in data["sets"] or key in selected or name!=GENERATED_NAMES[key]:
+            raise ValueError("Ambiguous generated set")
+        modeled,unsupported=[],[]
+        for line in body.splitlines():
+            if not line.strip():
+                continue
+            row=re.fullmatch(r'\t\t(// )?([1-9]\d*): \{[1-9]\d*(?:, [1-9]\d*)*\},',line)
+            if not row:
+                if line.startswith("\t\t//") and not re.search(r':\s*\{',line):
+                    continue
+                raise ValueError(f"Unknown generated threshold {line!r}")
+            count=int(row[2])
+            if count<2 or count in modeled+unsupported:
+                raise ValueError("Ambiguous or single-piece threshold")
+            (unsupported if row[1] else modeled).append(count)
+        if not modeled:
+            raise ValueError("No modeled thresholds")
+        selected[key]=dict(name=name,modeledCounts=sorted(modeled),unsupportedCounts=sorted(unsupported))
+    if selected.keys()!=GENERATED_NAMES.keys():
+        raise ValueError("Missing reviewed generated set")
+    return data|dict(generated=dict(path=GENERATED,sha256=hashlib.sha256(source.encode()).hexdigest()),
+                     sets=data["sets"]|selected)
+
+
 def load():
     data=json.loads(OUTPUT.read_bytes())
-    if data["revision"]!=WOWSIMS or data["path"]!=SOURCE:
+    if data["revision"]!=WOWSIMS or data["path"]!=SOURCE or data["generated"]["path"]!=GENERATED:
         raise ValueError("Different source for set thresholds")
     return data["sets"]
 
@@ -45,7 +80,7 @@ def isolated(catalog, ident, equipped):
     key=item.get("setId")
     rule=RULES.get(str(key))
     if (type(key) is not int or not rule or item.get("setName")!=rule["name"]
-            or not rule["modeledCounts"] or min(rule["modeledCounts"])<2 or not equipped):
+            or not rule["modeledCounts"] or min(rule["modeledCounts"]+rule.get("unsupportedCounts",[]))<2 or not equipped):
         raise ValueError("Unverified set definition or equipment")
     members=[]
     for i in equipped:
@@ -66,7 +101,7 @@ if __name__=="__main__":
     parser.add_argument("--wowsims",required=True)
     parser.add_argument("--write",action="store_true")
     args=parser.parse_args()
-    evidence=definitions(blob(args.wowsims,WOWSIMS,SOURCE))
+    evidence=include_generated(definitions(blob(args.wowsims,WOWSIMS,SOURCE)),blob(args.wowsims,WOWSIMS,GENERATED))
     if args.write:
         OUTPUT.write_text(json.dumps(evidence,indent=2,ensure_ascii=False)+"\n")
     if json.loads(OUTPUT.read_bytes())!=evidence or not evidence["sets"]:
