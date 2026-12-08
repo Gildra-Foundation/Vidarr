@@ -1207,6 +1207,26 @@ def set_transitions(mage,hunter,before,changes,direct,pairs,engine,worker):
 MOB_DOMAIN="667e7a70a5fd2a4644ef3c789825cec00d04ff69000d853bd9ae525650659bb9"
 
 
+def creature_interactions(data, engine, catalog):
+    if (data["reference"]!=engine or data["catalog"]!=catalog or data["iterations"]!=750
+            or data["seed"]!=3241701 or len(data["rows"])!=6):
+        return False
+    for pos,row in enumerate(data["rows"]):
+        spec,item=("hunter-marksmanship",11628) if pos<2 else ("warlock-destruction",2169)
+        same=pos in (1,5)
+        hashes,values=row["scores"],row["dps"]
+        if not (row["spec"]==spec and row["item"]==item and row["neutral"] is bool(pos%2)
+                and row["noPetOverride"] is (pos>=4) and row["different"]==(0 if same else 750)
+                and set(hashes)==set(values)=={"active","removed","restored"}
+                and all(len(bytes.fromhex(h))==32 for h in hashes.values())
+                and (hashes["active"]==hashes["restored"]) is same
+                and all(0<x<math.inf for x in values.values()) and values["active"]>values["removed"]
+                and math.isclose(values["restored"]-values["active"],row["gap"],rel_tol=0,abs_tol=1e-8)
+                and (row["gap"]==row["error"]==0 if same else row["gap"]>1.96*row["error"]>=0)):
+            return False
+    return data["rows"][2]["gap"]>data["rows"][3]["gap"]>0
+
+
 def mob_domain(ref,probe,table,engine,native,catalog):
     if not (ref["reference"]==table["reference"]==engine and probe["native"]==table["native"]==native
             and ref["catalog"]==table["catalog"]==probe["catalog"]==catalog
@@ -1599,7 +1619,10 @@ def evaluate(root):
         reference=read("forever-mob-reference")
         probe=read("forever-mob-native")
         report=read("replay-final/native-drops")
-        return (inputs["forever-mob-reference"]=="85358c3b09bab0c22cd46ec1c3634101035158d5f5ab1f121a5de76415698212"
+        interactions=read("forever-creature-interactions")
+        return (inputs["forever-creature-interactions"]=="52d289bf9bda9bedb169c30a7e3098603241af80a6a34573224360508fcfae97"
+                and creature_interactions(interactions,read("replay-final/wowsims")["engine"],report["catalog"])
+                and inputs["forever-mob-reference"]=="85358c3b09bab0c22cd46ec1c3634101035158d5f5ab1f121a5de76415698212"
                 and inputs["forever-mob-native"]=="2b59b63d92758d7eda9aaf0d53875a2dbeb9f352d55cdc7f2480786e8634a3f9"
                 and mob_domain(reference,probe,read("native-mobs"),read("replay-final/wowsims")["engine"],
                                report["revision"],report["catalog"]))

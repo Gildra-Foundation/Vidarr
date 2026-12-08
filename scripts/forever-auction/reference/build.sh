@@ -5,7 +5,7 @@ checkout=${1:?expected WoWSims Forever Git checkout}
 dest=${2:?expected new reference bundle directory}
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revisions"]["wowSims"])' "$here/../coverage.json")
-case "${3:-}" in ""|--set-control|--stat-control|--mob-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
+case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
 test ! -e "$dest"
 mkdir -p "$(dirname "$dest")"
 dest="$(cd "$(dirname "$dest")" && pwd)/$(basename "$dest")"
@@ -24,11 +24,25 @@ if [ "${3:-}" = --set-control ]; then
   grep -q '^[[:space:]]*disablePair()$' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-no-pair ./cmd/gildra-probe)
 fi
-if [ "${3:-}" = --mob-control ]; then
+if [ "${3:-}" = --mob-control ] || [ "${3:-}" = --mob-interaction ]; then
   cp "$here/mob_control.go" "$scratch/sim/core/"
   sed -i '/^[[:space:]]*sim.RegisterAll()$/a\	 core.DisableMobBonus()' "$scratch/cmd/gildra-probe/main.go"
   grep -q '^[[:space:]]*core.DisableMobBonus()$' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-no-mob ./cmd/gildra-probe)
+  if [ "$3" = --mob-interaction ]; then
+    # Change only the three offensive multipliers in this disposable source.
+    # Preserve the aura activation, duration, rotation and cooldown.
+    file="$scratch/sim/core/racials.go"
+    cp "$file" "$scratch/racials.original"
+    sed -i '/bloodFuryAura := character.NewTemporaryStatMultiplierAura/,/bloodFuryCD :=/ {
+      /Stat: stats\.\(AttackPower\|RangedAttackPower\|SpellDamage\), Multiplier: 1\.1}/s/Multiplier: 1\.1}/Multiplier: 1.0}/
+    }' "$file"
+    test "$(diff -U0 "$scratch/racials.original" "$file" | grep -c '^+.*Multiplier: 1\.0}')" = 3
+    (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/audit-no-fury-no-mob ./cmd/gildra-probe)
+    cp "$here/score.go" "$scratch/cmd/gildra-probe/main.go"
+    (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/audit-no-fury ./cmd/gildra-probe)
+    mv "$scratch/racials.original" "$file"
+  fi
   rm "$scratch/sim/core/mob_control.go"
 fi
 if [ "${3:-}" = --stat-control ]; then

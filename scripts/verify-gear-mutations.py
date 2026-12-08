@@ -6,7 +6,7 @@ from copy import deepcopy
 from pathlib import Path
 
 import gear_hand_audit as h
-from gear_acceptance import live_price_views, market_tooltips, mob_domain, mob_searches, raid_guard
+from gear_acceptance import creature_interactions, live_price_views, market_tooltips, mob_domain, mob_searches, raid_guard
 
 
 def verify(d):
@@ -162,6 +162,17 @@ def verify(d):
                 ("forged upgrade", [4, 3, "native"], {"gain": 10}),
                 ("forged label", [4, 0, "rows", 0, "profileLabel"], "Воин, неистовство"),
                 ("edited winner", [5, "rows", 0, "best", "gain"], 0),
+            ],
+        ),
+        cases(
+            "creatureInteractions", creature_interactions,
+            [read("forever-creature-interactions"), engine, native["catalog"]],
+            [
+                ("changed race control", [0, "rows", 0, "neutral"], True),
+                ("changed pet", [0, "rows", 2, "noPetOverride"], True),
+                ("phantom gap", [0, "rows", 1, "different"], 1),
+                ("restored score drift", [0, "rows", 5, "scores", "restored"], "0" * 64),
+                ("changed mean", [0, "rows", 3, "dps", "active"], 1),
             ],
         ),
         cases(
