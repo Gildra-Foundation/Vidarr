@@ -330,15 +330,9 @@ def work(job):
             result = run(engine,body["profile"],catalog,book,faction,body["budget"],body["slots"],body["mode"],publish=publish,
                 weight_cache=WeightCache(jobs,row["owner"],revision),primary=body.get("primary"),
                 comparisons=body.get("comparisons",[]),resume=previous if "earlyCursor" in previous else None)
-        if body.get("demo") and source!="market" and not body.get("primary"):
-            swaps = result["bestDps"]["changes"]
-            if swaps and all(s["acquisition"]=="loot" for s in swaps):
-                from native_loot import compare
-                try:
-                    native = compare(HERE/"engine",body["demo"],PlayerGear(body["profile"],catalog),book,swaps)
-                except ValueError:
-                    native = dict(unsupported=True)
-                publish(dict(result,native=native))
+        checks = native_checks(body,catalog,book,result)
+        if checks:
+            publish(dict(result,**checks))
         jobs.finish(job,"done")
     except InterruptedError:
         pass
@@ -346,6 +340,49 @@ def work(job):
         jobs.finish(job,"interrupted",str(e))
     except Exception as e:
         jobs.finish(job,"error",str(e)[:360])
+
+
+def native_profile(player):
+    # A class alone does not distinguish e.g. Fire and Frost. Only show a
+    # separate native control for a known specialization, talent layout and
+    # encounter. Never feed an uploaded APL to the other simulator.
+    talents = player.player.get("talentsString")
+    if not talents:
+        return None
+    matches = []
+    for name,control in demos().items():
+        public = control["raid"]["parties"][0]["players"][0]
+        if (player.spec in public and public.get("talentsString")==talents
+                and player.request["encounter"]==control["encounter"]):
+            matches.append(name)
+    return matches[0] if len(matches)==1 else None
+
+
+def native_checks(body,catalog,book,result):
+    if body.get("source","market")=="market" or body.get("primary"):
+        return {}
+    from native_loot import compare
+    player = PlayerGear(body["profile"],catalog)
+    spec = native_profile(player)
+    if not spec:
+        return {}
+    checks = {}
+    for goal,field in (("bestDps","native"),("bestValue","nativeValue")):
+        winner = result.get(goal)
+        if not winner or not winner["changes"]:
+            continue
+        if goal=="bestValue" and winner==result["bestDps"]:
+            checks[field] = checks["native"]
+            continue
+        try:
+            checks[field] = compare(HERE/"engine",spec,player,book,winner["changes"],
+                                    winner=winner,budget=body["budget"],slots=body.get("slots"))
+        except ValueError:
+            checks[field] = dict(unsupported=True)
+        except (OSError,RuntimeError):
+            # Failure of the secondary engine must not discard the primary run.
+            checks[field] = dict(unsupported=True,unavailable=True)
+    return checks
 
 
 def expiry(snap):

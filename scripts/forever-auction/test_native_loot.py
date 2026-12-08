@@ -89,3 +89,50 @@ class NativeReceipt(unittest.TestCase):
         next(c for c in altered["changes"] if c["acquisition"]=="loot")["sources"][0]["boss"]="other"
         with self.assertRaises(ValueError):
             verify(altered)
+
+class NativeSelection(unittest.TestCase):
+    def test_exact_preset_without_equipment_leakage(self):
+        from market_jobs import demos,import_request,native_profile
+        from types import SimpleNamespace
+        from player_gear import RULES
+        for name,control in demos().items():
+            req = import_request(control)
+            p = req["raid"]["parties"][0]["players"][0]
+            key, = set(p) & RULES["specs"].keys()
+            p["equipment"]["items"][1] = {}
+            player = SimpleNamespace(spec=key,request=req,player=p)
+            self.assertEqual(native_profile(player),name)
+            req["encounter"]["duration"] += 1
+            self.assertIsNone(native_profile(player))
+            req["encounter"]["duration"] -= 1
+            p["talentsString"] += "0"
+            self.assertIsNone(native_profile(player))
+
+    def test_two_goals_stay_separate_and_secondary_failure_is_bounded(self):
+        from unittest.mock import patch
+        from market_jobs import native_checks
+        from test_market_search import Picker
+        case = Picker()
+        case.setUp()
+        body = dict(profile=case.p,source="combined",budget=50,slots=[10,11])
+        winners = dict(bestDps=dict(changes=[1]),bestValue=dict(changes=[2]))
+        with patch("native_loot.compare",side_effect=[ValueError(),dict(gain=9)]) as compare:
+            self.assertEqual(native_checks(body,case.catalog,case.book,winners),
+                             dict(native={"unsupported":True},nativeValue={"gain":9}))
+            self.assertEqual(compare.call_count,2)
+        with patch("native_loot.compare",side_effect=RuntimeError()) as compare:
+            winners["bestValue"] = winners["bestDps"]
+            data = native_checks(body,case.catalog,case.book,winners)
+            self.assertEqual(data["native"],data["nativeValue"])
+            self.assertTrue(data["native"]["unavailable"])
+            self.assertEqual(compare.call_count,1)
+            for patch_ in (dict(source="market"),dict(primary={"duration":120})):
+                self.assertEqual(native_checks(body|patch_,case.catalog,case.book,winners),{})
+
+    def test_native_faction_is_separate_from_imported_player(self):
+        from native_loot import preset_can_acquire
+        race = dict(race="Human")
+        self.assertTrue(preset_can_acquire(race,dict(id=11933),None))
+        self.assertFalse(preset_can_acquire(race,dict(id=11933,factionRestriction=2),None))
+        self.assertFalse(preset_can_acquire(race,dict(id=9398),[dict(location="uldaman",npcId=6907)]))
+        self.assertTrue(preset_can_acquire(race,dict(id=18397),[dict(location="dire-maul",npcId=11487)]))

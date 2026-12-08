@@ -106,6 +106,18 @@ def verified_swaps(player,book,winner,budget,slots):
     return swaps
 
 
+def preset_can_acquire(profile, item, sources):
+    from loot_sources import locations
+    # Current native presets are Alliance. A valid Horde route on the
+    # original character does not imply the same route on a native control.
+    if profile["race"] not in ("Dwarf","Human","Night Elf") or item.get("factionRestriction",0) not in (0,1):
+        return False
+    if not sources:
+        return True
+    return any(d["id"]==item["id"] and d["npcId"]==src["npcId"] and "alliance" not in d.get("friendly",[])
+               for src in sources for d in locations()[src["location"]]["drops"])
+
+
 def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=False,verify=False,
             *,winner=None,budget=0,slots=None):
     if winner is not None:
@@ -123,6 +135,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         if (key in changed or not ident or (winner is None and Variant(ident) not in book.drops) or
                 set(swap["item"])!={"id"} or slot not in player.eligible_slots(player.catalog.items[ident])):
             raise ValueError("Unverified native swap")
+        if not preset_can_acquire(profile,player.catalog.items[ident],book.drops.get(Variant(ident))):
+            raise ValueError("Source unavailable to native preset")
         if empty or (winner is not None and swap["oldItem"]=={}):
             original[key] = 0
         changed[key] = ident
