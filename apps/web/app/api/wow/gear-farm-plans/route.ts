@@ -34,6 +34,12 @@ async function owner() {
 }
 function scopeFromQuery(params: URLSearchParams) {
   const value: Record<string, unknown> = Object.fromEntries(params);
+  for (const key of ["vault", "thisWeek"]) if (params.get(key) === "true") value[key] = true;
+  if (/^[0-4]$/.test(params.get("depth") ?? "")) value.depth = Number(params.get("depth"));
+  if (params.has("excludedSources")) value.excludedSources = params.get("excludedSources")!.split(",");
+  for (const key of ["excludedItems", "excludedBosses"]) if (params.has(key)) {
+    value[key] = params.get(key)!.split(",").map(v => /^[1-9]\d{0,7}$/.test(v) ? Number(v) : null);
+  }
   if (params.has("selectedSlots")) value.selectedSlots = params.getAll("selectedSlots");
   if (params.has("budgetGold")) {
     const gold = params.get("budgetGold")!;

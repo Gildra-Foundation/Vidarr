@@ -90,5 +90,7 @@ export function requestedFarmRules(input: Partial<GearFarmSettings> = {}): FarmR
     // The LFR queue gate does not apply to a manually formed raid.
     minItemLevel: undefined, sourceUrl: seasonFarmSource, sourceVerifiedAt: "2026-11-16",
   };
-  return [...dungeonRules, selectedRaid, ...endgameFarmRules.filter(rule => rule.difficulty === "world").map(rule => ({ ...rule }))];
+  return [...dungeonRules, selectedRaid, ...endgameFarmRules.filter(rule => rule.difficulty === "world").map(rule => ({ ...rule }))]
+    .filter(rule => !settings.excludedSources?.includes(rule.slug) &&
+      (!settings.vault || rule.group === "raid" && rule.difficulty !== "world" || ["mythic", "mythic-plus"].includes(rule.difficulty)));
 }

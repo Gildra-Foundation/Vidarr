@@ -3,6 +3,8 @@ import type { GearPlannerItemData } from "../gearPlannerPresentation";
 export type FarmDungeonDifficulty = "normal" | "heroic" | "mythic" | "mythic-plus";
 export type FarmRaidDifficulty = "raid-finder" | "normal" | "heroic" | "mythic";
 export type GearFarmSettings = {
+  depth?: number; excludedSources?: string[]; excludedItems?: number[]; excludedBosses?: number[];
+  thisWeek?: boolean; vault?: boolean;
   mode?: "quick" | "full";
   scenario?: import("../gearSimulation").GearSimulationScenario;
   objective?: "efficient" | "dps";

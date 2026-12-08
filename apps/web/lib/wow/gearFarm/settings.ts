@@ -13,6 +13,8 @@ export const farmMythicKeyBounds = { min: 2, max: 99 } as const;
 export function normalizeFarmSettings(input: {
   mode?: unknown; scenario?: unknown; objective?: unknown;
   sources?: unknown; enhancementMode?: unknown; budgetGold?: unknown;
+  depth?: unknown; excludedSources?: unknown; excludedItems?: unknown; excludedBosses?: unknown;
+  thisWeek?: unknown; vault?: unknown;
   selectedSlots?: unknown;
   dungeonDifficulty?: unknown;
   raidDifficulty?: unknown;
@@ -32,6 +34,22 @@ export function normalizeFarmSettings(input: {
     catch { throw new Error("invalid_farm_settings"); }
   }
   const extra: Partial<GearFarmSettings> = {};
+  for (const key of ["thisWeek", "vault"] as const) {
+    if (input[key] !== undefined && typeof input[key] !== "boolean") throw new Error("invalid_farm_settings");
+    if (input[key]) extra[key] = true;
+  }
+  if (input.depth !== undefined) {
+    if (!Number.isInteger(input.depth) || Number(input.depth) < 0 || Number(input.depth) > 4) throw new Error("invalid_farm_settings");
+    if (input.depth) extra.depth = Number(input.depth);
+  }
+  for (const key of ["excludedSources", "excludedItems", "excludedBosses"] as const) {
+    const values = input[key];
+    if (values === undefined) continue;
+    if (!Array.isArray(values) || values.length > (key === "excludedSources" ? 16 : 48) ||
+        values.some(v => key === "excludedSources" ? typeof v !== "string" || !/^[a-z][a-z-]{1,39}$/.test(v)
+          : !Number.isSafeInteger(v) || v < 1 || v > 99999999)) throw new Error("invalid_farm_settings");
+    if (values.length) Object.assign(extra, { [key]: [...new Set(values)].sort() });
+  }
   const fields = {
     mode: ["quick", "full"], scenario: ["single-target", "aoe", "execute"], objective: ["efficient", "dps"],
     sources: ["loot", "combined"], enhancementMode: ["equipment", "enhanced"],
@@ -42,6 +60,7 @@ export function normalizeFarmSettings(input: {
     if (!fields[key].some(v => v === value)) throw new Error("invalid_farm_settings");
     Object.assign(extra, { [key]: value });
   }
+  if (extra.vault && (extra.thisWeek || extra.sources || extra.enhancementMode)) throw new Error("invalid_farm_settings");
   if (extra.sources === "combined" || extra.enhancementMode === "enhanced") {
     if (typeof input.budgetGold !== "number" || !Number.isSafeInteger(input.budgetGold) ||
         input.budgetGold < 1 || input.budgetGold > 10_000_000) throw new Error("invalid_farm_settings");

@@ -306,7 +306,7 @@ function withVariant(entity: CatalogGearEntity, offer: AuctionOffer, metadata: R
 }
 
 export async function resolveFarmRewards(input: {
-  activities: FarmActivity[]; lootByActivity: Map<string, FarmLoot[]>; equipment: EquippedFarmItem[];
+  depth?: number; activities: FarmActivity[]; lootByActivity: Map<string, FarmLoot[]>; equipment: EquippedFarmItem[];
   loadout: GearLoadoutItem[]; character: BattleNetCharacter; armory: BattleNetSimulationSnapshot;
   token: string; signal: AbortSignal; onProgress?: (progress: FarmProgress) => void;
 }): Promise<{ options: FarmSimulationOption[]; exactVariants: number; searchLimited: boolean }> {
@@ -362,7 +362,7 @@ export async function resolveFarmRewards(input: {
           modifiers: [{ type: 9, value: character.level }] } });
     }
   }
-  const probes = fairFarmOrder(eligible, o=>o.activity.id, o=>o.target.slotType, MAX_PROBES);
+  const probes = fairFarmOrder(eligible, o=>o.activity.id, o=>o.target.slotType, MAX_PROBES * (1 + (input.depth ?? 0)));
   searchLimited ||= eligible.length > probes.length;
   if (!probes.length) return { options: [], exactVariants: 0, searchLimited: true };
   const ids = [...new Set(probes.map((probe) => probe.target.itemId))];

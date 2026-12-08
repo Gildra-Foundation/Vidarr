@@ -117,12 +117,13 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     const memberships = source.loot.map(loot => ({ loot, membership: farmLootDifficultyMembership(loot.difficultyMask, rule.difficultyId) }));
     const loot = memberships.filter(row => row.membership === "included").map(row => row.loot);
     sourceSearchLimited ||= memberships.some(row => row.membership === "unknown") || !farmSourceCoverageComplete(activity.journalInstanceId, loot);
-    lootByActivity.set(activity.id, loot);
+    const allowed = loot.filter(l => !settings.excludedItems?.includes(l.entity.externalId) && !settings.excludedBosses?.includes(l.encounterId));
+    lootByActivity.set(activity.id, allowed);
     activity.lootItemsChecked = new Set(loot.map(l => l.entity.externalId)).size;
     lootItemsChecked += activity.lootItemsChecked;
     activity.targets = sourceTargets({
       selectedSlots: settings.selectedSlots,
-      loot,
+      loot: allowed,
       activity,
       equipment,
       loadout,
@@ -142,7 +143,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     });
     activities.push(activity);
   }
-  const rewards = await resolveFarmRewards({ activities, lootByActivity, equipment, loadout, character, armory, token, signal, onProgress: progress });
+  const rewards = await resolveFarmRewards({ depth: settings.depth, activities, lootByActivity, equipment, loadout, character, armory, token, signal, onProgress: progress });
   const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
   if (!theme) throw new Error("specialization_unresolved");
   // Damage simulation only confirms damage specializations. Exact rewards for
@@ -187,7 +188,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     activities, options: supportsDamage ? rewards.options : [], equipment: armory.equipment, loadout,
     specId: armory.activeSpecializationId, characterLevel: character.level, signal, onProgress: progress,
     simulate: measurements.simulate, weightContext: { spec: theme.slug, equipped },
-    concurrency: 2, limit: settings.mode === "full" ? undefined : 32,
+    concurrency: 2, limit: settings.mode === "full" ? undefined : 32 * (1 + (settings.depth ?? 0)),
   });
   if (market) market.measured = rewards.options.filter(o => o.offer && o.target.deltaDps !== undefined).length;
   const sets = confirmation.baseline ? await measureFarmSets({

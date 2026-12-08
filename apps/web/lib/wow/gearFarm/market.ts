@@ -31,11 +31,12 @@ export async function discoverFarmMarket(input: GearFarmInput, settings: GearFar
   const options: FarmSimulationOption[] = [];
   const offers = auctionGearDiscoveryOptions(context.discovery).sort((a,b) =>
     b.candidate.itemLevel - a.candidate.itemLevel || a.costCopper - b.costCopper);
-  const limit = full ? 96 : 48;
+  const limit = (full ? 96 : 48) * (1 + (settings.depth ?? 0));
   let limited = !coverage.discoveryComplete || !coverage.dataComplete;
   for (const offer of fairFarmOrder(offers, () => "market", o => o.candidate.slotType, offers.length)) {
     if (options.length >= limit) { limited = true; break; }
     const { candidate, variantKey } = offer;
+    if (settings.excludedItems?.includes(offer.candidate.itemId)) continue;
     const current = equipment.find(e => e.slotType === candidate.slotType);
     if (!current) continue;
     const purchase = auctionGearPurchase(offer);
