@@ -83,6 +83,7 @@ export type FarmLoadout = {
   items: { activityId: string; target: FarmTarget; auctionId?: number; priceCopper?: number }[];
 };
 export type GearFarmResult = {
+  removedPlans?: number;
   role?: "tank" | "healer";
   week?: { killed: number[]; resetAt?: string };
   plan?: FarmLoadout;

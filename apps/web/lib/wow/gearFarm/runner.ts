@@ -19,7 +19,7 @@ import { resolveFarmRewards, farmSourceCoverageComplete } from "./rewards";
 import { equippedFarmItemPresentation } from "./presentation";
 import { enhanceFarmSet } from "./enhancements";
 import { discoverFarmMarket } from "./market";
-import { assertFreshMarket } from "../auctionMarket";
+import { recheckFarmPlans } from "./recheck";
 import { measureFarmSets, selectFarmPlans } from "./loadouts";
 import { farmMeasurements } from "./measurement";
 import { parseAuctionGearEncounter } from "../auctionGearScenarios";
@@ -221,8 +221,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     }
   }
   const pool = [...(sets?.plans ?? []), ...(enhanced?.plans ?? [])];
-  const ranked = pool.length ? selectFarmPlans(pool,settings) : undefined;
-  if (market?.updatedAt) assertFreshMarket({sourceUpdatedAt: market.updatedAt});
+
   for (const activity of activities) {
     activity.variantsUnverified = new Set(activity.targets.filter(t => t.verification === "scaling_unverified").map(t => t.itemId)).size;
     const rank = (state: typeof activity.targets[number]["verification"]) => ({ simulated: 0, item_level: 1, variant_verified: 2, scaling_unverified: 3, not_upgrade: 4 })[state];
@@ -230,7 +229,15 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   }
   await addPlannerItemIcons([...activities.flatMap(activity => activity.targets.flatMap(target => [target, ...(target.currentItem ? [target.currentItem] : [])])), ...rewards.options.filter(o => o.offer).map(o => o.target)], character.region, token, signal);
   signal.throwIfAborted();
+  const verified = pool.some(p=>p.plan.costCopper > 0) ? await recheckFarmPlans(pool,character,token,signal) : undefined;
+  if (verified?.removed) marketLimited = true;
+  if (market && verified?.updatedAt) market.updatedAt = verified.updatedAt;
+  if (market && verified?.unavailable) market.status = "unavailable";
+  const valid = verified?.plans ?? pool;
+  const ranked = valid.length ? selectFarmPlans(valid,settings) : undefined;
+  if (enhanced?.plans.length && !valid.some(p=>p.plan.consumables?.length)) enhanced.status = "unavailable";
   return {
+    removedPlans: verified?.removed,
     character: {
       name: character.name,
       level: character.level,
