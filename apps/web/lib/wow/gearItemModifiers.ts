@@ -12,7 +12,8 @@ export function supportedAuctionModifiers(modifiers: AuctionModifier[]) {
 }
 
 // The pinned SimC item parser stores context in a discarded local variable.
-export const ignoresItemContext = (engine: string) => / · 18428cd(?:3902412abc8ee274d19567d603e674e66)?$/.test(engine);
+export const usesAuditedItemParser = (engine: string) => / · 18428cd(?:3902412abc8ee274d19567d603e674e66)?$/.test(engine);
+export const ignoresItemContext = usesAuditedItemParser;
 
 export function validAuctionItemContext(contextId?: number) {
   return contextId === undefined || Number.isSafeInteger(contextId) && contextId >= 0 && contextId <= 10_000;

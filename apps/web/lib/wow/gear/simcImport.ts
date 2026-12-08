@@ -1,3 +1,4 @@
+import {supportedAuctionModifiers,type AuctionModifier} from "../gearItemModifiers";
 import {foreverSlots,type Edition,type GearSlot} from "./slots";
 
 // simulationcraft/simc-addon core.lua GetSimcProfile. Bag, character bank
@@ -5,7 +6,19 @@ import {foreverSlots,type Edition,type GearSlot} from "./slots";
 const slots:Record<string,GearSlot> = Object.fromEntries(foreverSlots.map(s=>[s.toLowerCase().replace(/_(\d)$/,"$1"),s]));
 const integer=(s:string)=>/^\d{1,8}$/.test(s)?Number(s):NaN;
 const list=(s:string)=>s.split("/").map(integer);
-export type ExportItem={slot:GearSlot;id:number;bonusIds:number[];enchantId?:number;gemIds?:number[];dropLevel?:number};
+export type ExportItem={slot:GearSlot;id:number;bonusIds:number[];enchantId?:number;gemIds?:number[];dropLevel?:number;
+  contentTuning?:number;craftedStats?:number[];redirectedBaseStats?:number;craftingQuality?:number};
+
+// Keep the addon's original crafted stat order. The pinned SimC parser reads
+// crafting_quality into a dummy variable, so never synthesize an ilvl from it.
+export function inventoryModifiers(row:ExportItem) {
+  const values:AuctionModifier[]=[];
+  if(row.dropLevel)values.push({type:9,value:row.dropLevel});
+  if(row.contentTuning)values.push({type:28,value:row.contentTuning});
+  row.craftedStats?.forEach((value,i)=>values.push({type:29+i,value}));
+  if(row.redirectedBaseStats)values.push({type:64,value:row.redirectedBaseStats});
+  return values;
+}
 export type InventoryExport={importedAt?:number;edition:Edition;name:string;server:string;region:string;level:number;build:string;
   equipped:Partial<Record<GearSlot,number>>;bags:ExportItem[];vault:ExportItem[];skipped:number;
   marks:Record<number,{character:number;account:number}>;currencies:Record<number,number>};
@@ -55,7 +68,7 @@ export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
     }
     const row:ExportItem={id,slot,bonusIds:[]};
     const keys=new Set<string>();
-    let safe=true;
+    let safe=!match[4]||match[4].startsWith(",");
     for(const field of match[4].split(",").slice(1)) {
       const [k,v,...rest]=field.split("=");
       const ids=list(v??"");
@@ -63,11 +76,17 @@ export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
       keys.add(k);
       if(k==="bonus_id"&&ids.every(Boolean))row.bonusIds=ids;
       else if(k==="drop_level"&&ids.length===1&&ids[0]>0&&ids[0]<=level)row.dropLevel=ids[0];
+      else if(edition==="retail"&&k==="content_tuning"&&ids.length===1&&ids[0])row.contentTuning=ids[0];
+      else if(edition==="retail"&&k==="redirected_base_stats"&&ids.length===1&&ids[0])row.redirectedBaseStats=ids[0];
+      else if(edition==="retail"&&k==="crafted_stats"&&ids.length<=2&&new Set(ids).size===ids.length)row.craftedStats=ids;
+      else if(edition==="retail"&&k==="crafting_quality"&&ids.length===1&&ids[0]>=1&&ids[0]<=5)row.craftingQuality=ids[0];
       else if(k==="enchant_id"&&ids.length===1&&ids[0])row.enchantId=ids[0];
       else if(k==="gem_id"&&ids.length<=3)row.gemIds=ids;
       else safe=false;
     }
-    if(!safe)data.skipped++;else data[area].push(row);
+    if(!safe||!supportedAuctionModifiers(inventoryModifiers(row))||
+       (row.craftingQuality&&!row.bonusIds.length))data.skipped++;
+    else data[area].push(row);
   }
   if(!Object.keys(data.equipped).length || data.bags.length+data.vault.length>512)throw new Error("invalid_export");
   return data;

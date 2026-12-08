@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {parseSimcExport,assertInventoryProfile} from "../lib/wow/gear/simcImport.ts";
+import {parseSimcExport,assertInventoryProfile,inventoryModifiers} from "../lib/wow/gear/simcImport.ts";
 const raw=`# SimC Addon 12.1.0
 # WoW 12.1.0.71000, TOC 120100
 mage="Alpha"
@@ -66,3 +66,21 @@ assert.deepEqual(importedResources(data.currencies),{veteran:25,champion:40,char
 assert.deepEqual(importedResources({3378:3}),{});
 assert.equal(vaultWeek({start_timestamp:0,end_timestamp:604799000},500).startAt,0);
 assert.throws(()=>vaultWeek({start_timestamp:0,end_timestamp:604799000},604800000));
+const extra="content_tuning=3321,drop_level=90,crafted_stats=49/36,redirected_base_stats=28,crafting_quality=5";
+const modified=tail=>parseSimcExport(raw.replace("id=10,bonus_id=2/3","id=10,bonus_id=2/3,"+tail)
+  .replace("id=99,bonus_id=70","id=99,bonus_id=70,"+tail),"retail");
+for(const row of [modified(extra).bags[1],modified(extra).vault[0]]){
+  assert.deepEqual(inventoryModifiers(row),[{type:9,value:90},{type:28,value:3321},
+    {type:29,value:49},{type:30,value:36},{type:64,value:28}]);
+  assert.equal(row.craftingQuality,5);
+}
+for(const bad of ["crafted_stats=1","crafted_stats=40/40","crafted_stats=36/49/40","crafting_quality=6",
+  "crafting_quality=0","content_tuning=10000001","content_tuning=0","redirected_base_stats=0",
+  "crafted_stats=40,crafted_stats=36","drop_level=91","gem_bonus_id=1/2","unknown=13"]){
+  const parsed=modified(bad);
+  assert.equal(parsed.skipped,3,bad);
+  assert.equal(parsed.bags.length,1);
+  assert.equal(parsed.vault.length,0);
+}
+assert.equal(parseSimcExport(raw.replace("id=99,bonus_id=70","id=99,crafting_quality=4"),"retail").vault.length,0);
+assert.equal(parseSimcExport(raw.replace("id=99,","id=99oops,"),"retail").vault.length,0);

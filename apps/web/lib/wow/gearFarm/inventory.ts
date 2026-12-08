@@ -8,7 +8,8 @@ import {farmCandidate} from "./planner";
 import {prepareFarmSet} from "./loadouts";
 import {withVariant,type resolveFarmRewards} from "./rewards";
 import type {FarmSimulationOption} from "./confirmation";
-import type {InventoryExport} from "../gear/simcImport";
+import {usesAuditedItemParser} from "../gearItemModifiers";
+import {inventoryModifiers,type InventoryExport} from "../gear/simcImport";
 import type {FarmActivity,FarmTarget} from "./types";
 import {retailSlots} from "../gear/slots";
 
@@ -29,7 +30,7 @@ export async function resolveInventory(data:InventoryExport,input:Parameters<typ
     if(settings.excludedItems?.includes(row.id))return [];
     const slots=row.slot.startsWith("FINGER_")?["FINGER_1","FINGER_2"]:row.slot.startsWith("TRINKET_")?["TRINKET_1","TRINKET_2"]:[row.slot];
     const offer={auctionId:0,buyoutCopper:0,itemId:row.id,contextId:0,quantity:1,bonusIds:row.bonusIds,
-      modifiers:row.dropLevel?[{type:9,value:row.dropLevel}]:[]};
+      modifiers:inventoryModifiers(row)};
     return slots.filter(slot=>selected.includes(slot)).map(slot=>({slot:slot.toLowerCase().replace(/_(\d)$/,"$1"),slotType:slot,row,copy,offer}));
   });
   const options:FarmSimulationOption[]=[];
@@ -42,6 +43,7 @@ export async function resolveInventory(data:InventoryExport,input:Parameters<typ
   for(const {slotType,row,copy,offer} of probes) {
     const actual=metadata.variants.get(auctionVariantKey(offer)),entity=entities.find(e=>e.externalId===row.id);
     const current=equipment.find(e=>e.slotType===slotType);
+    if(row.craftingQuality&&!usesAuditedItemParser(metadata.engine))continue;
     if(!current||!actual||actual.error||actual.requiredLevel>character.level||!entity)continue;
     const candidate=farmCandidate(withVariant(entity,offer,actual),{classId:character.playableClass.id,specId,
       characterLevel:character.level,raceId:character.playableRace.id,faction:character.faction.type,
