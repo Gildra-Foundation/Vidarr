@@ -117,3 +117,43 @@ const paid=await measureFarmSets({...setsInput,settings:{...mix,objective:"dps"}
 assert.equal(paid.alternatives.cheap.costCopper,0);
 assert.equal(paid.alternatives.dps.costCopper,15000);
 console.log("PASS interacting weak singles, one vault pick, cheap/fast/max loadouts");
+
+// Every individual swap loses DPS. Only a late pair is a clear upgrade.
+const lateOptions=Array.from({length:34},(_,i)=>{
+  const o=option(100+i);
+  if(i>=17)o.candidate.slotType=o.target.slotType="TRINKET_2";
+  o.measurement=measurement(9900);
+  Object.assign(o.target,{verification:"not_upgrade",deltaDps:-100});
+  return o;
+});
+for(const mode of ["quick","full"]){
+  const seen=new Map();
+  const page=async(depth,opts=lateOptions)=>measureFarmSets({...setsInput,options:opts,scanProfile:"scan-"+mode,
+    settings:{mode,objective:"dps",depth},simulate:async p=>{
+      assert.equal(p.changes.length,2);
+      const key=p.changes.map(c=>c.itemId).sort().join("/");
+      if(!seen.has(key))seen.set(key,seen.size===270?12500:seen.size===0?10200:9800);
+      return measurement(seen.get(key));
+    }});
+  let depth=0,previous=0;
+  for(;;){
+    const row=await page(depth,depth%2?[...lateOptions].reverse():lateOptions);
+    assert.equal(row.checked,seen.size);
+    assert(row.checked>previous);
+    assert(row.checked-previous<=(mode==="full"?64:16));
+    assert.equal(row.winner.plan.deltaDps,seen.size>270?2500:200);
+    previous=row.checked;
+    row.save(row.finalists);
+    if(!row.limited)break;
+    assert(++depth<25);
+  }
+  assert.equal(seen.size,289);
+  const done=await page(depth+1);
+  assert(!done.limited);
+  assert.equal(done.checked,289);
+  assert.equal(done.winner.plan.deltaDps,2500);
+  const narrowed=await page(depth+2,[lateOptions[0],lateOptions[20]]);
+  assert.equal(narrowed.checked,1);
+  assert(!narrowed.limited);
+  console.log("PASS",mode,depth+1,"pages, 289 pairs, late winner, carry-over, reordered inputs and changed pool");
+}

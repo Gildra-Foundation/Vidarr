@@ -265,10 +265,13 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     {completed && !invalidBudget && <>
       <div className={styles.step}>
         <span className={tools.status}>{(ru?"Проверено ":"Checked ")+new Date(completed.checkedAt).toLocaleString(ru?"ru":"en",{dateStyle:"short",timeStyle:"short"})}
-          {completed.coverage.cacheHits ? (ru?" · Из сохранённых ":" · Reused ")+completed.coverage.cacheHits : ""}</span>
-        {!completed.role && completed.coverage.searchLimited && !!(completed.coverage.remaining || completed.coverage.moreMarket) &&
+          {completed.coverage.cacheHits ? (ru?" · Из сохранённых ":" · Reused ")+completed.coverage.cacheHits : ""}
+          {!!completed.coverage.checkedSets && <span data-checked-sets>{(ru?" · Комплектов проверено ":" · Sets checked ")+completed.coverage.checkedSets}</span>}</span>
+        {!completed.role && completed.coverage.searchLimited && !!(completed.coverage.remaining || completed.coverage.moreMarket || completed.coverage.moreSets) &&
           <button type="button" className={styles.filter} data-farm-continue onClick={()=>search({...settings,depth:(settings.depth ?? 0)+1})}>
-            {ru?"Продолжить поиск":"Continue search"}{completed.coverage.remaining ? " · "+completed.coverage.remaining : ""}</button>}
+            {completed.coverage.moreSets && !completed.coverage.remaining && !completed.coverage.moreMarket
+              ? (ru?"Проверить ещё комплекты":"Check more sets") : (ru?"Продолжить поиск":"Continue search")}
+            {completed.coverage.remaining ? (ru?" · Осталось замен ":" · Swaps left ")+completed.coverage.remaining : ""}</button>}
       </div>
       {completed.alternatives && <div className={styles.filters} role="group" aria-label={ru?"Варианты комплекта":"Loadout options"}>
         {(["cheap","fast","dps"] as const).map(key=><button type="button" className={styles.filter} key={key} data-farm-choice={key}

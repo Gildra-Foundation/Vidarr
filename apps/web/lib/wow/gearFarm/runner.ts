@@ -220,7 +220,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   });
   if (market) market.measured = rewards.options.filter(o => o.offer && o.target.deltaDps !== undefined).length;
   const sets = confirmation.baseline ? await measureFarmSets({
-    options: rewards.options, baseline: confirmation.baseline, settings, loadout, equipment: armory.equipment,
+    scanProfile: profileFingerprint, options: rewards.options, baseline: confirmation.baseline, settings, loadout, equipment: armory.equipment,
     specId: armory.activeSpecializationId, signal, simulate, progress,
   }) : undefined;
   let enhanced: Awaited<ReturnType<typeof enhanceFarmSet>> | undefined;
@@ -252,6 +252,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const extra=ranked?.finalists && confirmation.baseline ? await compareEncounters(ranked.finalists,preparedByResult,confirmation.baseline,
     settings.scenario,scenario=>createMeasurements(parseAuctionGearEncounter({scenario})),signal) : {executions:0,cacheHits:0};
   const stats=measurements.stats();
+  sets?.save(ranked?.finalists ?? []);
   if (enhanced?.plans.length && !valid.some(p=>p.plan.consumables?.length)) enhanced.status = "unavailable";
   return {
     removedPlans: verified?.removed,
@@ -268,6 +269,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     profileFingerprint,
     settings,
     coverage: {
+      moreSets:sets?.limited, checkedSets:sets?.checked,
       executions:stats.executions+extra.executions, cacheHits:stats.cacheHits+extra.cacheHits, moreMarket, enhancedSets: enhanced?.checked, remaining: supportsDamage ? rewards.options.filter(o=>!o.measurement).length : 0, weighted: confirmation.weighted ?? 0,
       instancesChecked,
       lootItemsChecked,

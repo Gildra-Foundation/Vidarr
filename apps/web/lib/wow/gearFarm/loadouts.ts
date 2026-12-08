@@ -1,3 +1,4 @@
+import {setScan} from "./setScan";
 import {resourceCost} from "./resources";
 import { auctionPlanCost, type GearPlanSimulation } from "../auctionGearPlanner";
 import { compareGearSimulationResults, prepareGearLoadout } from "../gearSimulation";
@@ -6,6 +7,7 @@ import type { FarmSimulation, FarmSimulationOption as Option } from "./confirmat
 import type { FarmLoadout, FarmProgress, GearFarmSettings } from "./types";
 
 type Run = {
+  scanProfile?: string;
   options: Option[]; baseline: GearPlanSimulation; settings: GearFarmSettings;
   loadout: GearLoadoutItem[]; equipment: Record<string, unknown>; specId: number;
   signal: AbortSignal; simulate: FarmSimulation; progress: (p: FarmProgress) => void;
@@ -70,20 +72,26 @@ export async function measureFarmSets(input: Run) {
   const measured = input.options.filter(o => ["simulated", "not_upgrade"].includes(o.target.verification))
     .sort((a,b) => Number(b.target.deltaDps) - Number(a.target.deltaDps) || (a.offer?.costCopper ?? 0) - (b.offer?.costCopper ?? 0));
   const gains = measured.filter(o => o.target.verification === "simulated");
-  const cap = (settings.mode === "full" ? 64 : 16) * (1 + Math.min(3,settings.depth ?? 0));
+  const cap = settings.mode === "full" ? 64 : 16;
+  const scan = setScan(measured,settings,baseline,input.scanProfile);
   const plans: FarmFinalist[] = [];
   for (const o of measured) if (o.measurement) {
     const {costCopper} = prepareFarmSet(input,[o]);
     plans.push({options:[o], measurement:o.measurement, plan:describeFarmSet([o],costCopper,baseline,o.measurement)});
   }
   const proposals = new Map<string, Option[]>();
-  let limited = false;
+  // Reconstitute earlier finalists from today's options, never stored prices.
+  // The simulation cache supplies the measurement, or we measure it again.
+  for (const rows of scan.previous) {
+    try { prepareFarmSet(input,rows); } catch { continue; }
+    proposals.set(scan.key(rows),rows);
+  }
+  const carried = scan.resumed ? proposals.size : 0;
   const propose = (options: Option[]) => {
-    if (!options.length || options.length === 1 && options[0].measurement) return;
+    if (!options.length || (options.length === 1 && options[0].measurement)) return;
     if (settings.vault && options.length !== 1) return;
-    const key = JSON.stringify(options.map(o => [o.activityId, o.candidate.slotType, o.variantKey, o.offer?.auctionId]).sort());
-    if (proposals.has(key)) return;
-    if (proposals.size >= cap) { limited = true; return; }
+    const key = scan.key(options);
+    if (proposals.has(key) || proposals.size >= cap) return;
     try { prepareFarmSet(input, options); } catch { return; }
     proposals.set(key, options);
   };
@@ -96,44 +104,34 @@ export async function measureFarmSets(input: Run) {
     }
     return picks;
   };
-  if (settings.vault) for (const option of gains) propose([option]);
-  const best = greedy(gains);
-  propose(best);
-  if (gains.length) propose([gains[0]]);
-  if (!settings.vault) {
-    if (gains.some(o => o.offer)) {
-      propose(greedy(gains.filter(o => !o.offer)));
-      propose(greedy([...gains].sort((a,b) => (a.offer?.costCopper ?? 0) - (b.offer?.costCopper ?? 0))));
-    }
-    // Count surviving worn pieces. Test both a threshold by itself and a
-    // complete setup that keeps the matching worn slots.
-    const worn = (input.equipment.equipped_items ?? []) as {slot?:{type:string}; set?: {item_set?: {id:number}}}[];
-    for (const id of new Set(measured.map(o => o.candidate.constraints.setId).filter(Boolean))) {
-      const keep = new Set(worn.filter(e => e.set?.item_set?.id === id).map(e => e.slot?.type));
-      const pool = measured.filter(o => o.candidate.constraints.setId === id && !keep.has(o.candidate.slotType));
-      const pieces = greedy(pool);
-      for (const threshold of [2,4]) {
-        const needed = threshold - keep.size;
-        if (needed <= 0 || needed > pieces.length) continue;
-        const matching = pieces.slice(0,needed);
-        propose(matching);
-        propose(greedy(gains.filter(o => !keep.has(o.candidate.slotType)), matching));
+  if (!scan.resumed) {
+    if (settings.vault) for (const option of gains) propose([option]);
+    const best = greedy(gains);
+    propose(best);
+    if (gains.length) propose([gains[0]]);
+    if (!settings.vault) {
+      if (gains.some(o => o.offer)) {
+        propose(greedy(gains.filter(o => !o.offer)));
+        propose(greedy([...gains].sort((a,b) => (a.offer?.costCopper ?? 0) - (b.offer?.costCopper ?? 0))));
       }
-      propose(greedy(gains,greedy(measured.filter(o => o.candidate.constraints.setId === id))));
-    }
-    for (const id of new Set(gains.map(o => o.activityId))) propose(greedy(gains.filter(o => o.activityId === id)));
-    const pools = [...new Set(measured.map(o=>o.candidate.slotType))].map(slot=>measured.filter(o=>o.candidate.slotType===slot));
-    const count = pools.reduce((n,p) => n*(p.length+1),1)-1;
-    if (count <= cap + measured.length) {
-      // Fully enumerate small searches, including pairs with weak singles.
-      const walk = (i:number, picks:Option[]) => {
-        if (i===pools.length) return propose(picks);
-        walk(i+1,picks);
-        for (const o of pools[i]) walk(i+1,[...picks,o]);
-      };
-      walk(0,[]);
-    } else {
-      limited = true;
+      // Count surviving worn pieces. Test both a threshold by itself and a
+      // complete setup that keeps the matching worn slots.
+      const worn = (input.equipment.equipped_items ?? []) as {slot?:{type:string}; set?: {item_set?: {id:number}}}[];
+      for (const id of new Set(measured.map(o => o.candidate.constraints.setId).filter(Boolean))) {
+        const keep = new Set(worn.filter(e => e.set?.item_set?.id === id).map(e => e.slot?.type));
+        const pool = measured.filter(o => o.candidate.constraints.setId === id && !keep.has(o.candidate.slotType));
+        const pieces = greedy(pool);
+        for (const threshold of [2,4]) {
+          const needed = threshold - keep.size;
+          if (needed <= 0 || needed > pieces.length) continue;
+          const matching = pieces.slice(0,needed);
+          propose(matching);
+          propose(greedy(gains.filter(o => !keep.has(o.candidate.slotType)), matching));
+        }
+        propose(greedy(gains,greedy(measured.filter(o => o.candidate.constraints.setId === id))));
+      }
+      for (const id of new Set(gains.map(o => o.activityId))) propose(greedy(gains.filter(o => o.activityId === id)));
+      const pools = [...new Set(measured.map(o=>o.candidate.slotType))].map(slot=>measured.filter(o=>o.candidate.slotType===slot));
       // Try simultaneous swaps before spending the rest on single changes.
       for (let i=0;i<pools.length && proposals.size < cap/2;i++) {
         for (let j=i+1;j<pools.length && proposals.size < cap/2;j++) {
@@ -147,6 +145,17 @@ export async function measureFarmSets(input: Run) {
       }
       for (const option of best) propose(best.filter(o=>o!==option));
     }
+  }
+  if (!scan.resumed) for (const rows of proposals.values()) scan.seed(rows);
+  // Bound validation work even if long stretches violate a shared budget.
+  // Leave the first unprocessed valid position for the next request.
+  for (let examined=0; scan.more && examined<2048; examined++) {
+    input.signal.throwIfAborted();
+    const rows=scan.take();
+    if (!rows) continue;
+    try { prepareFarmSet(input,rows); } catch { continue; }
+    if (proposals.size-carried>=cap) {scan.rewind();break;}
+    proposals.set(scan.key(rows),rows);
   }
   const jobs = [...proposals.values()];
 
@@ -162,5 +171,12 @@ export async function measureFarmSets(input: Run) {
   for (let i=0; i<jobs.length; i+=2) await Promise.all(jobs.slice(i,i+2).map(run));
   const ranked = selectFarmPlans(plans,settings);
   const contenders = [...new Set([...(ranked.finalists ?? []), ...plans.sort((a,b)=>b.plan.dps-a.plan.dps)])];
-  return { ...ranked, plans, contenders, simulations: completed, limited };
+  const checked = scan.checked + [...proposals.values()].filter(rows=>rows.length>1).length - carried;
+  // Advance only after the caller has finished the entire job successfully.
+  const save = (survivors:FarmFinalist[]) => {
+    input.signal.throwIfAborted();
+    const keep = new Set([...(ranked.finalists ?? []), ...contenders.slice(0,8), ...survivors]);
+    scan.save(checked,[...keep].map(row=>row.options));
+  };
+  return { ...ranked, plans, contenders, simulations: completed, limited:scan.more, checked, save };
 }

@@ -352,3 +352,21 @@ test("queue refuses once, admits under the same id and updates the position",asy
   expect(state.posts).toHaveLength(2);
   expect(state.posts[0].clientRequestId).toBe(state.posts[1].clientRequestId);
 });
+
+test("continue with only combinations left and stop when exhausted",async({page},info)=>{
+  const data=(moreSets:boolean,checkedSets:number)=>({...result([good]),coverage:{
+    simulations:20,remaining:0,moreMarket:false,moreSets,checkedSets,searchLimited:true}});
+  const state=await mockFarm(page,data(true,64));
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  await page.getByRole("button",{name:start}).click();
+  const next=page.locator("[data-farm-continue]");
+  await expect(next).toContainText(/Проверить ещё комплекты|Check more sets/);
+  await expect(page.locator("[data-checked-sets]")).toContainText("64");
+  state.value=data(false,80);
+  await next.click();
+  await expect(page.locator("[data-checked-sets]")).toContainText("80");
+  await expect(next).toHaveCount(0);
+  expect(state.posts.map(row=>row.depth??0)).toEqual([0,1]);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});
