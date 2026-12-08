@@ -476,14 +476,20 @@ def evaluate(root):
                         math.isclose(r["minutes"],2500/sample[0],abs_tol=.05) for r in rows))
     def media():
         rows=read("forever-positive-final")
+        release=read("dev-smoke")["foreverWorker"]
+        revision=read("replay-final/foreversims")[0]["revision"]
         return (len(rows)==8 and {(r["lang"],r["width"],r["place"]) for r in rows}==
                 {(lang,width,zone) for lang,width in SCREENS for zone in ("dire-maul","scholomance")} and
-                all(r["state"]=="done" and r["icons"]==2 and confirmed(r["winner"],r["baseline"],0) for r in rows))
+                all(r["revision"]==release and r["native"]["revision"]==revision and
+                    r["native"]["preset"]=="mage-fire" and r["native"]["emptySlots"]==[] and
+                    r["native"]["changes"]=={"neck":r["winner"]["changes"][0]["item"]["id"]} and
+                    r["state"]=="done" and r["icons"]==2 and confirmed(r["winner"],r["baseline"],0) for r in rows))
     def ui():
         rows=read("forever-ui")
+        release=read("dev-smoke")["foreverWorker"]
         return (len(rows)==4 and {(r["lang"],r["width"]) for r in rows}==SCREENS and
                 any(r["resumed"] for r in rows) and all(
-                    r["state"]=="done" and not r["errors"] and not r["overflow"] and r["slots"]==[1]
+                    r["revision"]==release and r["state"]=="done" and not r["errors"] and not r["overflow"] and r["slots"]==[1]
                     and r["exhaustive"] and r["gain"]==0 and r["changes"]==0 for r in rows))
     def retail_ui():
         report=read("retail-browser")

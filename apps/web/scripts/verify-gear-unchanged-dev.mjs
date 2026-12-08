@@ -62,10 +62,12 @@ try{
     assert.equal(job.bestDps.gain,0);
     assert.equal(job.bestDps.changes.length,0);
     assert(job.domainExhausted);
+    assert.equal(await page.locator("#auction-results [data-native-check]").count(),0);
+    assert(!job.native&&!job.nativeValue);
     console.log("PASS",lang,width);
     await page.locator("#auction-results").screenshot({path:out+"-result.png"});
     assert.equal(await overflow(),0);assert.deepEqual(errors,[]);
-    rows.push({lang,width,source:request.source,slots:request.slots,state:job.state,resumed,gain:job.bestDps.gain,changes:job.bestDps.changes.length,exhaustive:job.domainExhausted,errors,overflow:await overflow()});
+    rows.push({lang,width,revision:job.revision,source:request.source,slots:request.slots,state:job.state,resumed,gain:job.bestDps.gain,changes:job.bestDps.changes.length,exhaustive:job.domainExhausted,errors,overflow:await overflow()});
     writeFileSync(output+"/forever-ui.json",JSON.stringify(rows,null,2));
     await context.close();
   }

@@ -68,6 +68,13 @@ async function verify(lang,width){
     const pair=page.locator("#auction-results article [role=img] img");
     await page.waitForFunction(()=>[...document.querySelectorAll("#auction-results article [role=img] img")]
       .filter(x=>x.complete&&x.naturalWidth>0).length===2);
+    const preset=page.locator("#auction-results [data-native-check=dps]");
+    await preset.waitFor();
+    assert.equal(await preset.getAttribute("open"),null);
+    assert.equal(await page.locator("#auction-results [data-native-check=value]").count(),0);
+    assert.equal(job.native.preset,"mage-fire");
+    assert.deepEqual(job.native.changes,{neck:change.item.id});
+    assert.deepEqual(job.native.emptySlots,[]);
     await page.locator("#auction-results").screenshot({path:out+"-"+place+".png"});
     for(const [index,item] of [[1,change.item],[0,change.oldItem]]){
       const record=job.records[item.id];
@@ -127,7 +134,7 @@ async function verify(lang,width){
     await library.getByRole("button",{name:/^Save$|^Сохранить$/}).click();
     await library.locator("#fa-saved-"+id).waitFor();
     jobs.push(id);
-    rows.push({lang,width,place,observed,mode:job.mode,state:job.state,winner,baseline:job.baselineDps,engine:job.engineRevision,icons:await pair.count()});
+    rows.push({lang,width,place,revision:job.revision,native:job.native,observed,mode:job.mode,state:job.state,winner,baseline:job.baselineDps,engine:job.engineRevision,icons:await pair.count()});
   }
   for(const id of jobs)await library.locator("#fa-saved-"+id).click();
   const comparison=library.locator("[data-gear-comparison]");
