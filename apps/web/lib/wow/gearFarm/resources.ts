@@ -80,3 +80,16 @@ export function importedResources(balances:Record<number,number>) {
   }
   return values;
 }
+
+// SimC omits zero crest balances. A successful export replaces the whole
+// budget. Removing it also removes the balances it supplied.
+export function replaceImportedBudget(settings:GearFarmSettings, snapshot?:{importId:string;resources:Resources}) {
+  const next={...settings};
+  delete next.importId;
+  for(const key of resourceKeys)delete next[key];
+  if(snapshot){
+    next.importId=snapshot.importId;
+    for(const key of resourceKeys)if(snapshot.resources[key])next[key]=snapshot.resources[key];
+  }
+  return next;
+}

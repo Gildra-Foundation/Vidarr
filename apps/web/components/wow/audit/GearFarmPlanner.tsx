@@ -17,6 +17,7 @@ import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { GearSourceRequest } from "./CharacterEquipment";
 import { requestedFarmRules } from "@/lib/wow/gearFarm/rules";
 import {FarmResources,expense} from "./FarmResources";
+import {replaceImportedBudget} from "@/lib/wow/gearFarm/resources";
 import {FarmImport} from "./FarmImport";
 import {FarmLibrary} from "./FarmLibrary";
 import type {SavedFarm} from "@/lib/wow/gearFarm/library";
@@ -268,7 +269,8 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       </div>
     </div>
     <FarmOptions roleStats={roleStats} settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
-    <FarmImport key={characterSlug} character={characterSlug} settings={settings} change={changeSettings} ru={ru} disabled={canCancel}/>
+    <FarmImport key={preferenceKey} character={characterSlug} importId={settings.importId} ru={ru} disabled={canCancel}
+      change={snapshot=>changeSettings(replaceImportedBudget(JSON.parse(readPreferences()),snapshot))}/>
     <FarmResources settings={settings} change={changeSettings} ru={ru} disabled={canCancel}/>
     <FarmLibrary key={preferenceKey+farmScope.locale} scope={farmScope} disabled={running || canCancel} ru={ru}
       jobId={completed && !invalidBudget ? current?.job?.id : undefined} choice={choice} open={row=>{

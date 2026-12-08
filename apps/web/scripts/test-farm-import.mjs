@@ -126,3 +126,12 @@ for(const invalid of ["# upgrade_currencies=c:3445:2/c:3445:60","# upgrade_curre
   "# upgrade_currencies=c:3443:5/","# upgrade_currencies=c:3445:-1"])
   assert.throws(()=>balances(invalid),/invalid_currency|repeated_section/);
 console.log("PASS empty resource sections, item namespaces, invalid currencies and conflicting SimC records");
+import {replaceImportedBudget,upgradeSteps} from "../lib/wow/gearFarm/resources.ts";
+const old={selectedSlots:["HEAD"],hero:80,myth:20,charges:4,budgetGold:500,importId:"old"};
+const fresh=replaceImportedBudget(old,{importId:"next",resources:importedResources(balances("# upgrade_currencies=c:3443:20").currencies)});
+assert.deepEqual(fresh,{selectedSlots:["HEAD"],veteran:20,budgetGold:500,importId:"next"});
+assert.equal(old.hero,80);
+assert.deepEqual(replaceImportedBudget(fresh),{selectedSlots:["HEAD"],budgetGold:500});
+assert.deepEqual(replaceImportedBudget(old,{importId:"empty",resources:{}}),{selectedSlots:["HEAD"],budgetGold:500,importId:"empty"});
+assert.deepEqual(upgradeSteps({bonuses:{1:{upgrade:{group:617,level:1,seasonId:37}}}},1,fresh),[]);
+console.log("PASS sparse and empty imports remove unaffordable ranks without changing slots or gold");
