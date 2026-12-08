@@ -144,6 +144,7 @@ function ResultsSkeleton() {
 
 export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/ru", snapshot, request }: { characterSlug: string; snapshotKey: string; localePrefix?: "" | "/ru"; request?: GearSourceRequest; snapshot?: CharacterAuditSnapshot }) {
   const ru = localePrefix === "/ru", c = copy[ru ? "ru" : "en"], titleId = useId();
+  const roleStats = snapshot?.specialization.role === "tank" || snapshot?.specialization.role === "healer";
   const preferenceKey = farmPreferencesKey(characterSlug, snapshotKey);
   const readPreferences = useCallback(() => readFarmPreferences(preferenceKey), [preferenceKey]);
   const rawPreferences = useSyncExternalStore(subscribeFarmPreferences, readPreferences, () => defaultFarmPreferences);
@@ -216,7 +217,8 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       {settings.dungeonDifficulty === "mythic-plus" ? <div className={tools.field}><label htmlFor={`${titleId}-key`}>{c.keyLevel}</label><AtlasValyroSelect native id={`${titleId}-key`} value={String(settings.mythicKeyLevel)}
         options={Array.from({ length: farmMythicKeyBounds.max - farmMythicKeyBounds.min + 1 }, (_, index) => ({ value: String(index + farmMythicKeyBounds.min), label: `+${index + farmMythicKeyBounds.min}` }))}
         onValueChange={value => changeSettings({ ...settings, mythicKeyLevel: Number(value) })} /></div> : null}
-      <FarmObjective settings={settings} ru={ru} change={changeSettings} />
+      {roleStats ? <div className={tools.field}>{ru?"Сравнение":"Compare"}<strong>{snapshot.specialization.role==="tank" ? ru?"Выносливость":"Stamina" : ru?"Интеллект":"Intellect"}</strong></div>
+        : <FarmObjective settings={settings} ru={ru} change={changeSettings} />}
       <div className={tools.actions}>
         {!selected.length && previous && previous.characterSlug===characterSlug && previous.profileKey===snapshotKey && previous.locale===farmScope.locale &&
           <button type="button" className={tools.quiet} data-farm-last onClick={()=>{
@@ -227,7 +229,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
         <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length || invalidBudget || noSources} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
       </div>
     </div>
-    <FarmOptions settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
+    <FarmOptions roleStats={roleStats} settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
     <FarmFilters settings={settings} ru={ru} change={changeSettings} disabled={canCancel}/>
     {noSources && <span className={tools.status}>{ru?"Выбери локацию":"Select a location"}</span>}
     {settings.vault && <span className={tools.status}>{ru?"Один возможный предмет. Содержимое личного хранилища неизвестно.":"One possible reward. Your personal Vault contents are unknown."}</span>}

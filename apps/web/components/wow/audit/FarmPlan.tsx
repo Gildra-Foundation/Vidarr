@@ -21,7 +21,7 @@ export function FarmObjective({settings, ru, change}: Controls) {
   </div>;
 }
 
-export function FarmOptions({settings, ru, change, invalid, setInvalid}: Controls & {invalid: boolean; setInvalid: (invalid: boolean) => void}) {
+export function FarmOptions({settings, ru, change, invalid, setInvalid, roleStats}: Controls & {roleStats?:boolean; invalid: boolean; setInvalid: (invalid: boolean) => void}) {
   const id = useId();
   const combined = settings.sources === "combined", enhanced = settings.enhancementMode === "enhanced";
   const paid = combined || enhanced;
@@ -32,13 +32,13 @@ export function FarmOptions({settings, ru, change, invalid, setInvalid}: Control
   };
   return <details className={styles.moreTargets} data-farm-options>
     <summary>{[settings.vault ? (ru?"Великое хранилище":"Great Vault") : combined ? (ru ? "Добыча + рынок" : "Loot + market") : (ru ? "Только добыча" : "Loot only"),
-      settings.scenario === "aoe" ? "AoE" : settings.scenario === "execute" ? (ru ? "Добивание" : "Execute") : (ru ? "Одна цель" : "Single target"),
-      settings.mode === "full" ? (ru ? "Полный подбор" : "Full search") : (ru ? "Быстрый подбор" : "Quick search"),
+      roleStats ? "" : settings.scenario === "aoe" ? "AoE" : settings.scenario === "execute" ? (ru ? "Добивание" : "Execute") : (ru ? "Одна цель" : "Single target"),
+      roleStats ? "" : settings.mode === "full" ? (ru ? "Полный подбор" : "Full search") : (ru ? "Быстрый подбор" : "Quick search"),
       enhanced ? (ru ? "Чары и камни" : "Enchants and gems") : "", paid ? formatGold(settings.budgetGold! * 10000, ru ? "ru" : "en") : ""].filter(Boolean).join(" · ")}</summary>
     <div className={tools.fields}>
       <div className={tools.field}><label htmlFor={id+"-sources"}>{ru ? "Источники" : "Sources"}</label>
         <AtlasValyroSelect native id={id+"-sources"} value={settings.vault ? "vault" : settings.sources ?? "loot"} options={[
-          {value:"loot",label:ru ? "Только добыча" : "Loot only"}, {value:"combined",label:ru ? "Добыча + рынок" : "Loot + market"},
+          {value:"loot",label:ru ? "Только добыча" : "Loot only"}, ...(roleStats ? [] : [{value:"combined",label:ru ? "Добыча + рынок" : "Loot + market"}]),
           {value:"vault",label:ru?"Великое хранилище":"Great Vault"},
         ]} onValueChange={value => {
           if (value !== "vault") return toggle(value === "combined",enhanced);
@@ -46,7 +46,7 @@ export function FarmOptions({settings, ru, change, invalid, setInvalid}: Control
           change({...settings,vault:true,sources:undefined,enhancementMode:undefined,budgetGold:undefined,thisWeek:undefined,
             excludedSources:undefined,dungeonDifficulty:"mythic-plus",mythicKeyLevel:settings.mythicKeyLevel ?? 2});
         }} /></div>
-      <div className={tools.field}><label htmlFor={id+"-scenario"}>{ru ? "Бой" : "Encounter"}</label>
+      {!roleStats && <><div className={tools.field}><label htmlFor={id+"-scenario"}>{ru ? "Бой" : "Encounter"}</label>
         <AtlasValyroSelect native id={id+"-scenario"} value={settings.scenario ?? "single-target"} options={[
           {value:"single-target",label:ru ? "Одна цель" : "Single target"}, {value:"aoe",label:ru ? "AoE · 5 целей" : "AoE · 5 targets"},
           {value:"execute",label:ru ? "Добивание" : "Execute"},
@@ -55,6 +55,7 @@ export function FarmOptions({settings, ru, change, invalid, setInvalid}: Control
         <AtlasValyroSelect native id={id+"-mode"} value={settings.mode ?? "quick"} options={[
           {value:"quick",label:ru ? "Быстрый" : "Quick"}, {value:"full",label:ru ? "Полный" : "Full"},
         ]} onValueChange={value => change({...settings,mode:value as GearFarmSettings["mode"]})} /></div>
+      </>}
       {paid && <div className={tools.field}><label htmlFor={id+"-budget"}>{ru ? "Бюджет в золоте" : "Gold budget"}</label>
         <input id={id+"-budget"} type="number" min="1" max="10000000" step="1" inputMode="numeric" required
           aria-invalid={invalid} defaultValue={settings.budgetGold} onChange={event => {
@@ -64,7 +65,7 @@ export function FarmOptions({settings, ru, change, invalid, setInvalid}: Control
           }} />
         {invalid && <span role="alert">{ru ? "От 1 до 10 000 000 золотых" : "Enter 1 to 10,000,000 gold"}</span>}</div>}
     </div>
-    {!settings.vault && <label className={styles.enhance}><input type="checkbox" checked={enhanced} onChange={event => toggle(combined,event.target.checked)} />
+    {!settings.vault && !roleStats && <label className={styles.enhance}><input type="checkbox" checked={enhanced} onChange={event => toggle(combined,event.target.checked)} />
       {ru ? "Подобрать чары и камни" : "Include enchants and gems"}</label>}
   </details>;
 }
