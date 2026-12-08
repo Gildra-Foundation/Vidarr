@@ -8,6 +8,7 @@ import {farmCandidate} from "./planner";
 import {prepareFarmSet} from "./loadouts";
 import {withVariant,type resolveFarmRewards} from "./rewards";
 import type {FarmSimulationOption} from "./confirmation";
+import {roleBuildFor,roleEngine} from "./roleEngine";
 import {usesAuditedItemParser} from "../gearItemModifiers";
 import {inventoryModifiers,type InventoryExport} from "../gear/simcImport";
 import type {FarmActivity,FarmTarget} from "./types";
@@ -37,13 +38,13 @@ export async function resolveInventory(data:InventoryExport,input:Parameters<typ
   if(!probes.length)return {options,activity,skipped:data.skipped};
   const ids=[...new Set(probes.map(p=>p.row.id))];
   const entities=await lookupGearEntities(ids,input.locale==="ru"?"ru_RU":"en_US",signal);
-  const metadata=await resolveAuctionVariants({offers:probes.map(({slot,offer})=>({slot,offer})),spec:theme.slug,
+  const metadata=await resolveAuctionVariants({farmBuild:roleBuildFor(theme.role),offers:probes.map(({slot,offer})=>({slot,offer})),spec:theme.slug,
     characterLevel:character.level,parallelBatches:true,batchLimit:64,signal});
   const accepted=new Set<number>();
   for(const {slotType,row,copy,offer} of probes) {
     const actual=metadata.variants.get(auctionVariantKey(offer)),entity=entities.find(e=>e.externalId===row.id);
     const current=equipment.find(e=>e.slotType===slotType);
-    if(row.craftingQuality&&!usesAuditedItemParser(metadata.engine))continue;
+    if(row.craftingQuality&&metadata.engine!==roleEngine&&!usesAuditedItemParser(metadata.engine))continue;
     if(!current||!actual||actual.error||actual.requiredLevel>character.level||!entity)continue;
     const candidate=farmCandidate(withVariant(entity,offer,actual),{classId:character.playableClass.id,specId,
       characterLevel:character.level,raceId:character.playableRace.id,faction:character.faction.type,

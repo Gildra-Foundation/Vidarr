@@ -11,6 +11,7 @@ import type { BattleNetSimulationSnapshot } from "../battleNetCharacterDetails";
 import type { AuctionOffer } from "../auctionMarket";
 import { auctionVariantKey, resolvedAuctionVariant, type ResolvedAuctionVariant } from "../auctionItemVariant";
 import { type AuctionItemReference, getAuctionItemReferences, nativeMatchesItemReference, parseAuctionItemReference } from "../auctionItemReference";
+import {roleBuildFor} from "./roleEngine";
 import { resolveAuctionVariants } from "../auctionVariantResolver";
 import { normalizeInventoryType, type GearLoadoutItem } from "../gearCompatibility";
 import type { CatalogGearEntity } from "../gearCandidates";
@@ -408,7 +409,8 @@ export async function resolveFarmRewards(input: {
     ...ids.flatMap((id) => references.has(id) ? [{ offer: references.get(id)!.offer, slot: slot(probes.find((probe) => probe.target.itemId === id)!.target.slotType) }] : []),
     ...probes.map((probe) => ({ offer: probe.offer, slot: slot(probe.target.slotType) })),
   ];
-  const metadata = await resolveAuctionVariants({offers:requests, parallelBatches: true, batchLimit: 64, spec: theme.slug, characterLevel: character.level, signal,
+  const farmBuild=roleBuildFor(theme.role,live.build);
+  const metadata = await resolveAuctionVariants({farmBuild, offers:requests, parallelBatches: true, batchLimit: 64, spec: theme.slug, characterLevel: character.level, signal,
   onProgress: (completed, total) => input.onProgress?.({ phase: "rewards", completed, total }) });
   const season = currentGearSeason();
   // Some healer profiles cannot initialize SimC's attack-only item probe.
@@ -417,7 +419,7 @@ export async function resolveFarmRewards(input: {
   if (["healer","tank"].includes(theme.role) && [...metadata.variants.values()].every(row=>row.error==="item_resolution_failed")) {
     const sibling=talentSpecThemes.find(t=>t.classId===theme.classId && ["melee","ranged"].includes(t.role));
     if (sibling) {
-      const retry=await resolveAuctionVariants({offers:requests,parallelBatches:true,batchLimit:64,spec:sibling.slug,characterLevel:character.level,signal});
+      const retry=await resolveAuctionVariants({farmBuild,offers:requests,parallelBatches:true,batchLimit:64,spec:sibling.slug,characterLevel:character.level,signal});
       if (retry.engine && (!metadata.engine || retry.engine === metadata.engine)) {
         metadata.engine = retry.engine;
         for (const [key,row] of retry.variants) if (!row.error) metadata.variants.set(key,row);

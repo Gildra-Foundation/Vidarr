@@ -1,3 +1,4 @@
+import {roleBuild,roleBuildHeader,roleEngine} from "./roleEngine";
 import {rankRoleTargets} from "./role";
 import {prepareGearLoadout} from "../gearSimulation";
 import type {GearLoadoutItem} from "../gearCompatibility";
@@ -6,16 +7,16 @@ import type {FarmProgress} from "./types";
 import type {BattleNetSimulationSnapshot} from "../battleNetCharacterDetails";
 
 type Profile="melee"|"magic";
-type Reading={profile:Profile;dtps:number;healing:number;absorption:number;deaths:number;samples:number};
+type Reading={profile:Profile;dtps:number;dtpsStandardError:number;healing:number;absorption:number;deaths:number;samples:number};
 export type TankTrial={engine:string;before:Reading;after:Reading};
 
 export function tankReading(row:{engine:string;iterations:number;tank?:Reading;fightLengthSeconds:number},
   profile:Profile,iterations:number,engine?:string) {
   const reading=row.tank;
-  if(!reading||reading.profile!==profile||!row.engine?.startsWith("SimulationCraft ")||
+  if(!reading||reading.profile!==profile||row.engine!==roleEngine||
     (engine&&engine!==row.engine)||row.iterations!==iterations||row.fightLengthSeconds!==120||
     reading.samples!==iterations-1||!Number.isInteger(reading.deaths)||reading.deaths>reading.samples||
-    [reading.dtps,reading.healing,reading.absorption,reading.deaths].some(n=>!Number.isFinite(n)||n<0))
+    [reading.dtps,reading.dtpsStandardError,reading.healing,reading.absorption,reading.deaths].some(n=>!Number.isFinite(n)||n<0))
     throw new Error("unverified_tank_result");
   return reading;
 }
@@ -38,13 +39,13 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
     progress({phase:"simulating",completed:executions++,total});
     const url=(process.env.ROTATION_WORKER_URL??"http://127.0.0.1:58082").replace(/\/$/,"");
     const res=await fetch(url+"/v1/wow/rotation/simulations",{method:"POST",cache:"no-store",
-      headers:{"Content-Type":"application/json","X-Gildra-Tank-Profile":profile},
+      headers:{"Content-Type":"application/json","X-Gildra-Tank-Profile":profile,[roleBuildHeader]:roleBuild},
       signal:AbortSignal.any([signal,AbortSignal.timeout(50000)]),
       body:JSON.stringify({spec,scenario:"single-target",fightLengthSeconds:120,targets:1,
         precision:full?"auction-finalist":"auction-candidate",actionListMode:"native",
         talentLoadout:armory.activeTalentLoadout,armory:{profile:armory.profile,specializations:armory.specializations,equipment:prepared.equipment},
         ...(option?{gearChanges:prepared.changes}:{})})});
-    if(!res.ok||res.headers.get("x-gildra-engine")!=="simulationcraft")throw new Error("simulation_unavailable");
+    if(!res.ok||res.headers.get(roleBuildHeader)!==roleBuild||res.headers.get("x-gildra-engine")!=="simulationcraft")throw new Error("simulation_unavailable");
     const row=await res.json();
     const reading=tankReading(row,profile,full?750:100,engine);
     engine=row.engine;

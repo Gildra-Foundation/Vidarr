@@ -1,4 +1,5 @@
 import "server-only";
+import {roleBuild,roleBuildHeader,roleEngine} from "./gearFarm/roleEngine";
 import { auctionVariantChange, auctionVariantKey, type ResolvedAuctionVariant } from "./auctionItemVariant";
 import type { AuctionOffer } from "./auctionMarket";
 type VariantResolutionInput = {
@@ -9,6 +10,7 @@ type VariantResolutionInput = {
   batchLimit?: 16 | 64;
   /** Only supplied after this search has verified its current worker. */
   expectedEngine?: string;
+  farmBuild?: typeof roleBuild;
   parallelBatches?: boolean;
   spec: string;
   characterLevel: number;
@@ -25,8 +27,9 @@ const facts = new Map<string, { expires: number; item: ResolvedAuctionVariant }>
 export async function resolveAuctionVariants(input: VariantResolutionInput) {
   input.signal.throwIfAborted();
   const engine = input.expectedEngine;
+  if(input.farmBuild&&engine&&engine!==roleEngine)throw new Error("simulation_version_changed");
   if (!engine || !input.offers.length || input.onProgress) return resolveUncached(input);
-  const prefix = JSON.stringify([process.env.ROTATION_WORKER_URL, engine, input.spec, input.characterLevel]);
+  const prefix = JSON.stringify([process.env.ROTATION_WORKER_URL, input.farmBuild, engine, input.spec, input.characterLevel]);
   const unique = new Map(input.offers.map(row => [auctionVariantKey(row.offer), row]));
   const hits = new Map<string, ResolvedAuctionVariant>();
   const missing: typeof input.offers = [];
@@ -103,7 +106,8 @@ async function resolveVariantPages(input: VariantResolutionInput, unique: Varian
     const request = () => fetch(`${(process.env.ROTATION_WORKER_URL ?? "http://127.0.0.1:58082").replace(/\/$/, "")}/v1/wow/gear/variants`, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        ...(input.farmBuild?{[roleBuildHeader]:input.farmBuild}:{})
       },
       cache: "no-store",
       signal,
@@ -131,6 +135,9 @@ async function resolveVariantPages(input: VariantResolutionInput, unique: Varian
     }
     if (!response.ok || response.headers.get("x-gildra-engine") !== "simulationcraft") throw new Error(payload.code === "variant_metadata_worker_upgrade_required" ? payload.code : "variant_resolution_unavailable");
     if (!Array.isArray(payload.variants) || payload.variants.length !== variants.length) throw new Error("invalid_variant_resolution");
+    if(input.farmBuild&&(response.headers.get(roleBuildHeader)!==roleBuild||
+        (payload.engine!==roleEngine && (payload.engine||payload.variants.some(row=>!row.error)))))
+      throw new Error("simulation_version_changed");
     const expected = new Map(variants.map(v => [v.key, v.change.itemId]));
     const seen = new Set<string>();
     for (const item of payload.variants) {
