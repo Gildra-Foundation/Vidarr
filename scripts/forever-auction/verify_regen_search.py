@@ -39,28 +39,40 @@ RANGED_CASES = (
 )
 
 
-def cases(ranged=False):
-    for key, spec, slot, zone, ident, old in (RANGED_CASES if ranged else CASES):
+PIERCING_CASES = (
+    ("ring", "mage-fire", 10, "scarlet-monastery", 274295, None),
+    ("robe", "mage-fire", 4, "sunken-temple", 10806, None),
+    ("crown", "mage-fire", 0, "dire-maul", 18526, None),
+    ("shoulder", "mage-fire", 2, "city-of-dalaran", 273051, None),
+    ("below", "mage-fire", 4, "blackrock-depths", 11924, None),
+    ("wrist", "shaman-elemental", 5, "alcaz-prison", 276736, None),
+    ("shadow", "priest-shadow", 10, "scarlet-monastery", 274295, None),
+    ("fire", "warlock-destruction", 4, "sunken-temple", 10806, None),
+)
+
+
+def cases(ranged=False, piercing=False):
+    for key, spec, slot, zone, ident, old in (PIERCING_CASES if piercing else RANGED_CASES if ranged else CASES):
         profile = control(spec, slot)
         if old:
             profile["raid"]["parties"][0]["players"][0]["equipment"]["items"][slot] = {"id": old}
         yield key, spec, ident, dict(profile=profile, source="loot", mode="full", locations=[zone], slots=[slot])
 
 
-def capture(out, before, ranged=False):
-    for key, spec, ident, request in cases(ranged):
+def capture(out, before, ranged=False, piercing=False):
+    for key, spec, ident, request in cases(ranged, piercing):
         job = run(request)
         row = {k: job[k] for k in FIELDS if k in job}
         (out / (key+".json")).write_text(json.dumps(row, indent=2) + "\n")
         print(key, spec, job["scored"], job["bestDps"]["gain"], flush=True)
 
 
-def verify(before, out, database, reference, native, live, ranged=False):
+def verify(before, out, database, reference, native, live, ranged=False, piercing=False):
     require((reference/"WOWSIMS-REVISION").read_text().strip() == WOWSIMS, "Unexpected WoWSims")
     catalog = MarketCatalog.load(database)
     rows = []
     with Reference(reference/"score") as engine:
-        for key, spec, ident, request in cases(ranged):
+        for key, spec, ident, request in cases(ranged, piercing):
             previous = json.loads((before/(key+".json")).read_bytes())
             index, = request["slots"]
             w = previous["bestDps"]
@@ -127,10 +139,12 @@ if __name__ == "__main__":
     parser.add_argument("--live", action="store_true")
     for flag in ("before", "database", "reference", "native"):
         parser.add_argument("--"+flag, type=Path)
-    parser.add_argument("--passive-ranged", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--passive-ranged", action="store_true")
+    group.add_argument("--piercing", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     if args.capture:
-        capture(args.out, args.capture == "before", args.passive_ranged)
+        capture(args.out, args.capture == "before", args.passive_ranged, args.piercing)
     else:
-        verify(args.before, args.out, args.database, args.reference, args.native, args.live, args.passive_ranged)
+        verify(args.before, args.out, args.database, args.reference, args.native, args.live, args.passive_ranged, args.piercing)
