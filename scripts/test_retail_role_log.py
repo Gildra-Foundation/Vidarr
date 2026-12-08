@@ -1,0 +1,73 @@
+"""Non-personal controls for the offline v22 event reader."""
+
+import json
+import unittest
+
+from retail_role_log import analyze
+
+
+def record(*fields):
+    return "12/2/2026 10:00:00.001  " + ",".join(map(str, fields)) + "\n"
+
+
+def combatant(key, spec):
+    return record("COMBATANT_INFO", key, *([0] * 23), spec, "[]")
+
+
+def event(name, source, target, suffix):
+    spell = (2061, '"A, spell"', 2) if name.startswith("SPELL") else ()
+    return record(name, source, '"Private, source"', 0, 0, target, '"Private target"', 0, 0,
+                  *spell, *([0] * 19), *suffix)
+
+
+HEADER = record("COMBAT_LOG_VERSION", 22, "ADVANCED_LOG_ENABLED", 1, "BUILD_VERSION", "12.1.7", "PROJECT_ID", 1)
+START = record("ENCOUNTER_START", 123, '"First, boss"', 8, 2, 1)
+END = record("ENCOUNTER_END", 123, '"First, boss"', 8, 2, 1, 120000)
+PARTY = [combatant("Tank-A", 581), combatant("Healer-B", 257)]
+HIT = [800, 900, -1, 1, 0, 0, 100, "nil", "nil", "nil"]
+HEAL = event("SPELL_HEAL", "Healer-B", "Tank-A", [90, 100, 25, 0, "nil"])
+BASE = [HEADER, START, *PARTY, HEAL, END]
+
+
+class TestCombatLog(unittest.TestCase):
+    def test_pairing_and_privacy(self):
+        rows = [event(k, "boss", "Tank-A", HIT) for k in ("SWING_DAMAGE", "SWING_DAMAGE_LANDED")]
+        rows += [event("SPELL_DAMAGE", "boss", "Tank-A", HIT + ["AOE"]),
+                 event("SPELL_DAMAGE", "Tank-A", "boss", HIT + ["ST"]),
+                 event("SPELL_PERIODIC_HEAL", "Healer-B", "Tank-A", [20, 20, 4, 0, "nil"]),
+                 event("SPELL_HEAL", "Tank-A", "Tank-A", [100, 100, 0, 0, "nil"])]
+        doc = analyze([*BASE[:-1], *rows, END, *BASE[1:]])
+        self.assertFalse(doc["calibration"])
+        one, two = doc["encounters"]
+        tank, healer = one["roles"]
+        self.assertEqual(tank, {"spec": 581, "hits": 2, "SWING_DAMAGE_LANDED": 800, "SPELL_DAMAGE": 800})
+        self.assertEqual(healer, {"spec": 257, "heals": 2, "amount": 110, "overheal": 29, "bySpell:2061": 81})
+        self.assertEqual(two["roles"][1]["heals"], 1)
+        for key in ("Tank-A", "Healer-B", "Private", "First", "12/2/2026"):
+            self.assertNotIn(key, json.dumps(doc))
+
+    def test_build_boundaries(self):
+        historical = HEADER.replace("12.1.7", "12.0.5")
+        old = [historical, *BASE[1:]]
+        self.assertEqual(analyze(old, "12.0.5")["client"], "12.0.5")
+        for log in (old, BASE + old, BASE[1:], [HEADER.replace("22,", "21,"), *BASE[1:]],
+                    [HEADER.replace("ENABLED,1", "ENABLED,0"), *BASE[1:]],
+                    [HEADER.replace("PROJECT_ID,1", "PROJECT_ID,2"), *BASE[1:]]):
+            with self.assertRaises(ValueError):
+                analyze(log)
+
+    def test_incomplete_or_corrupt(self):
+        for log in (BASE[:-1], [*BASE, END], [HEADER, START, START, *BASE[2:]],
+                    [HEADER, START, *PARTY, END], [HEADER, START, PARTY[1], HEAL, END],
+                    [HEADER, START, *PARTY, *PARTY, HEAL, END],
+                    [*BASE[:-1], END.replace("123,", "124,")], [*BASE[:-1], END.replace("120000", "0")],
+                    [*BASE[:-2], HEAL.replace(",90,", ",1,"), END],
+                    [*BASE[:-2], HEAL.replace(",90,", ",nan,"), END],
+                    [*BASE[:-2], HEAL.rsplit(",", 1)[0], END],
+                    [*BASE[:-2], event("SPELL_DAMAGE", "boss", "Tank-A", HIT[:-1]), END]):
+            with self.assertRaises(ValueError):
+                analyze(log)
+
+
+if __name__ == "__main__":
+    unittest.main()
