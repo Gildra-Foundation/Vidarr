@@ -247,6 +247,63 @@ def route_coverage(table, probes):
     return bool(expected) and not probes["missing"] and len(actual)==len(set(actual)) and set(actual)==set(expected)
 
 
+def native_probe(r, expected, race, repeat):
+    from re import fullmatch
+    orc=r["spec"]=="warrior-fury-orc-control"
+    faction="horde" if orc else "alliance"
+    routes=sorted([slug,npc] for (slug,npc),blocked in expected[r["id"]].items() if faction not in blocked)
+    return (type(r["id"]) is int and orc==(r["id"]==9398) and r["race"]==race and
+            routes and sorted(r["routes"])==routes and r["stats"] and
+            all(type(v) in (int,float) and math.isfinite(v) for v in r["stats"].values()) and
+            r["iterations"]==(64 if repeat else 750) and
+            r["direct"]==r["probe"] and fullmatch("[a-f0-9]{64}",r["direct"]))
+
+
+def native_vectors(table, report, revision, loot_hash):
+    from collections import Counter
+    races={"druid-balance":"Night Elf","shaman-elemental":"Dwarf","warrior-fury-orc-control":"Orc",
+           **{spec:"Human" for spec in ("hunter-marksmanship","mage-fire","paladin-retribution",
+              "priest-shadow","rogue-combat","warlock-destruction","warrior-fury")}}
+    slots=set("head waist finger2 finger1 feet wrist neck trinket2 back chest trinket1 shoulders legs hands".split())
+    expected={}
+    for slug,zone in table["sources"].items():
+        if slug not in RAIDS:
+            for d in zone["drops"]:
+                expected.setdefault(d["id"],{})[slug,d["npcId"]]=d.get("friendly",[])
+    rows=report["rows"]
+    checked={r["id"] for r in rows}
+    omitted=report["excluded"]
+    if not (report["revision"]==revision and report["catalog"]==table["catalog"] and
+            report["loot"]==loot_hash and report["seed"]==3241701 and report["seconds"]==120 and
+            len(rows)==len(checked)==362 and len(expected)==827 and
+            {str(i) for i in set(expected)-checked}==set(omitted) and checked<=set(expected) and
+            Counter(omitted.values())=={"Weapon or ranged slot":260,"Conditional effect or set":161,
+                "Extra scaling effects":12,"StatBonusArmor has no verified market conversion for spec":22,
+                "StatSpellPiercing has no verified market conversion for spec":10} and
+            {r["slot"] for r in rows}==slots and {r["spec"] for r in rows}==set(races)):
+        return False
+    seen=set()
+    for r in rows:
+        if not native_probe(r,expected,races[r["spec"]],r["spec"] in seen):
+            return False
+        seen.add(r["spec"])
+    return True
+
+
+def native_match(run, row, goal, revision):
+    check=row["presetCheck"]
+    slots={"1":"neck","10":"finger1"}
+    return (matches_replay(run,goal,row) and check==run["native" if goal=="bestDps" else "nativeValue"]
+            and check["preset"]==row["spec"] and check["engine"]=="ForeverSims" and check["revision"]==revision
+            and all(set(item)=={"id"} for item in row["changes"].values())
+            and check["changes"]=={slots[k]:item["id"] for k,item in row["changes"].items()}
+            and check["emptySlots"]==[slots[k] for k in row["changes"]]
+            and check["iterations"]==750 and check["seed"]==3241701 and check["duration"]==120
+            and check["baseline"]>0 and check["dps"]>0 and check["standardError"]>=0
+            and all(math.isfinite(check[k]) for k in ("gain","baseline","dps","standardError"))
+            and math.isclose(check["dps"]-check["baseline"],check["gain"],abs_tol=1e-7,rel_tol=0))
+
+
 def evaluate(root):
     checks={}
     inputs={}
@@ -316,18 +373,26 @@ def evaluate(root):
         revision=read("replay-final/foreversims")[0]["revision"]
         if not (doc["revision"]==mixed["revision"] and doc["engine"]==mixed["engineRevision"] and doc["iterations"]==750 and
                 doc["seed"]==3241701 and len(rows)==11 and len(runs)==9 and
-                matches_replay(mixed,"bestDps",rows[0]) and matches_replay(mixed,"bestValue",rows[1])):
+                native_match(mixed,rows[0],"bestDps",revision) and native_match(mixed,rows[1],"bestValue",revision)):
             return False
-        for run,row in zip(runs,rows[2:],strict=True):
-            check=row["presetCheck"]
-            if not (matches_replay(run,"bestDps",row) and check["preset"]==run["spec"] and
-                    check["engine"]=="ForeverSims" and check["revision"]==revision
-                    and check["changes"]=={"neck":row["changes"]["1"]["id"]} and
-                    check["iterations"]==750 and check["seed"]==doc["seed"] and check["duration"]==120 and
-                    check["baseline"]>0 and check["dps"]>0 and check["standardError"]>=0 and
-                    math.isclose(check["dps"]-check["baseline"],check["gain"],abs_tol=1e-7)):
-                return False
-        return True
+        return all(native_match(run,row,"bestDps",revision) and set(row["changes"])=={"1"}
+                   for run,row in zip(runs,rows[2:],strict=True))
+    def vectors():
+        return native_vectors(read("verified-loot"),read("replay-final/native-drops"),
+                              read("replay-final/foreversims")[0]["revision"],inputs["verified-loot"])
+    def native_ui():
+        report=read("forever-native-ui")
+        run=read("forever-mixed-dev")
+        rows=report["rows"]
+        return (report["revision"]==run["revision"] and report["marketUpdated"]==run["marketUpdated"]
+                and report["engine"]==run["native"]["revision"]==run["nativeValue"]["revision"]
+                and run["native"]["changes"]!=run["nativeValue"]["changes"]
+                and len(rows)==4 and {(r["lang"],r["width"]) for r in rows}==SCREENS
+                and all(r["errors"]==[] and r["overflow"]==0 and
+                    (root/f"forever-native-{r['lang']}-{r['width']}.png").stat().st_size>10000 and
+                    all(r["views"][key]["changes"]==run[field]["changes"] and
+                        r["views"][key]["gain"]==run[field]["gain"] and "DPS · Δ" in r["views"][key]["line"]
+                        for key,field in (("dps","native"),("value","nativeValue"))) for r in rows))
     def combined():
         run=read("forever-mixed-dev")
         w=run["bestValue"]
@@ -476,7 +541,7 @@ def evaluate(root):
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidDrops",raids),("nativePresets",native),
-            ("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
+            ("nativeVectors",vectors),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),

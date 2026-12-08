@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -50,6 +50,31 @@ class Acceptance(unittest.TestCase):
         for diff in (dict(changes={"1":{"id":4}}),dict(standardError=.31),dict(dps=105.0001),
                      dict(baseline=90),dict(goal="bestValue"),dict(spec="rogue-combat")):
             self.assertFalse(matches_replay(run,"bestDps",replay|diff))
+
+    def test_native_probe_requires_matching_samples_hostile_source_and_finite_stats(self):
+        expected={9398:{("uldaman",7):["alliance"]}}
+        row=dict(spec="warrior-fury-orc-control",id=9398,race="Orc",stats={"armor":10},
+                 routes=[["uldaman",7]],iterations=750,direct="a"*64,probe="a"*64)
+        self.assertTrue(native_probe(row,expected,"Orc",False))
+        self.assertFalse(native_probe(row,expected,"Orc",True))
+        for diff in (dict(race="Human"),dict(routes=[]),dict(routes=[["uldaman",8]]),
+                     dict(probe="b"*64),dict(probe="z"*64,direct="z"*64),dict(stats={"armor":float("inf")})):
+            self.assertFalse(native_probe(row|diff,expected,"Orc",False))
+        self.assertFalse(native_probe(row,{9398:{("uldaman",7):["horde"]}},"Orc",False))
+
+    def test_native_rechecks_both_slots_against_the_right_live_goal(self):
+        check=dict(engine="ForeverSims",preset="mage-fire",revision="r",changes=dict(neck=5,finger1=9),emptySlots=["neck","finger1"],
+                   iterations=750,seed=3241701,duration=120,baseline=100,dps=105,gain=5,standardError=.2)
+        winner=dict(changes=[dict(slot="Neck",item=dict(id=5)),dict(slot="Finger1",item=dict(id=9))],
+                    dps=208,gain=8,gainStandardError=.3)
+        row=dict(spec="mage-fire",goal="bestValue",changes={"1":{"id":5},"10":{"id":9}},baseline=200,
+                 dps=208,gain=8,standardError=.3,presetCheck=check)
+        run=dict(baselineDps=200,bestValue=winner,nativeValue=check,native=check|dict(gain=2))
+        self.assertTrue(native_match(run,row,"bestValue","r"))
+        self.assertFalse(native_match(run|dict(nativeValue=run["native"]),row,"bestValue","r"))
+        for diff in (dict(changes=dict(neck=5)),dict(emptySlots=["neck"]),dict(iterations=100),dict(gain=4),dict(revision="old"),
+                     dict(standardError=float("inf")),dict(preset="rogue-combat")):
+            self.assertFalse(native_match(run|dict(nativeValue=check|diff),row|dict(presetCheck=check|diff),"bestValue","r"))
 
     def test_both_winners_match_the_exact_auction_and_price(self):
         lot=dict(id=14,buyout=125,quantity=1,item=dict(id=77,bonus_lists=[12]))
