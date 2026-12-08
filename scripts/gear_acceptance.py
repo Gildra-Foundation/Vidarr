@@ -310,6 +310,51 @@ def roll_domain(doc, options, engine):
     return bool(confirmed_rows) and min(confirmed_rows,key=lambda r:(-r["dps"],r["suffix"]))["suffix"]==doc["winner"]
 
 
+def bag_copies(controls,proof,smoke,engine):
+    ring={"id":19147}
+    rolls=[{"id":11118,"random_suffix":s} for s in (13089,13093)]
+    if [r["items"] for r in controls]!=[[ring],[ring,ring],rolls] or len(proof)!=3:
+        return False
+    for i,(job,replay) in enumerate(zip(controls,proof)):
+        w=job["bestDps"]
+        options=[{},ring] if i<2 else [{},{"id":11118,"randomSuffix":13089},{"id":11118,"randomSuffix":13093}]
+        domain=[[a,b] for a in options for b in options if i==1 or not (a and b)]
+        rows=replay["rows"]
+        if not (job["revision"]==smoke["foreverWorker"] and job["engineRevision"]==engine
+                and job["source"]=="loot" and job["mode"]=="full" and job["locations"]==["uldaman"]
+                and job["slots"]==[10,11] and job["randomProperties"] is False and job["manualBags"] is True
+                and job["inventorySkipped"]==0 and job["inventoryCount"]==len(job["items"])
+                and job["domainExhausted"] is True and job["visited"]==int(job["domainSize"])==len(options)**2
+                and job["scored"]==len(domain) and job["simulationFights"]==750*replay["distinct"]
+                and replay["distinct"]==(2 if i==0 else 3) and replay["mirrorsEqual"] is True
+                and replay["samples"]==750 and [r["rings"] for r in rows]==domain
+                and confirmed(w,job["baselineDps"],0) and not w["lots"] and len(w["changes"])==(2 if i==1 else 1)):
+            return False
+        actual=[{},{}]
+        for c in w["changes"]:
+            idx=("Finger1","Finger2").index(c["slot"])
+            if actual[idx] or c["oldItem"] or c["acquisition"]!="owned" or c.get("sources"):
+                return False
+            actual[idx]=c["item"]
+        if actual!=replay["chosen"] or actual not in domain:
+            return False
+        for row in rows:
+            if not (row["dps"]>0 and math.isfinite(row["error"]) and row["error"]>=0 and
+                    math.isclose(row["dps"]-job["baselineDps"],row["gain"],rel_tol=0,abs_tol=1e-8)):
+                return False
+        for row in rows:
+            mirror=rows[domain.index(row["rings"][::-1])]
+            if any(row[k]!=mirror[k] for k in ("gain","dps","error")):
+                return False
+        selected=rows[domain.index(actual)]
+        if not (selected["dps"]==max(r["dps"] for r in rows) and
+                all(math.isclose(x,y,rel_tol=0,abs_tol=1e-8) for x,y in (
+                    (selected["dps"],w["dps"]),(selected["gain"],w["gain"]),(selected["error"],w["gainStandardError"])))):
+            return False
+    return (len({j["baselineDps"] for j in controls})==1 and
+            controls[1]["bestDps"]["gain"]>controls[0]["bestDps"]["gain"])
+
+
 def bag_proof(fmt,run,views,smoke,domain):
     # This proves interoperability on the controlled links only. It cannot
     # attest to an account, a live personal export or actual bank contents.
@@ -665,6 +710,9 @@ def evaluate(root):
         replay=read("forever-suffix-replay")
         return (replay["engine"]==read("replay-final/wowsims")["engine"] and
                 roll_catalog(read("suffix-drops"),read("replay-final/drops"),replay,read("forever-roll-icons")))
+    def copies():
+        return bag_copies(read("forever-bag-copies"),read("forever-bag-replay"),read("dev-smoke"),
+                          read("replay-final/wowsims")["engine"])
     def bags():
         return bag_proof(read("forever-bag-format"),read("forever-bag-dev"),read("forever-bag-ui"),
                          read("dev-smoke"),read("forever-roll-domain"))
@@ -960,7 +1008,7 @@ def evaluate(root):
                 all(report[s]=="healthy" for s in ("web","api","forever-market","simulation","postgres","edge")) and
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
-    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
+    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("setControls",set_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),

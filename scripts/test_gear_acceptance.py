@@ -4,10 +4,34 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_exact_ring_stock_and_full_independent_domain(self):
+        path=Path(__file__).parent/"fixtures"
+        controls,proof=[json.loads((path/f"forever-bag-{name}.json").read_bytes()) for name in ("copies","replay")]
+        def check(jobs=controls,rows=proof):
+            return bag_copies(jobs,rows,dict(foreverWorker=controls[0]["revision"]),controls[0]["engineRevision"])
+        self.assertTrue(check())
+        for idx,key,value in [(0,"inventoryCount",2),(1,"scored",3),(2,"randomProperties",True),(2,"slots",[10])]:
+            jobs=deepcopy(controls)
+            jobs[idx][key]=value
+            self.assertFalse(check(jobs))
+        for idx in range(3):
+            rows=deepcopy(proof)
+            rows[idx]["rows"].pop()
+            self.assertFalse(check(rows=rows))
+            jobs=deepcopy(controls)
+            jobs[idx]["bestDps"]["changes"][0]["acquisition"]="loot"
+            self.assertFalse(check(jobs))
+        jobs=deepcopy(controls)
+        jobs[0]["bestDps"]["changes"]=jobs[1]["bestDps"]["changes"]
+        self.assertFalse(check(jobs))
+        rows=deepcopy(proof)
+        rows[2]["chosen"]=[dict(id=11118,randomSuffix=n) for n in (13089,13093)]
+        self.assertFalse(check(rows=rows))
+
     def test_bag_format_cannot_attest_to_personal_export_or_farm_owned_items(self):
         path=Path(__file__).parent
         domain=json.loads((path/"fixtures/forever-roll-domain.json").read_bytes())
