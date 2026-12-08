@@ -52,8 +52,18 @@ for(const patch of [{dtpsStandardError:undefined},{dtpsStandardError:NaN},{sampl
 console.log("PASS conservative damage comparison, deaths and old saved measurements");
 import {routeTarget,dungeonPriority} from "../lib/wow/gearFarm/itinerary.ts";
 const trial=(profile,delta)=>({engine:row.engine,before:{...row.tank,profile},after:{...row.tank,profile,dtps:row.tank.dtps+delta}});
-const safe={itemId:9,roleGain:{metric:"stamina",gain:5},tank:[trial("magic",-500),trial("melee",10)]};
+const safe={itemId:9,verification:"variant_verified",roleGain:{metric:"stamina",gain:5},tank:[trial("magic",-500),trial("melee",10)]};
 assert(routeTarget(safe));
+// Restored results must still qualify on the item and EHP, not just on the two fights.
+const modeled={...safe,roleGain:{...safe.roleGain,gain:-2,model:{before:10000,after:10050,percent:0.5}}};
+assert(routeTarget(modeled));
+for(const verification of [undefined,"scaling_unverified","item_level","not_upgrade","simulated"])
+  assert(!routeTarget({...safe,verification}));
+for(const gain of [0,-5,NaN,Infinity])
+  assert(!routeTarget({...safe,roleGain:{...safe.roleGain,gain}}));
+for(const change of [{before:0},{after:9990},{percent:0},{percent:NaN},{percent:1},{after:Infinity}])
+  assert(!routeTarget({...modeled,roleGain:{...modeled.roleGain,model:{...modeled.roleGain.model,...change}}}));
+assert(!routeTarget({...modeled,roleGain:{...modeled.roleGain,gain:NaN}}));
 for(const tank of [undefined,[],[trial("magic",0)],[trial("magic",0),trial("magic",0)],
   [trial("magic",400),trial("melee",-700)],[trial("melee",0),{...trial("magic",0),after:{...row.tank,deaths:1}}]]){
   const unsafe={...safe,itemId:10,tank};

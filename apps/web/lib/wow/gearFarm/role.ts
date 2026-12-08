@@ -29,7 +29,14 @@ export function supportsHealerRoute(t:FarmTarget) {
 }
 
 export function supportsRoleRoute(t:FarmTarget) {
-  return t.roleGain?.metric==="stamina"?tankRouteEligible(t.tank):supportsHealerRoute(t);
+  if(t.roleGain?.metric!=="stamina")return supportsHealerRoute(t);
+  const {gain,model}=t.roleGain;
+  if(t.verification!=="variant_verified"||!Number.isFinite(gain)||!tankRouteEligible(t.tank))return false;
+  // A saved comparison can outlive variant verification or the original stat model.
+  if(!model)return gain>0;
+  const {before,after,percent}=model;
+  return before>0&&after>before&&Number.isFinite(percent)&&percent>0.001&&
+    Math.abs(100*(after/before-1)-percent)<1e-8;
 }
 
 export function rankRoleTargets(x:FarmTarget,y:FarmTarget) {
