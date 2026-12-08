@@ -68,7 +68,7 @@ export async function measureFarmSets(input: Run) {
   const measured = input.options.filter(o => ["simulated", "not_upgrade"].includes(o.target.verification))
     .sort((a,b) => Number(b.target.deltaDps) - Number(a.target.deltaDps) || (a.offer?.costCopper ?? 0) - (b.offer?.costCopper ?? 0));
   const gains = measured.filter(o => o.target.verification === "simulated");
-  const cap = (settings.mode === "full" ? 64 : 16) * (1 + (settings.depth ?? 0));
+  const cap = (settings.mode === "full" ? 64 : 16) * (1 + Math.min(3,settings.depth ?? 0));
   const plans: FarmFinalist[] = [];
   for (const o of measured) if (o.measurement) {
     const {costCopper} = prepareFarmSet(input,[o]);

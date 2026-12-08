@@ -32,7 +32,7 @@ type RewardBundle = {
 const data = rewardData as unknown as RewardBundle;
 const tables = data.tables;
 
-const MAX_PROBES = 320;
+
 const contextGroups = Object.fromEntries(tables.ItemCreationContextGroup.map((row) => [row.ID,
   tables.ItemCreationContext.filter((entry) => entry.ItemCreationContextGroupID === row.ID).map((entry) => Number(entry.ItemContext)),
 ]));
@@ -364,7 +364,7 @@ export async function resolveFarmRewards(input: {
           modifiers: [{ type: 9, value: character.level }] } });
     }
   }
-  const probes = fairFarmOrder(eligible, o=>o.activity.id, o=>o.target.slotType, MAX_PROBES * (1 + (input.depth ?? 0)));
+  const probes = fairFarmOrder(eligible, o=>o.activity.id, o=>o.target.slotType, eligible.length);
   searchLimited ||= eligible.length > probes.length;
   if (!probes.length) return { options: [], exactVariants: 0, searchLimited: true };
   const ids = [...new Set(probes.map((probe) => probe.target.itemId))];

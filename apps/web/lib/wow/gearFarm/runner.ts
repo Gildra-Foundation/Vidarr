@@ -185,13 +185,14 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     });
   const equipped = new Map(equipment.flatMap(e => e.presentation ? [[e.slotType, { ...e.presentation, slotType: e.slotType }] as const] : []));
   let market: GearFarmResult["market"];
-  let marketLimited = false;
+  let marketLimited = false, moreMarket = false;
   if (supportsDamage && settings.sources === "combined") {
     progress({ phase: "market", completed: 0, total: 1 });
     try {
       const result = await discoverFarmMarket(input, settings, equipment, character, armory, token, signal);
       rewards.options.push(...result.options);
       marketLimited = result.limited;
+      moreMarket = result.more;
       market = { status: "available", updatedAt: result.updatedAt, variants: result.options.length, measured: 0 };
     } catch {
       signal.throwIfAborted();
@@ -203,7 +204,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     activities, options: supportsDamage ? rewards.options : [], equipment: armory.equipment, loadout,
     specId: armory.activeSpecializationId, characterLevel: character.level, signal, onProgress: progress,
     simulate: measurements.simulate, weightContext: { spec: theme.slug, equipped },
-    concurrency: 2, limit: settings.mode === "full" ? undefined : 32 * (1 + (settings.depth ?? 0)),
+    concurrency: 2, limit: settings.mode === "full" ? 128 : 32, cached: settings.depth ? measurements.cached : undefined,
   });
   if (market) market.measured = rewards.options.filter(o => o.offer && o.target.deltaDps !== undefined).length;
   const sets = confirmation.baseline ? await measureFarmSets({
@@ -252,7 +253,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     profileFingerprint,
     settings,
     coverage: {
-      ...measurements.stats(), enhancedSets: enhanced?.checked, remaining: supportsDamage ? rewards.options.filter(o=>!o.measurement).length : 0, weighted: confirmation.weighted ?? 0,
+      ...measurements.stats(), moreMarket, enhancedSets: enhanced?.checked, remaining: supportsDamage ? rewards.options.filter(o=>!o.measurement).length : 0, weighted: confirmation.weighted ?? 0,
       instancesChecked,
       lootItemsChecked,
       exactVariants: rewards.exactVariants,

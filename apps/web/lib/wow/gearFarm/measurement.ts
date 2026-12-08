@@ -14,9 +14,14 @@ export function farmMeasurements(scope: string, run: FarmSimulation) {
   if (Array.isArray(entries)) for (const [k,v] of entries) if (v.until > Date.now()) records.set(k,v);
   let engine = "", hits = 0, executions = 0;
   const pending = new Map<string, Promise<GearPlanSimulation>>();
+  const keyOf = (prepared:Parameters<FarmSimulation>[0]) => createHash("sha256").update(JSON.stringify([scope, engine, prepared])).digest("hex");
+  const cached = (prepared:Parameters<FarmSimulation>[0]) => {
+    const key = keyOf(prepared);
+    return !!engine && ((cache.get(key) ?? records.get(key))?.until ?? 0) > Date.now();
+  };
   const simulate: FarmSimulation = async (prepared, signal) => {
     signal.throwIfAborted();
-    const key = createHash("sha256").update(JSON.stringify([scope, engine, prepared])).digest("hex");
+    const key = keyOf(prepared);
     if (engine) {
       const entry = cache.get(key) ?? records.get(key);
       if (entry && entry.until > Date.now()) { hits++; return entry.value; }
@@ -43,5 +48,5 @@ export function farmMeasurements(scope: string, run: FarmSimulation) {
     pending.set(key, task);
     return task;
   };
-  return { simulate, stats: () => { if (records.size) disk?.save([...records]); return { cacheHits: hits, executions }; } };
+  return { simulate, cached, stats: () => { if (records.size) disk?.save([...records]); return { cacheHits: hits, executions }; } };
 }

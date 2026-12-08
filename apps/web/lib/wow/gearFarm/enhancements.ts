@@ -18,13 +18,13 @@ type Input = {
   signal: AbortSignal; profileFingerprint: string; progress: (p: FarmProgress) => void;
 };
 export async function enhanceFarmSet(input: Input) {
-  const count = (input.settings.mode === "full" ? 5 : 3) + (input.settings.depth ?? 0);
+  const count = (input.settings.mode === "full" ? 5 : 3) + Math.min(3,input.settings.depth ?? 0);
   const contenders = [...new Map(input.contenders.map(c => [
     JSON.stringify(c.options.map(o => [o.candidate.slotType,o.variantKey,o.offer?.auctionId]).sort()),c])).values()].slice(0,count);
   const pool = [...contenders, undefined];
   const state: AuctionEnhancementStageState = {checkpoints:{}};
   const plans: FarmFinalist[] = [];
-  const limit = 12 + 4*(input.settings.depth ?? 0);
+  const limit = 12 + 4*Math.min(3,input.settings.depth ?? 0);
   let simulations = 0, checked = 0;
   for (const winner of pool) {
     input.signal.throwIfAborted();

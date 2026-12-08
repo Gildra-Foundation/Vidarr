@@ -39,7 +39,7 @@ export function normalizeFarmSettings(input: {
     if (input[key]) extra[key] = true;
   }
   if (input.depth !== undefined) {
-    if (!Number.isInteger(input.depth) || Number(input.depth) < 0 || Number(input.depth) > 4) throw new Error("invalid_farm_settings");
+    if (!Number.isSafeInteger(input.depth) || Number(input.depth) < 0) throw new Error("invalid_farm_settings");
     if (input.depth) extra.depth = Number(input.depth);
   }
   for (const key of ["excludedSources", "excludedItems", "excludedBosses"] as const) {

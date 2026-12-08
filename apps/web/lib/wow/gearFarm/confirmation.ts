@@ -28,7 +28,7 @@ export async function confirmFarmImprovements(input: {
   signal: AbortSignal;
   simulate: FarmSimulation;
   onProgress?: (progress: FarmProgress) => void;
-  limit?: number;
+  limit?: number; cached?: (prepared:ReturnType<typeof prepareGearLoadout>)=>boolean;
   weightContext?: AuctionWeightContext;
   concurrency?: 1 | 2;
 }) {
@@ -73,7 +73,12 @@ export async function confirmFarmImprovements(input: {
       if (score !== undefined) weighted++;
       return {option, score:score ?? baseline.dps};
     }).sort((a,b) => b.score - a.score);
-    selected = fairFarmOrder(ranked.map(row=>row.option), o=>o.activityId, o=>o.target.slotType, limit);
+    const ordered = fairFarmOrder(ranked.map(row=>row.option), o=>o.activityId, o=>o.target.slotType, options.length);
+    let remaining = limit;
+    selected = ordered.filter(o=>{
+      if (input.cached?.(prepare(o))) return true;
+      return remaining-- > 0;
+    });
   }
   let simulations = 1;
   const check = async (option: FarmSimulationOption) => {

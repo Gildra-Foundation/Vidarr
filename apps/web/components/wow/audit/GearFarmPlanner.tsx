@@ -245,7 +245,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       <div className={styles.step}>
         <span className={tools.status}>{(ru?"Проверено ":"Checked ")+new Date(completed.checkedAt).toLocaleString(ru?"ru":"en",{dateStyle:"short",timeStyle:"short"})}
           {completed.coverage.cacheHits ? (ru?" · Из сохранённых ":" · Reused ")+completed.coverage.cacheHits : ""}</span>
-        {!completed.role && completed.coverage.searchLimited && (settings.depth ?? 0)<4 && !!(completed.coverage.remaining || completed.coverage.sets || completed.coverage.enhancedSets) &&
+        {!completed.role && completed.coverage.searchLimited && !!(completed.coverage.remaining || completed.coverage.moreMarket) &&
           <button type="button" className={styles.filter} data-farm-continue onClick={()=>search({...settings,depth:(settings.depth ?? 0)+1})}>
             {ru?"Продолжить поиск":"Continue search"}{completed.coverage.remaining ? " · "+completed.coverage.remaining : ""}</button>}
       </div>
