@@ -8,9 +8,15 @@ import {chromium} from "playwright";
 const output=process.argv[2];
 const hunter=process.argv.includes("--hunter");
 const armor=process.argv.includes("--armor");
-assert(!(hunter&&armor),"Select one control group");
-const prefix=armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const controls=armor
+const changes=process.argv.includes("--transitions");
+assert([hunter,armor,changes].filter(Boolean).length<=1,"Select one control group");
+const prefix=changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const controls=changes
+  ? ["dire-maul","stratholme"].map((location,i)=>({
+      spec:"hunter-marksmanship",index:8,location,item:i?16678:18524,slot:"legs",companion:6473,
+      declined:true,state:i?"exchange":"loss",
+    }))
+  : armor
   ? ["warrior-fury","rogue-combat"].map(spec=>({
       spec,index:3,location:"scholomance",item:18689,slot:"back",
       declined:spec==="rogue-combat",state:spec,
@@ -34,7 +40,11 @@ try {
     // Match market_jobs.demos including the profession required by Robe of the Archmage.
     if(spec==="mage-fire")Object.assign(profile.raid.parties[0].players[0],{profession1:"Engineering",profession2:"Tailoring"});
     const gear=profile.raid.parties[0].players[0].equipment.items;
-    gear[index]={};
+    gear[index]=changes?{id:10410}:{};
+    if(state==="exchange"){
+      gear[5]={id:16681};
+      gear[7]={id:16680};
+    }
     if(companion)gear[4]={id:companion};
     const options=await (await api.get(endpoint)).json();
     assert(!options.signedIn&&!options.latest&&!options.saved.length);
@@ -62,9 +72,17 @@ try {
     assert.equal(job.source,"loot");
     assert(job.domainExhausted&&job.bestDps.changes.length===1);
     assert.deepEqual(job.bestDps.changes[0].item,{id:item});
-    assert.deepEqual(job.bestDps.changes[0].oldItem,{});
+    assert.deepEqual(job.bestDps.changes[0].oldItem,changes?{id:10410}:{});
     if(declined)assert.deepEqual(job.native,{unsupported:true});
     else assert.deepEqual(job.native.changes,{[slot]:item});
+    const effect=job.setEffects?.bestDps;
+    assert.equal(Boolean(effect),Boolean(companion));
+    if(effect){
+      assert(!effect.unavailable&&effect.iterations===750);
+      assert(Math.abs(effect.gain+effect.withoutGain-job.bestDps.gain)<1e-8);
+      assert.deepEqual(effect.lost.map(b=>[b.id,b.count]),changes?[[162,2]]:[]);
+      assert.deepEqual(effect.gained.map(b=>[b.id,b.count]),changes?(state==="exchange"?[[186,3]]:[]):[[hunter?162:122,2]]);
+    }
     const rows=[];
     for(const lang of ["ru","en"])for(const width of [390,1440]){
       const page=await context.newPage(),errors=[];
@@ -82,8 +100,31 @@ try {
         fmt(n.baseline)+" → "+fmt(n.dps)+" DPS · Δ "+fmt(n.gain)+" ± "+fmt(n.standardError);
       assert(content.includes(line));
       assert.equal(content.includes("DPS · Δ"),!declined);
+      const detail=result.locator('[data-set-effect="dps"]');
+      const setLines=[];
+      assert.equal(await detail.count(),effect?1:0);
+      assert.equal(await result.locator("[data-set-unavailable]").count(),0);
+      if(effect){
+        const ru=lang==="ru",signed=n=>(n>0?"+":"")+fmt(n);
+        assert.equal(await detail.getAttribute("open"),null);
+        const summary=detail.locator("summary");
+        await summary.press("Enter");
+        const label=Math.abs(effect.gain)<=1.96*effect.standardError
+          ? (ru?"В пределах погрешности":"Within margin of error") : signed(effect.gain)+" DPS";
+        assert.equal(await summary.innerText(),(ru?"Вклад комплектов":"Set bonuses")+" · "+label);
+        const lines=await detail.locator("p").allTextContents();
+        assert.deepEqual(lines,[
+          ...effect.gained.map(b=>(ru?"Получено":"Gained")+" · "+b.name+" ×"+b.count),
+          ...effect.lost.map(b=>(ru?"Потеряно":"Lost")+" · "+b.name+" ×"+b.count),
+          (ru?"Без изменения бонусов":"Item change alone")+" · "+signed(effect.withoutGain)+" DPS",
+          (ru?"Вклад бонусов уже в итоге":"Bonus effect included in total")+" · "+signed(effect.gain)+" ± "+fmt(effect.standardError)+" DPS",
+          "WoWSims · 750 "+(ru?"боёв":"fights"),
+        ]);
+        assert(await detail.evaluate(el=>el.scrollWidth<=el.clientWidth));
+        setLines.push(await summary.innerText(),...lines);
+      }
       await page.evaluate(()=>document.fonts.ready.then(()=>window.scrollTo({top:0,behavior:"instant"})));
-      const bosses=lang==="ru"?armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
+      const bosses=lang==="ru"?changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
         "Равениан","Сказитель Полкелт","Доктор Теолен Крастинов"]:job.bestDps.changes[0].sources.map(s=>s.boss);
       const text=await result.innerText();
       for(const name of bosses)assert(text.includes(name),name);
@@ -113,12 +154,12 @@ try {
       assert(box&&box.y>100);
       await page.screenshot({fullPage:true,clip:box,path:join(output,prefix+"-"+state+"-"+lang+"-"+width+".png")});
       assert.deepEqual(errors,[]);
-      rows.push({lang,width,overflow,errors,line,bosses,headings,matrix,clipped});
+      rows.push({lang,width,overflow,errors,line,bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
       await page.close();
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
       "bestDps","native","scored","simulationFights","locations","domainExhausted"];
-    reports.push({...(armor?{spec}:hunter?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
+    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(armor||changes?{spec}:hunter?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
       ...Object.fromEntries(fields.map(k=>[k,job[k]]))});
     console.log("PASS",state,job.bestDps.gain,job.native.gain??"unsupported");
     await context.close();
