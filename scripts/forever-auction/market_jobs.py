@@ -315,7 +315,7 @@ def work(job):
         catalog = MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
         book = market_book(snap,catalog,enhanced)
         if source!="market":
-            add_drops(book,body["locations"])
+            add_drops(book,body["locations"],PlayerGear(body["profile"],catalog).faction)
         book.inventory = body.get("owned",[])
         meta = dict(inventoryCount=len(book.inventory),inventorySkipped=body.get("skipped",0),source=source,locations=body.get("locations",[]),house=house,
                     region=snap.get("region"),ruleset=snap.get("ruleset"),marketUpdated=snap.get("updated"),

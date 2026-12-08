@@ -59,6 +59,12 @@
           "boss": "Bazzalan"
         },
         {
+          "id": 14151,
+          "npcId": 11518,
+          "boss": "Jergosh the Invoker",
+          "evidence": "https://azeroth.wiki/forever/items/chanting-blade"
+        },
+        {
           "id": 273005,
           "npcId": 11519,
           "boss": "Bazzalan"
@@ -97,9 +103,27 @@
           "boss": "Sneed"
         },
         {
+          "id": 1937,
+          "npcId": 642,
+          "boss": "Sneed's Shredder",
+          "evidence": "https://azeroth.wiki/forever/items/buzz-saw"
+        },
+        {
+          "id": 2169,
+          "npcId": 642,
+          "boss": "Sneed's Shredder",
+          "evidence": "https://azeroth.wiki/forever/items/buzzer-blade"
+        },
+        {
           "id": 5195,
           "npcId": 643,
           "boss": "Sneed"
+        },
+        {
+          "id": 285292,
+          "npcId": 642,
+          "boss": "Sneed's Shredder",
+          "evidence": "https://azeroth.wiki/forever/items/dull-sawblade"
         },
         {
           "id": 5199,
@@ -509,6 +533,24 @@
           "id": 3078,
           "npcId": 4831,
           "boss": "Lady Sarevess"
+        },
+        {
+          "id": 273840,
+          "npcId": 6243,
+          "boss": "Gelihast",
+          "evidence": "https://azeroth.wiki/forever/items/cursed-murloc-eye"
+        },
+        {
+          "id": 6906,
+          "npcId": 6243,
+          "boss": "Gelihast",
+          "evidence": "https://azeroth.wiki/forever/items/algae-fists"
+        },
+        {
+          "id": 6905,
+          "npcId": 6243,
+          "boss": "Gelihast",
+          "evidence": "https://azeroth.wiki/forever/items/reef-axe"
         },
         {
           "id": 273841,
@@ -988,6 +1030,30 @@
           "boss": "High Inquisitor Fairbanks"
         },
         {
+          "id": 7726,
+          "npcId": 3976,
+          "boss": "Scarlet Commander Mograine",
+          "evidence": "https://azeroth.wiki/forever/items/aegis-of-the-scarlet-commander"
+        },
+        {
+          "id": 7723,
+          "npcId": 3976,
+          "boss": "Scarlet Commander Mograine",
+          "evidence": "https://azeroth.wiki/forever/items/mograine-s-might"
+        },
+        {
+          "id": 7724,
+          "npcId": 3976,
+          "boss": "Scarlet Commander Mograine",
+          "evidence": "https://azeroth.wiki/forever/items/gauntlets-of-divinity"
+        },
+        {
+          "id": 10330,
+          "npcId": 3976,
+          "boss": "Scarlet Commander Mograine",
+          "evidence": "https://azeroth.wiki/forever/items/scarlet-leggings"
+        },
+        {
           "id": 7720,
           "npcId": 3977,
           "boss": "High Inquisitor Whitemane"
@@ -1015,6 +1081,60 @@
       "kind": "dungeon",
       "source": "https://azeroth.wiki/forever/dungeons/uldaman",
       "drops": [
+        {
+          "id": 9400,
+          "npcId": 6906,
+          "boss": "Baelog",
+          "evidence": "https://azeroth.wiki/forever/items/baelog-s-shortbow",
+          "friendly": [
+            "alliance"
+          ]
+        },
+        {
+          "id": 9401,
+          "npcId": 6906,
+          "boss": "Baelog",
+          "evidence": "https://azeroth.wiki/forever/items/nordic-longshank",
+          "friendly": [
+            "alliance"
+          ]
+        },
+        {
+          "id": 9394,
+          "npcId": 6907,
+          "boss": "Eric \\\"The Swift\\\"",
+          "evidence": "https://azeroth.wiki/forever/items/horned-viking-helmet",
+          "friendly": [
+            "alliance"
+          ]
+        },
+        {
+          "id": 9398,
+          "npcId": 6907,
+          "boss": "Eric \\\"The Swift\\\"",
+          "evidence": "https://azeroth.wiki/forever/items/worn-running-boots",
+          "friendly": [
+            "alliance"
+          ]
+        },
+        {
+          "id": 9403,
+          "npcId": 6908,
+          "boss": "Olaf",
+          "evidence": "https://azeroth.wiki/forever/items/battered-viking-shield",
+          "friendly": [
+            "alliance"
+          ]
+        },
+        {
+          "id": 9404,
+          "npcId": 6908,
+          "boss": "Olaf",
+          "evidence": "https://azeroth.wiki/forever/items/olaf-s-all-purpose-shield",
+          "friendly": [
+            "alliance"
+          ]
+        },
         {
           "id": 9407,
           "npcId": 7228,
@@ -1461,6 +1581,24 @@
           "id": 10808,
           "npcId": 5710,
           "boss": "Jammal'an the Prophet"
+        },
+        {
+          "id": 10803,
+          "npcId": 5711,
+          "boss": "Ogom the Wretched",
+          "evidence": "https://azeroth.wiki/forever/items/blade-of-the-wretched"
+        },
+        {
+          "id": 10804,
+          "npcId": 5711,
+          "boss": "Ogom the Wretched",
+          "evidence": "https://azeroth.wiki/forever/items/fist-of-the-damned"
+        },
+        {
+          "id": 10805,
+          "npcId": 5711,
+          "boss": "Ogom the Wretched",
+          "evidence": "https://azeroth.wiki/forever/items/eater-of-the-dead"
         }
       ]
     },
@@ -1569,6 +1707,18 @@
           "id": 22241,
           "npcId": 9041,
           "boss": "Warder Stilgiss"
+        },
+        {
+          "id": 11755,
+          "npcId": 9042,
+          "boss": "Verek",
+          "evidence": "https://azeroth.wiki/forever/items/verek-s-collar"
+        },
+        {
+          "id": 22242,
+          "npcId": 9042,
+          "boss": "Verek",
+          "evidence": "https://azeroth.wiki/forever/items/verek-s-leash"
         },
         {
           "id": 11839,
@@ -1766,9 +1916,177 @@
           "boss": "Emperor Dagran Thaurissan"
         },
         {
+          "id": 11726,
+          "npcId": 9027,
+          "boss": "Gorosh the Dervish",
+          "evidence": "https://azeroth.wiki/forever/items/savage-gladiator-chain"
+        },
+        {
+          "id": 22257,
+          "npcId": 9027,
+          "boss": "Gorosh the Dervish",
+          "evidence": "https://azeroth.wiki/forever/items/bloodclot-band"
+        },
+        {
+          "id": 22266,
+          "npcId": 9027,
+          "boss": "Gorosh the Dervish",
+          "evidence": "https://azeroth.wiki/forever/items/flarethorn"
+        },
+        {
+          "id": 22271,
+          "npcId": 9027,
+          "boss": "Gorosh the Dervish",
+          "evidence": "https://azeroth.wiki/forever/items/leggings-of-frenzied-magic"
+        },
+        {
+          "id": 11702,
+          "npcId": 9028,
+          "boss": "Grizzle",
+          "evidence": "https://azeroth.wiki/forever/items/grizzle-s-skinner"
+        },
+        {
+          "id": 11703,
+          "npcId": 9028,
+          "boss": "Grizzle",
+          "evidence": "https://azeroth.wiki/forever/items/stonewall-girdle"
+        },
+        {
+          "id": 22270,
+          "npcId": 9028,
+          "boss": "Grizzle",
+          "evidence": "https://azeroth.wiki/forever/items/entrenching-boots"
+        },
+        {
+          "id": 11679,
+          "npcId": 9029,
+          "boss": "Eviscerator",
+          "evidence": "https://azeroth.wiki/forever/items/rubicund-armguards"
+        },
+        {
+          "id": 11685,
+          "npcId": 9029,
+          "boss": "Eviscerator",
+          "evidence": "https://azeroth.wiki/forever/items/splinthide-shoulders"
+        },
+        {
+          "id": 11686,
+          "npcId": 9029,
+          "boss": "Eviscerator",
+          "evidence": "https://azeroth.wiki/forever/items/girdle-of-beastial-fury"
+        },
+        {
+          "id": 11730,
+          "npcId": 9029,
+          "boss": "Eviscerator",
+          "evidence": "https://azeroth.wiki/forever/items/savage-gladiator-grips"
+        },
+        {
+          "id": 11662,
+          "npcId": 9030,
+          "boss": "Ok'thor the Breaker",
+          "evidence": "https://azeroth.wiki/forever/items/ban-thok-sash"
+        },
+        {
+          "id": 11665,
+          "npcId": 9030,
+          "boss": "Ok'thor the Breaker",
+          "evidence": "https://azeroth.wiki/forever/items/ogreseer-fists"
+        },
+        {
+          "id": 11728,
+          "npcId": 9030,
+          "boss": "Ok'thor the Breaker",
+          "evidence": "https://azeroth.wiki/forever/items/savage-gladiator-leggings"
+        },
+        {
+          "id": 11677,
+          "npcId": 9031,
+          "boss": "Anub'shiah",
+          "evidence": "https://azeroth.wiki/forever/items/graverot-cape"
+        },
+        {
+          "id": 11678,
+          "npcId": 9031,
+          "boss": "Anub'shiah",
+          "evidence": "https://azeroth.wiki/forever/items/carapace-of-anub-shiah"
+        },
+        {
+          "id": 11731,
+          "npcId": 9031,
+          "boss": "Anub'shiah",
+          "evidence": "https://azeroth.wiki/forever/items/savage-gladiator-greaves"
+        },
+        {
+          "id": 11633,
+          "npcId": 9032,
+          "boss": "Hedrum the Creeper",
+          "evidence": "https://azeroth.wiki/forever/items/spiderfang-carapace"
+        },
+        {
+          "id": 11634,
+          "npcId": 9032,
+          "boss": "Hedrum the Creeper",
+          "evidence": "https://azeroth.wiki/forever/items/silkweb-gloves"
+        },
+        {
+          "id": 11635,
+          "npcId": 9032,
+          "boss": "Hedrum the Creeper",
+          "evidence": "https://azeroth.wiki/forever/items/hookfang-shanker"
+        },
+        {
+          "id": 11729,
+          "npcId": 9032,
+          "boss": "Hedrum the Creeper",
+          "evidence": "https://azeroth.wiki/forever/items/savage-gladiator-helm"
+        },
+        {
+          "id": 22205,
+          "npcId": 9476,
+          "boss": "Watchman Doomgrip",
+          "evidence": "https://azeroth.wiki/forever/items/black-steel-bindings"
+        },
+        {
+          "id": 22254,
+          "npcId": 9476,
+          "boss": "Watchman Doomgrip",
+          "evidence": "https://azeroth.wiki/forever/items/wand-of-eternal-light"
+        },
+        {
+          "id": 22255,
+          "npcId": 9476,
+          "boss": "Watchman Doomgrip",
+          "evidence": "https://azeroth.wiki/forever/items/magma-forged-band"
+        },
+        {
+          "id": 22256,
+          "npcId": 9476,
+          "boss": "Watchman Doomgrip",
+          "evidence": "https://azeroth.wiki/forever/items/mana-shaping-handwraps"
+        },
+        {
           "id": 11803,
           "npcId": 9016,
           "boss": "Bael'Gar"
+        },
+        {
+          "id": 11722,
+          "npcId": 9028,
+          "boss": "Grizzle",
+          "evidence": "https://azeroth.wiki/forever/items/dregmetal-spaulders"
+        },
+        {
+          "id": 11824,
+          "npcId": 9030,
+          "boss": "Ok'thor the Breaker",
+          "evidence": "https://azeroth.wiki/forever/items/cyclopean-band"
+        },
+        {
+          "id": 11675,
+          "npcId": 9031,
+          "boss": "Anub'shiah",
+          "evidence": "https://azeroth.wiki/forever/items/shadefiend-boots"
         },
         {
           "id": 11808,
@@ -2315,6 +2633,12 @@
           "id": 18311,
           "npcId": 14327,
           "boss": "Lethtendris"
+        },
+        {
+          "id": 18354,
+          "npcId": 14349,
+          "boss": "Pimgib",
+          "evidence": "https://azeroth.wiki/forever/items/pimgib-s-collar"
         },
         {
           "id": 18309,
@@ -3213,6 +3537,42 @@
       "source": "https://azeroth.wiki/forever/dungeons/scholomance",
       "drops": [
         {
+          "id": 16734,
+          "npcId": 10506,
+          "boss": "Kirtonos the Herald",
+          "evidence": "https://azeroth.wiki/forever/items/boots-of-valor"
+        },
+        {
+          "id": 13957,
+          "npcId": 10506,
+          "boss": "Kirtonos the Herald",
+          "evidence": "https://azeroth.wiki/forever/items/gargoyle-slashers"
+        },
+        {
+          "id": 13967,
+          "npcId": 10506,
+          "boss": "Kirtonos the Herald",
+          "evidence": "https://azeroth.wiki/forever/items/windreaver-greaves"
+        },
+        {
+          "id": 13969,
+          "npcId": 10506,
+          "boss": "Kirtonos the Herald",
+          "evidence": "https://azeroth.wiki/forever/items/loomguard-armbraces"
+        },
+        {
+          "id": 13983,
+          "npcId": 10506,
+          "boss": "Kirtonos the Herald",
+          "evidence": "https://azeroth.wiki/forever/items/gravestone-war-axe"
+        },
+        {
+          "id": 14024,
+          "npcId": 10506,
+          "boss": "Kirtonos the Herald",
+          "evidence": "https://azeroth.wiki/forever/items/frightalon"
+        },
+        {
           "id": 16701,
           "npcId": 10503,
           "boss": "Jandice Barov"
@@ -3261,6 +3621,18 @@
           "id": 22303,
           "npcId": 16118,
           "boss": "Kormok"
+        },
+        {
+          "id": 16689,
+          "npcId": 10508,
+          "boss": "Ras Frostwhisper",
+          "evidence": "https://azeroth.wiki/forever/items/magister-s-mantle"
+        },
+        {
+          "id": 13314,
+          "npcId": 10508,
+          "boss": "Ras Frostwhisper",
+          "evidence": "https://azeroth.wiki/forever/items/alanna-s-embrace"
         },
         {
           "id": 16710,
@@ -3346,6 +3718,24 @@
           "id": 13951,
           "npcId": 1853,
           "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 13955,
+          "npcId": 10506,
+          "boss": "Kirtonos the Herald",
+          "evidence": "https://azeroth.wiki/forever/items/stoneform-shoulders"
+        },
+        {
+          "id": 13956,
+          "npcId": 10506,
+          "boss": "Kirtonos the Herald",
+          "evidence": "https://azeroth.wiki/forever/items/clutch-of-andros"
+        },
+        {
+          "id": 13960,
+          "npcId": 10506,
+          "boss": "Kirtonos the Herald",
+          "evidence": "https://azeroth.wiki/forever/items/heart-of-the-fiend"
         },
         {
           "id": 14541,
@@ -3748,6 +4138,18 @@
           "id": 273041,
           "npcId": 246008,
           "boss": "Mana Devourer"
+        },
+        {
+          "id": 273043,
+          "npcId": 246016,
+          "boss": "Arcanic Enigma",
+          "evidence": "https://azeroth.wiki/forever/items/wand-of-mana-concentration"
+        },
+        {
+          "id": 273044,
+          "npcId": 246016,
+          "boss": "Arcanic Enigma",
+          "evidence": "https://azeroth.wiki/forever/items/violet-sorcerer-s-robes"
         },
         {
           "id": 273047,

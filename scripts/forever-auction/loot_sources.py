@@ -32,13 +32,17 @@ def selection(body):
     return mode,sorted(ids)
 
 
-def add_drops(book,ids):
+def add_drops(book,ids,faction=None):
     routes = defaultdict(list)
     for slug in ids:
         source = locations()[slug]
         for row in source["drops"]:
+            if row.get("friendly"):
+                side = {1:"alliance", 2:"horde"}.get(faction)
+                if not side or side in row["friendly"]:
+                    continue
             routes[Variant(row["id"])].append(dict(location=slug,kind=source["kind"],zone=source["name"],
-                zoneId=source["zoneId"],boss=row["boss"],npcId=row["npcId"],evidence=source["source"]))
+                zoneId=source["zoneId"],boss=row["boss"],npcId=row["npcId"],evidence=row.get("evidence",source["source"])))
     book.drops = dict(routes)
     book.quote.cache_clear()
     book.counts["dropVariants"] = len(routes)

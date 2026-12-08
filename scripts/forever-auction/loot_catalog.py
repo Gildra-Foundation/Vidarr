@@ -57,6 +57,24 @@ def reconcile(row, zone, catalog, npcs):
     return dict(id=variant.base, npcId=npc_id, boss=npcs[npc_id]["name"])
 
 
+def verified_correction(row, slug, proof, catalog, npcs):
+    # Event headings and NPC names differ. Recheck the item record against
+    # the pinned simulator, never use a fuzzy name or global event alias.
+    if (proof["slug"] != slug or proof["id"] != row["id"] or proof["previous"] != row["boss"]
+            or not re.fullmatch(r"https://azeroth\.wiki/forever/items/[a-z0-9-]+", proof["url"])
+            or not re.fullmatch("[0-9a-f]{64}", proof["sha256"])):
+        raise ValueError("Wrong Forever evidence identity")
+    match = reconcile(dict(row, boss=proof["boss"]), ZONES[slug], catalog, npcs)
+    if not isinstance(match, dict) or match["npcId"] != proof["npcId"]:
+        raise ValueError("Independent creature evidence does not agree with the catalog")
+    match["evidence"] = proof["url"]
+    if "friendly" in proof:
+        if proof["friendly"] not in (["alliance"], ["horde"]):
+            raise ValueError("Invalid friendly faction")
+        match["friendly"] = proof["friendly"]
+    return match
+
+
 def audit(database):
     catalog = MarketCatalog.load(database)
     raw = json.loads(database.read_bytes())
@@ -65,14 +83,23 @@ def audit(database):
     tables = json.loads(TABLE.read_bytes())
     if set(tables)!=set(ZONES):
         raise ValueError("Review changed dungeon list")
+    evidence = json.loads((HERE/"dungeon-evidence.json").read_bytes())
+    proofs = {(row["slug"], row["id"], row["previous"]): row for row in evidence}
+    if len(proofs) != len(evidence):
+        raise ValueError("Duplicate dungeon item proof")
     result = dict(edition="forever", catalog=CATALOG_SHA256, sources={})
-    report = dict(catalog=CATALOG_SHA256, locations={}, excluded=[])
+    report = dict(catalog=CATALOG_SHA256, locations={}, excluded=[], reconciled=[])
     for slug, data in tables.items():
         zone = ZONES[slug]
         counts = Counter()
         drops = []
         for index,row in enumerate(data["loot"]):
             match = reconcile(row,zone,catalog,npcs)
+            if match == "bossOrZone":
+                proof = proofs.pop((slug, row["id"], row["boss"]), None)
+                if proof:
+                    match = verified_correction(row, slug, proof, catalog, npcs)
+                    report["reconciled"].append(proof)
             if isinstance(match,dict) and match not in drops:
                 drops.append(match)
                 counts["verified"] += 1
@@ -82,6 +109,8 @@ def audit(database):
                 report["excluded"].append(dict(slug=slug,row=index,id=row["id"],boss=row["boss"],reason=reason))
         report["locations"][slug] = dict(total=len(data["loot"]),counts=counts,source=data["source"])
         result["sources"][slug] = dict(zoneId=zone,name=zones[zone],kind="dungeon",source=data["source"],drops=drops)
+    if proofs:
+        raise ValueError("Unused dungeon evidence, review changed source rows")
     raids = json.loads((HERE/"raid-evidence.json").read_bytes())
     if set(raids)!={"barrow-deeps","hyjal-summit","onyxias-lair"}:
         raise ValueError("Review changed raid list")
