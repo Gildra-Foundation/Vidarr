@@ -21,10 +21,12 @@ function view(j: Job) {
     ...(j.scope ? { scope: { ...j.scope }, clientRequestId: j.clientRequestId! } : {}) };
 }
 /** Single-process queue. Browser lifetime and request transport never own task cancellation. */
-export function createGearFarmJobStore(options: { now?: () => number; retentionMs?: number; deadlineMs?: number } = {}) {
+export function createGearFarmJobStore(options: { now?: () => number; retentionMs?: number; deadlineMs?: number; concurrency?: number } = {}) {
   const now = options.now ?? Date.now, retention = options.retentionMs ?? 30 * 60_000, deadline = options.deadlineMs ?? 10 * 60_000;
   const jobs = new Map<string, Job>(), queue: string[] = [];
-  let running = false;
+  const concurrency = options.concurrency ?? 1;
+  if (![1,2].includes(concurrency)) throw new Error("invalid_concurrency");
+  let running = 0;
   const retainUntil = (job: Partial<Identity>) => Math.max(now(), Number(job.clientRequestId?.split(":", 1)[0]) || 0) + retention;
   const archive = (owner: string, scope: GearFarmScope) => farmArchive(JSON.stringify(["job",owner,farmScopeKey(scope)]));
   const last = (owner:string, scope:GearFarmScope) =>
@@ -67,8 +69,8 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
     return job;
   }
   async function drain() {
-    if (running) return;
-    running = true;
+    if (running >= concurrency) return;
+    running++;
     try {
       while (queue.length) {
         cleanup();
@@ -111,7 +113,7 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
           if (jobs.get(job.id) === job) job.expiresAt = retainUntil(job);
         }
       }
-    } finally { running = false; }
+    } finally { running--; }
   }
   return {
     enqueue(owner: string, task: Task, identity?: Identity) {
@@ -176,8 +178,8 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
     },
   };
 }
-const state = globalThis as typeof globalThis & { __gildraFarmJobStoreV2?: ReturnType<typeof createGearFarmJobStore> };
-const store = state.__gildraFarmJobStoreV2 ??= createGearFarmJobStore();
+const state = globalThis as typeof globalThis & { __gildraFarmJobStoreV3?: ReturnType<typeof createGearFarmJobStore> };
+const store = state.__gildraFarmJobStoreV3 ??= createGearFarmJobStore({concurrency:2});
 export const enqueueGearFarmJob = store.enqueue.bind(store);
 export const latestGearFarmScope = store.latest.bind(store);
 export const getGearFarmJob = store.get.bind(store);
