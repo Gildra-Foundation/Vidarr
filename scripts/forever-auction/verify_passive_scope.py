@@ -4,13 +4,29 @@ from copy import deepcopy
 import json
 from pathlib import Path
 
-from auctions import with_gear
+from auctions import Buyouts, with_gear
+from loot_sources import add_drops, locations
+from native_loot import compare
 from calibrate import digest
 from native_hand_controls import bind, checked_row, PLACEMENT_SLOTS, RANGED_TABLE, RANGED_HASH, read_table
 from variants import MarketCatalog
 from verify_dev_gear import require
 from verify_native_drops import controls
 from verify_native_hands import candidates
+
+
+def replay(database,bundle):
+    catalog = MarketCatalog.load(database)
+    profiles = dict(controls(bundle,catalog))
+    rows = []
+    for spec,i,*_ in read_table(RANGED_TABLE,RANGED_HASH)["rows"]:
+        player = profiles[spec][-1]
+        book = Buyouts([])
+        add_drops(book,list(locations()),player.faction)
+        out = compare(bundle,spec,player,book,[dict(slot="Ranged",item=dict(id=i))],empty=True)
+        require(out["changes"]=={"ranged":i} and out["emptySlots"]==["ranged"],"Different native placement")
+        rows.append(dict(spec=spec,id=i,result=out))
+    return rows
 
 
 def verify(database,bundle):
@@ -63,4 +79,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("database","bundle"):
         parser.add_argument("--"+key,type=Path,required=True)
-    print(json.dumps(verify(**vars(parser.parse_args())),indent=2))
+    parser.add_argument("--replay",action="store_true")
+    args = parser.parse_args()
+    action = replay if args.replay else verify
+    print(json.dumps(action(args.database,args.bundle),indent=2))
