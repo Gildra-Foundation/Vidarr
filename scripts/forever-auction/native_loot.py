@@ -11,7 +11,7 @@ from auctions import equipment, with_gear, EquipLimits
 from calibrate import Scorer, SLOTS, paired, preset
 from inventory import FOREVERSIMS
 from market_stats import market_components
-from native_sets import isolated
+from native_sets import area_piece, isolated
 from mob_placements import creature_type, resolved_stats
 from native_mobs import targeted
 from native_armor import verified_stats
@@ -43,7 +43,9 @@ def passive_row(catalog, ident, engine, equipped=None, *, spec=None, slot=None, 
     if not 1 <= kind <= 12:
         raise ValueError("Weapon or ranged slot")
     conditional = target is not None and item.get("mobTypes")
-    if any(item.get(k) for k in CONDITIONAL if k!="mobTypes" or not conditional):
+    area = area_piece(item,engine,spec,slot)
+    if any(item.get(k) for k in CONDITIONAL
+           if not (k=="mobTypes" and conditional) and not (k=="areaTypes" and area)):
         raise ValueError("Conditional effect or set")
     isolated(catalog,ident,equipped)
     # Some effects are attached to a scaling row rather than the item itself.

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 
+from calibrate import SLOTS, digest
 from inventory import WOWSIMS, blob
 
 SOURCE = "sim/common/forever/items_sets.go"
@@ -71,6 +72,35 @@ def load():
     if data["revision"]!=WOWSIMS or data["path"]!=SOURCE or data["generated"]["path"]!=GENERATED:
         raise ValueError("Different source for set thresholds")
     return data["sets"]
+
+
+# For these exact rows, the area modifier belongs to the four- or five-piece
+# bonus in items_sets.go. The separate isolated() check still applies on both
+# characters. Keep changed variants and multi-slot conversions out of scope.
+AREA_PIECES = {
+    271207: "c5dcbbf2b2fd28a0d2f6a9750626b2a9d640cdc36eae830281c5f8d9c47b31a8",
+    271214: "9ecdbc8a3f6188db81c0f027fef436c1b582f78355fb24848c639c9142694639",
+    275005: "e2c5dcf30fa3ae19d55be9f50f3dfa591ede22653ab394bf5b4dbf56f6d2d0b8",
+    275006: "e6da5dae06bd81d32dbf1152a72c629d86242d33ff3c82c41fe490c631817b6a",
+    276741: "7c181d2888cc5827e58ff56972e50e0ab641d37ea83081a0fabb9824717a5dfb",
+}
+_PLATE = {"paladin-retribution", "warrior-fury"}
+_LEATHER = _PLATE | {"rogue-combat", "hunter-marksmanship", "shaman-elemental", "druid-balance"}
+_CLOTH = _LEATHER | {"mage-fire", "priest-shadow", "warlock-destruction"}
+_AREA_SPECS = {2133: _CLOTH, 2135: _PLATE, 2136: _LEATHER}
+
+
+def area_piece(item, engine, spec, slot):
+    expected = AREA_PIECES.get(item["id"])
+    if not expected and not item.get("areaTypes"):
+        return False
+    if not expected or spec is None:
+        raise ValueError("Conditional effect or set")
+    if (digest(item) != expected or spec not in _AREA_SPECS[item["setId"]]
+            or engine != ("paladin" if spec == "paladin-retribution" else "spec")
+            or slot != list(SLOTS)[item["type"] - 1]):
+        raise ValueError("Unverified area set placement")
+    return True
 
 
 def isolated(catalog, ident, equipped):
