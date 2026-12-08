@@ -9,7 +9,6 @@ from dungeon_evidence import creatures,item_document
 from loot_catalog import VERIFIED,key
 from variants import MarketCatalog
 
-RATES=Path(__file__).resolve().parents[2]/"apps/web/data/wow/forever/observed-rates.json"
 
 
 def observations(doc,slug,drop):
@@ -31,6 +30,7 @@ def observations(doc,slug,drop):
 
 
 def review(database,pages):
+    RATES=Path(__file__).resolve().parents[2]/"apps/web/data/wow/forever/observed-rates.json"
     catalog=MarketCatalog.load(database)
     book=json.loads(RATES.read_bytes())
     sources=json.loads(VERIFIED.read_bytes())["sources"]

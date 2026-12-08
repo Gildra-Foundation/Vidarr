@@ -8,7 +8,6 @@ from pathlib import Path
 
 from market_jobs import demos
 
-ROOT=Path(__file__).resolve().parents[2]/"addons/WowArcanaForever"
 SLOTS="HEAD NECK SHOULDER BACK CHEST WRIST HAND WAIST LEGS FEET FINGER1 FINGER2 TRINKET1 TRINKET2 MAINHAND OFFHAND RANGED".split()
 IDS=[1,2,3,15,5,9,10,6,7,8,11,12,13,14,16,17,18]
 SETUP=r'''
@@ -160,6 +159,7 @@ def verify(root):
 
 
 if __name__=="__main__":
+    ROOT=Path(__file__).resolve().parents[2]/"addons/WowArcanaForever"
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,required=True)
     args=parser.parse_args()
