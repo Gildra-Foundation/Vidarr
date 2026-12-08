@@ -8,6 +8,8 @@ db=$(realpath "$FOREVER_DATABASE")
 out=$(realpath -m "${GEAR_REPORT_DIR:-.artifacts/gear-editions}")
 mkdir -p "$out"
 python3 -m unittest discover -s scripts/forever-auction
+python3 scripts/forever-auction/package_bank_export.py
+python3 scripts/forever-auction/verify_bank_export.py --out "$out/forever-bank-format.json"
 python3 scripts/forever-auction/picker_media.py "$db"
 python3 scripts/forever-auction/suffix_drops.py --database "$db"
 python3 scripts/forever-auction/loot_catalog.py --database "$db" --report "$out/drops.json"
