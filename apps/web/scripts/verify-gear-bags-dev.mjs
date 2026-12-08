@@ -1,0 +1,128 @@
+// One DEV-only guest search. The same finished job must restore in all four views.
+import assert from "node:assert/strict";
+import {readFileSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {gunzipSync} from "node:zlib";
+import {chromium} from "playwright";
+
+const output=process.argv[2];
+assert(output,"Specify an existing report directory");
+const host="https://dev.wowarcana.com",endpoint=host+"/api/wow/forever/auction";
+const file=new URL("../../../scripts/forever-auction/reference/controls.json.gz",import.meta.url);
+const profile=JSON.parse(gunzipSync(readFileSync(file)))["mage-fire"];
+const player=profile.raid.parties[0].players[0];
+Object.assign(player,{profession1:"Engineering",profession2:"Tailoring"});
+player.equipment.items[10]={};
+player.name="Control";
+const bags=JSON.parse(readFileSync(join(output,"forever-bag-format.json"),"utf8")).export;
+const upload={name:"mage.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(profile))};
+const browser=await chromium.launch();
+const rows=[];
+try {
+  const context=await browser.newContext({reducedMotion:"reduce"});
+  let job;
+  for(const lang of ["ru","en"])for(const width of [390,1440]){
+    const page=await context.newPage(),errors=[];
+    page.on("pageerror",error=>errors.push(error.message));
+    await page.setViewportSize({width,height:width===390?844:960});
+    await page.goto(host+(lang==="ru"?"/ru":"")+"/wow/forever/auction",{waitUntil:"domcontentloaded"});
+    await page.locator('#fa-profile option[value="mage-fire"]').waitFor({state:"attached",timeout:60000});
+    if(!job){
+      await page.getByRole("button",{name:"Отклонить"}).click({timeout:15000});
+      await page.locator("#fa-profile").selectOption("");
+      await page.locator("#fa-file").setInputFiles(upload);
+      await page.locator("#fa-source").selectOption("loot");
+      await page.locator("#fa-location-uldaman").click();
+      await page.locator("#fa-slot-10").click();
+      await page.locator("#fa-mode").selectOption("full");
+      const area=page.locator("#fa-inventory"),confirm=page.locator("#fa-confirm-bags");
+      const submit=page.locator("#auction-search button[type=submit]");
+      await area.locator("..").locator("summary").click();
+      await area.fill(JSON.stringify(bags));
+      await confirm.waitFor();
+      assert.equal(await confirm.isChecked(),false);
+      assert(await submit.isDisabled());
+      await confirm.click();
+      assert(await submit.isEnabled());
+      await area.fill(JSON.stringify(bags)+" ");
+      assert(await submit.isDisabled());
+      assert.equal(await confirm.isChecked(),false);
+      await confirm.click();
+      await page.locator("#fa-file").setInputFiles({...upload,name:"again.json"});
+      assert.equal(await area.inputValue(),"");
+      assert.equal(await confirm.count(),0);
+      await area.fill(JSON.stringify(bags));
+      assert(await submit.isDisabled());
+      await confirm.click();
+      const rejected={};
+      const custom={source:"loot",mode:"full",slots:[10],locations:["uldaman"],profile};
+      const input={format:"wowsims-bags",edition:"forever",name:player.name,confirmed:true,export:bags};
+      for(const [key,value] of Object.entries({name:"Other",confirmed:false,edition:"retail",export:{items:[{id:11118,bonusIds:[13093]}]}})) {
+        const response=await context.request.post(endpoint,{headers:{Origin:host},data:{...custom,inventory:{...input,[key]:value}}});
+        assert.equal(response.status(),400);
+        rejected[key]=response.status();
+      }
+      assert(!(await (await context.request.get(endpoint)).json()).latest);
+      const post=page.waitForResponse(r=>r.url()===endpoint&&r.request().method()==="POST");
+      await submit.click();
+      const res=await post,request=res.request().postDataJSON();
+      assert.equal(res.status(),202);
+      assert.deepEqual(request.inventory,input);
+      assert.deepEqual(request.slots,[10]);
+      const {id}=await res.json();
+      const other=await browser.newContext();
+      await other.request.get(endpoint);
+      const foreign=(await other.request.get(endpoint+"?id="+id)).status();
+      assert.equal(foreign,404);
+      await other.close();
+      const end=Date.now()+600000;
+      do{
+        await page.waitForTimeout(2000);
+        const reply=await context.request.get(endpoint+"?id="+id);
+        assert(reply.ok());
+        job=await reply.json();
+      }while(["queued","running"].includes(job.state)&&Date.now()<end);
+      assert.equal(job.state,"done");
+      assert.equal(job.randomProperties,false);
+      assert.equal(job.mode,"full");
+      assert.equal(job.domainExhausted,true);
+      assert.equal(Number(job.domainSize),4);
+      assert.equal(job.visited,4);
+      assert.equal(job.scored,3);
+      assert(job.manualBags===true&&job.inventoryCount===4&&job.inventorySkipped===0);
+      const w=job.bestDps;
+      assert.equal(w.changes.length,1);
+      assert(w.gain>1.96*w.gainStandardError&&w.copper===0&&w.purchases.length===0);
+      const c=w.changes[0];
+      assert.deepEqual(c.item,{id:11118,randomSuffix:13093});
+      assert.equal(c.slot,"Finger1");
+      assert.equal(c.acquisition,"owned");
+      assert(!c.sources);
+      const fields=["revision","mode","domainSize","visited","source","engineRevision","slots","locations","randomProperties","baselineDps","bestDps","domainExhausted","scored","manualBags","inventoryCount","inventorySkipped","simulationFights"];
+      const proof={...Object.fromEntries(fields.map(k=>[k,job[k]])),foreign,rejected,resetOnEdit:true,resetOnUpload:true};
+      writeFileSync(join(output,"forever-bag-dev.json"),JSON.stringify(proof,null,2)+"\n");
+    }
+    const change=job.bestDps.changes[0],roll=change.item.randomSuffix;
+    const result=page.locator("#auction-results");
+    const flag=result.locator("[data-manual-bags]");
+    await flag.waitFor({timeout:30000});
+    assert((await flag.innerText()).includes(lang==="ru"?"без банка":"bank excluded"));
+    assert.equal(await result.locator("[data-drop-rate],[data-drop-times],[data-conditional-roll],[id^=fa-done-]").count(),0);
+    const icon=result.getByRole("img",{name:change.name,exact:true});
+    await icon.locator("img").evaluate(async img=>{await img.decode();if(!img.naturalWidth)throw Error("Icon not loaded");});
+    await icon.hover();
+    await page.getByText(change.name,{exact:true}).filter({visible:true}).first().waitFor({timeout:6000});
+    await result.screenshot({path:join(output,"forever-bag-tip-"+lang+"-"+width+".png")});
+    await page.mouse.move(1,1);
+    await page.keyboard.press("Escape");
+    await page.getByText(change.name,{exact:true}).filter({visible:true}).first().waitFor({state:"hidden",timeout:6000});
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+    assert.equal(overflow,0);
+    assert.deepEqual(errors,[]);
+    await result.screenshot({path:join(output,"forever-bag-"+lang+"-"+width+".png")});
+    rows.push({lang,width,roll,overflow,errors,icon:true,tooltip:true,manual:true,noBank:true,noFarming:true});
+    console.log(lang,width,roll,change.name);
+    await page.close();
+  }
+  writeFileSync(join(output,"forever-bag-ui.json"),JSON.stringify(rows,null,2)+"\n");
+} finally {await browser.close();}
