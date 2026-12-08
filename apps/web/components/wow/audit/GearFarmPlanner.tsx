@@ -166,18 +166,14 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       }).catch(()=>{});
     return ()=>controller.abort();
   },[farmScope,preferencesHydrated,selected.length]);
+  const [picked, pick] = useState<{scope:string; key:"cheap"|"fast"|"dps"}>();
   const [opened,setOpened] = useState<SavedFarm>();
   const intent = useRef("");
   const changeSettings = (next: GearFarmSettings) => {
     setOpened(undefined);
+    pick(undefined);
     intent.current = "";
     writeFarmPreferences(preferenceKey, {...next,depth:undefined});
-  };
-  const search = (next: GearFarmSettings) => {
-    setOpened(undefined);
-    const updated = parseFarmScope({...next,characterSlug,profileKey:snapshotKey,locale:ru?"ru":"en"});
-    intent.current = farmScopeKey(updated);
-    writeFarmPreferences(preferenceKey,next);
   };
   const scope = selected.length ? farmScopeKey(farmScope) : "";
   const [state, setState] = useState<FarmClientState & { scope: string }>({ scope, initializing: true });
@@ -196,10 +192,16 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   }, [farmScope, scope, preferencesHydrated, opened]);
   const running = Boolean(scope) && Boolean(!current || current.initializing || current.starting || current.cancelling || farmJobActive(current.job) && !current.error);
   const canCancel = Boolean(current?.starting || current?.cancelling || current?.pendingRequest || farmJobActive(current?.job));
-  const [picked, pick] = useState<{job:string; key:"cheap"|"fast"|"dps"}>();
   const original = current?.job?.status === "completed" ? current.job.result : null;
-  const choice = picked?.job === current?.job?.id ? picked?.key : undefined;
+  const choice = original?.alternatives && picked?.scope === scope ? picked.key : undefined;
   const completed = original && original.alternatives && choice ? {...original,plan:original.alternatives[choice]} : original;
+  const search = (next: GearFarmSettings) => {
+    setOpened(undefined);
+    const updated = parseFarmScope({...next,characterSlug,profileKey:snapshotKey,locale:ru?"ru":"en"});
+    intent.current = farmScopeKey(updated);
+    if (choice) pick({scope:intent.current,key:choice});
+    writeFarmPreferences(preferenceKey,next);
+  };
   const noSources = !requestedFarmRules(settings).length && !settings.sources;
   const exclude = (itemId:number) => search({...settings,excludedItems:[...(settings.excludedItems ?? []),itemId]});
   const failure = current?.error || (current?.job?.status === "failed" ? current.job.error : null);
@@ -241,7 +243,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       jobId={completed && !invalidBudget ? current?.job?.id : undefined} choice={choice} open={row=>{
         intent.current="";
         setInvalidBudget(false);
-        pick(row.choice ? {job:row.jobId,key:row.choice} : undefined);
+        pick(row.choice ? {scope:farmScopeKey(row.scope),key:row.choice} : undefined);
         setOpened({...row});
         writeFarmPreferences(preferenceKey,{...row.scope,selectedSlots:row.scope.selectedSlots ?? [...auctionGearSlots]});
       }}/>
@@ -267,7 +269,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       {completed.alternatives && <div className={styles.filters} role="group" aria-label={ru?"Варианты комплекта":"Loadout options"}>
         {(["cheap","fast","dps"] as const).map(key=><button type="button" className={styles.filter} key={key} data-farm-choice={key}
           aria-pressed={choice ? choice===key : key==="dps" && settings.objective==="dps"}
-          onClick={()=>pick({key,job:current!.job!.id})}>{({cheap:ru?"Дешевле":"Cheapest",fast:ru?"Меньше локаций":"Fewest stops",dps:ru?"Макс. DPS":"Max DPS"})[key]}</button>)}
+          onClick={()=>pick({key,scope})}>{({cheap:ru?"Дешевле":"Cheapest",fast:ru?"Меньше локаций":"Fewest stops",dps:ru?"Макс. DPS":"Max DPS"})[key]}</button>)}
       </div>}
       <FarmRoute profile={preferenceKey} result={completed} ru={ru} exclude={(settings.excludedItems?.length ?? 0)<48 ? exclude : undefined} choice={choice}/>
     </>}

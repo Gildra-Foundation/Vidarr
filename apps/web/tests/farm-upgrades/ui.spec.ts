@@ -17,9 +17,11 @@ const result = (targets: unknown[]) => ({ character: { name: "Synthetic", level:
 type FixtureJob = { id: string; scope: GearFarmScope; clientRequestId: string; createdAt: number; expiresAt: number; status: string; result: unknown; progress: unknown; error: string | null };
 async function mockFarm(page: Page, initial: unknown) {
   let saved: Record<string,unknown>[]=[];
-  const state = { value: initial, job: null as FixtureJob | null, posts: [] as Record<string, unknown>[], deletes: 0, failPolls: 0 };
+  const state = { staleSaved:false, value: initial, job: null as FixtureJob | null, posts: [] as Record<string, unknown>[], deletes: 0, failPolls: 0 };
   await page.route("**/api/wow/gear-farm-plans**", async route => {
     const request = route.request(), params = new URL(request.url()).searchParams;
+    if (state.staleSaved && params.has("savedId") && request.method()==="GET")
+      return route.fulfill({json:{refreshRequired:true}});
     if (params.has("library")) return route.fulfill({json:{saved}});
     if (params.has("savedId") && request.method()==="DELETE") {
       saved=[]; return route.fulfill({json:{removed:true}});
@@ -306,4 +308,26 @@ test("crests, Catalyst, both targets, copy, obtained and named restore",async({p
   await expect(library.getByText("My set",{exact:true})).toHaveCount(0);
   expect(state.posts).toHaveLength(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});
+
+test("a stale saved loadout keeps the selected alternative after recomputing",async({page},info)=>{
+  const plan={deltaDps:1000,route:["synthetic"],costCopper:0,items:[{activityId:"synthetic",target:good}]};
+  const data=(deltaDps:number)=>({...result([good]),plan,alternatives:{cheap:plan,fast:{...plan,deltaDps},dps:plan}});
+  const state=await mockFarm(page,data(632));
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  await page.getByRole("button",{name:start}).click();
+  await page.locator("[data-farm-choice=fast]").click();
+  const library=page.locator("[data-farm-library]");
+  await library.locator("summary").click();
+  await library.locator("input").fill("Route");
+  await library.getByRole("button",{name:/^(Сохранить|Save)$/}).click();
+  await expect(library.getByText("Route",{exact:true})).toBeVisible();
+  await page.locator("[data-farm-choice=dps]").click();
+  state.staleSaved=true;
+  state.value=data(777);
+  await library.getByText("Route",{exact:true}).click();
+  await expect(page.locator("[data-farm-plan]")).toContainText("777");
+  await expect(page.locator("[data-farm-choice=fast]")).toHaveAttribute("aria-pressed","true");
+  expect(state.posts).toHaveLength(2);
 });
