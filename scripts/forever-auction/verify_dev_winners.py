@@ -1,0 +1,80 @@
+"""Replay the exact DEV controls, including mixed receipts, outside the search worker."""
+import argparse
+import json
+import math
+from pathlib import Path
+import statistics
+
+from auctions import Buyouts
+from inventory import WOWSIMS
+from loot_sources import add_drops
+from market_jobs import demos, import_request
+from native_loot import compare
+from player_gear import PlayerGear, SLOTS
+from reference_calibrate import Reference
+from variants import MarketCatalog
+
+
+def replay(engine, catalog, spec, row, goal):
+    control = import_request(demos()[spec])
+    control["simOptions"] = dict(iterations=750, randomSeed="3241701", useLabeledRands=True)
+    gear = control["raid"]["parties"][0]["players"][0]["equipment"]["items"]
+    if row["engineRevision"] != WOWSIMS or row["slots"] != ([1,10] if row["source"]=="combined" else [1]):
+        raise ValueError("Unexpected engine or control slots")
+    for slot in row["slots"]:
+        gear[slot] = {}
+    before = engine.score(control)
+    winner = row[goal]
+    changed = {}
+    for swap in winner["changes"]:
+        index = SLOTS.index(swap["slot"])
+        if index not in row["slots"] or index in changed or swap["oldItem"] != {}:
+            raise ValueError("Unexpected slot or original item")
+        changed[index] = gear[index] = swap["item"]
+    player = PlayerGear(control,catalog)
+    if not changed or not player.valid(player.original):
+        raise ValueError("Incompatible DEV selection")
+    after = engine.score(control)
+    delta = [y-x for x,y in zip(before,after,strict=True)]
+    values = [statistics.mean(before), statistics.mean(after), statistics.mean(delta),
+              statistics.stdev(delta)/math.sqrt(len(delta))]
+    actual = [row["baselineDps"],winner["dps"],winner["gain"],winner["gainStandardError"]]
+    if len(delta)!=750 or any(not math.isclose(x,y,abs_tol=1e-8,rel_tol=0) for x,y in zip(values,actual,strict=True)):
+        raise ValueError(f"{spec} {goal} does not reproduce")
+    return dict(spec=spec,goal=goal,changes=changed,baseline=values[0],dps=values[1],
+                gain=values[2],standardError=values[3])
+
+
+def verify(database, reference, native, reports):
+    catalog = MarketCatalog.load(database)
+    runs = json.loads((reports/"forever-nine-dev.json").read_bytes())
+    mixed = json.loads((reports/"forever-mixed-dev.json").read_bytes())
+    if len(runs)!=9 or {r["spec"] for r in runs}!=set(demos()):
+        raise ValueError("Require nine DEV classes")
+    if mixed["source"]!="combined" or any(row["source"]!="loot" or row["revision"]!=mixed["revision"] for row in runs):
+        raise ValueError("Unexpected sources or different DEV releases")
+    rows = []
+    with Reference(reference/"score") as engine:
+        for goal in ("bestDps","bestValue"):
+            rows.append(replay(engine,catalog,"mage-fire",mixed,goal))
+            print("combined",goal,rows[-1]["gain"],flush=True)
+        for row in runs:
+            spec = row["spec"]
+            result = replay(engine,catalog,spec,row,"bestDps")
+            player = PlayerGear(demos()[spec],catalog)
+            book = Buyouts([])
+            add_drops(book,row["locations"],player.faction)
+            # Separate engine, own preset. Only the empty slot and drop are shared.
+            result["presetCheck"] = compare(native,spec,player,book,row["bestDps"]["changes"],
+                                             empty=True,verify=True)
+            rows.append(result)
+            print(spec,result["gain"],result["presetCheck"]["gain"],flush=True)
+    (reports/"forever-winner-replay.json").write_text(json.dumps(
+        dict(engine=WOWSIMS,revision=mixed["revision"],iterations=750,seed=3241701,rows=rows),indent=2)+"\n")
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("database","reference","native","reports"):
+        parser.add_argument("--"+key,type=Path,required=True)
+    verify(**vars(parser.parse_args()))
