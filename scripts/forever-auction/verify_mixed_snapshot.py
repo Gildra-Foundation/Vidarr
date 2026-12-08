@@ -14,14 +14,14 @@ from player_gear import PlayerGear
 from variants import MarketCatalog
 
 
-def reduce_snapshot(source,catalog,player):
+def reduce_snapshot(source,catalog,player,slots=(1,10)):
     with gzip.open(source) as stream:
         raw = json.load(stream)
     book = Buyouts(raw["auctions"],catalog.resolve)
     # This control can equip at most one copy of each variant. Keep the entire
     # cheapest buyout (including stack size and bonuses), without unrelated lots.
     ids = {book.quote(v,1)[1][0] for v in book.by_item
-           if set(player.eligible_slots(catalog.items[v.base])).intersection({1,10})}
+           if set(player.eligible_slots(catalog.items[v.base])).intersection(slots)}
     rows = [{k:lot[k] for k in ("id","item","quantity","buyout")}
             for lot in raw["auctions"] if lot["id"] in ids]
     return dict(auctions=rows,updated=raw["updated"],house=raw["house"],region=raw["region"])
