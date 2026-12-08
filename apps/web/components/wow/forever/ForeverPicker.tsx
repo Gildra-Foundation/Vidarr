@@ -1,4 +1,5 @@
 "use client";
+import {formatDps} from "@/lib/wow/gear/formatDps";
 import {effectScope,regenScope} from "@/lib/wow/gear/foreverEffects";
 import {foreverProgressId} from "@/lib/wow/gear/foreverProgress";
 import {farmTimes,frequency,type FrequencyBook} from "@/lib/wow/gear/dropFrequency";
@@ -173,14 +174,14 @@ function Recommendation({ engineRevision, row, freeLead, value, lang, finished, 
   const copy=foreverPickerCopy[lang];
   const fmt=(n:number,d=2)=>n.toLocaleString(lang,{maximumFractionDigits:d});
   const gold=(n:number)=>fmt(n/10000,4)+copy.gold;
-  const signed=(n:number)=>(n>0?"+":"")+fmt(n);
+  const signed=(n:number)=>(n>0?"+":"")+formatDps(n,lang);
   const [minutes,setMinutes]=useState<Record<string,string>>({});
   const {attempts,estimates}=farmTimes(observedRates,finished&&row?row.changes:[],minutes,checks?.done??[]);
   const slotLabel=(slot:string)=>ru?slotRu[slots.indexOf(slot)]??slot:slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2");
   const content = !row ? <p>{finished ? copy.noGain :
       copy.waiting}</p> : <>
-      <strong>{value ? fmt(row.gainPerGold ?? 0,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
-      <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
+      <strong>{value ? formatDps(row.gainPerGold ?? 0,lang,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
+      <p>{row.gain>=0?"+":""}{formatDps(row.gain,lang)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {formatDps(row.gainStandardError,lang)}</span>} · {gold(row.copper)}</p>
       {row.changes.length ? <ul>{row.changes.map(c=>{
         const progressId=foreverProgressId(c.item);
         const scope=effectScope(engineRevision,c);
@@ -234,7 +235,7 @@ function Recommendation({ engineRevision, row, freeLead, value, lang, finished, 
           {setEffect.gained.map(b=><p key={b.id+"-"+b.count}>{copy.setGained} · {b.name} ×{b.count}</p>)}
           {setEffect.lost.map(b=><p key={b.id+"-"+b.count}>{copy.setLost} · {b.name} ×{b.count}</p>)}
           <p>{copy.setWithout} · {signed(setEffect.withoutGain)} DPS</p>
-          <p>{copy.setIncluded} · {signed(setEffect.gain)} ± {fmt(setEffect.standardError)} DPS</p>
+          <p>{copy.setIncluded} · {signed(setEffect.gain)} ± {formatDps(setEffect.standardError,lang)} DPS</p>
           <p>WoWSims · {fmt(setEffect.iterations)} {copy.presetFights}</p>
         </details>)}
       {finished&&native&&<details data-native-check={value?"value":"dps"}>
@@ -246,7 +247,7 @@ function Recommendation({ engineRevision, row, freeLead, value, lang, finished, 
           {native.targetType && typeof native.bonusActive==="boolean" && <p data-creature-bonus>
             {copy.targets[native.targetType]} · {native.bonusActive ? copy.bonusOn : copy.bonusOff}
           </p>}
-          <p>{fmt(native.baseline)} → {fmt(native.dps)} DPS · Δ {fmt(native.gain)} ± {fmt(native.standardError)}</p>
+          <p>{fmt(native.baseline)} → {fmt(native.dps)} DPS · Δ {formatDps(native.gain,lang)} ± {formatDps(native.standardError,lang)}</p>
           <p>{copy.presetCaveat}</p>
         </>}
       </details>}
@@ -585,7 +586,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
           <tbody>{[...new Set(measured.map(w=>w.stat))].map(stat=><tr key={stat}><th scope="row">{statName(stat,lang)}</th>
             {[4,14].map(step=>{
               const w=measured.find(x=>x.stat===stat && x.step===step);
-              return <td key={step}>{w ? <>{w.dpsPerUnit.toLocaleString(lang,{maximumFractionDigits:3})}<small> ± {w.standardError.toLocaleString(lang,{maximumFractionDigits:3})}</small></> : "—"}</td>;
+              return <td key={step}>{w ? <>{formatDps(w.dpsPerUnit,lang,3)}<small> ± {formatDps(w.standardError,lang,3)}</small></> : "—"}</td>;
             })}</tr>)}</tbody></table>
       </details>}
       {!!unresolved && <p className={styles.note}>{t("Listings excluded because their exact item variant is unknown","Пропущено лотов, у которых не удалось определить точную версию предмета")} · {unresolved.toLocaleString(lang)}</p>}

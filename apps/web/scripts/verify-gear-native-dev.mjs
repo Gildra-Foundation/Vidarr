@@ -1,4 +1,5 @@
 // Restore a DEV mixed job in both locales. Guest state stays in memory.
+import {expectedDps} from "./gear-dps-expectation.mjs";
 import assert from "node:assert/strict";
 import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
@@ -151,7 +152,7 @@ try {
         assert.equal(await panel.getAttribute("open"),null);
         await panel.locator("summary").press("Enter");
         const lines=await panel.locator("p").allTextContents();
-        const signed=n=>(n>0?"+":"")+n.toLocaleString(lang,{maximumFractionDigits:2});
+        const signed=n=>(n>0?"+":"")+expectedDps(n,lang);
         assert(lines.some(line=>line.includes("Necropile Raiment ×2")));
         assert(lines.some(line=>line.endsWith(signed(effect.withoutGain)+" DPS")));
         assert.equal(await panel.evaluate(el=>el.scrollWidth-el.clientWidth),0);
@@ -164,7 +165,7 @@ try {
       await view.locator("summary").press("Enter");
       const content=await view.innerText();
       const fmt=n=>n.toLocaleString(lang,{maximumFractionDigits:2});
-      const line=fmt(check.baseline)+" → "+fmt(check.dps)+" DPS · Δ "+fmt(check.gain)+" ± "+fmt(check.standardError);
+      const line=fmt(check.baseline)+" → "+fmt(check.dps)+" DPS · Δ "+expectedDps(check.gain,lang)+" ± "+expectedDps(check.standardError,lang);
       assert(content.includes(line)&&content.includes(lang==="ru"?"Маг, огонь":"Fire mage")&&content.includes("750"));
       assert(!content.includes(check.preset));
       assert(content.includes(lang==="ru"?"своя экипировка и ротация":"its own gear and rotation"));

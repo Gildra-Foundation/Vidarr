@@ -1,4 +1,5 @@
 // One DEV-only guest search. The same finished job must restore in all four views.
+import {expectedDps} from "./gear-dps-expectation.mjs";
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
@@ -129,7 +130,7 @@ try {
       await view.locator("summary").press("Enter");
       const content=await view.innerText();
       const fmt=n=>n.toLocaleString(lang,{maximumFractionDigits:2});
-      const line=fmt(check.baseline)+" → "+fmt(check.dps)+" DPS · Δ "+fmt(check.gain)+" ± "+fmt(check.standardError);
+      const line=fmt(check.baseline)+" → "+fmt(check.dps)+" DPS · Δ "+expectedDps(check.gain,lang)+" ± "+expectedDps(check.standardError,lang);
       assert(content.includes(line)&&content.includes("750"));
       assert(content.includes(lang==="ru"?"своя экипировка и ротация":"its own gear and rotation"));
       assert.equal(await view.evaluate(el=>el.scrollWidth-el.clientWidth),0);

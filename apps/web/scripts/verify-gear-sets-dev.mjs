@@ -1,4 +1,5 @@
 // One DEV search per equipment state. Never persist authentication or imported profiles.
+import {expectedDps} from "./gear-dps-expectation.mjs";
 import assert from "node:assert/strict";
 import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
@@ -162,8 +163,20 @@ try {
       const content=await view.innerText(),fmt=n=>n.toLocaleString(lang,{maximumFractionDigits:2});
       const n=job.native;
       const line=declined?(lang==="ru"?"На этом примере замену воспроизвести нельзя.":"This preset cannot reproduce the swap."):
-        fmt(n.baseline)+" → "+fmt(n.dps)+" DPS · Δ "+fmt(n.gain)+" ± "+fmt(n.standardError);
+        fmt(n.baseline)+" → "+fmt(n.dps)+" DPS · Δ "+expectedDps(n.gain,lang)+" ± "+expectedDps(n.standardError,lang);
       assert(content.includes(line));
+      let primaryError;
+      if(passive){
+        const error=job.bestDps.gainStandardError;
+        primaryError="± "+expectedDps(error,lang);
+        assert.equal(await result.locator("article p span[title]").first().innerText(),primaryError);
+        if(["rogue","warrior"].includes(state)){
+          const exact=state==="rogue"?["0.0017","0.0018"]:["0.0035","0.0031"];
+          const [player,native]=exact.map(v=>lang==="ru"?v.replace(".",","):v);
+          assert.equal(primaryError,"± "+player);
+          assert(line.endsWith("± "+native));
+        }
+      }
       let profileLabel;
       if(!declined){
         assert(!content.includes(n.preset));
@@ -196,7 +209,7 @@ try {
       assert.equal(await detail.count(),effect?1:0);
       assert.equal(await result.locator("[data-set-unavailable]").count(),0);
       if(effect){
-        const ru=lang==="ru",signed=n=>(n>0?"+":"")+fmt(n);
+        const ru=lang==="ru",signed=n=>(n>0?"+":"")+expectedDps(n,lang);
         assert.equal(await detail.getAttribute("open"),null);
         const summary=detail.locator("summary");
         await summary.press("Enter");
@@ -208,7 +221,7 @@ try {
           ...effect.gained.map(b=>(ru?"Получено":"Gained")+" · "+b.name+" ×"+b.count),
           ...effect.lost.map(b=>(ru?"Потеряно":"Lost")+" · "+b.name+" ×"+b.count),
           (ru?"Без изменения бонусов":"Item change alone")+" · "+signed(effect.withoutGain)+" DPS",
-          (ru?"Вклад бонусов уже в итоге":"Bonus effect included in total")+" · "+signed(effect.gain)+" ± "+fmt(effect.standardError)+" DPS",
+          (ru?"Вклад бонусов уже в итоге":"Bonus effect included in total")+" · "+signed(effect.gain)+" ± "+expectedDps(effect.standardError,lang)+" DPS",
           "WoWSims · 750 "+(ru?"боёв":"fights"),
         ]);
         assert(await detail.evaluate(el=>el.scrollWidth<=el.clientWidth));
@@ -245,7 +258,7 @@ try {
       assert(box&&box.y>100);
       await page.screenshot({fullPage:true,clip:box,path:join(output,prefix+"-"+state+"-"+lang+"-"+width+".png")});
       assert.deepEqual(errors,[]);
-      rows.push({lang,width,overflow,errors,line,bonus,...(hands||uldaman||area?{profileLabel}:{}),bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
+      rows.push({lang,width,overflow,errors,line,bonus,primaryError,...(hands||uldaman||area?{profileLabel}:{}),bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
       await page.close();
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
