@@ -342,6 +342,24 @@ def evaluate(root):
                 return False
             shown.add(screen)
         return shown==hidden==SCREENS
+    def rare():
+        report=read("forever-rare-dev")
+        book=read("observed-rates")
+        spot="blackrock-spire"
+        sample=book[spot]["samples"]["16042/22340"]
+        winner=report["winner"]
+        change,=winner["changes"]
+        source,=change["sources"]
+        rows=report["rows"]
+        return (sample==[27.2,453,18,1] and report["observedRates"]=={spot:dict(source=spot,samples={"16042/22340":sample})}
+                and report["revision"]==read("dev-smoke")["foreverWorker"]
+                and report["engine"]==read("replay-final/wowsims")["engine"]
+                and confirmed(winner,report["baseline"],0) and change["slot"]=="Neck" and change["acquisition"]=="loot"
+                and change["oldItem"]=={"id":6723} and change["item"]=={"id":22340}
+                and source["npcId"]==16042 and source["location"]==spot
+                and len(rows)==4 and {(r["lang"],r["width"]) for r in rows}==SCREENS
+                and all(not r["errors"] and r["overflow"]==0 and
+                        math.isclose(r["minutes"],2500/sample[0],abs_tol=.05) for r in rows))
     def media():
         rows=read("forever-positive-final")
         return (len(rows)==8 and {(r["lang"],r["width"],r["place"]) for r in rows}==
@@ -419,7 +437,7 @@ def evaluate(root):
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidDrops",raids),("nativePresets",native),
-            ("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("publishedRates",rates),("devSmoke",smoke),("foreverPositiveUI",media),
+            ("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
