@@ -17,7 +17,7 @@ const result = (targets: unknown[]) => ({ character: { name: "Synthetic", level:
 type FixtureJob = { id: string; scope: GearFarmScope; clientRequestId: string; createdAt: number; expiresAt: number; status: string; result: unknown; progress: unknown; error: string | null };
 async function mockFarm(page: Page, initial: unknown) {
   let saved: Record<string,unknown>[]=[];
-  const state = { staleSaved:false, value: initial, job: null as FixtureJob | null, posts: [] as Record<string, unknown>[], deletes: 0, failPolls: 0 };
+  const state = { refusals:0, staleSaved:false, value: initial, job: null as FixtureJob | null, posts: [] as Record<string, unknown>[], deletes: 0, failPolls: 0 };
   await page.route("**/api/wow/gear-farm-plans**", async route => {
     const request = route.request(), params = new URL(request.url()).searchParams;
     if (state.staleSaved && params.has("savedId") && request.method()==="GET")
@@ -33,6 +33,10 @@ async function mockFarm(page: Page, initial: unknown) {
         return route.fulfill({json:{saved}});
       }
       state.posts.push(body);
+      if (state.refusals > 0) {
+        state.refusals--;
+        return route.fulfill({status:429,json:{error:"plan_queue_full"}});
+      }
       state.job = { id: `synthetic-job-${state.posts.length}`, scope: parseFarmScope(body), clientRequestId: String(body.clientRequestId),
         createdAt: Date.now(), expiresAt: Date.now() + 30 * 60_000, status: "completed", result: state.value, progress: null, error: null };
     } else {
@@ -330,4 +334,21 @@ test("a stale saved loadout keeps the selected alternative after recomputing",as
   await expect(page.locator("[data-farm-plan]")).toContainText("777");
   await expect(page.locator("[data-farm-choice=fast]")).toHaveAttribute("aria-pressed","true");
   expect(state.posts).toHaveLength(2);
+});
+
+test("queue refuses once, admits under the same id and updates the position",async({page},info)=>{
+  const state=await mockFarm(page,{status:"queued",queuePosition:3,result:null});
+  state.refusals=1;
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  await page.getByRole("button",{name:start}).click();
+  const status=page.getByRole("status");
+  await expect(status).toContainText(/Очередь заполнена|Queue full/);
+  await expect(status).toContainText(/очереди · 3|position · 3/,{timeout:12000});
+  state.value={status:"queued",queuePosition:1,result:null};
+  await expect(status).toContainText(/очереди · 1|position · 1/);
+  state.value=result([good]);
+  await expect(page.locator("[data-farm-verification]")).toHaveCount(1);
+  expect(state.posts).toHaveLength(2);
+  expect(state.posts[0].clientRequestId).toBe(state.posts[1].clientRequestId);
 });

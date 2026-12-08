@@ -4,13 +4,14 @@ export type FarmClientState = {
   job?: RecoverableGearFarmJob;
   initializing?: boolean;
   starting?: boolean;
+  waitingForSpace?: boolean;
   reconnecting?: boolean;
   cancelling?: boolean;
   recoverable?: boolean;
   pendingRequest?: boolean;
   error?: string;
 };
-type Handle = { clientRequestId: string; cancellationRequested?: boolean };
+type Handle = { clientRequestId: string; waitingForSpace?: boolean; cancellationRequested?: boolean };
 type Storage = Pick<globalThis.Storage, "getItem" | "setItem" | "removeItem">;
 class FarmTransportError extends Error {
   readonly retryable: boolean;
@@ -51,7 +52,7 @@ export class GearFarmClient {
     try {
       const value = JSON.parse(this.storage?.getItem(this.cacheKey) ?? "null") as Handle | null;
       return value && isFarmRequestId(value.clientRequestId) && Number(value.clientRequestId.split(":", 1)[0]) + farmRequestLifetime > Date.now()
-        ? { clientRequestId: value.clientRequestId, ...(value.cancellationRequested ? { cancellationRequested: true } : {}) } : null;
+        ? { clientRequestId: value.clientRequestId, ...(value.waitingForSpace ? {waitingForSpace:true} : {}), ...(value.cancellationRequested ? { cancellationRequested: true } : {}) } : null;
     } catch { return null; }
   }
   private remember(handle: Handle) {
@@ -130,9 +131,10 @@ export class GearFarmClient {
     // An expired/logged-out owner must never leave their old result visible.
     this.publish({ ...(recoverable ? { job: this.state.job } : {}), error: code, recoverable, pendingRequest: Boolean(this.handle()) });
   }
-  async recover(savedId?: string) {
+  async recover(savedId?: string): Promise<void> {
     const handle = this.handle();
     if (handle?.cancellationRequested) { await this.cancel(); return; }
+    if (handle?.waitingForSpace) return this.submit(handle.clientRequestId);
     const controller = this.operation();
     this.publish({ ...this.state, initializing: true, reconnecting: Boolean(this.state.job || handle), error: undefined });
     try {
@@ -169,15 +171,33 @@ export class GearFarmClient {
   async start() {
     if (this.detached) return;
     if (this.state.recoverable || this.state.initializing || farmJobActive(this.state.job)) { await this.recover(); return; }
+    await this.submit(`${Date.now()}:${crypto.randomUUID()}`);
+  }
+  private async submit(clientRequestId: string): Promise<void> {
     const controller = this.operation();
-    const clientRequestId = `${Date.now()}:${crypto.randomUUID()}`;
-    this.remember({ clientRequestId });
-    this.publish({ starting: true });
     let accepted = false;
     try {
-      const job = await this.request("/api/wow/gear-farm-plans", controller.signal, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...this.scope, clientRequestId }),
-      }, false);
+      let job: unknown;
+      for (let attempt = 0; ; attempt++) {
+        if (!this.current(controller)) return;
+        this.remember({ clientRequestId });
+        this.publish({ starting:true });
+        try {
+          job = await this.request("/api/wow/gear-farm-plans", controller.signal, {
+            method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ ...this.scope, clientRequestId }),
+          }, false);
+          break;
+        } catch (error) {
+          // Only an explicit refusal is safe to retry. Unknown outcomes go through discovery.
+          if (!(error instanceof FarmTransportError) || error.message !== "plan_queue_full" || !this.current(controller)) throw error;
+          const delay = Math.min(15000, 5000 * (attempt+1)) + Math.floor(Math.random()*1500);
+          if (Date.now()+delay >= Number(clientRequestId.split(":")[0])+farmRequestLifetime)
+            throw new FarmTransportError("plan_request_expired");
+          this.remember({ clientRequestId, waitingForSpace:true });
+          this.publish({ starting:true, waitingForSpace:true });
+          await this.wait(delay, controller.signal);
+        }
+      }
       if (!this.current(controller)) return;
       const owned = parseFarmJob(job, this.scope);
       accepted = true;
@@ -195,6 +215,11 @@ export class GearFarmClient {
     const job = this.state.job;
     if (!handle && !farmJobActive(job)) return;
     const controller = this.operation();
+    if (handle?.waitingForSpace && !job) {
+      this.forget(handle.clientRequestId);
+      this.publish({});
+      return;
+    }
     const clientRequestId = job?.clientRequestId ?? handle!.clientRequestId;
     this.remember({ clientRequestId, cancellationRequested: true });
     this.publish({ job, cancelling: true });

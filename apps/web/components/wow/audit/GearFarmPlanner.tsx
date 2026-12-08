@@ -209,7 +209,11 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     plan_not_found: c.expired, plan_request_expired: c.expired, plan_timed_out: c.expired,
     plan_connection_interrupted: c.disconnected, character_snapshot_changed: c.changed, equipment_constraints_unverified: c.equipmentError };
   const progress = current?.job?.progress, phase = progress?.phase;
-  const progressLabel = phase === "market" ? (ru ? "Ищем на рынке" : "Checking the market")
+  const progressLabel = current?.waitingForSpace
+    ? (ru ? "Очередь заполнена. Повторим автоматически…" : "Queue full. Retrying automatically…")
+    : current?.job?.status === "queued" && current.job.queuePosition
+    ? (ru ? "Место в очереди · " : "Queue position · ") + current.job.queuePosition
+    : phase === "market" ? (ru ? "Ищем на рынке" : "Checking the market")
     : phase === "sets" ? (ru ? "Сравниваем комплекты" : "Comparing loadouts")
     : phase === "enhancements" ? (ru ? "Подбираем чары и камни" : "Checking enchants and gems")
     : phase === "rewards" ? c.rewards : phase === "simulating" ? c.simulating : c.sources;

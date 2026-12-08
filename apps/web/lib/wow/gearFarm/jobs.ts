@@ -15,7 +15,7 @@ type Job = GearFarmJob & Partial<Identity> & {
   expiresAt: number;
   cancelledBeforeAcceptance?: boolean;
 };
-function view(j: Job) {
+function snapshot(j: Job) {
   return { id: j.id, status: j.status, progress: j.progress, result: j.result, error: j.error,
     createdAt: j.createdAt, expiresAt: j.expiresAt,
     ...(j.scope ? { scope: { ...j.scope }, clientRequestId: j.clientRequestId! } : {}) };
@@ -26,6 +26,10 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
   const jobs = new Map<string, Job>(), queue: string[] = [];
   const concurrency = options.concurrency ?? 1;
   if (![1,2].includes(concurrency)) throw new Error("invalid_concurrency");
+  const view = (job: Job) => ({
+    ...snapshot(job),
+    ...(job.status === "queued" ? { queuePosition: queue.indexOf(job.id) + 1 } : {})
+  });
   let running = 0;
   const retainUntil = (job: Partial<Identity>) => Math.max(now(), Number(job.clientRequestId?.split(":", 1)[0]) || 0) + retention;
   const archive = (owner: string, scope: GearFarmScope) => farmArchive(JSON.stringify(["job",owner,farmScopeKey(scope)]));
@@ -131,9 +135,8 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
       const job = create(owner, identity);
       job.task = task;
       queue.push(job.id);
-      const result = view(job);
       void drain();
-      return result;
+      return view(job);
     },
     latest(owner:string, scope:GearFarmScope): GearFarmScope | null {
       const row = last(owner,scope)?.read();

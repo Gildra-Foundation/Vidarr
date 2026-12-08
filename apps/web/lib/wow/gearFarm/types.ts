@@ -120,6 +120,7 @@ export type GearFarmInput = {
   locale: "ru" | "en";
 } & Partial<GearFarmSettings>;
 export type GearFarmJob = {
+  queuePosition?: number;
   id: string;
   status: "queued" | "running" | "completed" | "failed" | "cancelled";
   progress: FarmProgress | null;

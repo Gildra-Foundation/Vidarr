@@ -62,6 +62,11 @@ function failure(error: unknown, userId?: string, scope?: GearFarmScope) {
   if (code === "plan_request_expired") return reply({ error: code }, 410);
   if (code === "library_full") return reply({ error: code }, 409);
   if (code === "plan_request_conflict") return reply({ error: code }, 409);
+  if (code === "plan_queue_full") {
+    const response = reply({error:code}, 429);
+    response.headers.set("Retry-After","5");
+    return response;
+  }
   if (code === "plan_already_running") {
     const matching = userId && scope ? discoverGearFarmJob(userId, scope) : null;
     return reply({ error: code, job: farmJobActive(matching) ? matching : null }, 409);
