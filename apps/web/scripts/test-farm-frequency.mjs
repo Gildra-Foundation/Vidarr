@@ -61,3 +61,21 @@ assert.equal(instanceName("Lord Valthalak","ru"),"Лорд Вальтхалак"
 assert.equal(instanceName("Lord Valthalak","en"),"Lord Valthalak");
 assert.equal(instanceName("Lord Hel'nurath","ru"),"Лорд Хел'нурат");
 assert.equal(instanceName("Lyn the Ignored","ru"),"Lyn the Ignored");
+import {dropBossName} from "../components/wow/forever/dropBossNames.ts";
+const localized=new Set(),allBosses=new Set();
+for(const zone of Object.values(loot.sources))for(const drop of zone.drops){
+  const en=drop.boss.trim().replaceAll('\\"','"');
+  assert.equal(dropBossName(drop,"en"),en);
+  allBosses.add(drop.npcId);
+  const ru=dropBossName(drop,"ru");
+  if(ru!==en){
+    assert.match(ru,/[а-яё]/i);
+    localized.add(drop.npcId);
+  }
+}
+assert.equal(allBosses.size,237);
+assert.equal(localized.size,188);
+assert.equal(dropBossName({npcId:10502,boss:"Lady Illucia Barov"},"ru"),"Леди Иллюсия Баров");
+assert.equal(dropBossName({npcId:10502,boss:"Other identity"},"ru"),"Other identity");
+assert.equal(dropBossName({npcId:10504,boss:"Lady Illucia Barov"},"ru"),"Lady Illucia Barov");
+console.log("PASS 188 localized Forever bosses and canonical English for all 237 NPCs");

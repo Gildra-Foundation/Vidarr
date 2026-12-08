@@ -20,6 +20,7 @@ import { AtlasSection } from "@gildra/atlas-ui/AtlasSection";
 import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import type { Lang } from "@/lib/i18n-paths";
 import {instanceName} from "./instanceLocalization";
+import {dropBossName} from "./dropBossNames";
 import { foreverPickerCopy } from "./foreverPickerCopy";
 import styles from "./foreverPicker.module.css";
 
@@ -104,7 +105,7 @@ function snapshot(job:Saved,ru:boolean):Snapshot|undefined {
   return {edition:"forever",engine:job.engineRevision,scenario:job.scenarioKey,profile:job.profileKey,
     baseline:job.baselineDps,dps:best.dps,cost:best.copper,asOf:job.marketUpdated??new Date(job.created*1000).toISOString(),
     changes:best.changes.map(c=>({name:[c.name,c.enchantName].filter(Boolean).join(" · ")||"—",slot:c.slot,
-      variant:JSON.stringify(c.item),source:c.sources?.map(r=>instanceName(r.zone,lang)+" · "+instanceName(r.boss,lang)).join(" / ")||
+      variant:JSON.stringify(c.item),source:c.sources?.map(r=>instanceName(r.zone,lang)+" · "+dropBossName(r,lang)).join(" / ")||
         (c.acquisition==="owned"?comparisonCopy[lang].owned:c.acquisition==="market"?best.purchases.filter(p=>p.name===c.name).map(p=>"#"+p.id).join(", "):"—")}))};
 }
 
@@ -171,7 +172,7 @@ function Recommendation({ row, value, lang, finished, records,checks,native,obse
         {c.sources?.map(route=>{
           const sample=frequency(observedRates,route,c.item);
           return <div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
-            {instanceName(route.zone,lang)} · {instanceName(route.boss,lang)}</a>
+            {instanceName(route.zone,lang)} · {dropBossName(route,lang)}</a>
             {sample&&<> · {sample.rare&&<span data-rare-kill>{copy.rareKill} </span>}<a data-drop-rate href={sample.href} target="_blank" rel="noreferrer"
               aria-label={copy.observed+" "+fmt(sample.percent)+"% · "+fmt(sample.kills)+" "+copy.kills}>
               {fmt(sample.percent)}%</a></>}
@@ -187,12 +188,12 @@ function Recommendation({ row, value, lang, finished, records,checks,native,obse
         <summary>{copy.farmTime}</summary>
         <p>{copy.farmBasis}</p>
         {[...attempts].map(([key,route])=><label key={key}>
-          <span>{instanceName(route.boss,lang)} · {route.rare?copy.rareMinutes:copy.attemptMinutes}</span>
+          <span>{dropBossName(route,lang)} · {route.rare?copy.rareMinutes:copy.attemptMinutes}</span>
           <AtlasInput type="number" min={1} max={1440} step={1} value={minutes[key]??""}
             onChange={event=>{const value=event.target.value;setMinutes(prev=>({...prev,[key]:value}));}}/>
         </label>)}
         <ol aria-live="polite">{estimates.map(({key,source,slot,sample,mean})=>
-          <li key={key+"-"+slot}>{slotLabel(slot)} · {instanceName(source.boss,lang)}
+          <li key={key+"-"+slot}>{slotLabel(slot)} · {dropBossName(source,lang)}
             {mean!==null&&<> · <b>{copy.average} {fmt(mean,1)} {copy.min}</b></>}
             <div><a href={sample.href} target="_blank" rel="noreferrer">NeverFF · {fmt(sample.percent)}% · {fmt(sample.kills)} {copy.kills}</a></div>
           </li>)}</ol>
