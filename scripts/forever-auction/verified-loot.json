@@ -1,0 +1,4070 @@
+{
+  "edition": "forever",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "sources": {
+    "ragefire-chasm": {
+      "zoneId": 2437,
+      "name": "Ragefire Chasm",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/ragefire-chasm",
+      "drops": [
+        {
+          "id": 272998,
+          "npcId": 11517,
+          "boss": "Oggleflint"
+        },
+        {
+          "id": 272999,
+          "npcId": 11517,
+          "boss": "Oggleflint"
+        },
+        {
+          "id": 272996,
+          "npcId": 11517,
+          "boss": "Oggleflint"
+        },
+        {
+          "id": 14145,
+          "npcId": 11520,
+          "boss": "Taragaman the Hungerer"
+        },
+        {
+          "id": 14148,
+          "npcId": 11520,
+          "boss": "Taragaman the Hungerer"
+        },
+        {
+          "id": 14149,
+          "npcId": 11520,
+          "boss": "Taragaman the Hungerer"
+        },
+        {
+          "id": 14150,
+          "npcId": 11518,
+          "boss": "Jergosh the Invoker"
+        },
+        {
+          "id": 14151,
+          "npcId": 11518,
+          "boss": "Jergosh the Invoker"
+        },
+        {
+          "id": 273003,
+          "npcId": 11519,
+          "boss": "Bazzalan"
+        },
+        {
+          "id": 273007,
+          "npcId": 11519,
+          "boss": "Bazzalan"
+        },
+        {
+          "id": 273005,
+          "npcId": 11519,
+          "boss": "Bazzalan"
+        },
+        {
+          "id": 14147,
+          "npcId": 11518,
+          "boss": "Jergosh the Invoker"
+        }
+      ]
+    },
+    "the-deadmines": {
+      "zoneId": 1581,
+      "name": "The Deadmines",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/the-deadmines",
+      "drops": [
+        {
+          "id": 872,
+          "npcId": 644,
+          "boss": "Rhahk'Zor"
+        },
+        {
+          "id": 5187,
+          "npcId": 644,
+          "boss": "Rhahk'Zor"
+        },
+        {
+          "id": 273289,
+          "npcId": 644,
+          "boss": "Rhahk'Zor"
+        },
+        {
+          "id": 273293,
+          "npcId": 643,
+          "boss": "Sneed"
+        },
+        {
+          "id": 5195,
+          "npcId": 643,
+          "boss": "Sneed"
+        },
+        {
+          "id": 5199,
+          "npcId": 1763,
+          "boss": "Gilnid"
+        },
+        {
+          "id": 1156,
+          "npcId": 1763,
+          "boss": "Gilnid"
+        },
+        {
+          "id": 5200,
+          "npcId": 647,
+          "boss": "Captain Greenskin"
+        },
+        {
+          "id": 5201,
+          "npcId": 647,
+          "boss": "Captain Greenskin"
+        },
+        {
+          "id": 5196,
+          "npcId": 646,
+          "boss": "Mr. Smite"
+        },
+        {
+          "id": 5192,
+          "npcId": 646,
+          "boss": "Mr. Smite"
+        },
+        {
+          "id": 284715,
+          "npcId": 646,
+          "boss": "Mr. Smite"
+        },
+        {
+          "id": 5198,
+          "npcId": 645,
+          "boss": "Cookie"
+        },
+        {
+          "id": 273298,
+          "npcId": 645,
+          "boss": "Cookie"
+        },
+        {
+          "id": 5202,
+          "npcId": 639,
+          "boss": "Edwin VanCleef"
+        },
+        {
+          "id": 5191,
+          "npcId": 639,
+          "boss": "Edwin VanCleef"
+        },
+        {
+          "id": 5193,
+          "npcId": 639,
+          "boss": "Edwin VanCleef"
+        },
+        {
+          "id": 10403,
+          "npcId": 647,
+          "boss": "Captain Greenskin"
+        },
+        {
+          "id": 7230,
+          "npcId": 646,
+          "boss": "Mr. Smite"
+        },
+        {
+          "id": 5197,
+          "npcId": 645,
+          "boss": "Cookie"
+        },
+        {
+          "id": 5194,
+          "npcId": 643,
+          "boss": "Sneed"
+        },
+        {
+          "id": 5443,
+          "npcId": 3586,
+          "boss": "Miner Johnson"
+        },
+        {
+          "id": 5444,
+          "npcId": 3586,
+          "boss": "Miner Johnson"
+        },
+        {
+          "id": 10399,
+          "npcId": 639,
+          "boss": "Edwin VanCleef"
+        },
+        {
+          "id": 273297,
+          "npcId": 1763,
+          "boss": "Gilnid"
+        }
+      ]
+    },
+    "wailing-caverns": {
+      "zoneId": 718,
+      "name": "Wailing Caverns",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/wailing-caverns",
+      "drops": [
+        {
+          "id": 10412,
+          "npcId": 3671,
+          "boss": "Lady Anacondra"
+        },
+        {
+          "id": 273088,
+          "npcId": 3671,
+          "boss": "Lady Anacondra"
+        },
+        {
+          "id": 6460,
+          "npcId": 3669,
+          "boss": "Lord Cobrahn"
+        },
+        {
+          "id": 13245,
+          "npcId": 3653,
+          "boss": "Kresh"
+        },
+        {
+          "id": 6472,
+          "npcId": 3670,
+          "boss": "Lord Pythas"
+        },
+        {
+          "id": 6448,
+          "npcId": 3674,
+          "boss": "Skum"
+        },
+        {
+          "id": 6449,
+          "npcId": 3674,
+          "boss": "Skum"
+        },
+        {
+          "id": 6459,
+          "npcId": 3673,
+          "boss": "Lord Serpentis"
+        },
+        {
+          "id": 6631,
+          "npcId": 5775,
+          "boss": "Verdan the Everliving"
+        },
+        {
+          "id": 6461,
+          "npcId": 3654,
+          "boss": "Mutanus the Devourer"
+        },
+        {
+          "id": 5404,
+          "npcId": 3671,
+          "boss": "Lady Anacondra"
+        },
+        {
+          "id": 6465,
+          "npcId": 3669,
+          "boss": "Lord Cobrahn"
+        },
+        {
+          "id": 10410,
+          "npcId": 3669,
+          "boss": "Lord Cobrahn"
+        },
+        {
+          "id": 6447,
+          "npcId": 3653,
+          "boss": "Kresh"
+        },
+        {
+          "id": 6473,
+          "npcId": 3670,
+          "boss": "Lord Pythas"
+        },
+        {
+          "id": 273089,
+          "npcId": 3670,
+          "boss": "Lord Pythas"
+        },
+        {
+          "id": 273137,
+          "npcId": 3674,
+          "boss": "Skum"
+        },
+        {
+          "id": 6469,
+          "npcId": 3673,
+          "boss": "Lord Serpentis"
+        },
+        {
+          "id": 5970,
+          "npcId": 3673,
+          "boss": "Lord Serpentis"
+        },
+        {
+          "id": 10411,
+          "npcId": 3673,
+          "boss": "Lord Serpentis"
+        },
+        {
+          "id": 6630,
+          "npcId": 5775,
+          "boss": "Verdan the Everliving"
+        },
+        {
+          "id": 6629,
+          "npcId": 5775,
+          "boss": "Verdan the Everliving"
+        },
+        {
+          "id": 6463,
+          "npcId": 3654,
+          "boss": "Mutanus the Devourer"
+        },
+        {
+          "id": 6627,
+          "npcId": 3654,
+          "boss": "Mutanus the Devourer"
+        },
+        {
+          "id": 12992,
+          "npcId": 3671,
+          "boss": "Lady Anacondra"
+        },
+        {
+          "id": 273084,
+          "npcId": 3653,
+          "boss": "Kresh"
+        },
+        {
+          "id": 12978,
+          "npcId": 3670,
+          "boss": "Lord Pythas"
+        }
+      ]
+    },
+    "shadowfang-keep": {
+      "zoneId": 209,
+      "name": "Shadowfang Keep",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/shadowfang-keep",
+      "drops": [
+        {
+          "id": 5254,
+          "npcId": 3914,
+          "boss": "Rethilgore"
+        },
+        {
+          "id": 273456,
+          "npcId": 3914,
+          "boss": "Rethilgore"
+        },
+        {
+          "id": 1292,
+          "npcId": 3886,
+          "boss": "Razorclaw the Butcher"
+        },
+        {
+          "id": 6633,
+          "npcId": 3886,
+          "boss": "Razorclaw the Butcher"
+        },
+        {
+          "id": 6323,
+          "npcId": 3887,
+          "boss": "Baron Silverlaine"
+        },
+        {
+          "id": 273637,
+          "npcId": 3887,
+          "boss": "Baron Silverlaine"
+        },
+        {
+          "id": 3191,
+          "npcId": 4278,
+          "boss": "Commander Springvale"
+        },
+        {
+          "id": 273643,
+          "npcId": 4278,
+          "boss": "Commander Springvale"
+        },
+        {
+          "id": 273645,
+          "npcId": 4279,
+          "boss": "Odo the Blindwatcher"
+        },
+        {
+          "id": 6319,
+          "npcId": 4279,
+          "boss": "Odo the Blindwatcher"
+        },
+        {
+          "id": 3230,
+          "npcId": 4274,
+          "boss": "Fenrus the Devourer"
+        },
+        {
+          "id": 3748,
+          "npcId": 3927,
+          "boss": "Wolf Master Nandos"
+        },
+        {
+          "id": 6314,
+          "npcId": 3927,
+          "boss": "Wolf Master Nandos"
+        },
+        {
+          "id": 273647,
+          "npcId": 3927,
+          "boss": "Wolf Master Nandos"
+        },
+        {
+          "id": 6220,
+          "npcId": 4275,
+          "boss": "Archmage Arugal"
+        },
+        {
+          "id": 6324,
+          "npcId": 4275,
+          "boss": "Archmage Arugal"
+        },
+        {
+          "id": 6340,
+          "npcId": 4274,
+          "boss": "Fenrus the Devourer"
+        },
+        {
+          "id": 273457,
+          "npcId": 3914,
+          "boss": "Rethilgore"
+        },
+        {
+          "id": 6226,
+          "npcId": 3886,
+          "boss": "Razorclaw the Butcher"
+        },
+        {
+          "id": 6321,
+          "npcId": 3887,
+          "boss": "Baron Silverlaine"
+        },
+        {
+          "id": 6320,
+          "npcId": 4278,
+          "boss": "Commander Springvale"
+        },
+        {
+          "id": 6318,
+          "npcId": 4279,
+          "boss": "Odo the Blindwatcher"
+        },
+        {
+          "id": 273646,
+          "npcId": 4274,
+          "boss": "Fenrus the Devourer"
+        },
+        {
+          "id": 6392,
+          "npcId": 4275,
+          "boss": "Archmage Arugal"
+        }
+      ]
+    },
+    "blackfathom-deeps": {
+      "zoneId": 719,
+      "name": "Blackfathom Deeps",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/blackfathom-deeps",
+      "drops": [
+        {
+          "id": 6907,
+          "npcId": 4887,
+          "boss": "Ghamoo-ra"
+        },
+        {
+          "id": 6908,
+          "npcId": 4887,
+          "boss": "Ghamoo-ra"
+        },
+        {
+          "id": 273839,
+          "npcId": 4887,
+          "boss": "Ghamoo-ra"
+        },
+        {
+          "id": 11121,
+          "npcId": 4831,
+          "boss": "Lady Sarevess"
+        },
+        {
+          "id": 888,
+          "npcId": 4831,
+          "boss": "Lady Sarevess"
+        },
+        {
+          "id": 3078,
+          "npcId": 4831,
+          "boss": "Lady Sarevess"
+        },
+        {
+          "id": 273841,
+          "npcId": 12902,
+          "boss": "Lorgus Jett"
+        },
+        {
+          "id": 273843,
+          "npcId": 12902,
+          "boss": "Lorgus Jett"
+        },
+        {
+          "id": 6904,
+          "npcId": 4830,
+          "boss": "Old Serra'kis"
+        },
+        {
+          "id": 1155,
+          "npcId": 4832,
+          "boss": "Twilight Lord Kelris"
+        },
+        {
+          "id": 6903,
+          "npcId": 4832,
+          "boss": "Twilight Lord Kelris"
+        },
+        {
+          "id": 273846,
+          "npcId": 4832,
+          "boss": "Twilight Lord Kelris"
+        },
+        {
+          "id": 6909,
+          "npcId": 4829,
+          "boss": "Aku'mai"
+        },
+        {
+          "id": 6911,
+          "npcId": 4829,
+          "boss": "Aku'mai"
+        },
+        {
+          "id": 6910,
+          "npcId": 4829,
+          "boss": "Aku'mai"
+        },
+        {
+          "id": 6901,
+          "npcId": 4830,
+          "boss": "Old Serra'kis"
+        },
+        {
+          "id": 273842,
+          "npcId": 12902,
+          "boss": "Lorgus Jett"
+        },
+        {
+          "id": 6902,
+          "npcId": 4830,
+          "boss": "Old Serra'kis"
+        },
+        {
+          "id": 252515,
+          "npcId": 4832,
+          "boss": "Twilight Lord Kelris"
+        },
+        {
+          "id": 252514,
+          "npcId": 4829,
+          "boss": "Aku'mai"
+        }
+      ]
+    },
+    "the-stockade": {
+      "zoneId": 717,
+      "name": "The Stockade",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/the-stockade",
+      "drops": [
+        {
+          "id": 273805,
+          "npcId": 1696,
+          "boss": "Targorr the Dread"
+        },
+        {
+          "id": 2280,
+          "npcId": 1666,
+          "boss": "Kam Deepfury"
+        },
+        {
+          "id": 273811,
+          "npcId": 1717,
+          "boss": "Hamhock"
+        },
+        {
+          "id": 273819,
+          "npcId": 1663,
+          "boss": "Dextren Ward"
+        },
+        {
+          "id": 273829,
+          "npcId": 1716,
+          "boss": "Bazil Thredd"
+        },
+        {
+          "id": 273804,
+          "npcId": 1696,
+          "boss": "Targorr the Dread"
+        },
+        {
+          "id": 273806,
+          "npcId": 1696,
+          "boss": "Targorr the Dread"
+        },
+        {
+          "id": 273817,
+          "npcId": 1663,
+          "boss": "Dextren Ward"
+        },
+        {
+          "id": 273820,
+          "npcId": 1663,
+          "boss": "Dextren Ward"
+        },
+        {
+          "id": 273807,
+          "npcId": 1666,
+          "boss": "Kam Deepfury"
+        },
+        {
+          "id": 273808,
+          "npcId": 1666,
+          "boss": "Kam Deepfury"
+        },
+        {
+          "id": 273809,
+          "npcId": 1717,
+          "boss": "Hamhock"
+        },
+        {
+          "id": 273810,
+          "npcId": 1717,
+          "boss": "Hamhock"
+        },
+        {
+          "id": 273824,
+          "npcId": 1716,
+          "boss": "Bazil Thredd"
+        },
+        {
+          "id": 273825,
+          "npcId": 1716,
+          "boss": "Bazil Thredd"
+        },
+        {
+          "id": 273827,
+          "npcId": 1716,
+          "boss": "Bazil Thredd"
+        },
+        {
+          "id": 252514,
+          "npcId": 1716,
+          "boss": "Bazil Thredd"
+        }
+      ]
+    },
+    "gnomeregan": {
+      "zoneId": 721,
+      "name": "Gnomeregan",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/gnomeregan",
+      "drops": [
+        {
+          "id": 9492,
+          "npcId": 7800,
+          "boss": "Mekgineer Thermaplugg"
+        },
+        {
+          "id": 9445,
+          "npcId": 7361,
+          "boss": "Grubbis"
+        },
+        {
+          "id": 9452,
+          "npcId": 7079,
+          "boss": "Viscous Fallout"
+        },
+        {
+          "id": 9453,
+          "npcId": 7079,
+          "boss": "Viscous Fallout"
+        },
+        {
+          "id": 9454,
+          "npcId": 7079,
+          "boss": "Viscous Fallout"
+        },
+        {
+          "id": 9446,
+          "npcId": 6235,
+          "boss": "Electrocutioner 6000"
+        },
+        {
+          "id": 9447,
+          "npcId": 6235,
+          "boss": "Electrocutioner 6000"
+        },
+        {
+          "id": 9448,
+          "npcId": 6235,
+          "boss": "Electrocutioner 6000"
+        },
+        {
+          "id": 9449,
+          "npcId": 6229,
+          "boss": "Crowd Pummeler 9-60"
+        },
+        {
+          "id": 9450,
+          "npcId": 6229,
+          "boss": "Crowd Pummeler 9-60"
+        },
+        {
+          "id": 274068,
+          "npcId": 6229,
+          "boss": "Crowd Pummeler 9-60"
+        },
+        {
+          "id": 9458,
+          "npcId": 7800,
+          "boss": "Mekgineer Thermaplugg"
+        },
+        {
+          "id": 9459,
+          "npcId": 7800,
+          "boss": "Mekgineer Thermaplugg"
+        },
+        {
+          "id": 252514,
+          "npcId": 7361,
+          "boss": "Grubbis"
+        },
+        {
+          "id": 252515,
+          "npcId": 7361,
+          "boss": "Grubbis"
+        },
+        {
+          "id": 274042,
+          "npcId": 7361,
+          "boss": "Grubbis"
+        },
+        {
+          "id": 274043,
+          "npcId": 7361,
+          "boss": "Grubbis"
+        }
+      ]
+    },
+    "razorfen-kraul": {
+      "zoneId": 491,
+      "name": "Razorfen Kraul",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/razorfen-kraul",
+      "drops": [
+        {
+          "id": 274152,
+          "npcId": 6168,
+          "boss": "Roogug"
+        },
+        {
+          "id": 6681,
+          "npcId": 4424,
+          "boss": "Aggem Thorncurse"
+        },
+        {
+          "id": 274158,
+          "npcId": 4424,
+          "boss": "Aggem Thorncurse"
+        },
+        {
+          "id": 274159,
+          "npcId": 4424,
+          "boss": "Aggem Thorncurse"
+        },
+        {
+          "id": 2816,
+          "npcId": 4428,
+          "boss": "Death Speaker Jargba"
+        },
+        {
+          "id": 6682,
+          "npcId": 4428,
+          "boss": "Death Speaker Jargba"
+        },
+        {
+          "id": 6685,
+          "npcId": 4428,
+          "boss": "Death Speaker Jargba"
+        },
+        {
+          "id": 6686,
+          "npcId": 4420,
+          "boss": "Overlord Ramtusk"
+        },
+        {
+          "id": 6687,
+          "npcId": 4420,
+          "boss": "Overlord Ramtusk"
+        },
+        {
+          "id": 6690,
+          "npcId": 4422,
+          "boss": "Agathelos the Raging"
+        },
+        {
+          "id": 6691,
+          "npcId": 4422,
+          "boss": "Agathelos the Raging"
+        },
+        {
+          "id": 274160,
+          "npcId": 4422,
+          "boss": "Agathelos the Raging"
+        },
+        {
+          "id": 6692,
+          "npcId": 4421,
+          "boss": "Charlga Razorflank"
+        },
+        {
+          "id": 6693,
+          "npcId": 4421,
+          "boss": "Charlga Razorflank"
+        },
+        {
+          "id": 6694,
+          "npcId": 4421,
+          "boss": "Charlga Razorflank"
+        },
+        {
+          "id": 274149,
+          "npcId": 6168,
+          "boss": "Roogug"
+        },
+        {
+          "id": 274155,
+          "npcId": 6168,
+          "boss": "Roogug"
+        },
+        {
+          "id": 252514,
+          "npcId": 4428,
+          "boss": "Death Speaker Jargba"
+        },
+        {
+          "id": 274161,
+          "npcId": 4420,
+          "boss": "Overlord Ramtusk"
+        }
+      ]
+    },
+    "scarlet-monastery": {
+      "zoneId": 796,
+      "name": "Scarlet Monastery",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/scarlet-monastery",
+      "drops": [
+        {
+          "id": 7682,
+          "npcId": 3983,
+          "boss": "Interrogator Vishas"
+        },
+        {
+          "id": 7683,
+          "npcId": 3983,
+          "boss": "Interrogator Vishas"
+        },
+        {
+          "id": 7684,
+          "npcId": 4543,
+          "boss": "Bloodmage Thalnos"
+        },
+        {
+          "id": 7685,
+          "npcId": 4543,
+          "boss": "Bloodmage Thalnos"
+        },
+        {
+          "id": 7688,
+          "npcId": 6489,
+          "boss": "Ironspine"
+        },
+        {
+          "id": 7691,
+          "npcId": 6488,
+          "boss": "Fallen Champion"
+        },
+        {
+          "id": 7709,
+          "npcId": 6490,
+          "boss": "Azshir the Sleepless"
+        },
+        {
+          "id": 274290,
+          "npcId": 3983,
+          "boss": "Interrogator Vishas"
+        },
+        {
+          "id": 274291,
+          "npcId": 4543,
+          "boss": "Bloodmage Thalnos"
+        },
+        {
+          "id": 3456,
+          "npcId": 3974,
+          "boss": "Houndmaster Loksey"
+        },
+        {
+          "id": 7710,
+          "npcId": 3974,
+          "boss": "Houndmaster Loksey"
+        },
+        {
+          "id": 7756,
+          "npcId": 3974,
+          "boss": "Houndmaster Loksey"
+        },
+        {
+          "id": 274292,
+          "npcId": 3974,
+          "boss": "Houndmaster Loksey"
+        },
+        {
+          "id": 7713,
+          "npcId": 6487,
+          "boss": "Arcanist Doan"
+        },
+        {
+          "id": 7714,
+          "npcId": 6487,
+          "boss": "Arcanist Doan"
+        },
+        {
+          "id": 274293,
+          "npcId": 6487,
+          "boss": "Arcanist Doan"
+        },
+        {
+          "id": 7717,
+          "npcId": 3975,
+          "boss": "Herod"
+        },
+        {
+          "id": 7718,
+          "npcId": 3975,
+          "boss": "Herod"
+        },
+        {
+          "id": 7719,
+          "npcId": 3975,
+          "boss": "Herod"
+        },
+        {
+          "id": 19507,
+          "npcId": 4542,
+          "boss": "High Inquisitor Fairbanks"
+        },
+        {
+          "id": 19508,
+          "npcId": 4542,
+          "boss": "High Inquisitor Fairbanks"
+        },
+        {
+          "id": 19509,
+          "npcId": 4542,
+          "boss": "High Inquisitor Fairbanks"
+        },
+        {
+          "id": 7720,
+          "npcId": 3977,
+          "boss": "High Inquisitor Whitemane"
+        },
+        {
+          "id": 7721,
+          "npcId": 3977,
+          "boss": "High Inquisitor Whitemane"
+        },
+        {
+          "id": 7722,
+          "npcId": 3977,
+          "boss": "High Inquisitor Whitemane"
+        },
+        {
+          "id": 8157,
+          "npcId": 3977,
+          "boss": "High Inquisitor Whitemane"
+        }
+      ]
+    },
+    "uldaman": {
+      "zoneId": 1337,
+      "name": "Uldaman",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/uldaman",
+      "drops": [
+        {
+          "id": 9407,
+          "npcId": 7228,
+          "boss": "Ironaya"
+        },
+        {
+          "id": 9408,
+          "npcId": 7228,
+          "boss": "Ironaya"
+        },
+        {
+          "id": 9411,
+          "npcId": 7206,
+          "boss": "Ancient Stone Keeper"
+        },
+        {
+          "id": 9412,
+          "npcId": 7291,
+          "boss": "Galgann Firehammer"
+        },
+        {
+          "id": 9419,
+          "npcId": 7291,
+          "boss": "Galgann Firehammer"
+        },
+        {
+          "id": 11310,
+          "npcId": 7291,
+          "boss": "Galgann Firehammer"
+        },
+        {
+          "id": 11311,
+          "npcId": 7291,
+          "boss": "Galgann Firehammer"
+        },
+        {
+          "id": 9414,
+          "npcId": 4854,
+          "boss": "Grimlok"
+        },
+        {
+          "id": 9415,
+          "npcId": 4854,
+          "boss": "Grimlok"
+        },
+        {
+          "id": 9416,
+          "npcId": 4854,
+          "boss": "Grimlok"
+        },
+        {
+          "id": 9413,
+          "npcId": 2748,
+          "boss": "Archaedas"
+        },
+        {
+          "id": 9418,
+          "npcId": 2748,
+          "boss": "Archaedas"
+        },
+        {
+          "id": 4062,
+          "npcId": 7291,
+          "boss": "Galgann Firehammer"
+        },
+        {
+          "id": 8144,
+          "npcId": 4854,
+          "boss": "Grimlok"
+        }
+      ]
+    },
+    "razorfen-downs": {
+      "zoneId": 722,
+      "name": "Razorfen Downs",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/razorfen-downs",
+      "drops": [
+        {
+          "id": 10775,
+          "npcId": 7355,
+          "boss": "Tuten'kash"
+        },
+        {
+          "id": 10776,
+          "npcId": 7355,
+          "boss": "Tuten'kash"
+        },
+        {
+          "id": 10760,
+          "npcId": 7356,
+          "boss": "Plaguemaw the Rotting"
+        },
+        {
+          "id": 10766,
+          "npcId": 7356,
+          "boss": "Plaguemaw the Rotting"
+        },
+        {
+          "id": 10769,
+          "npcId": 7357,
+          "boss": "Mordresh Fire Eye"
+        },
+        {
+          "id": 10770,
+          "npcId": 7357,
+          "boss": "Mordresh Fire Eye"
+        },
+        {
+          "id": 10771,
+          "npcId": 7357,
+          "boss": "Mordresh Fire Eye"
+        },
+        {
+          "id": 10758,
+          "npcId": 7354,
+          "boss": "Ragglesnout"
+        },
+        {
+          "id": 10767,
+          "npcId": 7354,
+          "boss": "Ragglesnout"
+        },
+        {
+          "id": 10768,
+          "npcId": 7354,
+          "boss": "Ragglesnout"
+        },
+        {
+          "id": 10772,
+          "npcId": 8567,
+          "boss": "Glutton"
+        },
+        {
+          "id": 10774,
+          "npcId": 8567,
+          "boss": "Glutton"
+        },
+        {
+          "id": 10761,
+          "npcId": 7358,
+          "boss": "Amnennar the Coldbringer"
+        },
+        {
+          "id": 10762,
+          "npcId": 7358,
+          "boss": "Amnennar the Coldbringer"
+        },
+        {
+          "id": 10763,
+          "npcId": 7358,
+          "boss": "Amnennar the Coldbringer"
+        },
+        {
+          "id": 10764,
+          "npcId": 7358,
+          "boss": "Amnennar the Coldbringer"
+        },
+        {
+          "id": 10765,
+          "npcId": 7358,
+          "boss": "Amnennar the Coldbringer"
+        }
+      ]
+    },
+    "zul-farrak": {
+      "zoneId": 1176,
+      "name": "Zul'Farrak",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/zul-farrak",
+      "drops": [
+        {
+          "id": 9467,
+          "npcId": 7273,
+          "boss": "Gahz'rilla"
+        },
+        {
+          "id": 9469,
+          "npcId": 7273,
+          "boss": "Gahz'rilla"
+        },
+        {
+          "id": 9379,
+          "npcId": 8127,
+          "boss": "Antu'sul"
+        },
+        {
+          "id": 9639,
+          "npcId": 8127,
+          "boss": "Antu'sul"
+        },
+        {
+          "id": 9641,
+          "npcId": 8127,
+          "boss": "Antu'sul"
+        },
+        {
+          "id": 18082,
+          "npcId": 7271,
+          "boss": "Witch Doctor Zum'rah"
+        },
+        {
+          "id": 18083,
+          "npcId": 7271,
+          "boss": "Witch Doctor Zum'rah"
+        },
+        {
+          "id": 9470,
+          "npcId": 7275,
+          "boss": "Shadowpriest Sezz'ziz"
+        },
+        {
+          "id": 9473,
+          "npcId": 7275,
+          "boss": "Shadowpriest Sezz'ziz"
+        },
+        {
+          "id": 9474,
+          "npcId": 7275,
+          "boss": "Shadowpriest Sezz'ziz"
+        },
+        {
+          "id": 9475,
+          "npcId": 7275,
+          "boss": "Shadowpriest Sezz'ziz"
+        },
+        {
+          "id": 9476,
+          "npcId": 7267,
+          "boss": "Chief Ukorz Sandscalp"
+        },
+        {
+          "id": 9477,
+          "npcId": 7267,
+          "boss": "Chief Ukorz Sandscalp"
+        },
+        {
+          "id": 9478,
+          "npcId": 7267,
+          "boss": "Chief Ukorz Sandscalp"
+        },
+        {
+          "id": 9479,
+          "npcId": 7267,
+          "boss": "Chief Ukorz Sandscalp"
+        },
+        {
+          "id": 11086,
+          "npcId": 7267,
+          "boss": "Chief Ukorz Sandscalp"
+        },
+        {
+          "id": 1447,
+          "npcId": 7795,
+          "boss": "Hydromancer Velratha"
+        },
+        {
+          "id": 14787,
+          "npcId": 7273,
+          "boss": "Gahz'rilla"
+        },
+        {
+          "id": 14840,
+          "npcId": 8127,
+          "boss": "Antu'sul"
+        },
+        {
+          "id": 14660,
+          "npcId": 7272,
+          "boss": "Theka the Martyr"
+        },
+        {
+          "id": 15964,
+          "npcId": 7272,
+          "boss": "Theka the Martyr"
+        }
+      ]
+    },
+    "maraudon": {
+      "zoneId": 2100,
+      "name": "Maraudon",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/maraudon",
+      "drops": [
+        {
+          "id": 17744,
+          "npcId": 13282,
+          "boss": "Noxxion"
+        },
+        {
+          "id": 17745,
+          "npcId": 13282,
+          "boss": "Noxxion"
+        },
+        {
+          "id": 17746,
+          "npcId": 13282,
+          "boss": "Noxxion"
+        },
+        {
+          "id": 17748,
+          "npcId": 12258,
+          "boss": "Razorlash"
+        },
+        {
+          "id": 17749,
+          "npcId": 12258,
+          "boss": "Razorlash"
+        },
+        {
+          "id": 17750,
+          "npcId": 12258,
+          "boss": "Razorlash"
+        },
+        {
+          "id": 17751,
+          "npcId": 12258,
+          "boss": "Razorlash"
+        },
+        {
+          "id": 17752,
+          "npcId": 12236,
+          "boss": "Lord Vyletongue"
+        },
+        {
+          "id": 17754,
+          "npcId": 12236,
+          "boss": "Lord Vyletongue"
+        },
+        {
+          "id": 17755,
+          "npcId": 12236,
+          "boss": "Lord Vyletongue"
+        },
+        {
+          "id": 17738,
+          "npcId": 12225,
+          "boss": "Celebras the Cursed"
+        },
+        {
+          "id": 17739,
+          "npcId": 12225,
+          "boss": "Celebras the Cursed"
+        },
+        {
+          "id": 17740,
+          "npcId": 12225,
+          "boss": "Celebras the Cursed"
+        },
+        {
+          "id": 17717,
+          "npcId": 13601,
+          "boss": "Tinkerer Gizlock"
+        },
+        {
+          "id": 17718,
+          "npcId": 13601,
+          "boss": "Tinkerer Gizlock"
+        },
+        {
+          "id": 17719,
+          "npcId": 13601,
+          "boss": "Tinkerer Gizlock"
+        },
+        {
+          "id": 17734,
+          "npcId": 12203,
+          "boss": "Landslide"
+        },
+        {
+          "id": 17736,
+          "npcId": 12203,
+          "boss": "Landslide"
+        },
+        {
+          "id": 17737,
+          "npcId": 12203,
+          "boss": "Landslide"
+        },
+        {
+          "id": 17943,
+          "npcId": 12203,
+          "boss": "Landslide"
+        },
+        {
+          "id": 17728,
+          "npcId": 13596,
+          "boss": "Rotgrip"
+        },
+        {
+          "id": 17730,
+          "npcId": 13596,
+          "boss": "Rotgrip"
+        },
+        {
+          "id": 17732,
+          "npcId": 13596,
+          "boss": "Rotgrip"
+        },
+        {
+          "id": 14448,
+          "npcId": 12225,
+          "boss": "Celebras the Cursed"
+        },
+        {
+          "id": 14666,
+          "npcId": 12203,
+          "boss": "Landslide"
+        },
+        {
+          "id": 14794,
+          "npcId": 12203,
+          "boss": "Landslide"
+        }
+      ]
+    },
+    "sunken-temple": {
+      "zoneId": 1477,
+      "name": "The Temple of Atal'Hakkar",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/sunken-temple",
+      "drops": [
+        {
+          "id": 10798,
+          "npcId": 8580,
+          "boss": "Atal'alarion"
+        },
+        {
+          "id": 10799,
+          "npcId": 8580,
+          "boss": "Atal'alarion"
+        },
+        {
+          "id": 10806,
+          "npcId": 5710,
+          "boss": "Jammal'an the Prophet"
+        },
+        {
+          "id": 10807,
+          "npcId": 5710,
+          "boss": "Jammal'an the Prophet"
+        },
+        {
+          "id": 10808,
+          "npcId": 5710,
+          "boss": "Jammal'an the Prophet"
+        }
+      ]
+    },
+    "blackrock-depths": {
+      "zoneId": 1584,
+      "name": "Blackrock Depths",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/blackrock-depths",
+      "drops": [
+        {
+          "id": 11624,
+          "npcId": 9018,
+          "boss": "High Interrogator Gerstahn "
+        },
+        {
+          "id": 11625,
+          "npcId": 9018,
+          "boss": "High Interrogator Gerstahn "
+        },
+        {
+          "id": 11626,
+          "npcId": 9018,
+          "boss": "High Interrogator Gerstahn "
+        },
+        {
+          "id": 22240,
+          "npcId": 9018,
+          "boss": "High Interrogator Gerstahn "
+        },
+        {
+          "id": 11631,
+          "npcId": 9025,
+          "boss": "Lord Roccor"
+        },
+        {
+          "id": 11632,
+          "npcId": 9025,
+          "boss": "Lord Roccor"
+        },
+        {
+          "id": 22234,
+          "npcId": 9025,
+          "boss": "Lord Roccor"
+        },
+        {
+          "id": 22397,
+          "npcId": 9025,
+          "boss": "Lord Roccor"
+        },
+        {
+          "id": 11623,
+          "npcId": 9319,
+          "boss": "Houndmaster Grebmar"
+        },
+        {
+          "id": 11627,
+          "npcId": 9319,
+          "boss": "Houndmaster Grebmar"
+        },
+        {
+          "id": 11628,
+          "npcId": 9319,
+          "boss": "Houndmaster Grebmar"
+        },
+        {
+          "id": 11629,
+          "npcId": 9319,
+          "boss": "Houndmaster Grebmar"
+        },
+        {
+          "id": 11747,
+          "npcId": 9024,
+          "boss": "Pyromancer Loregrain"
+        },
+        {
+          "id": 11748,
+          "npcId": 9024,
+          "boss": "Pyromancer Loregrain"
+        },
+        {
+          "id": 11749,
+          "npcId": 9024,
+          "boss": "Pyromancer Loregrain"
+        },
+        {
+          "id": 11750,
+          "npcId": 9024,
+          "boss": "Pyromancer Loregrain"
+        },
+        {
+          "id": 11782,
+          "npcId": 9041,
+          "boss": "Warder Stilgiss"
+        },
+        {
+          "id": 11783,
+          "npcId": 9041,
+          "boss": "Warder Stilgiss"
+        },
+        {
+          "id": 11784,
+          "npcId": 9041,
+          "boss": "Warder Stilgiss"
+        },
+        {
+          "id": 22241,
+          "npcId": 9041,
+          "boss": "Warder Stilgiss"
+        },
+        {
+          "id": 11839,
+          "npcId": 9056,
+          "boss": "Fineous Darkvire"
+        },
+        {
+          "id": 11841,
+          "npcId": 9056,
+          "boss": "Fineous Darkvire"
+        },
+        {
+          "id": 11842,
+          "npcId": 9056,
+          "boss": "Fineous Darkvire"
+        },
+        {
+          "id": 22223,
+          "npcId": 9056,
+          "boss": "Fineous Darkvire"
+        },
+        {
+          "id": 11802,
+          "npcId": 9016,
+          "boss": "Bael'Gar"
+        },
+        {
+          "id": 11805,
+          "npcId": 9016,
+          "boss": "Bael'Gar"
+        },
+        {
+          "id": 11807,
+          "npcId": 9016,
+          "boss": "Bael'Gar"
+        },
+        {
+          "id": 11810,
+          "npcId": 9033,
+          "boss": "General Angerforge"
+        },
+        {
+          "id": 11816,
+          "npcId": 9033,
+          "boss": "General Angerforge"
+        },
+        {
+          "id": 11817,
+          "npcId": 9033,
+          "boss": "General Angerforge"
+        },
+        {
+          "id": 11820,
+          "npcId": 9033,
+          "boss": "General Angerforge"
+        },
+        {
+          "id": 11821,
+          "npcId": 9033,
+          "boss": "General Angerforge"
+        },
+        {
+          "id": 11669,
+          "npcId": 8983,
+          "boss": "Golem Lord Argelmach"
+        },
+        {
+          "id": 11819,
+          "npcId": 8983,
+          "boss": "Golem Lord Argelmach"
+        },
+        {
+          "id": 11822,
+          "npcId": 8983,
+          "boss": "Golem Lord Argelmach"
+        },
+        {
+          "id": 11823,
+          "npcId": 8983,
+          "boss": "Golem Lord Argelmach"
+        },
+        {
+          "id": 11744,
+          "npcId": 9502,
+          "boss": "Phalanx"
+        },
+        {
+          "id": 11745,
+          "npcId": 9502,
+          "boss": "Phalanx"
+        },
+        {
+          "id": 22212,
+          "npcId": 9502,
+          "boss": "Phalanx"
+        },
+        {
+          "id": 11809,
+          "npcId": 9156,
+          "boss": "Ambassador Flamelash"
+        },
+        {
+          "id": 11812,
+          "npcId": 9156,
+          "boss": "Ambassador Flamelash"
+        },
+        {
+          "id": 11814,
+          "npcId": 9156,
+          "boss": "Ambassador Flamelash"
+        },
+        {
+          "id": 11832,
+          "npcId": 9156,
+          "boss": "Ambassador Flamelash"
+        },
+        {
+          "id": 11746,
+          "npcId": 9938,
+          "boss": "Magmus"
+        },
+        {
+          "id": 11935,
+          "npcId": 9938,
+          "boss": "Magmus"
+        },
+        {
+          "id": 22208,
+          "npcId": 9938,
+          "boss": "Magmus"
+        },
+        {
+          "id": 22395,
+          "npcId": 9938,
+          "boss": "Magmus"
+        },
+        {
+          "id": 22400,
+          "npcId": 9938,
+          "boss": "Magmus"
+        },
+        {
+          "id": 12556,
+          "npcId": 8929,
+          "boss": "Princess Moira Bronzebeard "
+        },
+        {
+          "id": 12557,
+          "npcId": 8929,
+          "boss": "Princess Moira Bronzebeard "
+        },
+        {
+          "id": 11815,
+          "npcId": 9019,
+          "boss": "Emperor Dagran Thaurissan"
+        },
+        {
+          "id": 11924,
+          "npcId": 9019,
+          "boss": "Emperor Dagran Thaurissan"
+        },
+        {
+          "id": 11928,
+          "npcId": 9019,
+          "boss": "Emperor Dagran Thaurissan"
+        },
+        {
+          "id": 11930,
+          "npcId": 9019,
+          "boss": "Emperor Dagran Thaurissan"
+        },
+        {
+          "id": 11931,
+          "npcId": 9019,
+          "boss": "Emperor Dagran Thaurissan"
+        },
+        {
+          "id": 11932,
+          "npcId": 9019,
+          "boss": "Emperor Dagran Thaurissan"
+        },
+        {
+          "id": 11933,
+          "npcId": 9019,
+          "boss": "Emperor Dagran Thaurissan"
+        },
+        {
+          "id": 22204,
+          "npcId": 9019,
+          "boss": "Emperor Dagran Thaurissan"
+        },
+        {
+          "id": 22207,
+          "npcId": 9019,
+          "boss": "Emperor Dagran Thaurissan"
+        },
+        {
+          "id": 11803,
+          "npcId": 9016,
+          "boss": "Bael'Gar"
+        },
+        {
+          "id": 11808,
+          "npcId": 9156,
+          "boss": "Ambassador Flamelash"
+        },
+        {
+          "id": 12553,
+          "npcId": 8929,
+          "boss": "Princess Moira Bronzebeard "
+        },
+        {
+          "id": 12554,
+          "npcId": 8929,
+          "boss": "Princess Moira Bronzebeard "
+        },
+        {
+          "id": 11684,
+          "npcId": 9019,
+          "boss": "Emperor Dagran Thaurissan"
+        }
+      ]
+    },
+    "blackrock-spire": {
+      "zoneId": 1583,
+      "name": "Blackrock Spire",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/blackrock-spire",
+      "drops": [
+        {
+          "id": 16670,
+          "npcId": 9196,
+          "boss": "Highlord Omokk"
+        },
+        {
+          "id": 13166,
+          "npcId": 9196,
+          "boss": "Highlord Omokk"
+        },
+        {
+          "id": 13167,
+          "npcId": 9196,
+          "boss": "Highlord Omokk"
+        },
+        {
+          "id": 13168,
+          "npcId": 9196,
+          "boss": "Highlord Omokk"
+        },
+        {
+          "id": 13169,
+          "npcId": 9196,
+          "boss": "Highlord Omokk"
+        },
+        {
+          "id": 13170,
+          "npcId": 9196,
+          "boss": "Highlord Omokk"
+        },
+        {
+          "id": 16712,
+          "npcId": 9236,
+          "boss": "Shadow Hunter Vosh'gajin"
+        },
+        {
+          "id": 12626,
+          "npcId": 9236,
+          "boss": "Shadow Hunter Vosh'gajin"
+        },
+        {
+          "id": 12651,
+          "npcId": 9236,
+          "boss": "Shadow Hunter Vosh'gajin"
+        },
+        {
+          "id": 12653,
+          "npcId": 9236,
+          "boss": "Shadow Hunter Vosh'gajin"
+        },
+        {
+          "id": 13255,
+          "npcId": 9236,
+          "boss": "Shadow Hunter Vosh'gajin"
+        },
+        {
+          "id": 13257,
+          "npcId": 9236,
+          "boss": "Shadow Hunter Vosh'gajin"
+        },
+        {
+          "id": 16676,
+          "npcId": 9237,
+          "boss": "War Master Voone"
+        },
+        {
+          "id": 12582,
+          "npcId": 9237,
+          "boss": "War Master Voone"
+        },
+        {
+          "id": 13173,
+          "npcId": 9237,
+          "boss": "War Master Voone"
+        },
+        {
+          "id": 13179,
+          "npcId": 9237,
+          "boss": "War Master Voone"
+        },
+        {
+          "id": 22231,
+          "npcId": 9237,
+          "boss": "War Master Voone"
+        },
+        {
+          "id": 16715,
+          "npcId": 10596,
+          "boss": "Mother Smolderweb"
+        },
+        {
+          "id": 13183,
+          "npcId": 10596,
+          "boss": "Mother Smolderweb"
+        },
+        {
+          "id": 13213,
+          "npcId": 10596,
+          "boss": "Mother Smolderweb"
+        },
+        {
+          "id": 13244,
+          "npcId": 10596,
+          "boss": "Mother Smolderweb"
+        },
+        {
+          "id": 13178,
+          "npcId": 10584,
+          "boss": "Urok Doomhowl"
+        },
+        {
+          "id": 13259,
+          "npcId": 10584,
+          "boss": "Urok Doomhowl"
+        },
+        {
+          "id": 13210,
+          "npcId": 10220,
+          "boss": "Halycon"
+        },
+        {
+          "id": 13211,
+          "npcId": 10220,
+          "boss": "Halycon"
+        },
+        {
+          "id": 13212,
+          "npcId": 10220,
+          "boss": "Halycon"
+        },
+        {
+          "id": 22313,
+          "npcId": 10220,
+          "boss": "Halycon"
+        },
+        {
+          "id": 16718,
+          "npcId": 10268,
+          "boss": "Gizrul the Slavener"
+        },
+        {
+          "id": 13205,
+          "npcId": 10268,
+          "boss": "Gizrul the Slavener"
+        },
+        {
+          "id": 13206,
+          "npcId": 10268,
+          "boss": "Gizrul the Slavener"
+        },
+        {
+          "id": 13208,
+          "npcId": 10268,
+          "boss": "Gizrul the Slavener"
+        },
+        {
+          "id": 16679,
+          "npcId": 9568,
+          "boss": "Overlord Wyrmthalak"
+        },
+        {
+          "id": 13161,
+          "npcId": 9568,
+          "boss": "Overlord Wyrmthalak"
+        },
+        {
+          "id": 13162,
+          "npcId": 9568,
+          "boss": "Overlord Wyrmthalak"
+        },
+        {
+          "id": 16672,
+          "npcId": 9816,
+          "boss": "Pyroguard Emberseer"
+        },
+        {
+          "id": 16733,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 16729,
+          "npcId": 10430,
+          "boss": "The Beast"
+        },
+        {
+          "id": 22311,
+          "npcId": 10430,
+          "boss": "The Beast"
+        },
+        {
+          "id": 16666,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 16674,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 16688,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 16690,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 16700,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 16706,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 16721,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 16726,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 16730,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 22321,
+          "npcId": 9568,
+          "boss": "Overlord Wyrmthalak"
+        },
+        {
+          "id": 13177,
+          "npcId": 9237,
+          "boss": "War Master Voone"
+        },
+        {
+          "id": 22232,
+          "npcId": 10584,
+          "boss": "Urok Doomhowl"
+        },
+        {
+          "id": 13252,
+          "npcId": 9736,
+          "boss": "Quartermaster Zigris"
+        },
+        {
+          "id": 13253,
+          "npcId": 9736,
+          "boss": "Quartermaster Zigris"
+        },
+        {
+          "id": 13143,
+          "npcId": 9568,
+          "boss": "Overlord Wyrmthalak"
+        },
+        {
+          "id": 13163,
+          "npcId": 9568,
+          "boss": "Overlord Wyrmthalak"
+        },
+        {
+          "id": 12905,
+          "npcId": 9816,
+          "boss": "Pyroguard Emberseer"
+        },
+        {
+          "id": 12927,
+          "npcId": 9816,
+          "boss": "Pyroguard Emberseer"
+        },
+        {
+          "id": 12929,
+          "npcId": 9816,
+          "boss": "Pyroguard Emberseer"
+        },
+        {
+          "id": 12583,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 12587,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 12590,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 12935,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 12936,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 12939,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 12940,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 18102,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 18103,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 18104,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 22247,
+          "npcId": 10429,
+          "boss": "Warchief Rend Blackhand"
+        },
+        {
+          "id": 12963,
+          "npcId": 10430,
+          "boss": "The Beast"
+        },
+        {
+          "id": 12964,
+          "npcId": 10430,
+          "boss": "The Beast"
+        },
+        {
+          "id": 12965,
+          "npcId": 10430,
+          "boss": "The Beast"
+        },
+        {
+          "id": 12966,
+          "npcId": 10430,
+          "boss": "The Beast"
+        },
+        {
+          "id": 12967,
+          "npcId": 10430,
+          "boss": "The Beast"
+        },
+        {
+          "id": 12968,
+          "npcId": 10430,
+          "boss": "The Beast"
+        },
+        {
+          "id": 12969,
+          "npcId": 10430,
+          "boss": "The Beast"
+        },
+        {
+          "id": 12592,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 12602,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 13098,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 13141,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 13142,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 22253,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 22267,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 22268,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 22269,
+          "npcId": 10363,
+          "boss": "General Drakkisath"
+        },
+        {
+          "id": 22302,
+          "npcId": 16042,
+          "boss": "Lord Valthalak"
+        },
+        {
+          "id": 22335,
+          "npcId": 16042,
+          "boss": "Lord Valthalak"
+        },
+        {
+          "id": 22336,
+          "npcId": 16042,
+          "boss": "Lord Valthalak"
+        },
+        {
+          "id": 22337,
+          "npcId": 16042,
+          "boss": "Lord Valthalak"
+        },
+        {
+          "id": 22339,
+          "npcId": 16042,
+          "boss": "Lord Valthalak"
+        },
+        {
+          "id": 22340,
+          "npcId": 16042,
+          "boss": "Lord Valthalak"
+        },
+        {
+          "id": 22342,
+          "npcId": 16042,
+          "boss": "Lord Valthalak"
+        },
+        {
+          "id": 22343,
+          "npcId": 16042,
+          "boss": "Lord Valthalak"
+        }
+      ]
+    },
+    "dire-maul": {
+      "zoneId": 2557,
+      "name": "Dire Maul",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/dire-maul",
+      "drops": [
+        {
+          "id": 18306,
+          "npcId": 11490,
+          "boss": "Zevrim Thornhoof"
+        },
+        {
+          "id": 18308,
+          "npcId": 11490,
+          "boss": "Zevrim Thornhoof"
+        },
+        {
+          "id": 18323,
+          "npcId": 11490,
+          "boss": "Zevrim Thornhoof"
+        },
+        {
+          "id": 18305,
+          "npcId": 13280,
+          "boss": "Hydrospawn"
+        },
+        {
+          "id": 18317,
+          "npcId": 13280,
+          "boss": "Hydrospawn"
+        },
+        {
+          "id": 18322,
+          "npcId": 13280,
+          "boss": "Hydrospawn"
+        },
+        {
+          "id": 18324,
+          "npcId": 13280,
+          "boss": "Hydrospawn"
+        },
+        {
+          "id": 18301,
+          "npcId": 14327,
+          "boss": "Lethtendris"
+        },
+        {
+          "id": 18302,
+          "npcId": 14327,
+          "boss": "Lethtendris"
+        },
+        {
+          "id": 18311,
+          "npcId": 14327,
+          "boss": "Lethtendris"
+        },
+        {
+          "id": 18309,
+          "npcId": 11492,
+          "boss": "Alzzin the Wildshaper"
+        },
+        {
+          "id": 18312,
+          "npcId": 11492,
+          "boss": "Alzzin the Wildshaper"
+        },
+        {
+          "id": 18314,
+          "npcId": 11492,
+          "boss": "Alzzin the Wildshaper"
+        },
+        {
+          "id": 18315,
+          "npcId": 11492,
+          "boss": "Alzzin the Wildshaper"
+        },
+        {
+          "id": 18318,
+          "npcId": 11492,
+          "boss": "Alzzin the Wildshaper"
+        },
+        {
+          "id": 18326,
+          "npcId": 11492,
+          "boss": "Alzzin the Wildshaper"
+        },
+        {
+          "id": 18328,
+          "npcId": 11492,
+          "boss": "Alzzin the Wildshaper"
+        },
+        {
+          "id": 18353,
+          "npcId": 11489,
+          "boss": "Tendris Warpwood"
+        },
+        {
+          "id": 18390,
+          "npcId": 11489,
+          "boss": "Tendris Warpwood"
+        },
+        {
+          "id": 18383,
+          "npcId": 11488,
+          "boss": "Illyanna Ravenoak"
+        },
+        {
+          "id": 18386,
+          "npcId": 11488,
+          "boss": "Illyanna Ravenoak"
+        },
+        {
+          "id": 18371,
+          "npcId": 11487,
+          "boss": "Magister Kalendris"
+        },
+        {
+          "id": 18374,
+          "npcId": 11487,
+          "boss": "Magister Kalendris"
+        },
+        {
+          "id": 18387,
+          "npcId": 11467,
+          "boss": "Tsu'zee"
+        },
+        {
+          "id": 18379,
+          "npcId": 11496,
+          "boss": "Immol'thar"
+        },
+        {
+          "id": 18389,
+          "npcId": 11496,
+          "boss": "Immol'thar"
+        },
+        {
+          "id": 18375,
+          "npcId": 11486,
+          "boss": "Prince Tortheldrin"
+        },
+        {
+          "id": 18380,
+          "npcId": 11486,
+          "boss": "Prince Tortheldrin"
+        },
+        {
+          "id": 18392,
+          "npcId": 11486,
+          "boss": "Prince Tortheldrin"
+        },
+        {
+          "id": 18396,
+          "npcId": 11486,
+          "boss": "Prince Tortheldrin"
+        },
+        {
+          "id": 18451,
+          "npcId": 14321,
+          "boss": "Guard Fengus"
+        },
+        {
+          "id": 18462,
+          "npcId": 14321,
+          "boss": "Guard Fengus"
+        },
+        {
+          "id": 18463,
+          "npcId": 14321,
+          "boss": "Guard Fengus"
+        },
+        {
+          "id": 18464,
+          "npcId": 14321,
+          "boss": "Guard Fengus"
+        },
+        {
+          "id": 18502,
+          "npcId": 14325,
+          "boss": "Captain Kromcrush"
+        },
+        {
+          "id": 18505,
+          "npcId": 14325,
+          "boss": "Captain Kromcrush"
+        },
+        {
+          "id": 18520,
+          "npcId": 11501,
+          "boss": "King Gordok"
+        },
+        {
+          "id": 18521,
+          "npcId": 11501,
+          "boss": "King Gordok"
+        },
+        {
+          "id": 18522,
+          "npcId": 11501,
+          "boss": "King Gordok"
+        },
+        {
+          "id": 18523,
+          "npcId": 11501,
+          "boss": "King Gordok"
+        },
+        {
+          "id": 18524,
+          "npcId": 11501,
+          "boss": "King Gordok"
+        },
+        {
+          "id": 18525,
+          "npcId": 11501,
+          "boss": "King Gordok"
+        },
+        {
+          "id": 18526,
+          "npcId": 11501,
+          "boss": "King Gordok"
+        },
+        {
+          "id": 18527,
+          "npcId": 11501,
+          "boss": "King Gordok"
+        },
+        {
+          "id": 18313,
+          "npcId": 11490,
+          "boss": "Zevrim Thornhoof"
+        },
+        {
+          "id": 18307,
+          "npcId": 13280,
+          "boss": "Hydrospawn"
+        },
+        {
+          "id": 18325,
+          "npcId": 14327,
+          "boss": "Lethtendris"
+        },
+        {
+          "id": 18310,
+          "npcId": 11492,
+          "boss": "Alzzin the Wildshaper"
+        },
+        {
+          "id": 18321,
+          "npcId": 11492,
+          "boss": "Alzzin the Wildshaper"
+        },
+        {
+          "id": 18327,
+          "npcId": 11492,
+          "boss": "Alzzin the Wildshaper"
+        },
+        {
+          "id": 18352,
+          "npcId": 11489,
+          "boss": "Tendris Warpwood"
+        },
+        {
+          "id": 18393,
+          "npcId": 11489,
+          "boss": "Tendris Warpwood"
+        },
+        {
+          "id": 18347,
+          "npcId": 11488,
+          "boss": "Illyanna Ravenoak"
+        },
+        {
+          "id": 18349,
+          "npcId": 11488,
+          "boss": "Illyanna Ravenoak"
+        },
+        {
+          "id": 18350,
+          "npcId": 11487,
+          "boss": "Magister Kalendris"
+        },
+        {
+          "id": 18351,
+          "npcId": 11487,
+          "boss": "Magister Kalendris"
+        },
+        {
+          "id": 18397,
+          "npcId": 11487,
+          "boss": "Magister Kalendris"
+        },
+        {
+          "id": 18345,
+          "npcId": 11467,
+          "boss": "Tsu'zee"
+        },
+        {
+          "id": 18346,
+          "npcId": 11467,
+          "boss": "Tsu'zee"
+        },
+        {
+          "id": 18370,
+          "npcId": 11496,
+          "boss": "Immol'thar"
+        },
+        {
+          "id": 18372,
+          "npcId": 11496,
+          "boss": "Immol'thar"
+        },
+        {
+          "id": 18377,
+          "npcId": 11496,
+          "boss": "Immol'thar"
+        },
+        {
+          "id": 18381,
+          "npcId": 11496,
+          "boss": "Immol'thar"
+        },
+        {
+          "id": 18384,
+          "npcId": 11496,
+          "boss": "Immol'thar"
+        },
+        {
+          "id": 18385,
+          "npcId": 11496,
+          "boss": "Immol'thar"
+        },
+        {
+          "id": 18391,
+          "npcId": 11496,
+          "boss": "Immol'thar"
+        },
+        {
+          "id": 18394,
+          "npcId": 11496,
+          "boss": "Immol'thar"
+        },
+        {
+          "id": 18754,
+          "npcId": 14506,
+          "boss": "Lord Hel'nurath"
+        },
+        {
+          "id": 18755,
+          "npcId": 14506,
+          "boss": "Lord Hel'nurath"
+        },
+        {
+          "id": 18756,
+          "npcId": 14506,
+          "boss": "Lord Hel'nurath"
+        },
+        {
+          "id": 18757,
+          "npcId": 14506,
+          "boss": "Lord Hel'nurath"
+        },
+        {
+          "id": 18373,
+          "npcId": 11486,
+          "boss": "Prince Tortheldrin"
+        },
+        {
+          "id": 18376,
+          "npcId": 11486,
+          "boss": "Prince Tortheldrin"
+        },
+        {
+          "id": 18378,
+          "npcId": 11486,
+          "boss": "Prince Tortheldrin"
+        },
+        {
+          "id": 18388,
+          "npcId": 11486,
+          "boss": "Prince Tortheldrin"
+        },
+        {
+          "id": 18395,
+          "npcId": 11486,
+          "boss": "Prince Tortheldrin"
+        },
+        {
+          "id": 18425,
+          "npcId": 14322,
+          "boss": "Stomper Kreeg"
+        },
+        {
+          "id": 18450,
+          "npcId": 14321,
+          "boss": "Guard Fengus"
+        },
+        {
+          "id": 18458,
+          "npcId": 14321,
+          "boss": "Guard Fengus"
+        },
+        {
+          "id": 18459,
+          "npcId": 14321,
+          "boss": "Guard Fengus"
+        },
+        {
+          "id": 18460,
+          "npcId": 14321,
+          "boss": "Guard Fengus"
+        },
+        {
+          "id": 18503,
+          "npcId": 14325,
+          "boss": "Captain Kromcrush"
+        },
+        {
+          "id": 18507,
+          "npcId": 14325,
+          "boss": "Captain Kromcrush"
+        }
+      ]
+    },
+    "stratholme": {
+      "zoneId": 2017,
+      "name": "Stratholme",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/stratholme",
+      "drops": [
+        {
+          "id": 16682,
+          "npcId": 10558,
+          "boss": "Hearthsinger Forresten"
+        },
+        {
+          "id": 13383,
+          "npcId": 10558,
+          "boss": "Hearthsinger Forresten"
+        },
+        {
+          "id": 16717,
+          "npcId": 10516,
+          "boss": "The Unforgiven"
+        },
+        {
+          "id": 13405,
+          "npcId": 10516,
+          "boss": "The Unforgiven"
+        },
+        {
+          "id": 13408,
+          "npcId": 10516,
+          "boss": "The Unforgiven"
+        },
+        {
+          "id": 13395,
+          "npcId": 10393,
+          "boss": "Skul"
+        },
+        {
+          "id": 16724,
+          "npcId": 10808,
+          "boss": "Timmy the Cruel"
+        },
+        {
+          "id": 13403,
+          "npcId": 10808,
+          "boss": "Timmy the Cruel"
+        },
+        {
+          "id": 16708,
+          "npcId": 10997,
+          "boss": "Cannon Master Willey"
+        },
+        {
+          "id": 13381,
+          "npcId": 10997,
+          "boss": "Cannon Master Willey"
+        },
+        {
+          "id": 13382,
+          "npcId": 10997,
+          "boss": "Cannon Master Willey"
+        },
+        {
+          "id": 22404,
+          "npcId": 10997,
+          "boss": "Cannon Master Willey"
+        },
+        {
+          "id": 22405,
+          "npcId": 10997,
+          "boss": "Cannon Master Willey"
+        },
+        {
+          "id": 16692,
+          "npcId": 10811,
+          "boss": "Archivist Galford"
+        },
+        {
+          "id": 13385,
+          "npcId": 10811,
+          "boss": "Archivist Galford"
+        },
+        {
+          "id": 18716,
+          "npcId": 10811,
+          "boss": "Archivist Galford"
+        },
+        {
+          "id": 16725,
+          "npcId": 10812,
+          "boss": "Balnazzar"
+        },
+        {
+          "id": 12103,
+          "npcId": 10812,
+          "boss": "Balnazzar"
+        },
+        {
+          "id": 13348,
+          "npcId": 10812,
+          "boss": "Balnazzar"
+        },
+        {
+          "id": 13358,
+          "npcId": 10812,
+          "boss": "Balnazzar"
+        },
+        {
+          "id": 13359,
+          "npcId": 10812,
+          "boss": "Balnazzar"
+        },
+        {
+          "id": 13360,
+          "npcId": 10812,
+          "boss": "Balnazzar"
+        },
+        {
+          "id": 13369,
+          "npcId": 10812,
+          "boss": "Balnazzar"
+        },
+        {
+          "id": 18717,
+          "npcId": 10812,
+          "boss": "Balnazzar"
+        },
+        {
+          "id": 18718,
+          "npcId": 10812,
+          "boss": "Balnazzar"
+        },
+        {
+          "id": 16704,
+          "npcId": 10436,
+          "boss": "Baroness Anastari"
+        },
+        {
+          "id": 13534,
+          "npcId": 10436,
+          "boss": "Baroness Anastari"
+        },
+        {
+          "id": 18730,
+          "npcId": 10436,
+          "boss": "Baroness Anastari"
+        },
+        {
+          "id": 16675,
+          "npcId": 10437,
+          "boss": "Nerub'enkan"
+        },
+        {
+          "id": 13529,
+          "npcId": 10437,
+          "boss": "Nerub'enkan"
+        },
+        {
+          "id": 13531,
+          "npcId": 10437,
+          "boss": "Nerub'enkan"
+        },
+        {
+          "id": 16691,
+          "npcId": 10438,
+          "boss": "Maleki the Pallid"
+        },
+        {
+          "id": 13524,
+          "npcId": 10438,
+          "boss": "Maleki the Pallid"
+        },
+        {
+          "id": 13528,
+          "npcId": 10438,
+          "boss": "Maleki the Pallid"
+        },
+        {
+          "id": 18737,
+          "npcId": 10438,
+          "boss": "Maleki the Pallid"
+        },
+        {
+          "id": 13376,
+          "npcId": 10435,
+          "boss": "Magistrate Barthilas"
+        },
+        {
+          "id": 18725,
+          "npcId": 10435,
+          "boss": "Magistrate Barthilas"
+        },
+        {
+          "id": 18727,
+          "npcId": 10435,
+          "boss": "Magistrate Barthilas"
+        },
+        {
+          "id": 23198,
+          "npcId": 10435,
+          "boss": "Magistrate Barthilas"
+        },
+        {
+          "id": 13954,
+          "npcId": 10809,
+          "boss": "Stonespine"
+        },
+        {
+          "id": 16737,
+          "npcId": 10439,
+          "boss": "Ramstein the Gorger"
+        },
+        {
+          "id": 13372,
+          "npcId": 10439,
+          "boss": "Ramstein the Gorger"
+        },
+        {
+          "id": 13374,
+          "npcId": 10439,
+          "boss": "Ramstein the Gorger"
+        },
+        {
+          "id": 13515,
+          "npcId": 10439,
+          "boss": "Ramstein the Gorger"
+        },
+        {
+          "id": 18723,
+          "npcId": 10439,
+          "boss": "Ramstein the Gorger"
+        },
+        {
+          "id": 16668,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 16678,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 16687,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 16694,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 16699,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 16709,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 16719,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 16728,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 16732,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 13340,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 13344,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 13345,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 13346,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 22408,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 22410,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 22411,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 22412,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 13378,
+          "npcId": 10558,
+          "boss": "Hearthsinger Forresten"
+        },
+        {
+          "id": 13384,
+          "npcId": 10558,
+          "boss": "Hearthsinger Forresten"
+        },
+        {
+          "id": 13404,
+          "npcId": 10516,
+          "boss": "The Unforgiven"
+        },
+        {
+          "id": 13388,
+          "npcId": 11143,
+          "boss": "Postmaster Malown"
+        },
+        {
+          "id": 13389,
+          "npcId": 11143,
+          "boss": "Postmaster Malown"
+        },
+        {
+          "id": 13390,
+          "npcId": 11143,
+          "boss": "Postmaster Malown"
+        },
+        {
+          "id": 13391,
+          "npcId": 11143,
+          "boss": "Postmaster Malown"
+        },
+        {
+          "id": 13392,
+          "npcId": 11143,
+          "boss": "Postmaster Malown"
+        },
+        {
+          "id": 13393,
+          "npcId": 11143,
+          "boss": "Postmaster Malown"
+        },
+        {
+          "id": 13380,
+          "npcId": 10997,
+          "boss": "Cannon Master Willey"
+        },
+        {
+          "id": 18721,
+          "npcId": 10997,
+          "boss": "Cannon Master Willey"
+        },
+        {
+          "id": 22406,
+          "npcId": 10997,
+          "boss": "Cannon Master Willey"
+        },
+        {
+          "id": 22407,
+          "npcId": 10997,
+          "boss": "Cannon Master Willey"
+        },
+        {
+          "id": 13353,
+          "npcId": 10812,
+          "boss": "Balnazzar"
+        },
+        {
+          "id": 18720,
+          "npcId": 10812,
+          "boss": "Balnazzar"
+        },
+        {
+          "id": 13535,
+          "npcId": 10436,
+          "boss": "Baroness Anastari"
+        },
+        {
+          "id": 13537,
+          "npcId": 10436,
+          "boss": "Baroness Anastari"
+        },
+        {
+          "id": 13538,
+          "npcId": 10436,
+          "boss": "Baroness Anastari"
+        },
+        {
+          "id": 13539,
+          "npcId": 10436,
+          "boss": "Baroness Anastari"
+        },
+        {
+          "id": 18728,
+          "npcId": 10436,
+          "boss": "Baroness Anastari"
+        },
+        {
+          "id": 18729,
+          "npcId": 10436,
+          "boss": "Baroness Anastari"
+        },
+        {
+          "id": 13530,
+          "npcId": 10437,
+          "boss": "Nerub'enkan"
+        },
+        {
+          "id": 13532,
+          "npcId": 10437,
+          "boss": "Nerub'enkan"
+        },
+        {
+          "id": 13533,
+          "npcId": 10437,
+          "boss": "Nerub'enkan"
+        },
+        {
+          "id": 18738,
+          "npcId": 10437,
+          "boss": "Nerub'enkan"
+        },
+        {
+          "id": 18739,
+          "npcId": 10437,
+          "boss": "Nerub'enkan"
+        },
+        {
+          "id": 18740,
+          "npcId": 10437,
+          "boss": "Nerub'enkan"
+        },
+        {
+          "id": 13525,
+          "npcId": 10438,
+          "boss": "Maleki the Pallid"
+        },
+        {
+          "id": 13526,
+          "npcId": 10438,
+          "boss": "Maleki the Pallid"
+        },
+        {
+          "id": 13527,
+          "npcId": 10438,
+          "boss": "Maleki the Pallid"
+        },
+        {
+          "id": 18734,
+          "npcId": 10438,
+          "boss": "Maleki the Pallid"
+        },
+        {
+          "id": 18735,
+          "npcId": 10438,
+          "boss": "Maleki the Pallid"
+        },
+        {
+          "id": 18722,
+          "npcId": 10435,
+          "boss": "Magistrate Barthilas"
+        },
+        {
+          "id": 18726,
+          "npcId": 10435,
+          "boss": "Magistrate Barthilas"
+        },
+        {
+          "id": 13373,
+          "npcId": 10439,
+          "boss": "Ramstein the Gorger"
+        },
+        {
+          "id": 13375,
+          "npcId": 10439,
+          "boss": "Ramstein the Gorger"
+        },
+        {
+          "id": 13349,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 13361,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 13368,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 13505,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        },
+        {
+          "id": 22409,
+          "npcId": 10440,
+          "boss": "Baron Rivendare"
+        }
+      ]
+    },
+    "scholomance": {
+      "zoneId": 2057,
+      "name": "Scholomance",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/scholomance",
+      "drops": [
+        {
+          "id": 16701,
+          "npcId": 10503,
+          "boss": "Jandice Barov"
+        },
+        {
+          "id": 18690,
+          "npcId": 10503,
+          "boss": "Jandice Barov"
+        },
+        {
+          "id": 22394,
+          "npcId": 10503,
+          "boss": "Jandice Barov"
+        },
+        {
+          "id": 16711,
+          "npcId": 11622,
+          "boss": "Rattlegore"
+        },
+        {
+          "id": 14528,
+          "npcId": 11622,
+          "boss": "Rattlegore"
+        },
+        {
+          "id": 14531,
+          "npcId": 11622,
+          "boss": "Rattlegore"
+        },
+        {
+          "id": 14537,
+          "npcId": 11622,
+          "boss": "Rattlegore"
+        },
+        {
+          "id": 14539,
+          "npcId": 11622,
+          "boss": "Rattlegore"
+        },
+        {
+          "id": 18686,
+          "npcId": 11622,
+          "boss": "Rattlegore"
+        },
+        {
+          "id": 22303,
+          "npcId": 16118,
+          "boss": "Kormok"
+        },
+        {
+          "id": 16710,
+          "npcId": 10505,
+          "boss": "Instructor Malicia"
+        },
+        {
+          "id": 16684,
+          "npcId": 11261,
+          "boss": "Doctor Theolen Krastinov"
+        },
+        {
+          "id": 16705,
+          "npcId": 10901,
+          "boss": "Lorekeeper Polkelt"
+        },
+        {
+          "id": 16716,
+          "npcId": 10507,
+          "boss": "The Ravenian"
+        },
+        {
+          "id": 16722,
+          "npcId": 10504,
+          "boss": "Lord Alexei Barov"
+        },
+        {
+          "id": 16667,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 16677,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 16686,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 16693,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 16698,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 16707,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 16720,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 16727,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 16731,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 13398,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 13937,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 13951,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 14541,
+          "npcId": 10503,
+          "boss": "Jandice Barov"
+        },
+        {
+          "id": 14545,
+          "npcId": 10503,
+          "boss": "Jandice Barov"
+        },
+        {
+          "id": 14548,
+          "npcId": 10503,
+          "boss": "Jandice Barov"
+        },
+        {
+          "id": 18689,
+          "npcId": 10503,
+          "boss": "Jandice Barov"
+        },
+        {
+          "id": 14538,
+          "npcId": 11622,
+          "boss": "Rattlegore"
+        },
+        {
+          "id": 14576,
+          "npcId": 10433,
+          "boss": "Marduk Blackpool"
+        },
+        {
+          "id": 18692,
+          "npcId": 10433,
+          "boss": "Marduk Blackpool"
+        },
+        {
+          "id": 14577,
+          "npcId": 10432,
+          "boss": "Vectus"
+        },
+        {
+          "id": 18691,
+          "npcId": 10432,
+          "boss": "Vectus"
+        },
+        {
+          "id": 22326,
+          "npcId": 16118,
+          "boss": "Kormok"
+        },
+        {
+          "id": 22331,
+          "npcId": 16118,
+          "boss": "Kormok"
+        },
+        {
+          "id": 22332,
+          "npcId": 16118,
+          "boss": "Kormok"
+        },
+        {
+          "id": 22333,
+          "npcId": 16118,
+          "boss": "Kormok"
+        },
+        {
+          "id": 13938,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 13944,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 13953,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 13964,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        },
+        {
+          "id": 22433,
+          "npcId": 1853,
+          "boss": "Darkmaster Gandling"
+        }
+      ]
+    },
+    "hall-of-thanes": {
+      "zoneId": 16919,
+      "name": "The Hall of Thanes",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/hall-of-thanes",
+      "drops": [
+        {
+          "id": 270227,
+          "npcId": 261306,
+          "boss": "Faldrim Anvilmar"
+        },
+        {
+          "id": 271096,
+          "npcId": 261306,
+          "boss": "Faldrim Anvilmar"
+        },
+        {
+          "id": 271097,
+          "npcId": 261306,
+          "boss": "Faldrim Anvilmar"
+        },
+        {
+          "id": 271098,
+          "npcId": 261311,
+          "boss": "Plunder"
+        },
+        {
+          "id": 270229,
+          "npcId": 261311,
+          "boss": "Plunder"
+        },
+        {
+          "id": 270260,
+          "npcId": 261319,
+          "boss": "Durgen Dirgehammer"
+        },
+        {
+          "id": 270261,
+          "npcId": 261319,
+          "boss": "Durgen Dirgehammer"
+        },
+        {
+          "id": 271095,
+          "npcId": 261316,
+          "boss": "Magmatus"
+        },
+        {
+          "id": 270230,
+          "npcId": 261316,
+          "boss": "Magmatus"
+        },
+        {
+          "id": 270231,
+          "npcId": 261316,
+          "boss": "Magmatus"
+        },
+        {
+          "id": 270228,
+          "npcId": 261311,
+          "boss": "Plunder"
+        },
+        {
+          "id": 270256,
+          "npcId": 261319,
+          "boss": "Durgen Dirgehammer"
+        }
+      ]
+    },
+    "ruins-of-lordaeron": {
+      "zoneId": 16611,
+      "name": "Ruins of Lordaeron",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/ruins-of-lordaeron",
+      "drops": [
+        {
+          "id": 271202,
+          "npcId": 250483,
+          "boss": "Witherfang"
+        },
+        {
+          "id": 271203,
+          "npcId": 250483,
+          "boss": "Witherfang"
+        },
+        {
+          "id": 271207,
+          "npcId": 250631,
+          "boss": "The Abandoned"
+        },
+        {
+          "id": 271208,
+          "npcId": 250631,
+          "boss": "The Abandoned"
+        },
+        {
+          "id": 271216,
+          "npcId": 250631,
+          "boss": "The Abandoned"
+        },
+        {
+          "id": 271218,
+          "npcId": 256035,
+          "boss": "Viktor the Vile"
+        },
+        {
+          "id": 271211,
+          "npcId": 256035,
+          "boss": "Viktor the Vile"
+        },
+        {
+          "id": 271212,
+          "npcId": 256035,
+          "boss": "Viktor the Vile"
+        },
+        {
+          "id": 271210,
+          "npcId": 256097,
+          "boss": "Bjork"
+        },
+        {
+          "id": 271217,
+          "npcId": 256097,
+          "boss": "Bjork"
+        },
+        {
+          "id": 271213,
+          "npcId": 250657,
+          "boss": "Rath'mael"
+        },
+        {
+          "id": 271214,
+          "npcId": 250657,
+          "boss": "Rath'mael"
+        },
+        {
+          "id": 271215,
+          "npcId": 250657,
+          "boss": "Rath'mael"
+        },
+        {
+          "id": 271204,
+          "npcId": 250660,
+          "boss": "The Baron"
+        },
+        {
+          "id": 271206,
+          "npcId": 250660,
+          "boss": "The Baron"
+        },
+        {
+          "id": 271205,
+          "npcId": 250660,
+          "boss": "The Baron"
+        },
+        {
+          "id": 271201,
+          "npcId": 250483,
+          "boss": "Witherfang"
+        },
+        {
+          "id": 271209,
+          "npcId": 256097,
+          "boss": "Bjork"
+        }
+      ]
+    },
+    "excavation-site": {
+      "zoneId": 16732,
+      "name": "Excavation Site: Wetlands",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/excavation-site-wetlands",
+      "drops": [
+        {
+          "id": 273024,
+          "npcId": 260322,
+          "boss": "Saltspine"
+        },
+        {
+          "id": 273025,
+          "npcId": 260325,
+          "boss": "Shadetooth"
+        },
+        {
+          "id": 273030,
+          "npcId": 260326,
+          "boss": "Relic Guardian"
+        },
+        {
+          "id": 273022,
+          "npcId": 260322,
+          "boss": "Saltspine"
+        },
+        {
+          "id": 273023,
+          "npcId": 260322,
+          "boss": "Saltspine"
+        },
+        {
+          "id": 273026,
+          "npcId": 260325,
+          "boss": "Shadetooth"
+        },
+        {
+          "id": 273027,
+          "npcId": 260325,
+          "boss": "Shadetooth"
+        },
+        {
+          "id": 273028,
+          "npcId": 260326,
+          "boss": "Relic Guardian"
+        },
+        {
+          "id": 273029,
+          "npcId": 260326,
+          "boss": "Relic Guardian"
+        }
+      ]
+    },
+    "city-of-dalaran": {
+      "zoneId": 16544,
+      "name": "City of Dalaran",
+      "kind": "dungeon",
+      "source": "https://azeroth.wiki/forever/dungeons/city-of-dalaran",
+      "drops": [
+        {
+          "id": 273031,
+          "npcId": 245999,
+          "boss": "Arcane Anomaly"
+        },
+        {
+          "id": 273034,
+          "npcId": 245999,
+          "boss": "Arcane Anomaly"
+        },
+        {
+          "id": 273039,
+          "npcId": 246003,
+          "boss": "Fel Ancient"
+        },
+        {
+          "id": 273042,
+          "npcId": 246008,
+          "boss": "Mana Devourer"
+        },
+        {
+          "id": 273046,
+          "npcId": 246017,
+          "boss": "Unstable Sentinel"
+        },
+        {
+          "id": 273048,
+          "npcId": 246017,
+          "boss": "Unstable Sentinel"
+        },
+        {
+          "id": 273032,
+          "npcId": 247126,
+          "boss": "Atrexis the Grave Knight"
+        },
+        {
+          "id": 273036,
+          "npcId": 247126,
+          "boss": "Atrexis the Grave Knight"
+        },
+        {
+          "id": 273051,
+          "npcId": 246020,
+          "boss": "Shade of the Archmage"
+        },
+        {
+          "id": 273052,
+          "npcId": 246020,
+          "boss": "Shade of the Archmage"
+        },
+        {
+          "id": 273045,
+          "npcId": 246016,
+          "boss": "Arcanic Enigma"
+        },
+        {
+          "id": 273033,
+          "npcId": 247126,
+          "boss": "Atrexis the Grave Knight"
+        },
+        {
+          "id": 273053,
+          "npcId": 247032,
+          "boss": "Lyn the Ignored"
+        },
+        {
+          "id": 273054,
+          "npcId": 247032,
+          "boss": "Lyn the Ignored"
+        },
+        {
+          "id": 273055,
+          "npcId": 247032,
+          "boss": "Lyn the Ignored"
+        },
+        {
+          "id": 273035,
+          "npcId": 245999,
+          "boss": "Arcane Anomaly"
+        },
+        {
+          "id": 273041,
+          "npcId": 246008,
+          "boss": "Mana Devourer"
+        },
+        {
+          "id": 273047,
+          "npcId": 246017,
+          "boss": "Unstable Sentinel"
+        },
+        {
+          "id": 273037,
+          "npcId": 246003,
+          "boss": "Fel Ancient"
+        },
+        {
+          "id": 273038,
+          "npcId": 246003,
+          "boss": "Fel Ancient"
+        },
+        {
+          "id": 273049,
+          "npcId": 246020,
+          "boss": "Shade of the Archmage"
+        },
+        {
+          "id": 273040,
+          "npcId": 246008,
+          "boss": "Mana Devourer"
+        }
+      ]
+    },
+    "alcaz-prison": {
+      "zoneId": 16620,
+      "name": "Alcaz Prison",
+      "kind": "dungeon",
+      "source": "https://conquestcapped.com/guides/wow-forever/wow-forever-alcaz-prison-guide/",
+      "drops": [
+        {
+          "id": 276733,
+          "npcId": 255391,
+          "boss": "Overseer Wrex"
+        },
+        {
+          "id": 276734,
+          "npcId": 255391,
+          "boss": "Overseer Wrex"
+        },
+        {
+          "id": 276735,
+          "npcId": 255997,
+          "boss": "Tidemistress Ca'zass"
+        },
+        {
+          "id": 276736,
+          "npcId": 255997,
+          "boss": "Tidemistress Ca'zass"
+        },
+        {
+          "id": 276739,
+          "npcId": 257016,
+          "boss": "Katerina the Cleaner"
+        },
+        {
+          "id": 276741,
+          "npcId": 256236,
+          "boss": "The Questioner"
+        },
+        {
+          "id": 276742,
+          "npcId": 256236,
+          "boss": "The Questioner"
+        },
+        {
+          "id": 276743,
+          "npcId": 256236,
+          "boss": "The Questioner"
+        }
+      ]
+    },
+    "blackmaw-hold": {
+      "zoneId": 16554,
+      "name": "Blackmaw Hold",
+      "kind": "dungeon",
+      "source": "https://www.zockify.com/forever/dungeons/blackmaw-hold/",
+      "drops": [
+        {
+          "id": 280064,
+          "npcId": 247195,
+          "boss": "Withermaw"
+        },
+        {
+          "id": 280058,
+          "npcId": 247206,
+          "boss": "Impaan the Imprisoner"
+        },
+        {
+          "id": 280060,
+          "npcId": 247198,
+          "boss": "Bonesnout the Unbroken"
+        },
+        {
+          "id": 280075,
+          "npcId": 247234,
+          "boss": "Varrox Bleakhoof"
+        },
+        {
+          "id": 280074,
+          "npcId": 247234,
+          "boss": "Varrox Bleakhoof"
+        },
+        {
+          "id": 280065,
+          "npcId": 247207,
+          "boss": "Blackmaw Behemoth"
+        },
+        {
+          "id": 280073,
+          "npcId": 247231,
+          "boss": "Unbound Spirit"
+        },
+        {
+          "id": 280071,
+          "npcId": 247231,
+          "boss": "Unbound Spirit"
+        },
+        {
+          "id": 280069,
+          "npcId": 247209,
+          "boss": "Elder Shaman Bloodmane"
+        },
+        {
+          "id": 280066,
+          "npcId": 247207,
+          "boss": "Blackmaw Behemoth"
+        },
+        {
+          "id": 280070,
+          "npcId": 247209,
+          "boss": "Elder Shaman Bloodmane"
+        },
+        {
+          "id": 280056,
+          "npcId": 247206,
+          "boss": "Impaan the Imprisoner"
+        },
+        {
+          "id": 280068,
+          "npcId": 247209,
+          "boss": "Elder Shaman Bloodmane"
+        }
+      ]
+    },
+    "the-drowned-city": {
+      "zoneId": 16550,
+      "name": "The Drowned City",
+      "kind": "dungeon",
+      "source": "https://www.wowhead.com/forever/guide/the-drowned-city-dungeon-overview-location-rewards",
+      "drops": [
+        {
+          "id": 274600,
+          "npcId": 258905,
+          "boss": "Zul'Alai"
+        },
+        {
+          "id": 274599,
+          "npcId": 258905,
+          "boss": "Zul'Alai"
+        },
+        {
+          "id": 274598,
+          "npcId": 258905,
+          "boss": "Zul'Alai"
+        },
+        {
+          "id": 274602,
+          "npcId": 258924,
+          "boss": "Var'Taka"
+        },
+        {
+          "id": 274601,
+          "npcId": 258924,
+          "boss": "Var'Taka"
+        },
+        {
+          "id": 274605,
+          "npcId": 260042,
+          "boss": "Captain Dreadrise"
+        },
+        {
+          "id": 274603,
+          "npcId": 260042,
+          "boss": "Captain Dreadrise"
+        },
+        {
+          "id": 274604,
+          "npcId": 260042,
+          "boss": "Captain Dreadrise"
+        },
+        {
+          "id": 274612,
+          "npcId": 263886,
+          "boss": "Primeval Elemental"
+        },
+        {
+          "id": 274615,
+          "npcId": 263886,
+          "boss": "Primeval Elemental"
+        },
+        {
+          "id": 274609,
+          "npcId": 260243,
+          "boss": "Min'loth the Serpent"
+        },
+        {
+          "id": 274608,
+          "npcId": 260243,
+          "boss": "Min'loth the Serpent"
+        }
+      ]
+    },
+    "kroldok-stronghold": {
+      "zoneId": 16842,
+      "name": "Krol'dok Stronghold",
+      "kind": "dungeon",
+      "source": "https://conquestcapped.com/guides/wow-forever/wow-forever-kroldok-stronghold-guide/",
+      "drops": [
+        {
+          "id": 274996,
+          "npcId": 258966,
+          "boss": "Slavecrusher Grox"
+        },
+        {
+          "id": 274997,
+          "npcId": 258966,
+          "boss": "Slavecrusher Grox"
+        },
+        {
+          "id": 274995,
+          "npcId": 258966,
+          "boss": "Slavecrusher Grox"
+        },
+        {
+          "id": 275000,
+          "npcId": 258972,
+          "boss": "Twilight Commander Zarmok"
+        },
+        {
+          "id": 274998,
+          "npcId": 258972,
+          "boss": "Twilight Commander Zarmok"
+        },
+        {
+          "id": 275004,
+          "npcId": 258964,
+          "boss": "Nar'gurk"
+        },
+        {
+          "id": 275005,
+          "npcId": 258964,
+          "boss": "Nar'gurk"
+        }
+      ]
+    },
+    "shapers-terrace": {
+      "zoneId": 16667,
+      "name": "The Shaper's Terrace",
+      "kind": "dungeon",
+      "source": "https://www.zockify.com/forever/dungeons/shapers-terrace/",
+      "drops": [
+        {
+          "id": 280032,
+          "npcId": 262081,
+          "boss": "Bolt"
+        },
+        {
+          "id": 280020,
+          "npcId": 261812,
+          "boss": "Thunderhoof"
+        },
+        {
+          "id": 280010,
+          "npcId": 253201,
+          "boss": "Titanosaur"
+        },
+        {
+          "id": 280025,
+          "npcId": 261809,
+          "boss": "Nanaya"
+        },
+        {
+          "id": 280024,
+          "npcId": 261809,
+          "boss": "Nanaya"
+        },
+        {
+          "id": 280017,
+          "npcId": 261813,
+          "boss": "Venomridge"
+        },
+        {
+          "id": 280022,
+          "npcId": 262127,
+          "boss": "Direhorn Matriarch"
+        },
+        {
+          "id": 280016,
+          "npcId": 261813,
+          "boss": "Venomridge"
+        },
+        {
+          "id": 280009,
+          "npcId": 253201,
+          "boss": "Titanosaur"
+        },
+        {
+          "id": 280021,
+          "npcId": 262127,
+          "boss": "Direhorn Matriarch"
+        }
+      ]
+    }
+  }
+}

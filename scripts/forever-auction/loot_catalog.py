@@ -1,0 +1,102 @@
+"""Reconcile the Forever instance tables against the pinned combat database."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import unicodedata
+
+from variants import CATALOG_SHA256, MarketCatalog
+
+HERE = Path(__file__).resolve().parent
+TABLE = HERE.parents[1]/"apps/web/components/wow/forever/instanceSupplement.json"
+VERIFIED = HERE/"verified-loot.json"
+ZONES = {
+    "ragefire-chasm":2437, "the-deadmines":1581, "wailing-caverns":718,
+    "shadowfang-keep":209, "blackfathom-deeps":719, "the-stockade":717,
+    "gnomeregan":721, "razorfen-kraul":491, "scarlet-monastery":796,
+    "uldaman":1337, "razorfen-downs":722, "zul-farrak":1176, "maraudon":2100,
+    "sunken-temple":1477, "blackrock-depths":1584, "blackrock-spire":1583,
+    "dire-maul":2557, "stratholme":2017, "scholomance":2057, "hall-of-thanes":16919,
+    "ruins-of-lordaeron":16611, "excavation-site":16732, "city-of-dalaran":16544,
+    "alcaz-prison":16620, "blackmaw-hold":16554, "the-drowned-city":16550,
+    "kroldok-stronghold":16842, "shapers-terrace":16667,
+}
+TYPES = {1:1,2:2,3:3,16:4,5:5,20:5,9:6,10:7,6:8,7:9,8:10,11:11,12:12,
+         13:13,14:13,17:13,21:13,22:13,23:13,15:14,25:14,26:14,28:14}
+
+
+def key(name):
+    return re.sub("[^a-z0-9]", "", unicodedata.normalize("NFKD", (name or "").lower()))
+
+
+def reconcile(row, zone, catalog, npcs):
+    item = catalog.items.get(row["id"])
+    if not item:
+        return "outsideCatalog"
+    if not key(row["boss"]):
+        return "missingBoss"
+    if key(row["name"]["en"]) != key(item["name"]):
+        return "itemName"
+    variant, reason = catalog.resolve({"id":row["id"]})
+    if not variant:
+        return reason
+    if item["type"] != TYPES.get(row["slot"]):
+        return "slot"
+    if (row["itemLevel"], row["level"]) != (item["scalingOptions"]["0"]["ilvl"], item.get("reqLvl",0)):
+        return "level"
+    drops = [s["drop"] for s in item.get("sources",[]) if "drop" in s]
+    if not drops:
+        return "noDrop"
+    ids = {d["npcId"] for d in drops if d.get("zoneId")==zone and
+           (npc:=npcs.get(d.get("npcId"))) and npc.get("zoneId")==zone and
+           key(npc["name"])==key(row["boss"])}
+    if len(ids)!=1:
+        return "bossOrZone"
+    npc_id = ids.pop()
+    return dict(id=variant.base, npcId=npc_id, boss=npcs[npc_id]["name"])
+
+
+def audit(database):
+    catalog = MarketCatalog.load(database)
+    raw = json.loads(database.read_bytes())
+    npcs = {n["id"]:n for n in raw["npcs"]}
+    zones = {z["id"]:z["name"] for z in raw["zones"]}
+    tables = json.loads(TABLE.read_bytes())
+    if set(tables)!=set(ZONES):
+        raise ValueError("Review changed dungeon list")
+    result = dict(edition="forever", catalog=CATALOG_SHA256, sources={})
+    report = dict(catalog=CATALOG_SHA256, locations={}, excluded=[])
+    for slug, data in tables.items():
+        zone = ZONES[slug]
+        counts = Counter()
+        drops = []
+        for index,row in enumerate(data["loot"]):
+            match = reconcile(row,zone,catalog,npcs)
+            if isinstance(match,dict) and match not in drops:
+                drops.append(match)
+                counts["verified"] += 1
+            else:
+                reason = "duplicate" if isinstance(match,dict) else match
+                counts[reason] += 1
+                report["excluded"].append(dict(slug=slug,row=index,id=row["id"],boss=row["boss"],reason=reason))
+        report["locations"][slug] = dict(total=len(data["loot"]),counts=counts,source=data["source"])
+        result["sources"][slug] = dict(zoneId=zone,name=zones[zone],kind="dungeon",source=data["source"],drops=drops)
+    return result,report
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--database",required=True,type=Path)
+    parser.add_argument("--report",type=Path)
+    parser.add_argument("--write",action="store_true")
+    args = parser.parse_args()
+    result,report = audit(args.database)
+    if args.report:
+        args.report.write_text(json.dumps(report,indent=2)+"\n")
+    print(
+        sum((Counter(s["counts"]) for s in report["locations"].values()),Counter()))
+    if args.write:
+        VERIFIED.write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
+    elif result!=json.loads(VERIFIED.read_bytes()):
+        raise SystemExit("Verified loot is stale")
