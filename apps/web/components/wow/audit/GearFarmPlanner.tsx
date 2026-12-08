@@ -16,6 +16,7 @@ import { farmCoverageMessage } from "@/lib/wow/gearFarm/coverage";
 import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { GearSourceRequest } from "./CharacterEquipment";
 import { requestedFarmRules } from "@/lib/wow/gearFarm/rules";
+import {FarmResources,expense} from "./FarmResources";
 import { FarmFilters } from "./FarmFilters";
 import { FarmObjective, FarmOptions, FarmRoute } from "./FarmPlan";
 import { UpgradeOverview } from "./UpgradeOverview";
@@ -84,14 +85,14 @@ function Target({ target, activityName, c, ru }: { target: FarmTarget; activityN
   };
   return <li className={styles.target} data-farm-verification={target.verification}>
     <div className={styles.targetHeading}>
-      <div className={styles.reward}><GearPlannerItem item={item} locale={ru ? "ru" : "en"} verified compact /><span className={styles.rewardMeta}>{upgradeSlotName(target.slotType, ru)} · {target.encounterName}</span></div>
+      <div className={styles.reward}><GearPlannerItem item={item} locale={ru ? "ru" : "en"} verified compact /><span className={styles.rewardMeta}>{upgradeSlotName(target.slotType, ru)} · {target.encounterName}{expense(target,ru) && " · "+expense(target,ru)}</span></div>
       <div className={styles.gain}><strong>+{number(target.deltaPercent)}%</strong><span>+{number(target.deltaDps)} DPS</span></div>
     </div>
     <div className={styles.replacement}><span>{c.replaces}</span>{target.currentItem ? <GearPlannerItem item={target.currentItem} locale={ru ? "ru" : "en"} compact /> : <span>{c.current}: {number(target.currentItemLevel)}</span>}</div>
   </li>;
 }
 function Activity({ activity, c, ru }: { activity: FarmActivity; c: Copy; ru: boolean }) {
-  const key = (target: FarmTarget) => `${target.itemId}:${target.slotType}:${target.encounterId}`;
+  const key = (target: FarmTarget) => `${target.itemId}:${target.slotType}:${target.encounterId}:${target.catalyst?.itemId}:${target.itemLevel}`;
   const facts = [
     activity.difficulty === "world" ? c.world : activity.group === "raid" ? c.groupRaid : c.groupDungeon,
     activity.difficulty === "world" ? "" : difficultyLabel(activity.difficulty, c, activity.mythicKeyLevel),
@@ -230,6 +231,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       </div>
     </div>
     <FarmOptions roleStats={roleStats} settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
+    <FarmResources settings={settings} change={changeSettings} ru={ru} disabled={canCancel}/>
     <FarmFilters settings={settings} ru={ru} change={changeSettings} disabled={canCancel}/>
     {noSources && <span className={tools.status}>{ru?"Выбери локацию":"Select a location"}</span>}
     {settings.vault && <span className={tools.status}>{ru?"Один возможный предмет. Содержимое личного хранилища неизвестно.":"One possible reward. Your personal Vault contents are unknown."}</span>}

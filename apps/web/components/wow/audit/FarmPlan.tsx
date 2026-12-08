@@ -1,5 +1,6 @@
 "use client";
 
+import {expense} from "./FarmResources";
 import { useId } from "react";
 import { AtlasValyroSelect } from "@gildra/atlas-ui/AtlasValyroSelect";
 import type { GearFarmResult, GearFarmSettings } from "@/lib/wow/gearFarm/types";
@@ -82,19 +83,26 @@ export function FarmRoute({result, ru, exclude, choice}: {
     const tank = result.role === "tank";
     const metric = tank ? (ru?"Выносливость":"Stamina") : (ru?"Интеллект":"Intellect");
     const rows = result.activities.flatMap(a=>a.targets.filter(t=>t.roleGain).map(t=>({a,t})))
-      .sort((x,y)=>y.t.roleGain!.gain-x.t.roleGain!.gain);
+      .sort((x,y)=>(y.t.roleGain!.model?.percent??0)-(x.t.roleGain!.model?.percent??0) || y.t.roleGain!.gain-x.t.roleGain!.gain);
+    const modeled=rows.some(row=>row.t.roleGain?.model);
     const top = rows.filter(({t},i)=>rows.findIndex(r=>r.t.slotType===t.slotType)===i);
     const signed = auctionFormats[lang].signed;
+    const spells:Record<number,string>={361509:ru?"Живое пламя":"Living Flame",19750:ru?"Вспышка Света":"Flash of Light",
+      116670:ru?"Оживить":"Vivify",8936:ru?"Восстановление":"Regrowth",8004:ru?"Исцеляющий всплеск":"Healing Surge",2061:ru?"Быстрое исцеление":"Flash Heal"};
+    const spell=spells[top[0]?.t.roleGain?.model?.spell??0];
     return <section className={styles.route} data-farm-role={result.role}>
       <h4>{metric} · {ru?"Сравнение характеристик":"Stat comparison"}</h4>
-      <small>{ru?"По доступной добыче. Эффекты, бонусы сета, лечение и снижение урона не оценивались.":"Verified loot stats only. Effects, set bonuses, healing and mitigation were not modeled."}</small>
+      {modeled ? <small>{tank
+        ? (ru?"Эффективное здоровье против магии. Учтены запас здоровья и универсальность, без защитных способностей.":"Magic effective health from health and versatility, excluding defensive cooldowns.")
+        : [spell,ru?"Прямое лечение в секунду с учётом скорости, критов и универсальности. Без талантов, эффектов и избыточного лечения.":"Direct healing per second with haste, crit and versatility. Excludes talents, effects and overhealing."].join(" · ")}</small> :
+      <small>{ru?"По доступной добыче. Эффекты, бонусы сета, лечение и снижение урона не оценивались.":"Verified loot stats only. Effects, set bonuses, healing and mitigation were not modeled."}</small>}
       {!top.length && <span>{ru?"Прироста по проверенным предметам нет":"No gain among verified items"}</span>}
       <ol>{top.map(({t,a})=><li key={t.slotType}>
-        <span>{upgradeSlotName(t.slotType,ru)} · {a.name} · {t.encounterName}{t.tokenName && " · "+t.tokenName}</span>
+        <span>{upgradeSlotName(t.slotType,ru)} · {a.name} · {t.encounterName}{t.tokenName && " · "+t.tokenName}{expense(t,ru) && " · "+expense(t,ru)}</span>
         <div className={styles.steps}><div className={styles.step}>
           {t.currentItem && <><GearPlannerItem item={t.currentItem} locale={lang} compact/> → </>}
-          <GearPlannerItem item={t} locale={lang} compact/><strong>+{t.roleGain!.gain} · {metric}</strong>{remove(t.itemId,t.name)}
-        </div><small>{(ru?["Скорость","Искусность","Универсальность","Крит"]:["Haste","Mastery","Versatility","Crit"])
+          <GearPlannerItem item={t} locale={lang} compact/><strong>{t.roleGain!.model ? <>≈ {Math.round(t.roleGain!.model.before)} → {Math.round(t.roleGain!.model.after)} {tank?"EHP":"HPS"} · {signed.format(t.roleGain!.model.percent)}%</> : <>+{t.roleGain!.gain} · {metric}</>}</strong>{remove(t.itemId,t.name)}
+        </div><small>{metric+" "+signed.format(t.roleGain!.gain)+" · "}{(ru?["Скорость","Искусность","Универсальность","Крит"]:["Haste","Mastery","Versatility","Crit"])
           .map((label,i)=>label+" "+signed.format([t.roleGain!.haste,t.roleGain!.mastery,t.roleGain!.versatility,t.roleGain!.crit][i])).join(" · ")}</small></div>
       </li>)}</ol>
     </section>;
@@ -113,6 +121,14 @@ export function FarmRoute({result, ru, exclude, choice}: {
         <h4>{result.settings?.vault ? (ru?"Возможная награда":"Potential reward") : (ru ? "Комплект" : "Loadout")} · <strong>{auctionFormats[lang].signed.format(plan.deltaDps)} DPS</strong></h4>
         <span>{plan.costCopper ? formatGold(plan.costCopper, lang) : (ru ? "Без покупок" : "No purchases")}</span>
       </div>
+      {plan.comparisons && <div className={styles.filters} data-farm-compare>
+        {(["single-target","aoe"] as const).map(s=>{
+          const comparison=plan.comparisons?.[s];
+          return <span key={s}>{s==="aoe"?(ru?"5 целей":"5 targets"):(ru?"1 цель":"1 target")} · {comparison
+            ? comparison.significant ? auctionFormats[lang].signed.format(comparison.deltaDps)+" DPS" : ru?"В пределах погрешности":"Within error"
+            : ru?"Нет замера":"Unavailable"}</span>;
+        })}
+      </div>}
       {plan.costCopper > 0 && <small>{ru?"Цены на момент расчёта. Перед покупкой обнови поиск.":"Prices at calculation time. Refresh before buying."}</small>}
       <ol>{stops.map(id => <li key={id}>
         <span>{id === "auction" ? (ru ? "Рынок" : "Market") : places.get(id)}</span>
@@ -121,7 +137,7 @@ export function FarmRoute({result, ru, exclude, choice}: {
           <div className={styles.step} key={target.slotType}>
             <GearPlannerItem item={{...target, source: priceCopper ? formatGold(priceCopper,lang) : target.source}} locale={lang} compact />
             <span>{[upgradeSlotName(target.slotType,ru),priceCopper ? formatGold(priceCopper,lang) : target.encounterName,
-              target.tokenName ? (ru?"Обменять ":"Exchange ")+target.tokenName : ""].filter(Boolean).join(" · ")}</span>
+              target.tokenName ? (ru?"Обменять ":"Exchange ")+target.tokenName : "",expense(target,ru)].filter(Boolean).join(" · ")}</span>
             {remove(target.itemId,target.name)}
           </div>)}
           {id === "auction" && plan.consumables?.map(c => <div key={c.itemId}>{c.quantity} × {c.name ?? `#${c.itemId}`} · {formatGold(c.priceCopper,lang)}</div>)}
