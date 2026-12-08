@@ -1,3 +1,4 @@
+import {retailSnapshot,type Snapshot} from "../gear/comparison";
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { archiveLifetime, farmArchive } from "./archive";
@@ -6,6 +7,7 @@ import { parseFarmJob, sameFarmScope, type GearFarmScope, type RecoverableGearFa
 export type SavedFarm = {
   id: string;
   label: string;
+  snapshot?: Snapshot;
   scope: GearFarmScope;
   jobId: string;
   choice?: "cheap" | "fast" | "dps";
@@ -22,7 +24,7 @@ export function farmLibrary(owner: string, scope: GearFarmScope) {
     if (!archive?.save(rows)) throw new Error("library_unavailable");
   }
   return {
-    list: () => read().map(({ id, label, scope, jobId, choice }) => ({ id, label, scope, jobId, choice })),
+    list: () => read().map(({ id, label, scope, jobId, choice,job }) => ({ id, label, scope, jobId, choice,snapshot:retailSnapshot(job.result,choice) })),
     get(id: string) {
       return read().find(row => row.id === id && sameFarmScope(row.scope, scope))?.job;
     },

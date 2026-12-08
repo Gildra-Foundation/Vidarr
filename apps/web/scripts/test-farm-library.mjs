@@ -43,3 +43,13 @@ try {
   } finally {client.detach();}
   console.log("PASS encrypted library, account/profile isolation, scope, limit, delete, fresh search after stale restore");
 } finally {rmSync(dir,{recursive:true,force:true});}
+import {differences,retailSnapshot} from "../lib/wow/gear/comparison.ts";
+const result={profileFingerprint:"same",engine:"SimulationCraft test",baselineDps:100,settings:{scenario:"aoe"},
+  plan:{dps:105,costCopper:0,items:[{activityId:"cave",target:{itemId:2,name:"Ring",slotType:"FINGER_2",encounterName:"Boss"}}]},
+  activities:[{name:"Dungeon",id:"cave"}]};
+const a=retailSnapshot(result),b=retailSnapshot({...result,plan:{dps:111,costCopper:1,items:[]}});
+assert.equal(differences(a,b).dps,6);
+assert.equal(differences(a,b).slots[0].left.source,"Dungeon · Boss");
+for(const change of [{edition:"forever"},{engine:"Other"},{scenario:"execute"},{baseline:101},{profile:"other"}]) {
+  assert.equal(differences(a,{...b,...change}).dps,null);
+}

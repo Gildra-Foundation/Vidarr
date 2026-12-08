@@ -1,3 +1,4 @@
+import {GearComparison} from "../shared/GearComparison";
 import {useRef, useState} from "react";
 import type {SavedFarm} from "@/lib/wow/gearFarm/library";
 import {farmRecoveryUrl, type GearFarmScope} from "@/lib/wow/gearFarm/recovery";
@@ -9,6 +10,8 @@ export function FarmLibrary({scope, jobId, choice, ru, disabled, open}: {
   ru: boolean; disabled: boolean; open: (row: SavedFarm)=>void;
 }) {
   const [rows,setRows] = useState<SavedFarm[]>([]);
+  const [chosen,setChosen]=useState<string[]>([]);
+  const [a,b]=chosen.map(id=>rows.find(r=>r.id===id));
   const [name,setName] = useState("");
   const [busy,setBusy] = useState(false);
   const [failed,setFailed] = useState(false);
@@ -27,7 +30,7 @@ export function FarmLibrary({scope, jobId, choice, ru, disabled, open}: {
           body:JSON.stringify({...scope,saveJobId:jobId,label:name.trim(),choice})} : {})
       });
       if (!response.ok) throw new Error();
-      if (method==="DELETE") setRows(old=>old.filter(row=>row.id!==id));
+      if (method==="DELETE") {setRows(old=>old.filter(row=>row.id!==id));setChosen(old=>old.filter(i=>i!==id));}
       else {
         const {saved} = await response.json();
         if (!Array.isArray(saved)) throw new Error();
@@ -46,8 +49,12 @@ export function FarmLibrary({scope, jobId, choice, ru, disabled, open}: {
     </div>}
     {rows.map(row=><div key={row.id} className={styles.filters}>
       <button className={styles.filter} style={{overflowWrap:"anywhere",whiteSpace:"normal"}} type="button" disabled={disabled||busy} onClick={()=>open(row)}>{row.label}</button>
+      {row.snapshot && <label className={styles.enhance}><input type="checkbox" checked={chosen.includes(row.id)}
+        disabled={chosen.length>=2&&!chosen.includes(row.id)} onChange={()=>setChosen(old=>old.includes(row.id)?old.filter(i=>i!==row.id):[...old,row.id])}/>
+        {ru?"Сравнить":"Compare"}</label>}
       <button className={tools.quiet} type="button" disabled={busy} aria-label={(ru?"Удалить ":"Delete ")+row.label} onClick={()=>void update("DELETE",row.id)}>{ru?"Удалить":"Delete"}</button>
     </div>)}
+    {a?.snapshot && b?.snapshot && <GearComparison left={{label:a.label,snapshot:a.snapshot}} right={{label:b.label,snapshot:b.snapshot}} ru={ru}/>}
     {failed ? <span role="alert">{ru?"Не удалось обновить список. Открой его снова.":"Could not update the list. Reopen to retry."}</span> :
       !busy && !rows.length && <small>{ru?"Пока нет сохранённых подборов":"No saved searches yet"}</small>}
   </details>;
