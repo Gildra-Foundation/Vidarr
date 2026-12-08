@@ -98,6 +98,8 @@ try {
       await library.locator("#fa-saved-"+id).waitFor();
       const saved=await library.locator("[data-saved-effects]").count();
       assert.equal(saved,before?0:Math.min(ids.length,4));
+      const labels=await library.locator("[data-saved-effects]").allInnerTexts();
+      assert.deepEqual(labels,Array(saved).fill(lang==="ru"?"Эффект не проверен":"Unverified effect"));
       if(name==="clean"){
         for(const pos of [0,4])await library.locator("#fa-saved-"+ids[pos]).click();
         const comparison=library.locator("[data-gear-comparison]");
@@ -108,7 +110,7 @@ try {
         await library.screenshot({path:path+"-compare.png",animations:"disabled"});
       }
       assert.deepEqual(errors,[]);
-      shots.push({name,lang,width,scope:expected,text,saved,overflow,errors});
+      shots.push({name,lang,width,scope:expected,text,saved,labels,overflow,errors});
       await page.close();
     }
     console.log("PASS",name,best.gain,shots.length);

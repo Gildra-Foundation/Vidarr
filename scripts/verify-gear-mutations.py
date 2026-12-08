@@ -5,6 +5,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
+import gear_effect_audit as effects
 import gear_hand_audit as h
 import gear_healing_audit as healing
 from gear_acceptance import creature_interactions, live_price_views, market_tooltips, mob_domain, mob_searches, raid_guard
@@ -34,6 +35,24 @@ def verify(d):
         return dict(group=name, passedOriginal=True, rejected=passed)
 
     rows = [
+        cases(
+            "itemEffects", effects.valid,
+            [*(read("effect-searches/"+k) for k in ("before","after","replay","picker-effects")),read("dev-smoke"),d],
+            [
+                ("preexisting notice", [0,"shots",0,"scope"],"next"),
+                ("wrong side", [1,"shots",0,"scope"],"old"),
+                ("translation mismatch", [1,"shots",0,"text"],"new item DPS"),
+                ("missed both", [1,"shots",8,"scope"],"next"),
+                ("outside dungeon", [1,"shots",12,"scope"],None),
+                ("unexpected notice", [1,"shots",16,"text"],"DPS"),
+                ("missing saved text", [1,"shots",0,"labels"],[]),
+                ("saved text language", [1,"shots",2,"labels"],["Эффект не проверен"]),
+                ("missing saved marker", [1,"shots",19,"saved"],3),
+                ("altered replay", [2,0,"trials",0,"dps"],0),
+                ("different registry", [3,"unverified",0],0),
+                ("different worker", [4,"foreverWorker"],"0"*40),
+            ],
+        ),
         cases(
             "healerTiming", healing.valid,
             [*(read("healer-"+k) for k in healing.FIELDS),read("retail-healer-dbc")],
