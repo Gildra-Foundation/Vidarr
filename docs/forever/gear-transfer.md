@@ -228,3 +228,19 @@ python3 scripts/forever-auction/verify_roll_domain.py --bundle "$FOREVER_REFEREN
 python3 scripts/forever-auction/verify_roll_winner.py --bundle "$FOREVER_REFERENCE_BUNDLE" --database "$FOREVER_DATABASE" --reports "$GEAR_REPORT_DIR"
 cp scripts/forever-auction/suffix-drops.json "$GEAR_REPORT_DIR/"
 ```
+
+## Сумки WoWSims Exporter в Forever
+
+В форме подбора выбрать собственный именованный профиль WoWSims с экипировкой, ротацией и сценарием боя. В разделе «Добавить сумки и банк» вставить JSON сумок из [WoWSims Exporter v3.2.22](https://github.com/wowsims/exporter/tree/v3.2.22). В экспорте сумок нет имени, игрового мира и содержимого банка. Для JSON привязку к персонажу подтверждает игрок. При редактировании подтверждение снимается. Замена файла или переход к примеру очищает ввод. Сохранённое сравнение сохраняет пометку о ручном подтверждении.
+
+[Код аддона](https://github.com/wowsims/exporter/blob/v3.2.22/ExportStructures/EquipmentSpec.lua) перебирает сумки с нулевой до NUM_BAG_SLOTS. Для проверки формата нужны исходники указанной версии и liblua5.3.so.0. Сценарий сверяет SHA-256 четырёх модулей, исполняет их с контрольными ссылками предметов и фильтром, пропускающим все ссылки. Контрольные контейнеры за пределами диапазона сумок должны остаться за пределами JSON.
+
+```sh
+python3 scripts/forever-auction/verify_bag_format.py "$EXPORTER" "$GEAR_REPORT_DIR/forever-bag-format.json"
+cmp scripts/fixtures/forever-bag-format.json "$GEAR_REPORT_DIR/forever-bag-format.json"
+node apps/web/scripts/verify-gear-bags-dev.mjs "$GEAR_REPORT_DIR"
+python3 scripts/forever-auction/verify_bag_copies.py "$GEAR_REPORT_DIR"
+python3 scripts/forever-auction/verify_bag_replay.py --database "$FOREVER_DATABASE" --bundle "$FOREVER_REFERENCE_BUNDLE" --out "$GEAR_REPORT_DIR"
+```
+
+Браузер должен запросить подтверждение повторно после изменения ввода. Проверить отказ при другой версии, чужом имени, отсутствии согласия и подмене формата. Для двух свойств одного кольца и двух копий ожерелья при выборе только первого кольца проверить точное свойство победителя, нулевой чек, отсутствие маршрута фарма и совпадение с независимым расчётом. На двух пустых слотах проверить одну и две обычные копии и два свойства уникального предмета. Сверить допустимые комбинации и результаты прямого вызова WoWSims по 750 боёв. Эти проверки покрывают контролируемые входные данные. Для приёмки личного импорта нужны отдельные игровые экспорты и сверка банка в клиенте.
