@@ -4,10 +4,61 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_artwork_must_be_public_decoded_and_match_previous_bytes(self):
+        path="/images/wow/forever/icons/123.webp"
+        record=dict(width=56,height=56,status=200,sha256="2"*64,contentType="image/webp")
+        table=dict(catalog="build",sources={"location":dict(drops=[{"id":1}])})
+        art=dict(catalog="build",origin="https://dev.wowarcana.com",files={path:record},
+                 rows=[dict(id=i,path=path) for i in [1,2]])
+        def check(data):
+            return live_artifacts(data,table,[dict(id=2,path=path,sha256=record["sha256"])],dict(files=[]))
+        self.assertTrue(check(art))
+        self.assertFalse(check(art|dict(rows=art["rows"][:1])))
+        self.assertFalse(check(art|dict(origin="https://example.com")))
+        for diff in (dict(status=301),dict(width=1),dict(height=0),dict(contentType="text/html"),dict(sha256="3"*64)):
+            self.assertFalse(check(art|dict(files={path:record|diff})))
+
+    def test_restored_domain_requires_every_legal_alternative(self):
+        def row(ident,gain):
+            return dict(id=ident,dps=100+gain,gain=gain,error=1 if gain else 0)
+        rows=[row(6723,0),row(22403,12),row(12103,14)]
+        trial=dict(spec="mage-fire",zone="stratholme",slot=1,rows=rows,samples=750)
+        winner=dict(changes=[dict(slot="Neck",oldItem={"id":6723},item={"id":12103},acquisition="loot",
+                                  sources=[dict(location="stratholme")])],
+                    dps=114,gain=14,gainStandardError=1,copper=0,lots=[],purchases=[])
+        job=dict(spec="mage-fire",mode="full",domainExhausted=True,engineRevision="engine",revision="worker",
+                 visited=3,scored=3,domainSize="3",simulationFights=2250,slots=[1],locations=["stratholme"],
+                 baselineDps=100,bestDps=winner)
+        def check(run=job,proof=trial):
+            return restored_domain(run,proof,"engine","worker","mage-fire",6723,1,"stratholme",{6723,22403,12103},3)
+        self.assertTrue(check())
+        for diff in (dict(domainExhausted=False),dict(simulationFights=0),dict(scored=2),
+                     dict(visited=2),dict(mode="quick"),dict(slots=[1,10]),dict(revision="old")):
+            self.assertFalse(check(job|diff))
+        for bad in (rows[1:],[rows[0],rows[2],rows[2]],[rows[0],row(22403,20),rows[2]],
+                    [rows[0],rows[1]|dict(error=float("nan")),rows[2]]):
+            self.assertFalse(check(proof=trial|dict(rows=bad)))
+
+    def test_a_missing_rate_review_cannot_merge_providers_or_forget_a_boss(self):
+        src=Path(__file__).parent
+        loot=json.loads((src/"forever-auction/verified-loot.json").read_bytes())
+        rates=json.loads((src.parent/"apps/web/data/wow/forever/observed-rates.json").read_bytes())
+        doc=json.loads((src/"fixtures/forever-rate-review.json").read_bytes())
+        def check(data):
+            return missing_rates(data,loot,rates,doc["loot"],doc["rates"])
+        self.assertTrue(check(doc))
+        self.assertFalse(check(doc|dict(rows=doc["rows"][1:])))
+        self.assertFalse(check(doc|dict(rates="other")))
+        for diff in (dict(friendly=[]),dict(npcId=-1),dict(samples={"recorder":[315,766]}),
+                     dict(samples={"neverff":[315,999]}),dict(url="https://example.com/")):
+            bad=deepcopy(doc)
+            next(r for r in bad["rows"] if r["id"]==9400).update(diff)
+            self.assertFalse(check(bad))
+
     def test_exact_ring_stock_and_full_independent_domain(self):
         path=Path(__file__).parent/"fixtures"
         controls,proof=[json.loads((path/f"forever-bag-{name}.json").read_bytes()) for name in ("copies","replay")]

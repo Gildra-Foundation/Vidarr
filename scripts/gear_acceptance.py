@@ -527,6 +527,110 @@ def vault_export_week(report, control):
                 for r in (boundary,fresh)))
 
 
+def live_artifacts(art,table,rolls,previous):
+    from re import fullmatch
+    paths=art["files"]
+    mapping={r["id"]:r["path"] for r in art["rows"]}
+    ids={r["id"] for z in table["sources"].values() for r in z["drops"]}|{r["id"] for r in rolls}
+    if not (art["origin"]=="https://dev.wowarcana.com" and art["catalog"]==table["catalog"]
+            and len(mapping)==len(art["rows"]) and set(mapping)==ids and set(paths)==set(mapping.values())):
+        return False
+    for path,record in paths.items():
+        if not (fullmatch(r"/images/wow/forever/icons/(?:[0-9]+[.]webp|item-[0-9]+[.]jpg)",path)
+                and record["status"]==200 and record["contentType"]==("image/webp" if path.endswith(".webp") else "image/jpeg")
+                and min(record["width"],record["height"])>=32 and fullmatch("[0-9a-f]{64}",record["sha256"])):
+            return False
+    return (all(mapping[r["id"]]==r["path"] and paths[r["path"]]["sha256"]==r["sha256"] for r in rolls)
+            and all(paths[r["path"]]["sha256"]==r["sha256"] for r in previous["files"]))
+
+
+def missing_rates(proof,loot,book,loot_hash,rate_hash):
+    from re import fullmatch
+    gaps={(slug,r["npcId"],r["id"]):r for slug,zone in loot["sources"].items() if slug not in RAIDS
+          for r in zone["drops"] if f'{r["npcId"]}/{r["id"]}' not in book[slug]["samples"]}
+    pages=proof["rows"]
+    if not (proof["loot"]==loot_hash and proof["rates"]==rate_hash and len(pages)==len(gaps)==104
+            and len({r["id"] for r in pages})==82 and {(r["slug"],r["npcId"],r["id"]) for r in pages}==set(gaps)):
+        return False
+    pinned={(6906,9400):[315,766],(6906,9401):[371,766],(10440,13505):[2,1977]}
+    recorder={(642,1937):[3,3],(263886,274612):[2,3],(263886,274615):[1,3],
+              (260243,274609):[2,4],(260243,274610):[2,4]}
+    for r in pages:
+        pair=r["npcId"],r["id"]
+        drop=gaps[r["slug"],*pair]
+        expected=({"neverff":pinned[pair]} if pair in pinned else
+                  {"recorder":recorder[pair]} if pair in recorder else {})
+        if not (r["samples"]==expected and r["boss"]==drop["boss"] and r["friendly"]==drop.get("friendly",[])
+                and fullmatch("https://azeroth[.]wiki/forever/items/[a-z0-9-]+",r["url"])
+                and fullmatch("[0-9a-f]{64}",r["sha256"])):
+            return False
+    return True
+
+
+def restored_domain(job,trial,engine,release,spec,old,slot,slug,expected,visited):
+    rows=trial["rows"]
+    w=job["bestDps"]
+    if not (job["spec"]==trial["spec"]==spec and job["mode"]=="full" and job["domainExhausted"] is True
+            and job["locations"]==[slug] and trial["zone"]==slug and job["slots"]==[slot] and trial["slot"]==slot
+            and job["engineRevision"]==engine and job["revision"]==release and int(job["domainSize"])==job["visited"]==visited
+            and job["scored"]==len(rows)==len(expected) and {r["id"] for r in rows}==expected
+            and trial["samples"]==750 and job["simulationFights"]==len(rows)*750
+            and confirmed(w,job["baselineDps"],0) and not w["lots"]):
+        return False
+    for r in rows:
+        if not (math.isfinite(r["dps"]) and r["dps"]>0 and math.isfinite(r["error"]) and r["error"]>=0 and
+                math.isclose(r["dps"]-job["baselineDps"],r["gain"],rel_tol=0,abs_tol=1e-8)):
+            return False
+        if r["id"]==old and (r["gain"] or r["error"]):
+            return False
+    best=max((r for r in rows if r["gain"]>1.96*r["error"]),key=lambda r:r["dps"])
+    swap,=w["changes"]
+    src,=swap["sources"]
+    return (src["location"]==slug and swap["slot"]==("Neck" if slot==1 else "MainHand")
+            and swap["oldItem"]=={"id":old} and swap["item"]=={"id":best["id"]} and swap["acquisition"]=="loot"
+            and all(math.isclose(a,b,abs_tol=1e-8,rel_tol=0) for a,b in (
+                (w["dps"],best["dps"]),(w["gain"],best["gain"]),(w["gainStandardError"],best["error"]))))
+
+
+def restored_drops(names,loot,secondary,book,engine,release,jobs,trials,views,replays):
+    from re import fullmatch
+    if not (len(names)==len(jobs)==len(trials)==len(views)==len(replays)==2 and
+            {r["id"] for r in names}=={12709,22403}):
+        return False
+    for index,(ident,npc,slug,title,icon,sample) in enumerate((
+            (22403,10997,"stratholme","Nacreous Shell Necklace",133297,[17.9,2173,4]),
+            (12709,10430,"blackrock-spire","Pip's Skinner",135343,[19.3,3468,12]))):
+        evidence,=[r for r in names if r["id"]==ident]
+        cross=secondary["locations"][slug]
+        drop,=[d for d in loot["sources"][slug]["drops"] if d["id"]==ident]
+        view=views[index]
+        screens=view["views"]
+        if not (evidence["slug"]==slug and evidence["name"]==view["name"]==title and evidence["previousName"]!=title
+                and evidence["npcId"]==drop["npcId"]==npc and evidence["boss"]==drop["boss"]
+                and evidence["url"]==drop["evidence"] and fullmatch("[0-9a-f]{64}",evidence["sha256"])
+                and evidence["playfulls"]==cross["source"] and evidence["bossTableSHA256"]==cross["sha256"]
+                and book[slug]["samples"][f"{npc}/{ident}"]==sample and view["item"]==jobs[index]["restored"]==ident
+                and len(screens)==4 and {(r["lang"],r["width"]) for r in screens}==SCREENS
+                and all(r["tooltip"] is True and r["icon"]==icon and r["overflow"]==0 and r["errors"]==[] for r in screens)):
+            return False
+        swap,=view["bestDps"]["changes"]
+        if index==0:
+            if (swap["item"]!={"id":ident} or swap["sources"][0]["npcId"]!=npc or
+                    swap["sources"][0]["evidence"]!=drop["evidence"] or
+                    view["observedRates"][slug]["samples"]!={f"{npc}/{ident}":sample}):
+                return False
+        elif swap["oldItem"]!={"id":ident}:
+            return False
+        for ui,job,proof in ((False,jobs[index],trials[index]),(True,view,replays[index])):
+            if index==0:
+                spec,old,slot,domain=("druid-balance" if ui else "mage-fire"),6723,1,{12103,18723,18728,22403}
+            else:
+                spec,old,slot,domain="rogue-combat",(12709 if ui else 14151),14,{12582,12590,12709,12940,13183}
+            if not restored_domain(job,proof,engine,release,spec,old,slot,slug,domain|{old},len(domain|{old})+index):
+                return False
+    return True
+
+
 def secondary_coverage(proof, table, audit):
     from collections import Counter
     from re import fullmatch
@@ -554,7 +658,7 @@ def secondary_coverage(proof, table, audit):
         pairs.update((slug,i,npc) for i,npc in live)
         totals.update(counts)
     return (len(pairs)==totals["additional"]==232 and len({i for _,i,_ in pairs})==105
-            and sum(totals.values())==1754 and totals["existing"]==759 and totals["alreadyReviewed"]==86)
+            and sum(totals.values())==1754 and totals["existing"]==761 and totals["alreadyReviewed"]==84)
 
 
 def isolated_member(row, membership, definitions):
@@ -587,13 +691,13 @@ def native_vectors(table, report, revision, loot_hash, membership, definitions):
     omitted=report["excluded"]
     if not (report["revision"]==revision and report["catalog"]==table["catalog"] and
             report["loot"]==loot_hash and report["seed"]==3241701 and report["seconds"]==120 and
-            len(rows)==len(checked)==475 and len(expected)==926 and
+            len(rows)==len(checked)==476 and len(expected)==928 and
             membership["engine"]==revision and membership["catalog"]==table["catalog"] and
             sum("isolatedSet" in r for r in rows)==76 and
             len({r["isolatedSet"] for r in rows if "isolatedSet" in r})==17 and
             all(isolated_member(r,membership,definitions) for r in rows) and
             {str(i) for i in set(expected)-checked}==set(omitted) and checked<=set(expected) and
-            Counter(omitted.values())=={"Weapon or ranged slot":292,"Conditional effect or set":91,"Unverified set definition or equipment":13,
+            Counter(omitted.values())=={"Weapon or ranged slot":293,"Conditional effect or set":91,"Unverified set definition or equipment":13,
                 "Extra scaling effects":16,"StatBonusArmor has no verified market conversion for spec":25,
                 "StatSpellPiercing has no verified market conversion for spec":14} and
             {r["slot"] for r in rows}==slots and {r["spec"] for r in rows}==set(races)):
@@ -705,7 +809,8 @@ def evaluate(root):
         probes=read("forever-drop-equipment")
         return (table["catalog"]==probes["catalog"]==read("replay-final/drops")["catalog"]
                 and probes["loot"]==inputs["verified-loot"] and probes["iterations"]>=2
-                and probes["engine"]==read("replay-final/wowsims")["engine"] and route_coverage(table,probes))
+                and probes["engine"]==read("replay-final/wowsims")["engine"] and route_coverage(table,probes)
+                and live_artifacts(read("forever-dev-art"),table,read("forever-roll-icons"),read("forever-local-icons")))
     def rolls():
         replay=read("forever-suffix-replay")
         return (replay["engine"]==read("replay-final/wowsims")["engine"] and
@@ -838,6 +943,14 @@ def evaluate(root):
                 all(c["sources"] and all(s["location"] in run["locations"] and
                     s["evidence"].startswith("https://") and s["npcId"]>0 for s in c["sources"])
                     for c in w["changes"] if c["acquisition"]=="loot"))
+    def rate_review():
+        return missing_rates(read("forever-rate-review"),read("verified-loot"),read("observed-rates"),
+                             inputs["verified-loot"],inputs["observed-rates"])
+    def restored():
+        return restored_drops(read("renamed-drops"),read("verified-loot"),read("dungeon-crosscheck"),
+                              read("observed-rates"),read("replay-final/wowsims")["engine"],read("dev-smoke")["foreverWorker"],
+                              read("forever-renamed-dev"),read("forever-renamed-replay"),
+                              read("forever-renamed-ui"),read("forever-renamed-ui-replay"))
     def rates():
         book=read("observed-rates")
         table=read("verified-loot")["sources"]
@@ -1008,7 +1121,7 @@ def evaluate(root):
                 all(report[s]=="healthy" for s in ("web","api","forever-market","simulation","postgres","edge")) and
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
-    for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
+    for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("setControls",set_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
