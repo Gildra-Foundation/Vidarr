@@ -31,6 +31,7 @@ def base_item(payload):
 class Buyouts:
     def __init__(self, rows, resolve=base_item):
         self.by_item = defaultdict(list)
+        self.drops = {}
         self.counts = Counter()
         seen = set()
         for row in rows:
@@ -59,6 +60,8 @@ class Buyouts:
         # Capped 0/1 knapsack. A buyout pays for the entire stack exactly once.
         if not positive_int(count):
             raise ValueError("Expected a positive copy count")
+        if item in self.drops:
+            return 0, ()
         best = [None] * (count + 1)
         best[0] = (0, ())
         for lot in self.by_item.get(item, ()):

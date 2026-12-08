@@ -18,6 +18,7 @@ from combat_batches import CombatPool
 from encounters import settings
 from improvements import market_book
 from live_market import LiveMarket, price_expiry
+from loot_sources import add_drops, selection
 from market_search import import_request, permitted_market, run
 from player_gear import PlayerGear
 from reference_calibrate import CONTROLS
@@ -40,13 +41,16 @@ def validate(body,catalog,houses):
     if not isinstance(body,dict):
         raise ValueError("Expected a JSON object")
     house,budget,mode = (body.get(k) for k in ("house","budgetGold","mode"))
-    if type(house) is not int or house not in houses:
+    source,locations = selection(body)
+    if source=="loot":
+        house,budget = None,0
+    elif type(house) is not int or house not in houses:
         raise ValueError("Select an auction house")
     if type(budget) is not int or not 0<=budget<=10_000_000 or mode not in ("quick","full"):
         raise ValueError("Select a search mode and a whole-gold budget from 0 to 10,000,000")
     primary,comparisons = settings(body)
     enhanced = body.get("enhanced",False)
-    if type(enhanced) is not bool or (enhanced and mode!="full"):
+    if type(enhanced) is not bool or (enhanced and (mode!="full" or source=="loot")):
         raise ValueError("Permanent enhancements require full search")
     slots = body.get("slots")
     if slots is not None and (not isinstance(slots,list) or not slots or
@@ -69,10 +73,11 @@ def validate(body,catalog,houses):
             raise ValueError("Use a level-60 profile, the standard item database and up to ten targets")
         if not 0 <= req["encounter"].get("durationVariation",0) <= req["encounter"]["duration"]:
             raise ValueError("Invalid encounter duration variation")
-        permitted_market(player.faction,houses[house]["faction"])
+        if source!="loot":
+            permitted_market(player.faction,houses[house]["faction"])
     except (IndexError,KeyError,AttributeError,TypeError) as e:
         raise ValueError("Incomplete WoWSims player, equipment or encounter") from e
-    return dict(house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
+    return dict(source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
                 enhanced=enhanced,primary=primary,comparisons=comparisons)
 
 
@@ -258,6 +263,10 @@ def work(job):
         house = body["house"]
         enhanced = body.get("enhanced",False)
         snap = jobs.pinned(job)
+        source = body.get("source","market")
+        if not snap and source=="loot":
+            snap = dict(auctions=[],faction=3,searchExpiry=time.time()+86400)
+            jobs.pin(job,snap,expiry(snap),revision)
         if not snap:
             if previous.get("marketUpdated"):
                 raise TimeoutError("Original auction snapshot expired")
@@ -271,7 +280,10 @@ def work(job):
         expires = expiry(snap)
         catalog = MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
         book = market_book(snap,catalog,enhanced)
-        meta = dict(house=house,region=snap["region"],ruleset=snap["ruleset"],marketUpdated=snap["updated"],
+        if source!="market":
+            add_drops(book,body["locations"])
+        meta = dict(source=source,locations=body.get("locations",[]),house=house,
+                    region=snap.get("region"),ruleset=snap.get("ruleset"),marketUpdated=snap.get("updated"),
                     commodityUpdated=snap.get("commodityUpdated"),enhanced=enhanced,expiresAt=expires,
                     totalListings=len(snap["auctions"]),revision=revision)
         del snap
@@ -293,6 +305,8 @@ def work(job):
 
 
 def expiry(snap):
+    if "searchExpiry" in snap:
+        return snap["searchExpiry"]
     return min(price_expiry(snap[k]) for k in ("updated","commodityUpdated") if k in snap)
 
 

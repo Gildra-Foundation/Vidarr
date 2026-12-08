@@ -27,3 +27,26 @@ class LootAudit(unittest.TestCase):
         self.assertEqual(reconcile(row,2159,catalog,npcs),"bossOrZone")
         item["randomSuffixOptions"]=[1]
         self.assertEqual(reconcile(row,2100,catalog,npcs),"unresolvedSuffix")
+
+
+class Sources(unittest.TestCase):
+    def test_selection(self):
+        from loot_sources import selection
+        for ids in [[], ["onyxias-lair"],["unknown"], ["maraudon"]*2, [1]]:
+            with self.assertRaises(ValueError):
+                selection(dict(source="loot",locations=ids))
+        self.assertEqual(selection(dict(source="combined",locations=["maraudon"])),("combined",["maraudon"]))
+
+    def test_mixed_receipt(self):
+        from test_market_search import Picker, Fights
+        from variants import Variant
+        from market_search import run
+        case = Picker()
+        case.setUp()
+        case.book.drops[Variant(3)] = [dict(boss="fixture")]
+        for budget,expected in [(10000,10000),(9999,0)]:
+            row = run(Fights(),case.p,case.catalog,case.book,1,budget,slots=[10,11],mode="full",iterations=4)["bestDps"]
+            self.assertEqual(row["copper"],expected)
+            self.assertEqual(sum(r["copper"] for r in row["purchases"]),expected)
+            self.assertEqual(row["lots"],(11,) if expected else ())
+            self.assertEqual([r["sources"][0]["boss"] for r in row["changes"] if r["acquisition"]=="loot"],["fixture"])

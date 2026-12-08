@@ -8,6 +8,7 @@ import threading
 from urllib.error import URLError
 
 from live_market import LiveMarket
+from loot_sources import choices
 from market_jobs import Jobs, MAX_BODY, demos, supervise, validate
 from player_gear import PlayerGear
 from variants import MarketCatalog
@@ -38,7 +39,11 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             if self.command=="GET" and path=="/options":
-                result=dict(houses=list(service.market.houses().values()),profiles=service.profiles,latest=service.jobs.latest(owner))
+                try:
+                    houses = list(service.market.houses().values())
+                except (OSError,ValueError,RuntimeError):
+                    houses = []
+                result=dict(houses=houses,locations=choices(),profiles=service.profiles,latest=service.jobs.latest(owner))
             elif self.command=="POST" and path=="/jobs":
                 size=int(self.headers.get("Content-Length",-1))
                 if not 0<size<=MAX_BODY:
@@ -48,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
                 if isinstance(body,dict) and set(body)=={"resume"} and isinstance(body["resume"],str):
                     job=service.jobs.resume(owner,body["resume"])
                 else:
-                    params=validate(body,service.catalog,service.market.houses())
+                    params=validate(body,service.catalog,{} if isinstance(body,dict) and body.get("source")=="loot" else service.market.houses())
                     job=service.jobs.add(owner,params)
                 self.send_json(202,service.jobs.get(job,owner))
                 return

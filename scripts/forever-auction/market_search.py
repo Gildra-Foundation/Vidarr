@@ -19,6 +19,7 @@ import time
 from auctions import Buyouts, COPPER_PER_GOLD
 from player_gear import EMPTY, PlayerGear, SLOTS, Worn
 from reference_calibrate import FIELDS, perturb
+from loot_sources import changes_for
 from inventory import WOWSIMS
 from variants import MarketCatalog
 
@@ -52,7 +53,7 @@ def permitted_market(faction, house_faction):
 def domains(player, book, slots, budget, allowed=None):
     result = {s:{player.original[s]} for s in slots}
     catalog = player.catalog
-    for v in book.by_item:
+    for v in dict.fromkeys((*book.by_item,*book.drops)):
         item = catalog.items[v.base]
         positions = [s for s in player.eligible_slots(item) if s in result and (allowed is None or v in allowed[s])]
         if positions and book.quote(v,1)[0]<=budget:
@@ -62,7 +63,7 @@ def domains(player, book, slots, budget, allowed=None):
         for slot in player.eligible_slots(catalog.items[own.base]):
             if slot in result and (allowed is None or own.variant in allowed[slot]):
                 result[slot].add(own)
-    if 14 in result and any(catalog.items.get(w.base,{}).get("handType")==4 for w in result[14]):
+    if 14 in result and 15 in result and any(catalog.items.get(w.base,{}).get("handType")==4 for w in result[14]):
         result.setdefault(15,{player.original[15]}).add(EMPTY)
     if hasattr(book,"improvements"):
         book.improvements.expand(player,result,budget)
@@ -392,8 +393,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             (-value,-dps,cost,g)<(-efficient["gainPerGold"],-efficient["dps"],efficient["copper"],restore(efficient)))
         if not wins and not saves:
             return
-        changes = [dict(slot=SLOTS[i],item=w.proto(),name=catalog.name(w.variant) if w.base else None)
-                   for i,w in enumerate(g) if w!=player.original[i]]
+        changes = changes_for(player,g,book)
         paired = [b-a for a,b in zip(baseline,samples,strict=True)]
         wanted = set(ids)
         purchased = [dict(id=lot.id,name=catalog.name(v),copper=lot.copper,quantity=lot.quantity)
