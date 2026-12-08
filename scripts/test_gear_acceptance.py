@@ -4,10 +4,30 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_controlled_npc_receipts_do_not_transfer(self):
+        def read(name):
+            return json.loads((Path(__file__).parent/"fixtures"/f"retail-{name}.json").read_bytes())
+        control=[read("npc-"+key) for key in ("quotes","live","ring","trinket")]+[read("inventory-ranks")]
+        self.assertTrue(npc_quotes(*control))
+        for path,value in [
+            ((0,"personalReceipt"),True),((0,"cases",1,"totals",1),20),((1,"build"),"other"),
+            ((1,"rows",0,"winner","cost"),10),((1,"rows",1,"targets",1,"upgrade","watermark"),321),
+            ((1,"rows",2,"targets",1,"deltaDps"),0),((1,"rows",4,"targets",1,"upgrade","npc"),True),
+            ((2,"rows",0,"targets",1,"slot"),"FINGER_1"),((2,"rows",0,"targets",1,"tank"),[]),
+            ((3,"rows",0,"targets",0,"slot"),"TRINKET_1"),((3,"rows",0,"targets",0,"deltaDps"),15),
+            ((3,"rows",0,"quote"),""),((3,"rows",0,"targets",1,"bonusIds"),[12854])]:
+            changed=deepcopy(control)
+            item=changed
+            for key in path[:-1]:
+                item=item[key]
+            item[path[-1]]=value
+            with self.subTest(path=path):
+                self.assertFalse(npc_quotes(*changed))
+
     def test_artwork_must_be_public_decoded_and_match_previous_bytes(self):
         path="/images/wow/forever/icons/123.webp"
         record=dict(width=56,height=56,status=200,sha256="2"*64,contentType="image/webp")

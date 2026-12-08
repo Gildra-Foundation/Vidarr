@@ -1,0 +1,131 @@
+{
+  "basis": "Controlled equipped item quotes on public EU profiles, real DEV variant resolution. Only explicit tank trials are simulations. No personal receipt.",
+  "week": {
+    "killed": [],
+    "startAt": 1796184000000,
+    "resetAt": "2026-12-09T04:00:00.000Z"
+  },
+  "rows": [
+    {
+      "engine": "SimulationCraft 1210-01 · 2353129",
+      "base": 318,
+      "slots": [
+        "FINGER_2",
+        "FINGER_1"
+      ],
+      "quote": "# upgrade_levels=2:3:c#3446#10#1:/3:6:c#3446#20#0:/4:10:c#3446#20#0:/5:13:c#3446#20#0:/6:16:c#3446#20#0:",
+      "targets": [
+        {
+          "itemId": 159459,
+          "slot": "FINGER_2",
+          "level": 321,
+          "bonusIds": [
+            12850,
+            6652,
+            13668
+          ],
+          "upgrade": {
+            "crest": "myth",
+            "cost": 10,
+            "npc": true,
+            "baseCost": 20,
+            "from": 318,
+            "rank": 2
+          },
+          "roleGain": {
+            "metric": "stamina",
+            "gain": 65,
+            "haste": 5,
+            "mastery": 0,
+            "versatility": 3,
+            "crit": 0,
+            "model": {
+              "before": 979244.0652362917,
+              "after": 981051.9642898467,
+              "percent": 0.18462190558374836
+            }
+          },
+          "verification": "variant_verified"
+        },
+        {
+          "itemId": 159459,
+          "slot": "FINGER_2",
+          "level": 324,
+          "bonusIds": [
+            12851,
+            6652,
+            13668
+          ],
+          "upgrade": {
+            "crest": "myth",
+            "cost": 30,
+            "npc": true,
+            "baseCost": 40,
+            "from": 318,
+            "rank": 3
+          },
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 0,
+                "profile": "melee",
+                "dtps": 0,
+                "healing": 9407.168948444129,
+                "absorption": 10275.258487538738,
+                "deaths": 0,
+                "samples": 99
+              },
+              "after": {
+                "dtpsStandardError": 0,
+                "profile": "melee",
+                "dtps": 0,
+                "healing": 9392.431968396819,
+                "absorption": 10469.395519614887,
+                "deaths": 0,
+                "samples": 99
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 84.85536833660207,
+                "profile": "magic",
+                "dtps": 776.383746993083,
+                "healing": 10073.062666620153,
+                "absorption": 26929.49905450098,
+                "deaths": 0,
+                "samples": 99
+              },
+              "after": {
+                "dtpsStandardError": 82.97785766181406,
+                "profile": "magic",
+                "dtps": 769.7942489649967,
+                "healing": 10116.760434863063,
+                "absorption": 26928.441351184636,
+                "deaths": 0,
+                "samples": 99
+              }
+            }
+          ],
+          "roleGain": {
+            "metric": "stamina",
+            "gain": 132,
+            "haste": 9,
+            "mastery": 0,
+            "versatility": 5,
+            "crit": 0,
+            "model": {
+              "before": 979244.0652362917,
+              "after": 982814.6467903428,
+              "percent": 0.3646263154211127
+            }
+          },
+          "verification": "variant_verified"
+        }
+      ]
+    }
+  ],
+  "build": "12.1.7.71319",
+  "hash": "95deb5af9a79cd96ee26665d2b81cc151d8ce1a5b54a67f525318c1ae6e38e61"
+}

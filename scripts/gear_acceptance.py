@@ -513,6 +513,65 @@ def healer_routes(models,proof):
     return rows==proof["rows"] and Counter(r["reason"] for r in rows)==Counter(expected)
 
 
+def npc_quotes(fmt, live, ring, trinket, baseline):
+    # These are proctored inputs. A successful replay cannot stand in for
+    # a receipt from an actual player interacting with a merchant.
+    if (fmt["personalReceipt"] is not False or fmt["controlledCosts"] is not True or
+        fmt["addonSHA256"]!="6d15ee0b2d4fe7ee1ade0e080d9612b284c89e269c1db08407c5e49d846709d7" or
+        fmt["uiSHA256"]!="386fb0e9dd8347ab6e5e414fd6a9ba029f19391618092a2e2df0abf728b0c337" or
+        fmt["cases"]!=[dict(comment=f"# upgrade_levels=5:3:c#3445#{n}#{int(n<20)}:/6:6:c#3445#20#0:",
+                            totals=[n,n+20]) for n in (0,10,20)]):
+        return False
+    if not inventory_rank_proof(baseline) or any(
+        (r["build"],r["hash"])!=(baseline["build"],baseline["hash"]) for r in (live,ring,trinket)):
+        return False
+    remaining={(1,30,0,"inventory"),(1,29,321,"inventory"),(0,0,0,"inventory"),
+               (2,19,321,"inventory"),(1,30,0,"personal-vault")}
+    for row in live["rows"]:
+        key=row["idx"],row["hero"],row["mark"],row["source"]
+        if key not in remaining or row["engine"]!="SimulationCraft 1210-01 · 18428cd" or row["account"]!=321:
+            return False
+        remaining.remove(key)
+        quoted=row["source"]=="inventory"
+        totals=fmt["cases"][row["idx"]]["totals"] if quoted else [20,40]
+        expected=[baseline["directImports"][0]]
+        for i,cost in enumerate(totals,1):
+            if cost<=row["hero"]:
+                upgrade={"from":315,"rank":4+i,"cost":cost,"crest":"hero"}
+                if quoted:
+                    upgrade.update(npc=True)
+                if cost<20*i:
+                    upgrade.update(baseCost=20*i)
+                expected.append(baseline["directImports"][i]|dict(upgrade=upgrade,cost=cost))
+        best=expected[-1]
+        if (row["targets"]!=expected or row["winner"]!=dict(route=[row["source"]],items=1,
+            level=best["level"],cost=best["cost"],deltaDps=best["deltaDps"],copper=0)):
+            return False
+    for report,slot,item,base,rank in [(ring,"FINGER",159459,318,1),(trinket,"TRINKET",270175,328,4)]:
+        if len(report["rows"])!=1:
+            return False
+        row=report["rows"][0]
+        if (row["slots"]!=[slot+"_2",slot+"_1"] or row["base"]!=base or len(row["targets"])!=2 or
+            row["quote"]!="# upgrade_levels="+"/".join(
+                f"{n}:{level-base}:c#3446#"+("10#1:" if n==rank+1 else "20#0:")
+                for n,level in enumerate([318,321,324,328,331,334],1) if n>rank)):
+            return False
+        for i,t in enumerate(row["targets"],1):
+            if (t["slot"]!=slot+"_2" or t["itemId"]!=item or t["level"]!=base+i*3 or
+                t["verification"]!="variant_verified" or "deltaDps" in t or
+                t["upgrade"]!={"from":base,"crest":"myth","cost":20*i-10,"npc":True,"rank":rank+i,"baseCost":20*i} or
+                t["bonusIds"]!=([12849+i,6652,13668] if slot=="FINGER" else [6652,13334,12852+i])):
+                return False
+            if slot=="TRINKET" and (t.get("tank") or t.get("roleGain")):
+                return False
+    trials=ring["rows"][0]["targets"][1]["tank"]
+    return (not remaining and len(trials)==2 and {t["before"]["profile"] for t in trials}=={"melee","magic"} and
+            all(t["engine"]=="SimulationCraft 1210-01 · 2353129" and
+                t["before"]["profile"]==t["after"]["profile"] and
+                all(t[k]["samples"]==99 and math.isfinite(t[k]["dtps"]) and t[k]["dtps"]>=0
+                    for k in ("before","after")) for t in trials))
+
+
 def inventory_rank_proof(report):
     if (report["build"]!="12.1.7.71319" or
         report["hash"]!="95deb5af9a79cd96ee26665d2b81cc151d8ce1a5b54a67f525318c1ae6e38e61"):
@@ -1226,6 +1285,8 @@ def evaluate(root):
             ("healerRoutes",lambda:healer_routes(read("healer-swaps"),read("healer-routes"))),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
             ("vaultExportWeek",lambda:vault_export_week(read("retail-vault-week"),read("retail-import-check"))),
+            ("retailNpc",lambda:npc_quotes(read("retail-npc-quotes"),read("retail-npc-live"),
+                read("retail-npc-ring"),read("retail-npc-trinket"),read("retail-inventory-ranks"))),
             ("inventoryRanks",lambda:inventory_rank_proof(read("retail-inventory-ranks"))),
             ("rankBoundaries",ranks),("importedControl",inventory)]:
         verify(name,fn)
