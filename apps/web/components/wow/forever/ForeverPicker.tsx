@@ -1,4 +1,5 @@
 "use client";
+import {foreverProgressId} from "@/lib/wow/gear/foreverProgress";
 import {farmTimes,frequency,type FrequencyBook} from "@/lib/wow/gear/dropFrequency";
 import {comparisonCopy} from "@/lib/wow/gear/comparisonCopy";
 import {RouteJournal} from "../shared/RouteJournal";
@@ -58,7 +59,7 @@ function statName(field:string,lang:Lang) {
 
 const slots: readonly string[] = foreverWireSlots;
 const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
-type Location = {id:string;name:string;kind:"dungeon"|"raid";count:number};
+type Location = {id:string;name:string;kind:"dungeon"|"raid";count:number;randomCount?:number};
 type Options = { saved?:Saved[];signedIn?:boolean;locations?:Location[]; houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
 const encounters = {
   "single-target": { en:"Single target", ru:"Одна цель", seconds:120, targets:1 },
@@ -105,7 +106,7 @@ function snapshot(job:Saved,ru:boolean):Snapshot|undefined {
   return {edition:"forever",engine:job.engineRevision,scenario:job.scenarioKey,profile:job.profileKey,
     baseline:job.baselineDps,dps:best.dps,cost:best.copper,asOf:job.marketUpdated??new Date(job.created*1000).toISOString(),
     changes:best.changes.map(c=>({name:[c.name,c.enchantName].filter(Boolean).join(" · ")||"—",slot:c.slot,
-      variant:JSON.stringify(c.item),source:c.sources?.map(r=>instanceName(r.zone,lang)+" · "+dropBossName(r,lang)).join(" / ")||
+      variant:JSON.stringify(c.item),source:c.sources?.map(r=>instanceName(r.zone,lang)+" · "+dropBossName(r,lang)+(c.item?.randomSuffix?" · "+foreverPickerCopy[lang].randomProperty:"")).join(" / ")||
         (c.acquisition==="owned"?comparisonCopy[lang].owned:c.acquisition==="market"?best.purchases.filter(p=>p.name===c.name).map(p=>"#"+p.id).join(", "):"—")}))};
 }
 
@@ -165,10 +166,15 @@ function Recommendation({ row, value, lang, finished, records,checks,native,obse
       copy.waiting}</p> : <>
       <strong>{value ? fmt(row.gainPerGold ?? 0,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
       <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
-      {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{slotLabel(c.slot)} · <span className={styles.swap}>
+      {row.changes.length ? <ul>{row.changes.map(c=>{
+        const progressId=foreverProgressId(c.item);
+        return <li key={c.slot}>{slotLabel(c.slot)} · <span className={styles.swap}>
           <SwapItem item={c.oldItem} name={c.oldName} record={c.oldItem?.id?records?.[c.oldItem.id]:null} lang={lang}/> →
           <SwapItem item={c.item} name={c.name} record={c.item?.id?records?.[c.item.id]:null} lang={lang}/>
         </span>{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}
+        {c.item?.randomSuffix&&c.acquisition==="loot"&&<div data-conditional-roll={c.item.randomSuffix}>
+          {copy.randomChance}
+        </div>}
         {c.sources?.map(route=>{
           const sample=frequency(observedRates,route,c.item);
           return <div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
@@ -178,11 +184,11 @@ function Recommendation({ row, value, lang, finished, records,checks,native,obse
               {fmt(sample.percent)}%</a></>}
           </div>;
         })}
-        {finished && checks && c.item?.id && c.acquisition!=="owned" && <AtlasCheckbox id={"fa-done-"+(value?"value":"dps")+c.slot}
-          label={comparisonCopy[ru?"ru":"en"].obtained} checked={checks.done.includes(c.item.id)}
-          onCheckedChange={()=>checks.toggle(c.item!.id!)}/>}
+        {finished && checks && progressId && c.acquisition!=="owned" && <AtlasCheckbox id={"fa-done-"+(value?"value":"dps")+c.slot}
+          label={comparisonCopy[ru?"ru":"en"].obtained} checked={checks.done.includes(progressId)}
+          onCheckedChange={()=>checks.toggle(progressId)}/>}
         {c.acquisition==="owned" && <small> · {comparisonCopy[ru?"ru":"en"].owned}</small>}
-      </li>)}</ul> :
+      </li>;})}</ul> :
         <p>{copy.equipped}</p>}
       {attempts.size>0&&<details data-drop-times className={styles.times}>
         <summary>{copy.farmTime}</summary>
@@ -232,8 +238,10 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState(0);
   const [source,setSource]=useState("market");
+  const [randomProperties,setRandomProperties]=useState(false);
   const [locations,setLocations]=useState<string[]>([]);
   const available=options?.locations?.filter(x=>x.count>0)??[];
+  const hasRolls=source!=="market"&&available.some(x=>locations.includes(x.id)&&x.randomCount);
   const faction=options?.profiles.find(x=>x.id===demo)?.faction;
   useEffect(()=>{
     let live=true;
@@ -274,7 +282,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       if(!demo && (!file||file.size>250*1024)) throw new Error(t("Select a WoWSims JSON up to 250 KiB.","Выберите JSON WoWSims до 250 КиБ."));
       const profile=demo?undefined:JSON.parse(await file!.text());
       const j=await api<Job>(endpoint,"POST",{source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
-        enhanced:mode==="enhanced",slots:selected,encounter:primary,compareScenarios:compare.filter(x=>!sameAsPrimary(x)).map(preset),
+        ...(hasRolls&&randomProperties?{randomProperties:true}:{}),enhanced:mode==="enhanced",slots:selected,encounter:primary,compareScenarios:compare.filter(x=>!sameAsPrimary(x)).map(preset),
         ...(demo?{demo}:{profile,inventory:inventory.trim()?parseSimcExport(inventory,"forever"):undefined})});
       setJob(j); setJobId(j.id);
     } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
@@ -330,7 +338,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const checks=useProgress("forever",options?.signedIn?job?.profileKey??"":"");
   const destinations=new Map<string,Destination>();
   if(job?.state==="done")for(const change of accepted(job.bestDps)?.changes??[]) {
-    const id=change.item?.id;
+    const id=foreverProgressId(change.item);
     if(!id||checks.done.includes(id))continue;
     for(const src of change.sources??[]) {
       const place=destinations.get(src.location)??{id:src.location,name:instanceName(src.zone,lang),items:[]};
@@ -387,6 +395,9 @@ export function ForeverPicker({lang}:{lang:Lang}) {
           <div>{available.map(x=><AtlasCheckbox key={x.id} id={"fa-location-"+x.id}
             label={instanceName(x.name,lang)+" · "+x.count} checked={locations.includes(x.id)}
             onCheckedChange={on=>setLocations(old=>on?[...old,x.id]:old.filter(id=>id!==x.id))}/>)}</div>
+          {hasRolls&&<AtlasCheckbox id="fa-random-properties" checked={randomProperties}
+            label={copy.randomOption}
+            onCheckedChange={setRandomProperties}/>}
           {options?.locations?.some(x=>!x.count) && <p className={styles.note}>
             {t("Awaiting verified drops","Ждём подтверждения добычи")} · {options.locations.filter(x=>!x.count).map(x=>instanceName(x.name,lang)).join(", ")}
           </p>}

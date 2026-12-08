@@ -1,5 +1,8 @@
 export const foreverPickerCopy = {
   en: {
+    randomOption: "Include drops with random properties",
+    randomProperty: "Random property",
+    randomChance: "Requires a specific random property. Chance unknown.",
     presetCheck:"ForeverSims preset check",
     presetUnavailable:"The second simulation is unavailable.",
     presetUnsupported:"This preset cannot reproduce the swap.",
@@ -36,6 +39,9 @@ export const foreverPickerCopy = {
     buyouts: "Buyout listings",
   },
   ru: {
+    randomOption: "Учитывать добычу со случайными свойствами",
+    randomProperty: "Случайное свойство",
+    randomChance: "Нужно конкретное случайное свойство. Шанс неизвестен.",
     presetCheck:"Проверка на примере ForeverSims",
     presetUnavailable:"Повторный расчёт недоступен.",
     presetUnsupported:"На этом примере замену воспроизвести нельзя.",
