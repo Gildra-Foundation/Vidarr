@@ -82,6 +82,30 @@ def audit(database):
                 report["excluded"].append(dict(slug=slug,row=index,id=row["id"],boss=row["boss"],reason=reason))
         report["locations"][slug] = dict(total=len(data["loot"]),counts=counts,source=data["source"])
         result["sources"][slug] = dict(zoneId=zone,name=zones[zone],kind="dungeon",source=data["source"],drops=drops)
+    raids = json.loads((HERE/"raid-evidence.json").read_bytes())
+    if set(raids)!={"barrow-deeps","hyjal-summit","onyxias-lair"}:
+        raise ValueError("Review changed raid list")
+    for slug,data in raids.items():
+        matches = [z for z,name in zones.items() if key(name)==key(data["name"])]
+        zone = matches[0] if len(matches)==1 else None
+        encounters = {key(name) for name in data["encounters"]}
+        npcs_in_zone = [npc for npc in npcs.values() if zone and npc.get("zoneId")==zone and key(npc["name"]) in encounters]
+        counts = Counter()
+        drops = []
+        if data["loot"] and not re.fullmatch(r"https://(?:azeroth\.wiki/forever/raids/|foreverdb\.net/)[^ ]+",data["source"] or ""):
+            raise ValueError("Raid evidence requires a Forever source")
+        for index,row in enumerate(data["loot"]):
+            match = reconcile(row,zone,catalog,npcs) if zone and key(row["boss"]) in encounters else "unknownEncounter"
+            if isinstance(match,dict) and match not in drops:
+                drops.append(match)
+                counts["verified"] += 1
+            else:
+                reason = "duplicate" if isinstance(match,dict) else match
+                counts[reason] += 1
+                report["excluded"].append(dict(slug=slug,row=index,id=row["id"],boss=row["boss"],reason=reason))
+        report["locations"][slug] = dict(total=len(data["loot"]),counts=counts,source=data["source"],
+            matchingNpcs=npcs_in_zone,encounters=data["encounters"],status="verifiedDrops" if drops else "awaitingEvidence")
+        result["sources"][slug] = dict(zoneId=zone,name=data["name"],kind="raid",source=data["source"],drops=drops)
     return result,report
 
 

@@ -4065,6 +4065,27 @@
           "boss": "Direhorn Matriarch"
         }
       ]
+    },
+    "barrow-deeps": {
+      "zoneId": null,
+      "name": "The Barrow Deeps",
+      "kind": "raid",
+      "source": null,
+      "drops": []
+    },
+    "hyjal-summit": {
+      "zoneId": null,
+      "name": "Hyjal Summit",
+      "kind": "raid",
+      "source": null,
+      "drops": []
+    },
+    "onyxias-lair": {
+      "zoneId": 2159,
+      "name": "Onyxia’s Lair",
+      "kind": "raid",
+      "source": null,
+      "drops": []
     }
   }
 }

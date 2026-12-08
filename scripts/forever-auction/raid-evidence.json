@@ -1,0 +1,45 @@
+{
+  "barrow-deeps": {
+    "name": "The Barrow Deeps",
+    "encounters": [
+      "Deepscar Matriarch",
+      "Elder Tangleclaw",
+      "Khalith the Dreadspinner",
+      "Well of Sorrow",
+      "Amethrax",
+      "Del’lynar Songwood",
+      "Ravus and Darlissa",
+      "Sonya Darkhallow"
+    ],
+    "loot": [],
+    "source": null
+  },
+  "hyjal-summit": {
+    "name": "Hyjal Summit",
+    "encounters": [
+      "Bandalar",
+      "Ancient of Decay",
+      "Time-Lost Battalion",
+      "Sylvestris Dusksong",
+      "Old Gloomlurker",
+      "Gharalis the Abyssal",
+      "Kathris the Haunted",
+      "Anara Chillwind",
+      "Elder Minderel",
+      "Tracker Stillwind",
+      "Council of Thorns",
+      "Nythus the Dreadmbound",
+      "The Wild King"
+    ],
+    "loot": [],
+    "source": null
+  },
+  "onyxias-lair": {
+    "name": "Onyxia’s Lair",
+    "encounters": [
+      "Onyxia"
+    ],
+    "loot": [],
+    "source": null
+  }
+}
