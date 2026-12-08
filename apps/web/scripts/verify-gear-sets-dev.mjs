@@ -9,9 +9,18 @@ const output=process.argv[2];
 const hunter=process.argv.includes("--hunter");
 const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
-assert([hunter,armor,changes].filter(Boolean).length<=1,"Select one control group");
-const prefix=changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const controls=changes
+const mobs=process.argv.includes("--creatures");
+assert([hunter,armor,changes,mobs].filter(Boolean).length<=1,"Select one control group");
+const prefix=mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const controls=mobs ? [
+  ["paladin-retribution",3,"Beast"],["paladin-retribution",3,"Dragonkin"],
+  ["hunter-marksmanship",6,"Beast"],["paladin-retribution",6,"Beast"],
+  ["rogue-combat",6,"Beast"],["rogue-combat",6,"Dragonkin"],
+].map(([spec,index,creature])=>({
+  spec,index,creature,location:index===3?"shadowfang-keep":"scarlet-monastery",
+  item:index===3?6314:7756,slot:index===3?"back":"hands",declined:spec==="hunter-marksmanship",
+  state:[spec,index,creature].join("-"),
+})) : changes
   ? ["dire-maul","stratholme"].map((location,i)=>({
       spec:"hunter-marksmanship",index:8,location,item:i?16678:18524,slot:"legs",companion:6473,
       declined:true,state:i?"exchange":"loss",
@@ -34,11 +43,12 @@ const file=new URL("../../../scripts/forever-auction/reference/controls.json.gz"
 const browser=await chromium.launch();
 const reports=[];
 try {
-  for(const {spec,index,location,item,slot,companion,declined,state} of controls){
+  for(const {spec,index,location,item,slot,companion,declined,state,creature} of controls){
     const context=await browser.newContext({reducedMotion:"reduce"}),api=context.request;
     const profile=JSON.parse(gunzipSync(readFileSync(file)))[spec];
     // Match market_jobs.demos including the profession required by Robe of the Archmage.
     if(spec==="mage-fire")Object.assign(profile.raid.parties[0].players[0],{profession1:"Engineering",profession2:"Tailoring"});
+    if(mobs)profile.encounter.targets[0].mobType="MobType"+creature;
     const gear=profile.raid.parties[0].players[0].equipment.items;
     gear[index]=changes?{id:10410}:{};
     if(state==="exchange"){
@@ -100,6 +110,20 @@ try {
         fmt(n.baseline)+" → "+fmt(n.dps)+" DPS · Δ "+fmt(n.gain)+" ± "+fmt(n.standardError);
       assert(content.includes(line));
       assert.equal(content.includes("DPS · Δ"),!declined);
+      let bonus;
+      if(mobs){
+        const label=view.locator("[data-creature-bonus]");
+        assert.equal(await label.count(),declined?0:1);
+        if(!declined){
+          const active=creature==="Beast";
+          assert.equal(n.targetType,active?1:3);
+          assert.equal(n.bonusActive,active);
+          bonus=await label.innerText();
+          assert.equal(bonus,lang==="ru"?
+            (active?"Зверь · Бонус предмета действует против этой цели":"Дракон · Бонус предмета не действует против этой цели"):
+            creature+" · Item bonus "+(active?"active":"inactive")+" against this target");
+        }
+      }
       const detail=result.locator('[data-set-effect="dps"]');
       const setLines=[];
       assert.equal(await detail.count(),effect?1:0);
@@ -124,7 +148,7 @@ try {
         setLines.push(await summary.innerText(),...lines);
       }
       await page.evaluate(()=>document.fonts.ready.then(()=>window.scrollTo({top:0,behavior:"instant"})));
-      const bosses=lang==="ru"?changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
+      const bosses=lang==="ru"?mobs?[item===6314?"Командир воргенов Нандос":"Псарь Локси"]:changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
         "Равениан","Сказитель Полкелт","Доктор Теолен Крастинов"]:job.bestDps.changes[0].sources.map(s=>s.boss);
       const text=await result.innerText();
       for(const name of bosses)assert(text.includes(name),name);
@@ -154,12 +178,12 @@ try {
       assert(box&&box.y>100);
       await page.screenshot({fullPage:true,clip:box,path:join(output,prefix+"-"+state+"-"+lang+"-"+width+".png")});
       assert.deepEqual(errors,[]);
-      rows.push({lang,width,overflow,errors,line,bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
+      rows.push({lang,width,overflow,errors,line,bonus,bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
       await page.close();
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
       "bestDps","native","scored","simulationFights","locations","domainExhausted"];
-    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(armor||changes?{spec}:hunter?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
+    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(mobs?{spec,creature}:armor||changes?{spec}:hunter?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
       ...Object.fromEntries(fields.map(k=>[k,job[k]]))});
     console.log("PASS",state,job.bestDps.gain,job.native.gain??"unsupported");
     await context.close();
