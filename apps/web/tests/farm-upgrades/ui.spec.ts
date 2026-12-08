@@ -630,8 +630,15 @@ test("healer routes omit weaker swaps and prefer the safe item in the same slot"
 
 import tankAlternatives from "./tank-alternatives.json";
 test("tank fallback keeps the accepted item in both the slot and dungeon priority",async({page},info)=>{
-  // Real DEV measurements. Supply neutral source labels in the isolated UI.
+  // The actual DEV measurements are safe to replay without the character.
+  // Optional images are the three public DEV icon responses saved by item ID.
+  const media=process.env.FARM_TANK_MEDIA;
+  if(media)for(const id of [244553,251153,159327]){
+    await page.route("**/api/wow/transmog/icon?item="+id,route=>
+      route.fulfill({path:media+"/"+id+".jpg",contentType:"image/jpeg"}));
+  }
   const [risk,safe]=tankAlternatives.map(t=>({...good,...t,entityId:String(t.itemId),name:"Control "+t.itemId,
+    currentItemId:244553,currentItemLevel:292,currentItem:{itemId:244553,name:"Control 244553",itemLevel:292,slotType:"FEET"},
     deltaDps:undefined,deltaPercent:undefined,marginPercent:undefined}));
   const ru=info.project.metadata.locale==="ru";
   const accepted=ru?"Берлога Налоракка":"Den of Nalorakk";
@@ -645,7 +652,15 @@ test("tank fallback keeps the accepted item in both the slot and dungeon priorit
   const priority=view.locator("[data-farm-priority]");
   await expect(priority).toContainText(accepted);
   await expect(priority).not.toContainText(rejected);
-  await expect(view.getByRole("button",{name:/^Control 251153,/})).toBeVisible();
+  const newItem=view.getByRole("button",{name:/^Control 251153,/});
+  const oldItem=view.getByRole("button",{name:/^Control 244553,/});
+  for(const item of [oldItem,newItem]){
+    await expect(item).toBeVisible();
+    if(media)await item.locator("img").evaluate(async img=>{
+      await img.decode();
+      if(img.naturalWidth!==56||img.naturalHeight!==56)throw Error("Wrong tank icon size");
+    });
+  }
   await expect(view.getByRole("button",{name:/^Control 159327,/})).toHaveCount(0);
   await expect(view).not.toContainText("DPS");
   await view.locator("summary").filter({hasText:"SimC"}).press("Enter");
