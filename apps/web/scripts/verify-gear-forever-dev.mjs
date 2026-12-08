@@ -48,14 +48,19 @@ async function verify(lang,width){
     assert.deepEqual(request.slots,[1]);
     assert.deepEqual(request.locations,[place]);
     const {id}=await res.json();
-    const end=Date.now()+320000;
-    let job;
+    // DEV runs a single combat worker. Bound the queue separately so a
+    // concurrent control cannot consume this search's simulation deadline.
+    const queuedUntil=Date.now()+600000;
+    let job,runningUntil;
     do{
       await page.waitForTimeout(1500);
       const response=await context.request.get(endpoint+"?id="+id);
       assert(response.ok());
       job=await response.json();
-    }while(["running","queued"].includes(job.state)&&Date.now()<end);
+      assert.equal(job.id,id);
+      if(job.state==="running")runningUntil??=Date.now()+320000;
+      if(job.state==="queued")assert.equal(runningUntil,undefined);
+    }while(["running","queued"].includes(job.state)&&Date.now()<(runningUntil??queuedUntil));
     assert.equal(job.state,"done");
     const winner=job.bestDps;
     assert(winner.gain>1.96*winner.gainStandardError);
