@@ -124,7 +124,7 @@ def evaluate(root):
                     and r["exhaustive"] and r["gain"]==0 and r["changes"]==0 for r in rows))
     def retail_ui():
         report=read("retail-browser")
-        for key,n in [("farm",16),("auction",10)]:
+        for key,n in [("farm",17),("auction",10)]:
             rows=report[key]
             if len(rows)!=4*n or not all(r["status"]=="passed" for r in rows):
                 return False

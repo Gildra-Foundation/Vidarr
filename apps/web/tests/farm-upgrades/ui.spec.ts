@@ -420,3 +420,34 @@ test("two browsers, conflict, logout and edition isolation",async({browser,baseU
     expect((await read(first,alice,{version:recorded.version,visit:"undo"})).visits).toEqual([]);
   } finally {await first.close();await second.close();}
 });
+
+test("saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",async({page},info)=>{
+  await mockFarm(page,result([good]));
+  const ru=info.project.metadata.locale==="ru";
+  const saved=["First","Second","Third"].map((label,i)=>({
+    id:"plan-"+i,label,jobId:"job-"+i,snapshot:{
+      edition:"retail",engine:"SimulationCraft synthetic-ui",profile:"synthetic",scenario:i===2?"aoe":"single-target",
+      baseline:10000,dps:11000+25*i,cost:i*30000,asOf:"2026-10-24T17:00:00Z",
+      changes:[{slot:"TRINKET_1",name:"Item "+i,variant:String(i),source:i?"#12345":"Synthetic dungeon",price:i*30000}]
+    }
+  }));
+  await page.route("**/api/wow/gear-farm-plans**",route=>new URL(route.request().url()).searchParams.has("library")
+    ?route.fulfill({json:{saved}}):route.fallback());
+  await page.goto("/?lang="+info.project.metadata.locale);
+  const library=page.locator("[data-farm-library]");
+  await library.locator("summary").click();
+  const pick=library.getByRole("checkbox");
+  await expect(pick).toHaveCount(3);
+  await pick.nth(0).check();
+  await pick.nth(1).check();
+  await expect(pick.nth(2)).toBeDisabled();
+  const comparison=library.locator("[data-gear-comparison]");
+  for(const label of [ru?"Аксессуар 1":"Trinket 1","Synthetic dungeon","#12345","DPS · Δ 25",ru?"Δ 3 зол.":"Δ 3 g"])
+    await expect(comparison).toContainText(label);
+  await pick.nth(1).uncheck();
+  await pick.nth(2).check();
+  await expect(comparison).not.toContainText("DPS · Δ");
+  await expect(comparison).toContainText(ru?"Сравнение DPS недоступно":"DPS cannot be compared");
+  await expect(comparison).toContainText("Item 2");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
+});
