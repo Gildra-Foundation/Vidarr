@@ -27,19 +27,25 @@ export function FarmOptions({settings, ru, change, invalid, setInvalid}: Control
   const paid = combined || enhanced;
   const toggle = (both: boolean, extras: boolean) => {
     if (!both && !extras) setInvalid(false);
-    change({ ...settings, sources: both ? "combined" : "loot", enhancementMode: extras ? "enhanced" : "equipment",
+    change({ ...settings, vault:undefined, sources: both ? "combined" : "loot", enhancementMode: extras ? "enhanced" : "equipment",
       budgetGold: both || extras ? settings.budgetGold ?? 10000 : undefined });
   };
   return <details className={styles.moreTargets} data-farm-options>
-    <summary>{[combined ? (ru ? "Добыча + рынок" : "Loot + market") : (ru ? "Только добыча" : "Loot only"),
+    <summary>{[settings.vault ? (ru?"Великое хранилище":"Great Vault") : combined ? (ru ? "Добыча + рынок" : "Loot + market") : (ru ? "Только добыча" : "Loot only"),
       settings.scenario === "aoe" ? "AoE" : settings.scenario === "execute" ? (ru ? "Добивание" : "Execute") : (ru ? "Одна цель" : "Single target"),
       settings.mode === "full" ? (ru ? "Полный подбор" : "Full search") : (ru ? "Быстрый подбор" : "Quick search"),
       enhanced ? (ru ? "Чары и камни" : "Enchants and gems") : "", paid ? formatGold(settings.budgetGold! * 10000, ru ? "ru" : "en") : ""].filter(Boolean).join(" · ")}</summary>
     <div className={tools.fields}>
       <div className={tools.field}><label htmlFor={id+"-sources"}>{ru ? "Источники" : "Sources"}</label>
-        <AtlasValyroSelect native id={id+"-sources"} value={settings.sources ?? "loot"} options={[
+        <AtlasValyroSelect native id={id+"-sources"} value={settings.vault ? "vault" : settings.sources ?? "loot"} options={[
           {value:"loot",label:ru ? "Только добыча" : "Loot only"}, {value:"combined",label:ru ? "Добыча + рынок" : "Loot + market"},
-        ]} onValueChange={value => toggle(value === "combined",enhanced)} /></div>
+          {value:"vault",label:ru?"Великое хранилище":"Great Vault"},
+        ]} onValueChange={value => {
+          if (value !== "vault") return toggle(value === "combined",enhanced);
+          setInvalid(false);
+          change({...settings,vault:true,sources:undefined,enhancementMode:undefined,budgetGold:undefined,thisWeek:undefined,
+            excludedSources:undefined,dungeonDifficulty:"mythic-plus",mythicKeyLevel:settings.mythicKeyLevel ?? 2});
+        }} /></div>
       <div className={tools.field}><label htmlFor={id+"-scenario"}>{ru ? "Бой" : "Encounter"}</label>
         <AtlasValyroSelect native id={id+"-scenario"} value={settings.scenario ?? "single-target"} options={[
           {value:"single-target",label:ru ? "Одна цель" : "Single target"}, {value:"aoe",label:ru ? "AoE · 5 целей" : "AoE · 5 targets"},
@@ -58,17 +64,43 @@ export function FarmOptions({settings, ru, change, invalid, setInvalid}: Control
           }} />
         {invalid && <span role="alert">{ru ? "От 1 до 10 000 000 золотых" : "Enter 1 to 10,000,000 gold"}</span>}</div>}
     </div>
-    <label className={styles.enhance}><input type="checkbox" checked={enhanced} onChange={event => toggle(combined,event.target.checked)} />
-      {ru ? "Подобрать чары и камни" : "Include enchants and gems"}</label>
+    {!settings.vault && <label className={styles.enhance}><input type="checkbox" checked={enhanced} onChange={event => toggle(combined,event.target.checked)} />
+      {ru ? "Подобрать чары и камни" : "Include enchants and gems"}</label>}
   </details>;
 }
 
-export function FarmRoute({result, ru}: {result: GearFarmResult; ru: boolean}) {
+export function FarmRoute({result, ru, exclude, choice}: {
+  result: GearFarmResult; ru: boolean; exclude?: (id:number)=>void; choice?: "cheap"|"fast"|"dps";
+}) {
   const {plan, market, enhancementStatus} = result;
   const lang = ru ? "ru" : "en";
   const places = new Map(result.activities.map(a => [a.id, a.name]));
+  const remove = (id:number, name:string) => exclude && <button className={tools.quiet} type="button" onClick={()=>exclude(id)}
+    aria-label={(ru?"Исключить и пересчитать ":"Exclude and recalculate ")+name}>{ru?"Исключить":"Exclude"}</button>;
+  if (result.role) {
+    const tank = result.role === "tank";
+    const metric = tank ? (ru?"Выносливость":"Stamina") : (ru?"Интеллект":"Intellect");
+    const rows = result.activities.flatMap(a=>a.targets.filter(t=>t.roleGain).map(t=>({a,t})))
+      .sort((x,y)=>y.t.roleGain!.gain-x.t.roleGain!.gain);
+    const top = rows.filter(({t},i)=>rows.findIndex(r=>r.t.slotType===t.slotType)===i);
+    const signed = auctionFormats[lang].signed;
+    return <section className={styles.route} data-farm-role={result.role}>
+      <h4>{metric} · {ru?"Сравнение характеристик":"Stat comparison"}</h4>
+      <small>{ru?"По доступной добыче. Эффекты, бонусы сета, лечение и снижение урона не оценивались.":"Verified loot stats only. Effects, set bonuses, healing and mitigation were not modeled."}</small>
+      {!top.length && <span>{ru?"Прироста по проверенным предметам нет":"No gain among verified items"}</span>}
+      <ol>{top.map(({t,a})=><li key={t.slotType}>
+        <span>{upgradeSlotName(t.slotType,ru)} · {a.name} · {t.encounterName}{t.tokenName && " · "+t.tokenName}</span>
+        <div className={styles.steps}><div className={styles.step}>
+          {t.currentItem && <><GearPlannerItem item={t.currentItem} locale={lang} compact/> → </>}
+          <GearPlannerItem item={t} locale={lang} compact/><strong>+{t.roleGain!.gain} · {metric}</strong>{remove(t.itemId,t.name)}
+        </div><small>{(ru?["Скорость","Искусность","Универсальность","Крит"]:["Haste","Mastery","Versatility","Crit"])
+          .map((label,i)=>label+" "+signed.format([t.roleGain!.haste,t.roleGain!.mastery,t.roleGain!.versatility,t.roleGain!.crit][i])).join(" · ")}</small></div>
+      </li>)}</ol>
+    </section>;
+  }
   const stops = [...(plan?.route ?? []), ...(plan?.costCopper ? ["auction"] : [])];
   return <>
+    {!!result.removedPlans && <span className={tools.status}>{ru?"Убраны комплекты с неподтверждённой ценой или наличием":"Removed sets with unavailable or unconfirmed prices"} · {result.removedPlans}</span>}
     {market && <span className={tools.status}>{market.status === "available"
       ? (ru ? `Рынок · проверено вариантов в бою ${market.measured} из ${market.variants}` : `Market · ${market.measured} of ${market.variants} variants simulated`)
       : (ru ? "Рынок недоступен. Проверили только добычу." : "Market unavailable. Only loot was checked.")}</span>}
@@ -77,18 +109,27 @@ export function FarmRoute({result, ru}: {result: GearFarmResult; ru: boolean}) {
       : (ru ? "В рамках бюджета улучшений от чар и камней не найдено." : "No better enchant or gem setup found within budget.")}</span>}
     {plan && <section className={styles.route} data-farm-plan>
       <div className={tools.head}>
-        <h4>{ru ? "Комплект" : "Loadout"} · <strong>{auctionFormats[lang].signed.format(plan.deltaDps)} DPS</strong></h4>
+        <h4>{result.settings?.vault ? (ru?"Возможная награда":"Potential reward") : (ru ? "Комплект" : "Loadout")} · <strong>{auctionFormats[lang].signed.format(plan.deltaDps)} DPS</strong></h4>
         <span>{plan.costCopper ? formatGold(plan.costCopper, lang) : (ru ? "Без покупок" : "No purchases")}</span>
       </div>
+      {plan.costCopper > 0 && <small>{ru?"Цены на момент расчёта. Перед покупкой обнови поиск.":"Prices at calculation time. Refresh before buying."}</small>}
       <ol>{stops.map(id => <li key={id}>
         <span>{id === "auction" ? (ru ? "Рынок" : "Market") : places.get(id)}</span>
-        <div className={tools.actions}>{plan.items.filter(item => item.activityId === id).map(({target, priceCopper}) =>
-          <GearPlannerItem key={target.slotType} item={{...target, source: priceCopper ? formatGold(priceCopper,lang) : target.source}} locale={lang} compact />)}
-          {id === "auction" && plan.consumables?.map(c => <span key={c.itemId}>{c.quantity} × {c.name ?? `#${c.itemId}`} · {formatGold(c.priceCopper,lang)}</span>)}
+        <div className={styles.steps}>{plan.items.filter(item => item.activityId === id)
+          .sort((a,b)=>a.target.encounterId-b.target.encounterId).map(({target,priceCopper}) =>
+          <div className={styles.step} key={target.slotType}>
+            <GearPlannerItem item={{...target, source: priceCopper ? formatGold(priceCopper,lang) : target.source}} locale={lang} compact />
+            <span>{[upgradeSlotName(target.slotType,ru),priceCopper ? formatGold(priceCopper,lang) : target.encounterName,
+              target.tokenName ? (ru?"Обменять ":"Exchange ")+target.tokenName : ""].filter(Boolean).join(" · ")}</span>
+            {remove(target.itemId,target.name)}
+          </div>)}
+          {id === "auction" && plan.consumables?.map(c => <div key={c.itemId}>{c.quantity} × {c.name ?? `#${c.itemId}`} · {formatGold(c.priceCopper,lang)}</div>)}
         </div>
       </li>)}</ol>
       {plan.enhancements?.map(e => <div key={e.slotType}>{[upgradeSlotName(e.slotType,ru),e.enchant,...e.gems].filter(Boolean).join(" · ")}</div>)}
-      <small>{result.settings?.objective === "dps" ? (ru ? "Лучший DPS среди проверенных комплектов" : "Highest DPS among tested sets")
+      <small>{choice === "cheap" ? (ru?"Минимальная цена среди проверенных улучшений":"Lowest cost among tested upgrades")
+        : choice === "fast" ? (ru?"Меньше локаций, рынок считается одной остановкой":"Fewest stops, market counts as one")
+        : choice === "dps" || result.settings?.objective === "dps" ? (ru ? "Лучший DPS среди проверенных комплектов" : "Highest DPS among tested sets")
         : (ru ? "Лучший прирост DPS на локацию среди проверенных комплектов" : "Best DPS gain per stop among tested sets")}</small>
     </section>}
   </>;

@@ -14,6 +14,8 @@ import { farmJobActive, farmScopeKey, parseFarmScope } from "@/lib/wow/gearFarm/
 import { farmCoverageMessage } from "@/lib/wow/gearFarm/coverage";
 import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { GearSourceRequest } from "./CharacterEquipment";
+import { requestedFarmRules } from "@/lib/wow/gearFarm/rules";
+import { FarmFilters } from "./FarmFilters";
 import { FarmObjective, FarmOptions, FarmRoute } from "./FarmPlan";
 import { UpgradeOverview } from "./UpgradeOverview";
 import { isConfirmedFarmUpgrade } from "@/lib/wow/gearFarm/recommendations";
@@ -149,7 +151,16 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const [invalidBudget, setInvalidBudget] = useState(false);
   const selected = settings.selectedSlots ?? [];
   const farmScope = useMemo(() => parseFarmScope({ characterSlug, profileKey: snapshotKey, locale: ru ? "ru" : "en", ...settings }), [characterSlug, snapshotKey, ru, settings]);
-  const changeSettings = (next: GearFarmSettings) => writeFarmPreferences(preferenceKey, next);
+  const intent = useRef("");
+  const changeSettings = (next: GearFarmSettings) => {
+    intent.current = "";
+    writeFarmPreferences(preferenceKey, {...next,depth:undefined});
+  };
+  const search = (next: GearFarmSettings) => {
+    const updated = parseFarmScope({...next,characterSlug,profileKey:snapshotKey,locale:ru?"ru":"en"});
+    intent.current = farmScopeKey(updated);
+    writeFarmPreferences(preferenceKey,next);
+  };
   const scope = selected.length ? farmScopeKey(farmScope) : "";
   const [state, setState] = useState<FarmClientState & { scope: string }>({ scope, initializing: true });
   const active = useRef<GearFarmClient | null>(null), current = scope && state.scope === scope ? state : undefined;
@@ -157,12 +168,22 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     if (!preferencesHydrated || !scope) return;
     const client = new GearFarmClient(farmScope, next => setState({ ...next, scope }));
     active.current = client;
-    void client.recover();
+    void client.recover().then(() => {
+      if (active.current === client && intent.current === scope) {
+        intent.current = "";
+        void client.start();
+      }
+    });
     return () => { client.detach(); if (active.current === client) active.current = null; };
   }, [farmScope, scope, preferencesHydrated]);
   const running = Boolean(scope) && Boolean(!current || current.initializing || current.starting || current.cancelling || farmJobActive(current.job) && !current.error);
   const canCancel = Boolean(current?.starting || current?.cancelling || current?.pendingRequest || farmJobActive(current?.job));
-  const completed = current?.job?.status === "completed" ? current.job.result : null;
+  const [picked, pick] = useState<{job:string; key:"cheap"|"fast"|"dps"}>();
+  const original = current?.job?.status === "completed" ? current.job.result : null;
+  const choice = picked?.job === current?.job?.id ? picked?.key : undefined;
+  const completed = original && original.alternatives && choice ? {...original,plan:original.alternatives[choice]} : original;
+  const noSources = !requestedFarmRules(settings).length && !settings.sources;
+  const exclude = (itemId:number) => search({...settings,excludedItems:[...(settings.excludedItems ?? []),itemId]});
   const failure = current?.error || (current?.job?.status === "failed" ? current.job.error : null);
   const messages: Record<string, string> = { session_expired: c.session, plan_already_running: c.running, plan_rate_limited: c.rateLimit,
     plan_not_found: c.expired, plan_request_expired: c.expired, plan_timed_out: c.expired,
@@ -175,7 +196,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   return <section className={`${tools.tool} ${styles.panel}`} aria-label={c.title} aria-busy={running} data-gear-farm>
     <div className={tools.fields}>
       <div className={tools.field}><label htmlFor={`${titleId}-dungeon`}>{c.dungeonDifficulty}</label><AtlasValyroSelect native id={`${titleId}-dungeon`} value={settings.dungeonDifficulty}
-        options={farmDungeonDifficulties.map(value => ({ value, label: difficultyLabel(value, c) }))}
+        options={farmDungeonDifficulties.filter(d=>!settings.vault || d==="mythic" || d==="mythic-plus").map(value => ({ value, label: difficultyLabel(value, c) }))}
         onValueChange={value => changeSettings({ ...settings, mythicKeyLevel: undefined, dungeonDifficulty: value as GearFarmSettings["dungeonDifficulty"], raidDifficulty: settings.raidDifficulty,
           ...(value === "mythic-plus" ? { mythicKeyLevel: farmMythicKeyBounds.min } : {}) })} /></div>
       <div className={tools.field}><label htmlFor={`${titleId}-raid`}>{c.raidDifficulty}</label><AtlasValyroSelect native id={`${titleId}-raid`} value={settings.raidDifficulty}
@@ -187,18 +208,38 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       <FarmObjective settings={settings} ru={ru} change={changeSettings} />
       <div className={tools.actions}>
         {canCancel ? <button type="button" className={tools.quiet} disabled={current?.cancelling} onClick={() => void active.current?.cancel()}>{current?.cancelling ? c.cancelling : c.cancel}</button> : null}
-        <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length || invalidBudget} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
+        <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length || invalidBudget || noSources} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
       </div>
     </div>
     <FarmOptions settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
+    <FarmFilters settings={settings} ru={ru} change={changeSettings} disabled={canCancel}/>
+    {noSources && <span className={tools.status}>{ru?"Выбери локацию":"Select a location"}</span>}
+    {settings.vault && <span className={tools.status}>{ru?"Один возможный предмет. Содержимое личного хранилища неизвестно.":"One possible reward. Your personal Vault contents are unknown."}</span>}
+    {completed?.week && <span className={tools.status}>{completed.week.resetAt
+      ? (ru?"Убито в рейде за неделю":"Raid kills this week")+" · "+completed.week.killed.length+" · "+(ru?"Сброс ":"Reset ")+new Date(completed.week.resetAt).toLocaleString(ru?"ru":"en")
+      : ru?"История убийств недоступна. Боссы не скрыты.":"Kill history unavailable. All selected bosses are included."}</span>}
     {running ? <div role="status" className={tools.status}>{current?.cancelling ? c.cancelling : current?.reconnecting ? c.reconnecting : current?.initializing ? c.recovering : progressLabel}{progress && phase !== "sources" && !current?.reconnecting && !current?.initializing ? ` ${progress.completed} / ${progress.total}` : ""}</div> : null}
     {running && progress?.total ? <div className={tools.progress} aria-hidden="true"><i style={{ transform: `scaleX(${Math.min(1, progress.completed / progress.total)})` }} /></div> : null}
     {failure ? <p role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages[failure] ?? (failure === "farm_plan_unavailable" ? c.genericError : c.unavailable)}</p> : null}
     {current?.job?.status === "cancelled" ? <p role="status" className={tools.status}>{c.cancelled}</p> : null}
     {running ? <ResultsSkeleton /> : null}
-    {completed && !invalidBudget ? <FarmRoute result={completed} ru={ru} /> : null}
+    {completed && !invalidBudget && <>
+      <div className={styles.step}>
+        <span className={tools.status}>{(ru?"Проверено ":"Checked ")+new Date(completed.checkedAt).toLocaleString(ru?"ru":"en",{dateStyle:"short",timeStyle:"short"})}
+          {completed.coverage.cacheHits ? (ru?" · Из сохранённых ":" · Reused ")+completed.coverage.cacheHits : ""}</span>
+        {!completed.role && completed.coverage.searchLimited && (settings.depth ?? 0)<4 && !!(completed.coverage.remaining || completed.coverage.sets || completed.coverage.enhancedSets) &&
+          <button type="button" className={styles.filter} data-farm-continue onClick={()=>search({...settings,depth:(settings.depth ?? 0)+1})}>
+            {ru?"Продолжить поиск":"Continue search"}{completed.coverage.remaining ? " · "+completed.coverage.remaining : ""}</button>}
+      </div>
+      {completed.alternatives && <div className={styles.filters} role="group" aria-label={ru?"Варианты комплекта":"Loadout options"}>
+        {(["cheap","fast","dps"] as const).map(key=><button type="button" className={styles.filter} key={key} data-farm-choice={key}
+          aria-pressed={choice ? choice===key : key==="dps" && settings.objective==="dps"}
+          onClick={()=>pick({key,job:current!.job!.id})}>{({cheap:ru?"Дешевле":"Cheapest",fast:ru?"Меньше локаций":"Fewest stops",dps:ru?"Макс. DPS":"Max DPS"})[key]}</button>)}
+      </div>}
+      <FarmRoute result={completed} ru={ru} exclude={(settings.excludedItems?.length ?? 0)<48 ? exclude : undefined} choice={choice}/>
+    </>}
     <UpgradeOverview request={request} snapshot={snapshot} selected={selected} disabled={canCancel} ru={ru} farm={invalidBudget ? null : completed}
       onChange={next => changeSettings({ ...settings, selectedSlots: next.length ? next : undefined })} />
-    {completed && !invalidBudget ? <Results result={completed} c={c} ru={ru} /> : null}
+    {completed && !completed.role && !invalidBudget ? <Results result={completed} c={c} ru={ru} /> : null}
   </section>;
 }

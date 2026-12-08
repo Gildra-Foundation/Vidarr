@@ -50,3 +50,10 @@
 .route li + li { border-top:1px solid var(--atlas-line-soft); }
 .route li > span { flex:1 1 180px; }
 .route small { color:var(--atlas-text-muted); font-size:var(--atlas-text-small); }
+.choices { display:grid; border:0; margin:0; padding:0; min-width:0; gap:var(--atlas-space-2); }
+.locations { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:0 var(--atlas-space-4); }
+.enhance input { flex-shrink:0; }
+.step { display:flex; flex-wrap:wrap; align-items:center; gap:var(--atlas-space-2); min-width:0; max-width:100%; }
+.step > span { flex:1 1 144px; }
+.step + .step { margin-block-start:var(--atlas-space-2); }
+.steps { flex:3 1 360px; min-width:0; }
