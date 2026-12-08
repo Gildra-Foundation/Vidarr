@@ -1,5 +1,11 @@
 export const foreverPickerCopy = {
   en: {
+    presetCheck:"ForeverSims preset check",
+    presetUnavailable:"The second simulation is unavailable.",
+    presetUnsupported:"This preset cannot reproduce the swap.",
+    secondsShort:"s",
+    presetFights:"fights",
+    presetCaveat:"This preset uses its own gear and rotation. Some effects may be missing.",
     observed:"Observed drop rate",kills:"boss kills",farmTime:"Time to a drop",min:"min",average:"about",
     rareKill:"Rare · per kill",rareMinutes:"average minutes per kill, including runs without a spawn",
     attemptMinutes:"minutes per attempt",
@@ -30,6 +36,12 @@ export const foreverPickerCopy = {
     buyouts: "Buyout listings",
   },
   ru: {
+    presetCheck:"Проверка на примере ForeverSims",
+    presetUnavailable:"Повторный расчёт недоступен.",
+    presetUnsupported:"На этом примере замену воспроизвести нельзя.",
+    secondsShort:"с",
+    presetFights:"боёв",
+    presetCaveat:"У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
     observed:"Частота выпадения",kills:"убийств босса",farmTime:"Время до выпадения",min:"мин",average:"в среднем",
     rareKill:"Редкий · за убийство",rareMinutes:"минут на убийство в среднем, включая заходы без босса",
     attemptMinutes:"минут на попытку",
