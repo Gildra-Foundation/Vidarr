@@ -1170,6 +1170,33 @@ def set_transitions(mage,hunter,before,changes,direct,pairs,engine,worker):
     return True
 
 
+def price_comparison(before,after):
+    # The same market snapshot and search must survive the UI change intact.
+    if ({k:v for k,v in before.items() if k!="rows"}!={k:v for k,v in after.items() if k!="rows"}
+            or any(len(r["rows"])!=4 or {(v["lang"],v["width"]) for v in r["rows"]}!=SCREENS
+                   for r in (before,after))):
+        return False
+    free,paid=after["bestDps"],after["bestValue"]
+    lead=free["dps"]-paid["dps"]
+    if not (free["copper"]==0 and free["purchases"]==[] and 0<paid["copper"]<=after["budgetCopper"]
+            and math.isfinite(lead) and lead>=0.005):
+        return False
+    for v in after["rows"]:
+        ru=v["lang"]=="ru"
+        def number(n,places):
+            text=(f"{n:.{places}f}").rstrip("0").rstrip(".")
+            return text.replace(".",",") if ru else text
+        price=number(paid["copper"]/10000,4)
+        delta=number(lead,2)
+        text=(f"{price} зол. · на {delta} DPS меньше, чем без покупки" if ru else
+              f"{price} gold · {delta} DPS below the no-purchase option")
+        old=v|{"views":{k:x for k,x in v["views"].items() if k!="comparison"}}
+        if (old not in before["rows"] or v["overflow"] or v["errors"]
+                or v["views"].get("comparison")!={"text":text,"collapsed":True,"reopened":True}):
+            return False
+    return True
+
+
 def market_set_results(run,proof,snapshot,worker,engine):
     if not (run["revision"]==proof["revision"]==worker and run["engineRevision"]==proof["engine"]==engine
             and run["marketUpdated"]==proof["marketUpdated"] and price_matches(run,snapshot)
@@ -1362,6 +1389,10 @@ def evaluate(root):
                 for run,r in zip(runs,before,strict=True)) and
                 check_sets(runs,read("forever-hunter-replay"),read("dev-smoke")["foreverWorker"],
                            read("replay-final/wowsims")["engine"],read("replay-final/foreversims")[0]["revision"],True))
+    def price_views():
+        return (price_comparison(read("forever-set-market-before-ui"),read("forever-set-market"))
+                and all((root/f"forever-set-{state}-{lang}-{width}.png").stat().st_size>10000
+                        for lang,width in SCREENS for state in ("collapsed","market-before","market")))
     def set_market():
         return market_set_results(read("forever-set-market"),read("forever-set-market-replay"),
             read("forever-set-buyouts"),read("dev-smoke")["foreverWorker"],read("replay-final/wowsims")["engine"])
@@ -1591,7 +1622,7 @@ def evaluate(root):
     for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("itemCountUI",counted),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("controlledBank",controlled_bank),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("armorControls",lambda:armor_controls(read("forever-armor-audit"),
                 read("replay-final/native-drops"),read("replay-final/wowsims")["engine"])),
-            ("setControls",set_controls),("hunterControls",hunter_controls),("armorSwaps",armor_dev),("armorViews",lambda:armor_views(read("forever-armor-dev"),read("forever-armor-ui-dev"))),("pairEffects",pair_controls),("setTransitions",transitions),("setMarket",set_market),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
+            ("setControls",set_controls),("hunterControls",hunter_controls),("armorSwaps",armor_dev),("armorViews",lambda:armor_views(read("forever-armor-dev"),read("forever-armor-ui-dev"))),("pairEffects",pair_controls),("setTransitions",transitions),("setMarket",set_market),("paidAlternative",price_views),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
             ("healerRoutes",lambda:healer_routes(read("healer-swaps"),read("healer-routes"))),
