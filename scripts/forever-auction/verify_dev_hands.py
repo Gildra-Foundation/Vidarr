@@ -23,6 +23,13 @@ CASES = json.loads(
 )
 
 
+def series(conditional):
+    if conditional:
+        path = Path(__file__).parents[1] / "fixtures/forever-creature-slots.json"
+        return "forever-creature-slots", json.loads(path.read_bytes())
+    return "forever-hands", CASES
+
+
 def request(case):
     profile = control(case["spec"], case["index"])
     slots = profile["raid"]["parties"][0]["players"][0]["equipment"]["items"]
@@ -30,12 +37,15 @@ def request(case):
         slots[case["index"]] = {"id": case["old"]}
     if case["other"]:
         slots[14] = {"id": case["other"]}
+    if "creature" in case:
+        profile["encounter"]["targets"][0]["mobType"] = "MobType" + case["creature"]
     return profile
 
 
-def capture(reports):
+def capture(reports, conditional=False):
+    prefix, cases = series(conditional)
     rows = []
-    for case in CASES:
+    for case in cases:
         job = run(
             {
                 "profile": request(case),
@@ -47,21 +57,23 @@ def capture(reports):
         )
         check(job["bestDps"], job)
         require(job["native"] == {"unsupported": True}, "Expected previous release")
-        rows.append(
-            dict(spec=case["spec"], foreignGuestHTTP=404, **{k: job[k] for k in FIELDS})
+        row = dict(
+            spec=case["spec"], foreignGuestHTTP=404, **{k: job[k] for k in FIELDS}
         )
-    (reports / "forever-hands-before.json").write_text(
-        json.dumps(rows, indent=2) + "\n"
-    )
+        if conditional:
+            row["creature"] = case["creature"]
+        rows.append(row)
+    (reports / f"{prefix}-before.json").write_text(json.dumps(rows, indent=2) + "\n")
 
 
-def replay(reports, reference, native, database, primary_only):
+def replay(reports, reference, native, database, primary_only, conditional=False):
+    prefix, cases = series(conditional)
     catalog = MarketCatalog.load(database)
-    before = json.loads((reports / "forever-hands-before.json").read_bytes())
+    before = json.loads((reports / f"{prefix}-before.json").read_bytes())
     after = (
         before
         if primary_only
-        else json.loads((reports / "forever-hands-dev.json").read_bytes())
+        else json.loads((reports / f"{prefix}-dev.json").read_bytes())
     )
     verified = []
 
@@ -69,7 +81,7 @@ def replay(reports, reference, native, database, primary_only):
         return {k: v for k, v in r.items() if k not in ("revision", "native", "rows")}
 
     with Reference(reference / "score") as engine:
-        for case, old, row in zip(CASES, before, after, strict=True):
+        for case, old, row in zip(cases, before, after, strict=True):
             spec, index, zone, ident = (
                 case["spec"],
                 case["index"],
@@ -143,6 +155,9 @@ def replay(reports, reference, native, database, primary_only):
                 "gain": values[2],
                 "standardError": values[3],
             }
+            if conditional:
+                require(row["creature"] == case["creature"], "Wrong creature")
+                record["creature"] = case["creature"]
             if not primary_only:
                 book = Buyouts([])
                 add_drops(book, [zone], player.faction)
@@ -164,11 +179,20 @@ def replay(reports, reference, native, database, primary_only):
                         if spec == "druid-balance"
                         else "Unverified empty native baseline"
                     )
+                    if conditional:
+                        expected = "Unverified creature placement"
                     if not case["declined"] or str(exc) != expected:
                         raise
                     result = {"unsupported": True}
                 else:
                     require(not case["declined"], "Unexpected secondary estimate")
+                    if conditional:
+                        active = case["creature"] == "Humanoid"
+                        require(
+                            result["targetType"] == (6 if active else 3)
+                            and result["bonusActive"] is active,
+                            "Wrong creature bonus",
+                        )
                     preset(row, spec, "bestDps", "native")
                 require(
                     json.loads(json.dumps(result)) == row["native"],
@@ -184,13 +208,14 @@ def replay(reports, reference, native, database, primary_only):
         "seed": 3241701,
         "rows": verified,
     }
-    name = "forever-hands-primary.json" if primary_only else "forever-hands-replay.json"
+    name = f"{prefix}-primary.json" if primary_only else f"{prefix}-replay.json"
     (reports / name).write_text(json.dumps(proof, indent=2) + "\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reports", type=Path, required=True)
+    parser.add_argument("--conditional", action="store_true")
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("before")
     cmd = sub.add_parser("replay")

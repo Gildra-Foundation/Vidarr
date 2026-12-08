@@ -9,16 +9,17 @@ const output=process.argv[2];
 const hunter=process.argv.includes("--hunter");
 const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
+const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
-const hands=process.argv.includes("--last-slots");
+const hands=conditional||process.argv.includes("--last-slots");
 const uldaman=process.argv.includes("--uldaman");
 assert([hunter,armor,changes,mobs,hands,uldaman].filter(Boolean).length<=1,"Select one control group");
-const prefix=uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const prefix=conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
 const controls=uldaman ? [15,16].flatMap(index=>["RaceOrc","RaceHuman"].map(race=>({
   spec:"warrior-fury",index,race,location:"uldaman",state:race+"-"+index,
   item:index===15?9401:9400,slot:index===15?"off_hand":"ranged",bossRu:"Бейлог",npc:6906,
   scored:race==="RaceOrc"?(index===15?4:3):(index===15?1:2),
-}))) : hands ? JSON.parse(readFileSync(new URL("../../../scripts/fixtures/forever-last-slots.json",import.meta.url))) : mobs ? [
+}))) : hands ? JSON.parse(readFileSync(new URL(conditional?"../../../scripts/fixtures/forever-creature-slots.json":"../../../scripts/fixtures/forever-last-slots.json",import.meta.url))) : mobs ? [
   ["paladin-retribution",3,"Beast"],["paladin-retribution",3,"Dragonkin"],
   ["hunter-marksmanship",6,"Beast"],["paladin-retribution",6,"Beast"],
   ["rogue-combat",6,"Beast"],["rogue-combat",6,"Dragonkin"],
@@ -54,7 +55,7 @@ try {
     const profile=JSON.parse(gunzipSync(readFileSync(file)))[spec];
     // Match market_jobs.demos including the profession required by Robe of the Archmage.
     if(spec==="mage-fire")Object.assign(profile.raid.parties[0].players[0],{profession1:"Engineering",profession2:"Tailoring"});
-    if(mobs)profile.encounter.targets[0].mobType="MobType"+creature;
+    if(mobs||conditional)profile.encounter.targets[0].mobType="MobType"+creature;
     if(uldaman)profile.raid.parties[0].players[0].race=race;
     const gear=profile.raid.parties[0].players[0].equipment.items;
     gear[index]=changes?{id:10410}:old?{id:old}:{};
@@ -161,16 +162,16 @@ try {
       }
       assert.equal(content.includes("DPS · Δ"),!declined);
       let bonus;
-      if(mobs){
+      if(mobs||conditional){
         const label=view.locator("[data-creature-bonus]");
         assert.equal(await label.count(),declined?0:1);
         if(!declined){
-          const active=creature==="Beast";
-          assert.equal(n.targetType,active?1:3);
+          const active=creature!=="Dragonkin";
+          assert.equal(n.targetType,active?(conditional?6:1):3);
           assert.equal(n.bonusActive,active);
           bonus=await label.innerText();
           assert.equal(bonus,lang==="ru"?
-            (active?"Зверь · Бонус предмета действует против этой цели":"Дракон · Бонус предмета не действует против этой цели"):
+            (active?(conditional?"Гуманоид":"Зверь")+" · Бонус предмета действует против этой цели":"Дракон · Бонус предмета не действует против этой цели"):
             creature+" · Item bonus "+(active?"active":"inactive")+" against this target");
         }
       }
@@ -233,7 +234,7 @@ try {
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
       "bestDps","native","scored","simulationFights","locations","domainExhausted"];
-    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(uldaman?{spec,race}:mobs?{spec,creature}:armor||changes||hands?{spec}:hunter?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
+    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(uldaman?{spec,race}:mobs||conditional?{spec,creature}:armor||changes||hands?{spec}:hunter?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
       ...Object.fromEntries(fields.map(k=>[k,job[k]]))});
     console.log("PASS",state,job.bestDps.gain,job.native?.gain??"unsupported");
     await context.close();
