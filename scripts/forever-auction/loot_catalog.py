@@ -9,7 +9,7 @@ import unicodedata
 from variants import CATALOG_SHA256, MarketCatalog
 
 HERE = Path(__file__).resolve().parent
-TABLE = HERE.parents[1]/"apps/web/components/wow/forever/instanceSupplement.json"
+TABLE = HERE.parent.parent/"apps/web/components/wow/forever/instanceSupplement.json"
 VERIFIED = HERE/"verified-loot.json"
 ZONES = {
     "ragefire-chasm":2437, "the-deadmines":1581, "wailing-caverns":718,
