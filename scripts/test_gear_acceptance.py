@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import confirmed, evaluate, verified_load
+from gear_acceptance import confirmed, evaluate, verified_load, raid_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -26,6 +26,23 @@ class Acceptance(unittest.TestCase):
         row["coverage"]["executions"]=0
         self.assertFalse(verified_load(report,2,True))
         self.assertTrue(verified_load(report,2,False))
+
+    def test_raid_requires_confirmed_swaps_and_matching_boss_loot_for_all_encounters(self):
+        url="https://example.invalid/fixture"
+        source=dict(zoneId=1,kind="raid",source=url,drops=[dict(id=12,npcId=8,boss="One")])
+        location=dict(encounters=["One"],status="verifiedDrops",source=url,counts=dict(verified=1),total=1,
+                      matchingNpcs=[dict(id=8,name="One",zoneId=1)])
+        link=dict(kind="raid",location="fixture",evidence=url,zoneId=1,npcId=8,boss="One")
+        change=dict(acquisition="loot",sources=[link],item=dict(id=12))
+        winner=dict(changes=[change],copper=0,lots=[],purchases=[],dps=105,gain=5,gainStandardError=1)
+        run=dict(source="loot",engine="WoWSims Forever",locations=["fixture"],baselineDps=100,
+                 bestDps=winner,domainExhausted=True)
+        self.assertTrue(raid_coverage(location,source,run))
+        self.assertFalse(raid_coverage(location|dict(encounters=["One","Two"]),source,run))
+        self.assertFalse(raid_coverage(location,source,run|dict(domainExhausted=False)))
+        self.assertFalse(raid_coverage(location,source,run|dict(locations=["elsewhere"])))
+        change["item"]["id"]=99
+        self.assertFalse(raid_coverage(location,source,run))
 
     def test_missing_and_corrupt_evidence_never_pass(self):
         with tempfile.TemporaryDirectory() as d:

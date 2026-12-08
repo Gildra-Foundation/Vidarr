@@ -30,6 +30,26 @@ def verified_load(data, count, live):
                              and sum(r["coverage"]["executions"] for r in rows)>0)))
 
 
+def raid_coverage(location, source, run):
+    # This gate measures encounter coverage, not just the presence of a raid in the database.
+    encounters=set(location["encounters"])
+    npcs={(n["id"],n["name"]) for n in location["matchingNpcs"] if n["zoneId"]==source["zoneId"]}
+    drops={(d["id"],d["npcId"],d["boss"]) for d in source["drops"]}
+    if not (encounters and location["status"]=="verifiedDrops" and source["kind"]=="raid"
+            and location["source"]==source["source"] and source["source"].startswith("https://")
+            and len(drops)==location["counts"]["verified"]==location["total"]
+            and {boss for _,_,boss in drops}==encounters and all((npc,boss) in npcs for _,npc,boss in drops)):
+        return False
+    winner=run["bestDps"]
+    return (run["source"]=="loot" and run["engine"]=="WoWSims Forever" and run["domainExhausted"]
+            and confirmed(winner,run["baselineDps"],0) and all(
+                change["acquisition"]=="loot" and change["sources"] and all(
+                    src["kind"]=="raid" and [src["location"]]==run["locations"]
+                    and src["evidence"]==source["source"] and src["zoneId"]==source["zoneId"]
+                    and (change["item"]["id"],src["npcId"],src["boss"]) in drops
+                    for src in change["sources"]) for change in winner["changes"]))
+
+
 def evaluate(root):
     checks={}
     inputs={}
@@ -50,9 +70,17 @@ def evaluate(root):
                 0<r["counts"].get("verified",0)<=r["total"]==sum(r["counts"].values()) for r in zones)
                 and len(audit["excluded"])==sum(r["total"]-r["counts"].get("verified",0) for r in audit["locations"].values()))
     def raids():
-        locations=read("replay-final/drops")["locations"]
-        return all(locations[k]["status"]=="verifiedDrops" and locations[k]["counts"]["verified"]>0
-                   and locations[k]["source"].startswith("https://") for k in RAIDS)
+        audit=read("replay-final/drops")
+        if any(audit["locations"][k]["status"]!="verifiedDrops" for k in RAIDS):
+            return False
+        table=read("verified-loot")
+        runs=read("forever-raids-dev")
+        smoke=read("dev-smoke")
+        engine=read("replay-final/wowsims")["engine"]
+        return (table["catalog"]==audit["catalog"] and set(runs)==RAIDS and all(
+            runs[k]["locations"]==[k] and runs[k]["revision"]==smoke["foreverWorker"]
+            and runs[k]["engineRevision"]==engine and
+            raid_coverage(audit["locations"][k],table["sources"][k],runs[k]) for k in RAIDS))
     def native():
         rows=read("replay-final/foreversims")
         return (len(rows)==18 and {(r["preset"].split("-")[0],r["neckRemovedForControl"]) for r in rows}==
