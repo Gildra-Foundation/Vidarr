@@ -20,6 +20,45 @@ def confirmed(winner,base,budget):
             winner["gain"]>1.96*winner["gainStandardError"]>=0 and bool(winner["changes"]))
 
 
+def price_matches(run, snapshot):
+    if (run["house"],run["region"],run["marketUpdated"])!=(snapshot["house"],snapshot["region"],snapshot["updated"]):
+        return False
+    lots={x["id"]:x for x in snapshot["auctions"]}
+    if not lots or len(lots)!=len(snapshot["auctions"]):
+        return False
+    for goal in ("bestDps","bestValue"):
+        winner=run[goal]
+        if not confirmed(winner,run["baselineDps"],run["budgetCopper"]):
+            return False
+        wanted=[c["item"] for c in winner["changes"] if c["acquisition"]=="market"]
+        for purchase in winner["purchases"]:
+            lot=lots.get(purchase["id"])
+            if not lot or lot["buyout"]!=purchase["copper"] or lot["quantity"]!=purchase["quantity"]:
+                return False
+            item=lot["item"]
+            variant={"id":item["id"]}
+            if item.get("bonus_lists"):
+                variant["randomSuffix"],=item["bonus_lists"]
+            if variant not in wanted:
+                return False
+            wanted.remove(variant)
+        if wanted or (winner["copper"] and not math.isclose(winner["gainPerGold"],
+                winner["gain"]*10000/winner["copper"],rel_tol=1e-10)):
+            return False
+    return True
+
+
+def matches_replay(run, goal, replay):
+    winner=run[goal]
+    index={"Neck":"1","Finger1":"10"}
+    swaps={index[c["slot"]]:c["item"] for c in winner["changes"]}
+    return (replay["spec"]==run.get("spec","mage-fire") and replay["goal"]==goal and
+            len(swaps)==len(winner["changes"]) and replay["changes"]==swaps and
+            all(math.isclose(x,y,abs_tol=1e-8,rel_tol=0) for x,y in (
+                (run["baselineDps"],replay["baseline"]),(winner["dps"],replay["dps"]),
+                (winner["gain"],replay["gain"]),(winner["gainStandardError"],replay["standardError"]))))
+
+
 def verified_load(data, count, live):
     rows=data["rows"]
     return (len(rows)==data["users"]==count and data["peak"]==2 and
@@ -129,10 +168,31 @@ def evaluate(root):
                             all(s["location"] in run["locations"] for s in c["sources"]) for c in w["changes"])):
                 return False
         return True
+    def direct():
+        doc=read("forever-winner-replay")
+        mixed=read("forever-mixed-dev")
+        runs=read("forever-nine-dev")
+        rows=doc["rows"]
+        revision=read("replay-final/foreversims")[0]["revision"]
+        if not (doc["revision"]==mixed["revision"] and doc["engine"]==mixed["engineRevision"] and doc["iterations"]==750 and
+                doc["seed"]==3241701 and len(rows)==11 and len(runs)==9 and
+                matches_replay(mixed,"bestDps",rows[0]) and matches_replay(mixed,"bestValue",rows[1])):
+            return False
+        for run,row in zip(runs,rows[2:],strict=True):
+            check=row["presetCheck"]
+            if not (matches_replay(run,"bestDps",row) and check["preset"]==run["spec"] and
+                    check["engine"]=="ForeverSims" and check["revision"]==revision
+                    and check["changes"]=={"neck":row["changes"]["1"]["id"]} and
+                    check["iterations"]==750 and check["seed"]==doc["seed"] and check["duration"]==120 and
+                    check["baseline"]>0 and check["dps"]>0 and check["standardError"]>=0 and
+                    math.isclose(check["dps"]-check["baseline"],check["gain"],abs_tol=1e-7)):
+                return False
+        return True
     def combined():
         run=read("forever-mixed-dev")
         w=run["bestValue"]
-        return (run["foreignGuestHTTP"]==404 and run["source"]=="combined" and
+        return (price_matches(run,read("forever-mixed-buyouts")) and
+                run["foreignGuestHTTP"]==404 and run["source"]=="combined" and
                 confirmed(w,run["baselineDps"],run["budgetCopper"]) and w["copper"]>0 and
                 run["slots"]==[1,10] and len(w["changes"])==2 and
                 {c["slot"] for c in w["changes"]}=={"Neck","Finger1"} and
@@ -253,7 +313,7 @@ def evaluate(root):
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
     for name,fn in [("dungeons",dungeons),("dropEquipment",equipment),("raidDrops",raids),("nativePresets",native),
-            ("nineClasses",nine),("mixedReceipt",combined),("publishedRates",rates),("devSmoke",smoke),("foreverPositiveUI",media),
+            ("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("publishedRates",rates),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
             ("rankBoundaries",ranks),("importedControl",inventory)]:

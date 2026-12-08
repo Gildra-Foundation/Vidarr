@@ -3,10 +3,34 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import confirmed, evaluate, verified_load, raid_coverage, route_coverage
+from gear_acceptance import confirmed, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_replay_requires_exact_modifiers_and_paired_error(self):
+        item=dict(id=4,randomSuffix=12)
+        winner=dict(changes=[dict(slot="Neck",item=item)],dps=105,gain=5,gainStandardError=.3)
+        run=dict(spec="mage-fire",baselineDps=100,bestDps=winner)
+        replay=dict(spec="mage-fire",goal="bestDps",changes={"1":item},baseline=100,dps=105,gain=5,standardError=.3)
+        self.assertTrue(matches_replay(run,"bestDps",replay))
+        for diff in (dict(changes={"1":{"id":4}}),dict(standardError=.31),dict(dps=105.0001),
+                     dict(baseline=90),dict(goal="bestValue"),dict(spec="rogue-combat")):
+            self.assertFalse(matches_replay(run,"bestDps",replay|diff))
+
+    def test_both_winners_match_the_exact_auction_and_price(self):
+        lot=dict(id=14,buyout=125,quantity=1,item=dict(id=77,bonus_lists=[12]))
+        snap=dict(house=111,region="eu",updated="stamp",auctions=[lot])
+        winner=dict(changes=[dict(acquisition="market",item=dict(id=77,randomSuffix=12))],
+                    lots=[14],purchases=[dict(id=14,copper=125,quantity=1)],copper=125,
+                    gain=5,dps=105,gainStandardError=.3,gainPerGold=400)
+        run=dict(house=111,region="eu",marketUpdated="stamp",bestDps=winner,bestValue=winner,
+                 baselineDps=100,budgetCopper=125)
+        self.assertTrue(price_matches(run,snap))
+        for diff in (dict(id=15),dict(buyout=130),dict(quantity=2),dict(item=dict(id=77))):
+            self.assertFalse(price_matches(run,snap|dict(auctions=[lot|diff])))
+        self.assertFalse(price_matches(run,snap|dict(updated="later")))
+        self.assertFalse(price_matches(run|dict(bestValue=winner|dict(gainPerGold=401)),snap))
+
     def test_receipt_rejects_mismatches_and_noise(self):
         row=dict(copper=3,lots=[1],purchases=[dict(id=1,copper=3)],dps=105,gain=5,
                  gainStandardError=1,changes=[dict(slot="Neck")])
