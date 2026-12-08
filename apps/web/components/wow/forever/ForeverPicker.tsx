@@ -1,4 +1,5 @@
 "use client";
+import {farmTimes,frequency,type FrequencyBook} from "@/lib/wow/gear/dropFrequency";
 import {comparisonCopy} from "@/lib/wow/gear/comparisonCopy";
 import {RouteJournal} from "../shared/RouteJournal";
 import type {Destination} from "@/lib/wow/gear/routes";
@@ -75,7 +76,7 @@ type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardEr
     item?:WornItem;oldItem?:WornItem;acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type NativeCheck = {unsupported:true}|{unsupported?:false;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = {inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = {observedRates?:FrequencyBook;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -149,29 +150,53 @@ function SwapItem({name,record,lang,item}:{item?:WornItem;name?:string|null;reco
   </AtlasTooltip>;
 }
 
-function Recommendation({ row, value, lang, finished, records,checks }: { checks?:ReturnType<typeof useProgress>;records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
+function Recommendation({ row, value, lang, finished, records,checks,observedRates={} }: { observedRates?:FrequencyBook;checks?:ReturnType<typeof useProgress>;records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
   const ru=lang==="ru";
   const copy=foreverPickerCopy[lang];
   const fmt=(n:number,d=2)=>n.toLocaleString(lang,{maximumFractionDigits:d});
   const gold=(n:number)=>fmt(n/10000,4)+copy.gold;
+  const [minutes,setMinutes]=useState<Record<string,string>>({});
+  const {attempts,estimates}=farmTimes(observedRates,finished&&row?row.changes:[],minutes,checks?.done??[]);
+  const slotLabel=(slot:string)=>ru?slotRu[slots.indexOf(slot)]??slot:slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2");
   return <article className={styles.result}>
     <h3>{value ? copy.bestValue : copy.bestDps}</h3>
     {!row ? <p>{finished ? copy.noGain :
       copy.waiting}</p> : <>
       <strong>{value ? fmt(row.gainPerGold ?? 0,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
       <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
-      {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{ru?slotRu[slots.indexOf(c.slot)]??c.slot:c.slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2")} · <span className={styles.swap}>
+      {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{slotLabel(c.slot)} · <span className={styles.swap}>
           <SwapItem item={c.oldItem} name={c.oldName} record={c.oldItem?.id?records?.[c.oldItem.id]:null} lang={lang}/> →
           <SwapItem item={c.item} name={c.name} record={c.item?.id?records?.[c.item.id]:null} lang={lang}/>
         </span>{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}
-        {c.sources?.map(route=><div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
-          {instanceName(route.zone,lang)} · {instanceName(route.boss,lang)}</a></div>)}
+        {c.sources?.map(route=>{
+          const sample=frequency(observedRates,route,c.item);
+          return <div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
+            {instanceName(route.zone,lang)} · {instanceName(route.boss,lang)}</a>
+            {sample&&<> · <a data-drop-rate href={sample.href} target="_blank" rel="noreferrer"
+              aria-label={copy.observed+" "+fmt(sample.percent)+"% · "+fmt(sample.kills)+" "+copy.kills}>
+              {fmt(sample.percent)}%</a></>}
+          </div>;
+        })}
         {finished && checks && c.item?.id && c.acquisition!=="owned" && <AtlasCheckbox id={"fa-done-"+(value?"value":"dps")+c.slot}
           label={comparisonCopy[ru?"ru":"en"].obtained} checked={checks.done.includes(c.item.id)}
           onCheckedChange={()=>checks.toggle(c.item!.id!)}/>}
         {c.acquisition==="owned" && <small> · {comparisonCopy[ru?"ru":"en"].owned}</small>}
       </li>)}</ul> :
         <p>{copy.equipped}</p>}
+      {attempts.size>0&&<details data-drop-times className={styles.times}>
+        <summary>{copy.farmTime}</summary>
+        <p>{copy.farmBasis}</p>
+        {[...attempts].map(([key,route])=><label key={key}>
+          <span>{instanceName(route.boss,lang)} · {copy.attemptMinutes}</span>
+          <AtlasInput type="number" min={1} max={1440} step={1} value={minutes[key]??""}
+            onChange={event=>{const value=event.target.value;setMinutes(prev=>({...prev,[key]:value}));}}/>
+        </label>)}
+        <ol aria-live="polite">{estimates.map(({key,source,slot,sample,mean})=>
+          <li key={key+"-"+slot}>{slotLabel(slot)} · {instanceName(source.boss,lang)}
+            {mean!==null&&<> · <b>{copy.average} {fmt(mean,1)} {copy.min}</b></>}
+            <div><a href={sample.href} target="_blank" rel="noreferrer">NeverFF · {fmt(sample.percent)}% · {fmt(sample.kills)} {copy.kills}</a></div>
+          </li>)}</ol>
+      </details>}
       {!!row.purchases.length && <details><summary>{copy.buyouts}</summary><ul>{row.purchases.map(p=>
         <li key={p.id}>{p.name} ×{p.quantity} · {gold(p.copper)}</li>)}</ul></details>}
     </>}
@@ -419,7 +444,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {job.scored!==undefined && <p>{t("Verified loadouts","Проверено сборок")} · {job.scored.toLocaleString(lang)}
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
-      {(pending||job.state==="done")&&<div className={styles.results}><Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestDps)} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation checks={options?.signedIn?checks:undefined} records={job.records} lang={lang} row={accepted(job.bestValue)} finished={job.state==="done"} value/>}</div>}
+      {(pending||job.state==="done")&&<div className={styles.results}><Recommendation key={job.id+"-dps"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} row={accepted(job.bestDps)} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation key={job.id+"-value"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} row={accepted(job.bestValue)} finished={job.state==="done"} value/>}</div>}
       <RouteJournal sync={options?.signedIn&&job.profileKey?checks:undefined} key={job.id} ru={ru} places={[...destinations.values()]}/>
       {checks.failed && <p role="status">{t("Review the latest checks and retry.","Проверьте отметки и повторите изменение.")}</p>}
       {job.native && accepted(job.bestDps) && <details className={styles.weights}>
