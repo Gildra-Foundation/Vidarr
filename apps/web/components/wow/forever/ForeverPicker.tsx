@@ -202,7 +202,10 @@ function Recommendation({ row, value, lang, finished, records,checks,native,obse
         <ol aria-live="polite">{estimates.map(({key,source,slot,sample,mean})=>
           <li key={key+"-"+slot}>{slotLabel(slot)} · {dropBossName(source,lang)}
             {mean!==null&&<> · <b>{copy.average} {fmt(mean,1)} {copy.min}</b></>}
-            <div><a href={sample.href} target="_blank" rel="noreferrer">NeverFF · {fmt(sample.percent)}% · {fmt(sample.kills)} {copy.kills}</a></div>
+            <div><a href={sample.href} target="_blank" rel="noreferrer">NeverFF · {fmt(sample.percent)}% · {"seen" in sample
+              ? <span data-drop-counts>{copy.drops} {fmt(sample.seen)} / {fmt(sample.kills)}</span>
+              : <>{fmt(sample.kills)} {copy.kills}</>}</a></div>
+            {"seen" in sample&&<div data-drop-interval>{copy.interval} · {fmt(sample.lower,3)}–{fmt(sample.upper,3)}%</div>}
           </li>)}</ol>
       </details>}
       {finished&&native&&<details data-native-check={value?"value":"dps"}>
