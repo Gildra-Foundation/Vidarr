@@ -1,4 +1,6 @@
 "use client";
+import {foreverWireSlots} from "@/lib/wow/gear/slots";
+import {checkForeverResult} from "@/lib/wow/gear/recommendation";
 import { useEffect, useState, type FormEvent } from "react";
 import { AtlasCheckbox, AtlasField, AtlasInput, AtlasSelect } from "@gildra/atlas-ui/AtlasField";
 import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
@@ -39,7 +41,7 @@ function statName(field:string,lang:Lang) {
   return lang==="ru" && rawStatRu[name] ? rawStatRu[name] : name.replace(/([a-z])([A-Z])/g,"$1 $2");
 }
 
-import {foreverWireSlots} from "@/lib/wow/gear/slots";
+
 const slots: readonly string[] = foreverWireSlots;
 const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
 type Options = { houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
@@ -57,7 +59,7 @@ type Comparison = Encounter & {baselineDps:number;bestDps:Damage;bestValue?:Dama
 type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardError:number; copper:number;
   purchases:{name:string;id:number;quantity:number;copper:number}[]; changes:{slot:string;name:string|null;enchantName?:string}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
-type Job = { id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = { slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -81,7 +83,7 @@ function Recommendation({ row, value, lang, finished }: { row?:Winner|null; valu
   const gold=(n:number)=>fmt(n/10000,4)+copy.gold;
   return <article className={styles.result}>
     <h3>{value ? copy.bestValue : copy.bestDps}</h3>
-    {!row ? <p>{finished && value ? copy.noGain :
+    {!row ? <p>{finished ? copy.noGain :
       copy.waiting}</p> : <>
       <strong>{value ? fmt(row.gainPerGold ?? 0,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
       <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
@@ -190,6 +192,12 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const quick=job?.state==="done" && job.domainExhausted ? job.quickComparison : undefined;
   const gap=quick && job?.bestDps ? job.bestDps.dps-quick.bestDps.dps : 0;
   const number=(n:number,digits=2)=>n.toLocaleString(lang,{maximumFractionDigits:digits});
+  function accepted(row?:Winner|null) {
+    if (!row?.changes.length) return row;
+    try {
+      return checkForeverResult(row,job?.slots??[],job?.budgetCopper??0) ? row : null;
+    } catch { return null; }
+  }
   const measured=[...(job?.weights??[]),...(job?.weaponWeights??[])];
   return <div className={styles.body}>
     <AtlasSection id="auction-search" title={t("Character and auction","Персонаж и аукцион")}>
@@ -274,7 +282,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {job.scored!==undefined && <p>{t("Verified loadouts","Проверено сборок")} · {job.scored.toLocaleString(lang)}
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
-      <div className={styles.results}><Recommendation lang={lang} row={job.bestDps} finished={!pending}/><Recommendation lang={lang} row={job.bestValue} finished={!pending} value/></div>
+      <div className={styles.results}><Recommendation lang={lang} row={accepted(job.bestDps)} finished={!pending}/><Recommendation lang={lang} row={accepted(job.bestValue)} finished={!pending} value/></div>
       {quick && job.bestDps && <div className={styles.weights}>
         <table><caption>{copy.compareTitle}</caption>
           <thead><tr><th>{copy.searchMode}</th><th>{copy.verified}</th>

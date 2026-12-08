@@ -1,3 +1,5 @@
+import {checkBudget,checkScope,confirmedGain} from "../gear/recommendation";
+import {retailSlots} from "../gear/slots";
 import {setScan} from "./setScan";
 import {resourceCost} from "./resources";
 import { auctionPlanCost, type GearPlanSimulation } from "../auctionGearPlanner";
@@ -17,17 +19,16 @@ export function farmSetCost(options: Option[], settings: GearFarmSettings) {
   const prices = options.flatMap(o => o.offer ? [o.offer] : []);
   if (prices.length && settings.sources !== "combined") throw new Error("market_disabled");
   const cost = auctionPlanCost(prices);
-  if (cost > (settings.budgetGold ?? 0) * 10000) throw new Error("over_budget");
+  checkBudget(cost,(settings.budgetGold ?? 0) * 10000);
   return cost;
 }
 
 export function prepareFarmSet(input: Pick<Run, "settings" | "loadout" | "equipment" | "specId">, options: Option[]) {
   const costCopper = farmSetCost(options, input.settings);
-  const slots = new Set<string>(input.settings.selectedSlots);
-  const inScope = (slot: string) => !slots.size || slots.has(slot);
-  if (options.some(o => !inScope(o.candidate.slotType))) throw new Error("slot_locked");
+  const slots = input.settings.selectedSlots ?? retailSlots;
+  checkScope("retail",slots,options.map(o=>o.candidate.slotType));
   const prepared = prepareGearLoadout({ ...input, selections: options });
-  if (prepared.removedSlots.some(slot => !inScope(slot))) throw new Error("slot_locked");
+  checkScope("retail",slots,prepared.removedSlots);
   return { prepared, costCopper };
 }
 
@@ -57,7 +58,7 @@ export function rankFarmSet(a: FarmLoadout, b: FarmLoadout, objective: GearFarmS
 export type FarmFinalist = { options: Option[]; plan: FarmLoadout; measurement: GearPlanSimulation };
 const stops = (row: FarmFinalist) => row.plan.route.length + Number(row.plan.costCopper > 0);
 export function selectFarmPlans(input: FarmFinalist[], settings: GearFarmSettings) {
-  const valid = input.filter(({plan}) => plan.deltaDps > 0 && plan.deltaPercent > plan.marginPercent);
+  const valid = input.filter(({plan}) => plan.deltaDps > 0 && confirmedGain(plan.deltaPercent,plan.marginPercent));
   const byDps = (a: FarmFinalist,b: FarmFinalist) => rankFarmSet(a.plan,b.plan,"dps");
   const winner = valid.sort((a,b) => rankFarmSet(a.plan,b.plan,settings.objective))[0];
   if (!winner) return {};

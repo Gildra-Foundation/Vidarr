@@ -13,3 +13,17 @@ for(const bad of ["17",17,-1,1.2,null,"RANGED"])assert.throws(()=>foreverSlot(ba
 for(const bad of [[],["HEAD","HEAD"],["RANGED"],["Head"]])assert.throws(()=>parseSlots("retail",bad));
 assert.deepEqual(parseSlots("forever",["RANGED","HEAD"]),["HEAD","RANGED"]);
 console.log("PASS retail and Forever slot identity and native ordering");
+import {checkBudget,checkScope,confirmedGain,checkForeverResult} from "../lib/wow/gear/recommendation.ts";
+for (const edition of ["retail","forever"]) {
+  checkScope(edition,["MAIN_HAND","FINGER_2"],["FINGER_2"]);
+  assert.throws(()=>checkScope(edition,["MAIN_HAND"],["OFF_HAND"]),/slot_locked/);
+  checkBudget(500,500);
+  for(const n of [501,Infinity,-1,NaN,0.2])assert.throws(()=>checkBudget(n,500));
+  for(const n of [1,0,-1,Infinity,NaN])assert.equal(confirmedGain(n,1),false);
+  assert.equal(confirmedGain(1.1,1),true);
+}
+const row={gain:2,gainStandardError:1,dps:1500,copper:100,purchases:[{id:1,copper:100}],changes:[{slot:"Ranged"}]};
+assert.ok(checkForeverResult(row,[16],100));
+assert.equal(checkForeverResult({...row,gain:1.9},[16],100),false);
+assert.throws(()=>checkForeverResult(row,[15],100));
+assert.throws(()=>checkForeverResult({...row,copper:0},[16],100));
