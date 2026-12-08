@@ -8,12 +8,15 @@ import time
 from urllib.error import HTTPError
 from urllib.request import build_opener, HTTPCookieProcessor, HTTPRedirectHandler, Request
 
+from inventory import FOREVERSIMS
 from market_jobs import demos
+from native_loot import NATIVE_SLOTS
+from player_gear import SLOTS
 
 ORIGIN = "https://dev.wowarcana.com"
 URL = ORIGIN + "/api/wow/forever/auction"
 FIELDS = ("source", "engine", "engineRevision", "revision", "mode", "slots", "budgetCopper",
-          "baselineDps", "bestDps", "scored", "simulationFights", "locations", "domainExhausted")
+          "baselineDps", "bestDps", "native", "scored", "simulationFights", "locations", "domainExhausted")
 
 
 class OnlyDev(HTTPRedirectHandler):
@@ -80,6 +83,16 @@ def check(winner, job):
                     "Wrong loot source")
 
 
+def preset(job, spec, goal, field):
+    result = job[field]
+    expected = {NATIVE_SLOTS[SLOTS.index(c["slot"])]: c["item"]["id"] for c in job[goal]["changes"]}
+    require(result["engine"] == "ForeverSims" and result["revision"] == FOREVERSIMS
+            and result["preset"] == spec and result["changes"] == expected
+            and result["iterations"] == 750 and result["seed"] == 3241701 and result["duration"] == 120
+            and abs(result["dps"] - result["baseline"] - result["gain"]) < 1e-8
+            and result["standardError"] >= 0, "Invalid preset check")
+
+
 def nine():
     rows = []
     for spec, profile in deepcopy(demos()).items():
@@ -89,6 +102,7 @@ def nine():
         job = run(dict(profile=profile, source="loot", mode="full", locations=[zone], slots=[1]))
         winner = job["bestDps"]
         check(winner, job)
+        preset(job, spec, "bestDps", "native")
         change, = winner["changes"]
         require(job["domainExhausted"] and winner["copper"] == 0 and not winner["lots"]
                 and change["slot"] == "Neck" and change["acquisition"] == "loot", "Invalid control")
@@ -110,7 +124,10 @@ def mixed():
             {i["slot"] for i in winner["changes"]} == {"Neck", "Finger1"} and
             {i["acquisition"] for i in winner["changes"]} == {"market", "loot"},
             "Current market did not yield a mixed receipt")
-    extra = ("bestValue", "house", "region", "marketUpdated", "expiresAt")
+    check(job["bestDps"], job)
+    preset(job, "mage-fire", "bestDps", "native")
+    preset(job, "mage-fire", "bestValue", "nativeValue")
+    extra = ("bestValue", "nativeValue", "house", "region", "marketUpdated", "expiresAt")
     return dict(control="mage-fire with Neck and Finger1 cleared", foreignGuestHTTP=404,
                 **{k: job[k] for k in FIELDS + extra})
 
