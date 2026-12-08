@@ -133,6 +133,28 @@ class StatCorners(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"inputs changed"):
                 self.search(mode="full",weight_cache=cache,resume=dict(checkpoint,cornerProfile="other"))
 
+    def test_free_swaps_do_not_evict_paid_efficiency_or_exhaust_the_beam(self):
+        items = [dict(id=i,name=str(i),type=11,unique=True,
+                      scalingOptions={"0":{"stats":{0:20-i}}}) for i in range(1,11)]
+        catalog = MarketCatalog(items,[])
+        player = PlayerGear(self.profile,catalog)
+        book = Buyouts([dict(id=i,item={"id":i},quantity=1,buyout=2 if i>=9 else 100)
+                        for i in range(7,11)],catalog.resolve)
+        for i in range(1,7):
+            book.drops[Worn(i).variant] = [dict(boss="fixture")]
+        # The last two rings have identical prices. The stronger one must
+        # survive both orders even when each slot has six stronger free drops.
+        for slots in ((10,11),(11,10)):
+            domain = {s:[Worn()]+[Worn(i) for i in catalog.items] for s in slots}
+            preview = quick_baskets(player,book,domain,{0:1},100,8)
+            self.assertLessEqual(len(preview),8)
+            self.assertIn({1,9},[{g[10].base,g[11].base} for g in preview])
+            self.assertIn({1,2},[{g[10].base,g[11].base} for g in preview])
+            self.assertTrue(all(player.valid(g) for g in preview))
+            free = quick_baskets(player,book,domain,{0:1},0,8)
+            self.assertTrue(all(player.receipt(g,book,0)==(0,()) for g in free))
+            self.assertIn({1,2},[{g[10].base,g[11].base} for g in free])
+
     def test_interaction_recovers_a_mix_before_the_slot_limit(self):
         # The linear top five are all pure strength. The mixed ring wins only
         # when we apply the joint estimate before reducing the slot list.

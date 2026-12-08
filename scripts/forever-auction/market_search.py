@@ -175,12 +175,15 @@ def shortlists(player,book,options,weights,budget,weapon_weights,correction=None
             value = score(slot,w)-score(slot,old)
             return value+correction(((slot,w),)) if correction else value
         ranked = sorted(items,key=lambda w:(-gain(w),price(w),w))
-        ranked_value = sorted(items,key=lambda w:(-gain(w)/max(price(w),1),price(w),w))
+        # No-buyout swaps compete for DPS, never for a paid efficiency slot.
+        free = [w for w in ranked if not price(w) and w!=old]
+        ranked_value = sorted((w for w in items if 0<price(w)<=budget and gain(w)>0),
+                              key=lambda w:(-gain(w)/price(w),-gain(w),price(w),w))
         special = sorted((w for w in items if effect(w)),key=lambda w:(
             -catalog.items[w.base]["scalingOptions"]["0"].get("ilvl",0),price(w),w))
         weapons = sorted((w for w in items if w.base and slot in (14,15,16)),
                          key=lambda w:(-weapon_dps(catalog.items[w.base]),price(w),w))
-        ranking[slot] = list(dict.fromkeys([old,*ranked[:5],*ranked_value[:4],*special[:2],*weapons[:3]]))
+        ranking[slot] = list(dict.fromkeys([old,*ranked[:5],*ranked_value[:4],*free[:4],*special[:2],*weapons[:3]]))
     return ranking,score
 
 
@@ -210,8 +213,12 @@ def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None,m
                 if gear==original and x!=original[slot]:
                     single.append(g)
         by_dps = sorted(expanded,key=lambda g:(-expanded[g][0],expanded[g][1],g))
-        by_value = sorted(expanded,key=lambda g:(-expanded[g][0]/max(expanded[g][1],1),expanded[g][1],g))
-        beam = list(dict.fromkeys(x for pair in zip(by_dps[:limit],by_value[:limit]) for x in pair))[:limit]
+        by_value = sorted((g for g,(gain,cost) in expanded.items() if cost and gain>0),
+                          key=lambda g:(-expanded[g][0]/expanded[g][1],-expanded[g][0],expanded[g][1],g))
+        # A free prefix can become the most efficient paid build in a later slot.
+        free = [g for g in by_dps if not expanded[g][1] and g!=original]
+        order = zip_longest(by_dps[:limit],by_value[:limit],free[:4])
+        beam = list(dict.fromkeys(x for group in order for x in group if x is not None))[:limit]
     # Spread the single swaps over slots before spending the rest on combinations.
     singles_by_slot = {}
     for g in single:
