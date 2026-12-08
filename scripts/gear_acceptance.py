@@ -14,6 +14,10 @@ ROLE_ENGINE="SimulationCraft 1210-01 · 2353129"
 ROLE_BUILD="12.1.7.71319"
 
 
+def native_refusal(value):
+    return isinstance(value,dict) and set(value)=={"unsupported"} and value["unsupported"] is True
+
+
 def role_parity(report):
     controls={"66":66,"73":73,"104":104,"250":250,"268":268,"581":581,
               "extended9":66,"extended10":104,"extended11":581,"extended13":268,"extended17":250}
@@ -475,7 +479,7 @@ def conditional_winner(run, control, views, table, smoke, domain):
             all(math.isclose(option[k],control[k],rel_tol=0,abs_tol=1e-8) for k in ("gain","error","dps")) and
             run["revision"]==smoke["foreverWorker"] and run["engineRevision"]==control["engine"]
             and run["source"]=="loot" and run["slots"]==[10] and run["locations"]==["uldaman"]
-            and run["randomProperties"] is True and run["observedRates"]=={} and run["native"]=={"unsupported":True}
+            and run["randomProperties"] is True and run["observedRates"]=={} and native_refusal(run["native"])
             and change["slot"]=="Finger1" and change["oldItem"]=={} and change["acquisition"]=="loot"
             and change["item"]==control["item"]==dict(id=11118,randomSuffix=suffix)
             and src["randomSuffix"]==suffix and src["location"]=="uldaman"
@@ -963,7 +967,7 @@ def check_sets(runs, replay, worker, engine, revision, hunter=False):
                     for r in screens)):
             return False
         if pair:
-            if run["native"]!=row["presetCheck"] or run["native"]!={"unsupported":True}:
+            if not (native_refusal(run["native"]) and native_refusal(row["presetCheck"])):
                 return False
         elif not native_match(run,row,"bestDps",revision):
             return False
@@ -1007,7 +1011,7 @@ def armor_swaps(before,after,proof,worker,engine,revision):
             if spec in ("druid-balance","shaman-elemental") else (3,"Back","scholomance",18689,10503))
         winner=run["bestDps"]
         if not (old["revision"]=="20c0290cc2768556d702a1880f6863f7f33bd10d" and
-                old["revision"]!=worker and old["native"]=={"unsupported":True}
+                old["revision"]!=worker and native_refusal(old["native"])
                 and run==old|{"native":run["native"],"revision":worker} and run["engineRevision"]==engine
                 and run["engine"]=="WoWSims Forever" and run["source"]=="loot" and run["mode"]=="full"
                 and run["locations"]==[location] and run["slots"]==[index] and run["foreignGuestHTTP"]==404
@@ -1023,7 +1027,7 @@ def armor_swaps(before,after,proof,worker,engine,revision):
                 and matches_replay(run,"bestDps",row)):
             return False
         if spec=="rogue-combat":
-            if run["native"]!=row["presetCheck"] or run["native"]!={"unsupported":True}:
+            if not (native_refusal(run["native"]) and native_refusal(row["presetCheck"])):
                 return False
         elif not native_match(run,row,"bestDps",revision):
             return False
@@ -1182,7 +1186,7 @@ def set_transitions(mage,hunter,before,changes,direct,pairs,engine,worker):
             if (previous["revision"]!="3878a44cec9eba64d8f1d85bfe4fa844ec987ef7" or worker==previous["revision"]
                     or previous|{"revision":worker}!={k:v for k,v in run.items() if k not in ("rows","setEffects")}
                     or run["spec"]!=spec or swap["slot"]!="Legs" or swap["item"]!={"id":item}
-                    or swap["oldItem"]!={"id":old} or swap["acquisition"]!="loot" or run["native"]!={"unsupported":True}
+                    or swap["oldItem"]!={"id":old} or swap["acquisition"]!="loot" or not native_refusal(run["native"])
                     or [(s["location"],s["npcId"]) for s in swap["sources"]]!=[(zone,11501 if i==2 else 10440)]):
                 return False
         effect=run["setEffects"]["bestDps"]
@@ -1257,7 +1261,7 @@ def mob_views(run):
     if not isinstance(n,dict):
         return False
     if "unsupported" in n:
-        if set(n)!={"unsupported"} or n["unsupported"] is not True:
+        if not native_refusal(n):
             return False
     elif any(
             type(n.get(k)) not in (int,float) or not math.isfinite(n[k])
@@ -1301,7 +1305,7 @@ def mob_searches(before,after,proof,worker,engine,native):
         ident,slot,location,npc=(6314,"Back","shadowfang-keep",3927) if index==3 else (7756,"Hands","scarlet-monastery",3974)
         w=run["bestDps"]
         if not (old["revision"]=="32602613f796c977b8c66d4c0bc8d01608b817c2" and worker!=old["revision"]
-                and old.get("native")==({"unsupported":True} if target=="Dragonkin" else None)
+                and (native_refusal(old.get("native")) if target=="Dragonkin" else old.get("native") is None)
                 and run["revision"]==worker and run["engineRevision"]==engine and primary(old)==primary(run)
                 and run["spec"]==spec and run["creature"]==row["creature"]==target and run["source"]=="loot"
                 and run["engine"]=="WoWSims Forever" and run["mode"]=="full" and run["domainExhausted"] is True
@@ -1317,7 +1321,7 @@ def mob_searches(before,after,proof,worker,engine,native):
                 and change["acquisition"]=="loot" and [(s["location"],s["npcId"]) for s in change["sources"]]==[(location,npc)]):
             return False
         if spec=="hunter-marksmanship":
-            if run["native"]!={"unsupported":True} or row["presetCheck"]!=run["native"]:
+            if not (native_refusal(run["native"]) and native_refusal(row["presetCheck"])):
                 return False
         elif not native_match(run,row,"bestDps",native):
             return False
@@ -1541,7 +1545,7 @@ def evaluate(root):
     def hunter_controls():
         runs=read("forever-hunter-dev")
         before=read("forever-hunter-before")
-        return (len(before)==2 and all(r["native"]=={"unsupported":True} and r["revision"]!=run["revision"] and
+        return (len(before)==2 and all(native_refusal(r["native"]) and r["revision"]!=run["revision"] and
                 {k:v for k,v in run.items() if k not in ("revision","native","rows","setEffects")}==
                 {k:v for k,v in r.items() if k not in ("revision","native")}
                 for run,r in zip(runs,before,strict=True)) and

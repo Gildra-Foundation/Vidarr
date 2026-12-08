@@ -72,6 +72,8 @@ def verify(d):
                 ("old worker", [1, 0, "revision"], "previous"),
                 ("wrong target", [1, 0, "native", "targetType"], 3),
                 ("inverted flag", [1, 1, "native", "bonusActive"], True),
+                ("numeric historical refusal", [0, 1, "native", "unsupported"], 1),
+                ("numeric replay refusal", [2, "rows", 2, "presetCheck", "unsupported"], 1),
                 ("false hunter support", [1, 2, "native", "unsupported"], False),
                 ("altered replay", [2, "rows", 3, "gain"], 1),
                 ("wrong label", [1, 1, "rows", 0, "bonus"], "active"),
