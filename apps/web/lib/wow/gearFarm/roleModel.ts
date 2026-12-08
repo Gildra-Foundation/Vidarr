@@ -1,11 +1,11 @@
-import {healingTrial} from "./healing";
+import {healingTrial,type HolyTalent} from "./healing";
 import type {BattleNetCharacter} from "../battleNetCharacters";
 
 type Rating={rating_normalized:number;value:number};
 type Stats={character:{id:number};health:number;stamina:{effective:number};spell_power:number;
   versatility:number;versatility_damage_taken_bonus:number;versatility_healing_done_bonus:number;
   spell_haste:Rating;spell_crit:Rating};
-export type RoleProfile={spec:number; stats:Stats};
+export type RoleProfile={spec:number; stats:Stats; holy?:readonly HolyTalent[]|null};
 export async function readRoleProfile(c:BattleNetCharacter,spec:number,token:string,signal:AbortSignal) {
   if(c.level!==90)return;
   try {
@@ -56,8 +56,8 @@ export function modelChange(profile:RoleProfile,role:string,delta:{gain:number;h
   };
   const before=evaluate(0), after=evaluate(1);
   if(!Number.isFinite(before+after) || !(before>0 && after>0))return;
-  const trials=role==="healer"?[false,true].flatMap(group=>{
-    const base=healingTrial(spec,factors[0],group),swap=healingTrial(spec,factors[1],group);
+  const trials=role==="healer"&&profile.holy!==null?[false,true].flatMap(group=>{
+    const base=healingTrial(spec,factors[0],group,profile.holy),swap=healingTrial(spec,factors[1],group,profile.holy);
     return base&&swap?[{base,swap}]:[];
   }):undefined;
   return {before,after,percent:100*(after/before-1),spell:spell?.[0],trials};

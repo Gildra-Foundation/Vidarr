@@ -1,7 +1,7 @@
 // PvE effects from SimC 1210-01 2353129 spell_query. Cooldowns in seconds,
 // costs in % base mana. Casting and effect IDs can differ.
 type Spell={id:number;effect?:number;cost:number;cast:number;direct:number;cd?:number;charges?:number;
-  periodic?:[number,number,number];group?:boolean;shield?:number;urgent?:boolean};
+  critBonus?:number;splashCoefficient?:number;periodic?:[number,number,number];group?:boolean;shield?:number;urgent?:boolean};
 export const healingBooks:Record<number,Spell[]>={
   1468:[{id:366155,cost:2.2,cast:0,direct:0,periodic:[.4275,2,12],cd:9,charges:2},
     {id:361469,effect:361509,cost:2.2,cast:2,direct:7.8}],
@@ -19,6 +19,25 @@ export const healingBooks:Record<number,Spell[]>={
   257:[{id:17,cost:3.1,cast:0,direct:0,shield:4.638,cd:7.5},
     {id:2061,cost:2.61,cast:1.5,direct:6.82,urgent:true},{id:2060,cost:2.28,cast:2.5,direct:9.72861}],
 };
+// Cast IDs and passive modifiers with independently reviewed PvE spell data.
+export const holySpellIds=[596,2050,393870,1246517,1247131,1247166,1250562,1250565] as const;
+export type HolyTalent=(typeof holySpellIds)[number];
+
+function holyBook(talents:readonly HolyTalent[]) {
+  const has=(id:HolyTalent)=>talents.includes(id);
+  const [shield,flash,heal]=healingBooks[257];
+  const book:Spell[]=[];
+  if(has(2050)){
+    const multiplier=has(1246517)?1.1:1;
+    book.push({id:2050,cast:0,cd:60,cost:2.375,direct:21.4493*multiplier,urgent:true,
+      critBonus:has(1250562) ? .1 : 0,splashCoefficient:has(1246517)?3.2174*multiplier:0});
+  }
+  book.push(shield);
+  if(has(596))book.push({id:596,cast:2.5,cost:4.347*(has(1247131) ? .85 : 1),direct:5.78742,group:true});
+  book.push({...flash,cost:flash.cost*(has(1247166) ? .85 : 1),direct:flash.direct*(has(393870)?1.15:1)},heal);
+  return book;
+}
+
 type Factors={power:number;haste:number;crit:number;vers:number};
 type Hot={perTick:number;interval:number;next:number;until:number};
 type Patient={debt:number;absorb:number;expires:number;hots:Map<number,Hot>};
@@ -33,8 +52,12 @@ const healthTolerance = 1e-7;
 // A repeatable stress test, not a reconstruction of a raid log. All inputs
 // except the caster stats are identical for the two loadouts. Deficits are
 // unbounded work queues, so a failed heal cannot reduce the incoming load.
-export function healingTrial(spec:number,stats:Factors,group:boolean) {
-  const book=healingBooks[spec];
+export function healingTrial(spec:number,stats:Factors,group:boolean,holy?:readonly HolyTalent[]) {
+  if(holy&&spec!==257)return;
+  const book=holy?holyBook(holy):healingBooks[spec];
+  const serenity=holy?book.findIndex(s=>s.id===2050):-1;
+  const criticalBonus=holy?.includes(1250565)?1.2:1;
+  let splash=0;
   if(!book||![stats.power,stats.haste,stats.crit,stats.vers].every(Number.isFinite)||
     stats.power<=0||stats.haste<.5||stats.haste>5||stats.crit<0||stats.crit>1||stats.vers<0)return;
   const seconds=group?180:30;
@@ -50,8 +73,20 @@ export function healingTrial(spec:number,stats:Factors,group:boolean) {
     p.debt-=actual;healed+=actual;overheal+=raw-actual;
     return actual;
   };
+  const critFactor=(s:Spell)=>1+Math.min(1,stats.crit+(s.critBonus??0))*criticalBonus;
   const apply=(s:Spell,p:Patient)=>{
-    for(const target of s.group?patients:[p])heal(target,s.direct*scale*(1+stats.crit));
+    const directCrit=critFactor(s);
+    for(const target of s.group?patients:[p])heal(target,s.direct*scale*directCrit);
+    // Ultimate Serenity's separate effect 1250581 hits up to four other
+    // injured allies. Only the group scenario has additional targets.
+    if(s.splashCoefficient)for(const other of patients){
+      if(other!==p&&other.debt>healthTolerance)splash+=heal(other,s.splashCoefficient*scale*directCrit);
+    }
+    // Reduce an active cooldown when the cast finishes, never when it starts.
+    if(serenity>=0&&(s.id===2061||(s.id===596&&holy?.includes(1246517)))){
+      const cooldown=recharge[serenity];
+      if(cooldown.length)cooldown[0]-=6;
+    }
     if(s.shield){p.absorb=s.shield*scale;p.expires=time+15;}
     if(s.periodic){
       const [coeff,period,duration]=s.periodic;
@@ -85,7 +120,12 @@ export function healingTrial(spec:number,stats:Factors,group:boolean) {
         const queue=recharge[index];
         while(queue.length&&queue[0]<=now)queue.shift();
         if(queue.length>=(s.charges??1)||s.cost>mana+resourceTolerance||s.group&&!group)continue;
-        const p=targets.find(t=>t.debt>healthTolerance&&(!s.urgent||t.debt>=30000-healthTolerance)&&
+        if(s.id===596&&targets[1].debt<=healthTolerance)continue;
+        // The same urgency threshold includes only the recoverable portion
+        // of splash healing on the four secondary targets.
+        const capacity=(s.splashCoefficient??0)*scale*critFactor(s);
+        const secondary=capacity?targets.slice(1).reduce((sum,t)=>sum+Math.min(t.debt,capacity),0):0;
+        const p=targets.find(t=>t.debt>healthTolerance&&(!s.urgent||t.debt+secondary>=30000-healthTolerance)&&
           (s.direct||!t.hots.has(s.id))&&(!s.shield||t.expires<=now||t.absorb<=healthTolerance));
         if(!p)continue;
         if(s.cd)queue.push((queue.at(-1)??time)+s.cd);
@@ -111,5 +151,5 @@ export function healingTrial(spec:number,stats:Factors,group:boolean) {
   }
   if(pending&&Math.abs(pending.at-seconds)<=clockTolerance)apply(pending.spell,pending.patient);
   const deficit=patients.reduce((sum,p)=>sum+p.debt,0);
-  return {seconds,targets:patients.length,casts,spent,mana,healed,overheal,absorbed,periodic,incoming,deficit,hps:(healed+absorbed)/seconds};
+  return {...(holy?{holyTalents:holy,splash}:{}),seconds,targets:patients.length,casts,spent,mana,healed,overheal,absorbed,periodic,incoming,deficit,hps:(healed+absorbed)/seconds};
 }

@@ -70,3 +70,35 @@ for(const [spec,haste,group,casts,hps] of schedules){
   assert(Math.abs(x.hps-hps)<1e-6);
 }
 console.log("PASS exact healing event order and endpoint casts for all seven specializations");
+
+import {holyTalents} from "../lib/wow/gearFarm/holyTalents.ts";
+import {modelChange} from "../lib/wow/gearFarm/roleModel.ts";
+import {holySpellIds} from "../lib/wow/gearFarm/healing.ts";
+assert.equal(holyTalents(""),null);
+assert.equal(holyTalents("bad-code"),null);
+assert.equal(healingTrial(256,stats,true,holySpellIds),undefined);
+const holyProfile=timingProfiles.find(p=>p.spec===257);
+const holyModel=holy=>modelChange({...holyProfile,holy},"healer",holyProfile.options[0].delta);
+assert.equal(holyModel(null).trials,undefined);
+const noTalents=healingTrial(257,stats,true,[]);
+assert.deepEqual(noTalents.casts,healingTrial(257,stats,true).casts);
+assert.equal(noTalents.splash,0);
+const allHoly=healingTrial(257,stats,true,holySpellIds);
+assert(allHoly.casts[596]>0&&allHoly.casts[2050]>3&&allHoly.splash>0);
+assert(!healingTrial(257,stats,false,holySpellIds).casts[596]);
+assert.equal(healingTrial(257,stats,false,holySpellIds).splash,0);
+assert.equal(healingTrial(257,stats,true,[2050]).splash,0);
+const lowPower={...stats,power:1000};
+assert.equal(healingTrial(257,lowPower,true,[596,2050]).casts[2050],3);
+assert.equal(healingTrial(257,lowPower,true,[596,2050,1246517]).casts[2050],5);
+assert.deepEqual(healingTrial(257,stats,true,holySpellIds),allHoly);
+const verifiedHoly=[2050,393870,1246517,1247166,1250562,1250565];
+const withTalents=holyModel(verifiedHoly);
+assert.equal(healingComparison(withTalents.trials),"single");
+for(const patch of [{holyTalents:[]},{holyTalents:undefined},{splash:NaN},{splash:-1},{splash:1e10},
+  {casts:{596:1}},{casts:{2050:-1}},{casts:{2061:1.5}},{casts:{123:2}},{holyTalents:[...verifiedHoly,2050]}]){
+  const trials=structuredClone(withTalents.trials);
+  Object.assign(trials[1].swap,patch);
+  assert.equal(healingComparison(trials),"unknown");
+}
+console.log("PASS Holy priest talent isolation, cooldown reductions, group targets and saved trial consistency");
