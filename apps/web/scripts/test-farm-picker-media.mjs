@@ -8,7 +8,7 @@ for(const id of ids){
   const r=await pickerRecord(id);
   assert.equal(r?.id,id);
   assert.equal(r.edition,"forever");
-  assert(r.name.en&&(r.localIcon||r.icon),String(id));
+  assert(r.name.en&&r.localIcon,String(id));
   if(r.localIcon){assert(existsSync("public"+r.localIcon));local++;}
 }
 assert.equal((await pickerRecord(18397)).localIcon,"/images/wow/forever/icons/133294.webp");
