@@ -30,7 +30,7 @@ def key(name):
     return re.sub("[^a-z0-9]", "", unicodedata.normalize("NFKD", (name or "").lower()))
 
 
-def reconcile(row, zone, catalog, npcs):
+def reconcile(row, zone, catalog, npcs, *, suffix=None):
     item = catalog.items.get(row["id"])
     if not item:
         return "outsideCatalog"
@@ -38,7 +38,10 @@ def reconcile(row, zone, catalog, npcs):
         return "missingBoss"
     if key(row["name"]["en"]) != key(item["name"]):
         return "itemName"
-    variant, reason = catalog.resolve({"id":row["id"]})
+    payload = {"id":row["id"]}
+    if suffix is not None:
+        payload["bonus_lists"] = [suffix]
+    variant, reason = catalog.resolve(payload)
     if not variant:
         return reason
     if item["type"] != TYPES.get(row["slot"]):
