@@ -4,10 +4,30 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_inventory_upgrades_require_direct_import_parity_and_affordable_winners(self):
+        report=json.loads((Path(__file__).parent/"fixtures/retail-inventory-ranks.json").read_bytes())
+        self.assertTrue(inventory_rank_proof(report))
+        for index,row in enumerate(report["rows"]):
+            self.assertFalse(inventory_rank_proof(report|dict(rows=report["rows"]+[row])))
+            for section,key,value in [("winner","items",2),("winner","cost",99),("winner","copper",1),
+                                      ("winner","route",[]),("winner","deltaDps",0)]:
+                changed=deepcopy(report)
+                changed["rows"][index][section][key]=value
+                self.assertFalse(inventory_rank_proof(changed))
+            for i,target in enumerate(row["targets"]):
+                for key,value in [("bonusIds",[]),("cost",-1),("modifiers",[]),("deltaDps",12),("verification","item_level")]:
+                    changed=deepcopy(report)
+                    changed["rows"][index]["targets"][i][key]=value
+                    self.assertFalse(inventory_rank_proof(changed))
+        self.assertFalse(inventory_rank_proof(report|dict(rows=report["rows"][1:])))
+        report["directImports"][-1]["deltaDps"]+=1
+        self.assertFalse(inventory_rank_proof(report))
+
+
     def test_role_coverage_needs_both_encounters_full_equipment_and_exact_worker_numbers(self):
         report=json.loads((Path(__file__).parent/"fixtures/retail-role-audit.json").read_bytes())
         self.assertTrue(role_parity(report))

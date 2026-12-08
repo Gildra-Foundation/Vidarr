@@ -260,6 +260,43 @@ def native_probe(r, expected, race, repeat):
             r["direct"]==r["probe"] and fullmatch("[a-f0-9]{64}",r["direct"]))
 
 
+def inventory_rank_proof(report):
+    if (report["build"]!="12.1.7.71319" or
+        report["hash"]!="95deb5af9a79cd96ee26665d2b81cc151d8ce1a5b54a67f525318c1ae6e38e61"):
+        return False
+    # Pinned results with each rank also imported directly, without upgrade credit.
+    dps=[4394.771305484959,4612.695401208242,4798.683472913137]
+    margins=[1.418374643893084,1.4196475122553427,1.4206581376155831]
+    budgets={(40,0):[0,20,40],(19,0):[0],(20,318):[0,0,20]}
+    direct=report["directImports"]
+    if len(direct)!=3:
+        return False
+    remaining={(s,h,m) for s in ("inventory","personal-vault") for h,m in budgets}
+    for r in report["rows"]:
+        key=r["source"],r["hero"],r["mark"]
+        if key not in remaining or r["account"]!=321 or r["engine"]!="SimulationCraft 1210-01 · 18428cd":
+            return False
+        remaining.remove(key)
+        costs=budgets[key[1:]]
+        if len(r["targets"])!=len(costs):
+            return False
+        for i,(t,cost) in enumerate(zip(r["targets"],costs)):
+            upgrade=dict(crest="hero",cost=cost,rank=4+i,**{"from":315}) if i else None
+            if i and cost<i*20:
+                upgrade.update(baseCost=i*20,watermark=318)
+            if direct[i]!={k:v for k,v in t.items() if k not in ("cost","upgrade")}|{"cost":0}:
+                return False
+            if (t["slot"]!="HANDS" or t["id"]!=159337 or t["level"]!=315+3*i or
+                t["bonusIds"]!=[12844+i] or t["modifiers"]!=[dict(type=9,value=90)] or
+                t["cost"]!=cost or t.get("upgrade")!=upgrade or t["verification"]!="simulated" or
+                t["deltaDps"]!=dps[i] or t["marginPercent"]!=margins[i]):
+                return False
+        last=len(costs)-1
+        if r["winner"]!=dict(route=[r["source"]],items=1,level=315+3*last,cost=costs[last],deltaDps=dps[last],copper=0):
+            return False
+    return not remaining
+
+
 def vault_export_week(report, control):
     from datetime import datetime
     week=report["week"]
@@ -741,6 +778,7 @@ def evaluate(root):
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
             ("vaultExportWeek",lambda:vault_export_week(read("retail-vault-week"),read("retail-import-check"))),
+            ("inventoryRanks",lambda:inventory_rank_proof(read("retail-inventory-ranks"))),
             ("rankBoundaries",ranks),("importedControl",inventory)]:
         verify(name,fn)
     return dict(checks=checks,sha256=inputs,scope="Numerical and browser evidence only. Manual criteria remain separate.")
