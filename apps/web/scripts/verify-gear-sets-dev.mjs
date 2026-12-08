@@ -68,6 +68,29 @@ try {
       assert(content.includes(line));
       assert.equal(content.includes("DPS · Δ"),!companion);
       await page.evaluate(()=>document.fonts.ready.then(()=>window.scrollTo({top:0,behavior:"instant"})));
+      const bosses=lang==="ru"?["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
+        "Равениан","Сказитель Полкелт","Доктор Теолен Крастинов"]:job.bestDps.changes[0].sources.map(s=>s.boss);
+      const text=await result.innerText();
+      for(const name of bosses)assert(text.includes(name),name);
+      const table=result.locator("table").filter({hasText:lang==="ru"?"Быстрый и полный подбор":"Quick vs. full search"});
+      const headings=await table.locator("thead th").allTextContents();
+      assert.deepEqual(headings,lang==="ru"?["Режим","Быстрый","Полный"]:["Search","Quick","Full"]);
+      const matrix=await table.locator("tbody tr").evaluateAll(rows=>rows.map(r=>Array.from(r.cells).slice(1).map(c=>c.textContent)));
+      const scores=[job.quickComparison,job];
+      assert.deepEqual(matrix,[scores.map(r=>fmt(r.scored)),scores.map(r=>fmt(r.bestDps.dps)),["0","0"],["—","—"]]);
+      const clipped=await table.evaluate(el=>{
+        const parent=el.parentElement;
+        if(parent.scrollWidth>parent.clientWidth)return true;
+        return Array.from(el.querySelectorAll("th, td")).some(cell=>{
+          const style=getComputedStyle(cell);
+          if(style.overflowWrap==="anywhere"||cell.scrollWidth>cell.clientWidth)return true;
+          if(cell.scope==="row")return false;
+          const range=document.createRange();
+          range.selectNodeContents(cell);
+          return range.getClientRects().length!==1;
+        });
+      });
+      assert.equal(clipped,false);
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
       assert.equal(overflow,0);
       assert.equal(await view.evaluate(el=>el.scrollWidth-el.clientWidth),0);
@@ -76,7 +99,7 @@ try {
       const state=companion?"pair":"single";
       await page.screenshot({fullPage:true,clip:box,path:join(output,"forever-set-"+state+"-"+lang+"-"+width+".png")});
       assert.deepEqual(errors,[]);
-      rows.push({lang,width,overflow,errors,line});
+      rows.push({lang,width,overflow,errors,line,bosses,headings,matrix,clipped});
       await page.close();
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
