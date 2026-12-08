@@ -66,6 +66,7 @@ async function mockFarm(page: Page, initial: unknown) {
 }
 test.beforeEach(async ({ page }) => {
   await page.route("**/api/**", route => route.abort());
+  await page.route("**/api/wow/gear-progress",route=>route.continue());
 });
 test("show only significant attainable upgrades", async ({ page }, info) => {
   const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
@@ -296,6 +297,10 @@ test("crests, Catalyst, both targets, copy, obtained and named restore",async({p
   await expect(page.locator("[data-farm-priority]")).toBeVisible();
   await page.locator("[data-copy-plan]").click();
   expect(await page.evaluate(()=>sessionStorage.getItem("copied"))).toContain("Original");
+  await page.route("**/api/wow/gear-progress",route=>route.abort(),{times:1});
+  await page.getByLabel(/Уже получил|Obtained/).click();
+  await expect(page.getByText(/Проверьте отметки|Review the latest checks/)).toBeVisible();
+  await expect(page.getByLabel(/Уже получил|Obtained/)).not.toBeChecked();
   await page.getByLabel(/Уже получил|Obtained/).check();
   await expect(page.locator("[data-copy-plan]")).toHaveCount(0);
   await page.locator("[data-farm-choice=fast]").click();
