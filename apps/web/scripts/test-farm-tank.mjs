@@ -61,3 +61,59 @@ for(const tank of [undefined,[],[trial("magic",0)],[trial("magic",0),trial("magi
   assert.equal(dungeonPriority([{group:"dungeon",access:"level_condition_met",targets:[safe,unsafe]}])[0].count,1);
 }
 console.log("PASS route excludes incomplete tank comparisons, deaths and adverse results in either encounter");
+
+import {measureTanks} from "../lib/wow/gearFarm/tank.ts";
+import {rankRoleTargets} from "../lib/wow/gearFarm/role.ts";
+for(const patch of [{engine:"unknown"},{before:{...row.tank,deaths:undefined}},
+  {before:{...row.tank,samples:99},after:{...row.tank,samples:99}}]){
+  assert(!routeTarget({...safe,tank:[{...trial("magic",0),...patch},trial("melee",0)]}));
+}
+function option(id,slotType,gain) {
+  return {variantKey:"base",target:{itemId:id,slotType,verification:"variant_verified",roleGain:{metric:"stamina",gain}},
+    candidate:{itemId:id,slotType,eligible:true,inventoryType:slotType==="FEET"?8:9,itemSubclassId:2,
+      constraints:{},compatibility:{specId:268},variants:[{key:"base",bonusIds:[12843],resolution:{engine:roleEngine}}]}};
+}
+async function alternatives(mode,full=true) {
+  const calls=[],progress=[],controller=new AbortController();
+  const options=[option(3,"FEET",30),option(2,"WRIST",20),option(1,"FEET",10),option(4,"FEET",5)];
+  options[3].target.tank=safe.tank;
+  globalThis.fetch=async(_,init)=>{
+    const req=JSON.parse(init.body),profile=init.headers["X-Gildra-Tank-Profile"];
+    const id=req.gearChanges?.[0].itemId??0;
+    calls.push([id,profile]);
+    const tank={...row.tank,profile,samples:full?749:99};
+    if(!id&&profile==="magic"&&mode==="baseFailed")return new Response(null,{status:503});
+    if(!id&&mode==="baseDeath")tank.deaths=1;
+    if(id===3&&profile==="magic"){
+      if(mode==="cancel")controller.abort(new Error("cancelled"));
+      if(mode==="missing")return new Response(null,{status:503});
+      if(mode==="death")tank.deaths=1;
+      if(mode==="worse"||mode==="allBad")tank.dtps+=400;
+    }
+    if(mode==="allBad"&&id&&id!==2)tank.dtps+=400;
+    return Response.json({...row,tank,iterations:full?750:100},{headers:{"X-Gildra-Engine":"simulationcraft",[roleBuildHeader]:roleBuild}});
+  };
+  try{
+    const n=await measureTanks(options,{activeSpecializationId:268,equipment:{equipped_items:[]}},[],"brewmaster-monk",
+      full,controller.signal,p=>progress.push(p));
+    assert.equal(n,calls.length);
+    assert.deepEqual(progress.at(-1),{phase:"simulating",completed:n,total:n});
+    assert(progress.every((p,i)=>p.completed===i&&p.total>=p.completed));
+    assert.deepEqual(calls.slice(0,2),[[0,"melee"],[0,"magic"]]);
+    return {options,calls,targets:options.map(o=>o.target).sort(rankRoleTargets)};
+  }finally{globalThis.fetch=original;}
+}
+for(const mode of ["missing","death","worse"]){
+  const {targets,calls}=await alternatives(mode,mode!=="missing");
+  assert.deepEqual(calls.map(([id])=>id),[0,0,3,3,2,2,1,1]);
+  assert.deepEqual(targets.filter(routeTarget).map(t=>t.itemId),[2,1]);
+  assert.equal(targets.find(t=>t.slotType==="FEET").itemId,1);
+  assert(!targets.find(t=>t.itemId===4).tank);
+}
+for(const mode of ["safe","baseDeath","baseFailed","allBad"]){
+  const {targets,calls}=await alternatives(mode);
+  assert.equal(calls.length,mode==="baseFailed"?4:mode==="allBad"?10:6);
+  assert.deepEqual(targets.filter(routeTarget).map(t=>t.itemId),mode==="safe"?[3,2]:mode==="allBad"?[2]:[]);
+}
+await assert.rejects(alternatives("cancel"),/cancelled/);
+console.log("PASS tank alternatives, two baselines, slot order, fallback, cancellation and no stale trials");

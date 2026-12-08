@@ -1,3 +1,4 @@
+import {roleEngine} from "./roleEngine";
 import type {TankTrial} from "./tank";
 
 // We only have marginal errors. The sum bounds the standard error of
@@ -16,7 +17,8 @@ export function compareTankDamage({before,after}:TankTrial) {
 // A positive EHP change alone is insufficient to suggest a dungeon.
 export function tankRouteEligible(trials?:TankTrial[]) {
   return trials?.length===2&&["melee","magic"].every(profile=>trials.some(t=>{
-    if(t.before.profile!==profile)return false;
+    if(t.engine!==roleEngine||t.before.profile!==profile||t.before.deaths!==0||t.after.deaths!==0||
+      t.before.samples!==trials[0].before.samples||![99,749].includes(t.before.samples))return false;
     const {kind}=compareTankDamage(t);
     return kind==="lower"||kind==="uncertain";
   }));

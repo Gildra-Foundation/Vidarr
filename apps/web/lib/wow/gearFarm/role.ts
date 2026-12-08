@@ -1,3 +1,4 @@
+import {tankRouteEligible} from "./tankComparison";
 import {healingComparison} from "./healingComparison";
 import {modelChange,type RoleProfile} from "./roleModel";
 import type { FarmTarget } from "./types";
@@ -27,8 +28,12 @@ export function supportsHealerRoute(t:FarmTarget) {
     Number.isFinite(model.percent)&&model.percent>0.001&&healingComparison(model.trials)==="gain";
 }
 
+export function supportsRoleRoute(t:FarmTarget) {
+  return t.roleGain?.metric==="stamina"?tankRouteEligible(t.tank):supportsHealerRoute(t);
+}
+
 export function rankRoleTargets(x:FarmTarget,y:FarmTarget) {
-  return Number(supportsHealerRoute(y))-Number(supportsHealerRoute(x)) ||
+  return Number(supportsRoleRoute(y))-Number(supportsRoleRoute(x)) ||
     (y.roleGain?.model?.percent??0)-(x.roleGain?.model?.percent??0) ||
     (y.roleGain?.gain??0)-(x.roleGain?.gain??0) || x.itemId-y.itemId;
 }

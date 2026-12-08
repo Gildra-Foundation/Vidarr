@@ -1,5 +1,5 @@
 import {roleBuild,roleBuildHeader,roleEngine} from "./roleEngine";
-import {rankRoleTargets} from "./role";
+import {rankRoleTargets,supportsRoleRoute} from "./role";
 import {prepareGearLoadout} from "../gearSimulation";
 import type {GearLoadoutItem} from "../gearCompatibility";
 import type {FarmSimulationOption} from "./confirmation";
@@ -21,15 +21,37 @@ export function tankReading(row:{engine:string;iterations:number;tank?:Reading;f
   return reading;
 }
 
-// Simulate only the visible, independent single-slot comparisons. Never infer
-// a combined survival score by summing changes, DTPS, absorption or healing.
+// Compare one replacement per slot in each round. Only the first eligible
+// option in the original EHP order can win, even if an earlier trial failed.
+async function compareTankOptions(options:FarmSimulationOption[],signal:AbortSignal,
+  measure:(option:FarmSimulationOption)=>Promise<TankTrial[]>,canQualify:boolean) {
+  const slots=new Map<string,FarmSimulationOption[]>();
+  for(const option of options){
+    const slot=option.target.slotType;
+    const queue=slots.get(slot)??[];
+    queue.push(option);
+    slots.set(slot,queue);
+  }
+  for(let round=0;slots.size;round++){
+    for(const [slot,queue] of slots){
+      signal.throwIfAborted();
+      const option=queue[round];
+      const trials=await measure(option);
+      signal.throwIfAborted();
+      if(trials.length)option.target.tank=trials;
+      if(!canQualify||round+1===queue.length||supportsRoleRoute(option.target))slots.delete(slot);
+    }
+  }
+}
+
 export async function measureTanks(options:FarmSimulationOption[],armory:BattleNetSimulationSnapshot,
   loadout:GearLoadoutItem[],spec:string,full:boolean,signal:AbortSignal,progress:(p:FarmProgress)=>void) {
-  const sorted=options.filter(o=>o.target.roleGain).sort((a,b)=>rankRoleTargets(a.target,b.target));
-  const top=sorted.filter((o,i)=>sorted.findIndex(x=>x.target.slotType===o.target.slotType)===i);
-  if(!top.length)return 0;
+  // Do not carry measurements across retries, characters or engine versions.
+  for(const {target} of options)delete target.tank;
+  const sorted=options.filter(o=>o.target.roleGain?.metric==="stamina").sort((a,b)=>rankRoleTargets(a.target,b.target));
+  if(!sorted.length)return 0;
   let executions=0,engine="";
-  const total=(top.length+1)*2;
+  const total=2*(sorted.length+1);
   const run=async(profile:Profile,option?:FarmSimulationOption)=>{
     signal.throwIfAborted();
     const prepared=prepareGearLoadout({selections:option?[option]:[],equipment:armory.equipment,loadout,specId:armory.activeSpecializationId});
@@ -51,16 +73,23 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
     engine=row.engine;
     return reading;
   };
+  const baselines:Reading[]=[];
   for(const profile of ["melee","magic"] as const) {
-    let before:Reading;
-    try{before=await run(profile);}catch{signal.throwIfAborted();continue;}
-    for(const option of top) {
-      try {
-        const after=await run(profile,option);
-        (option.target.tank??=[]).push({engine,before,after});
-      } catch {signal.throwIfAborted();}
-    }
+    try{baselines.push(await run(profile));}catch{signal.throwIfAborted();}
   }
+  // With an incomplete or fatal baseline no replacement can pass both
+  // encounters. Keep the leading comparisons for diagnosis in that case.
+  const canQualify=baselines.length===2&&baselines.every(r=>!r.deaths);
+  await compareTankOptions(sorted,signal,async option=>{
+    const trials:TankTrial[]=[];
+    for(const before of baselines){
+      try{
+        const after=await run(before.profile,option);
+        trials.push({engine,before,after});
+      }catch{signal.throwIfAborted();}
+    }
+    return trials;
+  },canQualify);
   progress({phase:"simulating",completed:executions,total:executions});
   return executions;
 }

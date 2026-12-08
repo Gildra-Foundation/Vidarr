@@ -1,13 +1,10 @@
-import {supportsHealerRoute} from "./role";
+import {supportsRoleRoute} from "./role";
 import {itineraryCopy} from "./itineraryCopy";
 import {isConfirmedFarmUpgrade} from "./recommendations";
 import type {FarmActivity,FarmTarget,GearFarmResult} from "./types";
 
-import {tankRouteEligible} from "./tankComparison";
-
 export function routeTarget(t:FarmTarget) {
-  if(t.roleGain?.metric==="stamina")return tankRouteEligible(t.tank);
-  return t.roleGain?supportsHealerRoute(t):isConfirmedFarmUpgrade(t);
+  return t.roleGain?supportsRoleRoute(t):isConfirmedFarmUpgrade(t);
 }
 
 export function dungeonPriority(activities:FarmActivity[],done:number[]=[]) {
