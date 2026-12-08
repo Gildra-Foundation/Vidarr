@@ -28,6 +28,15 @@ if [ "${3:-}" = --stat-control ]; then
   cp "$here/stat_control.go" "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/stats ./cmd/gildra-probe)
 fi
+# Build a separate one-shot comparator. Keep the primary scorer unchanged.
+rm -f "$scratch/cmd/gildra-probe/set_control.go"
+sed 's/^func main() {/func scoreStream() {/' "$here/score.go" > "$scratch/cmd/gildra-probe/main.go"
+cp "$here/set_delta.go" "$scratch/cmd/gildra-probe/"
+cat > "$scratch/sim/core/gear_control.go" <<'GO'
+package core
+func (e *Equipment) GearControlBonuses() SetBonusCollection { return e.getSetBonuses() }
+GO
+(cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/set-delta ./cmd/gildra-probe)
 cp "$scratch/LICENSE" "$scratch/bundle/LICENSE"
 printf '%s\n' "$revision" > "$scratch/bundle/WOWSIMS-REVISION"
 mv "$scratch/bundle" "$dest"
