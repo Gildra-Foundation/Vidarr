@@ -66,6 +66,11 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     e.presentation = equippedFarmItemPresentation(raw.find(item => item.item?.id === e.itemId && item.slot?.type === e.slotType), entity);
     return catalogLoadoutItem(entity, e.slotType);
   });
+  // Missing slots are search coordinates only. The baseline and compatibility
+  // checks above retain the actual equipped items, including an empty off hand.
+  for (const slotType of settings.selectedSlots ?? Object.keys(gearSlotCategoryPaths)) {
+    if (!equipment.some(e => e.slotType === slotType)) equipment.push({ slotType, itemId: 0, itemLevel: 0 });
+  }
   const activities: FarmActivity[] = [];
   const lootByActivity = new Map<string, FarmLoot[]>();
   let lootItemsChecked = 0;

@@ -100,3 +100,9 @@ assert.throws(()=>farmSetCost([{...right,offer:lot}],{...mix,budgetGold:1}),/ove
 assert.throws(()=>farmSetCost([{...right,offer:lot}],{}),/market_disabled/);
 assert.throws(()=>farmSetCost([{...right,offer:lot},{...right,offer:lot}],mix),/invalid_auction_selection/);
 console.log("PASS confirmed sets, route efficiency, locked slots, budget and duplicate lot rejection");
+const emptySlot = sourceTargets({loot:[{entity,encounterId:1,encounterName:source.name,difficultyMask:-1}],activity,
+  equipment:[{slotType:"TRINKET_2",itemId:0,itemLevel:0}],loadout:[],context,selectedSlots:["TRINKET_2"]});
+assert.equal(emptySlot.length,1);
+assert.equal(emptySlot[0].currentItem,undefined);
+assert.equal(emptySlot[0].currentItemId,0);
+console.log("PASS empty slot without a fabricated equipped item");

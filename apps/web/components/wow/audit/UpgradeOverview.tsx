@@ -91,10 +91,11 @@ export function UpgradeOverview({ request, snapshot, farm, auction, objective, s
         const checkbox = <input type="checkbox" name="selectedSlots" value={slot} checked={checked} disabled={disabled} aria-label={name}
           onChange={() => onChange(upgradeSlotOrder.filter(key => key === slot ? !checked : selected.includes(key)))} />;
         return <li key={slot} className={styles.row} data-upgrade-slot={slot} data-tone={tone} data-selected={checked} data-replacement={best ? true : undefined}>
-          {best && item ? <>
+          {best ? <>
             <label className={styles.slotLabel}>{checkbox}<span>{name}</span></label>
             <div className={styles.swap}>
-              <GearPlannerItem item={best.currentItem ?? equippedItem(item, index)} locale={locale} compact />
+              {item || best.currentItem ? <GearPlannerItem item={best.currentItem ?? equippedItem(item!, index)} locale={locale} compact />
+                : <PackageOpen aria-label={ru ? "Пусто" : "Empty"} />}
               <ArrowRight aria-hidden="true" />
               <GearPlannerItem item={{ ...best.item, source: best.priceCopper !== undefined ? formatGold(best.priceCopper, locale)
                 : [best.place, best.encounter].filter(Boolean).join(" · ") }} locale={locale} compact />

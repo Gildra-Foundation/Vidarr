@@ -51,7 +51,7 @@ export function sourceTargets(input: {
   const targets: FarmTarget[] = [];
   const selected = input.selectedSlots && new Set(input.selectedSlots);
   const equipment = input.equipment.filter(item => !selected || selected.has(item.slotType));
-  const offHandLocked = selected && !selected.has("OFF_HAND") && input.equipment.some(item => item.slotType === "OFF_HAND");
+  const offHandLocked = selected && !selected.has("OFF_HAND") && input.equipment.some(item => item.itemId > 0 && item.slotType === "OFF_HAND");
   for (const loot of input.loot) for (const equipped of equipment) {
     const candidate = farmCandidate(loot.entity, {
       ...input.context,
