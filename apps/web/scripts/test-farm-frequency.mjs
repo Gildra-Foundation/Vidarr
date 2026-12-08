@@ -17,6 +17,7 @@ for(const [location,zone] of Object.entries(book)){
     count++;
   }
 }
+assert.deepEqual(book["alcaz-prison"].samples["257016/276740"],[32.6,3248,4]);
 const a={slot:"Neck",item:{id:18397},sources:[{location:"dire-maul",npcId:11487}]};
 const b={slot:"Finger1",item:{id:18314},sources:[{location:"dire-maul",npcId:11492}]};
 assert.deepEqual(selectedRates(book,[a,a]),{"dire-maul":{source:"dire-maul",samples:{"11487/18397":[19.9,836,8]}}});
