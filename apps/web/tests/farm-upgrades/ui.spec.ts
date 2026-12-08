@@ -657,6 +657,7 @@ test("tank fallback keeps the accepted item in both the slot and dungeon priorit
   for(const item of [oldItem,newItem]){
     await expect(item).toBeVisible();
     if(media)await item.locator("img").evaluate(async img=>{
+      if(!(img instanceof HTMLImageElement))throw Error("Expected an item image");
       await img.decode();
       if(img.naturalWidth!==56||img.naturalHeight!==56)throw Error("Wrong tank icon size");
     });
