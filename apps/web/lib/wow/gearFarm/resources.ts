@@ -22,10 +22,20 @@ const redundancy:Record<string,number>={HEAD:0,NECK:1,SHOULDER:2,CHEST:3,WAIST:4
   FINGER_1:9,FINGER_2:9,TRINKET_1:10,TRINKET_2:10,BACK:11};
 type Marks=import("../gear/simcImport").InventoryExport["marks"];
 export function highWatermark(marks:Marks|undefined,slot:string,inventoryType:number) {
-  // Do not assume partial two-hand or account-wide discounts.
-  const key=redundancy[slot]??({17:12,21:13,14:16,23:16} as Record<number,number>)[inventoryType];
-  const mark=marks?.[key]?.character;
-  return mark&&Number.isInteger(mark)&&mark>0?mark:0;
+  const level=(key:number)=>{
+    const value=marks?.[key]?.character;
+    return value&&Number.isSafeInteger(value)&&value>0&&value<=1000?value:0;
+  };
+  if(Object.hasOwn(redundancy,slot))return level(redundancy[slot]);
+  if(slot!=="MAIN_HAND"&&slot!=="OFF_HAND")return 0;
+  // Blizzard_ItemUpgradeUI/Mainline/Blizzard_ItemUpgradeUI.lua, WeaponSetHighWatermarkSlots.
+  // A pair proves only its lower rank. Never turn partial two-hand or account discounts into free ranks.
+  if(inventoryType===17||inventoryType===15)return slot==="MAIN_HAND"?level(12):0;
+  if(inventoryType===21&&slot!=="MAIN_HAND")return 0;
+  if([14,22,23].includes(inventoryType)&&slot!=="OFF_HAND")return 0;
+  // RangedRight (26) covers both wands and two-handed ranged weapons.
+  if(![13,14,21,22,23].includes(inventoryType))return 0;
+  return Math.max(level(12),Math.min(level(14),level(15)),Math.min(level(13),level(16)));
 }
 export function upgradeSteps(data:FarmSeason,bonusId:number,settings:Resources,watermark=0) {
   const origin=data.bonuses[bonusId]?.upgrade;

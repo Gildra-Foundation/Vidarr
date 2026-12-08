@@ -64,3 +64,23 @@ for (const slot of ["TRINKET_1","TRINKET_2"])
 assert.deepEqual(upgradeSteps(data,1,{},highWatermark(marks,"HEAD",1)),[]);
 assert.equal(highWatermark(marks,"MAIN_HAND",13),0);
 console.log("PASS exported paired thresholds, paid ranks above threshold and no account discount inference");
+
+// Character-only complete weapon sets. A single high hand must never waive both costs.
+const handMarks=(levels)=>Object.fromEntries(Object.entries(levels).map(([id,character])=>[id,{character,account:360}]));
+const weaponCases=[
+  [{13:303},"MAIN_HAND",21,0], [{16:303},"OFF_HAND",23,0], [{14:303},"MAIN_HAND",13,0],
+  [{14:303,15:302},"OFF_HAND",13,302], [{13:302,16:303},"MAIN_HAND",21,302],
+  [{13:303,16:302},"OFF_HAND",14,302], [{12:302,14:303,15:303},"MAIN_HAND",17,302],
+  [{13:303,16:303},"MAIN_HAND",17,0], [{12:303},"OFF_HAND",23,303],
+  [{12:303},"MAIN_HAND",15,303], [{12:303},"MAIN_HAND",26,0],
+  [{12:303},"OFF_HAND",17,0], [{12:303},"MAIN_HAND",14,0], [{12:303},"OFF_HAND",21,0],
+  [{12:0,14:301,15:303,13:302,16:303},"OFF_HAND",22,302],
+  [{12:303.5,13:3000,16:302},"MAIN_HAND",13,0],
+];
+for(const [levels,slot,kind,expected] of weaponCases){
+  const level=highWatermark(handMarks(levels),slot,kind);
+  assert.equal(level,expected);
+  assert.deepEqual(upgradeSteps(data,1,{hero:40},level).map(s=>s.upgrade.cost),
+    expected===303?[0,0]:expected===302?[0,20]:[20,40]);
+}
+console.log("PASS 16 weapon set boundaries with per-rank crest costs, incomplete pairs, ambiguous slots and malformed marks");
