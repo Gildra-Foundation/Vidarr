@@ -207,6 +207,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const exclude = (itemId:number) => search({...settings,excludedItems:[...(settings.excludedItems ?? []),itemId]});
   const failure = current?.error || (current?.job?.status === "failed" ? current.job.error : null);
   const messages: Record<string, string> = { session_expired: c.session, plan_already_running: c.running, plan_rate_limited: c.rateLimit,
+    vault_week_unverified:ru?"Неделя хранилища не подтверждена. Проверьте свежий экспорт после сброса.":"Vault week unverified. Check your export after reset.",
     inventory_expired:ru?"Импорт устарел. Загрузите /simc заново.":"Import expired. Upload a fresh /simc export.",
     inventory_profile_changed:ru?"Персонаж или надетые вещи не совпадают с экспортом.":"Character or equipped gear differs from the export.",
     plan_not_found: c.expired, plan_request_expired: c.expired, plan_timed_out: c.expired,
@@ -259,7 +260,10 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     {noSources && <span className={tools.status}>{ru?"Выбери локацию":"Select a location"}</span>}
     {completed?.inventory && <span className={tools.status}>{ru?"Импорт проверен":"Verified import"} · {completed.inventory.verified} / {ru?"Пропущено":"Skipped"} · {completed.inventory.skipped}</span>}
     {settings.vault && !completed?.inventory?.vault && <span className={tools.status}>{ru?"Один возможный предмет. Содержимое личного хранилища неизвестно.":"One possible reward. Your personal Vault contents are unknown."}</span>}
-    {completed?.week && <span className={tools.status}>{completed.week.resetAt
+    {completed?.week&&settings.vault&&<span className={tools.status}>{completed.week.resetAt?
+      (ru?"Сброс хранилища":"Vault reset")+" · "+new Date(completed.week.resetAt).toLocaleString(ru?"ru":"en"):
+      ru?"Сброс не подтверждён":"Reset unverified"}</span>}
+    {completed?.week && !settings.vault && <span className={tools.status}>{completed.week.resetAt
       ? (ru?"Убито в рейде за неделю":"Raid kills this week")+" · "+completed.week.killed.length+" · "+(ru?"Сброс ":"Reset ")+new Date(completed.week.resetAt).toLocaleString(ru?"ru":"en")
       : ru?"История убийств недоступна. Боссы не скрыты.":"Kill history unavailable. All selected bosses are included."}</span>}
     {running ? <div role="status" className={tools.status}>{current?.cancelling ? c.cancelling : current?.reconnecting ? c.reconnecting : current?.initializing ? c.recovering : progressLabel}{progress && phase !== "sources" && !current?.reconnecting && !current?.initializing ? ` ${progress.completed} / ${progress.total}` : ""}</div> : null}

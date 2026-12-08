@@ -6,7 +6,7 @@ const slots:Record<string,GearSlot> = Object.fromEntries(foreverSlots.map(s=>[s.
 const integer=(s:string)=>/^\d{1,8}$/.test(s)?Number(s):NaN;
 const list=(s:string)=>s.split("/").map(integer);
 export type ExportItem={slot:GearSlot;id:number;bonusIds:number[];enchantId?:number;gemIds?:number[];dropLevel?:number};
-export type InventoryExport={edition:Edition;name:string;server:string;region:string;level:number;build:string;
+export type InventoryExport={importedAt?:number;edition:Edition;name:string;server:string;region:string;level:number;build:string;
   equipped:Partial<Record<GearSlot,number>>;bags:ExportItem[];vault:ExportItem[];skipped:number;
   marks:Record<number,{character:number;account:number}>;currencies:Record<number,number>};
 export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
@@ -38,7 +38,7 @@ export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
     }
     if(line.startsWith("# upgrade_currencies=")||line.startsWith("# catalyst_currencies=")) {
       for(const token of line.split("=")[1].split("/")) {
-        const m=token.match(/^c:(\d{1,8}):(\d{1,8})$/);
+        const m=(line.startsWith("# catalyst_currencies=")?"c:"+token:token).match(/^c:(\d{1,8}):(\d{1,8})$/);
         if(m)data.currencies[Number(m[1])]=Number(m[2]);
       }
     }
@@ -47,6 +47,7 @@ export function parseSimcExport(raw:string,edition:Edition):InventoryExport {
     if(!match[1])area="equipped";
     if(area==="other"||!!match[1]===(area==="equipped"))continue;
     const slot=slots[match[2]],id=integer(match[3]);
+    if(["shirt","tabard","ammo"].includes(match[2]))continue;
     if(!slot||!id||(slot==="RANGED"&&edition==="retail")){data.skipped++;continue;}
     if(area==="equipped") {
       if(data.equipped[slot])throw new Error("duplicate_slot");

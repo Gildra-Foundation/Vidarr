@@ -1,4 +1,5 @@
 import "server-only";
+import {importedResources} from "./resources";
 import {randomUUID} from "node:crypto";
 import {farmArchive} from "./archive";
 import {parseSimcExport,type InventoryExport} from "../gear/simcImport";
@@ -8,9 +9,10 @@ export function inventoryStore(owner:string,slug:string) {
   return {
     save(text:string){
       const inventory=parseSimcExport(text,"retail");
+      inventory.importedAt=Date.now();
       const importId=randomUUID();
       if(!store?.save({inventory,importId,expires:Date.now()+86400000}))throw new Error("storage_unavailable");
-      return {importId,bags:inventory.bags.length,vault:inventory.vault.length,skipped:inventory.skipped,marks:Object.keys(inventory.marks).length};
+      return {importId,resources:importedResources(inventory.currencies),bags:inventory.bags.length,vault:inventory.vault.length,skipped:inventory.skipped,marks:Object.keys(inventory.marks).length};
     },
     read(id:string):InventoryExport {
       const row=store?.read();

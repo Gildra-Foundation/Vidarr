@@ -12,14 +12,14 @@ export function FarmImport({character,settings,change,ru,disabled}:{character:st
       if(!res.ok)throw new Error();
       const data=await res.json();
       setText("");
-      change({...settings,importId:data.importId});
+      change({...settings,...data.resources,importId:data.importId});
       setMessage(clear?"":(ru?"Сумки и банк":"Bags and bank")+" · "+data.bags+" / "+(ru?"Хранилище":"Vault")+" · "+data.vault+
         " / "+(ru?"Пропущено":"Skipped")+" · "+data.skipped);
     } catch {setMessage(ru?"Не удалось обновить импорт. Проверьте текст /simc.":"Could not update inventory. Check the /simc text.");}
     finally {setBusy(false);}
   }
   return <details className={styles.moreTargets}><summary>{ru?"Сумки и банк":"Bags and bank"}{settings.importId?" ✓":""}</summary>
-    <p>{ru?"Откройте банк в игре, введите /simc и вставьте экспорт этого персонажа. Данные доступны 24 часа.":"Open your bank, run /simc and paste this character’s export. Available for 24 hours."}</p>
+    <p>{ru?"Откройте банк в игре, введите /simc и вставьте экспорт этого персонажа. Гербы и заряды из экспорта заменят введённый запас. Данные доступны 24 часа.":"Open your bank, run /simc and paste this character’s export. Exported crests and charges replace manual balances. Available for 24 hours."}</p>
     <textarea aria-label="SimC" maxLength={262144} style={{width:"100%"}} value={text} onChange={e=>setText(e.target.value)}/>
     <button className={styles.filter} type="button" disabled={disabled||busy||!text.trim()} onClick={()=>void send()}>{ru?"Импортировать":"Import"}</button>
     {settings.importId&&<button className={styles.filter} type="button" disabled={disabled||busy} onClick={()=>void send(true)}>{ru?"Удалить импорт":"Remove import"}</button>}

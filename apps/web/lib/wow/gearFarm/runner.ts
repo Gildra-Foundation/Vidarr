@@ -90,7 +90,9 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   let instancesChecked = 0;
   let sourceSearchLimited = false;
   const rules = personalVault?[]:requestedFarmRules(settings);
-  const week = settings.thisWeek && rules.some(r => r.slug === "venomous-abyss") ? await readRaidWeek(character, settings.raidDifficulty, token, signal) : undefined;
+  const week = settings.vault ? await readRaidWeek(character,settings.raidDifficulty,token,signal,true) : settings.thisWeek && rules.some(r => r.slug === "venomous-abyss") ? await readRaidWeek(character, settings.raidDifficulty, token, signal) : undefined;
+  if(personalVault&&inventory?.importedAt&&(!week||!("startAt" in week)||typeof week.startAt!=="number"||inventory.importedAt<week.startAt))
+    throw new Error("vault_week_unverified");
   for (const [index, rule] of rules.entries()) {
     signal.throwIfAborted();
     progress({

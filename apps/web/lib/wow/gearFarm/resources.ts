@@ -60,3 +60,13 @@ export function catalystOutputs(data: FarmSeason,classId:number) {
   }
   return new Map([...outputs].flatMap(([slot,ids])=>ids.length===1 ? [[slot,ids[0]] as const] : []));
 }
+
+// Midnight season 2 IDs from Simulationcraft.upgradeCurrencies and catalystCurrencies.
+export function importedResources(balances:Record<number,number>) {
+  const values:Resources={};
+  for(const [i,key] of resourceKeys.entries()) {
+    const n=balances[key==="charges"?3465:3443+i];
+    if(Number.isSafeInteger(n)&&n>=0)values[key]=Math.min(n,key==="charges"?8:9999);
+  }
+  return values;
+}

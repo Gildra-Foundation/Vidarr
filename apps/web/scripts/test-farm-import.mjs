@@ -18,6 +18,7 @@ finger1=,id=20
 ### Other
 # wrist=,id=33
 # slot_high_watermarks=9:248:252/10:250:250
+# catalyst_currencies=3378:5/3465:2
 # upgrade_currencies=c:3443:25/c:3444:40`;
 const data=parseSimcExport(raw,"retail");
 assert.equal(data.bags.length,2);
@@ -44,7 +45,8 @@ process.env.AUTH_SECRET=randomUUID();
 try {
   const store=inventoryStore("alice","char");
   const {importId}=store.save(raw);
-  assert.deepEqual(store.read(importId),data);
+  const {importedAt,...saved}=store.read(importId);
+  assert.ok(importedAt);assert.deepEqual(saved,data);
   assert.throws(()=>inventoryStore("bob","char").read(importId));
   assert.throws(()=>inventoryStore("alice","other").read(importId));
   store.clear();
@@ -55,3 +57,9 @@ const owned={copy:0,target:{}};
 assert.throws(()=>farmSetCost([owned,owned],{}),/inventory_copy_reused/);
 assert.equal(farmSetCost([owned,{...owned,copy:1}],{}),0);
 assert.throws(()=>farmSetCost([owned,{...owned,copy:1}],{vault:true}),/multiple_vault_choices/);
+import {importedResources} from "../lib/wow/gearFarm/resources.ts";
+import {vaultWeek} from "../lib/wow/gearFarm/weekly.ts";
+assert.deepEqual(importedResources(data.currencies),{veteran:25,champion:40,charges:2});
+assert.deepEqual(importedResources({3378:3}),{});
+assert.equal(vaultWeek({start_timestamp:0,end_timestamp:604799000},500).startAt,0);
+assert.throws(()=>vaultWeek({start_timestamp:0,end_timestamp:604799000},604800000));
