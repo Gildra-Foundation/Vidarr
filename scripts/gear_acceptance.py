@@ -1076,6 +1076,152 @@ def pair_effects(proof,mage,hunter,engine):
     return True
 
 
+def threshold_samples(row):
+    from statistics import mean, stdev
+    from struct import pack
+    samples=row["samples"]
+    if (set(samples)!={"before","after","withoutBefore","withoutAfter"} or
+        not all(len(v)==750 and all(type(x) in (float,int) and math.isfinite(x) and x>0 for x in v)
+                for v in samples.values()) or
+        row["digests"]!={k:hashlib.sha256(pack("<750d",*v)).hexdigest() for k,v in samples.items()}):
+        return False
+    a,b=samples["before"],samples["after"]
+    left,right=samples["withoutBefore"],samples["withoutAfter"]
+    if (a!=left)!=bool(row["lost"]) or (b!=right)!=bool(row["gained"]):
+        return False
+    total=[y-x for x,y in zip(a,b,strict=True)]
+    without=[y-x for x,y in zip(left,right,strict=True)]
+    effects=[y-x for y,x in zip(total,without,strict=True)]
+    return (row["baseline"]==mean(a) and row["dps"]==mean(b) and row["gain"]==mean(total)
+            and row["error"]==stdev(total)/math.sqrt(750) and row["withoutGain"]==mean(without)
+            and row["contribution"]==mean(effects) and row["standardError"]==stdev(effects)/math.sqrt(750))
+
+
+def threshold_views(views,effect):
+    if len(views)!=4 or {(v["lang"],v["width"]) for v in views}!=SCREENS:
+        return False
+    for v in views:
+        ru=v["lang"]=="ru"
+        def number(n):
+            text=(("%.2f"%n).rstrip("0").rstrip("."))
+            return text.replace(".",",") if ru else text
+        def signed(n):
+            return ("+" if n>0 else "")+number(n)
+        lines=[("Вклад комплектов" if ru else "Set bonuses")+" · "+signed(effect["gain"])+" DPS"]
+        for key,label in (("gained","Получено" if ru else "Gained"),("lost","Потеряно" if ru else "Lost")):
+            lines.extend(label+" · "+b["name"]+" ×"+str(b["count"]) for b in effect[key])
+        lines.append(("Без изменения бонусов" if ru else "Item change alone")+" · "+signed(effect["withoutGain"])+" DPS")
+        lines.append(("Вклад бонусов уже в итоге" if ru else "Bonus effect included in total")+" · "+
+                     signed(effect["gain"])+" ± "+number(effect["standardError"])+" DPS")
+        lines.append("WoWSims · 750 "+("боёв" if ru else "fights"))
+        if v["errors"] or v["overflow"]!=0 or v["clipped"] is not False or v["setLines"]!=lines:
+            return False
+    return True
+
+
+def set_transitions(mage,hunter,before,changes,direct,pairs,engine,worker):
+    if (len(mage)!=2 or len(hunter)!=2 or len(before)!=2 or len(changes)!=2 or len(direct["rows"])!=4
+            or direct["engine"]!=engine or direct["iterations"]!=750 or direct["seed"]!=3241701
+            or any("setEffects" in run or any("setLines" in v for v in run["rows"]) for run in (mage[0],hunter[0]))):
+        return False
+    cases=[
+        ("mage-fire",5,"scholomance",0,14629,[],[[122,2]]),
+        ("hunter-marksmanship",8,"wailing-caverns",0,10410,[],[[162,2]]),
+        ("hunter-marksmanship",8,"dire-maul",10410,18524,[[162,2]],[]),
+        ("hunter-marksmanship",8,"stratholme",10410,16678,[[162,2]],[[186,3]]),
+    ]
+    names={122:"Necropile Raiment",162:"Embrace of the Viper",186:"Beaststalker Armor"}
+    def labels(parts):
+        return [dict(id=k,count=n,name=names[k]) for k,n in parts]
+    for i,(run,row,case) in enumerate(zip([mage[1],hunter[1],*changes],direct["rows"],cases,strict=True)):
+        spec,slot,zone,old,item,lost,gained=case
+        winner=run["bestDps"]
+        if not (threshold_samples(row) and row["zone"]==zone and row["spec"]==spec and row["slot"]==slot
+                and row["oldItem"]==old and row["item"]==item and row["lost"]==lost and row["gained"]==gained
+                and run["engineRevision"]==engine and run["revision"]==worker and run["mode"]=="full"
+                and run["locations"]==[zone] and run["slots"]==[slot] and run["domainExhausted"]
+                and run["foreignGuestHTTP"]==404 and run["source"]=="loot" and run["budgetCopper"]==0
+                and len(winner["changes"])==1 and confirmed(winner,run["baselineDps"],0)
+                and set(run["setEffects"])=={"bestDps"}):
+            return False
+        if i<2:
+            pair=pairs["rows"][i]["digests"]
+            if row["digests"]["after"]!=pair["active"] or row["digests"]["withoutAfter"]!=pair["disabled"]:
+                return False
+        else:
+            previous=before[i-2]
+            swap=winner["changes"][0]
+            if (previous["revision"]!="3878a44cec9eba64d8f1d85bfe4fa844ec987ef7" or worker==previous["revision"]
+                    or previous|{"revision":worker}!={k:v for k,v in run.items() if k not in ("rows","setEffects")}
+                    or run["spec"]!=spec or swap["slot"]!="Legs" or swap["item"]!={"id":item}
+                    or swap["oldItem"]!={"id":old} or swap["acquisition"]!="loot" or run["native"]!={"unsupported":True}
+                    or [(s["location"],s["npcId"]) for s in swap["sources"]]!=[(zone,11501 if i==2 else 10440)]):
+                return False
+        effect=run["setEffects"]["bestDps"]
+        if not (effect["lost"]==labels(lost) and effect["gained"]==labels(gained)
+                and effect["iterations"]==750 and effect["controlFights"]==(1500 if i==3 else 750)
+                and threshold_views(run["rows"],effect) and
+                all(math.isclose(x,y,rel_tol=0,abs_tol=1e-8) for x,y in (
+                   (row["baseline"],run["baselineDps"]),(row["dps"],winner["dps"]),
+                   (row["gain"],winner["gain"]),(row["error"],winner["gainStandardError"]),
+                   (row["withoutGain"],effect["withoutGain"]),(row["contribution"],effect["gain"]),
+                   (row["standardError"],effect["standardError"]),(effect["gain"]+effect["withoutGain"],winner["gain"])))):
+            return False
+    return True
+
+
+def market_set_results(run,proof,snapshot,worker,engine):
+    if not (run["revision"]==proof["revision"]==worker and run["engineRevision"]==proof["engine"]==engine
+            and run["marketUpdated"]==proof["marketUpdated"] and price_matches(run,snapshot)
+            and run["mode"]=="quick" and run["source"]=="combined" and run["locations"]==["scholomance"]
+            and run["region"]=="eu" and run["house"]==111 and run["budgetCopper"]==10000
+            and run["slots"]==[5,10] and run["foreignGuestHTTP"]==404 and len(proof["rows"])==2
+            and len(run["rows"])==4 and {(v["lang"],v["width"]) for v in run["rows"]}==SCREENS
+            and "bestValue" in run["setEffects"] and set(run["setEffects"])<={"bestValue","bestDps"}):
+        return False
+    for row,(goal,key) in zip(proof["rows"],[("bestDps","dps"),("bestValue","value")],strict=True):
+        winner=run[goal]
+        effect=run["setEffects"].get(goal)
+        if not (row["goal"]==goal and threshold_samples(row) and
+                all(math.isclose(x,y,abs_tol=1e-8,rel_tol=0) for x,y in (
+                   (row["baseline"],run["baselineDps"]),(row["dps"],winner["dps"]),
+                   (row["gain"],winner["gain"]),(row["error"],winner["gainStandardError"])))):
+            return False
+        changes={c["slot"]:c for c in winner["changes"]}
+        if (len(changes)!=len(winner["changes"]) or not set(changes)<={"Wrist","Finger1"}
+                or any(c["oldItem"]!={} for c in changes.values())):
+            return False
+        wrist=changes.get("Wrist",{})
+        if not effect:
+            if (wrist.get("item")=={"id":14629} or row["lost"] or row["gained"]
+                    or any(v["views"][key] is not None for v in run["rows"])):
+                return False
+            continue
+        if not (wrist["item"]=={"id":14629} and wrist["acquisition"]=="loot" and
+                {s["npcId"] for s in wrist["sources"]}=={10502,10504,10505,10507,10901,11261} and
+                all(s["location"]=="scholomance" for s in wrist["sources"]) and
+                (goal!="bestValue" or (winner["copper"]>0 and changes["Finger1"]["acquisition"]=="market"))
+                and row["gained"]==[[122,2]] and row["lost"]==effect["lost"]==[]
+                and effect["gained"]==[{"id":122,"name":"Necropile Raiment","count":2}]
+                and effect["iterations"]==effect["controlFights"]==750
+                and all(math.isclose(x,y,abs_tol=1e-8,rel_tol=0) for x,y in (
+                    (row["contribution"],effect["gain"]),(row["withoutGain"],effect["withoutGain"]),
+                    (row["standardError"],effect["standardError"])))):
+            return False
+        for screen in run["rows"]:
+            lines=screen["views"][key]
+            ru=screen["lang"]=="ru"
+            if (screen["errors"] or screen["overflow"]!=0 or len(lines)!=4
+                    or lines[0]!=("Получено" if ru else "Gained")+" · Necropile Raiment ×2"
+                    or lines[3]!="WoWSims · 750 "+("боёв" if ru else "fights")):
+                return False
+            for line,value in zip(lines[1:3],(effect["withoutGain"],effect["gain"]),strict=True):
+                amount=("%.2f"%value).rstrip("0").rstrip(".")
+                if ("+" if value>0 else "")+(amount.replace(".",",") if ru else amount) not in line:
+                    return False
+    return True
+
+
 def evaluate(root):
     checks={}
     inputs={}
@@ -1211,11 +1357,18 @@ def evaluate(root):
         runs=read("forever-hunter-dev")
         before=read("forever-hunter-before")
         return (len(before)==2 and all(r["native"]=={"unsupported":True} and r["revision"]!=run["revision"] and
-                {k:v for k,v in run.items() if k not in ("revision","native","rows")}==
+                {k:v for k,v in run.items() if k not in ("revision","native","rows","setEffects")}==
                 {k:v for k,v in r.items() if k not in ("revision","native")}
                 for run,r in zip(runs,before,strict=True)) and
                 check_sets(runs,read("forever-hunter-replay"),read("dev-smoke")["foreverWorker"],
                            read("replay-final/wowsims")["engine"],read("replay-final/foreversims")[0]["revision"],True))
+    def set_market():
+        return market_set_results(read("forever-set-market"),read("forever-set-market-replay"),
+            read("forever-set-buyouts"),read("dev-smoke")["foreverWorker"],read("replay-final/wowsims")["engine"])
+    def transitions():
+        return set_transitions(read("forever-set-dev"),read("forever-hunter-dev"),read("forever-threshold-before"),
+            read("forever-threshold-dev"),read("forever-threshold-direct"),read("forever-pair-effects"),
+            read("replay-final/wowsims")["engine"],read("dev-smoke")["foreverWorker"])
     def pair_controls():
         return pair_effects(read("forever-pair-effects"),read("forever-set-dev"),read("forever-hunter-dev"),
                             read("replay-final/wowsims")["engine"])
@@ -1438,7 +1591,7 @@ def evaluate(root):
     for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("itemCountUI",counted),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("controlledBank",controlled_bank),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("armorControls",lambda:armor_controls(read("forever-armor-audit"),
                 read("replay-final/native-drops"),read("replay-final/wowsims")["engine"])),
-            ("setControls",set_controls),("hunterControls",hunter_controls),("armorSwaps",armor_dev),("armorViews",lambda:armor_views(read("forever-armor-dev"),read("forever-armor-ui-dev"))),("pairEffects",pair_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
+            ("setControls",set_controls),("hunterControls",hunter_controls),("armorSwaps",armor_dev),("armorViews",lambda:armor_views(read("forever-armor-dev"),read("forever-armor-ui-dev"))),("pairEffects",pair_controls),("setTransitions",transitions),("setMarket",set_market),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
             ("healerRoutes",lambda:healer_routes(read("healer-swaps"),read("healer-routes"))),

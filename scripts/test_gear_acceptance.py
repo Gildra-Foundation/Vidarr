@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -320,6 +320,39 @@ class Acceptance(unittest.TestCase):
         self.assertFalse(armor_views(controls,views[:1]))
         views[0]["revision"]="stale"
         self.assertFalse(armor_views(controls,views))
+
+    def test_set_effect_requires_paired_samples_and_same_units(self):
+        import hashlib
+        from struct import pack
+        samples=dict(before=[100.]*750,after=[117.]*750,withoutBefore=[93.]*750,withoutAfter=[117.]*750)
+        row=dict(samples=samples,lost=[[162,2]],gained=[],gain=17,withoutGain=24,contribution=-7,
+                 error=0,standardError=0,baseline=100,dps=117,
+                 digests={k:hashlib.sha256(pack("<750d",*v)).hexdigest() for k,v in samples.items()})
+        self.assertTrue(threshold_samples(row))
+        for key in ("gain","withoutGain","contribution","error","standardError","baseline","dps"):
+            self.assertFalse(threshold_samples(row|{key:row[key]+1}))
+        self.assertFalse(threshold_samples(row|dict(lost=[])))
+        self.assertFalse(threshold_samples(row|dict(gained=[[186,3]])))
+        for series in samples:
+            for replacement in ([1.]*749,[1.]*750,[float("nan")]*750):
+                self.assertFalse(threshold_samples(row|dict(samples=samples|{series:replacement})))
+
+    def test_set_ui_requires_loss_sign_and_full_localized_breakdown(self):
+        effect=dict(gain=-7,standardError=.25,withoutGain=24,lost=[dict(name="Example",id=162,count=2)],gained=[])
+        views=[]
+        for lang in ("ru","en"):
+            lines=(["Вклад комплектов · -7 DPS","Потеряно · Example ×2","Без изменения бонусов · +24 DPS",
+                    "Вклад бонусов уже в итоге · -7 ± 0,25 DPS","WoWSims · 750 боёв"] if lang=="ru" else
+                   ["Set bonuses · -7 DPS","Lost · Example ×2","Item change alone · +24 DPS",
+                    "Bonus effect included in total · -7 ± 0.25 DPS","WoWSims · 750 fights"])
+            for width in (390,1440):
+                views.append(dict(lang=lang,width=width,setLines=lines,errors=[],overflow=0,clipped=False))
+        self.assertTrue(threshold_views(views,effect))
+        self.assertFalse(threshold_views(views[:3],effect))
+        for patch in (dict(gain=7),dict(standardError=2),dict(withoutGain=17),dict(lost=[])):
+            self.assertFalse(threshold_views(views,effect|patch))
+        for key,value in (("overflow",3),("clipped",True),("lang","en"),("errors",["boom"])):
+            self.assertFalse(threshold_views([views[0]|{key:value},*views[1:]],effect))
 
     def test_scoped_armor_refuses_wrong_source_revision_and_class(self):
         before,after,rows=[],[],[]
