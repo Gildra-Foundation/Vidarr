@@ -10,6 +10,7 @@ from calibrate import Scorer, SLOTS, paired, preset
 from inventory import FOREVERSIMS
 from market_stats import market_components
 from native_sets import isolated
+from native_armor import verified_stats
 from player_gear import SLOTS as WIRE, Worn
 from variants import Variant
 
@@ -27,7 +28,7 @@ def engine_id(engine, ident):
     return ident + 90_000_000 if engine == "paladin" else ident
 
 
-def passive_row(catalog, ident, engine, equipped=None):
+def passive_row(catalog, ident, engine, equipped=None, *, spec=None, slot=None):
     """Only convert complete, unmodified stat vectors from the pinned database."""
     if type(ident) is not int or ident <= 0 or catalog.resolve({"id":ident})[0] != Variant(ident):
         raise ValueError("Unresolved base variant")
@@ -44,7 +45,8 @@ def passive_row(catalog, ident, engine, equipped=None):
     if set(scaling) - {"stats","ilvl","randPropPoints"}:
         raise ValueError("Extra scaling effects")
     slots = {11:["finger1","finger2"],12:["trinket1","trinket2"]}.get(kind,[NATIVE_SLOTS[kind-1]])
-    stats = market_components(catalog.raw_stats(Variant(ident)),engine)
+    raw = verified_stats(catalog.raw_stats(Variant(ident)),engine,spec,ident,slot)
+    stats = market_components(raw,engine)
     if not stats:
         raise ValueError("Missing passive stats")
     return dict(id=engine_id(engine,ident),name=item["name"],equipSlots=slots,stats=stats,effects=[],
@@ -52,7 +54,7 @@ def passive_row(catalog, ident, engine, equipped=None):
 
 
 @contextmanager
-def combat_data(bundle,engine,catalog,ids,loadouts=None):
+def combat_data(bundle,engine,catalog,ids,loadouts=None,*,placement=None):
     # The bundled Classic item list predates Forever. Replace candidate rows
     # completely so that no legacy stats, sets or proc text survive.
     if (bundle/"FOREVERSIMS-REVISION").read_text().strip()!=FOREVERSIMS:
@@ -66,7 +68,8 @@ def combat_data(bundle,engine,catalog,ids,loadouts=None):
     if (keys - ids).intersection(row["id"] for row in document["items"]):
         raise ValueError("Native key collision")
     document["items"] = [row for row in document["items"] if row["id"] not in keys]
-    document["items"].extend(passive_row(catalog,ident,engine,(loadouts or {}).get(ident))
+    spec,slot = placement or (None,None)
+    document["items"].extend(passive_row(catalog,ident,engine,(loadouts or {}).get(ident),spec=spec,slot=slot)
                              for ident in sorted(ids))
     with TemporaryDirectory() as working:
         folder = Path(working)
@@ -165,7 +168,11 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     control = with_gear(engine,profile,original)
     translated = {slot:engine_id(engine,ident) for slot,ident in changed.items()}
     trial = with_gear(engine,profile,original|translated)
-    with combat_data(bundle,engine,player.catalog,ids,{i:trial_gear.values() for i in ids}) as data, Scorer(bundle,data) as scorer:
+    # The measured domain covers single swaps only. Never extrapolate it
+    # to another loadout by applying multiple conversions in one comparison.
+    placement = (spec,next(iter(changed))) if len(changed)==1 else None
+    loadouts = {i:trial_gear.values() for i in ids}
+    with combat_data(bundle,engine,player.catalog,ids,loadouts,placement=placement) as data, Scorer(bundle,data) as scorer:
         before = scorer.score(engine,control)
         after = scorer.score(engine,trial)
         if verify:

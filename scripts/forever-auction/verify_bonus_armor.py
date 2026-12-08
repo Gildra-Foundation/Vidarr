@@ -21,12 +21,12 @@ def read_stats(proc, profile):
 
 
 def compare_items(native,catalog,rows):
-    """Test the proposed conversion offline, leaving the deployed catalog untouched."""
+    """Cross-check the scoped conversion with an edited copy and a raw stat probe."""
     from copy import copy
     from auctions import equipment, with_gear, EquipLimits
     from calibrate import digest
     from market_stats import market_components
-    from native_loot import combat_data, engine_id
+    from native_loot import combat_data, engine_id, passive_row
     from variants import Variant
     from verify_native_drops import neutral_data
     bonus=COVERAGE["marketStatIndices"]["StatBonusArmor"]
@@ -53,6 +53,8 @@ def compare_items(native,catalog,rows):
             amount=stats.pop(str(bonus))
             stats[str(armor)]=stats.get(str(armor),0)+amount
             translated.items[ident]=item
+            measured=passive_row(catalog,ident,engine,loadouts[ident],spec=spec,slot=slot)
+            require(measured==passive_row(translated,ident,engine,loadouts[ident]),"Incorrect scoped conversion")
         keys={engine_id(engine,i) for i in ids}
         with combat_data(native,engine,translated,ids,loadouts) as data, neutral_data(data,keys) as zero, \
                 Scorer(native,data) as direct, Scorer(native,zero) as probe:
@@ -75,9 +77,16 @@ def measure(database, native, bundle, reports):
     require((bundle/"WOWSIMS-REVISION").read_text().strip()==WOWSIMS and
             (native/"FOREVERSIMS-REVISION").read_text().strip()==FOREVERSIMS,"Engine revision mismatch")
     catalog=MarketCatalog.load(database)
-    report=json.loads((reports/"replay-final/native-drops.json").read_bytes())
-    require(report["catalog"]==CATALOG_SHA256,"Catalog mismatch")
-    ids=sorted(int(k) for k,v in report["excluded"].items() if v.startswith("StatBonusArmor "))
+    from loot_sources import locations
+    from native_armor import placements
+    from native_loot import passive_row
+    ids=[]
+    for ident in sorted({d["id"] for z in locations().values() for d in z["drops"]}):
+        try:
+            passive_row(catalog,ident,"spec",[ident])
+        except ValueError as exc:
+            if str(exc).startswith("StatBonusArmor "):
+                ids.append(ident)
     index=COVERAGE["marketStatIndices"]
     bonus,armor=index["StatBonusArmor"],index["StatArmor"]
     rows=[]
@@ -114,7 +123,18 @@ def measure(database, native, bundle, reports):
             proc.stdin.close()
     require(proc.returncode==0 and set(ids)=={row["id"] for row in rows},"Incomplete stat audit")
     compare_items(native,catalog,rows)
-    proof=dict(scope="Offline armor channel check on pinned presets. No live conversion.",catalog=CATALOG_SHA256,reference=WOWSIMS,native=FOREVERSIMS,rows=rows)
+    measured={(r["spec"],r["id"],r["slot"],r["amount"]) for r in rows if "probe" in r}
+    require(measured==placements(),"Scoped bonus armor placements differ from combat evidence")
+    for row in rows:
+        if "probe" in row:
+            continue
+        try:
+            passive_row(catalog,row["id"],"spec",[row["id"]],spec=row["spec"],slot=row["slot"])
+        except ValueError as exc:
+            require(str(exc)=="Unverified bonus armor placement","Unexpected exclusion")
+        else:
+            raise ValueError("Unexpected bonus armor conversion")
+    proof=dict(scope="Single swaps on measured native presets only.",catalog=CATALOG_SHA256,reference=WOWSIMS,native=FOREVERSIMS,rows=rows)
     (reports/"forever-armor-audit.json").write_text(json.dumps(proof,indent=2)+"\n")
     print(len(ids),"items",len(rows),"legal placements",flush=True)
     for spec in sorted(demos()):
