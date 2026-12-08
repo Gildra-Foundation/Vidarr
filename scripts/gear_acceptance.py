@@ -190,7 +190,7 @@ def price_matches(run, snapshot):
 
 def matches_replay(run, goal, replay):
     winner=run[goal]
-    index={"Neck":"1","Finger1":"10","Wrist":"5","Legs":"8","Back":"3","Waist":"7"}
+    index={"Neck":"1","Finger1":"10","Wrist":"5","Legs":"8","Back":"3","Waist":"7","Hands":"6"}
     swaps={index[c["slot"]]:c["item"] for c in winner["changes"]}
     return (replay["spec"]==run.get("spec","mage-fire") and replay["goal"]==goal and
             len(swaps)==len(winner["changes"]) and replay["changes"]==swaps and
@@ -876,7 +876,7 @@ def same_continuation(control, resumed):
 
 def native_match(run, row, goal, revision):
     check=row["presetCheck"]
-    slots={"1":"neck","10":"finger1","5":"wrist","8":"legs","3":"back","7":"waist"}
+    slots={"1":"neck","10":"finger1","5":"wrist","8":"legs","3":"back","7":"waist","6":"hands"}
     return (matches_replay(run,goal,row) and check==run["native" if goal=="bestDps" else "nativeValue"]
             and check["preset"]==row["spec"] and check["engine"]=="ForeverSims" and check["revision"]==revision
             and all(set(item)=={"id"} for item in row["changes"].values())
@@ -1170,6 +1170,123 @@ def set_transitions(mage,hunter,before,changes,direct,pairs,engine,worker):
     return True
 
 
+MOB_DOMAIN="667e7a70a5fd2a4644ef3c789825cec00d04ff69000d853bd9ae525650659bb9"
+
+
+def mob_domain(ref,probe,table,engine,native,catalog):
+    if not (ref["reference"]==table["reference"]==engine and probe["native"]==table["native"]==native
+            and ref["catalog"]==table["catalog"]==probe["catalog"]==catalog
+            and ref["iterations"]==probe["iterations"]==750 and ref["seed"]==probe["seed"]==3241701
+            and len(ref["rows"])==66 and len(probe["rows"])==132
+            and hashlib.sha256(json.dumps(table,sort_keys=True,separators=(",",":")).encode()).hexdigest()==MOB_DOMAIN):
+        return False
+    def key(r):
+        return r["spec"],r["id"],r["slot"]
+    def digest(v):
+        return isinstance(v,str) and len(v)==64 and all(c in "0123456789abcdef" for c in v)
+    indexed={(*key(r),r["creature"]):r for r in probe["rows"]}
+    if len(indexed)!=132 or len({key(r) for r in ref["rows"]})!=66:
+        return False
+    expected=[]
+    for r in ref["rows"]:
+        if not (r["inactive"]==r["disabled"] and 0<=r["different"]<=750 and
+                (r["active"]==r["restored"])==(r["different"]==0) and
+                (r["active"]!=r["removed"] or (r["gain"]==0 and r["error"]==0)) and
+                all(digest(r[k]) for k in ("active","inactive","disabled","removed","restored")) and
+                math.isfinite(r["gain"]) and 0<=r["error"]<math.inf and r["creature"] in (1,2,4,6,8)):
+            return False
+        for target in (3,r["creature"]):
+            trial=indexed[(*key(r),target)]
+            if not (trial["active"] is (target!=3) and trial["routes"]==r["routes"]
+                    and digest(trial["direct"]) and trial["direct"]==trial["probe"] and 0<trial["dps"]<math.inf):
+                return False
+            if target==3 or r["different"]==0:
+                expected.append([*key(r),target])
+        # Do not count the always-present base stats as a conditional gain.
+        ordinary=indexed[(*key(r),3)]["stats"]
+        boosted=indexed[(*key(r),r["creature"])]["stats"]
+        increment={}
+        if set(r["bonus"])=={"14","15"} and r["bonus"]["14"]==r["bonus"]["15"]:
+            increment["attackPower"]=r["bonus"]["14"]
+            if r["spec"]=="paladin-retribution":
+                increment["rangedAttackPower"]=r["bonus"]["15"]
+        elif set(r["bonus"])=={"5"}:
+            increment["spellPower"]=r["bonus"]["5"]
+            if r["spec"]!="paladin-retribution":
+                increment["spellDamageOnly"]=r["bonus"]["5"]
+        else:
+            return False
+        if boosted!=ordinary|{k:ordinary.get(k,0)+v for k,v in increment.items()}:
+            return False
+    return sorted(expected)==table["placements"]
+
+
+def mob_views(run):
+    rows=run["rows"]
+    if len(rows)!=4 or {(r["lang"],r["width"]) for r in rows}!=SCREENS:
+        return False
+    n=run["native"]
+    for row in rows:
+        ru=row["lang"]=="ru"
+        if row["overflow"]!=0 or row["clipped"] is not False or row["errors"]:
+            return False
+        if n.get("unsupported"):
+            if ("bonus" in row or row["line"]!=("На этом примере замену воспроизвести нельзя." if ru
+                    else "This preset cannot reproduce the swap.")):
+                return False
+            continue
+        def fmt(v):
+            text=("%.2f"%v).rstrip("0").rstrip(".")
+            return text.replace(".",",") if ru else text
+        expected=(fmt(n["baseline"])+" → "+fmt(n["dps"])+" DPS · Δ "+
+                  fmt(n["gain"])+" ± "+fmt(n["standardError"]))
+        active=run["creature"]=="Beast"
+        label=(("Зверь · Бонус предмета действует против этой цели" if active else
+                "Дракон · Бонус предмета не действует против этой цели") if ru else
+               ("Beast · Item bonus active against this target" if active else
+                "Dragonkin · Item bonus inactive against this target"))
+        if (row.get("bonus")!=label or n.get("bonusActive") is not active
+                or n.get("targetType")!=(1 if active else 3) or row["line"]!=expected):
+            return False
+    return True
+
+
+def mob_searches(before,after,proof,worker,engine,native):
+    cases=[("paladin-retribution",3,"Beast"),("paladin-retribution",3,"Dragonkin"),
+           ("hunter-marksmanship",6,"Beast"),("paladin-retribution",6,"Beast"),
+           ("rogue-combat",6,"Beast"),("rogue-combat",6,"Dragonkin")]
+    if not (len(before)==len(after)==len(proof["rows"])==6 and proof["revision"]==worker
+            and proof["engine"]==engine and proof["iterations"]==750 and proof["seed"]==3241701):
+        return False
+    def primary(r):
+        return {k:v for k,v in r.items() if k not in ("revision","native","rows")}
+    for (spec,index,target),old,run,row in zip(cases,before,after,proof["rows"],strict=True):
+        ident,slot,location,npc=(6314,"Back","shadowfang-keep",3927) if index==3 else (7756,"Hands","scarlet-monastery",3974)
+        w=run["bestDps"]
+        if not (old["revision"]=="32602613f796c977b8c66d4c0bc8d01608b817c2" and worker!=old["revision"]
+                and old.get("native")==({"unsupported":True} if target=="Dragonkin" else None)
+                and run["revision"]==worker and run["engineRevision"]==engine and primary(old)==primary(run)
+                and run["spec"]==spec and run["creature"]==row["creature"]==target and run["source"]=="loot"
+                and run["engine"]=="WoWSims Forever" and run["mode"]=="full" and run["domainExhausted"] is True
+                and run["slots"]==[index] and run["locations"]==[location] and run["foreignGuestHTTP"]==404
+                and run["scored"]==(2 if spec=="rogue-combat" else 3) and run["simulationFights"]==750*run["scored"]
+                and run["budgetCopper"]==w["copper"]==0 and w["purchases"]==w["lots"]==[]
+                and len(w["changes"])==1 and w["gain"]>1.96*w["gainStandardError"]>=0
+                and math.isclose(w["dps"]-run["baselineDps"],w["gain"],abs_tol=1e-8,rel_tol=0)
+                and matches_replay(run,"bestDps",row) and mob_views(run)):
+            return False
+        change=w["changes"][0]
+        if not (change["slot"]==slot and change["oldItem"]=={} and change["item"]=={"id":ident}
+                and change["acquisition"]=="loot" and [(s["location"],s["npcId"]) for s in change["sources"]]==[(location,npc)]):
+            return False
+        if spec=="hunter-marksmanship":
+            if run["native"]!={"unsupported":True} or row["presetCheck"]!=run["native"]:
+                return False
+        elif not native_match(run,row,"bestDps",native):
+            return False
+    return True
+
+
 def price_comparison(before,after):
     # The same market snapshot and search must survive the UI change intact.
     if ({k:v for k,v in before.items() if k!="rows"}!={k:v for k,v in after.items() if k!="rows"}
@@ -1389,8 +1506,28 @@ def evaluate(root):
                 for run,r in zip(runs,before,strict=True)) and
                 check_sets(runs,read("forever-hunter-replay"),read("dev-smoke")["foreverWorker"],
                            read("replay-final/wowsims")["engine"],read("replay-final/foreversims")[0]["revision"],True))
+    def creature_controls():
+        reference=read("forever-mob-reference")
+        probe=read("forever-mob-native")
+        report=read("replay-final/native-drops")
+        return (inputs["forever-mob-reference"]=="85358c3b09bab0c22cd46ec1c3634101035158d5f5ab1f121a5de76415698212"
+                and inputs["forever-mob-native"]=="2b59b63d92758d7eda9aaf0d53875a2dbeb9f352d55cdc7f2480786e8634a3f9"
+                and mob_domain(reference,probe,read("native-mobs"),read("replay-final/wowsims")["engine"],
+                               report["revision"],report["catalog"]))
+    def creature_dev():
+        runs=read("forever-mob-dev")
+        return (mob_searches(read("forever-mob-before"),runs,read("forever-mob-replay"),
+                    read("dev-smoke")["foreverWorker"],read("replay-final/wowsims")["engine"],
+                    read("replay-final/native-drops")["revision"])
+                and all((root/f"forever-mob-{r['spec']}-{r['slots'][0]}-{r['creature']}-{lang}-{width}.png").stat().st_size>10000
+                        for r in runs for lang,width in SCREENS))
     def price_views():
-        return (price_comparison(read("forever-set-market-before-ui"),read("forever-set-market"))
+        previous=read("forever-set-market-after-ui")
+        current=read("forever-set-market")
+        return (price_comparison(read("forever-set-market-before-ui"),previous)
+                and previous["revision"]=="32602613f796c977b8c66d4c0bc8d01608b817c2"
+                and current["revision"]==read("dev-smoke")["foreverWorker"]
+                and previous|{"revision":current["revision"]}==current
                 and all((root/f"forever-set-{state}-{lang}-{width}.png").stat().st_size>10000
                         for lang,width in SCREENS for state in ("collapsed","market-before","market")))
     def set_market():
@@ -1622,7 +1759,7 @@ def evaluate(root):
     for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("itemCountUI",counted),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("controlledBank",controlled_bank),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("armorControls",lambda:armor_controls(read("forever-armor-audit"),
                 read("replay-final/native-drops"),read("replay-final/wowsims")["engine"])),
-            ("setControls",set_controls),("hunterControls",hunter_controls),("armorSwaps",armor_dev),("armorViews",lambda:armor_views(read("forever-armor-dev"),read("forever-armor-ui-dev"))),("pairEffects",pair_controls),("setTransitions",transitions),("setMarket",set_market),("paidAlternative",price_views),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
+            ("setControls",set_controls),("hunterControls",hunter_controls),("armorSwaps",armor_dev),("armorViews",lambda:armor_views(read("forever-armor-dev"),read("forever-armor-ui-dev"))),("pairEffects",pair_controls),("setTransitions",transitions),("setMarket",set_market),("paidAlternative",price_views),("creatureControls",creature_controls),("creatureSearches",creature_dev),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
             ("healerRoutes",lambda:healer_routes(read("healer-swaps"),read("healer-routes"))),

@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -320,6 +320,31 @@ class Acceptance(unittest.TestCase):
         self.assertFalse(armor_views(controls,views[:1]))
         views[0]["revision"]="stale"
         self.assertFalse(armor_views(controls,views))
+
+    def test_creature_bonus_label_follows_the_actual_target(self):
+        for active in (True,False):
+            label="Зверь · Бонус предмета действует против этой цели" if active else "Дракон · Бонус предмета не действует против этой цели"
+            text="Beast · Item bonus active against this target" if active else "Dragonkin · Item bonus inactive against this target"
+            screens=[dict(lang=lang,width=w,errors=[],clipped=False,overflow=0,bonus=label if lang=="ru" else text,
+                          line="500 → 502 DPS · Δ 2 ± 0,1" if lang=="ru" else "500 → 502 DPS · Δ 2 ± 0.1")
+                     for lang in ("ru","en") for w in (390,1440)]
+            n=dict(targetType=1 if active else 3,bonusActive=active,baseline=500,dps=502,gain=2,standardError=.1)
+            run=dict(native=n,creature="Beast" if active else "Dragonkin",rows=screens)
+            self.assertTrue(mob_views(run))
+            for patch in (dict(targetType=2),dict(bonusActive=not active),dict(gain=2.1),dict(standardError=.11)):
+                self.assertFalse(mob_views(run|dict(native=n|patch)))
+            self.assertFalse(mob_views(run|dict(rows=screens[:3])))
+            for patch in (dict(bonus=text),dict(overflow=8),dict(clipped=True),dict(errors=["failure"])):
+                self.assertFalse(mob_views(run|dict(rows=[screens[0]|patch,*screens[1:]])))
+
+    def test_unsupported_creature_check_cannot_advertise_a_bonus(self):
+        screens=[dict(lang=lang,width=w,errors=[],clipped=False,overflow=0,
+                      line="На этом примере замену воспроизвести нельзя." if lang=="ru" else "This preset cannot reproduce the swap.")
+                 for lang in ("ru","en") for w in (390,1440)]
+        run=dict(native=dict(unsupported=True),creature="Beast",rows=screens)
+        self.assertTrue(mob_views(run))
+        screens[1]["bonus"]="Зверь · Бонус предмета действует против этой цели"
+        self.assertFalse(mob_views(run))
 
     def test_paid_comparison_requires_unchanged_scores_and_both_languages(self):
         rows=[dict(lang=lang,width=w,views={},errors=[],overflow=0) for lang in ("ru","en") for w in (390,1440)]
