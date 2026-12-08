@@ -11,12 +11,18 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
-const hands=conditional||process.argv.includes("--last-slots");
+const passive=process.argv.includes("--passive-ranged");
+const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
 assert([hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const controls=area ? [false,true].map(pair=>({
+const prefix=passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const controls=passive ? [
+  {state:"mage",spec:"mage-fire",location:"scholomance",item:13938,npc:1853,bossRu:"Темный магистр Гандлинг"},
+  {state:"rogue",spec:"rogue-combat",location:"the-deadmines",item:285292,npc:642,bossRu:"Крошшер Снида"},
+  {state:"warrior",spec:"warrior-fury",location:"razorfen-kraul",item:274160,npc:4422,bossRu:"Агателос Свирепый"},
+  {state:"armor",spec:"rogue-combat",location:"razorfen-kraul",item:274160,npc:4422,bossRu:"Агателос Свирепый",declined:true},
+].map(r=>({...r,slot:"ranged",index:16,scored:2})) : area ? [false,true].map(pair=>({
   spec:"warrior-fury",index:0,location:"kroldok-stronghold",item:275006,slot:"head",
   bossRu:"Nar'gurk",npc:258964,scored:2,companion:pair?275005:null,declined:pair,state:pair?"pair":"single",
 })) : uldaman ? [15,16].flatMap(index=>["RaceOrc","RaceHuman"].map(race=>({
@@ -145,6 +151,12 @@ try {
         continue;
       }
       await view.waitFor({timeout:30000});
+      if(passive){
+        const icon=result.locator("article [role=img] img");
+        await icon.waitFor();
+        await icon.evaluate(img=>img.decode());
+        assert(await icon.evaluate(img=>img.naturalWidth>0));
+      }
       assert.equal(await view.getAttribute("open"),null);
       await view.locator("summary").press("Enter");
       const content=await view.innerText(),fmt=n=>n.toLocaleString(lang,{maximumFractionDigits:2});
