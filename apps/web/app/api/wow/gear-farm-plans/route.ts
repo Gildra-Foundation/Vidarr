@@ -74,6 +74,11 @@ export async function GET(request: Request) {
     if (params.get("latest") === "1" && !id && !clientRequestId) return reply({scope:latestGearFarmScope(user.id,scope)});
     if (id && clientRequestId || clientRequestId && !isFarmRequestId(clientRequestId)) throw new Error("invalid_plan_request");
     const job = id ? getGearFarmJob(user.id, id, scope) : discoverGearFarmJob(user.id, scope, clientRequestId ?? undefined);
+    if (params.get("restore")==="1" && job?.status==="completed" && job.result) {
+      const {savedSearchCurrent} = await import("@/lib/wow/gearFarm/recheck");
+      if (!await savedSearchCurrent(job.result,scope,user.token,AbortSignal.any([request.signal,AbortSignal.timeout(11000)])))
+        return reply({refreshRequired:true});
+    }
     if (!id && !clientRequestId) return reply({ job });
     return job ? reply(job) : reply({ error: "plan_not_found" }, 404);
   } catch (error) { return failure(error); }

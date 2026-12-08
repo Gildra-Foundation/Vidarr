@@ -80,7 +80,7 @@ export type FarmLoadout = {
   consumables?: {itemId: number; name?: string; kind: "gem" | "enchant"; quantity: number; priceCopper: number}[];
   enhancements?: {slotType: string; enchant?: string; gems: string[]}[];
   route: string[]; costCopper: number; deltaDps: number; deltaPercent: number; marginPercent: number; dps: number;
-  items: { activityId: string; target: FarmTarget; auctionId?: number; priceCopper?: number }[];
+  items: { activityId: string; target: FarmTarget; auctionId?: number; priceCopper?: number; quantity?: number; variantKey?: string }[];
 };
 export type GearFarmResult = {
   removedPlans?: number;

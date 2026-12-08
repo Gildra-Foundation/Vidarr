@@ -36,7 +36,7 @@ export function describeFarmSet(options: Option[], costCopper: number, baseline:
   return { route, costCopper, deltaDps: result.deltaDps, deltaPercent: result.deltaPercent,
     marginPercent: result.uncertainty.marginPercent, dps: measurement.dps,
     items: options.map(o => ({ activityId: o.activityId, target: o.target,
-      ...(o.offer ? { auctionId: o.offer.auctionId, priceCopper: o.offer.costCopper } : {}) })) };
+      ...(o.offer ? { auctionId: o.offer.auctionId, priceCopper: o.offer.costCopper, quantity:o.offer.quantity, variantKey:o.offer.variantKey } : {}) })) };
 }
 
 export function rankFarmSet(a: FarmLoadout, b: FarmLoadout, objective: GearFarmSettings["objective"]) {

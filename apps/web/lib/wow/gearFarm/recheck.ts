@@ -43,3 +43,39 @@ export async function recheckFarmPlans(pool: FarmFinalist[], character: BattleNe
     (p.plan.consumables ?? []).every(c=>basketCost(quotes?.prices[c.itemId]?.ladder ?? [],c.quantity) === c.priceCopper));
   return {plans,updatedAt:book?.sourceUpdatedAt, removed:pool.length-plans.length, unavailable:ids.size>0 && !book};
 }
+
+type Saved = import("./types").GearFarmResult;
+export function restoredPricesMatch(plans: import("./types").FarmLoadout[], offers: AuctionOffer[],
+  prices: Record<string,{ladder:[number,number][]}>) {
+  const wanted = new Set(plans.flatMap(p=>p.items.map(i=>i.auctionId)));
+  const lots = new Map(offers.filter(o=>wanted.has(o.auctionId)).map(o=>[o.auctionId,o]));
+  return plans.every(plan=>plan.items.every(i=>{
+    if (!i.auctionId) return !i.priceCopper;
+    const lot = lots.get(i.auctionId);
+    return lot && lot.itemId === i.target.itemId && lot.buyoutCopper === i.priceCopper &&
+      lot.quantity === i.quantity && auctionVariantKey(lot) === i.variantKey;
+  }) && (plan.consumables ?? []).every(c=>basketCost(prices[c.itemId]?.ladder ?? [],c.quantity)===c.priceCopper));
+}
+export function weekExpired(result: Saved, now=Date.now()) {
+  if (!result.week) return false;
+  const reset = Date.parse(result.week.resetAt ?? "");
+  return Number.isFinite(reset) ? reset<=now : now-Date.parse(result.checkedAt)>300000;
+}
+export async function savedSearchCurrent(result:Saved,scope:import("./recovery").GearFarmScope,token:string,signal:AbortSignal) {
+  if (weekExpired(result)) return false;
+  const plans = [result.plan,...Object.values(result.alternatives ?? {})].filter((p):p is NonNullable<typeof p>=>!!p && p.costCopper>0);
+  if (!plans.length) return true;
+  try {
+    const {getBattleNetCharacterBySlug} = await import("../battleNetCharacters");
+    const character = await getBattleNetCharacterBySlug(token,scope.locale,scope.characterSlug);
+    if (!character) return false;
+    const ids = [...new Set(plans.flatMap(p=>p.consumables?.map(c=>c.itemId) ?? []))];
+    const [book,quotes] = await Promise.all([
+      plans.some(p=>p.items.some(i=>i.auctionId)) ? getCharacterAuctionMarket(character,token,{signal,refresh:true}) : undefined,
+      ids.length ? exactCommodityPrices(character.region,ids,{signal,refresh:true}) : undefined,
+    ]);
+    if (book) assertFreshMarket(book);
+    if (quotes) assertFreshMarket({sourceUpdatedAt:quotes.sourceUpdatedAt ?? ""});
+    return restoredPricesMatch(plans,book?.offers ?? [],quotes?.prices ?? {});
+  } catch {signal.throwIfAborted();return false;}
+}

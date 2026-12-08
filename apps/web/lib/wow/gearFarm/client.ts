@@ -108,9 +108,12 @@ export class GearFarmClient {
       this.publish({ job });
       if (!farmJobActive(job)) {
         this.forget(job.clientRequestId);
+        const reset = Date.parse(job.result?.week?.resetAt ?? "");
+        const refresh = job.status==="completed" && reset>Date.now() && reset<=job.expiresAt;
         this.expiryTimer = setTimeout(() => {
+          if (refresh && this.current(controller)) { void this.recover(); return; }
           if (this.current(controller)) this.publish({ error: "plan_not_found" });
-        }, Math.max(1, job.expiresAt - Date.now()));
+        }, Math.max(1, (refresh ? reset : job.expiresAt) - Date.now()));
         return;
       }
       await this.wait(1500, controller.signal);
@@ -135,8 +138,13 @@ export class GearFarmClient {
     try {
       let job: unknown;
       let missingRequest = false;
+      const restore = async (url:string) => {
+        const response = await this.request(url+"&restore=1",controller.signal);
+        if (response.refreshRequired) throw new FarmTransportError("farm_refresh_required");
+        return response;
+      };
       if (handle) {
-        try { job = await this.request(farmRecoveryUrl(this.scope, handle), controller.signal); }
+        try { job = await restore(farmRecoveryUrl(this.scope, handle)); }
         catch (error) {
           if (!(error instanceof Error) || error.message !== "plan_not_found") throw error;
           // A lost POST response can precede server acceptance. Never silently launch a replacement.
@@ -145,12 +153,18 @@ export class GearFarmClient {
           missingRequest = true;
         }
       }
-      if (!job) job = (await this.request(farmRecoveryUrl(this.scope), controller.signal)).job;
+      if (!job) job = (await restore(farmRecoveryUrl(this.scope))).job;
       if (!this.current(controller)) return;
       if (missingRequest && !farmJobActive(job as RecoverableGearFarmJob | null)) throw new FarmTransportError("plan_not_found");
       if (job === null) { this.publish(handle ? { error: "plan_not_found" } : {}); return; }
       await this.watch(job, controller);
-    } catch (error) { this.failed(error, controller); }
+    } catch (error) {
+      if (this.current(controller) && error instanceof Error && error.message==="farm_refresh_required") {
+        this.forget();
+        this.publish({});
+        await this.start();
+      } else this.failed(error, controller);
+    }
   }
   async start() {
     if (this.detached) return;
