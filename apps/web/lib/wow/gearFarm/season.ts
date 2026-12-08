@@ -11,7 +11,7 @@ type Item = { id: number; itemClass: number; itemSubClass: number; inventoryType
   sources?: Source[]; bonusLists?: number[]; contains?: number[]; allowableClasses?: number[]; itemSetId?: number; slotItemSequenceOffsets?: Record<string, number> };
 type Bonus = { id: number; itemLevel?: { amount: number; squishEra: number };
   upgrade?: Rank; dropLevelCurve?: { curveId: number; offset: number; squishEra: number } };
-type Rank = { group: number; level: number; bonusId: number; itemLevel: number; seasonId: number };
+type Rank = { currency?:{id:number;amount:number}; group: number; level: number; bonusId: number; itemLevel: number; seasonId: number };
 type Curve = { points: { playerLevel: number; itemLevel: number }[] };
 type Manifest = { environment: string; game: string; wowBuild: string; contentHash: string };
 export type FarmSeason = {

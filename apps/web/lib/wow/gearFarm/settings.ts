@@ -1,4 +1,5 @@
 import { auctionGearSlots, parseAuctionGearSlots } from "../auctionGearSelection";
+import {resourceKeys} from "./resources";
 import type { GearFarmSettings } from "./types";
 
 export const farmDungeonDifficulties = ["normal", "heroic", "mythic", "mythic-plus"] as const;
@@ -10,7 +11,7 @@ export const farmMythicKeyBounds = { min: 2, max: 99 } as const;
 /** Shared by HTTP, recovered-job identity and the trusted-snapshot runner.
  * Omitted settings preserve the original Normal/LFR scope. Coercion, unknown
  * difficulties and keys attached to another mode are rejected, never ignored. */
-export function normalizeFarmSettings(input: {
+export function normalizeFarmSettings(input: Partial<Record<typeof resourceKeys[number],unknown>> & {
   mode?: unknown; scenario?: unknown; objective?: unknown;
   sources?: unknown; enhancementMode?: unknown; budgetGold?: unknown;
   depth?: unknown; excludedSources?: unknown; excludedItems?: unknown; excludedBosses?: unknown;
@@ -49,6 +50,12 @@ export function normalizeFarmSettings(input: {
         values.some(v => key === "excludedSources" ? typeof v !== "string" || !/^[a-z][a-z-]{1,39}$/.test(v)
           : !Number.isSafeInteger(v) || v < 1 || v > 99999999)) throw new Error("invalid_farm_settings");
     if (values.length) Object.assign(extra, { [key]: [...new Set(values)].sort() });
+  }
+  for (const key of resourceKeys) {
+    const v=input[key];
+    if (v===undefined || v===0) continue;
+    if (typeof v!=="number" || !Number.isSafeInteger(v) || v<0 || v>(key==="charges"?8:9999)) throw new Error("invalid_farm_settings");
+    extra[key]=v;
   }
   const fields = {
     mode: ["quick", "full"], scenario: ["single-target", "aoe", "execute"], objective: ["efficient", "dps"],

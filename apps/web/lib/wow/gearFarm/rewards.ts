@@ -1,3 +1,4 @@
+import { upgradeSteps } from "./resources";
 import { fairFarmOrder } from "./fair";
 import "server-only";
 import { getFarmSeason } from "./season";
@@ -308,7 +309,7 @@ function withVariant(entity: CatalogGearEntity, offer: AuctionOffer, metadata: R
 }
 
 export async function resolveFarmRewards(input: {
-  depth?: number; activities: FarmActivity[]; lootByActivity: Map<string, FarmLoot[]>; equipment: EquippedFarmItem[];
+  settings?: import("./types").GearFarmSettings; activities: FarmActivity[]; lootByActivity: Map<string, FarmLoot[]>; equipment: EquippedFarmItem[];
   loadout: GearLoadoutItem[]; character: BattleNetCharacter; armory: BattleNetSimulationSnapshot;
   token: string; signal: AbortSignal; onProgress?: (progress: FarmProgress) => void;
 }): Promise<{ options: FarmSimulationOption[]; exactVariants: number; searchLimited: boolean }> {
@@ -342,7 +343,7 @@ export async function resolveFarmRewards(input: {
       activity.queueMinItemLevel = Number(queue.MinGear);
       activity.queueGearSatisfied = Number(input.armory.profile.equipped_item_level) >= activity.queueMinItemLevel;
     }
-    for (const target of activity.targets) {
+    for (const target of [...activity.targets]) {
       const loot = input.lootByActivity.get(activity.id)?.find(row => row.entity.externalId === target.itemId && row.encounterId === target.encounterId);
       const drop = seasonDrop(live, activity, target.encounterId, target.itemId, character.level, target.tokenId);
       if (!loot || loot.difficultyMask !== -1 || !drop) { searchLimited = true; continue; }
@@ -362,6 +363,15 @@ export async function resolveFarmRewards(input: {
       eligible.push({ activity, target, loot, expectedLevel: drop.expectedLevel, treeIds, pickerId: Number(map?.ItemContextPickerID ?? 0),
         offer: { itemId: target.itemId, auctionId: 0, buyoutCopper: 0, quantity: 1, contextId: drop.contextId, bonusIds: drop.bonusIds,
           modifiers: [{ type: 9, value: character.level }] } });
+      if (character.level===90 && input.settings) {
+        const original=eligible[eligible.length-1];
+        for (const step of upgradeSteps(live,drop.bonusIds[0],input.settings)) {
+          const upgraded={...target,upgrade:step.upgrade};
+          activity.targets.push(upgraded);
+          eligible.push({...original,target:upgraded,expectedLevel:step.level,
+            offer:{...original.offer,bonusIds:[step.bonusId,...drop.bonusIds.slice(1)]}});
+        }
+      }
     }
   }
   const probes = fairFarmOrder(eligible, o=>o.activity.id, o=>o.target.slotType, eligible.length);

@@ -2,7 +2,7 @@ import type { GearPlannerItemData } from "../gearPlannerPresentation";
 
 export type FarmDungeonDifficulty = "normal" | "heroic" | "mythic" | "mythic-plus";
 export type FarmRaidDifficulty = "raid-finder" | "normal" | "heroic" | "mythic";
-export type GearFarmSettings = {
+export type GearFarmSettings = import("./resources").Resources & {
   depth?: number; excludedSources?: string[]; excludedItems?: number[]; excludedBosses?: number[];
   thisWeek?: boolean; vault?: boolean;
   mode?: "quick" | "full";
@@ -24,6 +24,8 @@ export type FarmProgress = {
   total: number;
 };
 export type FarmTarget = GearPlannerItemData & {
+  upgrade?: {crest:import("./resources").Crest; cost:number; from:number; rank:number};
+  catalyst?: {itemId:number;name:string};
   roleGain?: ReturnType<typeof import("./role").roleComparison>;
   tokenId?: number; tokenName?: string;
   itemId: number;

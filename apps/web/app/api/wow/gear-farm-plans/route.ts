@@ -1,3 +1,4 @@
+import {resourceKeys} from "@/lib/wow/gearFarm/resources";
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
@@ -40,6 +41,7 @@ function scopeFromQuery(params: URLSearchParams) {
   for (const key of ["excludedItems", "excludedBosses"]) if (params.has(key)) {
     value[key] = params.get(key)!.split(",").map(v => /^[1-9]\d{0,7}$/.test(v) ? Number(v) : null);
   }
+  for(const key of resourceKeys) if (/^\d{1,4}$/.test(params.get(key)??"")) value[key]=Number(params.get(key));
   if (params.has("selectedSlots")) value.selectedSlots = params.getAll("selectedSlots");
   if (params.has("budgetGold")) {
     const gold = params.get("budgetGold")!;
