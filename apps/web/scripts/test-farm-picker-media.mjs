@@ -15,3 +15,8 @@ assert.equal((await pickerRecord(18397)).localIcon,"/images/wow/forever/icons/13
 assert((await pickerRecord(18397)).attributes.some(x=>x.name.en==="Intellect"&&x.value===10));
 assert.equal(await pickerRecord(999999999),null);
 console.log("PASS Forever item media",ids.size,"verified drops with artwork,",local,"local");
+for(const [id,name,file] of [[12709,"Pip's Skinner",135343],[22403,"Nacreous Shell Necklace",133297]]){
+  const row=await pickerRecord(id);
+  assert.equal(row.name.en,name);
+  assert.equal(row.localIcon,`/images/wow/forever/icons/${file}.webp`);
+}
