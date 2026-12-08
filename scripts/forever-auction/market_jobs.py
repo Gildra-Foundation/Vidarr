@@ -20,7 +20,7 @@ from improvements import market_book
 from live_market import LiveMarket, price_expiry
 from loot_sources import add_drops, selection
 from market_search import import_request, permitted_market, run
-from owned_items import inventory
+from owned_items import BANK_FORMAT, inventory
 from player_gear import PlayerGear
 from reference_calibrate import CONTROLS
 from variants import MarketCatalog
@@ -84,7 +84,8 @@ def validate(body,catalog,houses):
             permitted_market(player.faction,houses[house]["faction"])
     except (IndexError,KeyError,AttributeError,TypeError) as e:
         raise ValueError("Incomplete WoWSims player, equipment or encounter") from e
-    return dict(owned=owned,skipped=skipped,manualBags=(body.get("inventory") or {}).get("format")=="wowsims-bags",
+    inventory_format=(body.get("inventory") or {}).get("format")
+    return dict(owned=owned,skipped=skipped,manualBags=inventory_format=="wowsims-bags",bankImport=inventory_format==BANK_FORMAT,
                 demo=demo,randomProperties=rolls,source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
                 enhanced=enhanced,primary=primary,comparisons=comparisons)
 
@@ -204,7 +205,7 @@ class Jobs:
                 data = json.loads(row["result"])
                 result.append(dict(id=row["id"],label=row["label"],created=row["created"],
                     **{k:data.get(k) for k in ("engineRevision","profileKey","scenarioKey","baselineDps",
-                                               "bestDps","manualBags","marketUpdated","slots","budgetCopper")}))
+                                               "bestDps","manualBags","bankImport","marketUpdated","slots","budgetCopper")}))
             return result
 
     def latest(self,owner):
@@ -322,7 +323,7 @@ def work(job):
             add_drops(book,body["locations"],PlayerGear(body["profile"],catalog).faction,
                       random_properties=body.get("randomProperties",False))
         book.inventory = body.get("owned",[])
-        meta = dict(manualBags=body.get("manualBags",False),
+        meta = dict(manualBags=body.get("manualBags",False),bankImport=body.get("bankImport",False),
                     randomProperties=body.get("randomProperties",False),inventoryCount=len(book.inventory),inventorySkipped=body.get("skipped",0),source=source,locations=body.get("locations",[]),house=house,
                     region=snap.get("region"),ruleset=snap.get("ruleset"),marketUpdated=snap.get("updated"),
                     commodityUpdated=snap.get("commodityUpdated"),enhanced=enhanced,expiresAt=expires,
