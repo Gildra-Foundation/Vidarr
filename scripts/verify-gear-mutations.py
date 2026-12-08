@@ -6,7 +6,7 @@ from copy import deepcopy
 from pathlib import Path
 
 import gear_hand_audit as h
-from gear_acceptance import live_price_views, mob_domain, mob_searches, raid_guard
+from gear_acceptance import live_price_views, market_tooltips, mob_domain, mob_searches, raid_guard
 
 
 def verify(d):
@@ -162,6 +162,17 @@ def verify(d):
                 ("forged upgrade", [4, 3, "native"], {"gain": 10}),
                 ("forged label", [4, 0, "rows", 0, "profileLabel"], "Воин, неистовство"),
                 ("edited winner", [5, "rows", 0, "best", "gain"], 0),
+            ],
+        ),
+        cases(
+            "sharedRingArtwork", market_tooltips,
+            [read("forever-set-market-1819"), read("forever-market-tooltips-1819"), True],
+            [
+                ("other ring name", [1, "tooltips", 1, "expected"], "Welken Ring"),
+                ("wrong artwork", [1, "tooltips", 1, "icon"], 999),
+                ("duplicate slot", [1, "tooltips", 1, "index"], 0),
+                ("clipped tooltip", [1, "tooltips", 1, "fits"], False),
+                ("lost modifier", [1, "tooltips", 1, "item"], {"id": 11977}),
             ],
         ),
         cases(

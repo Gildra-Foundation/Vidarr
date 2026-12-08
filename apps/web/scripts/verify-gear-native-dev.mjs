@@ -69,7 +69,7 @@ try {
     assert.equal((await guest.request.get(endpoint+"?id="+encodeURIComponent(id))).status(),404);
     await guest.close();
   }else assert.notDeepEqual(job.native.changes,job.nativeValue.changes);
-  const rows=[];
+  const rows=[],tooltips=[];
   for(const lang of ["ru","en"])for(const width of [390,1440]){
     const page=await context.newPage(),errors=[];
     page.on("pageerror",error=>errors.push(error.message));
@@ -115,6 +115,33 @@ try {
       const view=result.locator('[data-native-check="'+key+'"]');
       await view.waitFor({timeout:30000});
       if(sets){
+        const choice=key==="dps"?job.bestDps:job.bestValue;
+        const card=result.locator("article").filter({has:page.locator('[data-native-check="'+key+'"]')});
+        const icons=card.locator("[role=img]");
+        assert.equal(await icons.count(),choice.changes.length);
+        for(const [index,change] of choice.changes.entries()){
+          const icon=icons.nth(index),item=change.item,record=job.records[item.id];
+          const expected=item.randomSuffix?change.name:record.name[lang]??record.name.en;
+          assert.equal(await icon.getAttribute("aria-label"),expected);
+          await icon.locator("img").evaluate(async img=>{await img.decode();
+            if(!img.naturalWidth)throw Error("Missing item artwork");
+          });
+          const tip=page.locator(".db-wow-tooltip").filter({hasText:expected}).first();
+          assert(!await tip.isVisible());
+          await icon.hover();
+          await tip.waitFor({timeout:8000});
+          await page.waitForTimeout(350);
+          const fits=await tip.evaluate(el=>{
+            const box=el.getBoundingClientRect();
+            return box.left>=0&&box.right<=innerWidth+1&&el.scrollWidth<=el.clientWidth+1;
+          });
+          assert(fits,"Item tooltip overflows");
+          if(index===1)await page.screenshot({path:join(output,"forever-market-ring-"+key+"-"+lang+"-"+width+".png")});
+          await page.mouse.move(1,1);
+          await page.keyboard.press("Escape");
+          await tip.waitFor({state:"hidden",timeout:6000});
+          tooltips.push({lang,width,key,index,item,expected,icon:record.icon,fits});
+        }
         const label=key==="dps"?"bestDps":"bestValue",effect=job.setEffects[label];
         const panel=result.locator('[data-set-effect="'+key+'"]');
         assert.equal(await panel.count(),effect?1:0);
@@ -160,6 +187,8 @@ try {
     const fields=["source","locations","slots","mode","engineRevision","revision","baselineDps","marketUpdated","house","region",
       "budgetCopper","bestDps","bestValue","setEffects","scored","domainExhausted","visited","candidatesPerSlot"];
     const report={rows,foreignGuestHTTP:404,...Object.fromEntries(fields.map(k=>[k,job[k]]))};
+    writeFileSync(join(output,"forever-market-tooltips.json"),JSON.stringify({revision:job.revision,
+      marketUpdated:job.marketUpdated,tooltips},null,2)+"\n");
     writeFileSync(join(output,"forever-set-market.json"),JSON.stringify(report,null,2)+"\n");
     console.log("PASS set contribution on mixed winners",job.marketUpdated,job.bestValue.copper,Object.keys(job.setEffects));
   }else{

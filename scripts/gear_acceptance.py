@@ -1357,6 +1357,32 @@ def price_comparison(before,after):
     return True
 
 
+def market_tooltips(run,report,shared_icon=False):
+    if (run["revision"]!=report["revision"] or run["marketUpdated"]!=report["marketUpdated"]
+            or len(report["tooltips"])!=16):
+        return False
+    seen=set()
+    for row in report["tooltips"]:
+        lang,width,key,index=(row[k] for k in ("lang","width","key","index"))
+        k=(lang,width,key,index)
+        if (k in seen or (lang,width) not in SCREENS or key not in ("dps","value")
+                or type(index)!=int or index not in (0,1) or row["fits"] is not True
+                or type(row["icon"])!=int or row["icon"]<=0):
+            return False
+        seen.add(k)
+        choice=run["bestDps" if key=="dps" else "bestValue"]
+        c=choice["changes"][index]
+        if (row["item"]!=c["item"] or not row["expected"] or
+                ((lang=="en" or c["item"].get("randomSuffix")) and row["expected"]!=c["name"])):
+            return False
+        if shared_icon and index==1:
+            expected=({"id":11977,"randomSuffix":12730},"Serpentine Loop of Spirit") if key=="dps" else (
+                {"id":5011},"Welken Ring")
+            if row["icon"]!=133354 or (row["item"],row["expected"])!=expected:
+                return False
+    return True
+
+
 def live_price_views(run):
     # A refreshed auction can move the fastest result from free to paid.
     # Preserve the keyboard disclosure test when free wins.
@@ -1616,6 +1642,10 @@ def evaluate(root):
                 and previous["revision"]=="32602613f796c977b8c66d4c0bc8d01608b817c2"
                 and previous|{"revision":worker}==free and paid["bestDps"]["copper"]>0
                 and free["marketUpdated"]!=paid["marketUpdated"]
+                and market_tooltips(paid,read("forever-market-tooltips-1819"),True)
+                and market_tooltips(current,read("forever-market-tooltips"))
+                and all((root/f"forever-market-ring-{key}-{lang}-{width}{stamp}.png").stat().st_size>10000
+                        for key in ("dps","value") for lang,width in SCREENS for stamp in ("","-1819"))
                 and all(live_price_views(run) and market_set_results(run,
                     read("forever-set-market-replay-"+stamp),read("forever-set-buyouts-"+stamp),worker,engine)
                     for run,stamp in ((free,"1718"),(paid,"1819")))
