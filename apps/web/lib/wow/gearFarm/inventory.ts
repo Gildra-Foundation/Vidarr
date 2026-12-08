@@ -14,6 +14,10 @@ import {inventoryModifiers,type InventoryExport} from "../gear/simcImport";
 import type {FarmActivity,FarmTarget} from "./types";
 import {retailSlots} from "../gear/slots";
 
+import {inventoryRanks} from "./inventoryRanks";
+import {getFarmSeason,type FarmSeason} from "./season";
+import {currencies} from "./resources";
+
 export async function resolveInventory(data:InventoryExport,input:Parameters<typeof resolveFarmRewards>[0]) {
   const {equipment,character,armory,signal,loadout}=input;
   const settings=input.settings!;
@@ -38,14 +42,30 @@ export async function resolveInventory(data:InventoryExport,input:Parameters<typ
   if(!probes.length)return {options,activity,skipped:data.skipped};
   const ids=[...new Set(probes.map(p=>p.row.id))];
   const entities=await lookupGearEntities(ids,input.locale==="ru"?"ru_RU":"en_US",signal);
-  const metadata=await resolveAuctionVariants({farmBuild:roleBuildFor(theme.role),offers:probes.map(({slot,offer})=>({slot,offer})),spec:theme.slug,
+  let live:FarmSeason|undefined,limited=false;
+  if(character.level===90&&(currencies.some(c=>settings[c])||Object.values(data.marks).some(m=>m.character>0))){
+    try {live=await getFarmSeason(signal);}
+    catch {signal.throwIfAborted();limited=true;}
+  }
+  type Probe=typeof probes[number]&{rank?:ReturnType<typeof inventoryRanks>[number]};
+  const expanded:Probe[]=[...probes];
+  if(live)for(const probe of probes) {
+    for(const rank of inventoryRanks(live,probe.row,probe.slotType,settings,data.marks)){
+      expanded.push({...probe,rank,offer:{...probe.offer,bonusIds:rank.bonusIds}});
+    }
+  }
+  const metadata=await resolveAuctionVariants({farmBuild:roleBuildFor(theme.role),offers:expanded.map(({slot,offer})=>({slot,offer})),spec:theme.slug,
     characterLevel:character.level,parallelBatches:true,batchLimit:64,signal});
   const accepted=new Set<number>();
-  for(const {slotType,row,copy,offer} of probes) {
+  const originals=new Set<string>();
+  let confirmedRanks=0;
+  for(const {slotType,row,copy,offer,rank} of expanded) {
     const actual=metadata.variants.get(auctionVariantKey(offer)),entity=entities.find(e=>e.externalId===row.id);
     const current=equipment.find(e=>e.slotType===slotType);
     if(row.craftingQuality&&metadata.engine!==roleEngine&&!usesAuditedItemParser(metadata.engine))continue;
-    if(!current||!actual||actual.error||actual.requiredLevel>character.level||!entity)continue;
+    if(!current||!actual||actual.error||actual.itemId!==row.id||actual.requiredLevel>character.level||!entity)continue;
+    const identity=(level:number)=>JSON.stringify([copy,slotType,level,actual.inventoryType,actual.itemClassId,actual.itemSubclassId,actual.setId]);
+    if(rank&&(!originals.has(identity(rank.upgrade.from))||actual.itemLevel!==rank.level||actual.inventoryType!==rank.inventoryType))continue;
     const candidate=farmCandidate(withVariant(entity,offer,actual),{classId:character.playableClass.id,specId,
       characterLevel:character.level,raceId:character.playableRace.id,faction:character.faction.type,
       slotType,currentItemLevel:current.itemLevel,anchorItemClassId:-1,anchorItemSubclassId:-1,
@@ -53,18 +73,22 @@ export async function resolveInventory(data:InventoryExport,input:Parameters<typ
     if(!candidate||actual.itemClassId!==candidate.itemClassId||actual.itemSubclassId!==candidate.itemSubclassId||
        actual.inventoryType!==candidate.inventoryType)continue;
     const variant=resolvedAuctionVariant(offer,actual,metadata.engine);
+    if(rank&&live)variant.sourceArtifactId=live.hash;
     candidate.itemLevel=actual.itemLevel;candidate.variants=[variant];
     candidate.constraints.uniqueEquipped||=actual.uniqueEquipped;
     candidate.constraints.setId=actual.setId||candidate.constraints.setId;
     const customization={enchantId:row.enchantId,gemIds:row.gemIds};
     const target:FarmTarget={slotType,itemId:row.id,entityId:entity.id,name:entity.name,iconUrl:entity.iconUrl,
       currentItem:current.presentation,currentItemId:current.itemId,currentItemLevel:current.itemLevel,
-      quality:actual.quality,itemLevel:actual.itemLevel,stats:actual.stats,bonusIds:row.bonusIds,modifiers:offer.modifiers,
+      quality:actual.quality,itemLevel:actual.itemLevel,stats:actual.stats,bonusIds:offer.bonusIds,modifiers:offer.modifiers,
+      ...(rank?{upgrade:rank.upgrade}:{}),
       encounterName:name,encounterId:copy+1,verification:"variant_verified",imported:customization};
     const option={activityId:activity.id,target,candidate,variantKey:variant.key,customization,copy};
     try {prepareFarmSet({settings,equipment:armory.equipment,loadout,specId},[option]);}catch{continue;}
+    if(rank)confirmedRanks++;
+    else originals.add(identity(actual.itemLevel));
     accepted.add(copy);
     options.push(option);activity.targets.push(target);
   }
-  return {options,activity,skipped:data.skipped+new Set(probes.map(p=>p.copy)).size-accepted.size};
+  return {options,activity,limited:limited||confirmedRanks<expanded.length-probes.length,skipped:data.skipped+new Set(probes.map(p=>p.copy)).size-accepted.size};
 }

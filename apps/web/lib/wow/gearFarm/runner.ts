@@ -177,7 +177,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     activities.push(owned.activity);
     rewards.options.push(...owned.options);
     rewards.exactVariants+=new Set(owned.options.map(o=>o.variantKey)).size;
-    sourceSearchLimited ||= owned.skipped>0;
+    sourceSearchLimited ||= owned.skipped>0||!!owned.limited;
   }
   const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
   if (!theme) throw new Error("specialization_unresolved");

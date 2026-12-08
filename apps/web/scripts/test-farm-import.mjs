@@ -135,3 +135,30 @@ assert.deepEqual(replaceImportedBudget(fresh),{selectedSlots:["HEAD"],budgetGold
 assert.deepEqual(replaceImportedBudget(old,{importId:"empty",resources:{}}),{selectedSlots:["HEAD"],budgetGold:500,importId:"empty"});
 assert.deepEqual(upgradeSteps({bonuses:{1:{upgrade:{group:617,level:1,seasonId:37}}}},1,fresh),[]);
 console.log("PASS sparse and empty imports remove unaffordable ranks without changing slots or gold");
+import {inventoryRanks} from "../lib/wow/gearFarm/inventoryRanks.ts";
+const track=[4,5,6].map((level,i)=>({level,bonusId:12844+i,group:617,itemLevel:315+i*3,seasonId:37,currency:{id:3445,amount:20}}));
+const source={items:new Map([[159337,{inventoryType:10}]]),tracks:{617:track},bonuses:{
+  3:{id:3},4:{id:4},5:{id:5,dropLevelCurve:{}},6:{id:6,itemLevel:{amount:92,squishEra:1}},
+  ...Object.fromEntries(track.map(upgrade=>[upgrade.bonusId,{upgrade,itemLevel:{amount:upgrade.itemLevel,squishEra:2}}]))
+}};
+const gloves={id:159337,bonusIds:[3,12844,4],dropLevel:90,enchantId:9,gemIds:[10]};
+const choices=(hero,character,changes={},table=source)=>inventoryRanks(table,{...gloves,...changes},"HANDS",{hero},{8:{character,account:321}});
+for(const [hero,mark,costs] of [[19,0,[]],[20,0,[20]],[39,0,[20]],[40,0,[20,40]],[0,318,[0]],[20,318,[0,20]],[0,321,[0,0]]]){
+  const steps=choices(hero,mark);
+  assert.deepEqual(steps.map(s=>s.upgrade.cost),costs);
+  assert.deepEqual(steps.map(s=>s.bonusIds),costs.map((_,i)=>[3,12845+i,4]));
+}
+assert.deepEqual(gloves.bonusIds,[3,12844,4]);
+for(const changes of [{id:1},{bonusIds:[12844,12844]},{bonusIds:[12844,12845]},{bonusIds:[5,12844]},
+  {bonusIds:[6,12844]},{bonusIds:[12844,999]},{bonusIds:[3]},{bonusIds:[12846]},{craftedStats:[1,2]},
+  {craftingQuality:5},{redirectedBaseStats:1}])assert.deepEqual(choices(40,321,changes),[]);
+for(const change of [{seasonId:36},{bonusId:12845},{itemLevel:318},{group:618},{level:2}]){
+  const altered=structuredClone(source);
+  Object.assign(altered.bonuses[12844].upgrade,change);
+  assert.deepEqual(choices(40,321,{},altered),[]);
+}
+const ranked=choices(40,0).map(({upgrade})=>({copy:0,target:{upgrade}}));
+assert.throws(()=>farmSetCost(ranked,{hero:60}),/inventory_copy_reused/);
+assert.throws(()=>farmSetCost([ranked[0],{...ranked[1],copy:1}],{hero:59}),/resource_budget/);
+assert.equal(farmSetCost([ranked[0],{...ranked[1],copy:1}],{hero:60}),0);
+console.log("PASS inventory ranks preserve other bonuses, enforce character thresholds, single copies and joint cost");
