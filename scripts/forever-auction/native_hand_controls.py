@@ -1,15 +1,19 @@
 """Bind last-slot comparisons to measured preset equipment and source eligibility."""
 
 import json
+from copy import deepcopy
 from pathlib import Path
 
 from calibrate import digest
-from inventory import FOREVERSIMS
+from inventory import FOREVERSIMS, WOWSIMS
+from mob_placements import creature_type
 from native_hands import translate
-from variants import CATALOG_SHA256, Variant
+from variants import CATALOG_SHA256, MarketCatalog, Variant
 
 ORC = "warrior-fury-orc-control"
 HORDE_ROUTES = {9400: 6906, 9401: 6906, 9403: 6908}
+CREATURE_TABLE = Path(__file__).with_name("native-creature-slots.json")
+CREATURE_HASH = "b09e8d4cef5d4616a3218b410bfd1b04b3d1ade67c083226031eacbf75e4cafa"
 STANDARD_TABLE = Path(__file__).with_name("native-hands.json")
 STANDARD_HASH = "63119e424ea1dc18489928cbd8aa30ab448d58724a46fbedf1e216b68416d56f"
 PLACEMENT_SLOTS = {"MainHand": "main_hand", "OffHand": "off_hand", "Ranged": "ranged"}
@@ -29,6 +33,30 @@ def read_table(path, expected):
     except (OSError, ValueError, TypeError, KeyError):
         pass
     raise ValueError("Invalid native placement controls")
+
+
+def conditional_table(table, spec, ident, slot, player):
+    if not player:
+        raise ValueError("Unverified native placement")
+    item = player.catalog.items.get(ident)
+    if not item or not item.get("mobTypes"):
+        raise ValueError("Unverified native placement")
+    measured = read_table(CREATURE_TABLE, CREATURE_HASH)
+    target = creature_type(player.request["encounter"])
+    if (
+        target is None
+        or measured["reference"] != WOWSIMS
+        or measured["items"].get(str(ident)) != digest(item)
+    ):
+        raise ValueError("Unverified conditional item or target")
+    matches = [
+        [s, i, k, row]
+        for s, i, k, t, row in measured["placements"]
+        if (s, i, k, t) == (spec, ident, slot, target)
+    ]
+    if len(matches) != 1:
+        raise ValueError("Unverified creature placement")
+    return table | {"placements": matches, "target": target, "item": digest(item)}
 
 
 def bind(spec, engine, profile, original, player, book, swaps):
@@ -71,7 +99,7 @@ def bind(spec, engine, profile, original, player, book, swaps):
         table = read_table(STANDARD_TABLE, STANDARD_HASH)
     slot = PLACEMENT_SLOTS[change["slot"]]
     if not any(row[:3] == [spec, ident, slot] for row in table["placements"]):
-        raise ValueError("Unverified native placement")
+        table = conditional_table(table, spec, ident, slot, player)
     if table["controls"].get(spec) != [
         engine,
         profile["race"],
@@ -81,7 +109,27 @@ def bind(spec, engine, profile, original, player, book, swaps):
     return spec, profile, original, table
 
 
-def checked_row(table, catalog, engine, spec, slot, ident, native_id):
+def checked_row(table, catalog, engine, spec, slot, ident, native_id, *, target=None):
+    if target is not None or "target" in table:
+        item = deepcopy(catalog.items[ident])
+        if (
+            type(target) is not int
+            or target != table.get("target")
+            or digest(item) != table.get("item")
+        ):
+            raise ValueError("Different conditional placement")
+        # Translate just this one verified variant. Keep the primary engine's
+        # original item and the process-wide catalog untouched.
+        conditions = item.pop("mobTypes")
+        scaling = item["scalingOptions"]["0"]
+        (bonus,) = scaling.pop("mobTypeStats")
+        if conditions != bonus["mobTypes"]:
+            raise ValueError("Different creature types")
+        if target in conditions:
+            stats = scaling.setdefault("stats", {})
+            for field, amount in bonus["stats"].items():
+                stats[field] = stats.get(field, 0) + amount
+        catalog = MarketCatalog([item], [])
     row = translate(catalog, ident, engine, native_id)
     if (
         slot not in row["equipSlots"]

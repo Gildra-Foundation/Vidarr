@@ -520,3 +520,27 @@ done
 python3 "$f/verify_creature_slot_evidence.py" --reports "$slots" \
   --database "$FOREVER_DATABASE" --bundle "$FOREVER_NATIVE_BUNDLE"
 ```
+
+### Допуск условных предметов в дополнительный расчёт
+
+```sh
+python3 "$f/export_creature_slots.py" --reports "$slots" --database "$FOREVER_DATABASE" \
+  --bundle "$FOREVER_NATIVE_BUNDLE" --output "$out/native-creature-slots.json"
+cmp "$out/native-creature-slots.json" "$f/native-creature-slots.json"
+python3 "$f/verify_conditional_adapter.py" --reports "$slots" --database "$FOREVER_DATABASE"
+```
+
+Эталонные 155 размещений требуют совпадения исходной карточки, версии движков, класса, слота, типа противника и результата преобразования. Для неподходящих целей проверено только состояние бонуса на конкретной цели. Отдельно проверяются 15 отказов и подмены типа противника до и после выбора записи. Общее число проверенных отказов равно 1 410. После каждого расчёта исходный каталог должен остаться неизменным.
+
+Команды для двух версий обработчика DEV используют один каталог отчётов. Первые две выполняются до обновления, последние две после него.
+
+```sh
+python3 "$f/verify_dev_hands.py" --reports "$out" --conditional before
+python3 "$f/verify_dev_hands.py" --reports "$out" --conditional replay --primary-only \
+  --reference "$FOREVER_REFERENCE_BUNDLE" --native "$FOREVER_NATIVE_BUNDLE" --database "$FOREVER_DATABASE"
+node apps/web/scripts/verify-gear-sets-dev.mjs "$out" --conditional-slots
+python3 "$f/verify_dev_hands.py" --reports "$out" --conditional replay \
+  --reference "$FOREVER_REFERENCE_BUNDLE" --native "$FOREVER_NATIVE_BUNDLE" --database "$FOREVER_DATABASE"
+```
+
+Проверить Даларан и Алькац против гуманоида и дракона, по четыре варианта отображения для каждого из восьми поисков. В Даларане для охотника с целью-гуманоидом расчёт WoWSims сохраняется, а вторичная оценка недоступна. При смене цели на дракона дополнительная оценка должна появиться без активации бонуса. У разбойника и воина подтверждаются оба состояния.

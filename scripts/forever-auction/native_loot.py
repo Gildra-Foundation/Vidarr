@@ -204,7 +204,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     if hand_table is not None:
         slot, = changed
         ident, = ids
-        row = checked_row(hand_table,player.catalog,engine,spec,slot,ident,translated[slot])
+        row = checked_row(hand_table,player.catalog,engine,spec,slot,ident,translated[slot],target=target)
         source = catalog_data(bundle,engine,ids,[row])
     else:
         source = combat_data(bundle,engine,player.catalog,ids,loadouts,placement=placement,target=target)
