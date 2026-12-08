@@ -1,4 +1,5 @@
 import "server-only";
+import {comparisonCopy} from "@/lib/wow/gear/comparisonCopy";
 import {talentSpecThemes} from "@/lib/talentSpecThemes";
 import {auctionVariantKey,resolvedAuctionVariant} from "../auctionItemVariant";
 import {resolveAuctionVariants} from "../auctionVariantResolver";
@@ -20,7 +21,7 @@ export async function resolveInventory(data:InventoryExport,input:Parameters<typ
   const vault=!!settings.vault;
   const rows=vault?data.vault:data.bags;
   const selected:readonly string[]=settings.selectedSlots??retailSlots;
-  const name=vault?(input.locale==="ru"?"Личное хранилище":"Personal Vault"):(input.locale==="ru"?"Сумки и банк":"Bags and bank");
+  const name=vault?(comparisonCopy[input.locale??"en"].vault):(comparisonCopy[input.locale??"en"].bags);
   const activity:FarmActivity={id:vault?"personal-vault":"inventory",slug:"inventory",group:"inventory",name,
     difficulty:"world",vault,access:"level_condition_met",sourceUrl:"https://github.com/simulationcraft/simc-addon",
     sourceVerifiedAt:new Date().toISOString(),lootItemsChecked:rows.length,variantsUnverified:0,targets:[]};

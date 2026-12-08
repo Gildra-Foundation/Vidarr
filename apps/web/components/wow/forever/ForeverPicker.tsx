@@ -1,4 +1,5 @@
 "use client";
+import {comparisonCopy} from "@/lib/wow/gear/comparisonCopy";
 import {GearComparison} from "../shared/GearComparison";
 import type {Snapshot} from "@/lib/wow/gear/comparison";
 import {parseSimcExport} from "@/lib/wow/gear/simcImport";
@@ -115,24 +116,24 @@ function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:b
     } catch {setFailed(true);} finally {setBusy(false);}
   }
   return <details className={styles.weights} data-forever-library>
-    <summary>{ru?"Сохранённые подборы":"Saved searches"} · {rows.length} / 6</summary>
-    <p>{ru?"Хранятся 7 дней с начала поиска. Цены на момент расчёта.":"Kept for 7 days from search start. Prices are historical."}</p>
+    <summary>{comparisonCopy[ru?"ru":"en"].saved} · {rows.length} / 6</summary>
+    <p>{comparisonCopy[ru?"ru":"en"].retention}</p>
     {job?.state==="done"&&rows.length<6&&!rows.some(x=>x.id===job.id)&&<>
-      <AtlasInput aria-label={ru?"Название":"Name"} maxLength={48} value={name} onChange={e=>setName(e.target.value)}/>
-      <AtlasButton disabled={busy||!name.trim()} onClick={()=>void change(job.id,name)}>{ru?"Сохранить":"Save"}</AtlasButton></>}
+      <AtlasInput aria-label={comparisonCopy[ru?"ru":"en"].name} maxLength={48} value={name} onChange={e=>setName(e.target.value)}/>
+      <AtlasButton disabled={busy||!name.trim()} onClick={()=>void change(job.id,name)}>{comparisonCopy[ru?"ru":"en"].save}</AtlasButton></>}
     {rows.map(x=><div key={x.id} className={styles.saved}>
       <AtlasButton variant="ghost" disabled={busy||active(job)} onClick={()=>open(x.id)}>{x.label}</AtlasButton>
-      {!!snapshot(x)&&<AtlasCheckbox id={"fa-saved-"+x.id} label={ru?"Сравнить":"Compare"} checked={chosen.includes(x.id)}
+      {!!snapshot(x)&&<AtlasCheckbox id={"fa-saved-"+x.id} label={comparisonCopy[ru?"ru":"en"].compare} checked={chosen.includes(x.id)}
         disabled={!chosen.includes(x.id)&&chosen.length===2} onCheckedChange={on=>setChosen(old=>on?[...old,x.id]:old.filter(id=>id!==x.id))}/>}
-      <AtlasButton variant="ghost" disabled={busy} onClick={()=>void change(x.id,null)}>{ru?"Удалить":"Delete"}</AtlasButton>
+      <AtlasButton variant="ghost" disabled={busy} onClick={()=>void change(x.id,null)}>{comparisonCopy[ru?"ru":"en"].remove}</AtlasButton>
     </div>)}
     {left&&right&&a&&b&&<GearComparison left={{label:a.label,snapshot:left}} right={{label:b.label,snapshot:right}} ru={ru}/>}
-    {failed&&<p role="alert">{ru?"Не удалось обновить сохранения":"Could not update saved searches"}</p>}
+    {failed&&<p role="alert">{comparisonCopy[ru?"ru":"en"].failed}</p>}
   </details>;
 }
 
 function SwapItem({name,record,lang}:{name?:string|null;record?:ForeverRecord|null;lang:Lang}) {
-  if (!name) return <span aria-label={lang==="ru"?"Пусто":"Empty"}>—</span>;
+  if (!name) return <span aria-label={comparisonCopy[lang].empty}>—</span>;
   if (!record?.icon) return <span>{name}</span>;
   const label=record.name[lang]??name;
   return <AtlasTooltip content={<div className={styles.tip}><RecordTooltip record={record} lang={lang}/></div>} focusable>
@@ -160,9 +161,9 @@ function Recommendation({ row, value, lang, finished, records,checks }: { checks
         {c.sources?.map(route=><div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
           {instanceName(route.zone,lang)} · {instanceName(route.boss,lang)}</a></div>)}
         {finished && checks && c.item?.id && c.acquisition!=="owned" && <AtlasCheckbox id={"fa-done-"+(value?"value":"dps")+c.slot}
-          label={ru?"Уже получил":"Obtained"} checked={checks.done.includes(c.item.id)}
+          label={comparisonCopy[ru?"ru":"en"].obtained} checked={checks.done.includes(c.item.id)}
           onCheckedChange={()=>checks.toggle(c.item!.id!)}/>}
-        {c.acquisition==="owned" && <small> · {ru?"Уже есть":"Owned"}</small>}
+        {c.acquisition==="owned" && <small> · {comparisonCopy[ru?"ru":"en"].owned}</small>}
       </li>)}</ul> :
         <p>{copy.equipped}</p>}
       {!!row.purchases.length && <details><summary>{copy.buyouts}</summary><ul>{row.purchases.map(p=>
@@ -183,7 +184,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const primary=scenario==="profile"?undefined:{scenario,fightLengthSeconds:Number(seconds),targets:Number(targets)};
   const sameAsPrimary=(name:Scenario)=>primary?.scenario===name && primary.fightLengthSeconds===encounters[name].seconds && primary.targets===encounters[name].targets;
   const [options,setOptions]=useState<Options|null>(null);
-  const [demo,setDemo]=useState("warrior-fury"), [house,setHouse]=useState(0), [budget,setBudget]=useState("10000");
+  const [demo,setDemo]=useState("warrior-fury"), [preferredHouse,setHouse]=useState(0), [budget,setBudget]=useState("10000");
   const [inventory,setInventory]=useState("");
   const [file,setFile]=useState<File|null>(null), [selected,setSelected]=useState<number[]>([]), [mode,setMode]=useState("quick");
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
@@ -202,11 +203,9 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     }).catch(e=>{if(live) setError(e.message)});
     return ()=>{live=false};
   },[reload]);
-  useEffect(()=>{
-    if(!options) return;
-    const valid=options.houses.filter(h=>!faction||h.faction===faction||h.faction===3);
-    setHouse(prev=>valid.some(h=>h.id===prev)?prev:(valid.find(h=>h.id===(faction===2?113:111))??valid[0])?.id??0);
-  },[options,faction]);
+  const validHouses=options?.houses.filter(h=>!faction||h.faction===faction||h.faction===3)??[];
+  const house=validHouses.some(h=>h.id===preferredHouse)?preferredHouse:
+    (validHouses.find(h=>h.id===(faction===2?113:111))??validHouses[0])?.id??0;
   useEffect(()=>{
     if(!jobId) return;
     let live=true, timer:ReturnType<typeof setTimeout>;
