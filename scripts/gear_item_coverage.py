@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from gear_acceptance import RAIDS, evaluate
+from gear_area_audit import placements
 
 TARGETS = {
     1: "Зверь",
@@ -56,7 +57,7 @@ def text(value):
     return value
 
 
-def export(root, database):
+def export(root, database, area_sets=None):
     audit = evaluate(root)
     for check in (
         "dungeons", "nativeVectors", "armorControls", "creatureControls",
@@ -99,6 +100,11 @@ def export(root, database):
         for spec, ident, slot, _ in table["placements"]:
             race = table["controls"][spec][1]
             controls[ident].append(f"{spec} / {slot} / {race}")
+    if area_sets is not None:
+        for r in placements(area_sets):
+            if r["id"] not in routes or items[r["id"]].get("setId") != r["setId"]:
+                raise ValueError("Missing or different dungeon set piece")
+            controls[r["id"]].append(f"{r['spec']} / {r['slot']} / одна часть комплекта")
     if not controls.keys() <= routes.keys():
         raise ValueError("Check without a dungeon source")
     rows = []
@@ -121,7 +127,8 @@ def export(root, database):
                 why,
             ]
         )
-    with (root / "forever-coverage.csv").open(
+    output = root if area_sets is None else area_sets
+    with (output / "forever-coverage.csv").open(
         "w", encoding="utf-8-sig", newline=""
     ) as stream:
         writer = csv.writer(stream, delimiter=";")
@@ -143,5 +150,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reports", type=Path)
     parser.add_argument("database", type=Path)
+    parser.add_argument("--area-sets", type=Path, help="Include both additional engine passes and write the CSV here")
     args = parser.parse_args()
-    export(args.reports, args.database)
+    export(args.reports, args.database, args.area_sets)
