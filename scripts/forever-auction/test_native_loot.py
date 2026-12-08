@@ -52,3 +52,40 @@ class NativeDrops(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"collision"):
                 with combat_data(bundle,"paladin",self.catalog,{30}):
                     self.fail()
+
+class NativeReceipt(unittest.TestCase):
+    def setUp(self):
+        from test_market_search import Picker, Fights
+        from variants import Variant
+        from market_search import run
+        from player_gear import PlayerGear
+        case = Picker()
+        case.setUp()
+        self.player = PlayerGear(case.p,case.catalog)
+        self.book = case.book
+        self.book.drops[Variant(3)] = [dict(boss="fixture")]
+        self.winner = run(Fights(),case.p,case.catalog,self.book,1,10000,[10,11],"full",iterations=4)["bestDps"]
+
+    def test_require_exact_market_and_dungeon_acquisitions(self):
+        from native_loot import verified_swaps
+        from copy import deepcopy
+        def verify(winner,budget=10000,slots=(10,11)):
+            return verified_swaps(self.player,self.book,winner,budget,slots)
+        self.assertEqual(verify(self.winner),self.winner["changes"])
+        for patch in (dict(copper=0),dict(lots=[]),dict(purchases=[]),dict(lots=[11,11])):
+            with self.assertRaises(ValueError):
+                verify(self.winner|patch)
+        for key,value in (("slot","Head"),("oldItem",{}),("item",{"id":2,"enchant":22}),
+                          ("item",{"id":2,"randomSuffix":1}),("acquisition","owned")):
+            altered = deepcopy(self.winner)
+            altered["changes"][0][key] = value
+            with self.assertRaises(ValueError):
+                verify(altered)
+        with self.assertRaises(ValueError):
+            verify(self.winner,budget=9999)
+        with self.assertRaises(ValueError):
+            verify(self.winner,slots=[10])
+        altered = deepcopy(self.winner)
+        next(c for c in altered["changes"] if c["acquisition"]=="loot")["sources"][0]["boss"]="other"
+        with self.assertRaises(ValueError):
+            verify(altered)

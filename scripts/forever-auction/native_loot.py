@@ -9,7 +9,7 @@ from auctions import equipment, with_gear, EquipLimits
 from calibrate import Scorer, SLOTS, paired, preset
 from inventory import FOREVERSIMS
 from market_stats import market_components
-from player_gear import SLOTS as WIRE
+from player_gear import SLOTS as WIRE, Worn
 from variants import Variant
 
 NATIVE_SLOTS = list(SLOTS)[:17]
@@ -74,7 +74,43 @@ def combat_data(bundle,engine,catalog,ids):
         yield folder
 
 
-def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=False,verify=False):
+def verified_swaps(player,book,winner,budget,slots):
+    """Rebuild the equipped set and receipt before replaying either goal."""
+    from loot_sources import changes_for
+    gear = list(player.original)
+    seen = set()
+    swaps = winner["changes"]
+    for change in swaps:
+        slot = WIRE.index(change["slot"])
+        worn = Worn.from_item(change["item"])
+        if (slot in seen or slots is not None and slot not in slots or not worn.base or
+                worn.enchant or worn.suffix or set(change["item"])!={"id"} or
+                change["oldItem"]!=gear[slot].proto() or worn.base not in player.catalog.items or
+                slot not in player.eligible_slots(player.catalog.items[worn.base]) or
+                change["acquisition"] not in ("market","loot")):
+            raise ValueError("Unverified source or slot")
+        seen.add(slot)
+        gear[slot] = worn
+    if not seen or not player.valid(gear) or changes_for(player,gear,book)!=swaps:
+        raise ValueError("Different equipped set or source")
+    receipt = player.receipt(gear,book,budget)
+    if not receipt or receipt!=(winner["copper"],tuple(winner["lots"])):
+        raise ValueError("Different buyouts")
+    lots = set(receipt[1])
+    purchases = [dict(id=lot.id,name=player.catalog.name(v),copper=lot.copper,quantity=lot.quantity)
+                 for v in sorted({w.variant for w in gear if w.base})
+                 for lot in book.by_item.get(v,()) if lot.id in lots]
+    if (len(lots)!=len(receipt[1]) or purchases!=winner["purchases"] or
+            sum(lot["copper"] for lot in purchases)!=winner["copper"]):
+        raise ValueError("Different purchase details")
+    return swaps
+
+
+def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=False,verify=False,
+            *,winner=None,budget=0,slots=None):
+    if winner is not None:
+        if swaps!=verified_swaps(player,book,winner,budget,slots):
+            raise ValueError("Winner does not match swaps")
     engine,profile = preset(bundle/"data",spec)
     profile.update(iterations=iterations,seed=seed,duration=120)
     original = equipment(engine,profile)
@@ -84,14 +120,16 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         slot = WIRE.index(swap["slot"])
         ident = swap["item"].get("id")
         key = NATIVE_SLOTS[slot]
-        if (key in changed or not ident or Variant(ident) not in book.drops or
+        if (key in changed or not ident or (winner is None and Variant(ident) not in book.drops) or
                 set(swap["item"])!={"id"} or slot not in player.eligible_slots(player.catalog.items[ident])):
             raise ValueError("Unverified native swap")
-        if empty:
+        if empty or (winner is not None and swap["oldItem"]=={}):
             original[key] = 0
         changed[key] = ident
         ids.add(ident)
-    if not ids or ids.intersection(original.values()) or not EquipLimits(player.catalog.items).valid(original|changed):
+    if (not ids or ids.intersection(original.values()) or
+            not all(i in player.catalog.items for i in original.values() if i) or
+            not EquipLimits(player.catalog.items).valid(original|changed)):
         raise ValueError("Incompatible native control")
     control = with_gear(engine,profile,original)
     translated = {slot:engine_id(engine,ident) for slot,ident in changed.items()}
@@ -109,7 +147,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     return dict(engine="ForeverSims",revision=FOREVERSIMS,preset=spec,iterations=iterations,seed=seed,
                 duration=120,baseline=statistics.mean(before["scores"]),dps=statistics.mean(after["scores"]),
                 gain=delta["dpsPerUnit"],standardError=delta["standardError"],changes=changed,
-                controlLimitations=limitations(before),trialLimitations=limitations(after))
+                controlLimitations=limitations(before),trialLimitations=limitations(after),
+                emptySlots=[slot for slot in changed if not original.get(slot)])
 
 
 if __name__=="__main__":
