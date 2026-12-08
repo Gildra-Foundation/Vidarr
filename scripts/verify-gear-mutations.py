@@ -8,6 +8,7 @@ from pathlib import Path
 import gear_effect_audit as effects
 import gear_hand_audit as h
 import gear_inventory_audit as inventory_audit
+import gear_tank_alternatives as tank_alternatives
 import gear_healing_audit as healing
 from gear_acceptance import creature_interactions, live_price_views, market_tooltips, mob_domain, mob_searches, raid_guard
 
@@ -36,6 +37,22 @@ def verify(d):
         return dict(group=name, passedOriginal=True, rejected=passed)
 
     rows = [
+        cases(
+            "tankAlternatives", tank_alternatives.verified,
+            [read("tank-direct-alternatives"), read("tank-alternatives")],
+            [
+                ("changed direct DTPS", [0,"rows",0,"trials",1,"dtps"], 0),
+                ("changed ranking", [1,1,"rows",1,"percent"], 1),
+                ("wrong slot", [1,0,"rows",1,"slot"], "WRIST"),
+                ("unsafe swap recommended", [1,0,"rows",3,"eligible"], True),
+                ("missing magic check", [1,0,"rows",1,"tank"], []),
+                ("lost alternative", [1,1,"rows",1,"eligible"], False),
+                ("wrong engine", [1,0,"rows",0,"tank",0,"engine"], "old"),
+                ("concealed deaths", [1,1,"rows",1,"tank",1,"after","deaths"], 1),
+                ("altered margin", [1,0,"rows",1,"comparisons",1,"margin"], 0),
+                ("extra run", [1,1,"executions"], 9),
+            ],
+        ),
         cases(
             "handArmor", inventory_audit.measurements,
             [read("inventory-armor/"+k) for k in ("final/hand-armor","repeat/hand-armor","native-hand-armor")],
