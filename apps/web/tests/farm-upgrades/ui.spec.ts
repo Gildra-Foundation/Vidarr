@@ -627,3 +627,31 @@ test("healer routes omit weaker swaps and prefer the safe item in the same slot"
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
   if(process.env.FARM_HEALER_SHOTS)await view.screenshot({path:process.env.FARM_HEALER_SHOTS+"/"+info.project.name+".png"});
 });
+
+import tankAlternatives from "./tank-alternatives.json";
+test("tank fallback keeps the accepted item in both the slot and dungeon priority",async({page},info)=>{
+  // Real DEV measurements. Supply neutral source labels in the isolated UI.
+  const [risk,safe]=tankAlternatives.map(t=>({...good,...t,entityId:String(t.itemId),name:"Control "+t.itemId,
+    deltaDps:undefined,deltaPercent:undefined,marginPercent:undefined}));
+  const ru=info.project.metadata.locale==="ru";
+  const accepted=ru?"Берлога Налоракка":"Den of Nalorakk";
+  const rejected=ru?"Храм Сетралисс":"Temple of Sethraliss";
+  await mockFarm(page,{...result([]),role:"tank",activities:[
+    {...location,name:rejected,targets:[risk]},{...location,id:"alternative",name:accepted,targets:[safe]}]});
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  await page.getByRole("button",{name:start}).click();
+  const view=page.locator("[data-farm-role=tank]");
+  const priority=view.locator("[data-farm-priority]");
+  await expect(priority).toContainText(accepted);
+  await expect(priority).not.toContainText(rejected);
+  await expect(view.getByRole("button",{name:/^Control 251153,/})).toBeVisible();
+  await expect(view.getByRole("button",{name:/^Control 159327,/})).toHaveCount(0);
+  await expect(view).not.toContainText("DPS");
+  await view.locator("summary").filter({hasText:"SimC"}).press("Enter");
+  await expect(view.getByText(ru?/Урона меньше/:/Less damage taken/).first()).toBeVisible();
+  await expect(view.locator("[data-tank-warning]")).toHaveCount(0);
+  await page.evaluate(()=>document.fonts.ready.then(()=>true));
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+  if(process.env.FARM_FALLBACK_SHOTS)await view.screenshot({path:process.env.FARM_FALLBACK_SHOTS+"/"+info.project.name+".png"});
+});
