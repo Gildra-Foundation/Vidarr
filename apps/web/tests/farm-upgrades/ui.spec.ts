@@ -24,7 +24,10 @@ async function mockFarm(page: Page, initial: unknown) {
       state.job = { id: `synthetic-job-${state.posts.length}`, scope: parseFarmScope(body), clientRequestId: String(body.clientRequestId),
         createdAt: Date.now(), expiresAt: Date.now() + 30 * 60_000, status: "completed", result: state.value, progress: null, error: null };
     } else {
-      const scope = parseFarmScope({ ...Object.fromEntries(params), ...(params.has("budgetGold") ? { budgetGold: Number(params.get("budgetGold")) } : {}), ...(params.has("selectedSlots") ? { selectedSlots: params.getAll("selectedSlots") } : {}), ...(params.has("mythicKeyLevel") ? { mythicKeyLevel: Number(params.get("mythicKeyLevel")) } : {}) });
+      const scope = parseFarmScope({ ...Object.fromEntries(params),
+        depth: Number(params.get("depth")??0), thisWeek:params.has("thisWeek"), vault:params.has("vault"),
+        excludedItems:params.get("excludedItems")?.split(",").map(Number), excludedBosses:params.get("excludedBosses")?.split(",").map(Number),
+        excludedSources:params.get("excludedSources")?.split(","), ...(params.has("budgetGold") ? { budgetGold: Number(params.get("budgetGold")) } : {}), ...(params.has("selectedSlots") ? { selectedSlots: params.getAll("selectedSlots") } : {}), ...(params.has("mythicKeyLevel") ? { mythicKeyLevel: Number(params.get("mythicKeyLevel")) } : {}) });
       const owned = state.job;
       const matches = owned && sameFarmScope(owned.scope, scope);
       if (request.method() === "DELETE") { state.deletes++; if (matches && owned) { owned.status = "cancelled"; owned.result = null; owned.progress = null; } }
@@ -190,4 +193,51 @@ test("mixed route, gold limit, advanced settings and recovery", async ({page}, i
   await budget.fill("251");
   await expect(page.locator("[data-farm-plan]")).toHaveCount(0);
   expect(state.posts).toHaveLength(1);
+});
+
+test("filter bosses, switch sets locally, go deeper and skip one item",async({page},info)=>{
+  const plan={deltaDps:1000,route:["synthetic"],costCopper:0,items:[{activityId:"synthetic",target:good}]};
+  const state=await mockFarm(page,{...result([good]),coverage:{simulations:15,remaining:12,searchLimited:true},
+    plan,alternatives:{cheap:plan,fast:{...plan,deltaDps:632},dps:plan}});
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  const filters=page.locator("[data-farm-filters]");
+  await filters.locator("> summary").click();
+  await filters.getByRole("button",{name:/Только рейд|Raid only/}).click();
+  await filters.getByLabel(/Пропустить убитых|Skip bosses/).check();
+  await filters.locator("details summary").click();
+  await filters.getByLabel(/Погребенные стражи|Entombed Sentinels/).uncheck();
+  await page.getByRole("button",{name:start}).click();
+  await page.locator("[data-farm-choice=fast]").click();
+  await expect(page.locator("[data-farm-plan]")).toContainText("632");
+  await page.locator("[data-farm-choice=cheap]").click();
+  await page.locator("[data-farm-choice=dps]").click();
+  expect(state.posts).toHaveLength(1);
+  expect(state.posts[0]).toMatchObject({thisWeek:true,excludedBosses:[2874]});
+  expect(state.posts[0].excludedSources).toHaveLength(10);
+  await page.locator("[data-farm-continue]").click();
+  await expect.poll(()=>state.posts.length).toBe(2);
+  expect(state.posts[1].depth).toBe(1);
+  await page.getByRole("button",{name:/Исключить и пересчитать|Exclude and recalculate/}).click();
+  await expect.poll(()=>state.posts.length).toBe(3);
+  expect(state.posts[2].excludedItems).toEqual([999001]);
+  await page.reload();
+  await expect(page.locator("[data-farm-plan]")).toBeVisible();
+  expect(state.posts).toHaveLength(3);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});
+
+test("Vault isolates one possible reward and tank view never reports DPS gain",async({page},info)=>{
+  const state=await mockFarm(page,{...result([{...good,verification:"variant_verified",roleGain:{gain:123,crit:-5,mastery:3,haste:4,versatility:0}}]),role:"tank"});
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+  await page.locator("[data-farm-options] summary").click();
+  await page.getByLabel(/^(Источники|Sources)$/).selectOption("vault");
+  await page.getByRole("button",{name:start}).click();
+  const view=page.locator("[data-farm-role=tank]");
+  await expect(view).toContainText("+123");
+  await expect(view).not.toContainText("DPS");
+  expect(state.posts[0]).toMatchObject({vault:true,dungeonDifficulty:"mythic-plus",mythicKeyLevel:2});
+  expect(state.posts[0]).not.toHaveProperty("sources");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
 });
