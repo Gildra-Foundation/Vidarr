@@ -69,9 +69,10 @@ const scenarios = Object.keys(encounters) as Scenario[];
 const preset = (scenario:Scenario):Encounter=>({scenario,fightLengthSeconds:encounters[scenario].seconds,targets:encounters[scenario].targets});
 type Damage = {dps:number;gain:number};
 type Comparison = Encounter & {baselineDps:number;bestDps:Damage;bestValue?:Damage};
+type WornItem={id?:number;randomSuffix?:number;enchant?:number};
 type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardError:number; copper:number;
   purchases:{name:string;id:number;quantity:number;copper:number}[]; changes:{slot:string;name:string|null;oldName?:string;enchantName?:string;
-    item?:{id?:number};oldItem?:{id?:number};acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
+    item?:WornItem;oldItem?:WornItem;acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type NativeCheck = {unsupported:true}|{unsupported?:false;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
 type Job = {inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
@@ -134,11 +135,13 @@ function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:b
   </details>;
 }
 
-function SwapItem({name,record,lang}:{name?:string|null;record?:ForeverRecord|null;lang:Lang}) {
+function SwapItem({name,record,lang,item}:{item?:WornItem;name?:string|null;record?:ForeverRecord|null;lang:Lang}) {
   if (!name) return <span aria-label={comparisonCopy[lang].empty}>—</span>;
   if (!record) return <span>{name}</span>;
-  const label=record.name[lang]??name;
-  return <AtlasTooltip content={<div className={styles.tip}><RecordTooltip record={record} lang={lang}/></div>} focusable>
+  const label=item?.randomSuffix?name:record.name[lang]??name;
+  const details=item?.randomSuffix?{...record,name:{en:name}}:record;
+  return <AtlasTooltip content={<div className={styles.tip}><RecordTooltip record={details} lang={lang}/>
+    {(item?.randomSuffix||item?.enchant)?<small>{foreverPickerCopy[lang].baseStats}</small>:null}</div>} focusable>
     <span className={styles.item} aria-label={label} role="img">
       <ResilientImage width={40} height={40} alt="" src={record.localIcon??foreverIconUrl(record.icon)} fallback={<span>{label}</span>}/>
     </span>
@@ -157,8 +160,8 @@ function Recommendation({ row, value, lang, finished, records,checks }: { checks
       <strong>{value ? fmt(row.gainPerGold ?? 0,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
       <p>{row.gain>=0?"+":""}{fmt(row.gain)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {fmt(row.gainStandardError)}</span>} · {gold(row.copper)}</p>
       {row.changes.length ? <ul>{row.changes.map(c=><li key={c.slot}>{ru?slotRu[slots.indexOf(c.slot)]??c.slot:c.slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2")} · <span className={styles.swap}>
-          <SwapItem name={c.oldName} record={c.oldItem?.id?records?.[c.oldItem.id]:null} lang={lang}/> →
-          <SwapItem name={c.name} record={c.item?.id?records?.[c.item.id]:null} lang={lang}/>
+          <SwapItem item={c.oldItem} name={c.oldName} record={c.oldItem?.id?records?.[c.oldItem.id]:null} lang={lang}/> →
+          <SwapItem item={c.item} name={c.name} record={c.item?.id?records?.[c.item.id]:null} lang={lang}/>
         </span>{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}
         {c.sources?.map(route=><div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
           {instanceName(route.zone,lang)} · {instanceName(route.boss,lang)}</a></div>)}
