@@ -310,6 +310,49 @@ def roll_domain(doc, options, engine):
     return bool(confirmed_rows) and min(confirmed_rows,key=lambda r:(-r["dps"],r["suffix"]))["suffix"]==doc["winner"]
 
 
+def bank_control(fmt,run,proof,engine,release):
+    # This gate validates the controlled export and search only. It cannot certify an in-game bank.
+    digest=hashlib.sha256((json.dumps(fmt,indent=2,ensure_ascii=False)+"\n").encode()).hexdigest()
+    if digest!="2879ada7378f555eade67d291d26aae4e1cf4a5b62d985b179b9fa981cdc3613":
+        return False
+    views=run["rows"]
+    winner=run["bestDps"]
+    refusals={"name","confirmed","edition","duplicate","account","missing","enchant"}
+    if not (fmt["personalExport"] is False and fmt["controlledClient"] is True and run["bankImport"] is True
+            and run["manualBags"] is False and run["inventoryCount"]==4 and run["inventorySkipped"]==0
+            and run["revision"]==release and run["engineRevision"]==engine and run["slots"]==[10,11]
+            and run["locations"]==["uldaman"] and run["mode"]=="full" and run["domainExhausted"] is True
+            and run["visited"]==int(run["domainSize"])==16 and run["scored"]==12
+            and run["simulationFights"]==5250 and proof["distinct"]==7 and proof["samples"]==750
+            and proof["mirrorsEqual"] is True and run["foreign"]==404 and run["rejected"]==dict.fromkeys(refusals,400)
+            and len(views)==4 and {(v["lang"],v["width"]) for v in views}==SCREENS
+            and all(v["overflow"]==0 and v["errors"]==[] and v["finished"] is True for v in views)
+            and confirmed(winner,run["baselineDps"],0) and not winner["lots"] and len(winner["changes"])==2):
+        return False
+    copies=[{},{"id":19147},{"id":11118,"randomSuffix":13089},{"id":11118,"randomSuffix":13093}]
+    domain=[[a,b] for a in copies for b in copies if not a.get("id")==b.get("id")==11118]
+    rows=proof["rows"]
+    if [r["rings"] for r in rows]!=domain:
+        return False
+    actual=[{},{}]
+    for change in winner["changes"]:
+        if change["oldItem"] or change["acquisition"]!="owned" or change.get("sources"):
+            return False
+        actual[("Finger1","Finger2").index(change["slot"])]=change["item"]
+    if actual!=[{"id":19147}]*2:
+        return False
+    pick=rows[domain.index(actual)]
+    for row in rows:
+        twin=rows[domain.index(row["rings"][::-1])]
+        if (row["error"]<0 or not math.isclose(row["dps"]-proof["baseline"],row["gain"],abs_tol=1e-8)
+                or any(row[k]!=twin[k] for k in ("gain","error","dps"))):
+            return False
+    return (pick["dps"]==max(row["dps"] for row in rows)
+            and all(math.isclose(a,b,abs_tol=1e-8,rel_tol=0) for a,b in (
+                (run["baselineDps"],proof["baseline"]),(winner["dps"],pick["dps"]),
+                (winner["gain"],pick["gain"]),(winner["gainStandardError"],pick["error"]))))
+
+
 def bag_copies(controls,proof,smoke,engine):
     ring={"id":19147}
     rolls=[{"id":11118,"random_suffix":s} for s in (13089,13093)]
@@ -582,7 +625,8 @@ def count_controls(counts,review,before,after,proof,engine,release):
         rates={"uldaman":dict(source="uldaman",samples={},counts={"6906/9401":seen})} if horde else {}
         views=run["views"]
         if not (old["observedRates"]=={} and run["observedRates"]==rates
-                and run==old|dict(observedRates=rates,views=views) and run["race"]==replay["race"]==race
+                and old["revision"]=="99fe2b5fbcdf78b0422d57598ac842fac329df26"
+                and run==old|dict(revision=release,observedRates=rates,views=views) and run["race"]==replay["race"]==race
                 and run["engineRevision"]==engine and run["revision"]==release and run["mode"]=="full"
                 and run["domainExhausted"] is True and run["locations"]==["uldaman"] and run["slots"]==[15]
                 and int(run["domainSize"])==run["visited"]==(3 if horde else 2) and run["scored"]==(2 if horde else 1)
@@ -862,6 +906,9 @@ def evaluate(root):
         replay=read("forever-suffix-replay")
         return (replay["engine"]==read("replay-final/wowsims")["engine"] and
                 roll_catalog(read("suffix-drops"),read("replay-final/drops"),replay,read("forever-roll-icons")))
+    def controlled_bank():
+        return bank_control(read("forever-bank-format"),read("forever-bank-dev"),read("forever-bank-replay"),
+                            read("replay-final/wowsims")["engine"],read("dev-smoke")["foreverWorker"])
     def copies():
         return bag_copies(read("forever-bag-copies"),read("forever-bag-replay"),read("dev-smoke"),
                           read("replay-final/wowsims")["engine"])
@@ -1172,7 +1219,7 @@ def evaluate(root):
                 all(report[s]=="healthy" for s in ("web","api","forever-market","simulation","postgres","edge")) and
                 report["foreverWorker"]==read("forever-mixed-dev")["revision"] and
                 all(row["revision"]==report["foreverWorker"] for row in read("forever-nine-dev")))
-    for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("itemCountUI",counted),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
+    for name,fn in [("dungeons",dungeons),("restoredDrops",restored),("missingRateReview",rate_review),("itemCountUI",counted),("dropEquipment",equipment),("conditionalCatalog",rolls),("conditionalWinner",roll_winner),("foreverBagFormat",bags),("foreverBagCopies",copies),("controlledBank",controlled_bank),("dungeonCrosscheck",secondary),("additionalUI",additional),("raidRoster",roster),("raidDrops",raids),("nativePresets",native),
             ("nativeVectors",vectors),("setControls",set_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),

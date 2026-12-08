@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -83,6 +83,37 @@ class Acceptance(unittest.TestCase):
         altered=deepcopy(counts)
         altered["stratholme"]["10440/13505"]["seen"]=3
         self.assertFalse(check(proof,altered))
+
+    def test_controlled_bank_cannot_count_as_personal_or_reuse_physical_slots(self):
+        proof=json.loads((Path(__file__).parent/"fixtures/forever-bank-control.json").read_bytes())
+        engine=proof["dev"]["engineRevision"]
+        release=proof["dev"]["revision"]
+        def check(data):
+            return bank_control(data["format"],data["dev"],data["replay"],engine,release)
+        self.assertTrue(check(proof))
+        for section,changes in (("dev",dict(foreign=200)),("dev",dict(rejected={})),("dev",dict(inventoryCount=3)),
+                                ("dev",dict(simulationFights=4500)),("dev",dict(manualBags=True)),
+                                ("dev",dict(bankImport=False)),("dev",dict(revision="old")),
+                                ("format",dict(personalExport=True)),("replay",dict(distinct=6)),
+                                ("replay",dict(mirrorsEqual=False))):
+            altered=deepcopy(proof)
+            altered[section].update(changes)
+            self.assertFalse(check(altered))
+        for field in ("item","position","status","domain","gain","twin"):
+            bad=deepcopy(proof)
+            if field=="item":
+                bad["dev"]["bestDps"]["changes"][1]["item"]["id"]=1
+            if field=="position":
+                bad["format"]["export"]["bank"][1]["bag"]=6
+            if field=="status":
+                bad["dev"]["rows"][0]["finished"]=False
+            if field=="domain":
+                bad["replay"]["rows"].pop()
+            if field=="gain":
+                bad["dev"]["bestDps"]["gainStandardError"]+=1
+            if field=="twin":
+                bad["replay"]["rows"][1]["error"]+=1
+            self.assertFalse(check(bad),field)
 
     def test_exact_ring_stock_and_full_independent_domain(self):
         path=Path(__file__).parent/"fixtures"

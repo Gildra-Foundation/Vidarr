@@ -1,0 +1,394 @@
+{
+  "format": {
+    "controlledClient": true,
+    "personalExport": false,
+    "files": {
+      "Inventory.lua": "f4f1639e5bbca98c12436c38ead86b03fa27149e9ad8ad0472ebc5109cccb865",
+      "Copy.lua": "407ee15eafa77afb8385bb2977805a8c2a200fc9a86f2d186debca66f2b32742",
+      "WowArcanaForever.toc": "c47eb58748333d1aa3d1f209c854ec83f445469c54ca5746842ea79e606b9494"
+    },
+    "rejected": [
+      "otherProject",
+      "wrongLevel",
+      "closed",
+      "unavailable",
+      "partial",
+      "duplicate",
+      "account",
+      "accountId",
+      "missingPrimary",
+      "unloaded",
+      "locked",
+      "wrongId",
+      "missingBagSlot",
+      "missingGearLink",
+      "unavailableRealm",
+      "unknownSuffix",
+      "stack",
+      "socket"
+    ],
+    "export": {
+      "format": "wowarcana-bank-v1",
+      "edition": "forever",
+      "level": 60,
+      "name": "Control Test",
+      "realm": "ControlRealm",
+      "equipped": [
+        {
+          "id": 226935,
+          "enchant": 2544,
+          "randomSuffix": 0
+        },
+        {
+          "id": 22403,
+          "enchant": 8218,
+          "randomSuffix": 0
+        },
+        {
+          "id": 226936,
+          "enchant": 0,
+          "randomSuffix": 0
+        },
+        {
+          "id": 272411,
+          "enchant": 0,
+          "randomSuffix": 0
+        },
+        {
+          "id": 14152,
+          "enchant": 8492,
+          "randomSuffix": 0
+        },
+        {
+          "id": 226929,
+          "enchant": 7665,
+          "randomSuffix": 0
+        },
+        {
+          "id": 226930,
+          "enchant": 8492,
+          "randomSuffix": 0
+        },
+        {
+          "id": 18405,
+          "enchant": 0,
+          "randomSuffix": 0
+        },
+        {
+          "id": 226933,
+          "enchant": 2544,
+          "randomSuffix": 0
+        },
+        {
+          "id": 226931,
+          "enchant": 8492,
+          "randomSuffix": 0
+        },
+        {},
+        {},
+        {
+          "id": 272438,
+          "enchant": 0,
+          "randomSuffix": 0
+        },
+        {
+          "id": 13968,
+          "enchant": 0,
+          "randomSuffix": 0
+        },
+        {
+          "id": 944,
+          "enchant": 7662,
+          "randomSuffix": 0
+        },
+        {},
+        {
+          "id": 13938,
+          "enchant": 0,
+          "randomSuffix": 0
+        }
+      ],
+      "bags": [
+        {
+          "id": 19147,
+          "enchant": 0,
+          "randomSuffix": 0,
+          "bag": 0,
+          "slot": 1
+        },
+        {
+          "id": 11118,
+          "enchant": 0,
+          "randomSuffix": 13089,
+          "bag": 4,
+          "slot": 1
+        }
+      ],
+      "bank": [
+        {
+          "id": 19147,
+          "enchant": 0,
+          "randomSuffix": 0,
+          "bag": 6,
+          "slot": 1
+        },
+        {
+          "id": 11118,
+          "enchant": 0,
+          "randomSuffix": 13093,
+          "bag": 14,
+          "slot": 1
+        }
+      ]
+    }
+  },
+  "dev": {
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "finished": true
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "finished": true
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "finished": true
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "finished": true
+      }
+    ],
+    "rejected": {
+      "name": 400,
+      "confirmed": 400,
+      "edition": 400,
+      "duplicate": 400,
+      "account": 400,
+      "missing": 400,
+      "enchant": 400
+    },
+    "foreign": 404,
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "f12bdf19583dedc2c80cfb02b06ad67b02a1ac3e",
+    "baselineDps": 557.8302504000453,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Finger1",
+          "item": {
+            "id": 19147
+          },
+          "name": "Ring of Spell Power",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "owned"
+        },
+        {
+          "slot": "Finger2",
+          "item": {
+            "id": 19147
+          },
+          "name": "Ring of Spell Power",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "owned"
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 592.4227164626803,
+      "gain": 34.592466062635026,
+      "gainPerGold": null,
+      "gainStandardError": 0.1102056872181685
+    },
+    "slots": [
+      10,
+      11
+    ],
+    "locations": [
+      "uldaman"
+    ],
+    "mode": "full",
+    "domainExhausted": true,
+    "visited": 16,
+    "domainSize": "16",
+    "scored": 12,
+    "simulationFights": 5250,
+    "inventoryCount": 4,
+    "inventorySkipped": 0,
+    "manualBags": false,
+    "bankImport": true
+  },
+  "replay": {
+    "baseline": 557.8302504000453,
+    "rows": [
+      {
+        "rings": [
+          {},
+          {}
+        ],
+        "dps": 557.8302504000453,
+        "gain": 0.0,
+        "error": 0.0
+      },
+      {
+        "rings": [
+          {},
+          {
+            "id": 19147
+          }
+        ],
+        "dps": 575.1264834313629,
+        "gain": 17.296233031317488,
+        "error": 0.055102843609084344
+      },
+      {
+        "rings": [
+          {},
+          {
+            "id": 11118,
+            "randomSuffix": 13089
+          }
+        ],
+        "dps": 569.9324967286145,
+        "gain": 12.102246328569194,
+        "error": 0.8438323749630088
+      },
+      {
+        "rings": [
+          {},
+          {
+            "id": 11118,
+            "randomSuffix": 13093
+          }
+        ],
+        "dps": 570.2954472348256,
+        "gain": 12.465196834780226,
+        "error": 0.820091705947196
+      },
+      {
+        "rings": [
+          {
+            "id": 19147
+          },
+          {}
+        ],
+        "dps": 575.1264834313629,
+        "gain": 17.296233031317488,
+        "error": 0.055102843609084344
+      },
+      {
+        "rings": [
+          {
+            "id": 19147
+          },
+          {
+            "id": 19147
+          }
+        ],
+        "dps": 592.4227164626803,
+        "gain": 34.59246606263498,
+        "error": 0.1102056872181685
+      },
+      {
+        "rings": [
+          {
+            "id": 19147
+          },
+          {
+            "id": 11118,
+            "randomSuffix": 13089
+          }
+        ],
+        "dps": 587.5814504830685,
+        "gain": 29.751200083023118,
+        "error": 0.852648852028854
+      },
+      {
+        "rings": [
+          {
+            "id": 19147
+          },
+          {
+            "id": 11118,
+            "randomSuffix": 13093
+          }
+        ],
+        "dps": 587.8929559829107,
+        "gain": 30.062705582865345,
+        "error": 0.8297965440089513
+      },
+      {
+        "rings": [
+          {
+            "id": 11118,
+            "randomSuffix": 13089
+          },
+          {}
+        ],
+        "dps": 569.9324967286145,
+        "gain": 12.102246328569194,
+        "error": 0.8438323749630088
+      },
+      {
+        "rings": [
+          {
+            "id": 11118,
+            "randomSuffix": 13089
+          },
+          {
+            "id": 19147
+          }
+        ],
+        "dps": 587.5814504830685,
+        "gain": 29.751200083023118,
+        "error": 0.852648852028854
+      },
+      {
+        "rings": [
+          {
+            "id": 11118,
+            "randomSuffix": 13093
+          },
+          {}
+        ],
+        "dps": 570.2954472348256,
+        "gain": 12.465196834780226,
+        "error": 0.820091705947196
+      },
+      {
+        "rings": [
+          {
+            "id": 11118,
+            "randomSuffix": 13093
+          },
+          {
+            "id": 19147
+          }
+        ],
+        "dps": 587.8929559829107,
+        "gain": 30.062705582865345,
+        "error": 0.8297965440089513
+      }
+    ],
+    "distinct": 7,
+    "samples": 750,
+    "mirrorsEqual": true
+  }
+}
