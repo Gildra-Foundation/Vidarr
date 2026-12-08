@@ -21,7 +21,7 @@ export async function resolveInventory(data:InventoryExport,input:Parameters<typ
   const vault=!!settings.vault;
   const rows=vault?data.vault:data.bags;
   const selected:readonly string[]=settings.selectedSlots??retailSlots;
-  const name=vault?(comparisonCopy[input.locale??"en"].vault):(comparisonCopy[input.locale??"en"].bags);
+  const name=vault?(comparisonCopy[input.locale==="ru"?"ru":"en"].vault):(comparisonCopy[input.locale==="ru"?"ru":"en"].bags);
   const activity:FarmActivity={id:vault?"personal-vault":"inventory",slug:"inventory",group:"inventory",name,
     difficulty:"world",vault,access:"level_condition_met",sourceUrl:"https://github.com/simulationcraft/simc-addon",
     sourceVerifiedAt:new Date().toISOString(),lootItemsChecked:rows.length,variantsUnverified:0,targets:[]};
