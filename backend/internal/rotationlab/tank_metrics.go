@@ -16,7 +16,7 @@ type TankMetrics struct {
 	Samples    int     `json:"samples"`
 }
 
-func readTankMetrics(payload []byte, profile string) (*TankMetrics, error) {
+func readTankMetrics(payload []byte, profile string, input *SimulationInput) (*TankMetrics, error) {
 	type metric struct {
 		Mean  float64 `json:"mean"`
 		Count int     `json:"count"`
@@ -38,6 +38,7 @@ func readTankMetrics(payload []byte, profile string) (*TankMetrics, error) {
 			}
 			Players []struct {
 				Stats []attack
+				Gear  map[string]tankItem `json:"gear"`
 				Role  string
 				Data  stats `json:"collected_data"`
 			}
@@ -48,6 +49,11 @@ func readTankMetrics(payload []byte, profile string) (*TankMetrics, error) {
 	}
 	if len(report.Sim.Players) != 1 || report.Sim.Players[0].Role != "tank" {
 		return nil, errors.New("missing tank")
+	}
+	if input != nil {
+		if err := confirmTankEquipment(*input, report.Sim.Players[0].Gear); err != nil {
+			return nil, err
+		}
 	}
 	data := report.Sim.Players[0].Data
 	if data.Duration.Mean <= 0 || data.Duration.Count != data.DTPS.Count || data.DTPS.Count < 2 || data.DTPS.Mean < 0 || math.IsNaN(data.DTPS.Mean) || data.Deaths.Count > data.DTPS.Count {

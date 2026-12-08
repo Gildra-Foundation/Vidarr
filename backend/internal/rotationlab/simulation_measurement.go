@@ -31,7 +31,7 @@ func (e *SimCEngine) simulateMeasurement(ctx context.Context, input SimulationIn
 		}
 		m = measurements[0]
 		if input.tankProfile != "" {
-			tank, err = readTankMetrics(payload, input.tankProfile)
+			tank, err = readTankMetrics(payload, input.tankProfile, &input)
 			if err != nil {
 				return SimulationResult{}, err
 			}
