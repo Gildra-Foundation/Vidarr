@@ -64,6 +64,8 @@ def validate(body,catalog,houses):
     if (demo is None)==(profile is None):
         raise ValueError("Choose one example or upload your own WoWSims JSON")
     if demo is not None:
+        if body.get("inventory") is not None:
+            raise ValueError("Import your own WoWSims profile first")
         if not isinstance(demo,str) or demo not in demos():
             raise ValueError("Unknown example character")
         profile = demos()[demo]
@@ -72,8 +74,6 @@ def validate(body,catalog,houses):
     try:
         req = import_request(profile)
         player = PlayerGear(req,catalog)
-        if demo and body.get("inventory") is not None:
-            raise ValueError("Import your own WoWSims profile first")
         owned,skipped = inventory(body.get("inventory"),player)
         p = player.player
         if p.get("database") or p.get("level",60)!=60 or len(req["encounter"]["targets"])>10:
@@ -84,7 +84,8 @@ def validate(body,catalog,houses):
             permitted_market(player.faction,houses[house]["faction"])
     except (IndexError,KeyError,AttributeError,TypeError) as e:
         raise ValueError("Incomplete WoWSims player, equipment or encounter") from e
-    return dict(owned=owned,skipped=skipped,demo=demo,randomProperties=rolls,source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
+    return dict(owned=owned,skipped=skipped,manualBags=(body.get("inventory") or {}).get("format")=="wowsims-bags",
+                demo=demo,randomProperties=rolls,source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
                 enhanced=enhanced,primary=primary,comparisons=comparisons)
 
 
@@ -203,7 +204,7 @@ class Jobs:
                 data = json.loads(row["result"])
                 result.append(dict(id=row["id"],label=row["label"],created=row["created"],
                     **{k:data.get(k) for k in ("engineRevision","profileKey","scenarioKey","baselineDps",
-                                               "bestDps","marketUpdated","slots","budgetCopper")}))
+                                               "bestDps","manualBags","marketUpdated","slots","budgetCopper")}))
             return result
 
     def latest(self,owner):
@@ -321,7 +322,8 @@ def work(job):
             add_drops(book,body["locations"],PlayerGear(body["profile"],catalog).faction,
                       random_properties=body.get("randomProperties",False))
         book.inventory = body.get("owned",[])
-        meta = dict(randomProperties=body.get("randomProperties",False),inventoryCount=len(book.inventory),inventorySkipped=body.get("skipped",0),source=source,locations=body.get("locations",[]),house=house,
+        meta = dict(manualBags=body.get("manualBags",False),
+                    randomProperties=body.get("randomProperties",False),inventoryCount=len(book.inventory),inventorySkipped=body.get("skipped",0),source=source,locations=body.get("locations",[]),house=house,
                     region=snap.get("region"),ruleset=snap.get("ruleset"),marketUpdated=snap.get("updated"),
                     commodityUpdated=snap.get("commodityUpdated"),enhanced=enhanced,expiresAt=expires,
                     totalListings=len(snap["auctions"]),revision=revision)
