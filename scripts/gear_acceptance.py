@@ -260,6 +260,55 @@ def native_probe(r, expected, race, repeat):
             r["direct"]==r["probe"] and fullmatch("[a-f0-9]{64}",r["direct"]))
 
 
+def healing_outcome(trials):
+    # Reconstruct the comparison from unhealed damage rather than reported HPS.
+    if len(trials)!=2:
+        return "unknown"
+    changes=[]
+    for targets,seconds,damage in [(1,30,480000),(5,180,3960000)]:
+        trial=next((x for x in trials if x["base"]["targets"]==targets),None)
+        if trial is None:
+            return "unknown"
+        base,swap=trial["base"],trial["swap"]
+        for t in (base,swap):
+            if (t["targets"]!=targets or t["seconds"]!=seconds or t["incoming"]!=damage or
+                not 0<=t["mana"]<=100 or not 0<=t["deficit"]<=damage or
+                not all(math.isfinite(t[k]) and t[k]>=0 for k in ("healed","absorbed","hps")) or
+                abs(t["healed"]+t["absorbed"]+t["deficit"]-damage)>1e-6 or
+                abs(t["hps"]-(damage-t["deficit"])/seconds)>1e-6):
+                return "unknown"
+        changes.append((base["deficit"]-swap["deficit"])/seconds)
+    single,party=changes
+    if single < -1e-6:
+        return "both" if party < -1e-6 else "single"
+    if party < -1e-6:
+        return "party"
+    return "gain" if max(changes)>1e-6 else "flat"
+
+
+def healer_routes(models,proof):
+    from collections import Counter
+    expected=dict(gain=59,both=4,single=6,party=3,flat=0,unknown=0)
+    if proof["counts"]!=expected or len(proof["rows"])!=72:
+        return False
+    rows=[]
+    for model in models:
+        grouped={}
+        for t in model["measured"]:
+            m=t["roleGain"]["model"]
+            status=healing_outcome(m["trials"])
+            if not math.isfinite(m["percent"]) or m["percent"]<=0.001:
+                return False
+            row=dict(spec=model["spec"],itemId=t["itemId"],slotType=t["slotType"],listed=status=="gain",reason=status)
+            rows.append(row)
+            grouped.setdefault(t["slotType"],[]).append((row,m["percent"],t["roleGain"]["gain"]))
+        for group in grouped.values():
+            first=min(group,key=lambda v:(not v[0]["listed"],-v[1],-v[2],v[0]["itemId"]))[0]
+            for row,_,_ in group:
+                row["firstInSlot"]=first["itemId"]
+    return rows==proof["rows"] and Counter(r["reason"] for r in rows)==Counter(expected)
+
+
 def inventory_rank_proof(report):
     if (report["build"]!="12.1.7.71319" or
         report["hash"]!="95deb5af9a79cd96ee26665d2b81cc151d8ce1a5b54a67f525318c1ae6e38e61"):
@@ -702,12 +751,15 @@ def evaluate(root):
     def retail_ui():
         report=read("retail-browser")
         stats=report["farmStats"]
-        if stats["expected"]!=80 or any(stats[k]!=0 for k in ("flaky","skipped","unexpected")):
+        if stats["expected"]!=84 or any(stats[k]!=0 for k in ("flaky","skipped","unexpected")):
             return False
         title="reimport and deletion replace all crest balances without resetting slot choices"
         if {r["project"] for r in report["farm"] if r["title"]==title}!={f"{lang}-{width}" for lang,width in SCREENS}:
             return False
-        for key,n in [("farm",20),("auction",10)]:
+        healer="healer routes omit weaker swaps and prefer the safe item in the same slot"
+        if {r["project"] for r in report["farm"] if r["title"]==healer}!={f"{lang}-{width}" for lang,width in SCREENS}:
+            return False
+        for key,n in [("farm",21),("auction",10)]:
             rows=report[key]
             if len(rows)!=4*n or not all(r["status"]=="passed" for r in rows):
                 return False
@@ -776,6 +828,7 @@ def evaluate(root):
             ("nativeVectors",vectors),("setControls",set_controls),("localizedComparison",localized),("nativeUI",native_ui),("nineClasses",nine),("winnerReplay",direct),("mixedReceipt",combined),("mixedResume",continuation),("publishedRates",rates),("rareBossUI",rare),("devSmoke",smoke),("foreverPositiveUI",media),
             ("foreverNoGainUI",ui),("tier",tier),("tankParity",tanks),("roleCoverage",lambda:role_parity(read("retail-role-audit"))),
             ("roleSwaps",lambda:role_swaps(read("retail-role-audit"),read("tank-swaps"))),("roleRoutes",routes),("queue",load),
+            ("healerRoutes",lambda:healer_routes(read("healer-swaps"),read("healer-routes"))),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
             ("vaultExportWeek",lambda:vault_export_week(read("retail-vault-week"),read("retail-import-check"))),
             ("inventoryRanks",lambda:inventory_rank_proof(read("retail-inventory-ranks"))),

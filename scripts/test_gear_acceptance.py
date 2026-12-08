@@ -4,10 +4,26 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_healer_outcomes_match_unhealed_damage_and_reject_broken_comparisons(self):
+        path=Path(__file__).parent.parent/"apps/web/tests/farm-upgrades/healer-control.json"
+        trials=[r["roleGain"]["model"]["trials"] for r in json.loads(path.read_bytes())]
+        self.assertEqual(list(map(healing_outcome,trials)),["both","single","party","gain"])
+        valid=trials[-1]
+        self.assertEqual(healing_outcome(valid[::-1]),"gain")
+        self.assertEqual(healing_outcome([dict(base=r["base"],swap=r["base"]) for r in valid]),"flat")
+        self.assertEqual(healing_outcome([valid[0],valid[0]]),"unknown")
+        self.assertEqual(healing_outcome(valid[1:]),"unknown")
+        for key,value in [("deficit",-1),("hps",float("nan")),("absorbed",1e6),("mana",101),
+                          ("targets",1),("seconds",181),("incoming",0),("healed",1)]:
+            changed=deepcopy(valid)
+            changed[1]["swap"][key]=value
+            self.assertEqual(healing_outcome(changed),"unknown",key)
+
+
     def test_inventory_upgrades_require_direct_import_parity_and_affordable_winners(self):
         report=json.loads((Path(__file__).parent/"fixtures/retail-inventory-ranks.json").read_bytes())
         self.assertTrue(inventory_rank_proof(report))
