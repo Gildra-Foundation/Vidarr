@@ -1,6 +1,8 @@
 "use client";
+import {activation,activationParameters,isUseItem,type UseId} from "@/lib/wow/gear/foreverUse";
+import {foreverUseCopy} from "./foreverUseCopy";
 import {formatDps} from "@/lib/wow/gear/formatDps";
-import {comparisonEngine,effectNotice,effectScope,regenScope,presetLoss} from "@/lib/wow/gear/foreverEffects";
+import {eyeRevision,pairRates,comparisonEngine,effectNotice,effectScope,regenScope,presetLoss} from "@/lib/wow/gear/foreverEffects";
 import {foreverProgressId} from "@/lib/wow/gear/foreverProgress";
 import {farmTimes,frequency,type FrequencyBook} from "@/lib/wow/gear/dropFrequency";
 import {comparisonCopy} from "@/lib/wow/gear/comparisonCopy";
@@ -169,6 +171,19 @@ function SwapItem({name,record,lang,item}:{item?:WornItem;name?:string|null;reco
   </AtlasTooltip>;
 }
 
+function UsePreview({id,ru,equipped}:{id:UseId;ru:boolean;equipped:boolean}) {
+  const {initial,max}=activationParameters(id);
+  const [raw,setRaw]=useState(String(initial));
+  const result=activation(id,raw);
+  const copy=foreverUseCopy[ru?"ru":"en"];
+  return <details data-use-preview={id} className={styles.times}>
+    <summary>{equipped?copy.equipped:copy.next}</summary>
+    <label><span>{copy.label[id]}</span><AtlasInput type="number" min={0} step={1} max={max} value={raw}
+      aria-invalid={!result} onChange={event=>setRaw(event.target.value)}/></label>
+    <output aria-live="polite">{copy.describe(result,max)}</output>
+  </details>;
+}
+
 function Recommendation({ engineRevision, effectRevision, row, freeLead, value, lang, finished, records,checks,native,setEffect,observedRates={} }: { engineRevision?:string;effectRevision?:string; freeLead?:number|null;setEffect?:SetEffect;native?:NativeCheck;observedRates?:FrequencyBook;checks?:ReturnType<typeof useProgress>;records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
   const ru=lang==="ru";
   const copy=foreverPickerCopy[lang];
@@ -191,6 +206,9 @@ function Recommendation({ engineRevision, effectRevision, row, freeLead, value, 
           <SwapItem item={c.item} name={c.name} record={c.item?.id?records?.[c.item.id]:null} lang={lang}/>
         </span>{c.enchantName && <strong className={styles.enchant}> · {c.enchantName}</strong>}
         {notice&&<div data-item-effects={notice.scope} className={styles.note}>{notice.text}</div>}
+        {finished&&notice&&(effectRevision===eyeRevision||effectRevision===pairRates)&&
+          [c.oldItem?.id,c.item?.id].map((id,index)=>isUseItem(id)&&
+            <UsePreview key={index+"-"+id} id={id} equipped={index===0} ru={ru}/>)}
         {regen&&<div data-item-regen={regen} className={styles.note}>{copy.regen}</div>}
         {c.item?.randomSuffix&&c.acquisition==="loot"&&<div data-conditional-roll={c.item.randomSuffix}>
           {copy.randomChance}
