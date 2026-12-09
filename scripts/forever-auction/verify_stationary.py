@@ -20,7 +20,7 @@ from verify_native_drops import controls, neutral_data
 from verify_utility import primary
 
 
-def run(database,bundle,reference,probe,report,specs,*,effects=EFFECTS,convert=project,excluded=(),vacant=None):
+def run(database,bundle,reference,probe,report,specs,*,effects=EFFECTS,convert=project,excluded=(),vacant=None,statless=()):
     for folder in (bundle,probe):
         require((folder/"FOREVERSIMS-REVISION").read_text().strip()==REVISIONS["native"],"Wrong native revision")
     require((bundle/"JUSTICE-REVISION").read_text().strip()==PATCH and
@@ -74,7 +74,12 @@ def run(database,bundle,reference,probe,report,specs,*,effects=EFFECTS,convert=p
                         require(state==expected if engine=="paladin" else state["ids"]==[x for x in expected.values() if x],
                                 "Wrong native placement")
                         key = slot if engine=="paladin" else SLOTS[slot]
-                        injected = neutral.score(engine,trial,dict(slot=key,changes=row["stats"]))
+                        if ident in statless:
+                            require(not row["stats"],"Permanent stats on an active-only item")
+                            vacant_trial = with_gear(engine,profile,original | {slot:0})
+                            injected = neutral.score(engine,vacant_trial)
+                        else:
+                            injected = neutral.score(engine,trial,dict(slot=key,changes=row["stats"]))
                         require(actual==observed==injected and len(actual["scores"])==750 and min(actual["scores"])>0,
                                 "Different native scores")
                     rows.append(dict(spec=spec,id=ident,slot=slot,item=digest(item),sources=sources,effects=effects[ident],

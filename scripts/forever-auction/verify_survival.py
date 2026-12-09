@@ -18,7 +18,7 @@ from verify_stationary import run
 from verify_utility import primary
 
 
-def observe(database,bundle,reference,health_reference,health_native,folder,spec):
+def observe(database,bundle,reference,health_reference,health_native,folder,spec,*,effects=EFFECTS,convert=project):
     for key in ("AXE","RELIC","JUSTICE","MANA","FOREVERSIMS"):
         name = key+"-REVISION"
         require((bundle/name).read_bytes()==(health_native/name).read_bytes(),"Different native patch")
@@ -31,12 +31,12 @@ def observe(database,bundle,reference,health_reference,health_native,folder,spec
     with Reference(reference/"score") as direct, subprocess.Popen(
             [health_reference/"score-health"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
         try:
-            for ident in EFFECTS:
+            for ident in effects:
                 if ident==TUFT:
                     continue
                 for index in player.eligible_slots(catalog.items[ident]):
                     slot = NATIVE_SLOTS[index]
-                    row = project(catalog,ident,engine,spec,slot,original|{slot:ident})
+                    row = convert(catalog,ident,engine,spec,slot,original|{slot:ident})
                     trial = with_gear(engine,profile,original|{slot:row["id"]})
                     q = primary(player,index,ident)
                     q["simOptions"].update(iterations=750)

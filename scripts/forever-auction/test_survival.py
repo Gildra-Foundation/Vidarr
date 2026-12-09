@@ -47,3 +47,25 @@ class DefensiveControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"Changed defensive measurements"):
                 measurements()
         self.assertEqual(len(measurements()),18+4*len(LOSS_FREE))
+
+    def test_active_only_exact_slots(self):
+        from native_survival import ACTIVE
+        expected = {("rogue-combat",i,slot+str(n)) for i in ACTIVE
+                    for slot in ("finger" if i==13143 else "trinket",) for n in (1,2)}
+        self.assertEqual(set(measurements(True)),expected)
+        for _,i,slot in expected:
+            for spec in set(demos())-{"rogue-combat"}:
+                with self.assertRaisesRegex(ValueError,"Unverified active profile"):
+                    project(None,i,"spec",spec,slot,{slot:i})
+            with self.assertRaisesRegex(ValueError,"Changed defensive effect"):
+                project(SimpleNamespace(items={i:{"id":i}}),i,"spec","rogue-combat",slot,{slot:i})
+
+    def test_statless_effects_cannot_reuse_other_slots(self):
+        for i,slot in ((13143,"trinket1"),(13164,"finger2"),(280074,"finger1")):
+            with self.assertRaisesRegex(ValueError,"Unverified defensive slot"):
+                project(None,i,"spec","rogue-combat",slot,{slot:i})
+        measurements.cache_clear()
+        with patch("native_survival.ACTIVE_SHA","0"*64):
+            with self.assertRaisesRegex(ValueError,"Changed defensive measurements"):
+                measurements(True)
+        self.assertEqual(len(measurements()),26)
