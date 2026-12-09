@@ -212,7 +212,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                   native_swine if candidate==native_swine.ITEM else
                   native_second_wind if candidate==native_second_wind.ITEM else
                   native_reactive if candidate in native_reactive.ITEMS else
-                  native_dispels if candidate in native_dispels.EFFECTS else
+                  native_dispels if candidate in native_dispels.EFFECTS or candidate in native_dispels.TRINKETS else
                   native_stationary if candidate in native_stationary.EFFECTS else
                   native_stoneflower if candidate==native_stoneflower.ITEM else
                   native_skills if candidate in native_skills.ITEMS else
@@ -403,8 +403,10 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         context["noIncomingMelee"] = True
     if projection is native_relics and candidate!=native_relics.TOTEM:
         context["unmodeledUtilitySpells"] = [player.catalog.items[candidate]["itemEffects"][0]["buffId"]]
-    if projection is native_dispels and candidate in (273293,273839):
+    if projection is native_dispels and candidate in (273293,273839,18370):
         context["noIncomingMelee"] = True
+    elif projection is native_dispels and candidate in native_dispels.TRINKETS:
+        context["unmodeledUtilitySpells"] = list(native_dispels.TRINKETS[candidate])
     elif projection in (native_stationary,native_dispels):
         context["unmodeledUtilitySpells"] = list(projection.EFFECTS[candidate])
     if utility:

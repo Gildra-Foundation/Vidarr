@@ -34,3 +34,24 @@ class StationaryChecks(unittest.TestCase):
         for i in (6629,273820,273293.0,True):
             with self.assertRaises(ValueError):
                 project(None,i,"spec","hunter-marksmanship","wrist",{"wrist":i})
+
+    def test_trinkets_have_exact_domains(self):
+        from market_jobs import demos
+        from native_dispels import TRINKETS
+        expected = {(s,i,slot) for s in demos() for i in TRINKETS
+                    if i==18370 or s in ("rogue-combat","warrior-fury")
+                    for slot in ("trinket1","trinket2")}
+        self.assertEqual(len(expected),26)
+        self.assertEqual(set(measurements(True)),expected)
+        for i in (11832,18371):
+            for spec in set(demos())-{"rogue-combat","warrior-fury"}:
+                with self.assertRaisesRegex(ValueError,"Unverified trinket effect"):
+                    project(None,i,"spec",spec,"trinket2",{"trinket2":i})
+
+    def test_rejects_changed_trinket_table(self):
+        from unittest.mock import patch
+        measurements.cache_clear()
+        with patch("native_dispels.TRINKET_SHA","0"*64):
+            with self.assertRaisesRegex(ValueError,"Changed stationary data"):
+                measurements(True)
+        self.assertEqual(len(measurements(True)),26)
