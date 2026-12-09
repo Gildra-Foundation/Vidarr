@@ -26,11 +26,11 @@ def body(key):
     return dict(profile=control(spec,index),source="loot",mode="full",slots=[index],locations=[ZONES[i]])
 
 
-def measure(folder,database,bundle):
+def measure(folder,database,bundle,*,cases=CASES,make_body=body):
     catalog = MarketCatalog.load(database)
     with Reference(bundle/"score") as direct:
-        for key,(spec,i,index) in CASES.items():
-            player,book = inputs(key,catalog,body)
+        for key,(spec,i,index) in cases.items():
+            player,book = inputs(key,catalog,make_body)
             base = player.fight(direct,player.original)
             require(len(base)==750 and min(base)>0 and not player.original[index].base,"Wrong baseline")
             rows,rejected = [],[]
@@ -51,9 +51,9 @@ def measure(folder,database,bundle):
             print(key,len(rows),data["winner"],flush=True)
 
 
-def capture(folder,revision):
-    for key,(spec,i,index) in CASES.items():
-        job = run(body(key))
+def capture(folder,revision,*,cases=CASES,make_body=body):
+    for key,(spec,i,index) in cases.items():
+        job = run(make_body(key))
         data = {k:job[k] for k in FIELDS+("visited","domainSize","effectRevision") if k in job}
         (folder/f"{key}.json").write_text(json.dumps(dict(data,foreignGuestHTTP=404),indent=2)+"\n")
         best = job["bestDps"]

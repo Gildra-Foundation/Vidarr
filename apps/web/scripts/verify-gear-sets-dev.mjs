@@ -30,20 +30,24 @@ const utility=additional||process.argv.includes("--utility");
 const highland=process.argv.includes("--highland");
 const piercing=process.argv.includes("--piercing");
 const shieldPool=process.argv.includes("--shield-pool");
+const vigilance=process.argv.includes("--vigilance");
 const axes=process.argv.includes("--rogue-axes");
 const rod=process.argv.includes("--rod-pool");
 const cord=process.argv.includes("--slither-cord");
 const totem=process.argv.includes("--totem");
 const wand=process.argv.includes("--white-obsidian");
 const passive=cord||totem||wand||process.argv.includes("--passive-ranged");
-const hands=axes||rod||shieldPool||passive||conditional||process.argv.includes("--last-slots");
+const hands=vigilance||axes||rod||shieldPool||passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
 assert([mainhand,stationary,trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=axes?"forever-axes":rod?"forever-rod":cord?"forever-cord":totem?"forever-relic":shieldPool?"forever-offhand":wand?"forever-wand":mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=axes||rod||shieldPool||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
+const prefix=vigilance?"forever-vigilance":axes?"forever-axes":rod?"forever-rod":cord?"forever-cord":totem?"forever-relic":shieldPool?"forever-offhand":wand?"forever-wand":mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=vigilance||axes||rod||shieldPool||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=axes ? [
+const controls=vigilance ? [
+  {state:"charm",spec:"rogue-combat",location:"dire-maul",item:18370,npc:11496,
+    bossRu:"Бессмер'тер",slot:"trinket2",index:13,scored:3},
+] : axes ? [
   {state:"main",spec:"rogue-combat",location:"hall-of-thanes",item:270256,npc:261319,
     bossRu:"Дурген Горемолот",slot:"main_hand",index:14,scored:2,old:271095},
   {state:"off",spec:"rogue-combat",location:"razorfen-kraul",item:6692,npc:4421,
@@ -244,6 +248,13 @@ try {
       }
       if(declined)assert.deepEqual(job.native,{unsupported:true});
       else assert.deepEqual(job.native.changes,{[slot]:item});
+      if(vigilance){
+        assert.equal(job.visited,4);
+        assert.equal(job.simulationFights,2250);
+        assert.deepEqual(job.native.emptySlots,["trinket2"]);
+        assert.equal(job.native.noIncomingMelee,true);
+        assert(job.native.gain>1.96*job.native.standardError);
+      }
       if(axes){
         assert.equal(job.visited,scored+1);
         assert.equal(job.simulationFights,750*scored);
