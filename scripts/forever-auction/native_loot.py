@@ -427,6 +427,10 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     elif projection is native_cast_items:
         if candidate not in native_cast_items.MARKERS:
             context["unmodeledUtilitySpells"] = [e["buffId"] for e in player.catalog.items[candidate]["itemEffects"]]
+        if candidate in native_cast_items.NO_CAST:
+            context["noHarmfulSpellCasts"] = True
+        if candidate == 273041:
+            context["noIncomingMelee"] = True
         if candidate in (9449,274159):
             context["noMeleeAttacks"] = True
         if candidate==22268:

@@ -14,17 +14,17 @@ class CastItems(unittest.TestCase):
             root=Path(d)
             for i in cast.MARKERS:
                 with self.assertRaisesRegex(ValueError,"Unverified caster build"):
-                    cast.validate(root,i,{"trinket2":0,"head":0})
+                    cast.validate(root,i,{"trinket2":0,"head":0,"waist":0})
             (root/"CASTER-REVISION").write_text(cast.PATCH)
             for i in cast.MARKERS:
-                cast.validate(root,i,{"trinket2":0,"head":0})
+                cast.validate(root,i,{"trinket2":0,"head":0,"waist":0})
             (root/"CASTER-REVISION").write_text("wrong")
             with self.assertRaises(ValueError):
                 cast.validate(root,17780,{})
 
     def test_changed_projection_and_target(self):
         self.assertEqual(set(cast.MARKERS),{11750,17780,22268,13937,280071,274609,280032})
-        self.assertEqual(set(cast.RECORDS)-cast.MARKERS.keys(),{9449,11625,13515,22332,273817,274159})
+        self.assertEqual(set(cast.RECORDS)-cast.MARKERS.keys(),{9449,11625,13515,22332,273817,274159,9419,10844,18082,18396,273003,273041})
         for i,r in cast.RECORDS.items():
             spec,slot=r["spec"],r["slot"]
             with self.assertRaisesRegex(ValueError,"Unverified effect profile"):

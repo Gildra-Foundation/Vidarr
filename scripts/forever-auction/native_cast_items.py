@@ -8,6 +8,54 @@ from native_utility import ENCOUNTER
 
 PATCH = "fa2beaa1b348a95049faa1cfa71c7e3699162cfdd9f0330307a7e23ebca61cf0"
 RECORDS = {
+    10844: {
+        "spec": "hunter-marksmanship",
+        "slot": "main_hand",
+        "item": "75ec267c38ccad3e0b7f5a5fe8af1004aa8bade322811cb3a4e8a32fc0eea1c6",
+        "row": "fc2c972b1694d7b47f572e36d141fccf6bb905a81fb13451802ca4ad49752612",
+        "trial": "9a69fb54c4768d821243f7bd7e950d2694e3d4727a68a8b74a8dcf2882c79de9",
+        "after": "005a4953c409da61ed3b254cbfd41dacbc976ca85137cf531d8fed6dfa5da779",
+    },
+    18082: {
+        "spec": "hunter-marksmanship",
+        "slot": "main_hand",
+        "item": "cf18bc2dcaed7218fe37084a862cd5e85618b5333d99752410e20af04441c7de",
+        "row": "8d2ffd7d6084cdbd61981eec8c7a8782bc282b8b6d44fad90dab21da8a0e1222",
+        "trial": "44c105a2af11b502100fb8928e3a7b1f162e75127755890939bb6b19d1e2efb7",
+        "after": "242470eb5fdb281d2e37f065fe7813e37ab1e449d5d90add1ca14d564e1c5127",
+    },
+    18396: {
+        "spec": "warrior-fury",
+        "slot": "main_hand",
+        "item": "db54230bc5d8dd16887e57561b83149ef447220835c6905009abbf113b485f18",
+        "row": "a0c4c63ed9284e01b1b51cac604d37f16bf6c31d47beafe2beacb43463067ff7",
+        "trial": "522b48204382e6b2424236d2df537d0a5bdd57ea1a8f6fbe2b43a2298cecd96d",
+        "after": "afad17ec59dbacbe6859311a1b16fa7ac04fe15c04170de9a261cf4c6a8de530",
+    },
+    273003: {
+        "spec": "warrior-fury",
+        "slot": "main_hand",
+        "item": "b0615307d45d31ac1b2998e4adef350bb242d02b4b67f0b4571394e9d5168c0d",
+        "row": "ad3fc0514e3921912917a67e7bb61995fbab4c2f95f0d4b618f85e38f579c60e",
+        "trial": "17bec66fa4f9ac73da5e3f5e38f0500781f52a6b200aa4437bcebde147573d28",
+        "after": "bbbbbc9b39671e1589027ee8f40cbe1d0f34a36ee3f94b3e9b98919aca9ec6a4",
+    },
+    9419: {
+        "spec": "warrior-fury",
+        "slot": "main_hand",
+        "item": "b755659b2588f84515d77eff71ad9e211c5ad542b7036217b1371e8150e2211d",
+        "row": "35160a43e8dab7e4606e961efc79e954b7b4f22394d5126f0e1e78db8d8e4f5d",
+        "trial": "189297d422a42b0508de0fc1493bf8f7538db6c0a93b0a41f4344b557c6f10bd",
+        "after": "bd3be3bdd0d73fe38babb0173d7f2f8c5e9c5089e854a36b0d5eac3748248b67",
+    },
+    273041: {
+        "spec": "rogue-combat",
+        "slot": "waist",
+        "item": "50607c12019a6dba967d1fd65c4b2d47d2b436fccd5fe63cb79621339fcc1c45",
+        "row": "36b7fe05c7a62dfd5b8743c3c2318792c5b53ca90877c71bf37bbe08c5820cca",
+        "trial": "c223ee31f1c452bd697b44632ecd8428d37ce86107c3e5153aaa9eb3a8bb2233",
+        "after": "b11ba1d8cb7590a0b562e2431776013359f23fd94933c58f7a5ec2ec6da5cf3f",
+    },
     13937: {
         "spec": "druid-balance",
         "slot": "main_hand",
@@ -124,7 +172,8 @@ TIMED = {
     280032: "Equip: Grounded Electroshocks (1311505)",
 }
 MARKERS.update(TIMED)
-VACANT = (274159, 13515, 22268, 280071, 274609, 280032)
+NO_CAST = frozenset((9419,10844,18082,18396,273003))
+VACANT = (273041,274159, 13515, 22268, 280071, 274609, 280032)
 
 
 def project(catalog,i,spec,slot,gear):
