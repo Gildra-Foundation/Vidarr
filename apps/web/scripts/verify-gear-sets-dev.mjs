@@ -30,6 +30,7 @@ const utility=additional||process.argv.includes("--utility");
 const highland=process.argv.includes("--highland");
 const piercing=process.argv.includes("--piercing");
 const shieldPool=process.argv.includes("--shield-pool");
+const eye=process.argv.includes("--smolderweb");
 const bones=process.argv.includes("--behemoth");
 const vigilance=process.argv.includes("--vigilance");
 const axes=process.argv.includes("--rogue-axes");
@@ -38,14 +39,17 @@ const cord=process.argv.includes("--slither-cord");
 const totem=process.argv.includes("--totem");
 const wand=process.argv.includes("--white-obsidian");
 const passive=cord||totem||wand||process.argv.includes("--passive-ranged");
-const hands=bones||vigilance||axes||rod||shieldPool||passive||conditional||process.argv.includes("--last-slots");
+const hands=eye||bones||vigilance||axes||rod||shieldPool||passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
 assert([mainhand,stationary,trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=bones?"forever-behemoth":vigilance?"forever-vigilance":axes?"forever-axes":rod?"forever-rod":cord?"forever-cord":totem?"forever-relic":shieldPool?"forever-offhand":wand?"forever-wand":mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=bones||vigilance||axes||rod||shieldPool||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
+const prefix=eye?"forever-smolderweb":bones?"forever-behemoth":vigilance?"forever-vigilance":axes?"forever-axes":rod?"forever-rod":cord?"forever-cord":totem?"forever-relic":shieldPool?"forever-offhand":wand?"forever-wand":mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=eye||bones||vigilance||axes||rod||shieldPool||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=bones ? ["rogue-combat","warrior-fury"].map(spec=>({
+const controls=eye ? [
+  {state:"eye",spec:"warrior-fury",location:"blackrock-spire",item:13213,npc:10596,
+    bossRu:"Мать Дымная Паутина",slot:"trinket2",index:13,scored:4},
+] : bones ? ["rogue-combat","warrior-fury"].map(spec=>({
   state:spec,spec,location:"blackmaw-hold",item:280065,npc:247207,bossRu:"Blackmaw Behemoth",
   slot:"trinket2",index:13,scored:5,declined:spec==="warrior-fury",
 })) : vigilance ? [
@@ -252,6 +256,13 @@ try {
       }
       if(declined)assert.deepEqual(job.native,{unsupported:true});
       else assert.deepEqual(job.native.changes,{[slot]:item});
+      if(eye){
+        assert.equal(job.visited,5);
+        assert.equal(job.simulationFights,3000);
+        assert.equal(job.domainExhausted,true);
+        assert.deepEqual(job.native.emptySlots,["trinket2"]);
+        assert.deepEqual(job.native.unmodeledUtilitySpells,[1308917]);
+      }
       if(bones){
         assert.equal(job.visited,6);
         assert.equal(job.simulationFights,3750);
