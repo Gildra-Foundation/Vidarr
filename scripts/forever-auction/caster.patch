@@ -1,0 +1,97 @@
+--- a/engine-rs/src/config.rs
++++ b/engine-rs/src/config.rs
+@@ -744,6 +744,21 @@
+         let t = self.t;
+         let applied = &mut self.item_effects_applied;
+         let unresolved = &mut self.item_effects_unresolved;
++        // Only exact, verified Forever rows carry these markers.
++        let caster = match (item.id, effect) {
++            (Some(11750), "Equip: Ignition (1300781)") => Some(("Ignition", 1.85)),
++            (Some(17780), "Equip: Engulfing Shadows (21978)") => Some(("Engulfing Shadows", 1.80)),
++            (Some(22268), "Equip: Draconic Infused Emblem (1318931)") => Some(("Draconic Infused Emblem", 0.0)),
++            _ => None,
++        };
++        if let Some((name, ppm)) = caster {
++            self.item_procs.push(ItemProc {
++                name: name.into(), trigger: "landed_cast".into(), kind: "spell".into(),
++                ppm: Some(ppm), item_id: item.id, item_index: Some(idx), ..Default::default()
++            });
++            applied.push(json!({"item":item.name,"effect":effect,"proc_model":"landed_cast"}));
++            return;
++        }
+         if item.id == Some(18383) && effect == "Equip: Force Imbued (1302248)" {
+             self.item_procs.push(ItemProc {
+                 name: "Force Imbued".into(), trigger: "force_imbued".into(), kind: "damage".into(),
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -194,6 +194,7 @@
+     pub next_ranged: f64,
+     pub queued_swing: Option<String>,
+     pub last_cast_time: f64,
++    resolved_cast_duration: f64,
+     wind_next: f64,
+     wind_remaining: u8,
+     pub next_mana_tick: f64,
+@@ -262,6 +263,7 @@
+             buffs: IndexMap::new(), debuffs: IndexMap::new(), dots: IndexMap::new(), dots_extra: Vec::new(), cooldowns: IndexMap::new(), gcd_until: 0.0, cast: None,
+             next_mh: 0.0, next_oh: if !c.oh.is_empty() { c.oh.speed_or(2.0) / 2.0 } else { 0.0 }, next_ranged: 0.0, queued_swing: None,
+             wind_next: 0.0, wind_remaining: 0,
++            resolved_cast_duration: 0.0,
+             last_cast_time: -10.0, next_mana_tick: 2.0, next_energy_tick: 2.0, next_rage_tick: 3.0, next_boss: c.incoming["enemy_swing"], next_heal: c.incoming["heal_interval"],
+             healed: 0.0, overheal: 0.0, peak_3s_damage: 0.0, incoming_hits: vec![],
+             flurry: 0, white_crit: false, tog_ready: 0.0, eureka: 0, eureka_until: 0.0, dodged_recently: -10.0, avoided_recently: -10.0, combustion: None, clearcast: false, next_instant: false, next_crit: false, eclipse: 0, inner_focus: false, inner_focus_used: false, last_heal: None, external_innervate: false,
+@@ -1030,6 +1032,7 @@
+             self.add_debuff("Spider's Kiss", 10.0, None);
+         }
+         for proc in &c.item_procs {
++            if proc.trigger == "landed_cast" { continue; }
+             if proc.trigger == "force_imbued" && proc.item_id == Some(18383) {
+                 let label = "Item - Force Imbued";
+                 let (out, mult) = self.spell_outcome(label, "arcane", true);
+@@ -1820,6 +1823,7 @@
+             self.cooldowns.insert(format!("shared:{s}"), self.t + a.cooldown);
+         }
+         self.gcd_until = if gcd == c.t.GCD { self.t + (gcd / if spell_style { self.haste("spell") } else { 1.0 }).max(1.0) } else { self.t + gcd };
++        self.resolved_cast_duration = cast.max(0.0);
+         if cast > 0.0 {
+             if a.ranged_cast {
+                 self.next_ranged = self.next_ranged.max(self.t + cast);
+@@ -2362,7 +2366,38 @@
+         }
+     }
+
++    // WoWSims Forever items_weapons.go and items_trinkets.go. These presets
++    // have a single Dragonkin target. Item damage cannot trigger another roll.
++    fn landed_cast_items(&mut self) {
++        let c = self.c;
++        for proc in &c.item_procs {
++            if proc.trigger != "landed_cast" { continue; }
++            let id = proc.item_id.unwrap();
++            let ready = self.cooldowns.get(&proc.name).copied().unwrap_or(0.0);
++            if self.t + EPS < ready { continue; }
++            let chance = if id == 22268 { 0.08 } else {
++                proc.ppm.unwrap() * self.resolved_cast_duration.max(1.5) / 60.0
++            };
++            if self.rng.random() >= chance { continue; }
++            if id == 22268 {
++                self.add_buff(&proc.name, 10.0, Buff { stat: Some("spellPower".into()), value: 70.0, ..Default::default() });
++                continue;
++            }
++            let (school, amount, icd) = if id == 11750 { ("fire", 70.0, 0.01) } else { ("shadow", 112.0, 0.1) };
++            self.cooldowns.insert(proc.name.clone(), self.t + icd);
++            let label = format!("Item - {}", proc.name);
++            let (out, mult) = self.spell_outcome(&label, school, true);
++            self.row(&label).casts += 1.0;
++            self.deal(&label, amount, school, "spell", false, false, 1.0, 0.0, out, mult);
++            // The energize effect targets the caster on activation, even on a missed proc.
++            if id == 17780 { self.gain_mana(104.0); }
++        }
++    }
++
+     fn after_spell_hit(&mut self, name: &str, school: &str, out: Outcome, dmg: f64, a: &Ability) {
++        if matches!(out, Outcome::Hit | Outcome::Crit) && a.kind != "channel" {
++            self.landed_cast_items();
++        }
+         let c = self.c;
+         if c.flag("missile_barrage") != 0.0 && ["Arcane Blast", "Arcane Wrath", "Fireball", "Frostbolt", "Frostfire Bolt"].contains(&name) && matches!(out, Outcome::Hit | Outcome::Crit) {
+             let chance = if name == "Arcane Blast" { 0.20 } else { 0.10 } * c.flag("missile_barrage");

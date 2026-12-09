@@ -1,0 +1,24 @@
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -2378,7 +2378,11 @@
+             let chance = if id == 22268 { 0.08 } else {
+                 proc.ppm.unwrap() * self.resolved_cast_duration.max(1.5) / 60.0
+             };
++            let meter = self.row("Caster rolls");
++            meter.casts += 1.0;
++            meter.threat += chance;
+             if self.rng.random() >= chance { continue; }
++            self.row("Caster rolls").hits += 1.0;
+             if id == 22268 {
+                 self.add_buff(&proc.name, 10.0, Buff { stat: Some("spellPower".into()), value: 70.0, ..Default::default() });
+                 continue;
+--- a/engine-rs/src/bin/gildra_score.rs
++++ b/engine-rs/src/bin/gildra_score.rs
+@@ -99,6 +99,7 @@
+     let mut answer =
+         json!({"scores":scores, "stats":config.stats, "unresolved":config.item_effects_unresolved,
+               "unresolvedSets":config.unresolved_set_bonuses});
++    answer["caster"] = json!(results.iter().map(|r| (r.rows.get("Caster rolls"), r.rows.get("Item - Ignition"), r.rows.get("Item - Engulfing Shadows"))).collect::<Vec<_>>());
+     if config.piercing > 0 {
+         let mut rolls = [0_u64; 3];
+         let mut skipped = 0;

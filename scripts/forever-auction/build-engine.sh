@@ -21,19 +21,24 @@ cp "$here/justice.rs" "$scratch/engine-rs/src/"
 (cd "$scratch" && git apply "$here/second-wind.patch")
 mode=${3:-}
 case "$mode" in
-    --force-dev|--lash-dev) set -- "$1" "$2" --axe-dev ;;
-    --force-control|--lash-control) set -- "$1" "$2" --axe-control ;;
+    --caster-dev|--force-dev|--lash-dev) set -- "$1" "$2" --axe-dev ;;
+    --caster-control|--force-control|--lash-control) set -- "$1" "$2" --axe-control ;;
 esac
 case "${3:-}" in
     --axe-dev|--axe-control|--axe-health-control)
         (cd "$scratch" && git apply "$here/relic.patch" && git apply "$here/rogue-axe.patch")
         case "$mode" in
-            --force-dev|--force-control|--lash-dev|--lash-control) (cd "$scratch" && git apply "$here/flame-lash.patch") ;;
+            --caster-dev|--caster-control|--force-dev|--force-control|--lash-dev|--lash-control) (cd "$scratch" && git apply "$here/flame-lash.patch") ;;
         esac
         case "$mode" in
-            --force-dev|--force-control) (cd "$scratch" && git apply "$here/force.patch") ;;
+            --caster-dev|--caster-control|--force-dev|--force-control) (cd "$scratch" && git apply "$here/force.patch") ;;
         esac
-        if [ "$mode" = --force-control ]; then
+        case "$mode" in
+            --caster-dev|--caster-control) (cd "$scratch" && git apply "$here/caster.patch") ;;
+        esac
+        if [ "$mode" = --caster-control ]; then
+            (cd "$scratch" && git apply "$here/caster-control.patch")
+        elif [ "$mode" = --force-control ]; then
             (cd "$scratch" && git apply "$here/force-control.patch")
         elif [ "$mode" = --lash-control ]; then
             (cd "$scratch" && git apply "$here/lash-control.patch")
@@ -92,13 +97,18 @@ if [ -z "${3:-}" ] || [ "${3:-}" = --relic-dev ] || [ "${3:-}" = --axe-dev ] || 
     sha256sum "$here/second-wind.patch" | cut -d' ' -f1 > "$scratch/bundle/MANA-REVISION"
 fi
 case "$mode" in
-    --force-dev|--force-control|--lash-dev|--lash-control)
+    --caster-dev|--caster-control|--force-dev|--force-control|--lash-dev|--lash-control)
         sha256sum "$here/flame-lash.patch" | cut -d' ' -f1 > "$scratch/bundle/LASH-REVISION"
         ;;
 esac
 case "$mode" in
-    --force-dev|--force-control)
+    --caster-dev|--caster-control|--force-dev|--force-control)
         sha256sum "$here/force.patch" | cut -d' ' -f1 > "$scratch/bundle/FORCE-REVISION"
+        ;;
+esac
+case "$mode" in
+    --caster-dev|--caster-control)
+        sha256sum "$here/caster.patch" | cut -d' ' -f1 > "$scratch/bundle/CASTER-REVISION"
         ;;
 esac
 mv -T "$scratch/bundle" "$dest"
