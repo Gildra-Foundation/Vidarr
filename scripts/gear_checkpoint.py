@@ -22,6 +22,7 @@ import gear_wind_audit
 import gear_defensive_audit
 import gear_swine_audit
 import gear_trigger_audit
+import gear_shot_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -64,6 +65,7 @@ RELEASES = (
     ("forever-defensive-dev", gear_defensive_audit.audit),
     ("forever-swine-dev", gear_swine_audit.audit),
     ("forever-trigger-dev", gear_trigger_audit.audit),
+    ("forever-shots-dev", gear_shot_audit.audit),
 )
 
 
@@ -195,7 +197,8 @@ def evaluate(root):
                           ("forever-wind-dev",gear_wind_audit.NEW),
                           ("forever-defensive-dev",gear_defensive_audit.NEW),
                           ("forever-swine-dev",gear_swine_audit.NEW),
-                          ("forever-trigger-dev",gear_trigger_audit.NEW)):
+                          ("forever-trigger-dev",gear_trigger_audit.NEW),
+                          ("forever-shots-dev",gear_shot_audit.NEW)):
         for phase in ("before","after","final"):
             snap = gear_tank_queue.read(root/folder/("smoke-"+phase+".json"))
             expected = latest_worker if phase=="before" else latest_worker | dict(
