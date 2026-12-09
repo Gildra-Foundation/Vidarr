@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import type { FarmProgress, GearFarmJob, GearFarmResult } from "./types";
 import { farmJobActive, sameFarmScope, validateFarmRequestId, type GearFarmScope } from "./recovery";
 export type { GearFarmJob } from "./types";
-type Task = (signal: AbortSignal, progress: (p: FarmProgress) => void) => Promise<GearFarmResult>;
+type Task = (signal: AbortSignal, progress: (p: FarmProgress) => void, reserveTank: () => Promise<void>) => Promise<GearFarmResult>;
 type Identity = { scope: GearFarmScope; clientRequestId: string };
 type Job = GearFarmJob & Partial<Identity> & {
   owner: string;
@@ -26,9 +26,14 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
   const jobs = new Map<string, Job>(), queue: string[] = [];
   const concurrency = options.concurrency ?? 1;
   if (![1,2].includes(concurrency)) throw new Error("invalid_concurrency");
+  // A full tank search can consume both simulation slots for several minutes.
+  // Keep the second job visible in the queue while it waits for the first.
+  // The store admits at most two tasks, so at most one can be waiting here.
+  let tankOwner: Job | undefined;
+  let tankWait: {job:Job; resume:()=>void} | undefined;
   const view = (job: Job) => ({
     ...snapshot(job),
-    ...(job.status === "queued" ? { queuePosition: queue.indexOf(job.id) + 1 } : {})
+    ...(job.status === "queued" ? { queuePosition: tankWait?.job===job ? 1 : queue.indexOf(job.id) + (tankWait ? 2 : 1) } : {})
   });
   let running = 0;
   const retainUntil = (job: Partial<Identity>) => Math.max(now(), Number(job.clientRequestId?.split(":", 1)[0]) || 0) + retention;
@@ -46,7 +51,7 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
   function cleanup() {
     for (const [id, job] of jobs) if (job.expiresAt <= now()) {
       job.controller.abort(new Error("plan_timed_out"));
-      if (job.status === "running") {
+      if (job.status === "running" || tankWait?.job === job) {
         job.status = "failed";
         job.error = "plan_timed_out";
         job.expiresAt = retainUntil(job);
@@ -82,7 +87,8 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
         if (!job || job.status !== "queued") continue;
         job.status = "running";
         job.expiresAt = now() + deadline;
-        const timeout = setTimeout(() => job.controller.abort(new Error("plan_timed_out")), deadline);
+        const expire = () => job.controller.abort(new Error("plan_timed_out"));
+        let timeout = setTimeout(expire, deadline);
         let abort: (() => void) | undefined;
         try {
           const signal = job.controller.signal;
@@ -90,9 +96,30 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
             abort = () => reject(signal.reason ?? new Error("cancelled"));
             signal.addEventListener("abort", abort, { once: true });
           });
+          const reserveTank = async () => {
+            signal.throwIfAborted();
+            if (tankOwner === job) return;
+            if (tankOwner) {
+              const remaining = job.expiresAt - now();
+              if (remaining <= 0) throw new Error("plan_timed_out");
+              clearTimeout(timeout);
+              job.status = "queued";
+              job.expiresAt = now() + retention;
+              timeout = setTimeout(expire, retention);
+              await new Promise<void>(resume => { tankWait = {job, resume}; });
+              signal.throwIfAborted();
+              if (job.expiresAt <= now()) throw new Error("plan_timed_out");
+              // Restore only the unused active time. Profile loading counts.
+              clearTimeout(timeout);
+              job.status = "running";
+              job.expiresAt = now() + remaining;
+              timeout = setTimeout(expire, remaining);
+            }
+            tankOwner = job;
+          };
           const task = job.task!(signal, progress => {
             if (!signal.aborted && job.status === "running" && jobs.get(job.id) === job) job.progress = progress;
-          });
+          }, reserveTank);
           // A late/non-cooperative task cannot hold the queue forever or republish after cancellation.
           const result = await Promise.race([task, interrupted]);
           signal.throwIfAborted();
@@ -112,6 +139,14 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
           job.error = /^[a-z_]{3,80}$/.test(message) ? message : "farm_plan_unavailable";
         } finally {
           clearTimeout(timeout);
+          if (tankOwner === job) tankOwner = undefined;
+          if (tankWait && (tankWait.job === job || !tankOwner)) {
+            const waiting = tankWait;
+            tankWait = undefined;
+            // Transfer ownership before the drain loop can start a third job.
+            if (waiting.job !== job) tankOwner = waiting.job;
+            waiting.resume();
+          }
           if (abort) job.controller.signal.removeEventListener("abort", abort);
           delete job.task;
           if (jobs.get(job.id) === job) job.expiresAt = retainUntil(job);
@@ -130,7 +165,7 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
         validateFarmRequestId(identity.clientRequestId, now());
       }
       if ([...jobs.values()].some(job => job.owner === owner && farmJobActive(job))) throw new Error("plan_already_running");
-      if (queue.length >= 8) throw new Error("plan_queue_full");
+      if (queue.length + (tankWait ? 1 : 0) >= 8) throw new Error("plan_queue_full");
       if ([...jobs.values()].filter(job => job.owner === owner && !job.cancelledBeforeAcceptance && job.createdAt > now() - 60_000).length >= 3) throw new Error("plan_rate_limited");
       const job = create(owner, identity);
       job.task = task;

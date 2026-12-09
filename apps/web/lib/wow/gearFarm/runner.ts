@@ -38,17 +38,17 @@ import { confirmFarmImprovements } from "./confirmation";
 import type { GearPlanSimulation } from "../auctionGearPlanner";
 import { nativeGearSimulationMeasurement } from "../gearSimulation";
 import type { FarmActivity, FarmProgress, GearFarmInput, GearFarmResult } from "./types";
-export async function runGearFarmPlan(input: GearFarmInput, token: string, signal: AbortSignal, progress: (p: FarmProgress) => void,owner?:string): Promise<GearFarmResult> {
+export async function runGearFarmPlan(input: GearFarmInput, token: string, signal: AbortSignal, progress: (p: FarmProgress) => void,owner?:string,reserveTank?:()=>Promise<void>): Promise<GearFarmResult> {
   signal.throwIfAborted();
   normalizeFarmSettings(input);
   const character = await getBattleNetCharacterBySlug(token, input.locale, input.characterSlug);
   if (!character) throw new Error("character_not_found");
   const armory = await getBattleNetSimulationSnapshot(token, character);
   const inventory=input.importId&&owner?inventoryStore(owner,input.characterSlug).read(input.importId):undefined;
-  return runGearFarmFromSnapshot(input, character, armory, token, signal, progress,inventory,owner);
+  return runGearFarmFromSnapshot(input, character, armory, token, signal, progress,inventory,owner,reserveTank);
 }
 /** Internal trusted-snapshot entry point. The HTTP route resolves ownership. */
-export async function runGearFarmFromSnapshot(input: GearFarmInput, character: BattleNetCharacter, armory: BattleNetSimulationSnapshot, token: string, signal: AbortSignal, progress: (p: FarmProgress) => void,inventory?:InventoryExport,owner?:string): Promise<GearFarmResult> {
+export async function runGearFarmFromSnapshot(input: GearFarmInput, character: BattleNetCharacter, armory: BattleNetSimulationSnapshot, token: string, signal: AbortSignal, progress: (p: FarmProgress) => void,inventory?:InventoryExport,owner?:string,reserveTank?:()=>Promise<void>): Promise<GearFarmResult> {
   const settings = normalizeFarmSettings(input);
   const season = currentGearSeason();
   if (season.id !== "midnight-season-2") throw new Error("farm_rules_update_required");
@@ -73,6 +73,12 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   if (equipment.length < 1 || equipment.length !== raw.filter(e => e.slot?.type && gearSlotCategoryPaths[e.slot.type]).length) throw new Error("equipment_constraints_unverified");
   const equippedItemLevel = Number(armory.profile.equipped_item_level);
   if (!Number.isInteger(equippedItemLevel) || equippedItemLevel <= 0) throw new Error("equipment_constraints_unverified");
+  const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
+  if (!theme) throw new Error("specialization_unresolved");
+  if (theme.role==="tank" && !settings.selectedSlots && reserveTank) {
+    await reserveTank();
+    signal.throwIfAborted();
+  }
   const entities = await lookupGearEntities(equipment.map(e => e.itemId), input.locale === "ru" ? "ru_RU" : "en_US");
   signal.throwIfAborted();
   const loadout = equipment.map(e => {
@@ -180,8 +186,6 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     rewards.exactVariants+=new Set(owned.options.map(o=>o.variantKey)).size;
     sourceSearchLimited ||= owned.skipped>0||!!owned.limited;
   }
-  const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
-  if (!theme) throw new Error("specialization_unresolved");
   // Damage simulation only confirms damage specializations. Exact rewards for
   // tanks and healers stay explicitly unmeasured instead of claiming readiness.
   const supportsDamage = ["melee", "ranged"].includes(theme.role);
