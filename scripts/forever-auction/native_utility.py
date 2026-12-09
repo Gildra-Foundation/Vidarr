@@ -10,9 +10,14 @@ from native_hands import translate
 from native_regen import REVISIONS
 
 ENCOUNTER = "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105"
-# Only passive entries with reviewed spell rows. An item with a proc or an
-# activation is not equivalent to a passive aura of the same type.
+# Only these reviewed modifiers to movement, recovery, lockpicking,
+# pickpocket/distract and threat. A shared aura name does not qualify.
+ADDITIONAL = {
+    5192:1291987, 6321:1292121, 6323:1292142, 6693:1293199,
+    13505:17625, 18463:1302345, 273824:1292581, 273842:1292683,
+}
 SPELLS = {
+    **ADDITIONAL,
     1155:1292652, 2280:1292546, 3748:1292150, 6319:1292149, 9452:11789,
     10776:1293819, 10837:1300001, 11726:1292574, 12556:1300925, 13385:1293068,
     17739:1294786, 18313:1292149, 18345:19786, 18425:1302346, 18722:7219,
@@ -41,7 +46,7 @@ def project(catalog, ident, engine, spec, slot, gear):
 
 
 TABLE = Path(__file__).with_name("native-utility.json")
-SHA256 = "a6df5462f0d65e5a5033ebca86d00ceb9b1eaeba12d9f69000b982d60d6cce2f"
+SHA256 = "3456d373cea07caf31b59ffaf006a03c908c355ca0107b2de174d5281ec93a7a"
 
 
 def decode(raw):

@@ -6,7 +6,7 @@ from pathlib import Path
 from auctions import Buyouts, with_gear
 from loot_sources import add_drops, locations
 from native_loot import NATIVE_SLOTS, compare, engine_id
-from native_utility import SPELLS, checked_row, measurements
+from native_utility import ADDITIONAL, SPELLS, checked_row, measurements
 from player_gear import SLOTS, PlayerGear
 from replay_regen import blocked
 from variants import MarketCatalog
@@ -61,16 +61,18 @@ def scope(database, bundle):
                         mutations += 1
                 finally:
                     catalog.items[ident] = item
-    require(set(map(tuple,allowed))==set(measurements()) and len(allowed)+denied==9*19*17,
+    require(set(map(tuple,allowed))==set(measurements()) and len(allowed)+denied==9*len(SPELLS)*17,
             "Incomplete placements")
     return dict(allowed=sorted(allowed),denied=denied,mutations=mutations)
 
 
-def replay(database,bundle,specs):
+def replay(database,bundle,specs,additional=False):
     catalog = MarketCatalog.load(database)
     profiles = dict(controls(bundle,catalog))
     rows = []
     for spec,ident,slot in measurements():
+        if additional and ident not in ADDITIONAL:
+            continue
         if specs and spec not in specs:
             continue
         _,profile,_,player = profiles[spec]
@@ -97,6 +99,7 @@ if __name__=="__main__":
         parser.add_argument("--"+key,type=Path,required=True)
     parser.add_argument("--specs",nargs="*")
     parser.add_argument("--scope",action="store_true")
+    parser.add_argument("--additional",action="store_true")
     args = parser.parse_args()
-    result = scope(args.database,args.bundle) if args.scope else replay(args.database,args.bundle,args.specs)
+    result = scope(args.database,args.bundle) if args.scope else replay(args.database,args.bundle,args.specs,args.additional)
     args.report.write_text(json.dumps(result,indent=2)+"\n")

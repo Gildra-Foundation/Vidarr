@@ -12,7 +12,7 @@ from loot_sources import locations
 from market_jobs import import_request
 from native_loot import NATIVE_SLOTS, catalog_data, validate_set_change
 from native_regen import REVISIONS
-from native_utility import ENCOUNTER, SPELLS, project
+from native_utility import ADDITIONAL, ENCOUNTER, SPELLS, project
 from player_gear import PlayerGear
 from reference_calibrate import Reference
 from variants import MarketCatalog
@@ -32,8 +32,8 @@ def primary(player, index, ident):
     return q
 
 
-def placements(catalog, spec, engine, original, player, skipped):
-    for ident in SPELLS:
+def placements(catalog, spec, engine, original, player, skipped, items=SPELLS):
+    for ident in items:
         for index in player.eligible_slots(catalog.items[ident]):
             slot = NATIVE_SLOTS[index]
             try:
@@ -48,19 +48,20 @@ def placements(catalog, spec, engine, original, player, skipped):
             yield ident, index, slot, row, q
 
 
-def verify(database, bundle, control, reference, report, specs):
+def verify(database, bundle, control, reference, report, specs, additional=False):
     for folder in (bundle,control):
         require((folder/"FOREVERSIMS-REVISION").read_text().strip()==REVISIONS["native"], "Wrong native revision")
     require((reference/"WOWSIMS-REVISION").read_text().strip()==REVISIONS["reference"], "Wrong primary revision")
     catalog = MarketCatalog.load(database)
     require(SPELLS.keys()<={d["id"] for z in locations().values() for d in z["drops"]}, "Missing source")
     rows, skipped = [], []
+    selected = ADDITIONAL if additional else SPELLS
     with Reference(reference/"score") as direct, Reference(reference/"score-utility") as stripped:
         for spec,(engine,profile,original,player) in controls(bundle,catalog):
             if spec.endswith("-orc-control") or (specs and spec not in specs):
                 continue
             profile.update(iterations=750, duration=120, seed=3241701)
-            group = list(placements(catalog,spec,engine,original,player,skipped))
+            group = list(placements(catalog,spec,engine,original,player,skipped,selected))
             items = {i:row for i,_,_,row,_ in group}
             print(spec,len(group),flush=True)
             with (catalog_data(bundle,engine,set(items),list(items.values())) as data,
@@ -85,7 +86,15 @@ def verify(database, bundle, control, reference, report, specs):
                         continue
                     starts, losses = observed.pop("starts"), observed.pop("losses")
                     key = slot if engine=="paladin" else SLOTS[slot]
-                    actual = probe.score(engine,trial,dict(slot=key,changes=row["stats"]))
+                    if row["stats"]:
+                        actual = probe.score(engine,trial,dict(slot=key,changes=row["stats"]))
+                    else:
+                        # Runeblade has a damage range and speed but no stat vector.
+                        # check_state below verifies both against the source equipment.
+                        require(ident==13505 and slot=="main_hand" and
+                                "stats" not in catalog.items[ident]["scalingOptions"]["0"],
+                                "Unexpected empty stat vector")
+                        actual = probe.score(engine,trial)
                     if index>=14:
                         check_state(engine,gear,slot,row,catalog.items[ident],actual,observed)
                     else:
@@ -107,4 +116,5 @@ if __name__=="__main__":
     for key in ("database","bundle","control","reference","report"):
         parser.add_argument("--"+key,type=Path,required=True)
     parser.add_argument("--specs",nargs="*")
+    parser.add_argument("--additional",action="store_true",help="Run just the second set of passive controls")
     verify(**vars(parser.parse_args()))
