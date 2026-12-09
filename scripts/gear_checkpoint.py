@@ -13,6 +13,7 @@ import gear_highland_audit
 import gear_ironweave_audit
 import gear_stoneflower_audit
 import gear_dire_offhand_audit
+import gear_trueaim_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -45,6 +46,7 @@ RELEASES = (
     ("forever-ironweave-dev", gear_ironweave_audit.audit),
     ("forever-stoneflower-dev", gear_stoneflower_audit.audit),
     ("forever-dire-offhand-dev", gear_dire_offhand_audit.audit),
+    ("forever-trueaim-dev", gear_trueaim_audit.audit),
 )
 
 
