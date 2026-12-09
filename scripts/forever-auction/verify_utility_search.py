@@ -27,17 +27,27 @@ CASES = (
     ("duration","mage-fire",2,"shadowfang-keep",3748,3927),
 )
 
+ADDITIONAL_CASES = (
+    ("seal","warrior-fury",10,"shadowfang-keep",6321,3887),
+    ("seal-ret","paladin-retribution",10,"shadowfang-keep",6321,3887),
+    ("spirit","priest-shadow",10,"razorfen-kraul",6693,4421),
+    ("gloves","druid-balance",6,"the-stockade",273824,1716),
+    ("treads","paladin-retribution",9,"blackfathom-deeps",273842,12902),
+    ("treads-fury","warrior-fury",9,"blackfathom-deeps",273842,12902),
+    ("duration","warrior-fury",10,"shadowfang-keep",6321,3887),
+)
 
-def cases():
-    for name,spec,index,zone,ident,npc in CASES:
+
+def cases(additional=False):
+    for name,spec,index,zone,ident,npc in (ADDITIONAL_CASES if additional else CASES):
         profile = control(spec,index)
         if name=="duration":
             profile["encounter"]["duration"] = 121
         yield name,spec,ident,npc,dict(profile=profile,source="loot",mode="full",locations=[zone],slots=[index])
 
 
-def capture(out):
-    for name,_,_,_,request in cases():
+def capture(out, additional=False):
+    for name,_,_,_,request in cases(additional):
         job = run(request)
         row = {k:job[k] for k in FIELDS if k in job}
         (out/(name+".json")).write_text(json.dumps(row,indent=2)+"\n")
@@ -45,12 +55,12 @@ def capture(out):
               job["bestDps"]["gain"],job.get("native",{}).get("gain"),flush=True)
 
 
-def verify(out, before, database, reference, native, live):
+def verify(out, before, database, reference, native, live, additional=False):
     require((reference/"WOWSIMS-REVISION").read_text().strip()==WOWSIMS,"Unexpected WoWSims")
     catalog = MarketCatalog.load(database)
     rows = []
     with Reference(reference/"score") as engine:
-        for name,spec,ident,npc,request in cases():
+        for name,spec,ident,npc,request in cases(additional):
             previous = json.loads((before/(name+".json")).read_bytes())
             index, = request["slots"]
             require(previous["engineRevision"]==WOWSIMS and previous["source"]=="loot"
@@ -110,9 +120,10 @@ if __name__=="__main__":
     parser.add_argument("--live",action="store_true")
     for key in ("before","database","reference","native"):
         parser.add_argument("--"+key,type=Path)
+    parser.add_argument("--additional",action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     if args.capture:
-        capture(args.out)
+        capture(args.out,args.additional)
     else:
-        verify(args.out,args.before,args.database,args.reference,args.native,args.live)
+        verify(args.out,args.before,args.database,args.reference,args.native,args.live,args.additional)

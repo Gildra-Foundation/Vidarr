@@ -12,7 +12,8 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
-const utility=process.argv.includes("--utility");
+const additional=process.argv.includes("--utility-extra");
+const utility=additional||process.argv.includes("--utility");
 const highland=process.argv.includes("--highland");
 const piercing=process.argv.includes("--piercing");
 const passive=process.argv.includes("--passive-ranged");
@@ -20,10 +21,16 @@ const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
 assert([utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const prefix=additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
 const inspectStats=utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=utility ? [
+const controls=additional ? [
+  {state:"seal",spec:"warrior-fury",index:10,slot:"finger1",location:"shadowfang-keep",item:6321,npc:3887,bossRu:"Барон Сребролен"},
+  {state:"seal-ret",spec:"paladin-retribution",index:10,slot:"finger1",location:"shadowfang-keep",item:6321,npc:3887,bossRu:"Барон Сребролен"},
+  {state:"spirit",spec:"priest-shadow",index:10,slot:"finger1",location:"razorfen-kraul",item:6693,npc:4421,bossRu:"Чарлга Остробок"},
+  {state:"treads",spec:"paladin-retribution",index:9,slot:"feet",location:"blackfathom-deeps",item:273842,npc:12902,bossRu:"Лоргус Джетт"},
+  {state:"treads-fury",spec:"warrior-fury",index:9,slot:"feet",location:"blackfathom-deeps",item:273842,npc:12902,bossRu:"Лоргус Джетт"},
+].map(r=>({...r,scored:2})) : utility ? [
   {state:"shoulder",spec:"mage-fire",index:2,slot:"shoulders",location:"shadowfang-keep",item:3748,npc:3927,bossRu:"Командир воргенов Нандос"},
   {state:"neck",spec:"mage-fire",index:1,slot:"neck",location:"shadowfang-keep",item:273457,npc:3914,bossRu:"Ретилгор"},
   {state:"belt",spec:"rogue-combat",index:7,slot:"waist",location:"gnomeregan",item:274042,npc:7361,bossRu:"Грязнюк"},
@@ -208,7 +215,7 @@ try {
           assert(content.includes(profileCaveat));
           if(highland)assert.equal(n.gain<0,Boolean(old));
           if(utility){
-            assert.equal(n.unmodeledUtilitySpell,({3748:1292150,273457:1292222,274042:1293068})[item]);
+            assert.equal(n.unmodeledUtilitySpell,({3748:1292150,273457:1292222,274042:1293068,6321:1292121,6693:1293199,273842:1292683})[item]);
             const note=result.locator('[data-item-effects="next"]');
             assert(await note.isVisible());
             utilityNote=await note.innerText();
