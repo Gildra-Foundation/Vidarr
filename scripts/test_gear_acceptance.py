@@ -5,10 +5,22 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import retail_browser, live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_rollover, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, tank_parity, role_parity, role_routes, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import set_catalog, retail_browser, live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_rollover, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, tank_parity, role_parity, role_routes, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_native_catalog_covers_both_highlander_sets_and_rejects_stale_links(self):
+        data = Path(__file__).with_name("forever-auction").joinpath("native-sets.json").read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        rules = json.loads(data)["sets"]
+        for key in ("467", "468"):
+            self.assertEqual(rules[key]["modeledCounts"], [2, 3])
+        members = "3f98527c0bdf1811c5b40e646f29d22486b58e0d37e05a00b0e07f7f636d76c1"
+        self.assertTrue(set_catalog({"sets": digest}, digest, members))
+        self.assertFalse(set_catalog({"sets": "stale"}, digest, members))
+        self.assertFalse(set_catalog({"sets": digest}, digest, "stale"))
+        self.assertFalse(set_catalog({"sets": "changed"}, "changed", members))
+
     def test_retail_browser_requires_every_named_case_on_each_screen(self):
         cases = json.loads(Path(__file__).with_name("gear_browser_cases.json").read_text())
         for expanded in (False, True):

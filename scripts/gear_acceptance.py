@@ -984,6 +984,12 @@ def secondary_coverage(proof, table, audit):
             and sum(totals.values())==1754 and totals["existing"]==761 and totals["alreadyReviewed"]==84)
 
 
+def set_catalog(membership, definitions_hash, membership_hash):
+    # The reviewed export includes both three-piece Highlander sets.
+    return (membership["sets"]==definitions_hash=="c7da55c9fef87cad48f2ecfd97bce7ad184cd5ad9a14d54a754197e4b854c7fb" and
+            membership_hash=="3f98527c0bdf1811c5b40e646f29d22486b58e0d37e05a00b0e07f7f636d76c1")
+
+
 def isolated_member(row, membership, definitions):
     ident=row["id"]
     groups=[key for key,ids in membership["members"].items() if ident in ids]
@@ -1746,8 +1752,7 @@ def evaluate(root):
                    for run,row in zip(runs,rows[2:],strict=True))
     def vectors():
         membership,definitions=read("native-membership"),read("native-sets")
-        return (membership["sets"]==inputs["native-sets"]=="18a95da964a3c8711555f9fc911df1a9e420c61250e1f253cd1152c87cbe91f0" and
-                inputs["native-membership"]=="dec23679cdf3d946ed992a980e73bd35358dcde348a1f4e654c2e0154b561e7c" and
+        return (set_catalog(membership,inputs["native-sets"],inputs["native-membership"]) and
                 definitions["revision"]==read("replay-final/wowsims")["engine"] and
                 native_vectors(read("verified-loot"),read("replay-final/native-drops"),
                                read("replay-final/foreversims")[0]["revision"],inputs["verified-loot"],membership,definitions))
