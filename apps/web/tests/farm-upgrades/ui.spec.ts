@@ -772,3 +772,30 @@ for(const [spec,item,keys] of [
     if(process.env.FARM_MASTERY_SHOTS)await view.screenshot({path:process.env.FARM_MASTERY_SHOTS+"/"+spec+"-"+info.project.name+".png"});
   });
 }
+
+test("busy simulation preserves slots and permits a fresh search without stale results", async ({page},info) => {
+  const state = await mockFarm(page, {status:"failed", error:"simulation_busy", result:null, progress:null});
+  const ru = info.project.metadata.locale === "ru";
+  await page.goto(`/?lang=${info.project.metadata.locale}`);
+  const panel = page.locator("[data-gear-farm]");
+  const search = page.getByRole("button", {name:start});
+  await page.getByRole("button", {name:/^(Выбрать все|Select all)$/}).click();
+  await search.click();
+  const alert = panel.getByRole("alert");
+  await expect(alert).toHaveText(ru ? "Сервис расчёта занят. Повторите поиск через минуту." :
+    "Simulation service is busy. Try again in a minute.");
+  await expect(panel.locator("[data-farm-verification]")).toHaveCount(0);
+  await expect(search).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  if (process.env.FARM_BUSY_SHOTS) {
+    await page.evaluate(() => document.fonts.ready);
+    await panel.screenshot({path:process.env.FARM_BUSY_SHOTS+"/"+info.project.name+".png"});
+  }
+  state.value = result([good]);
+  await search.press("Enter");
+  await expect(panel.locator("[data-farm-verification]")).toHaveCount(1);
+  await expect(alert).toHaveCount(0);
+  expect(state.posts).toHaveLength(2);
+  expect(state.posts[1].clientRequestId).not.toBe(state.posts[0].clientRequestId);
+  expect(state.posts[1].selectedSlots).toEqual(state.posts[0].selectedSlots);
+});
