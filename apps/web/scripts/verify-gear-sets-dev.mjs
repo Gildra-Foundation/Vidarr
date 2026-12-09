@@ -29,16 +29,20 @@ const additional=process.argv.includes("--utility-extra");
 const utility=additional||process.argv.includes("--utility");
 const highland=process.argv.includes("--highland");
 const piercing=process.argv.includes("--piercing");
+const shieldPool=process.argv.includes("--shield-pool");
 const wand=process.argv.includes("--white-obsidian");
 const passive=wand||process.argv.includes("--passive-ranged");
-const hands=passive||conditional||process.argv.includes("--last-slots");
+const hands=shieldPool||passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
 assert([mainhand,stationary,trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=wand?"forever-wand":mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
+const prefix=shieldPool?"forever-offhand":wand?"forever-wand":mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=shieldPool||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=wand ? [
+const controls=shieldPool ? [
+  {state:"scarlet",spec:"warrior-fury",location:"scarlet-monastery",item:7683,npc:3983,
+    bossRu:"Дознаватель Вишас",slot:"off_hand",index:15,scored:6},
+] : wand ? [
   {state:"wand",spec:"mage-fire",location:"uldaman",item:274425,npc:7023,bossRu:"Обсидиановый часовой",
     slot:"ranged",index:16,scored:2},
 ] : mainhand ? [
@@ -222,6 +226,11 @@ try {
       }
       if(declined)assert.deepEqual(job.native,{unsupported:true});
       else assert.deepEqual(job.native.changes,{[slot]:item});
+      if(shieldPool){
+        assert.equal(job.visited,7);
+        assert.equal(job.simulationFights,4500);
+        assert.deepEqual(job.native.emptySlots,["off_hand"]);
+      }
       if(wand){
         assert.equal(job.native.noRangedAttacks,true);
         assert.deepEqual(job.native.emptySlots,["ranged"]);
