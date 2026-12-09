@@ -12,6 +12,7 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const loksey=process.argv.includes("--loksey");
 const dalrend=process.argv.includes("--dalrend");
 const silksand=process.argv.includes("--silksand");
 const justice=process.argv.includes("--justice");
@@ -23,11 +24,14 @@ const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=dalrend||silksand||justice||utility||highland||piercing||passive;
+assert([loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=dalrend ? [
+const controls=loksey ? ["rogue-combat","warrior-fury"].flatMap(spec=>[
+  {spec,creature:"Beast",item:274292,npc:3974,bossRu:"Псарь Локси"},
+  {spec,creature:"Dragonkin",item:274293,npc:6487,bossRu:"Чародей Доан",declined:true},
+].map(r=>({...r,state:spec+"-"+r.creature,index:16,slot:"ranged",location:"scarlet-monastery",scored:3}))) : dalrend ? [
   {state:"finish",spec:"warrior-fury",index:14,slot:"main_hand",old:5191,location:"blackrock-spire",
     item:12940,npc:10429,bossRu:"Вождь Ренд Чернорук",scored:6},
 ] : silksand ? [
@@ -108,7 +112,7 @@ try {
     const profile=JSON.parse(gunzipSync(readFileSync(file)))[spec];
     // Match market_jobs.demos including the profession required by Robe of the Archmage.
     if(spec==="mage-fire")Object.assign(profile.raid.parties[0].players[0],{profession1:"Engineering",profession2:"Tailoring"});
-    if(mobs||conditional)profile.encounter.targets[0].mobType="MobType"+creature;
+    if(loksey||mobs||conditional)profile.encounter.targets[0].mobType="MobType"+creature;
     if(uldaman)profile.raid.parties[0].players[0].race=race;
     const gear=profile.raid.parties[0].players[0].equipment.items;
     gear[index]=changes?{id:10410}:old?{id:old}:{};
@@ -226,7 +230,7 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(highland||utility||justice||silksand||dalrend){
+        if(loksey||highland||utility||justice||silksand||dalrend){
           if(dalrend)assert(n.gain<0 && effect.gain>0);
           profileCaveat=lang==="ru"?"У примера своя экипировка и ротация. Часть эффектов может не учитываться.":
             "This preset uses its own gear and rotation. Some effects may be missing.";
@@ -252,8 +256,18 @@ try {
         assert(!content.includes("warrior-fury-orc-control"));
       }
       assert.equal(content.includes("DPS · Δ"),!declined);
+      if(loksey){
+        const note=result.locator('[data-item-effects="next"]');
+        assert.equal(await note.count(),declined?1:0);
+        if(declined){
+          assert(await note.isVisible());
+          utilityNote=await note.innerText();
+          assert.equal(utilityNote,lang==="ru"?"В расчёте DPS мог не учитываться эффект новой вещи.":
+            "The DPS calculation may miss an effect on the new item.");
+        }
+      }
       let bonus;
-      if(mobs||conditional){
+      if(loksey||mobs||conditional){
         const label=view.locator("[data-creature-bonus]");
         assert.equal(await label.count(),declined?0:1);
         if(!declined){
@@ -325,7 +339,7 @@ try {
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
       "bestDps","native","scored","simulationFights","locations","domainExhausted"];
-    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(uldaman?{spec,race}:mobs||conditional?{spec,creature}:armor||changes||hands||inspectStats?{spec}:hunter||area?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
+    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(uldaman?{spec,race}:loksey||mobs||conditional?{spec,creature}:armor||changes||hands||inspectStats?{spec}:hunter||area?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
       ...Object.fromEntries(fields.map(k=>[k,job[k]]))});
     console.log("PASS",state,job.bestDps.gain,job.native?.gain??"unsupported");
     await context.close();
