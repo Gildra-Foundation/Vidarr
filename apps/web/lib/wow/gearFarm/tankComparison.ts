@@ -22,7 +22,7 @@ export function tankRouteEligible(trials?:TankTrial[]) {
   const samples=trials?.find(t=>t.before.profile==="melee")?.before.samples??0;
   return trials?.length===tankProfiles.length&&tankProfiles.every(profile=>trials.some(t=>{
     if(t.engine!==roleEngine||t.before.profile!==profile||t.before.deaths!==0||t.after.deaths!==0||
-      t.before.samples!==(profile==="mixed"?mixedSeeds.length:1)*samples||![99,749].includes(samples))return false;
+      t.before.samples!==(profile==="mixed"?mixedSeeds.length:1)*samples||samples!==749)return false;
     const {kind}=compareTankDamage(t);
     return kind==="lower"||kind==="uncertain";
   }));

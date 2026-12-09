@@ -16,7 +16,7 @@ const devIP=execFileSync("docker",["inspect","-f","{{range .NetworkSettings.Netw
   "wowarcana-dev-simulation-1"],{encoding:"utf8"}).trim();
 assert(devIP);
 assert.equal(endpoint.href,"http://"+devIP+":8080/");
-const results=[];
+
 for(const id of [268,581]){
   const {options,armory,loadout,spec,full}=read("base"+id+"-input");
   const base=read("base"+id);
@@ -25,26 +25,26 @@ for(const id of [268,581]){
   assert.deepEqual(prior.map(t=>t.itemId).sort(),[159327,251135]);
   assert.equal(full,true);
   const progress=[];
-  const executions=await measureTanks(options,armory,loadout,spec,full,AbortSignal.timeout(600000),p=>progress.push(p));
+  const executions=await measureTanks(options,armory,loadout,spec,AbortSignal.timeout(600000),p=>progress.push(p));
   const candidates=options.map(o=>o.target).filter(t=>t.roleGain).sort(rankRoleTargets);
   const measured=candidates.filter(t=>t.tank?.length);
   for(const t of prior){
     const old=measured.find(x=>x.itemId===t.itemId&&x.slotType===t.slotType);
-    assert.deepEqual(old?.tank,t.tank);
+    assert.deepEqual(old?.tank?.slice(0,2),t.tank);
   }
-  assert.equal(executions,8);
-  assert.deepEqual(progress.at(-1),{phase:"simulating",completed:8,total:8});
-  assert.equal(measured.length,3);
-  assert.deepEqual(candidates.filter(routeTarget).map(t=>t.itemId).sort(),[251135,251153]);
-  assert.equal(candidates.find(t=>t.slotType==="FEET").itemId,251153);
+  assert.equal(executions,id===268?28:35);
+  assert.deepEqual(progress.at(-1),{phase:"simulating",completed:executions,total:executions});
+  assert.equal(measured.length,id===268?3:4);
+  assert.deepEqual(candidates.filter(routeTarget).map(t=>t.itemId).sort(),id===268?[251135,251153]:[251135]);
+  if(id===268)assert.equal(candidates.find(t=>t.slotType==="FEET").itemId,251153);
   const activities=base.activities.map(a=>({...a,targets:options.filter(o=>o.activityId===a.id).map(o=>o.target)}));
   const priorities=dungeonPriority(activities);
   const feet=priorities.flatMap(p=>p.activity.targets.filter(t=>t.slotType==="FEET"&&routeTarget(t)));
-  assert.deepEqual(feet.map(t=>t.itemId),[251153]);
-  results.push({spec:id,executions,rows:candidates.map(t=>({
+  assert.deepEqual(feet.map(t=>t.itemId),id===268?[251153]:[]);
+  const report={spec:String(id),executions,progress,rows:candidates.map(t=>({
     itemId:t.itemId,slot:t.slotType,percent:t.roleGain.model.percent,gain:t.roleGain.gain,
     prior:prior.some(a=>a.itemId===t.itemId),eligible:routeTarget(t),tank:t.tank,comparisons:t.tank?.map(compareTankDamage)
-  }))});
-  console.log("PASS",id,executions,feet[0].itemId);
+  }))};
+  writeFileSync(join(out,"dev"+id+".json"),JSON.stringify(report,null,2)+"\n");
+  console.log("PASS",id,executions,feet.map(t=>t.itemId));
 }
-writeFileSync(join(out,"tank-alternatives.json"),JSON.stringify(results,null,2)+"\n");

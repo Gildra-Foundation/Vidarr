@@ -47,7 +47,9 @@ async function compareTankOptions(options:FarmSimulationOption[],signal:AbortSig
 }
 
 export async function measureTanks(options:FarmSimulationOption[],armory:BattleNetSimulationSnapshot,
-  loadout:GearLoadoutItem[],spec:string,full:boolean,signal:AbortSignal,progress:(p:FarmProgress)=>void) {
+  loadout:GearLoadoutItem[],spec:string,signal:AbortSignal,progress:(p:FarmProgress)=>void) {
+  // Role searches hide the DPS precision selector. A 99-fight probe missed
+  // adverse magic damage in both reference tanks, so always confirm the swap.
   // Do not carry measurements across retries, characters or engine versions.
   for(const {target} of options)delete target.tank;
   const sorted=options.filter(o=>o.target.roleGain?.metric==="stamina").sort((a,b)=>rankRoleTargets(a.target,b.target));
@@ -66,13 +68,13 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
       headers:{"Content-Type":"application/json","X-Gildra-Tank-Profile":profile,[roleBuildHeader]:roleBuild,...(seed?{"X-Gildra-Tank-Seed":seed}:{})},
       signal:AbortSignal.any([signal,AbortSignal.timeout(50000)]),
       body:JSON.stringify({spec,scenario:"single-target",fightLengthSeconds:120,targets:1,
-        precision:full?"auction-finalist":"auction-candidate",actionListMode:"native",
+        precision:"auction-finalist",actionListMode:"native",
         talentLoadout:armory.activeTalentLoadout,armory:{profile:armory.profile,specializations:armory.specializations,equipment:prepared.equipment},
         ...(option?{gearChanges:prepared.changes}:{})})});
     if(!res.ok||res.headers.get(roleBuildHeader)!==roleBuild||res.headers.get("x-gildra-engine")!=="simulationcraft")throw new Error("simulation_unavailable");
     if(seed&&res.headers.get("X-Gildra-Tank-Seed")!==seed)throw new Error("unverified_tank_seed");
     const row=await res.json();
-    const reading=tankReading(row,profile,full?750:100,engine);
+    const reading=tankReading(row,profile,750,engine);
     engine=row.engine;
     return reading;
   };

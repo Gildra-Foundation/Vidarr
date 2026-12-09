@@ -55,6 +55,9 @@ const trial=(profile,delta)=>({engine:row.engine,before:{...row.tank,profile},af
 const mixed=(delta=0)=>{const t=trial("mixed",delta); t.before.samples=t.after.samples=3745; return t;};
 const safe={itemId:9,verification:"variant_verified",roleGain:{metric:"stamina",gain:5},tank:[trial("magic",-500),trial("melee",10),mixed()]};
 assert(routeTarget(safe));
+const probe=structuredClone(safe);
+for(const t of probe.tank)t.before.samples=t.after.samples=t.before.profile==="mixed"?495:99;
+assert(!routeTarget(probe));
 // Restored results must still qualify on the item and EHP, not just on the three fights.
 const modeled={...safe,roleGain:{...safe.roleGain,gain:-2,model:{before:10000,after:10050,percent:0.5}}};
 assert(routeTarget(modeled));
@@ -86,16 +89,17 @@ function option(id,slotType,gain) {
     candidate:{itemId:id,slotType,eligible:true,inventoryType:slotType==="FEET"?8:9,itemSubclassId:2,
       constraints:{},compatibility:{specId:268},variants:[{key:"base",bonusIds:[12843],resolution:{engine:roleEngine}}]}};
 }
-async function alternatives(mode,full=true) {
+async function alternatives(mode) {
   const calls=[],progress=[],controller=new AbortController();
   const options=[option(3,"FEET",30),option(2,"WRIST",20),option(1,"FEET",10),option(4,"FEET",5)];
   options[3].target.tank=safe.tank;
   globalThis.fetch=async(_,init)=>{
     const req=JSON.parse(init.body),profile=init.headers["X-Gildra-Tank-Profile"];
     const id=req.gearChanges?.[0].itemId??0;
+    assert.equal(req.precision,"auction-finalist");
     const seed=init.headers["X-Gildra-Tank-Seed"];
     calls.push([id,profile,seed]);
-    const tank={...row.tank,profile,samples:full?749:99};
+    const tank={...row.tank,profile,samples:749};
     if(!id&&profile==="magic"&&mode==="baseFailed")return new Response(null,{status:503});
     if(!id&&mode==="baseDeath")tank.deaths=1;
     if(id===3&&profile==="mixed"){
@@ -110,11 +114,11 @@ async function alternatives(mode,full=true) {
       if(mode==="worse"||mode==="allBad")tank.dtps+=400;
     }
     if(mode==="allBad"&&id&&id!==2)tank.dtps+=400;
-    return Response.json({...row,tank,iterations:full?750:100},{headers:{...(seed?{"X-Gildra-Tank-Seed":seed}:{}),"X-Gildra-Engine":"simulationcraft",[roleBuildHeader]:roleBuild}});
+    return Response.json({...row,tank,iterations:750},{headers:{...(seed?{"X-Gildra-Tank-Seed":seed}:{}),"X-Gildra-Engine":"simulationcraft",[roleBuildHeader]:roleBuild}});
   };
   try{
     const n=await measureTanks(options,{activeSpecializationId:268,equipment:{equipped_items:[]}},[],"brewmaster-monk",
-      full,controller.signal,p=>progress.push(p));
+      controller.signal,p=>progress.push(p));
     assert.equal(n,calls.length);
     assert.deepEqual(progress.at(-1),{phase:"simulating",completed:n,total:n});
     assert(progress.every((p,i)=>p.completed===i&&p.total>=p.completed));
@@ -124,7 +128,7 @@ async function alternatives(mode,full=true) {
   }finally{globalThis.fetch=original;}
 }
 for(const mode of ["missing","death","worse","mixedRisk","mixedDeath","wrongSeed"]){
-  const {targets,calls}=await alternatives(mode,mode!=="missing");
+  const {targets,calls}=await alternatives(mode);
   assert.deepEqual(calls.map(([id])=>id),[0,3,2,1].flatMap(id=>Array(id===3&&mode==="wrongSeed"?5:7).fill(id)));
   assert.deepEqual(targets.filter(routeTarget).map(t=>t.itemId),[2,1]);
   assert.equal(targets.find(t=>t.slotType==="FEET").itemId,1);
