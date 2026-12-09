@@ -69,8 +69,12 @@ if __name__=="__main__":
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--revision")
     parser.add_argument("--triggers",action="store_true")
+    parser.add_argument("--additional",action="store_true")
     args = vars(parser.parse_args())
-    if args.pop("triggers"):
+    additional = args.pop("additional")
+    if args.pop("triggers") or additional:
         import verify_trigger_search as triggers
+        if additional:
+            triggers = triggers.Additional
         args.update(caseset=triggers.CASES,targets=triggers.TARGETS,request=triggers.body,previous=triggers.PREVIOUS)
     verify(**args)

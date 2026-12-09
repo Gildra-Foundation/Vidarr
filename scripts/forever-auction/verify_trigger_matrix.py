@@ -12,11 +12,11 @@ from verify_dev_gear import require
 from verify_native_drops import controls
 
 
-def verify(database,bundle,folder):
+def verify(database,bundle,folder,additional=False):
     catalog = MarketCatalog.load(database)
     examples = dict(controls(bundle,catalog))
     results = []
-    for spec,i in measurements():
+    for spec,i in measurements(additional):
         _,preset,_,player = examples[spec]
         book = Buyouts([])
         zones = [k for k,z in locations().items() if any(d["id"]==i for d in z["drops"])]
@@ -34,4 +34,5 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("database","bundle","folder"):
         parser.add_argument("--"+name,type=Path,required=True)
+    parser.add_argument("--additional",action="store_true")
     verify(**vars(parser.parse_args()))
