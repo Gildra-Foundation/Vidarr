@@ -7,6 +7,7 @@ from pathlib import Path
 from calibrate import digest
 from inventory import FOREVERSIMS, WOWSIMS
 from mob_placements import creature_type
+from native_justice import PATCH as JUSTICE_PATCH
 from native_armor import ARMOR, BONUS
 from native_hands import translate
 from native_ranged import stat_row
@@ -18,6 +19,8 @@ ARMOR_TABLE = Path(__file__).with_name("native-hand-armor.json")
 ARMOR_HASH = "b35e7fb990db2e0b5f37dd7f1b2e72f10564932223f780b16db2ad44f3658fb7"
 CREATURE_TABLE = Path(__file__).with_name("native-creature-slots.json")
 CREATURE_HASH = "b09e8d4cef5d4616a3218b410bfd1b04b3d1ade67c083226031eacbf75e4cafa"
+LOKSEY_TABLE = Path(__file__).with_name("native-loksey.json")
+LOKSEY_HASH = "8c8d7922417a89f28b0aaf48df203fa0567924f043d35f6ece0e9b7c55afad2f"
 RANGED_TABLE = Path(__file__).with_name("native-passive-ranged.json")
 RANGED_HASH = "ce8df97fff025fb533ec5344a738020b3d4855014792e9dc0762ec9cc58544c6"
 SILKSAND_TABLE = Path(__file__).with_name("native-silksand.json")
@@ -51,6 +54,18 @@ def ranged_table(table, spec, ident, item):
     _, _, item_hash, row, trial, result = matches[0]
     return table | {"placements":[[spec, ident, "ranged", row]], "rangedItem":item_hash,
                     "rangedTrial":trial, "rangedResult":result}
+
+
+def loksey_table(table, spec, item, encounter):
+    measured = read_table(LOKSEY_TABLE, LOKSEY_HASH)
+    target = creature_type(encounter)
+    matches = [r for r in measured["rows"] if (r["spec"],r["target"]) == (spec,target)]
+    if (len(matches)!=1 or measured["reference"]!=WOWSIMS or measured["patch"]!=JUSTICE_PATCH
+            or measured["item"]!=digest(item) or item["id"]!=274292):
+        raise ValueError("Unverified Loksey target or placement")
+    record, = matches
+    return table | {"placements":[[spec,274292,"ranged",record["row"]]], "target":target,
+                    "item":measured["item"], "loksey":record}
 
 
 def silksand_table(table, spec, item):
@@ -145,7 +160,10 @@ def bind(spec, engine, profile, original, player, book, swaps):
         elif item and slot=="ranged" and item.get("rangedWeaponType") in (4,5):
             if original.get("ranged") or engine!="spec":
                 raise ValueError("Unexpected passive ranged baseline")
-            table = ranged_table(table,spec,ident,item)
+            if ident == 274292:
+                table = loksey_table(table,spec,item,player.request["encounter"])
+            else:
+                table = ranged_table(table,spec,ident,item)
         elif item and str(BONUS) in item.get("scalingOptions", {}).get("0", {}).get(
             "stats", {}
         ):
@@ -206,7 +224,12 @@ def checked_row(table, catalog, engine, spec, slot, ident, native_id, *, target=
             for field, amount in bonus["stats"].items():
                 stats[field] = stats.get(field, 0) + amount
         catalog = MarketCatalog([item], [])
-    if "rangedItem" in table:
+    if "loksey" in table:
+        if (engine!="spec" or slot!="ranged" or native_id!=ident or ident!=274292
+                or type(target) is not int or (spec,target)!=(table["loksey"]["spec"],table["loksey"]["target"])):
+            raise ValueError("Different Loksey control")
+        row = stat_row(catalog, ident)
+    elif "rangedItem" in table:
         if (engine!="spec" or slot!="ranged" or native_id!=ident or target is not None
                 or digest(catalog.items[ident])!=table["rangedItem"]):
             raise ValueError("Different passive ranged control")
