@@ -7,6 +7,7 @@ import statistics
 import subprocess
 
 from inventory import WOWSIMS
+from native_sets import RULES
 
 
 def membership(catalog, gear):
@@ -76,6 +77,16 @@ def summarize(control, baseline, winner, counts_before, counts_after):
                 controlFights=n*sum(bool(control[k]["bonuses"]) for k in ("lost","gained")))
 
 
+def missing_threshold(before,after):
+    # A mixed change may contain both implemented and unimplemented bonuses.
+    # The comparator only returns implemented ones, so check both directions.
+    for key in before.keys() | after.keys():
+        low,high = sorted((before[key],after[key]))
+        if any(low<n<=high for n in RULES.get(str(key),{}).get("unsupportedCounts",())):
+            return True
+    return False
+
+
 def compare_winners(bundle, player, leaders, baseline, restore, battles, checkpoint):
     original = membership(player.catalog,player.original)
     answers,cache = {},{}
@@ -89,6 +100,9 @@ def compare_winners(bundle, player, leaders, baseline, restore, battles, checkpo
             continue
         if gear not in cache:
             checkpoint()
+            if missing_threshold(original,changed):
+                answers[label] = dict(unavailable=True)
+                continue
             try:
                 control = simulate(bundle,player.request,player.original,gear)
                 if not any(control[k]["bonuses"] for k in ("lost","gained")):
