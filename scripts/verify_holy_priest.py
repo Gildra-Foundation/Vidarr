@@ -63,6 +63,10 @@ def verified(inputs, grid, dbc):
 def verify(inputs, grid):
     profile, = [p for p in read(PROFILES) if p["spec"] == 257]
     check(inputs["talents"] == ACTIVE and len(inputs["rows"]) == len(profile["options"]) == 11, "inputs")
+    current = "mastery" in inputs
+    if current:
+        from verify_holy_echo import verify_search
+        verify_search(inputs)
     for option, row in zip(profile["options"], inputs["rows"], strict=True):
         check((row["item"], row["slot"], row["old"], row["delta"]) ==
               (option["item"], option["slot"], option["old"], option["delta"]), "swap")
@@ -83,7 +87,13 @@ def verify(inputs, grid):
         single, group = changes
         result = ("both" if group < -1e-6 else "single") if single < -1e-6 else (
             "party" if group < -1e-6 else "gain" if max(changes) > 1e-6 else "flat")
-        check(row["result"] == result and row["eligible"] is (result == "gain"), "route")
+        if current:
+            check(row["decision"]["baseline"] == result, "baseline result")
+            eligible = row["decision"]["eligible"]
+        else:
+            check("echo" not in m and "decision" not in row and "change" not in row, "missing mastery")
+            eligible = result == "gain"
+        check(row["result"] == result and row["eligible"] is eligible, "route")
     controls = product([[], [2050], [596], [596, 2050], [596, 2050, 1246517], ACTIVE, ALL],
                        [50, 75, 100, 105, 113, 125, 150, 200, 250, 500], [0, 25, 95, 100], [False, True])
     for n, (r, (ids, haste, crit, party)) in enumerate(zip(grid, controls, strict=True)):
@@ -96,6 +106,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     folder = parser.parse_args().folder
-    if not verified(*(json.loads((folder / f"holy-{key}.json").read_bytes()) for key in ("comparisons", "grid", "dbc"))):
+    inputs, grid, dbc = [json.loads((folder / f"holy-{key}.json").read_bytes())
+                         for key in ("comparisons", "grid", "dbc")]
+    if not verified(inputs, grid, dbc):
         raise SystemExit("Unverified priest search, control grid or spell data")
-    print("PASS 44 search trials, 560 controls, 11 routing decisions")
+    print("PASS", 88 if "mastery" in inputs else 44, "search trials, 560 controls, 11 routing decisions")

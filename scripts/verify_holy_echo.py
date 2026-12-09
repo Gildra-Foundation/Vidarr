@@ -25,7 +25,7 @@ def outcome(changes):
     return "gain" if max(changes) > 1e-6 else "flat"
 
 
-def verify(data):
+def verify_search(data):
     profile, = [p for p in read(PROFILES) if p["spec"] == 257]
     check(data["mastery"] == dict(rating_normalized=918, rating_bonus=18.129244, value=25.39674), "statistics")
     check(abs(100 * effect(918) - data["mastery"]["value"]) < .00001, "coefficient")
@@ -53,6 +53,11 @@ def verify(data):
         if decision["eligible"]:
             accepted.append(row["item"])
     check(accepted == [251127, 268218], "recommendations")
+    return accepted
+
+
+def verify(data):
+    accepted = verify_search(data)
     controls = product(zip([[], [2050], [596], [596, 2050], [596, 2050, 1246517], ACTIVE, ALL],
                            [0, 918, 1380, 1841, 2300, 2760, 3681], strict=True),
                        [50, 75, 100, 105, 113, 125, 150, 200, 250, 500], [0, 25, 95, 100], [False, True])

@@ -14,13 +14,9 @@ import verify_holy_priest as holy
 from gear_acceptance import creature_interactions, live_price_views, market_tooltips, mob_domain, mob_searches, raid_guard
 
 
-def verify(d):
+def verify(d, holy_only=False):
     def read(k):
         return json.loads((d / (k + ".json")).read_bytes())
-
-    engine = read("replay-final/wowsims")["engine"]
-    native = read("replay-final/native-drops")
-    worker = read("dev-smoke")["foreverWorker"]
 
     def cases(name, check, inputs, mutations):
         if not check(*inputs):
@@ -54,8 +50,22 @@ def verify(d):
                 ("changed timing", [1,2,"stats","haste"],1.1),
                 ("wrong game build", [2,"build"],"12.0.5"),
                 ("wrong prayer cost", [2,"spells","596","mana"],1),
-            ],
+            ] + ([
+                ("Echo loss recommended", [0,"rows",5,"eligible"],True),
+                ("Echo party loss masked", [0,"rows",5,"decision","echo"],"gain"),
+                ("wrong mastery change", [0,"rows",5,"change"],0),
+                ("incorrect Echo rating", [0,"rows",5,"model","echo","rating"],0),
+            ] if "mastery" in read("holy-comparisons") else []),
         ),
+    ]
+    if holy_only:
+        print("PASS",len(rows[0]["rejected"]),"tampered priest inputs rejected")
+        return
+    engine = read("replay-final/wowsims")["engine"]
+    native = read("replay-final/native-drops")
+    worker = read("dev-smoke")["foreverWorker"]
+
+    rows += [
         cases(
             "tankAlternatives", tank_alternatives.verified,
             [read("tank-direct-alternatives"), read("tank-alternatives")],
@@ -341,4 +351,6 @@ def verify(d):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reports", type=Path)
-    verify(parser.parse_args().reports)
+    parser.add_argument("--holy-only", action="store_true")
+    args = parser.parse_args()
+    verify(args.reports, args.holy_only)
