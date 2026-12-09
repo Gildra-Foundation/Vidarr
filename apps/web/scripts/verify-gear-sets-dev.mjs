@@ -12,6 +12,7 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const dire=process.argv.includes("--dire-offhand");
 const stoneflower=process.argv.includes("--stoneflower");
 const ironweave=process.argv.includes("--ironweave");
 const expertise=process.argv.includes("--expertise");
@@ -28,11 +29,15 @@ const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
+assert([dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=stoneflower ? [
+const controls=dire ? [
+  {state:"hunter",creature:"Dragonkin"},
+  {state:"elemental",creature:"Elemental"},
+].map(r=>({...r,spec:"hunter-marksmanship",location:"dire-maul",index:15,slot:"off_hand",item:18310,other:6220,
+  npc:11492,bossRu:"Алззин Перевертень",scored:6})) : stoneflower ? [
   {state:"druid",spec:"druid-balance",scored:8},
   {state:"priest",spec:"priest-shadow",scored:6},
 ].map(r=>({...r,location:"dire-maul",index:14,slot:"main_hand",item:18353,old:6220,npc:11489,bossRu:"Тендрис Криводрев"})) : ironweave ? [
@@ -140,7 +145,7 @@ try {
     const profile=JSON.parse(gunzipSync(readFileSync(file)))[spec];
     // Match market_jobs.demos including the profession required by Robe of the Archmage.
     if(spec==="mage-fire")Object.assign(profile.raid.parties[0].players[0],{profession1:"Engineering",profession2:"Tailoring"});
-    if(loksey||mobs||conditional)profile.encounter.targets[0].mobType="MobType"+creature;
+    if(dire||loksey||mobs||conditional)profile.encounter.targets[0].mobType="MobType"+creature;
     if(uldaman)profile.raid.parties[0].players[0].race=race;
     const gear=profile.raid.parties[0].players[0].equipment.items;
     gear[index]=changes?{id:10410}:old?{id:old}:{};
@@ -265,7 +270,7 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
+        if(dire||stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
           if(stoneflower){
             assert.equal(n.unmodeledHealthPer5,18);
             assert(n.gain<0);
@@ -310,16 +315,16 @@ try {
         }
       }
       let bonus;
-      if(loksey||mobs||conditional){
+      if(dire||loksey||mobs||conditional){
         const label=view.locator("[data-creature-bonus]");
         assert.equal(await label.count(),declined?0:1);
         if(!declined){
           const active=creature!=="Dragonkin";
-          assert.equal(n.targetType,active?(conditional?6:1):3);
+          assert.equal(n.targetType,active?(dire?4:conditional?6:1):3);
           assert.equal(n.bonusActive,active);
           bonus=await label.innerText();
           assert.equal(bonus,lang==="ru"?
-            (active?(conditional?"Гуманоид":"Зверь")+" · Бонус предмета действует против этой цели":"Дракон · Бонус предмета не действует против этой цели"):
+            (active?(dire?"Элементаль":conditional?"Гуманоид":"Зверь")+" · Бонус предмета действует против этой цели":"Дракон · Бонус предмета не действует против этой цели"):
             creature+" · Item bonus "+(active?"active":"inactive")+" against this target");
         }
       }
@@ -387,7 +392,7 @@ try {
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
       "bestDps","native","scored","simulationFights","locations","domainExhausted"];
-    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(uldaman?{spec,race}:loksey||mobs||conditional?{spec,creature}:armor||changes||hands||inspectStats?{spec}:hunter||area?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
+    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(uldaman?{spec,race}:dire||loksey||mobs||conditional?{spec,creature}:armor||changes||hands||inspectStats?{spec}:hunter||area?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
       ...Object.fromEntries(fields.map(k=>[k,job[k]]))});
     console.log("PASS",state,job.bestDps.gain,job.native?.gain??"unsupported");
     await context.close();
