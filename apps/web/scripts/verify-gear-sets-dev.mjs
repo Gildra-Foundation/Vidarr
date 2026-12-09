@@ -12,6 +12,7 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const trueaim=process.argv.includes("--trueaim");
 const dire=process.argv.includes("--dire-offhand");
 const stoneflower=process.argv.includes("--stoneflower");
 const ironweave=process.argv.includes("--ironweave");
@@ -29,11 +30,14 @@ const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
+assert([trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=dire ? [
+const controls=trueaim ? [
+  {state:"hunter",spec:"hunter-marksmanship",item:13255,npc:9236,bossRu:"Темная охотница Вос'гаджин"},
+  {state:"shaman",spec:"shaman-elemental",item:13253,npc:9736,bossRu:"Интендант Зигрис"},
+].map(r=>({...r,location:"blackrock-spire",index:6,slot:"hands",scored:8})) : dire ? [
   {state:"hunter",creature:"Dragonkin"},
   {state:"elemental",creature:"Elemental"},
 ].map(r=>({...r,spec:"hunter-marksmanship",location:"dire-maul",index:15,slot:"off_hand",item:18310,other:6220,
@@ -270,7 +274,7 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(dire||stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
+        if(trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
           if(stoneflower){
             assert.equal(n.unmodeledHealthPer5,18);
             assert(n.gain<0);
