@@ -20,6 +20,12 @@ cp "$here/score.rs" "$scratch/engine-rs/src/bin/gildra_score.rs"
 cp "$here/justice.rs" "$scratch/engine-rs/src/"
 (cd "$scratch" && git apply "$here/second-wind.patch")
 case "${3:-}" in
+    --relic-dev|--relic-control)
+        (cd "$scratch" && git apply "$here/relic.patch")
+        if [ "$3" = --relic-control ]; then
+            (cd "$scratch" && git apply "$here/slot-control.patch" && git apply "$here/relic-control.patch")
+        fi
+        ;;
     --mana-control) (cd "$scratch" && git apply "$here/second-wind-control.patch") ;;
     --justice-control)
         (cd "$scratch" && git apply "$here/justice-control.patch")
@@ -51,7 +57,10 @@ cp -r "$scratch/web/data" "$scratch/bundle/data"
 python3 "$here/catalog_ratings.py" install "$scratch/bundle/data"
 cp "$scratch/LICENSE" "$scratch/bundle/FOREVERSIMS-LICENSE"
 printf '%s\n' "$revision" > "$scratch/bundle/FOREVERSIMS-REVISION"
-if [ -z "${3:-}" ]; then
+if [ "${3:-}" = --relic-dev ]; then
+    sha256sum "$here/relic.patch" | cut -d' ' -f1 > "$scratch/bundle/RELIC-REVISION"
+fi
+if [ -z "${3:-}" ] || [ "${3:-}" = --relic-dev ]; then
     cat "$here/justice.rs" "$here/justice.patch" | sha256sum | cut -d' ' -f1 > "$scratch/bundle/JUSTICE-REVISION"
     sha256sum "$here/second-wind.patch" | cut -d' ' -f1 > "$scratch/bundle/MANA-REVISION"
 fi

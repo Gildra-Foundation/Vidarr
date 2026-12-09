@@ -1,0 +1,12 @@
+--- a/engine-rs/src/bin/gildra_score.rs
++++ b/engine-rs/src/bin/gildra_score.rs
+@@ -127,2 +127,9 @@
+               "unresolvedSets":config.unresolved_set_bonuses});
++    answer["shock"] = json!(results.iter().map(|r| {
++        let mut values = [0.0; 3];
++        for (i, name) in ["Earth Shock", "Flame Shock", "Frost Shock"].iter().enumerate() {
++            values[i] = r.rows.get(*name).map_or(0.0, |row| row.damage / r.duration);
++        }
++        values
++    }).collect::<Vec<_>>());
+     if config.piercing > 0 {
