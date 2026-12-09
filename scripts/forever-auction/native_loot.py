@@ -28,6 +28,7 @@ import native_stoneflower
 import native_trueaim
 import native_stationary
 import native_dispels
+import native_axes
 import native_reactive
 import native_second_wind
 import native_swine
@@ -200,7 +201,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     piercing = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get(
         "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
-    projection = (native_trueaim if candidate==native_trueaim.ITEM else
+    projection = (native_axes if native_axes.applies(spec,candidate) else
+                  native_trueaim if candidate==native_trueaim.ITEM else
                   native_mainhand_events if candidate in native_mainhand_events.ITEMS else
                   native_conditional_events if candidate in (
                       native_conditional_events.ITEMS + native_conditional_events.ADDITIONAL +
@@ -293,7 +295,9 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                 (target is not None and projection is not native_conditional_events)):
             raise ValueError("Unverified single-item combination")
         slot, = changed
-        if projection in (native_reactive,native_dispels) or (projection is native_conditional_events and
+        if projection is native_axes:
+            native_axes.validate(bundle,spec)
+        if projection in (native_reactive,native_dispels,native_axes) or (projection is native_conditional_events and
                                              candidate in native_conditional_events.OFF_HAND + tuple(native_conditional_events.RESOURCE)):
             native_reactive.validate_request(player.request)
         if projection is native_swine and spec in ("rogue-combat","warrior-fury") and original["hands"]:
@@ -380,6 +384,11 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     def limitations(row):
         return dict(effects=row.get("unresolved"),sets=row.get("unresolvedSets"),stats=row.get("unmodeledStats"))
     context = {}
+    if projection is native_axes and candidate in native_axes.OTHER:
+        if candidate==11702:
+            context["unmodeledUtilitySpells"] = [native_axes.OTHER[candidate]]
+        else:
+            context["noIncomingMelee"] = True
     if projection is native_shots:
         context["noMeleeAttacks" if candidate==native_shots.SABER else "noRangedAttacks"] = True
     if projection is native_conditional_events and candidate in native_conditional_events.SHIELDS:

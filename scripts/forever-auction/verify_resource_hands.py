@@ -19,13 +19,13 @@ from verify_utility import primary
 ITEMS = {18321:(14,"main_hand"),273827:(14,"main_hand"),273137:(15,"off_hand")}
 
 
-def measure(database,bundle,probe,reference,folder,spec):
+def measure(database,bundle,probe,reference,folder,spec,*,items=ITEMS,melee=True):
     catalog = MarketCatalog.load(database)
     engine,profile,original,player = dict(controls(bundle,catalog))[spec]
     profile.update(iterations=750,duration=120,seed=3241701)
     with (Reference(reference/"score") as direct,Reference(reference/"score-effect") as clean,
           (folder/f"{spec}-hands.jsonl").open("x") as stream):
-        for i,(index,slot) in ITEMS.items():
+        for i,(index,slot) in items.items():
             item = catalog.items[i]
             translated = project(catalog,i,spec)
             gear = validate_set_change(catalog,original,{slot:i})
@@ -45,8 +45,9 @@ def measure(database,bundle,probe,reference,folder,spec):
                 observed = diagnostic.score(engine,trial)
                 starts,attempts = observed.pop("starts"),observed.pop("attempts")
                 check_state(engine,gear,slot,translated,item,actual,observed)
-                restored = neutral.score(engine,trial,dict(slot=SLOTS[slot],changes=translated["stats"]))
-                require(restored==actual and starts==len(actual["scores"])==750 and attempts>0
+                bonus = dict(slot=SLOTS[slot],changes=translated["stats"]) if translated["stats"] else None
+                restored = neutral.score(engine,trial,bonus)
+                require(restored==actual and starts==len(actual["scores"])==750 and (attempts>0)==melee and attempts>=0
                         and min(actual["scores"])>0,"Different native trial")
             row = dict(id=i,spec=spec,slot=slot,primary=digest(a),stripped=digest(b),request=digest(q),
                        item=digest(item),row=digest(translated),trial=digest(trial),after=digest(actual),
