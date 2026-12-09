@@ -22,3 +22,23 @@ class RaidReview(unittest.TestCase):
         data["zones"] = [dict(name="Raid",id=i) for i in [4,5]]
         with self.assertRaises(ValueError):
             list(raid_rows(data,roster))
+
+    def test_terrace_routes_are_alternatives_and_require_both_sources(self):
+        import json
+        from loot_catalog import VERIFIED, terrace_sources
+        from loot_sources import locations
+        proof = json.loads(VERIFIED.with_name("terrace-sources.json").read_bytes())
+        drops = locations()["shapers-terrace"]["drops"]
+        for item,expected in [(280026,{261993,262297,272561}),(280027,{261993,262297,272561}),
+                              (280031,{262081,272561}),(280032,{262081,272561})]:
+            self.assertCountEqual([d["npcId"] for d in drops if d["id"]==item],expected)
+        for row in proof["additions"]:
+            route, = [d for d in drops if (d["id"],d["npcId"])==(row["id"],row["npcId"])]
+            self.assertEqual(route["evidence"],proof["page"]+"#boss-"+str(row["sample"][2]))
+        data = {"sources":{"shapers-terrace":{"drops":[]}}}
+        report = {"locations":{"shapers-terrace":{}}}
+        with self.assertRaises(ValueError):
+            terrace_sources(data,report,{261993:proof["newNpc"]},proof)
+        proof["additions"][0]["id"] = 280031
+        with self.assertRaises(ValueError):
+            terrace_sources(data,report,{},proof)

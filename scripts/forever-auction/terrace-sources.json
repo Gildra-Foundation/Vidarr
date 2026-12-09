@@ -1,0 +1,75 @@
+{
+  "revision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "catalog": "52fb54e020eccc2d2e5cab6fdba77bdd044501bb393be03c984e1c8ddb71b7f3",
+  "page": "https://www.neverff.com/wow-forever/dungeons/shapers-terrace",
+  "sha256": "9e683ed67e08452c0e942f419458e52ccb7a6a1db4db4e7a13355223654baec0",
+  "additions": [
+    {
+      "id": 280026,
+      "npcId": 261993,
+      "boss": "King Op",
+      "sample": [
+        45.5,
+        22,
+        11,
+        1
+      ]
+    },
+    {
+      "id": 280026,
+      "npcId": 272561,
+      "boss": "Vitrix",
+      "sample": [
+        14.9,
+        1390,
+        8
+      ]
+    },
+    {
+      "id": 280027,
+      "npcId": 261993,
+      "boss": "King Op",
+      "sample": [
+        54.5,
+        22,
+        11,
+        1
+      ]
+    },
+    {
+      "id": 280027,
+      "npcId": 262297,
+      "boss": "Snowtalon",
+      "sample": [
+        48.5,
+        1368,
+        7
+      ]
+    },
+    {
+      "id": 280031,
+      "npcId": 272561,
+      "boss": "Vitrix",
+      "sample": [
+        16.2,
+        1390,
+        8
+      ]
+    },
+    {
+      "id": 280032,
+      "npcId": 272561,
+      "boss": "Vitrix",
+      "sample": [
+        16.3,
+        1390,
+        8
+      ]
+    }
+  ],
+  "newNpc": {
+    "id": 261993,
+    "name": "King Op",
+    "zoneId": 16667
+  }
+}

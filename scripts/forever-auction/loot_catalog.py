@@ -1,5 +1,6 @@
 """Reconcile the Forever instance tables against the pinned combat database."""
 import argparse
+import hashlib
 from collections import Counter
 import json
 from pathlib import Path
@@ -126,7 +127,39 @@ def checked_name(row, slug, match, proof):
     return dict(match,evidence=proof["url"])
 
 
-def audit(database,secondary=True):
+def terrace_sources(result, report, npcs, proof):
+    slug = "shapers-terrace"
+    source = result["sources"][slug]
+    audit = report["locations"][slug]
+    page = "https://www.neverff.com/wow-forever/dungeons/" + slug
+    # Rebuild the extracted proof with review_december_catalog.py before accepting a new snapshot.
+    if hashlib.sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest()!="1e48f58ae1bbb64f6f91b8af0a2eab76bde23a5292a6fd1707dc2c1a603f3360":
+        raise ValueError("Unexpected Terrace evidence")
+    # King Op is missing from the older combat database. Use the reviewed NPC only in this dungeon.
+    new = proof["newNpc"]
+    if new["id"] in npcs:
+        raise ValueError("Review updated NPC catalog")
+    npcs = npcs | {new["id"]:new}
+    drops = source["drops"]
+    items = {d["id"] for d in drops}
+    for row in proof["additions"]:
+        npc = npcs[row["npcId"]]
+        percent,kills,anchor,*flags = row["sample"]
+        if (row["id"] not in items or npc["name"]!=row["boss"] or npc["zoneId"]!=ZONES[slug]
+                or any(d.get("friendly") and d["npcId"]==npc["id"] for d in drops)
+                or not 0<percent<=100 or type(kills)!=int or kills<=0 or type(anchor)!=int or anchor<=0
+                or flags not in ([],[1])):
+            raise ValueError("Unverified Terrace source")
+        match = dict(id=row["id"],npcId=npc["id"],boss=npc["name"],evidence=page+"#boss-"+str(anchor))
+        if not include_drop(drops,match):
+            raise ValueError("Duplicated Terrace source")
+    count = len(proof["additions"])
+    audit["terrace"] = dict(source=page,sha256=proof["sha256"],revision=proof["revision"],additional=count)
+    audit["total"] += count
+    audit["counts"]["verified"] += count
+
+
+def audit(database,secondary=True,*,terrace=True):
     catalog = MarketCatalog.load(database)
     raw = json.loads(database.read_bytes())
     npcs = {n["id"]:n for n in raw["npcs"]}
@@ -174,6 +207,8 @@ def audit(database,secondary=True):
             table=report["locations"][proof["slug"]]["secondary"]
             if table["source"]!=proof["playfulls"] or table["sha256"]!=proof["bossTableSHA256"]:
                 raise ValueError("Renamed item boss table changed")
+    if secondary and terrace:
+        terrace_sources(result,report,npcs,json.loads((HERE/"terrace-sources.json").read_bytes()))
     raids = json.loads((HERE/"raid-evidence.json").read_bytes())
     if set(raids)!={"barrow-deeps","hyjal-summit","onyxias-lair"}:
         raise ValueError("Review changed raid list")

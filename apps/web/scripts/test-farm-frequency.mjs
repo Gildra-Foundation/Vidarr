@@ -73,12 +73,12 @@ for(const zone of Object.values(loot.sources))for(const drop of zone.drops){
     localized.add(drop.npcId);
   }
 }
-assert.equal(allBosses.size,237);
+assert.equal(allBosses.size,238);
 assert.equal(localized.size,188);
 assert.equal(dropBossName({npcId:10502,boss:"Lady Illucia Barov"},"ru"),"Леди Иллюсия Баров");
 assert.equal(dropBossName({npcId:10502,boss:"Other identity"},"ru"),"Other identity");
 assert.equal(dropBossName({npcId:10504,boss:"Lady Illucia Barov"},"ru"),"Lady Illucia Barov");
-console.log("PASS 188 localized Forever bosses and canonical English for all 237 NPCs");
+console.log("PASS 188 localized Forever bosses and canonical English for all 238 NPCs");
 assert.deepEqual(book["blackrock-spire"].samples["10430/12709"],[19.3,3468,12]);
 assert.deepEqual(book.stratholme.samples["10997/22403"],[17.9,2173,4]);
 
@@ -124,3 +124,21 @@ for(const diff of [{seen:0},{seen:1.1},{seen:767},{kills:NaN},{kills:-1},{href:"
   assert.equal(frequency(broken,{location:"uldaman",npcId:6906},{id:9401}),undefined);
 }
 console.log("PASS three item samples, exact times, Wilson limits, 101 gaps and no duplicate or borrowed observations");
+
+const terrace="shapers-terrace";
+const chest={slot:"Chest",item:{id:280027},sources:loot.sources[terrace].drops
+  .filter(row=>row.id===280027).map(row=>({...row,location:terrace}))};
+const options=farmTimes(book,[chest],{[terrace+"/262297"]:"10"},[]);
+assert.equal(options.attempts.size,3);
+assert.equal(options.estimates.length,3);
+assert.equal(options.estimates[0].source.boss,"Snowtalon");
+assert.equal(options.estimates[0].mean,1000/48.5);
+const king=options.estimates.find(row=>row.source.boss==="King Op");
+assert.equal(king.mean,null);
+assert.equal(king.sample.rare,true);
+assert.equal(king.sample.kills,22);
+assert.equal(king.sample.percent,54.5);
+assert.equal(king.sample.href,king.source.evidence);
+assert.equal(farmTimes(book,[chest],{},[280027]).estimates.length,0);
+assert.equal(frequency(book,king.source,{id:280031}),undefined);
+console.log("PASS independent Terrace routes including rare King Op");

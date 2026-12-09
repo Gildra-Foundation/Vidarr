@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from loot_catalog import VERIFIED, ZONES, key, raid_npcs, raid_roster
+from loot_catalog import VERIFIED, ZONES, audit, key, raid_npcs, raid_roster
 from observed_rates import BASE, extract
 from verify_december_effects import CANDIDATE, DATABASE, CATALOG_SHA256, WOWSIMS, read_candidate, require
 
@@ -38,7 +38,7 @@ def review(database, candidate, page):
     raw = database.read_bytes()
     require(hashlib.sha256(raw).hexdigest()==CATALOG_SHA256, "Unexpected release database")
     old, new = json.loads(raw), read_candidate(candidate)
-    manifest = json.loads(VERIFIED.read_bytes())
+    manifest, _ = audit(database,terrace=False)
     require(manifest["catalog"]==CATALOG_SHA256, "Mismatched loot")
     roster = json.loads(VERIFIED.with_name("raid-evidence.json").read_bytes())
     ids = {d["id"] for s in manifest["sources"].values() if s["kind"]=="dungeon" for d in s["drops"]}
@@ -64,6 +64,13 @@ def review(database, candidate, page):
         pair = row["id"],row["npcId"]
         row.update(release=pair in left,candidate=pair in right,verified=pair in live,
                    sample=samples.get(f"{pair[1]}/{pair[0]}"))
+    proof = json.loads(VERIFIED.with_name("terrace-sources.json").read_bytes())
+    additions = [{k:row[k] for k in ("id","npcId","boss","sample")} for row in options
+                 if row["candidate"] and not row["verified"] and row["sample"]]
+    require(proof==dict(revision=CANDIDATE,catalog=DATABASE,page=BASE+slug,
+                        sha256=hashlib.sha256(content).hexdigest(),additions=additions,
+                        newNpc=next(n for n in new["npcs"] if n["id"]==261993)),
+            "Review changed Terrace evidence")
     return dict(release=WOWSIMS,candidate=CANDIDATE,catalogs=[CATALOG_SHA256,DATABASE],
                 dungeonItems=len(ids),changes=changes,releaseRaids=list(raid_rows(old,roster)),
                 candidateRaids=list(raid_rows(new,roster)),source=BASE+slug,

@@ -5864,6 +5864,42 @@
           "npcId": 262127,
           "boss": "Direhorn Matriarch",
           "evidence": "https://playfulls.com/loot-tables/dungeons/shapers-terrace"
+        },
+        {
+          "id": 280026,
+          "npcId": 261993,
+          "boss": "King Op",
+          "evidence": "https://www.neverff.com/wow-forever/dungeons/shapers-terrace#boss-11"
+        },
+        {
+          "id": 280026,
+          "npcId": 272561,
+          "boss": "Vitrix",
+          "evidence": "https://www.neverff.com/wow-forever/dungeons/shapers-terrace#boss-8"
+        },
+        {
+          "id": 280027,
+          "npcId": 261993,
+          "boss": "King Op",
+          "evidence": "https://www.neverff.com/wow-forever/dungeons/shapers-terrace#boss-11"
+        },
+        {
+          "id": 280027,
+          "npcId": 262297,
+          "boss": "Snowtalon",
+          "evidence": "https://www.neverff.com/wow-forever/dungeons/shapers-terrace#boss-7"
+        },
+        {
+          "id": 280031,
+          "npcId": 272561,
+          "boss": "Vitrix",
+          "evidence": "https://www.neverff.com/wow-forever/dungeons/shapers-terrace#boss-8"
+        },
+        {
+          "id": 280032,
+          "npcId": 272561,
+          "boss": "Vitrix",
+          "evidence": "https://www.neverff.com/wow-forever/dungeons/shapers-terrace#boss-8"
         }
       ]
     },
