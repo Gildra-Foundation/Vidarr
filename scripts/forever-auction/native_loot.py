@@ -31,6 +31,7 @@ import native_reactive
 import native_second_wind
 import native_swine
 import native_mainhand_events
+import native_conditional_events
 import native_dire_offhand
 from native_hand_controls import bind, checked_row
 from player_gear import SLOTS as WIRE, Worn
@@ -198,6 +199,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     hand_table = None
     projection = (native_trueaim if candidate==native_trueaim.ITEM else
                   native_mainhand_events if candidate in native_mainhand_events.ITEMS else
+                  native_conditional_events if candidate in native_conditional_events.ITEMS else
                   native_swine if candidate==native_swine.ITEM else
                   native_second_wind if candidate==native_second_wind.ITEM else
                   native_reactive if candidate in native_reactive.ITEMS else
@@ -273,7 +275,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             player.catalog,candidate,target,trial_gear,control,trial,player.request["encounter"])
         source = catalog_data(bundle,engine,ids,[row])
     elif projection:
-        if (regen and projection is not native_stoneflower) or piercing or target is not None:
+        if ((regen and projection is not native_stoneflower) or piercing or
+                (target is not None and projection is not native_conditional_events)):
             raise ValueError("Unverified single-item combination")
         slot, = changed
         if projection is native_reactive:
@@ -360,7 +363,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     def limitations(row):
         return dict(effects=row.get("unresolved"),sets=row.get("unresolvedSets"),stats=row.get("unmodeledStats"))
     context = {}
-    if projection is native_mainhand_events:
+    if projection in (native_mainhand_events,native_conditional_events):
         context["noMeleeAttacks"] = True
     if projection is native_reactive:
         context["noIncomingMelee"] = True
@@ -374,7 +377,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         if projection is not native_stoneflower:
             native_regen.verify(after,expected_result)
         context["unmodeledHealthPer5"] = regen
-    if target is not None:
+    if target is not None and projection is not native_conditional_events:
         ident, = ids
         context = dict(targetType=target,bonusActive=target in player.catalog.items[ident]["mobTypes"])
     return dict(**context,engine="ForeverSims",revision=FOREVERSIMS,preset=spec,iterations=iterations,seed=seed,

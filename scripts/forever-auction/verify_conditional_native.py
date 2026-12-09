@@ -1,44 +1,23 @@
 """Cross-check each translated slot with the live scorer, event meter and independent stat injection."""
 import argparse
-from copy import copy, deepcopy
 import json
 from pathlib import Path
 from statistics import mean
 
 from auctions import EquipLimits, with_gear
 from calibrate import digest, Scorer
-from native_armor import ARMOR, BONUS
-from native_hands import translate
+from native_conditional_events import project, ITEMS as MELEE
 from native_justice import PATCH
 from native_loot import catalog_data, validate_set_change
 from native_mobs import targeted
 from native_regen import REVISIONS
 from native_utility import ENCOUNTER
 from variants import MarketCatalog
-from verify_conditional_events import ITEMS, SPECS
+from verify_mainhand_events import SPECS
 from verify_dev_gear import require
 from verify_native_drops import controls, neutral_data
 from verify_native_hands import check_state
 
-MELEE = tuple(i for i in ITEMS if i not in (11750,17780))
-
-
-def project(catalog, ident, spec):
-    item = deepcopy(catalog.items[ident])
-    for key in ("itemEffects","procRate","creatureFamilies","mobTypes","setId","setName"):
-        item.pop(key,None)
-    scaling = item["scalingOptions"]["0"]
-    if "mobTypeStats" in scaling:
-        require(ident==10805 and scaling.pop("mobTypeStats")==[{"mobTypes":[8],"stats":{"14":15,"15":15}}],
-                "Unexpected creature stats")
-    stats = scaling.get("stats",{})
-    if str(BONUS) in stats:
-        require(ident==17943 and stats.pop(str(BONUS))==40, "Unexpected bonus armor")
-        if spec!="priest-shadow":
-            stats[str(ARMOR)] = 40
-    plain = copy(catalog)
-    plain.items = catalog.items | {ident:item}
-    return translate(plain,ident,"spec",ident)
 
 
 def measure(database,bundle,probe,output):
