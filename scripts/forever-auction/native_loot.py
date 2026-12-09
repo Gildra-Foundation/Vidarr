@@ -283,10 +283,10 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     elif hand_table is not None:
         # These controls already include the corrected Hand of Justice. Pin
         # both profiles here, outside the older passive ranged rebase table.
-        if "loksey" in hand_table:
-            record = hand_table["loksey"]
+        if "loksey" in hand_table or "expertise" in hand_table:
+            record = hand_table.get("loksey") or hand_table["expertise"]
             if [digest(control),digest(trial)] != [record["control"],record["trial"]]:
-                raise ValueError("Different Loksey profiles")
+                raise ValueError("Different measured hand profiles")
         if "heldTrial" in hand_table and digest(trial) != hand_table["heldTrial"]:
             raise ValueError("Different held item trial")
         expected_result = hand_table.get("rangedResult")
@@ -316,9 +316,9 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     if piercing and digest(after)!=expected_result:
         raise ValueError("Different piercing result")
     # Held-item results were recorded after the Hand of Justice correction.
-    if hand_table and "loksey" in hand_table:
+    if hand_table and ("loksey" in hand_table or "expertise" in hand_table):
         if [digest(before),digest(after)] != [record["before"],record["after"]]:
-            raise ValueError("Different Loksey measurements")
+            raise ValueError("Different measured hand results")
     if hand_table and "heldResult" in hand_table and digest(after) != hand_table["heldResult"]:
         raise ValueError("Different held item result")
     if hand_table and "rangedResult" in hand_table and digest(after)!=expected_result:

@@ -13,6 +13,8 @@ from native_hands import translate
 from native_ranged import stat_row
 from variants import CATALOG_SHA256, MarketCatalog, Variant
 
+EXPERTISE_TABLE = Path(__file__).with_name("native-expertise.json")
+EXPERTISE_HASH = "34bbf0a6c2f35fb3ab05779e96ea4fc74ca1f054c9286882ca4b622ee435ac9b"
 ORC = "warrior-fury-orc-control"
 HORDE_ROUTES = {9400: 6906, 9401: 6906, 9403: 6908}
 ARMOR_TABLE = Path(__file__).with_name("native-hand-armor.json")
@@ -44,6 +46,19 @@ def read_table(path, expected):
     except (OSError, ValueError, TypeError, KeyError):
         pass
     raise ValueError("Invalid native placement controls")
+
+
+def expertise_table(table, spec, item, encounter):
+    measured = read_table(EXPERTISE_TABLE, EXPERTISE_HASH)
+    matches = [r for r in measured["rows"] if (r["spec"],r["id"])==(spec,item["id"])]
+    if (len(matches)!=1 or measured["reference"]!=WOWSIMS or measured["patch"]!=JUSTICE_PATCH
+            or measured["encounter"]!=digest(encounter)):
+        raise ValueError("Unverified expertise placement")
+    record, = matches
+    if (record["item"]!=digest(item) or record["starts"]!=750 or record["attempts"]!=0
+            or record["after"]!=record["restored"]):
+        raise ValueError("Unverified expertise control")
+    return table | {"placements":[[spec,item["id"],"main_hand",record["row"]]],"expertise":record}
 
 
 def ranged_table(table, spec, ident, item):
@@ -155,7 +170,9 @@ def bind(spec, engine, profile, original, player, book, swaps):
     slot = PLACEMENT_SLOTS[change["slot"]]
     if not any(row[:3] == [spec, ident, slot] for row in table["placements"]):
         item = player.catalog.items.get(ident) if player else None
-        if item and ident == 15964 and slot == "off_hand":
+        if item and ident in (13163,280059) and slot=="main_hand":
+            table = expertise_table(table,spec,item,player.request["encounter"])
+        elif item and ident == 15964 and slot == "off_hand":
             table = silksand_table(table, spec, item)
         elif item and slot=="ranged" and item.get("rangedWeaponType") in (4,5):
             if original.get("ranged") or engine!="spec":
@@ -180,7 +197,17 @@ def bind(spec, engine, profile, original, player, book, swaps):
 
 
 def checked_row(table, catalog, engine, spec, slot, ident, native_id, *, target=None):
-    if "heldItem" in table:
+    if "expertise" in table:
+        record = table["expertise"]
+        item = deepcopy(catalog.items[ident])
+        if (engine!="spec" or slot!="main_hand" or ident!=native_id or target is not None
+                or digest(item)!=record["item"] or spec!=record["spec"]):
+            raise ValueError("Different expertise item")
+        # Only the secondary copy on a rotation with zero melee rolls.
+        if item["scalingOptions"]["0"]["stats"].pop("21",None)!=record["rating"]:
+            raise ValueError("Different expertise rating")
+        catalog = MarketCatalog([item],[])
+    elif "heldItem" in table:
         item = dict(catalog.items[ident])
         if (engine != "spec" or slot != "off_hand" or ident != 15964 or native_id != ident
                 or target is not None or digest(item) != table["heldItem"]):

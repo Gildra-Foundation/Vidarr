@@ -1,0 +1,40 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "primary": "5017e903e03449597a0fa103658bfa765815bdd51b3b6d9da72049c97473a354",
+  "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+  "rows": [
+    {
+      "spec": "hunter-marksmanship",
+      "id": 13163,
+      "rating": 10,
+      "item": "8ad327bde7a09e2fbc99c5d19971b9cca0334310ad325d6be12403bf174caf19",
+      "row": "e78998dea5d1a85224472e6f5d04c0614da92129ec96a7672aa1298447042472",
+      "starts": 750,
+      "attempts": 0,
+      "control": "f3bb39e5e8d0ae6793c1c54c7bf2f553f5ca6ba74f2190c4ec5f22657cbbe05b",
+      "trial": "294d71edafd2b81eb859cfe5601cb6b05bf1ee3a595fd0b00e44defd99790dbe",
+      "before": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+      "after": "905f81155b0e5ffb6a0e2c6626672a900ca7d9aa5a27f5e43698e072e8afc48d",
+      "restored": "905f81155b0e5ffb6a0e2c6626672a900ca7d9aa5a27f5e43698e072e8afc48d",
+      "gain": -2.642447505946052
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 280059,
+      "rating": 20,
+      "item": "c1489cd4113ee6a8010d0f19e10b5616fad31a2aa7f1d2d1f778db16cbbfefad",
+      "row": "748276bc84e4a3df9923e712fe313813c6f6f246db3c6b5dfa959bf7b6610232",
+      "starts": 750,
+      "attempts": 0,
+      "control": "f3bb39e5e8d0ae6793c1c54c7bf2f553f5ca6ba74f2190c4ec5f22657cbbe05b",
+      "trial": "aea8b7f7b14ad624f8b9e3ce5a2ffbf032c9bd8a8d3ed8c491a25e037223d388",
+      "before": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+      "after": "cac359b778fdad7bcbf7d17f64bd3df5b44b0f97b9e3e606d1f207199b03827f",
+      "restored": "cac359b778fdad7bcbf7d17f64bd3df5b44b0f97b9e3e606d1f207199b03827f",
+      "gain": -1.5414457628008336
+    }
+  ]
+}
