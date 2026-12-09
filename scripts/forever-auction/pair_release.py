@@ -9,6 +9,13 @@ PAIR = {
 }
 
 
+EYE_REVISION = "25715669b6084b513abc518950a487d22ebcf9bd"
+EYE_PAIR = {
+    "score": "91dd4f9e6057aa3b577fb81eadf6d0aa7b172e77dd91f9492b7202113078323f",
+    "set-delta": "e2334248275568c543c596671cfc2486abaf38c645634b5d29fe2ddda35c5165",
+}
+
+
 def checksum(path):
     with path.open("rb") as binary:
         return hashlib.file_digest(binary, "sha256").hexdigest()
@@ -16,13 +23,15 @@ def checksum(path):
 
 def effect_revision(bundle):
     marker = bundle / "PAIR-RATES"
+    builds = {REVISION: PAIR, EYE_REVISION: EYE_PAIR}
     if not marker.exists():
-        if any((bundle/name).is_file() and checksum(bundle/name) == digest
-               for name, digest in PAIR.items()):
+        if any((bundle/name).is_file() and checksum(bundle/name) in {pair[name] for pair in builds.values()}
+               for name in PAIR):
             raise ValueError("Missing DEV effect manifest")
         return None
-    if (marker.read_text().strip() != REVISION or
+    revision = marker.read_text().strip()
+    if (revision not in builds or
             (bundle/"WOWSIMS-REVISION").read_text().strip() != WOWSIMS or
-            any(checksum(bundle/name) != digest for name, digest in PAIR.items())):
+            any(checksum(bundle/name) != digest for name, digest in builds[revision].items())):
         raise ValueError("Invalid DEV effect build")
-    return REVISION
+    return revision

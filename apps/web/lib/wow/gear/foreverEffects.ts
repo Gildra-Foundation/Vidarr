@@ -10,10 +10,13 @@ const partialByEngine:Readonly<Record<string,readonly number[]>> = {
   "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2":[14576,13353],
 };
 const unverified = new Set([...reviewed.unverified,...(partialByEngine[reviewed.engine]??[])]);
-// Only jobs tagged by the verified two-effect build have these rates.
+// Each revision identifies a matched scorer and set comparator.
 // Keep historical jobs and other unregistered effects distinguishable.
 export const pairRates = "9d41fb062cec6ed1998a20ab24d83f02e7c7772e";
 const corrected = new Set([...unverified].filter(id=>id!==14576&&id!==13408));
+export const eyeRevision = "25715669b6084b513abc518950a487d22ebcf9bd";
+const eyeCorrected = new Set(corrected);
+eyeCorrected.delete(273840);
 export function comparisonEngine(engine:string, effectRevision?:string) {
   return effectRevision ? engine+"+"+effectRevision : engine;
 }
@@ -30,7 +33,9 @@ function affected(ids:ReadonlySet<number>, change:Change) {
 }
 
 export function effectScope(engine:string|undefined, change:Change, effectRevision?:string) {
-  if(engine===reviewed.engine) return affected(effectRevision===pairRates?corrected:unverified, change);
+  if(engine!==reviewed.engine) return;
+  if(effectRevision===eyeRevision) return affected(eyeCorrected,change);
+  return affected(effectRevision===pairRates?corrected:unverified,change);
 }
 
 const healthRegen = new Set(Object.keys(regen.hp5).map(Number));

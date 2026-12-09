@@ -25,6 +25,22 @@ class PairReleaseTest(unittest.TestCase):
         mock.start()
         self.addCleanup(mock.stop)
 
+    def test_eye_build_cannot_reuse_old_comparator(self):
+        from pair_release import EYE_REVISION, PAIR
+        self.marker.write_text(EYE_REVISION)
+        with self.assertRaises(ValueError):
+            effect_revision(self.root)
+        hashes = dict(PAIR, score=hashlib.sha256(b"eye").hexdigest())
+        (self.root/"score").write_bytes(b"eye")
+        with patch("pair_release.EYE_PAIR", hashes):
+            self.assertEqual(effect_revision(self.root), EYE_REVISION)
+            (self.root/"set-delta").write_bytes(b"other")
+            with self.assertRaises(ValueError):
+                effect_revision(self.root)
+            self.marker.unlink()
+            with self.assertRaises(ValueError):
+                effect_revision(self.root)
+
     def test_matched(self):
         self.assertEqual(effect_revision(self.root), REVISION)
 
