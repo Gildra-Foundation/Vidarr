@@ -14,6 +14,7 @@ import gear_ironweave_audit
 import gear_stoneflower_audit
 import gear_dire_offhand_audit
 import gear_trueaim_audit
+import gear_stationary_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -48,6 +49,7 @@ RELEASES = (
     ("forever-stoneflower-dev", gear_stoneflower_audit.audit),
     ("forever-dire-offhand-dev", gear_dire_offhand_audit.audit),
     ("forever-trueaim-dev", gear_trueaim_audit.audit),
+    ("forever-stationary-dev", gear_stationary_audit.audit),
 )
 
 
@@ -150,12 +152,16 @@ def evaluate(root):
                 "Incorrect tank admission release")
     require(current["status"]==smoke["status"] and current["simulationImage"]==smoke["simulationImage"]
             and current["locations"]==31, "DEV endpoint regression")
-    latest_worker = gear_tank_queue.read(root/RELEASES[-1][0]/"smoke-final.json")
+    previous_worker = gear_tank_queue.read(root/"forever-trueaim-dev"/"smoke-final.json")
     for key in ("origin", "webImage", "simulationImage", "status", "locations", "guestSaved", "unverifiedRaidRequest"):
-        require(latest_worker[key] == current[key], f"Changed DEV setting or response: {key}")
-    latest_web = gear_partial_effect_audit.audit(root/"forever-partial-effect-dev", latest_worker)
+        require(previous_worker[key] == current[key], f"Changed DEV setting or response: {key}")
+    latest_web = gear_partial_effect_audit.audit(root/"forever-partial-effect-dev", previous_worker)
+    for phase in ("before","after","final"):
+        latest_worker = gear_tank_queue.read(root/"forever-stationary-dev"/("smoke-"+phase+".json"))
+        expected = latest_web if phase=="before" else latest_web | {"foreverWorker":gear_stationary_audit.NEW}
+        require(latest_worker==expected | {"checkedAt":latest_worker["checkedAt"]},"Stationary DEV regression")
     return dict(historicalChecks=historical["checks"], forever=forever, mixed=pair, roster=roster, load=load,
-                healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_web,
+                healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
 
 
