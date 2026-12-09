@@ -205,7 +205,7 @@ function Recommendation({ engineRevision, row, freeLead, value, lang, finished, 
           </div>;
         })}
         {finished && checks && progressId && c.acquisition!=="owned" && <AtlasCheckbox id={"fa-done-"+(value?"value":"dps")+c.slot}
-          label={comparisonCopy[ru?"ru":"en"].obtained} checked={checks.done.includes(progressId)}
+          label={comparisonCopy[ru?"ru":"en"].obtained} disabled={checks.busy} checked={checks.done.includes(progressId)}
           onCheckedChange={()=>checks.toggle(progressId)}/>}
         {c.acquisition==="owned" && <small> · {comparisonCopy[ru?"ru":"en"].owned}</small>}
       </li>;})}</ul> :

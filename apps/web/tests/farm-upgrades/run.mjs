@@ -34,6 +34,8 @@ for (const font of fonts.fonts) copyFileSync(path.join(fontSource, font.file), p
 writeFileSync(path.join(harness, "app/fonts.css"), fonts.fonts.map(font => font.css).join("\n") + '\n:root{--font-ui:"Inter";--font-atlas-display:"Alegreya";--font-display:"Alegreya"}');
 writeFileSync(path.join(harness, "app/layout.tsx"), `import '@/app/globals.css';import './fonts.css';import {AtlasValyroScope} from '@gildra/atlas-ui/AtlasValyroScope';export default function Layout({children}){return <html className="gildra-atlas"><body><AtlasValyroScope>{children}</AtlasValyroScope></body></html>}`);
 writeFileSync(path.join(harness, "app/page.tsx"), `import {FarmPanels} from ${JSON.stringify(path.join(web, "tests/farm-upgrades/harness"))};export const dynamic='force-dynamic';export default async function Page({searchParams}){const q=await searchParams;return <main className="gildra-atlas" data-atlas-scope style={{maxWidth:1000,margin:'auto',padding:16}}><p>Private synthetic farming fixtures — no live character or loot data.</p><FarmPanels locale={q.lang==='ru'?'ru':'en'}/></main>}`);
+mkdirSync(path.join(harness,"app/progress"),{recursive:true});
+writeFileSync(path.join(harness,"app/progress/page.tsx"),'export {default} from "@/tests/farm-upgrades/progress";');
 const finish = child => new Promise((resolve, reject) => { child.once("exit", code => resolve(code)); child.once("error", reject); });
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 // Refuse an already occupied port: tests may only use this run's own server.
