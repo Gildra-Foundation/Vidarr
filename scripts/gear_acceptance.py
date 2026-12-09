@@ -113,7 +113,7 @@ def role_swaps(report, swaps):
     return True
 
 
-def role_routes(swaps, extra, decisions):
+def role_routes(swaps, extra, decisions, *, archived=False):
     if (len(extra)!=5 or {r["spec"] for r in extra}!={66,104,250,268,581}
             or len(swaps)!=6 or len(decisions)!=17):
         return False
@@ -145,7 +145,9 @@ def role_routes(swaps, extra, decisions):
                         kind="uncertain" if abs(delta)<=margin else "lower" if delta<0 else "higher"
                         encounters.append(dict(profile=a["profile"],kind=kind,delta=delta,margin=margin))
                 expected.append(dict(spec=model["spec"],extra=empty,itemId=t["itemId"],slot=t["slotType"],
-                                    eligible=all(e["kind"] in {"lower","uncertain"} for e in encounters),encounters=encounters))
+                                    eligible=archived and all(e["kind"] in {"lower","uncertain"} for e in encounters),encounters=encounters))
+    if not archived:
+        return decisions == expected
     return decisions==expected and {(d["spec"],d["itemId"]) for d in decisions if not d["eligible"] and
                                     not d["extra"]}=={(268,159327),(581,159327)}
 
@@ -2046,7 +2048,16 @@ def evaluate(root):
             return all(row.get("engine")==ROLE_ENGINE for row in rows) and tank_parity(rows,read("retail-role-audit"))
         return tank_parity(rows)
     def routes():
-        return role_routes(read("tank-swaps"),read("tank-extra-swaps"),read("role-route-check"))
+        swaps, extra = read("tank-swaps"), read("tank-extra-swaps")
+        decisions = read("role-route-check")
+        # Only the original two-profile archive may retain its old positive decisions.
+        historical = inputs["role-route-check"] == "1c5d7d0b89d9ec66ad9f77a975b34b38ccb27e748f3f4f63366bcbf607ae0693"
+        if historical:
+            return not (root/"mixed").exists() and role_routes(swaps,extra,decisions,archived=True)
+        if not role_routes(swaps,extra,decisions):
+            return False
+        from gear_tank_mixed import audit
+        return audit(root/"mixed",live="dev") == {268:{"WRIST":251135,"FEET":251153},581:{"WRIST":251135}}
     def load():
         return all(verified_load(read(name),count,live) for name,count,live in [
             ("retail-burst-dev",16,True),("retail-burst20-dev",20,True),("queue-20",20,False)])

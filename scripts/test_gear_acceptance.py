@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import retail_browser, live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_rollover, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, tank_parity, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import retail_browser, live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_rollover, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, tank_parity, role_parity, role_routes, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -353,6 +353,28 @@ class Acceptance(unittest.TestCase):
             changed=deepcopy(report)
             changed["variants"][i]["echo"]="invalid"
             self.assertFalse(role_parity(changed))
+
+    def test_two_encounter_controls_cannot_be_routed_without_mixed_damage(self):
+        swaps,extra,decisions=[],[],[]
+        for empty,group in ((False,swaps),(True,extra)):
+            for spec in (66,73,104,250,268,581):
+                if empty and spec==73:
+                    continue
+                measured=[]
+                for slot,item in ([("NECK",251142)] if empty else [("WRIST",1),("FEET",2)]):
+                    tank,encounters=[],[]
+                    for profile in ("melee","magic"):
+                        base=dict(profile=profile,samples=749,deaths=0,dtps=10,dtpsStandardError=0,healing=0,absorption=0)
+                        tank.append(dict(engine="SimulationCraft 1210-01 · 2353129",before=base,after=base|dict(dtps=9)))
+                        encounters.append(dict(profile=profile,kind="lower",delta=-1,margin=0))
+                    measured.append(dict(currentItemId=0,itemId=item,slotType=slot,tank=tank))
+                    decisions.append(dict(spec=spec,extra=empty,itemId=item,slot=slot,eligible=False,encounters=encounters))
+                group.append(dict(spec=spec,measured=measured,checked=dict(executions=4 if empty else 6)))
+        self.assertTrue(role_routes(swaps,extra,decisions))
+        for row in decisions:
+            row["eligible"]=True
+            self.assertFalse(role_routes(swaps,extra,decisions))
+            row["eligible"]=False
 
     def test_role_swaps_require_the_actual_baseline_and_both_attacks(self):
         report=json.loads((Path(__file__).parent/"fixtures/retail-role-audit.json").read_bytes())

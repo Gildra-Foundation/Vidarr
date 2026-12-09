@@ -35,6 +35,10 @@ def pool(series):
                 **{f: mean(t[f] for t in series) for f in ("healing", "dtps", "absorption")})
 
 
+def candidate_identity(rows):
+    return sorted((r["itemId"], r["slot"], r["percent"], r["gain"], r["prior"]) for r in rows)
+
+
 def audit(folder, live=None):
     def read(name):
         return json.loads((folder / (name + ".json")).read_bytes())
@@ -107,6 +111,7 @@ def audit(folder, live=None):
             rows = observed["rows"]
             require(len(rows) == 6 and {r["itemId"] for r in rows} == {r["itemId"] for r in report["rows"]},
                     "Different candidate set")
+            require(candidate_identity(rows) == candidate_identity(report["rows"]), "Different ranked gear")
             require({r["itemId"] for r in rows if r.get("tank")} == measured, "Wrong fallback order")
             for r in rows:
                 item = r["itemId"]
