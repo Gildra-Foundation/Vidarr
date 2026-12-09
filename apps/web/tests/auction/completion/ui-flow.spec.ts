@@ -168,18 +168,21 @@ test("ux flow: visible slot rows constrain both objectives", async ({ quick, pag
 });
 
 test("ux flow: catalog progress estimates the current stage and clears on enhancements", async ({ quick, page }) => {
-  let phase = "catalog", firstSampleAt = 0;
+  let phase = "catalog", completed = 2;
   quick.runningAction = "search";
   await page.route("**/api/wow/auction-gear-plans**", async route => {
     if (!quick.activeId || !new URL(route.request().url()).searchParams.has("id")) return route.fallback();
-    firstSampleAt ||= Date.now();
-    const completed = Date.now() - firstSampleAt >= 3500 ? 5 : 2;
     await route.fulfill({ json: { ...quick.jobs.get(quick.activeId), result: null,
       progress: { phase, completed, total: phase === "catalog" ? 10 : 0 } } });
   });
   await quick.open(); await quick.find.click();
   const bar = quick.panel.getByRole("progressbar");
   await expect(bar).toHaveAttribute("value", "2");
+  // The estimate measures time between rendered samples, not server requests.
+  await page.evaluate(() => new Promise<void>(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 2100)));
+  }));
+  completed = 5;
   await expect(bar).toHaveAttribute("value", "5", { timeout: 10000 });
   await expect(quick.panel.getByText(/примерно|about/)).toBeVisible();
   phase = "enhancements";
