@@ -27,6 +27,7 @@ import native_ironweave
 import native_stoneflower
 import native_trueaim
 import native_stationary
+import native_dispels
 import native_reactive
 import native_second_wind
 import native_swine
@@ -209,6 +210,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                   native_swine if candidate==native_swine.ITEM else
                   native_second_wind if candidate==native_second_wind.ITEM else
                   native_reactive if candidate in native_reactive.ITEMS else
+                  native_dispels if candidate in native_dispels.EFFECTS else
                   native_stationary if candidate in native_stationary.EFFECTS else
                   native_stoneflower if candidate==native_stoneflower.ITEM else
                   native_skills if candidate in native_skills.ITEMS else
@@ -291,7 +293,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                 (target is not None and projection is not native_conditional_events)):
             raise ValueError("Unverified single-item combination")
         slot, = changed
-        if projection is native_reactive or (projection is native_conditional_events and
+        if projection in (native_reactive,native_dispels) or (projection is native_conditional_events and
                                              candidate in native_conditional_events.OFF_HAND):
             native_reactive.validate_request(player.request)
         if projection is native_swine and spec in ("rogue-combat","warrior-fury") and original["hands"]:
@@ -388,8 +390,10 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         context["noIncomingMelee"] = True
     if projection is native_relics and candidate!=native_relics.TOTEM:
         context["unmodeledUtilitySpells"] = [player.catalog.items[candidate]["itemEffects"][0]["buffId"]]
-    if projection is native_stationary:
-        context["unmodeledUtilitySpells"] = list(native_stationary.EFFECTS[candidate])
+    if projection is native_dispels and candidate in (273293,273839):
+        context["noIncomingMelee"] = True
+    elif projection in (native_stationary,native_dispels):
+        context["unmodeledUtilitySpells"] = list(projection.EFFECTS[candidate])
     if utility:
         if not dire and digest(after)!=expected_result:
             raise ValueError("Different utility result")
