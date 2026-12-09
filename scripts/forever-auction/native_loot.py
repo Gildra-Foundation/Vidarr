@@ -25,6 +25,7 @@ import native_utility
 import native_skills
 import native_ironweave
 import native_stoneflower
+import native_trueaim
 import native_dire_offhand
 from native_hand_controls import bind, checked_row
 from player_gear import SLOTS as WIRE, Worn
@@ -190,7 +191,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     piercing = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get(
         "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
-    projection = (native_stoneflower if candidate==native_stoneflower.ITEM else
+    projection = (native_trueaim if candidate==native_trueaim.ITEM else
+                  native_stoneflower if candidate==native_stoneflower.ITEM else
                   native_skills if candidate in native_skills.ITEMS else
                   native_ironweave if candidate in native_ironweave.ITEMS else None)
     utility = candidate in native_utility.SPELLS
