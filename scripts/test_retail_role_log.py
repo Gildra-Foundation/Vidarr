@@ -101,6 +101,46 @@ def echo(kind, second, target="Tank-A"):
     return row.replace("10:00:00.",f"10:00:{second:02d}.")
 
 
+class TestEchoAmounts(unittest.TestCase):
+    direct = HEAL.replace(",90,100,25,", ",900,1000,900,").replace("00.001  ", "00.976  ")
+    series = [echo(APPLY, 1), echo(TICK, 3), echo(TICK, 5), echo(REMOVE, 5)]
+
+    def test_gross_healing_including_overheal(self):
+        rows = [HEADER, START, *PARTY, self.direct, *self.series, END]
+        self.assertNotIn("amounts", timing(rows))
+        result = timing(rows, amounts=True)
+        audit = result["amounts"]
+        self.assertEqual(audit["grossEchoToDirectRatio"]["median"], .2)
+        self.assertEqual(audit["delay"]["medianMs"], 25)
+        self.assertEqual(audit["counts"], {"matched": 1, "fullyOverhealed": 1,
+                                           "positiveEchoAfterFullOverheal": 1})
+        self.assertEqual(result["counts"]["effectiveHealing"], 130)
+        self.assertEqual(audit["directSpells"], {2061: 1})
+        for token in ("Private", "Healer-B", "Tank-A", "12/2/2026"):
+            self.assertNotIn(token, json.dumps(result))
+
+    def test_exclude_ambiguous_pairs(self):
+        for before, after, reason in [
+                ([self.direct], [HEAL.replace("00.001  ", "01.002  ")], "ambiguous"),
+                ([], [HEAL.replace("00.001  ", "01.001  ")], "tiedOrLater"),
+                ([], [HEAL.replace("00.001  ", "01.002  ")], "tiedOrLater"),
+                ([self.direct.replace("00.976  ", "00.751  ")], [], "missing"),
+                ([self.direct.replace("Tank-A", "Other")], [], "missing"),
+                ([self.direct.replace("900,1000,900", "0,0,0")], [], "zeroDirect")]:
+            rows = [HEADER, START, *PARTY, *before, self.series[0], *after, *self.series[1:], END]
+            with self.subTest(reason=reason):
+                audit = timing(rows, amounts=True)["amounts"]
+                self.assertEqual(audit["counts"], {reason: 1})
+                self.assertEqual(audit["grossEchoToDirectRatio"], {})
+
+    def test_separate_fights_and_refreshed_series(self):
+        rows = [HEADER, START, *PARTY, self.direct, END, START, *PARTY, *self.series, END,
+                START, *PARTY, self.direct, self.series[0], echo(REFRESH, 2), *self.series[1:], END]
+        self.assertEqual(timing(rows, amounts=True)["amounts"]["counts"], {"missing": 1})
+        with self.assertRaises(ValueError):
+            timing([HEADER.replace("12.1.7", "12.0.5"), *rows[1:]], amounts=True)
+
+
 class TestEchoTiming(unittest.TestCase):
     def test_isolated_and_refreshed(self):
         rows=[echo(APPLY,0),echo(APPLY,0,"Other"),echo(TICK,2),echo(TICK,2,"Other"),
