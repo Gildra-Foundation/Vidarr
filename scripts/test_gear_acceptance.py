@@ -9,6 +9,19 @@ from gear_acceptance import localized_comparison, set_catalog, retail_browser, l
 
 
 class Acceptance(unittest.TestCase):
+    def test_rogue_corrections_are_bound_to_exact_slots_and_results(self):
+        from gear_hand_audit import rogue_placements
+        additions = rogue_placements()
+        expected = {("rogue-combat", item, slot) for item in (1292, 5196, 6692, 18347)
+                    for slot in ("main_hand", "off_hand")}
+        expected.add(("rogue-combat", 270256, "main_hand"))
+        self.assertEqual(set(additions), expected)
+        self.assertEqual(len({result for _, result in additions.values()}), 9)
+        for record, result in additions.values():
+            self.assertRegex(record, "^[a-f0-9]{64}$")
+            self.assertRegex(result, "^[a-f0-9]{64}$")
+
+
     def test_inventory_armor_requires_independent_probe_and_refusal(self):
         from gear_inventory_audit import armor_control
         measured = dict(direct="a", probe="a", diagnostic="a", without="b")

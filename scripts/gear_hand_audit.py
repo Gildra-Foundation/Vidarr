@@ -37,6 +37,18 @@ def settings(proof):
     return (proof["iterations"], proof["seed"]) == (750, 3241701)
 
 
+def rogue_placements():
+    # The original placement table predates the five corrected rogue items.
+    raw = (ROOT / "forever-auction/native-axes.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "720bd9fa3730b153136eed50e0b8cd5c6a9efc13dd61890704e10e1510295918":
+        raise ValueError("Changed rogue placement evidence")
+    return {
+        (spec, item, slot): (record, result)
+        for spec, item, slot, _, record, _, result in json.loads(raw)["rows"]
+        if spec == "rogue-combat" and item in (1292, 5196, 6692, 18347, 270256)
+    }
+
+
 def reviewed(rows, table, loot, base, horde):
     name = "native-horde" if horde else "native-hands"
     if not (
@@ -60,12 +72,15 @@ def reviewed(rows, table, loot, base, horde):
             expected.add(d["id"])
             if side not in d.get("friendly", []):
                 routes.setdefault(d["id"], []).append([slug, d["npcId"]])
+    additions = {} if horde else rogue_placements()
+    placements = table["placements"] + [[*key, record] for key, (record, _) in additions.items()]
     actual = []
     seen = set()
     for r in rows["rows"]:
         key = (r["spec"], r["id"], r["slot"])
         if (
             key in seen
+            or (key in additions and (r["record"], r["direct"]) != additions[key])
             or key[0] not in table["controls"]
             or key[1] not in routes
             or key[2] not in {"main_hand", "off_hand", "ranged"}
@@ -78,7 +93,7 @@ def reviewed(rows, table, loot, base, horde):
         actual.append([*key, r["record"]])
         seen.add(key)
     approved = {r[1] for r in actual}
-    if sorted(actual) != table["placements"] or set(rows["excluded"]) != {
+    if sorted(actual) != sorted(placements) or set(rows["excluded"]) != {
         str(i) for i in expected - approved
     }:
         return False
@@ -101,19 +116,14 @@ def reviewed(rows, table, loot, base, horde):
         ("druid-balance", i, "main_hand")
         for i in (5200, 9416, 10799, 18725, 273037, 274601)
     }
-    refused.update(
-        ("rogue-combat", i, slot)
-        for i in (1292, 5196, 6692, 18347)
-        for slot in ("main_hand", "off_hand")
-    )
-    refused.add(("rogue-combat", 270256, "main_hand"))
     reasons = {
         f"{spec}/{i}/{slot}": f"Item {i} cannot be equipped in {slot.replace('_', ' ').title()} by {spec.split('-')[0].title()}."
         for spec, i, slot in refused
     }
     return (
         len(expected) == 293
-        and len(seen) == 500
+        and len(additions) == 9
+        and len(seen) == 509
         and len(approved) == 119
         and not seen.intersection(refused)
         and rows["rejected"] == reasons
