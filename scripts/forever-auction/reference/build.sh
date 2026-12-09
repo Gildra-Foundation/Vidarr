@@ -5,7 +5,7 @@ checkout=${1:?expected WoWSims Forever Git checkout}
 dest=${2:?expected new reference bundle directory}
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revisions"]["wowSims"])' "$here/../coverage.json")
-case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control|--attack-control|--incoming-control|--mana-control|--defense-control|--pair-control|--pair-eye-control|--pair-batch-control|--rod-control|--pair-rod-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
+case "${3:-}" in ""|--use-values|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control|--attack-control|--incoming-control|--mana-control|--defense-control|--pair-control|--pair-eye-control|--pair-batch-control|--rod-control|--pair-rod-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
 test ! -e "$dest"
 mkdir -p "$(dirname "$dest")"
 dest="$(cd "$(dirname "$dest")" && pwd)/$(basename "$dest")"
@@ -18,6 +18,10 @@ mkdir -p "$scratch/cmd/gildra-probe" "$scratch/bundle"
 cp "$here/score.go" "$scratch/cmd/gildra-probe/main.go"
 (cd "$scratch" && buf generate --template '{"version":"v2","plugins":[{"local":"protoc-gen-go","out":"sim/core","opt":["Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb"]}]}'
  CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score ./cmd/gildra-probe)
+if [ "${3:-}" = --use-values ]; then
+  cp "$here/use_values.go" "$scratch/cmd/gildra-probe/main.go"
+  (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/use-values ./cmd/gildra-probe)
+fi
 if [ "${3:-}" = --skill-control ]; then
   cp "$here/skill_control.go" "$scratch/sim/core/"
   sed -i '/^[[:space:]]*sim.RegisterAll()$/a\	 core.InstallSkillControls()' "$scratch/cmd/gildra-probe/main.go"
