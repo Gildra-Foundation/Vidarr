@@ -22,7 +22,7 @@ def require(ok, why):
         raise ValueError(why)
 
 
-def measure(engine, armory, kind, target):
+def measure(engine, armory, kind, target, *, seed=None):
     expected = {
         SLOTS.get(
             r["slot"]["type"],
@@ -50,6 +50,9 @@ def measure(engine, armory, kind, target):
         "talents=" + armory["activeTalentLoadout"],
         "role=tank",
     ]
+    if seed is not None:
+        require(type(seed) is int and seed > 0, "Invalid sampling seed")
+        args.append(f"seed={seed}")
     if target:
         slot = SLOTS[target["slotType"]]
         ident = target["itemId"]
