@@ -1,4 +1,5 @@
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -99,7 +100,9 @@ class Acceptance(unittest.TestCase):
         rates=json.loads((src.parent/"apps/web/data/wow/forever/observed-rates.json").read_bytes())
         doc=json.loads((src/"fixtures/forever-rate-review.json").read_bytes())
         def check(data):
-            return missing_rates(data,loot,rates,doc["loot"],doc["rates"])
+            return missing_rates(data,loot,rates,
+                hashlib.sha256((src/"forever-auction/verified-loot.json").read_bytes()).hexdigest(),
+                hashlib.sha256((src.parent/"apps/web/data/wow/forever/observed-rates.json").read_bytes()).hexdigest())
         self.assertTrue(check(doc))
         self.assertFalse(check(doc|dict(rows=doc["rows"][1:])))
         self.assertFalse(check(doc|dict(rates="other")))
