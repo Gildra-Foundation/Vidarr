@@ -14,11 +14,12 @@
                  continue;
 --- a/engine-rs/src/bin/gildra_score.rs
 +++ b/engine-rs/src/bin/gildra_score.rs
-@@ -99,6 +99,7 @@
+@@ -99,6 +99,8 @@
      let mut answer =
          json!({"scores":scores, "stats":config.stats, "unresolved":config.item_effects_unresolved,
                "unresolvedSets":config.unresolved_set_bonuses});
 +    answer["caster"] = json!(results.iter().map(|r| (r.rows.get("Caster rolls"), r.rows.get("Item - Ignition"), r.rows.get("Item - Engulfing Shadows"))).collect::<Vec<_>>());
++    answer["timed"] = json!(results.iter().map(|r| ["Headmaster", "Flamebreak", "Shock rolls", "Item - Electroshocks", "Serpentbane", "Serpentbane burn"].map(|k| r.rows.get(k))).collect::<Vec<_>>());
      if config.piercing > 0 {
          let mut rolls = [0_u64; 3];
          let mut skipped = 0;

@@ -431,7 +431,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             context["noMeleeAttacks"] = True
         if candidate==22268:
             context.update(targetType=target,bonusActive=True)
-        if candidate==273817:
+        if candidate in (273817,280071,274609):
             context.update(targetType=target,bonusActive=False)
     elif projection is native_quiet:
         if candidate in native_quiet.MELEE:

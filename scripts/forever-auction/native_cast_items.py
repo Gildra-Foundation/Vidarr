@@ -6,8 +6,40 @@ from native_hands import translate
 from native_sets import isolated
 from native_utility import ENCOUNTER
 
-PATCH = "435581c09b7e62be89acfbdff742118c3ff67c84943245fe42c5a7f324218127"
+PATCH = "fa2beaa1b348a95049faa1cfa71c7e3699162cfdd9f0330307a7e23ebca61cf0"
 RECORDS = {
+    13937: {
+        "spec": "druid-balance",
+        "slot": "main_hand",
+        "item": "1c465f79b03dcea757b7b039c6c0b3d687b73fd83289d4a3e9ae4383579a40e4",
+        "row": "a55f18fcd38f293a4ad82d20310971ce4f5dbe3affa40f8ef2e0288541c109d1",
+        "trial": "732b9a68ab4ea4b33f1b11c2fb30136e6b9b8064774507f32cc6eb79469a5484",
+        "after": "c299895289d56d05e35496178cbe48c396ca0cff31027008b39a4294d2201c53",
+    },
+    280071: {
+        "spec": "hunter-marksmanship",
+        "slot": "trinket2",
+        "item": "8378a2fa2a11eac5949d8fcacc8160dec711a3a782e8dfa29d6c8e63a716ad5f",
+        "row": "1af23c20520fece30ecb1d7fae33dcd166e149fbe4a4cceecc69633af58edd0c",
+        "trial": "2ca094cee92095347e20c7e3a7c53a81b8ee3023f9ae0980ec7a4619610a3d92",
+        "after": "8fb925900adbba3e1648c1abd1996a76c148e30011df78f5118568840f91ea5e",
+    },
+    274609: {
+        "spec": "hunter-marksmanship",
+        "slot": "head",
+        "item": "1b52818f6f4af6dee45be964b32cf66f6ca9aa4020b1ba9d161f1fdd0d99d086",
+        "row": "19d7cd51f25ce036da10cd0c692bd2e037d757553099c8378ce2302da0af8364",
+        "trial": "4bbdd06afeae4e4ee0292e53b2189e622c103caaea0683040199953783accd30",
+        "after": "6adbf62d5d63fa2aab8fe595763c571408e3cfc115cf8adc61b9763745fe52e2",
+    },
+    280032: {
+        "spec": "mage-fire",
+        "slot": "trinket2",
+        "item": "2eea28694d0f8bd7fc4877cb8a30fba49893bcdcb5184badaafd34db7e8f2079",
+        "row": "b578fee0c87e7a6bf7d18d98dd7cb04ee0d7d6102551e55a992976d6caa93815",
+        "trial": "bc340b7794ae81e704b726dd79ba4f09062e0d7539f29e11d6b83d5140307131",
+        "after": "84e2c58debb09a9acfe14a41af0830159a575655d2e42d6f9fa1d6505b26e3d1",
+    },
     11750: {
         "spec": "druid-balance",
         "slot": "main_hand",
@@ -85,6 +117,16 @@ RECORDS = {
 MARKERS={11750:"Equip: Ignition (1300781)",17780:"Equip: Engulfing Shadows (21978)",22268:"Equip: Draconic Infused Emblem (1318931)"}
 
 
+TIMED = {
+    13937: "Use: Headmaster's Charge (18264)",
+    280071: "Use: Flamebreak Talisman (1315878)",
+    274609: "Use: Serpentbane (1295039)",
+    280032: "Equip: Grounded Electroshocks (1311505)",
+}
+MARKERS.update(TIMED)
+VACANT = (274159, 13515, 22268, 280071, 274609, 280032)
+
+
 def project(catalog,i,spec,slot,gear):
     from native_loot import passive_row
     isolated(catalog,i,gear.values())
@@ -94,10 +136,10 @@ def project(catalog,i,spec,slot,gear):
     scaling=item["scalingOptions"]["0"]
     if i==273817 and scaling.pop("mobTypeStats")!=[{"mobTypes":[8],"stats":{"14":12,"15":12}}]:
         raise ValueError("Changed undead bonus")
-    if i==13515:
+    if i in (13515,280032):
         if set(scaling)!={"ilvl","randPropPoints"}:
             raise ValueError("Unexpected permanent stats")
-        return dict(id=i,name=item["name"],equipSlots=["trinket1","trinket2"],slot="Trinket",stats={},effects=[])
+        return dict(id=i,name=item["name"],equipSlots=["trinket1","trinket2"],slot="Trinket",stats={},effects=[MARKERS[i]] if i in MARKERS else [])
     plain=copy(catalog)
     plain.items=catalog.items|{i:item}
     row=translate(plain,i,"spec",i) if slot in ("main_hand","off_hand") else passive_row(plain,i,"spec",gear.values(),spec=spec,slot=slot)
@@ -105,7 +147,7 @@ def project(catalog,i,spec,slot,gear):
 
 
 def validate(bundle,i,original):
-    if i in (274159,13515,22268) and original.get(RECORDS[i]["slot"])!=0:
+    if i in VACANT and original.get(RECORDS[i]["slot"])!=0:
         raise ValueError("Unverified caster baseline")
     marker=bundle/"CASTER-REVISION"
     if i in MARKERS and (not marker.is_file() or marker.read_text().strip()!=PATCH):

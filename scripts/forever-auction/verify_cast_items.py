@@ -14,14 +14,14 @@ from variants import MarketCatalog
 from verify_dev_gear import require
 from verify_native_drops import controls
 
-from native_cast_items import MARKERS,project
+from native_cast_items import MARKERS,TIMED,project
 
 
 def measure(database,bundle,probe,folder):
     catalog=MarketCatalog.load(database)
     profiles=dict(controls(bundle,catalog))
     trials=[]
-    for i,marker in MARKERS.items():
+    for i in sorted(MARKERS.keys()-TIMED.keys()):
         ref=json.loads((folder/"ref"/f"{i}.json").read_bytes())
         naked=json.loads((folder/"native"/f"{i}.json").read_bytes())
         spec,slot=ref["spec"],ref["slot"]
@@ -38,6 +38,7 @@ def measure(database,bundle,probe,folder):
                 "Invalid control")
         with catalog_data(bundle,engine,{i},[row]) as data,Scorer(probe,data) as counter:
             observed=counter.score(engine,trial)
+            require(not any(any(x) for x in observed.pop("timed")),"Crossed counters")
             rolls=observed.pop("caster")
             require(observed.pop("starts")==750 and observed.pop("attempts")==0 and
                     observed.pop("placement")["ids"]==[v for v in gear.values() if v],"Wrong caster equipment")

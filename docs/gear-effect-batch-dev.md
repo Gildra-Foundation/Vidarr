@@ -20,6 +20,8 @@ python3 verify_effect_batch.py --database "$DB" --bundle "$ENGINE" --reference "
 python3 verify_effect_components.py --database "$DB" --bundle "$ENGINE" --reference "$OUT/ref" --probe "$PROBE" --output "$OUT/native"
 python3 verify_batch_events.py --database "$DB" --bundle "$ENGINE" --reference "$PAIR" --folder "$OUT"
 python3 verify_cast_items.py --database "$DB" --bundle "$CAST" --probe "$METER" --folder "$OUT"
+python3 verify_timed_items.py --database "$DB" --bundle "$CAST" --probe "$METER" --folder "$OUT"
+python3 verify_batch_search.py "$OUT/rank" --database "$DB" --bundle "$REF"
 python3 export_quiet.py --folder "$OUT" --database "$DB"
 cmp native-quiet.json "$OUT/native-quiet.json"
 python3 verify_quiet_swaps.py --database "$DB" --bundle "$CAST" --folder "$OUT/preview"
@@ -30,3 +32,5 @@ PYTHONPATH=.. python3 -c 'from gear_effect_batch_audit import audit; import sys;
 Контрольный набор намеренно использует охотника для 12243 и 273819. ForeverSims отклонил их у друида. В каталоге rejected архива оставлены первичные измерения до смены профиля. При повторе обе стороны сразу используют охотника.
 
 На неподвижной цели типа Dragonkin у посоха 11750 и клинка 17780 вероятность равна числу срабатываний в минуту, умноженному на длительность успешного заклинания в секундах с нижней границей 1,5 и делённому на 60. Ограничения повторных срабатываний составляют 10 и 100 мс. Для 22268 проверены вероятность 8%, прибавка 70 к силе заклинаний и время 10 секунд. Данные взяты из закреплённой версии WoWSims, файлов items_weapons.go, items_trinkets.go, sim/core/procs.go и таблицы spells_auto_gen.go. Изменённый бой, другой профиль и другая версия адаптера отклоняются.
+
+Для 13937 проверяется одно применение на весь бой с прибавкой 20 интеллекта. Для 280071 действует 33 ловкости на 30 секунд. Для 280032 используется допущение WoWSims о распределении электрического разряда. Вероятность срабатывания составляет 15%, из них 75% направлены в противника. Серия ударов предмета не вызывает себя повторно. Для 274609 применение занимает 1,5 секунды. После попадания проверяются пять периодических ударов, после промаха их должно быть ноль. Сценарий ограничен закреплённой целью Dragonkin, базовыми профилями и 120 секундами. Данные не подтверждают другие цели, длительности или точность относительно журналов игры.

@@ -27,9 +27,9 @@ def verify(database,bundle,folder,only=None):
         zones=[k for k,z in locations().items() if any(d["id"]==i for d in z["drops"])]
         book=Buyouts([])
         add_drops(book,zones,player.faction)
-        index=next(j for j in player.eligible_slots(catalog.items[i]) if j=={"main_hand":14,"off_hand":15,"trinket2":13,"hands":6}[slot])
+        index=next(j for j in player.eligible_slots(catalog.items[i]) if j=={"main_hand":14,"off_hand":15,"trinket2":13,"hands":6,"head":0}[slot])
         path=folder/f"{i}.json"
-        if slot in ("hands","trinket2"):
+        if slot in ("hands","trinket2","head"):
             if i==274159:
                 try:
                     compare(bundle,spec,player,book,[dict(slot=SLOTS[index],item={"id":i})],verify=True)
@@ -40,7 +40,7 @@ def verify(database,bundle,folder,only=None):
             player=PlayerGear(control(spec,index),catalog)
         try:
             require(Variant(i) in book.drops,"Missing source")
-            result=compare(bundle,spec,player,book,[dict(slot=SLOTS[index],item={"id":i})],verify=True,empty=slot in ("hands","trinket2"))
+            result=compare(bundle,spec,player,book,[dict(slot=SLOTS[index],item={"id":i})],verify=True,empty=slot in ("hands","trinket2","head"))
             require(result["changes"]=={slot:i} and result["iterations"]==750
                     and result.get("unmodeledUtilitySpells")==
                     (None if i in MARKERS else [e["buffId"] for e in catalog.items[i]["itemEffects"]]),
