@@ -29,17 +29,8 @@ def controls(root):
     def records(key):
         return {(r["spec"],r["id"]):r for r in map(json.loads,(root/key).read_text().splitlines())}
     primary,native = records("events.jsonl"),records("native.jsonl")
-    matrix = {(r["spec"],r["id"]):r for r in read(root,"matrix")}
-    require(len(primary)==78 and len(native)==35 and len(matrix)==33,"Incomplete rotations")
-    domain = defaultdict(list)
-    for spec,i,item,row,trial,after in read(root,"table")["rows"]:
-        a,b,c = primary[spec,i],native[spec,i],matrix[spec,i]
-        require(a["main"]==b["attempts"]==0 and a["full"]==a["stripped"] and a["samples"]==b["starts"]==750
-                and a["item"]==item==b["item"] and row==b["row"] and trial==b["trial"]
-                and b["after"]==after==b["observed"]==b["restored"] and c["result"]["noMeleeAttacks"]
-                and c["result"]["changes"]=={"main_hand":i} and abs(c["result"]["dps"]-b["dps"])<1e-8,
-                "Unverified trigger translation")
-        domain[i].append(f'{spec} / main_hand / {c["race"]}')
+    require(len(primary)==78 and len(native)==35,"Missing source controls")
+    domain = measured(root,primary,native,33)
     active = {i for (_,i),r in primary.items() if r["main"] and r["full"]!=r["stripped"]}
     require(len(domain)==15 and active==set(domain),"Missing positive controls")
     casts = read(root,"casts")
@@ -52,6 +43,26 @@ def audit(root,write=False):
     for name,sha in HASHES.items():
         pinned(root/name,sha)
     domain = controls(root)
+    searches(root,OLD,NEW)
+    coverage(root,domain,write,items=826,placements=2160,previous=PREVIOUS)
+
+
+def measured(root,primary,native,count):
+    matrix = {(r["spec"],r["id"]):r for r in read(root,"matrix")}
+    require(len(matrix)==count and set(matrix)==set(native) - {k for k,v in native.items() if "excluded" in v},"Incomplete rotations")
+    domain = defaultdict(list)
+    for spec,i,item,row,trial,after in read(root,"table")["rows"]:
+        a,b,c = primary[spec,i],native[spec,i],matrix[spec,i]
+        require(a["main"]==b["attempts"]==0 and a["full"]==a["stripped"] and a["samples"]==b["starts"]==750
+                and a["item"]==item==b["item"] and row==b["row"] and trial==b["trial"]
+                and b["after"]==after==b["observed"]==b["restored"] and c["result"]["noMeleeAttacks"]
+                and c["result"]["changes"]=={"main_hand":i} and abs(c["result"]["dps"]-b["dps"])<1e-8,
+                "Unverified trigger translation")
+        domain[i].append(f'{spec} / main_hand / {c["race"]}')
+    return domain
+
+
+def searches(root,previous,current):
     preview = read(root,"preview")
     require(preview==read(root,"replay") and len(preview)==4,"Incomplete replay")
     for key,case in read(root,"complete")["cases"].items():
@@ -59,7 +70,7 @@ def audit(root,write=False):
         best = old["bestDps"]
         change, = best["changes"]
         winner = max(case["rows"],key=lambda r:r["dps"])
-        require(old["revision"]==OLD and now==old | dict(revision=NEW) and old["engineRevision"]==ENGINE
+        require(old["revision"]==previous and now==old | dict(revision=current) and old["engineRevision"]==ENGINE
                 and old["domainExhausted"] and old["slots"]==[14] and old["locations"]==[key]
                 and old["scored"]==len(case["rows"])+1==int(old["domainSize"])==old["visited"]
                 and old["simulationFights"]==750*old["scored"] and confirmed(best,old["baselineDps"],0)
@@ -67,7 +78,7 @@ def audit(root,write=False):
                 and abs(best["gain"]-winner["dpsPerUnit"])<1e-8 and abs(best["dps"]-winner["dps"])<1e-8
                 and preview[key]["winner"]==winner["id"],"Ranking drift")
     web, = read(root,"ui/forever-mainhand-dev")
-    require(web["revision"]==NEW and web["foreignGuestHTTP"]==404 and web["native"]["noMeleeAttacks"]
+    require(web["revision"]==current and web["foreignGuestHTTP"]==404 and web["native"]["noMeleeAttacks"]
             and web["native"]["gain"]<0 and len(web["rows"])==4 and
             {(r["lang"],r["width"]) for r in web["rows"]}==set(product(("en","ru"),(390,1440))),
             "Incomplete browser regression")
@@ -78,4 +89,3 @@ def audit(root,write=False):
         for suffix in ("","-closed"):
             shot = root/"ui"/f'forever-mainhand-paired-{r["lang"]}-{r["width"]}{suffix}.png'
             require(shot.read_bytes().startswith(b"\x89PNG") and shot.stat().st_size>10000,"Bad UI evidence")
-    coverage(root,domain,write,items=826,placements=2160,previous=PREVIOUS)
