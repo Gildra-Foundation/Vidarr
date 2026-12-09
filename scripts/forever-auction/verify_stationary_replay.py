@@ -13,7 +13,7 @@ from verify_stationary_search import CASES, ITEMS, body
 PREVIOUS = "0ec7fc705c921525e20425efa4efbcdb50553e6f"
 
 
-def verify(database,folder,bundle,revision,*,cases=CASES,items=ITEMS,request=body,previous=PREVIOUS):
+def verify(database,folder,bundle,revision,*,cases=CASES,items=ITEMS,request=body,previous=PREVIOUS,excluded=0):
     catalog = MarketCatalog.load(database)
     reference = json.loads((folder/"complete.json").read_bytes())
     proof = {}
@@ -31,7 +31,7 @@ def verify(database,folder,bundle,revision,*,cases=CASES,items=ITEMS,request=bod
         require(old["revision"]==previous and old["engineRevision"]==reference["reference"]
                 and old["domainExhausted"] and old["locations"]==[zone] and old["slots"]==[slot]
                 and old["source"]=="loot" and old["mode"]=="full" and old["budgetCopper"]==0
-                and old["visited"]==int(old["domainSize"])==old["scored"]==count==1+len(case["rows"])
+                and old["visited"]==int(old["domainSize"])==count+excluded and old["scored"]==count==1+len(case["rows"])
                 and old["simulationFights"]==750*count,"Wrong domain")
         require(change["slot"]==SLOTS[slot] and change["item"]=={"id":winner["id"]}
                 and change["oldItem"]=={} and change["acquisition"]=="loot"
@@ -60,7 +60,12 @@ if __name__=="__main__":
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--revision")
     parser.add_argument("--reactive",action="store_true")
+    parser.add_argument("--wind",action="store_true")
     args = vars(parser.parse_args())
+    if args.pop("wind"):
+        import verify_wind_search as wind
+        args.update(cases=wind.CASES,items=wind.ITEMS,request=wind.body,excluded=1,
+                    previous="c2e78d9dcd97424443ccc92b050ac49f34a88181")
     if args.pop("reactive"):
         import verify_reactive_search as reactive
         args.update(cases=reactive.CASES,items=reactive.ITEMS,request=reactive.body,

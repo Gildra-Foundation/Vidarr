@@ -30,7 +30,7 @@ def body(key):
     return dict(profile=profile,source="loot",mode="full",slots=[index],locations=[zone])
 
 
-def capture(folder,cases=CASES,request=body):
+def capture(folder,cases=CASES,request=body,*,excluded=0):
     folder.mkdir(exist_ok=True,parents=True)
     for key,(_,_,_,count) in cases.items():
         job = run(request(key))
@@ -38,7 +38,7 @@ def capture(folder,cases=CASES,request=body):
         (folder/f"{key}.json").write_text(json.dumps(data,indent=2)+"\n")
         print(key,job["scored"],job["visited"],[c["item"] for c in job["bestDps"]["changes"]],
               job["bestDps"]["gain"],job.get("native",{}).get("gain"),flush=True)
-        require(job["domainExhausted"] and job["visited"]==int(job["domainSize"])==job["scored"]==count
+        require(job["domainExhausted"] and job["visited"]==int(job["domainSize"])==count+excluded and job["scored"]==count
                 and job["simulationFights"]==750*count,"Incomplete pool")
 
 

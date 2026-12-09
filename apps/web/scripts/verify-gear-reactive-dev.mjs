@@ -5,19 +5,22 @@ import {join} from "node:path";
 import {gunzipSync} from "node:zlib";
 import {chromium} from "playwright";
 
-const output=process.argv[2],location="alcaz-prison",item=276742;
+const output=process.argv[2],wind=process.argv[3]==="--wind";
+const [location,item,spec,slot,prefix]=wind
+  ? ["blackrock-depths",11819,"mage-fire",13,"forever-wind"]
+  : ["alcaz-prison",276742,"paladin-retribution",7,"forever-reactive"];
 assert(output,"Specify an output directory");
 mkdirSync(output,{recursive:true});
 const host="https://dev.wowarcana.com",endpoint=host+"/api/wow/forever/auction";
 const file=new URL("../../../scripts/forever-auction/reference/controls.json.gz",import.meta.url);
-const profile=JSON.parse(gunzipSync(readFileSync(file)))["paladin-retribution"];
-profile.raid.parties[0].players[0].equipment.items[7]={};
+const profile=JSON.parse(gunzipSync(readFileSync(file)))[spec];
+profile.raid.parties[0].players[0].equipment.items[slot]={};
 const browser=await chromium.launch();
 try {
   const context=await browser.newContext({reducedMotion:"reduce"}),api=context.request;
   const opts=await (await api.get(endpoint)).json();
   assert(!opts.latest&&!opts.saved.length);
-  const post=await api.post(endpoint,{headers:{Origin:host},data:{profile,source:"loot",mode:"full",locations:[location],slots:[7]}});
+  const post=await api.post(endpoint,{headers:{Origin:host},data:{profile,source:"loot",mode:"full",locations:[location],slots:[slot]}});
   assert.equal(post.status(),202);
   const {id}=await post.json();
   let job;
@@ -35,11 +38,11 @@ try {
   const [change]=winner.changes;
   assert.deepEqual(change.oldItem,{});
   assert.equal(change.item.id,item);
-  assert.equal(change.slot,"Waist");
+  assert.equal(change.slot,wind?"Trinket2":"Waist");
   assert.equal(job.domainExhausted,true);
-  assert.equal(job.scored,2);
-  assert.equal(job.native.noIncomingMelee,true);
-  assert.deepEqual(job.native.changes,{waist:item});
+  assert.equal(job.scored,wind?5:2);
+  if(!wind)assert.equal(job.native.noIncomingMelee,true);
+  assert.deepEqual(job.native.changes,wind?{trinket2:item}:{waist:item});
   assert.equal(job.native.iterations,750);
   assert(job.native.gain>1.96*job.native.standardError);
   const rows=[];
@@ -55,24 +58,25 @@ try {
     await view.locator("summary").press("Enter");
     await view.locator("[data-native-profile]").waitFor();
     const text=await view.innerText();
-    assert(text.includes(lang==="ru"?"эффекты от входящих ударов и блокирования не срабатывают":
+    if(wind)assert(text.includes(lang==="ru"?"У примера своя экипировка":"This preset uses its own gear"));
+    else assert(text.includes(lang==="ru"?"эффекты от входящих ударов и блокирования не срабатывают":
       "effects triggered by hits taken or blocks are inactive"));
     assert(text.includes("750"));
     assert(text.includes(job.native.gain.toLocaleString(lang,{maximumFractionDigits:2})));
     await result.locator("article [role=img] img").last().evaluate(async img=>{
       await img.decode();
-      if(!img.naturalWidth)throw Error("Missing belt icon");
+      if(!img.naturalWidth)throw Error("Missing item icon");
     });
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
     assert.equal(overflow,0);
-    await result.screenshot({path:join(output,"forever-reactive-"+lang+"-"+width+".png")});
+    await result.screenshot({path:join(output,prefix+"-"+lang+"-"+width+".png")});
     assert.deepEqual(errors,[]);
     rows.push({lang,width,text,overflow,errors});
     await page.close();
   }
-  writeFileSync(join(output,"forever-reactive-dev.json"),JSON.stringify({rows,winner,baseline:job.baselineDps,
+  writeFileSync(join(output,prefix+"-dev.json"),JSON.stringify({rows,winner,baseline:job.baselineDps,
     revision:job.revision,engine:job.engineRevision,native:job.native},null,2)+"\n");
-  console.log("PASS","Incoming hit caveat, belt icon and four restored views");
+  console.log("PASS",prefix,"item icon and four restored views");
 }finally{
   await browser.close();
 }
