@@ -20,6 +20,8 @@ CREATURE_TABLE = Path(__file__).with_name("native-creature-slots.json")
 CREATURE_HASH = "b09e8d4cef5d4616a3218b410bfd1b04b3d1ade67c083226031eacbf75e4cafa"
 RANGED_TABLE = Path(__file__).with_name("native-passive-ranged.json")
 RANGED_HASH = "ce8df97fff025fb533ec5344a738020b3d4855014792e9dc0762ec9cc58544c6"
+SILKSAND_TABLE = Path(__file__).with_name("native-silksand.json")
+SILKSAND_HASH = "8df0071dc03951461a3ff87f2074e22d6f380092df382fe8d40e52c11ce8e73b"
 STANDARD_TABLE = Path(__file__).with_name("native-hands.json")
 STANDARD_HASH = "63119e424ea1dc18489928cbd8aa30ab448d58724a46fbedf1e216b68416d56f"
 PLACEMENT_SLOTS = {"MainHand": "main_hand", "OffHand": "off_hand", "Ranged": "ranged"}
@@ -49,6 +51,16 @@ def ranged_table(table, spec, ident, item):
     _, _, item_hash, row, trial, result = matches[0]
     return table | {"placements":[[spec, ident, "ranged", row]], "rangedItem":item_hash,
                     "rangedTrial":trial, "rangedResult":result}
+
+
+def silksand_table(table, spec, item):
+    measured = read_table(SILKSAND_TABLE, SILKSAND_HASH)
+    matches = [row for row in measured["rows"] if row[0] == spec]
+    if len(matches) != 1 or measured["reference"] != WOWSIMS or digest(item) != measured["item"]:
+        raise ValueError("Unverified Silksand Star placement")
+    _, row, trial, result = matches[0]
+    return table | {"placements": [[spec, 15964, "off_hand", row]], "heldItem": measured["item"],
+                    "heldTrial": trial, "heldResult": result}
 
 
 def armor_table(table, spec, ident, slot, item):
@@ -128,7 +140,9 @@ def bind(spec, engine, profile, original, player, book, swaps):
     slot = PLACEMENT_SLOTS[change["slot"]]
     if not any(row[:3] == [spec, ident, slot] for row in table["placements"]):
         item = player.catalog.items.get(ident) if player else None
-        if item and slot=="ranged" and item.get("rangedWeaponType") in (4,5):
+        if item and ident == 15964 and slot == "off_hand":
+            table = silksand_table(table, spec, item)
+        elif item and slot=="ranged" and item.get("rangedWeaponType") in (4,5):
             if original.get("ranged") or engine!="spec":
                 raise ValueError("Unexpected passive ranged baseline")
             table = ranged_table(table,spec,ident,item)
@@ -148,7 +162,16 @@ def bind(spec, engine, profile, original, player, book, swaps):
 
 
 def checked_row(table, catalog, engine, spec, slot, ident, native_id, *, target=None):
-    if "armorItem" in table:
+    if "heldItem" in table:
+        item = dict(catalog.items[ident])
+        if (engine != "spec" or slot != "off_hand" or ident != 15964 or native_id != ident
+                or target is not None or digest(item) != table["heldItem"]):
+            raise ValueError("Different Silksand Star control")
+        # WoWSims GetOHWeapon excludes this held item despite its speed field.
+        # Only the verified secondary copy drops that field.
+        item.pop("weaponSpeed")
+        catalog = MarketCatalog([item], [])
+    elif "armorItem" in table:
         item = deepcopy(catalog.items[ident])
         if (
             target is not None

@@ -261,6 +261,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         native_regen.verify(row,expected_row)
         source = catalog_data(bundle,engine,ids,[row])
     elif hand_table is not None:
+        if "heldTrial" in hand_table and digest(trial) != hand_table["heldTrial"]:
+            raise ValueError("Different held item trial")
         expected_result = hand_table.get("rangedResult")
         if "rangedTrial" in hand_table and digest(trial)!=hand_table["rangedTrial"]:
             raise ValueError("Different passive ranged trial")
@@ -283,6 +285,9 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         raise ValueError("Different trinket result")
     if piercing and digest(after)!=expected_result:
         raise ValueError("Different piercing result")
+    # Held-item results were recorded after the Hand of Justice correction.
+    if hand_table and "heldResult" in hand_table and digest(after) != hand_table["heldResult"]:
+        raise ValueError("Different held item result")
     if hand_table and "rangedResult" in hand_table and digest(after)!=expected_result:
         raise ValueError("Different passive ranged result")
     delta = paired(before["scores"],after["scores"],1)
