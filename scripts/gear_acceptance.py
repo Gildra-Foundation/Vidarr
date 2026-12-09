@@ -25,6 +25,32 @@ def native_refusal(value):
     return isinstance(value,dict) and set(value)=={"unsupported"} and value["unsupported"] is True
 
 
+def tank_parity(rows, service=None):
+    attacks = {"magic":17, "melee":58}
+    expected = {(spec, kind) for spec in (66,73,104,250,268,581) for kind in attacks}
+    if len(rows) != len(expected) or {(r["spec"],r["profile"]) for r in rows} != expected:
+        return False
+    metrics = {"dtps","healing","absorption"}
+    if service is not None:
+        if not role_parity(service):
+            return False
+        readings = {(r["direct"]["spec"], r["tank"]["profile"]):r["tank"]
+                    for r in service["rows"] if r["direct"]["control"].isdigit()}
+    for row in rows:
+        if row["hits"] != attacks[row["profile"]] or set(row["difference"]) != metrics:
+            return False
+        for key in metrics:
+            value, error = row[key], row["difference"][key]
+            if (type(value) not in (int,float) or not 0 <= value < math.inf or
+                    type(error) not in (int,float) or not abs(error) < 1e-6):
+                return False
+            if service is not None:
+                actual = value - readings[row["spec"],row["profile"]][key]
+                if not math.isclose(actual,error,rel_tol=0,abs_tol=1e-12):
+                    return False
+    return True
+
+
 def role_parity(report):
     controls={"66":66,"73":73,"104":104,"250":250,"268":268,"581":581,
               "extended9":66,"extended10":104,"extended11":581,"extended13":268,"extended17":250}
@@ -2015,9 +2041,10 @@ def evaluate(root):
                 all(len(r["out"])==4 and all(s["iterations"]>=750 for s in r["out"]) for r in (up,down)))
     def tanks():
         rows=read("tank-direct-check")
-        return ({(r["spec"],r["profile"]) for r in rows}=={(s,p) for s in (66,73,104,250,268,581)
-                for p in ("melee","magic")} and all(r["hits"]>0 and
-                max(abs(v) for v in r["difference"].values())<1e-6 for r in rows))
+        # Older measurements used another simulator. Never pair them with a different engine.
+        if any("engine" in row for row in rows):
+            return all(row.get("engine")==ROLE_ENGINE for row in rows) and tank_parity(rows,read("retail-role-audit"))
+        return tank_parity(rows)
     def routes():
         return role_routes(read("tank-swaps"),read("tank-extra-swaps"),read("role-route-check"))
     def load():

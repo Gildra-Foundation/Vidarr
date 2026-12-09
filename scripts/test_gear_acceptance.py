@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import retail_browser, live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_rollover, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import retail_browser, live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_rollover, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, tank_parity, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -323,6 +323,20 @@ class Acceptance(unittest.TestCase):
         report["directImports"][-1]["deltaDps"]+=1
         self.assertFalse(inventory_rank_proof(report))
 
+
+    def test_tank_parity_recomputes_errors_from_the_corresponding_worker_profile(self):
+        report=json.loads((Path(__file__).parent/"fixtures/retail-role-audit.json").read_bytes())
+        metrics=("dtps","healing","absorption")
+        rows=[dict(spec=r["direct"]["spec"],profile=r["tank"]["profile"],
+                   hits=17 if r["tank"]["profile"]=="magic" else 58,
+                   difference=dict.fromkeys(metrics,0),**{k:r["tank"][k] for k in metrics})
+              for r in report["rows"] if r["direct"]["control"].isdigit()]
+        self.assertTrue(tank_parity(rows,report))
+        self.assertFalse(tank_parity(rows+[rows[0]],report))
+        for diff in (dict(hits=1),dict(difference={"dtps":0}),dict(healing=rows[0]["healing"]+10),
+                     dict(dtps=float("nan")),dict(absorption=-1),
+                     dict(difference=dict.fromkeys(metrics,float("nan")))):
+            self.assertFalse(tank_parity([rows[0]|diff,*rows[1:]],report))
 
     def test_role_coverage_needs_both_encounters_full_equipment_and_exact_worker_numbers(self):
         report=json.loads((Path(__file__).parent/"fixtures/retail-role-audit.json").read_bytes())
