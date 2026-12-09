@@ -27,8 +27,17 @@ func incomingControl(result *proto.RaidSimResult) {
 	}
 	for _, a := range p.GetActions() {
 		for _, t := range a.GetTargets() {
-			if a.GetId().GetSpellId() == 27655 || a.GetId().GetItemId() == 22321 {
-				damage[27655] += t.GetDamage()
+			id := a.GetId().GetSpellId()
+			if a.GetId().GetItemId() == 22321 {
+				id = 27655
+			} else if a.GetId().GetItemId() == 18383 {
+				id = 1302247
+			}
+			if id == 1302247 {
+				damage[id] += t.GetDamage()
+			}
+			if id == 27655 {
+				damage[id] += t.GetDamage()
 				casts += t.GetCasts()
 				hits += t.GetHits()
 				misses += t.GetMisses()
