@@ -30,6 +30,7 @@ const utility=additional||process.argv.includes("--utility");
 const highland=process.argv.includes("--highland");
 const piercing=process.argv.includes("--piercing");
 const shieldPool=process.argv.includes("--shield-pool");
+const batch=process.argv.includes("--batch-effects");
 const defense=process.argv.includes("--defensive-pools");
 const crowd=process.argv.includes("--crowd-control");
 const gloves=process.argv.includes("--dire-gloves");
@@ -46,11 +47,15 @@ const passive=cord||totem||wand||process.argv.includes("--passive-ranged");
 const hands=gloves||lash||eye||bones||vigilance||axes||rod||shieldPool||passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([defense,crowd,mainhand,stationary,trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=defense?"forever-defense-pools":crowd?"forever-crowd":gloves?"forever-gloves":lash?"forever-lash":eye?"forever-smolderweb":bones?"forever-behemoth":vigilance?"forever-vigilance":axes?"forever-axes":rod?"forever-rod":cord?"forever-cord":totem?"forever-relic":shieldPool?"forever-offhand":wand?"forever-wand":mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=defense||crowd||gloves||lash||eye||bones||vigilance||axes||rod||shieldPool||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
+assert([batch,defense,crowd,mainhand,stationary,trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=batch?"forever-batch-effects":defense?"forever-defense-pools":crowd?"forever-crowd":gloves?"forever-gloves":lash?"forever-lash":eye?"forever-smolderweb":bones?"forever-behemoth":vigilance?"forever-vigilance":axes?"forever-axes":rod?"forever-rod":cord?"forever-cord":totem?"forever-relic":shieldPool?"forever-offhand":wand?"forever-wand":mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=batch||defense||crowd||gloves||lash||eye||bones||vigilance||axes||rod||shieldPool||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=defense ? [
+const controls=batch ? [
+  {state:"crown",spec:"hunter-marksmanship",location:"the-drowned-city",item:274609,slot:"head",index:0,scored:2},
+  {state:"emblem",spec:"mage-fire",location:"blackrock-spire",item:22268,slot:"trinket2",index:13,
+    npc:10363,bossRu:"Генерал Драккисат",scored:5},
+] : defense ? [
   {state:"armor",spec:"warrior-fury",location:"blackfathom-deeps",item:6907,slot:"chest",index:4,scored:2},
   {state:"olaf",spec:"warrior-fury",location:"uldaman",race:"RaceOrc",item:9401,slot:"off_hand",index:15,
     npc:6906,bossRu:"Бейлог",scored:4},
@@ -257,7 +262,7 @@ try {
     assert.deepEqual(job.slots,[index]);
     assert.deepEqual(job.locations,[location]);
     assert.equal(job.source,"loot");
-    const noGain=(uldaman&&race==="RaceHuman")||(crowd&&state==="ring")||(defense&&state==="armor");
+    const noGain=(batch&&state==="crown")||(uldaman&&race==="RaceHuman")||(crowd&&state==="ring")||(defense&&state==="armor");
     assert(job.domainExhausted);
     if(noGain){
       assert.deepEqual(job.bestDps.changes,[]);
@@ -274,6 +279,14 @@ try {
       }
       if(declined)assert.deepEqual(job.native,{unsupported:true});
       else assert.deepEqual(job.native.changes,{[slot]:item});
+      if(batch){
+        assert.equal(job.simulationFights,750*scored);
+        assert.equal(job.native.targetType,3);
+        assert.equal(job.native.bonusActive,true);
+        assert.deepEqual(job.native.emptySlots,["trinket2"]);
+        assert(job.native.gain>1.96*job.native.standardError);
+        assert(job.bestDps.gain>1.96*job.bestDps.gainStandardError);
+      }
       if(gloves){
         assert.equal(job.visited,9);
         assert.equal(job.simulationFights,6750);
@@ -376,7 +389,7 @@ try {
         assert.equal(await view.count(),0);
         const text=await result.innerText();
         if(uldaman)assert(!text.includes("Бейлог")&&!text.includes("Baelog"));
-        if(crowd||defense)assert.equal(await result.locator("article [role=img] img").count(),0);
+        if(batch||crowd||defense)assert.equal(await result.locator("article [role=img] img").count(),0);
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
         assert.equal(overflow,0);
         assert.equal(await result.evaluate(el=>el.scrollWidth-el.clientWidth),0);
@@ -426,7 +439,7 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(crowd||axes||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
+        if(batch||crowd||axes||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
           if(stoneflower){
             assert.equal(n.unmodeledHealthPer5,18);
             assert(n.gain<0);
@@ -491,6 +504,11 @@ try {
         }
       }
       let bonus;
+      if(batch){
+        bonus=await view.locator("[data-creature-bonus]").innerText();
+        assert.equal(bonus,lang==="ru"?"Дракон · Бонус предмета действует против этой цели":
+          "Dragonkin · Item bonus active against this target");
+      }
       if(dire||loksey||mobs||conditional){
         const label=view.locator("[data-creature-bonus]");
         assert.equal(await label.count(),declined?0:1);
