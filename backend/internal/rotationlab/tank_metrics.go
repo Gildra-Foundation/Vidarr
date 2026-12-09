@@ -7,6 +7,20 @@ import (
 	"strings"
 )
 
+func tankActions(profile string) string {
+	const melee = "auto_attack,damage=275000,attack_speed=2"
+	const magic = "spell_nuke,damage=375000,cooldown=4"
+	switch profile {
+	case "melee":
+		return melee
+	case "magic":
+		return magic
+	case "mixed":
+		return melee + "/" + magic
+	}
+	return ""
+}
+
 type TankMetrics struct {
 	DTPSStandardError *float64 `json:"dtpsStandardError,omitempty"`
 	Profile           string   `json:"profile"`
@@ -64,19 +78,38 @@ func readTankMetrics(payload []byte, profile string, input *SimulationInput) (*T
 	// This SimC build writes cumulative damage into collected_data.dtps.
 	// Check it independently against the enemy, then normalize by fixed time.
 	targets := report.Sim.Targets
-	if len(targets) != 1 || targets[0].Name != "GearTest" || len(targets[0].Stats) != 1 {
+	if len(targets) != 1 || targets[0].Name != "GearTest" || tankActions(profile) == "" {
 		return nil, errors.New("missing enemy")
 	}
-	hit := targets[0].Stats[0]
-	prefix := map[string]string{"magic": "spell_nuke_", "melee": "melee_main_hand_"}[profile]
-	// Brewmasters absorb and defer part of a hit, then take Stagger damage.
-	actual := hit.Actual.Mean
+	expected := map[string]bool{
+		"melee_main_hand_": profile != "magic",
+		"spell_nuke_":      profile != "melee",
+	}
+	var actual float64
+	for _, hit := range targets[0].Stats {
+		matched := false
+		for key, pending := range expected {
+			if pending && strings.HasPrefix(hit.Name, key) {
+				matched = true
+				expected[key] = false
+				break
+			}
+		}
+		if !matched || hit.Total.Mean <= 0 || hit.Actual.Mean < 0 {
+			return nil, errors.New("invalid enemy attack")
+		}
+		actual += hit.Actual.Mean
+	}
+	if expected["melee_main_hand_"] || expected["spell_nuke_"] {
+		return nil, errors.New("missing enemy attack")
+	}
+	// Stagger is reported once per player, independently of attack count.
 	for _, source := range report.Sim.Players[0].Stats {
 		if source.Name == "stagger" {
 			actual += source.Actual.Mean
 		}
 	}
-	if prefix == "" || !strings.HasPrefix(hit.Name, prefix) || hit.Total.Mean <= 0 || math.Abs(actual-data.DTPS.Mean) > 0.001 {
+	if math.Abs(actual-data.DTPS.Mean) > 0.001 {
 		return nil, errors.New("unverified incoming damage")
 	}
 	result := &TankMetrics{Profile: profile, DTPS: data.DTPS.Mean / data.Duration.Mean, Healing: data.HPS.Mean, Absorption: data.APS.Mean, Deaths: data.Deaths.Count, Samples: data.DTPS.Count}

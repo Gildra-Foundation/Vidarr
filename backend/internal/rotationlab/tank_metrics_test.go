@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -69,3 +70,37 @@ func TestPerFightTankRates(t *testing.T) {
 	}
 }
 func ptrRate(v float64) *float64 { return &v }
+
+func TestMixedTankProfile(t *testing.T) {
+	input := nativeGearInput(t)
+	input.tankProfile = "mixed"
+	args := (&SimCEngine{iterations: 750}).arguments(input, "out", "armory")
+	if !slices.Contains(args, "actions=auto_attack,damage=275000,attack_speed=2/spell_nuke,damage=375000,cooldown=4") || tankActions("other") != "" {
+		t.Fatal(args)
+	}
+	const melee = `{"name":"melee_main_hand_QA","total_amount":{"mean":40000},"actual_amount":{"mean":7000}}`
+	const spell = `{"name":"spell_nuke_QA","total_amount":{"mean":40000},"actual_amount":{"mean":2200}}`
+	read := func(actions, mode string) (*TankMetrics, error) {
+		payload := fmt.Sprintf(`{"sim":{"targets":[{"name":"GearTest","stats":[%s]}],"players":[{"role":"tank","stats":[{"name":"stagger","actual_amount":{"mean":1000}}],"collected_data":{"fight_length":{"count":749,"mean":120},"dtps":{"mean":10200,"count":749}}}]}}`, actions)
+		return readTankMetrics([]byte(payload), mode, nil)
+	}
+	for _, actions := range []string{melee + "," + spell, spell + "," + melee} {
+		if row, err := read(actions, "mixed"); err != nil || row.DTPS != 85 || row.Profile != "mixed" {
+			t.Fatal(row, err)
+		}
+		for _, mode := range []string{"melee", "magic"} {
+			if _, err := read(actions, mode); err == nil {
+				t.Fatal(mode)
+			}
+		}
+	}
+	for _, actions := range []string{melee, spell, "", melee + "," + spell + "," + spell,
+		melee + "," + strings.Replace(spell, "spell_nuke", "melee_main_hand", 1),
+		melee + "," + strings.Replace(spell, "spell_nuke", "unknown", 1),
+		melee + "," + strings.Replace(spell, "40000", "0", 1),
+		melee + "," + strings.Replace(spell, "2200", "2201", 1)} {
+		if _, err := read(actions, "mixed"); err == nil {
+			t.Fatal(actions)
+		}
+	}
+}

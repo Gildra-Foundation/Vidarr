@@ -117,7 +117,7 @@ func (h *WorkerHandler) simulate(w http.ResponseWriter, r *http.Request) {
 	}
 	input.auctionWeights = r.Header.Get("X-Gildra-Auction-Weights") == "1"
 	if mode := r.Header.Get("X-Gildra-Tank-Profile"); mode != "" {
-		if (mode != "melee" && mode != "magic") || supportedSpecs[input.Spec].Role != "tank" || !isAuctionMeasurement(input) || input.auctionWeights || input.Targets != 1 || r.Header.Get("X-Gildra-Set-Control") != "" {
+		if tankActions(mode) == "" || supportedSpecs[input.Spec].Role != "tank" || !isAuctionMeasurement(input) || input.auctionWeights || input.Targets != 1 || r.Header.Get("X-Gildra-Set-Control") != "" {
 			writeProblem(w, http.StatusBadRequest, "invalid_tank_profile", "invalid tank profile")
 			return
 		}
