@@ -8,6 +8,7 @@ from pathlib import Path
 import gear_acceptance
 import gear_area_audit
 import gear_dalrend_audit
+import gear_expertise_audit
 import gear_highland_audit
 import gear_justice_audit
 import gear_loksey_audit
@@ -37,6 +38,7 @@ RELEASES = (
     ("forever-dalrend-dev", gear_dalrend_audit.audit),
     ("forever-loksey-dev", gear_loksey_audit.audit),
     ("forever-skills-dev", gear_skill_audit.audit),
+    ("forever-expertise-dev", gear_expertise_audit.audit),
 )
 
 
