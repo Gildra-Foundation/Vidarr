@@ -20,7 +20,7 @@ from verify_native_drops import controls, neutral_data
 from verify_utility import primary
 
 
-def run(database,bundle,reference,probe,report,specs,*,effects=EFFECTS,convert=project,excluded=()):
+def run(database,bundle,reference,probe,report,specs,*,effects=EFFECTS,convert=project,excluded=(),vacant=None):
     for folder in (bundle,probe):
         require((folder/"FOREVERSIMS-REVISION").read_text().strip()==REVISIONS["native"],"Wrong native revision")
     require((bundle/"JUSTICE-REVISION").read_text().strip()==PATCH and
@@ -32,12 +32,18 @@ def run(database,bundle,reference,probe,report,specs,*,effects=EFFECTS,convert=p
             if spec not in specs:
                 continue
             profile.update(iterations=750,duration=120,seed=3241701)
+            if vacant and spec in vacant:
+                slot = vacant[spec]
+                require(original.get(slot), "Expected an occupied control before removing the slot")
+                original = original | {slot:0}
             for ident in effects:
                 item = catalog.items[ident]
                 sources = sorted([k,d["npcId"]] for k,z in locations().items() for d in z["drops"] if d["id"]==ident)
                 require(sources,"No loot source")
                 for index in player.eligible_slots(item):
                     slot = NATIVE_SLOTS[index]
+                    if vacant and spec in vacant:
+                        require(slot==vacant[spec], "Different control slot")
                     if (spec,ident,slot) in excluded:
                         skipped.append([spec,ident,slot,"Separate bonus armor channel"])
                         continue
