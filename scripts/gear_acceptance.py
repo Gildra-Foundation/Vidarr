@@ -1787,6 +1787,7 @@ def evaluate(root):
                 and all(r["errors"]==[] and r["overflow"]==0 and
                     (root/f"forever-native-{r['lang']}-{r['width']}.png").stat().st_size>10000 and
                     all(r["views"][key]["changes"]==run[field]["changes"] and
+                        r["views"][key].get("randomSuffixes",{})==run[field].get("randomSuffixes",{}) and
                         r["views"][key]["gain"]==run[field]["gain"] and "DPS · Δ" in r["views"][key]["line"]
                         for key,field in (("dps","native"),("value","nativeValue"))) for r in rows))
     def continuation():

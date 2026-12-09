@@ -159,6 +159,13 @@ try {
         views[key]=lines;
         continue;
       }
+      const choice=key==="dps"?job.bestDps:job.bestValue;
+      const suffixes=Object.fromEntries(choice.changes.filter(c=>c.item.randomSuffix).map(c=>{
+        assert.equal(c.acquisition,"market");
+        assert.equal(c.slot,"Finger1");
+        return ["finger1",c.item.randomSuffix];
+      }));
+      assert.deepEqual(check.randomSuffixes??{},suffixes);
       assert.equal(check.preset,"mage-fire");
       assert.equal(check.iterations,750);
       assert.equal(await view.getAttribute("open"),null);
@@ -170,7 +177,7 @@ try {
       assert(!content.includes(check.preset));
       assert(content.includes(lang==="ru"?"своя экипировка и ротация":"its own gear and rotation"));
       assert.equal(await view.evaluate(el=>el.scrollWidth-el.clientWidth),0);
-      views[key]={line,gain:check.gain,changes:check.changes};
+      views[key]={line,gain:check.gain,changes:check.changes,randomSuffixes:suffixes};
     }
     await page.evaluate(()=>document.fonts.ready.then(()=>true));
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
