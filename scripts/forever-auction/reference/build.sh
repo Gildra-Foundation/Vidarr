@@ -23,7 +23,11 @@ if [ "${3:-}" = --skill-control ]; then
   sed -i '/^[[:space:]]*sim.RegisterAll()$/a\	 core.InstallSkillControls()' "$scratch/cmd/gildra-probe/main.go"
   grep -q '^[[:space:]]*core.InstallSkillControls()$' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-skill ./cmd/gildra-probe)
-  rm "$scratch/sim/core/skill_control.go"
+  cp "$here/set_control.go" "$scratch/cmd/gildra-probe/"
+  sed -i '/^[[:space:]]*sim.RegisterAll()$/a\	disablePair()' "$scratch/cmd/gildra-probe/main.go"
+  grep -q '^[[:space:]]*disablePair()$' "$scratch/cmd/gildra-probe/main.go"
+  (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-skill-no-pair ./cmd/gildra-probe)
+  rm "$scratch/sim/core/skill_control.go" "$scratch/cmd/gildra-probe/set_control.go"
 fi
 if [ "${3:-}" = --utility-control ]; then
   cp "$here/utility_control.go" "$scratch/sim/core/"

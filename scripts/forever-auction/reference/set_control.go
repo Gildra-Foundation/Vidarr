@@ -15,6 +15,8 @@ func disablePair() {
 	switch os.Getenv("WOWSIMS_CONTROL_SET") {
 	case "122":
 		id = 122
+	case "143":
+		id = 143
 	case "162":
 		id = 162
 	default:
