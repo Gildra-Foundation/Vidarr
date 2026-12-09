@@ -20,6 +20,7 @@ import gear_terrace_audit
 import gear_reactive_audit
 import gear_wind_audit
 import gear_defensive_audit
+import gear_swine_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -60,6 +61,7 @@ RELEASES = (
     ("forever-reactive-dev", gear_reactive_audit.audit),
     ("forever-wind-dev", gear_wind_audit.audit),
     ("forever-defensive-dev", gear_defensive_audit.audit),
+    ("forever-swine-dev", gear_swine_audit.audit),
 )
 
 
@@ -187,22 +189,16 @@ def evaluate(root):
     routes = gear_terrace_audit.audit(terrace,latest_worker,control)
     routes.update(gear_terrace_audit.class_controls(terrace))
     latest_worker = gear_tank_queue.read(terrace/"smoke-final.json")
-    for phase in ("before","after","final"):
-        snap = gear_tank_queue.read(root/"forever-reactive-dev"/("smoke-"+phase+".json"))
-        expected = latest_worker if phase=="before" else latest_worker | dict(
-            webImage="wowarcana-dev-web:3feca41ff",foreverWorker=gear_reactive_audit.NEW)
-        require(snap==expected | {"checkedAt":snap["checkedAt"]},"Reactive DEV regression")
-        latest_worker = snap
-    for phase in ("before","after","final"):
-        snap = gear_tank_queue.read(root/"forever-wind-dev"/("smoke-"+phase+".json"))
-        expected = latest_worker if phase=="before" else latest_worker | dict(foreverWorker=gear_wind_audit.NEW)
-        require(snap==expected | {"checkedAt":snap["checkedAt"]},"Second Wind DEV regression")
-        latest_worker = snap
-    for phase in ("before","after","final"):
-        snap = gear_tank_queue.read(root/"forever-defensive-dev"/("smoke-"+phase+".json"))
-        expected = latest_worker if phase=="before" else latest_worker | dict(foreverWorker=gear_defensive_audit.NEW)
-        require(snap==expected | {"checkedAt":snap["checkedAt"]},"Defensive gear DEV regression")
-        latest_worker = snap
+    for folder,worker in (("forever-reactive-dev",gear_reactive_audit.NEW),
+                          ("forever-wind-dev",gear_wind_audit.NEW),
+                          ("forever-defensive-dev",gear_defensive_audit.NEW),
+                          ("forever-swine-dev",gear_swine_audit.NEW)):
+        for phase in ("before","after","final"):
+            snap = gear_tank_queue.read(root/folder/("smoke-"+phase+".json"))
+            expected = latest_worker if phase=="before" else latest_worker | dict(
+                webImage="wowarcana-dev-web:3feca41ff",foreverWorker=worker)
+            require(snap==expected | {"checkedAt":snap["checkedAt"]},f"{folder} DEV regression")
+            latest_worker = snap
     return dict(historicalChecks=historical["checks"], terrace=routes, forever=forever, mixed=pair, roster=roster, load=load,
                 healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")

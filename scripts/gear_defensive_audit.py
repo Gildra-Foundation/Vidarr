@@ -73,13 +73,17 @@ def audit(root,write=False):
                 and confirmed(a["bestDps"],a["baselineDps"],0) and change["item"]=={"id":best["id"]}
                 and abs(best["dps"]-a["bestDps"]["dps"])<1e-8 and b==a | dict(revision=NEW),
                 "Incorrect defensive ranking")
-    ui = read(root/"ui","forever-defensive-dev")
-    job = read(root/"after","ring")
-    require(ui["revision"]==NEW and ui["engine"]==ENGINE and ui["native"]==job["native"]
+    views(root,"forever-defensive","ring",NEW)
+    coverage(root,domain,write,items=810,placements=2121,previous=PREVIOUS)
+
+
+def views(root,prefix,case,revision):
+    ui = read(root/"ui",prefix+"-dev")
+    job = read(root/"after",case)
+    require(ui["revision"]==revision and ui["engine"]==ENGINE and ui["native"]==job["native"]
             and ui["winner"]==job["bestDps"] and ui["baseline"]==job["baselineDps"]
             and len(ui["rows"])==4 and {(r["lang"],r["width"]) for r in ui["rows"]}==SCREENS,"Incomplete views")
     for r in ui["rows"]:
-        shot = root/"ui"/f'forever-defensive-{r["lang"]}-{r["width"]}.png'
+        shot = root/"ui"/f'{prefix}-{r["lang"]}-{r["width"]}.png'
         require("750" in r["text"] and not r["overflow"] and not r["errors"]
                 and shot.read_bytes().startswith(b"\x89PNG") and shot.stat().st_size>10000,"Missing UI evidence")
-    coverage(root,domain,write,items=810,placements=2121,previous=PREVIOUS)
