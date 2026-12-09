@@ -619,7 +619,8 @@ def npc_quotes(fmt, live, ring, trinket, baseline):
                             totals=[n,n+20]) for n in (0,10,20)]):
         return False
     if not inventory_rank_proof(baseline) or any(
-        (r["build"],r["hash"])!=(baseline["build"],baseline["hash"]) for r in (live,ring,trinket)):
+        (r["build"],r["hash"],r.get("week")) != (baseline["build"],baseline["hash"],baseline["week"])
+        for r in (live,ring,trinket)):
         return False
     remaining={(1,30,0,"inventory"),(1,29,321,"inventory"),(0,0,0,"inventory"),
                (2,19,321,"inventory"),(1,30,0,"personal-vault")}
@@ -668,9 +669,19 @@ def npc_quotes(fmt, live, ring, trinket, baseline):
                     for k in ("before","after")) for t in trials))
 
 
+# Captured EU controls. Do not mix the costs of one period with another period's inventory.
+RANK_SNAPSHOTS = {
+    "95deb5af9a79cd96ee26665d2b81cc151d8ce1a5b54a67f525318c1ae6e38e61":
+        (1796184000000, "2026-12-09T04:00:00.000Z"),
+    "1ce5ffa6eabe07d391c72191f332e3fbd70c9a1d8185e9b62ff60e725b28f6d4":
+        (1796788800000, "2026-12-16T04:00:00.000Z"),
+}
+
+
 def inventory_rank_proof(report):
-    if (report["build"]!="12.1.7.71319" or
-        report["hash"]!="95deb5af9a79cd96ee26665d2b81cc151d8ce1a5b54a67f525318c1ae6e38e61"):
+    week = report.get("week", {})
+    if (report["build"] != "12.1.7.71319" or
+            RANK_SNAPSHOTS.get(report["hash"]) != (week.get("startAt"), week.get("resetAt"))):
         return False
     # Pinned results with each rank also imported directly, without upgrade credit.
     dps=[4394.771305484959,4612.695401208242,4798.683472913137]

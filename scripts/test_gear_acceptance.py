@@ -65,6 +65,7 @@ class Acceptance(unittest.TestCase):
         control=[read("npc-"+key) for key in ("quotes","live","ring","trinket")]+[read("inventory-ranks")]
         self.assertTrue(npc_quotes(*control))
         for path,value in [
+            ((2,"week","startAt"),1796788800000), ((3,"week","resetAt"),"other"),
             ((0,"personalReceipt"),True),((0,"cases",1,"totals",1),20),((1,"build"),"other"),
             ((1,"rows",0,"winner","cost"),10),((1,"rows",1,"targets",1,"upgrade","watermark"),321),
             ((1,"rows",2,"targets",1,"deltaDps"),0),((1,"rows",4,"targets",1,"upgrade","npc"),True),
@@ -272,6 +273,15 @@ class Acceptance(unittest.TestCase):
             changed[1]["swap"][key]=value
             self.assertEqual(healing_outcome(changed),"unknown",key)
 
+
+    def test_inventory_snapshot_requires_its_measured_period(self):
+        report=json.loads((Path(__file__).parent/"fixtures/retail-inventory-ranks.json").read_bytes())
+        updated = report | {"hash":"1ce5ffa6eabe07d391c72191f332e3fbd70c9a1d8185e9b62ff60e725b28f6d4"}
+        self.assertFalse(inventory_rank_proof(updated))
+        week = dict(startAt=1796788800000,resetAt="2026-12-16T04:00:00.000Z",killed=[])
+        self.assertTrue(inventory_rank_proof(updated | {"week":week}))
+        self.assertFalse(inventory_rank_proof(report | {"week":week}))
+        self.assertFalse(inventory_rank_proof(updated | {"week":week,"hash":"0"*64}))
 
     def test_inventory_upgrades_require_direct_import_parity_and_affordable_winners(self):
         report=json.loads((Path(__file__).parent/"fixtures/retail-inventory-ranks.json").read_bytes())
