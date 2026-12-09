@@ -12,22 +12,25 @@ from verify_mainhand_search import CASES, TARGETS, body
 PREVIOUS = "eebca937d778bcfd9cf55eed2c35d3bfd7e6b173"
 
 
-def verify(database,folder,bundle,revision):
+def verify(database,folder,bundle,revision,*,caseset=CASES,targets=TARGETS,request=body,previous=PREVIOUS):
     catalog = MarketCatalog.load(database)
     reference = json.loads((folder/"complete.json").read_bytes())
-    cases = reference["cases"] | {"paired":json.loads((folder/"paired.json").read_bytes())}
+    cases = dict(reference["cases"])
+    if caseset is CASES:
+        cases["paired"] = json.loads((folder/"paired.json").read_bytes())
+    require(set(reference["cases"])==set(caseset),"Incomplete search matrix")
     proof = {}
     for key,case in cases.items():
-        spec,slot,zone,count = CASES["ripsaw" if key=="paired" else key]
-        target = TARGETS["ripsaw" if key=="paired" else key]
+        spec,slot,zone,count = caseset["ripsaw" if key=="paired" else key]
+        target = targets["ripsaw" if key=="paired" else key]
         old = json.loads((folder/"before"/(key+".json")).read_bytes())
         best = old["bestDps"]
         check(best,old)
         change, = best["changes"]
         winner = max(case["rows"],key=lambda r:r["dps"])
-        player,book = inputs(key,catalog,body)
+        player,book = inputs(key,catalog,request)
         require(not old.get("setEffects") and any(r["id"]==target for r in case["rows"]),"Missing candidate")
-        require(old["revision"]==PREVIOUS and old["engineRevision"]==reference["reference"]
+        require(old["revision"]==previous and old["engineRevision"]==reference["reference"]
                 and old["domainExhausted"] and old["locations"]==[zone] and old["slots"]==[slot]
                 and old["source"]=="loot" and old["mode"]=="full" and old["budgetCopper"]==0
                 and old["visited"]==int(old["domainSize"])==(9 if key=="paired" else count)
@@ -54,7 +57,7 @@ def verify(database,folder,bundle,revision):
             old["native"] = native
         if revision:
             now = json.loads((folder/"after"/(key+".json")).read_bytes())
-            require(revision!=PREVIOUS and now==old | dict(revision=revision),"Changed ranking")
+            require(revision!=previous and now==old | dict(revision=revision),"Changed ranking")
         proof[key] = dict(winner=winner["id"],gain=best["gain"],native=native,count=old["scored"])
         print(key,winner["id"],native["gain"],flush=True)
     (folder/("replay.json" if revision else "preview.json")).write_text(json.dumps(proof,indent=2)+"\n")
@@ -65,4 +68,9 @@ if __name__=="__main__":
     for name in ("database","folder","bundle"):
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--revision")
-    verify(**vars(parser.parse_args()))
+    parser.add_argument("--triggers",action="store_true")
+    args = vars(parser.parse_args())
+    if args.pop("triggers"):
+        import verify_trigger_search as triggers
+        args.update(caseset=triggers.CASES,targets=triggers.TARGETS,request=triggers.body,previous=triggers.PREVIOUS)
+    verify(**args)
