@@ -17,6 +17,7 @@ from native_mobs import targeted
 from native_armor import verified_stats
 from native_hands import require_baseline, translate
 import native_justice
+import native_dalrend
 import native_justice_swaps
 import native_regen
 import native_piercing
@@ -186,7 +187,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
     utility = candidate in native_utility.SPELLS
-    if not regen and not piercing and not utility:
+    dalrend = any(s["item"].get("id") in native_dalrend.PARTS.values() for s in swaps)
+    if not regen and not piercing and not utility and not dalrend:
         spec,profile,original,hand_table = bind(spec,engine,profile,original,player,book,swaps)
     ids = set()
     changed = {}
@@ -212,8 +214,13 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             not all(i in player.catalog.items for i in original.values() if i) or
             not EquipLimits(player.catalog.items).valid(original|changed)):
         raise ValueError("Incompatible native control")
-    validate_set_change(player.catalog,dict(zip(NATIVE_SLOTS,(i.base for i in player.original),strict=True)),changed)
-    trial_gear = validate_set_change(player.catalog,original,changed)
+    primary = dict(zip(NATIVE_SLOTS,(i.base for i in player.original),strict=True))
+    if dalrend:
+        original, set_trial = native_dalrend.transition(player.catalog, spec, primary, original, changed)
+        trial_gear = original | changed
+    else:
+        validate_set_change(player.catalog,primary,changed)
+        trial_gear = validate_set_change(player.catalog,original,changed)
     if native_justice.ITEM in original.values() or native_justice.ITEM in ids:
         native_justice.validate(bundle, player.catalog.items[native_justice.ITEM], player.request["encounter"])
     target = None
@@ -231,7 +238,9 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     placement = (spec,next(iter(changed))) if len(changed)==1 else None
     loadouts = {i:trial_gear.values() for i in ids}
     expected_result = None
-    if candidate == native_justice.ITEM:
+    if dalrend:
+        source = native_dalrend.prepare(bundle, player.catalog, engine, control, trial, set_trial)
+    elif candidate == native_justice.ITEM:
         slot, = changed
         source, control, trial, expected_pair = native_justice_swaps.prepare(
             bundle, spec, engine, profile, original, slot, player.catalog)
@@ -281,6 +290,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             with Scorer(bundle,data) as replay:
                 if replay.score(engine,trial)!=after or replay.score(engine,control)!=before:
                     raise ValueError("Native replay mismatch")
+    if dalrend and [digest(before),digest(after)] != [set_trial["before"],set_trial["after"]]:
+        raise ValueError("Different set result")
     if candidate == native_justice.ITEM and [digest(before), digest(after)] != expected_pair:
         raise ValueError("Different trinket result")
     if piercing and digest(after)!=expected_result:
