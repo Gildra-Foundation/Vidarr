@@ -1,5 +1,5 @@
 import {tankRouteEligible} from "./tankComparison";
-import {healingComparison} from "./healingComparison";
+import {healingDecision} from "./healingComparison";
 import {modelChange,type RoleProfile} from "./roleModel";
 import type { FarmTarget } from "./types";
 
@@ -25,7 +25,8 @@ export function roleComparison(target: FarmTarget, role: string, profile?:RolePr
 export function supportsHealerRoute(t:FarmTarget) {
   const model=t.roleGain?.model;
   return t.verification==="variant_verified"&&t.roleGain?.metric==="intellect"&&!!model&&
-    Number.isFinite(model.percent)&&model.percent>0.001&&healingComparison(model.trials)==="gain";
+    model.before>0&&model.after>model.before&&Number.isFinite(model.percent)&&model.percent>0.001&&
+    Math.abs(100*(model.after/model.before-1)-model.percent)<1e-8&&healingDecision(model,t.roleGain.mastery).eligible;
 }
 
 export function supportsRoleRoute(t:FarmTarget) {

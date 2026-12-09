@@ -1,5 +1,5 @@
 import {holySpellIds} from "./healing";
-import type {modelChange} from "./roleModel";
+import {holyEchoRate,type modelChange} from "./roleModel";
 
 type Trials=NonNullable<ReturnType<typeof modelChange>>["trials"];
 type Reading=NonNullable<Trials>[number]["base"];
@@ -7,8 +7,8 @@ type Reading=NonNullable<Trials>[number]["base"];
 // These are deterministic stress tests. Only tolerate floating-point noise.
 const epsilon=1e-6;
 function valid(x:Reading,incoming:number) {
-  return x.incoming===incoming&&[x.healed,x.absorbed,x.deficit,x.hps,x.mana].every(n=>Number.isFinite(n)&&n>=0)&&
-    x.mana<=100&&Math.abs(x.healed+x.absorbed+x.deficit-incoming)<=epsilon&&
+  return x.incoming===incoming&&[x.healed,x.absorbed,x.deficit,x.hps,x.mana,x.periodic,x.overheal,x.spent].every(n=>Number.isFinite(n)&&n>=0)&&
+    x.periodic<=x.healed+epsilon&&x.spent<=100+x.seconds*.5+epsilon&&x.mana<=100&&Math.abs(x.healed+x.absorbed+x.deficit-incoming)<=epsilon&&
     Math.abs((x.healed+x.absorbed)/x.seconds-x.hps)<=epsilon;
 }
 
@@ -25,7 +25,7 @@ function sameTalents(x:Reading,talents:Reading["holyTalents"]) {
 }
 
 export function healingComparison(trials?:Trials) {
-  if(trials?.length!==2)return "unknown";
+  if(!Array.isArray(trials)||trials.length!==2||trials.some(t=>!t?.base||!t.swap))return "unknown";
   const talents=trials[0].base.holyTalents;
   if(talents!==undefined&&(!Array.isArray(talents)||
     holySpellIds.filter(id=>talents.includes(id)).join()!==talents.join()||
@@ -41,4 +41,21 @@ export function healingComparison(trials?:Trials) {
   if(single < -epsilon)return party < -epsilon?"both":"single";
   if(party < -epsilon)return "party";
   return Math.max(single,party)>epsilon?"gain":"flat";
+}
+
+// A positive direct-healing estimate alone cannot qualify a Holy priest swap.
+// Both schedules must also hold when the profile's mastery is applied.
+export function healingDecision(model:ReturnType<typeof modelChange>,mastery:number) {
+  const baseline=healingComparison(model?.trials);
+  if(!model||baseline==="unknown"||model.trials?.some(p=>p.base.echo!==undefined||p.swap.echo!==undefined))
+    return {baseline:"unknown" as const,eligible:false};
+  const talents=model.trials?.[0].base.holyTalents;
+  if(!talents)return {baseline,eligible:!model.echo&&baseline==="gain"};
+  const echo=model.echo;
+  const status=healingComparison(echo?.trials);
+  const verified=echo&&model.spell===2061&&Number.isSafeInteger(mastery)&&status!=="unknown"&&
+    echo.trials?.every(({base,swap})=>base.holyTalents?.join()===talents.join()&&
+      base.echo===holyEchoRate(echo.rating)&&swap.echo===holyEchoRate(echo.rating+mastery)&&
+      base.periodic>0&&swap.periodic>0);
+  return {baseline,echo:verified?status:"unknown" as const,eligible:!!verified&&baseline==="gain"&&status==="gain"};
 }

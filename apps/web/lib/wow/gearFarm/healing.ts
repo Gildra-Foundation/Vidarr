@@ -38,9 +38,18 @@ function holyBook(talents:readonly HolyTalent[]) {
   return book;
 }
 
-type Factors={power:number;haste:number;crit:number;vers:number};
+type Factors={power:number;haste:number;crit:number;vers:number;echo?:number};
 type Hot={perTick:number;interval:number;next:number;until:number};
 type Patient={debt:number;absorb:number;expires:number;hots:Map<number,Hot>};
+
+// SimC 2353129 residual_action::impact and DOT_ROLLING, spell 77489.
+// Keep the original cadence and distribute all unspent healing over the
+// next tick and two more. Fresh applications have just two ticks.
+export function rollEcho(time:number,gross:number,active?:Hot):Hot {
+  if(!active)return {next:time+2,until:time+4,interval:2,perTick:gross/2};
+  const remaining=1+Math.round((active.until-active.next)/2);
+  return {next:active.next,until:active.next+4,interval:2,perTick:(gross+remaining*active.perTick)/3};
+}
 
 // A cast, periodic tick and hit can land together even if accumulated
 // floating-point intervals differ by a few picoseconds. Process them in the
@@ -54,6 +63,8 @@ const healthTolerance = 1e-7;
 // unbounded work queues, so a failed heal cannot reduce the incoming load.
 export function healingTrial(spec:number,stats:Factors,group:boolean,holy?:readonly HolyTalent[]) {
   if(holy&&spec!==257)return;
+  const echo=stats.echo;
+  if(echo!==undefined&&(!holy||!Number.isFinite(echo)||echo<=0))return;
   const book=holy?holyBook(holy):healingBooks[spec];
   const serenity=holy?book.findIndex(s=>s.id===2050):-1;
   const criticalBonus=holy?.includes(1250565)?1.2:1;
@@ -73,14 +84,20 @@ export function healingTrial(spec:number,stats:Factors,group:boolean,holy?:reado
     p.debt-=actual;healed+=actual;overheal+=raw-actual;
     return actual;
   };
+  // The sensitivity run assumes immediate application, including overheal.
+  // Shields and Echo ticks themselves never generate another Echo.
+  const directHeal=(p:Patient,raw:number)=>{
+    if(echo!==undefined&&raw>0)p.hots.set(77489,rollEcho(time,raw*echo,p.hots.get(77489)));
+    return heal(p,raw);
+  };
   const critFactor=(s:Spell)=>1+Math.min(1,stats.crit+(s.critBonus??0))*criticalBonus;
   const apply=(s:Spell,p:Patient)=>{
     const directCrit=critFactor(s);
-    for(const target of s.group?patients:[p])heal(target,s.direct*scale*directCrit);
+    for(const target of s.group?patients:[p])directHeal(target,s.direct*scale*directCrit);
     // Ultimate Serenity's separate effect 1250581 hits up to four other
     // injured allies. Only the group scenario has additional targets.
     if(s.splashCoefficient)for(const other of patients){
-      if(other!==p&&other.debt>healthTolerance)splash+=heal(other,s.splashCoefficient*scale*directCrit);
+      if(other!==p&&other.debt>healthTolerance)splash+=directHeal(other,s.splashCoefficient*scale*directCrit);
     }
     // Reduce an active cooldown when the cast finishes, never when it starts.
     if(serenity>=0&&(s.id===2061||(s.id===596&&holy?.includes(1246517)))){
@@ -151,5 +168,5 @@ export function healingTrial(spec:number,stats:Factors,group:boolean,holy?:reado
   }
   if(pending&&Math.abs(pending.at-seconds)<=clockTolerance)apply(pending.spell,pending.patient);
   const deficit=patients.reduce((sum,p)=>sum+p.debt,0);
-  return {...(holy?{holyTalents:holy,splash}:{}),seconds,targets:patients.length,casts,spent,mana,healed,overheal,absorbed,periodic,incoming,deficit,hps:(healed+absorbed)/seconds};
+  return {...(holy?{holyTalents:holy,splash}:{}),...(echo!==undefined?{echo}:{}),seconds,targets:patients.length,casts,spent,mana,healed,overheal,absorbed,periodic,incoming,deficit,hps:(healed+absorbed)/seconds};
 }

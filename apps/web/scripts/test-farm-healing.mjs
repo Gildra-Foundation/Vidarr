@@ -102,3 +102,37 @@ for(const patch of [{holyTalents:[]},{holyTalents:undefined},{splash:NaN},{splas
   assert.equal(healingComparison(trials),"unknown");
 }
 console.log("PASS Holy priest talent isolation, cooldown reductions, group targets and saved trial consistency");
+
+import {rollEcho} from "../lib/wow/gearFarm/healing.ts";
+import {holyEchoRate} from "../lib/wow/gearFarm/roleModel.ts";
+import {healingDecision} from "../lib/wow/gearFarm/healingComparison.ts";
+const first=rollEcho(0,120);
+assert.deepEqual(first,{next:2,until:4,interval:2,perTick:60});
+assert.deepEqual(rollEcho(1,30,first),{next:2,until:6,interval:2,perTick:50});
+assert.deepEqual(rollEcho(3,30,{...first,next:4}),{next:4,until:8,interval:2,perTick:30});
+for(const n of [NaN,Infinity,-1,.1,9201])assert(Number.isNaN(holyEchoRate(n)));
+for(const [rating,points] of [[0,8],[1380,38],[1840,47],[2300,55],[2760,62],[3680,74],[9200,134]])
+  assert(Math.abs(holyEchoRate(rating)-points*.00908437)<1e-10);
+const mastery={rating_normalized:918,rating_bonus:18.129244,value:25.39674};
+const withEcho=(item,delta,stat=mastery)=>{
+  const change={...holyProfile.options.find(p=>p.item===item).delta,mastery:delta};
+  const model=modelChange({...holyProfile,holy:verifiedHoly,stats:{...holyProfile.stats,mastery:stat}},"healer",change);
+  return {verification:"variant_verified",roleGain:{...change,metric:"intellect",model}};
+};
+const rejected=withEcho(159259,-36),approved=withEcho(251127,0);
+assert.deepEqual(healingDecision(rejected.roleGain.model,-36),{baseline:"gain",echo:"party",eligible:false});
+assert(!routeTarget(rejected));
+assert(routeTarget(approved));
+assert(routeTarget(withEcho(268218,5)));
+for(const bad of [{},{...mastery,rating_normalized:0},{...mastery,rating_bonus:NaN},{...mastery,value:20}])
+  assert(!routeTarget(withEcho(251127,0,bad)));
+for(const change of [m=>delete m.echo,m=>m.echo.rating++,m=>m.echo.trials.pop(),m=>m.echo.trials[0]=null,
+  m=>m.echo.trials[1].swap.periodic=0,m=>m.echo.trials[1].base.echo=.5,m=>m.trials[1].base.echo=.5,
+  m=>m.echo.trials[0].swap.holyTalents=[],m=>m.percent++,m=>m.echo.trials[0].swap.overheal=-1]){
+  const t=structuredClone(approved);
+  change(t.roleGain.model);
+  assert(!routeTarget(t));
+}
+for(const echo of [0,NaN,-.1,Infinity])assert(!healingTrial(257,{...stats,echo},true,verifiedHoly));
+assert(!healingTrial(256,{...stats,echo:.2},true));
+console.log("PASS Echo cadence, residual balance, rating bands, mastery-sensitive routes and corrupted saves");

@@ -4,7 +4,7 @@ import type {BattleNetCharacter} from "../battleNetCharacters";
 type Rating={rating_normalized:number;value:number};
 type Stats={character:{id:number};health:number;stamina:{effective:number};spell_power:number;
   versatility:number;versatility_damage_taken_bonus:number;versatility_healing_done_bonus:number;
-  spell_haste:Rating;spell_crit:Rating};
+  spell_haste:Rating;spell_crit:Rating;mastery?:Rating&{rating_bonus:number}};
 export type RoleProfile={spec:number; stats:Stats; holy?:readonly HolyTalent[]|null};
 export async function readRoleProfile(c:BattleNetCharacter,spec:number,token:string,signal:AbortSignal) {
   if(c.level!==90)return;
@@ -34,7 +34,15 @@ export function ratingPercent(raw:number) {
   return value;
 }
 
-export function modelChange(profile:RoleProfile,role:string,delta:{gain:number;haste:number;crit:number;versatility:number}) {
+// Holy only, level 90. SimC 12.1.7.71319 effect 68102 and combat ratings.
+// Cross-check both the API rating contribution and the eight base points.
+// Reject a different build, an unexplained modifier or missing values.
+export function holyEchoRate(rating:number) {
+  return Number.isSafeInteger(rating)&&rating>=0&&rating<=9200
+    ? (8+ratingPercent(rating/46))*.908437/100 : NaN;
+}
+
+export function modelChange(profile:RoleProfile,role:string,delta:{gain:number;haste:number;crit:number;versatility:number;mastery?:number}) {
   const {stats:s,spec,holy}=profile;
   const spell=spells[spec];
   const rate=(stat:Rating,change:number,divisor:number)=>ratingPercent((stat.rating_normalized+change)/divisor)-ratingPercent(stat.rating_normalized/divisor);
@@ -56,9 +64,21 @@ export function modelChange(profile:RoleProfile,role:string,delta:{gain:number;h
   };
   const before=evaluate(0), after=evaluate(1);
   if(!Number.isFinite(before+after) || !(before>0 && after>0))return;
-  const trials=role==="healer"&&holy!==null?[false,true].flatMap(group=>{
-    const base=healingTrial(spec,factors[0],group,holy),swap=healingTrial(spec,factors[1],group,holy);
+  const simulate=(rates?:number[])=>role==="healer"&&holy!==null?[false,true].flatMap(group=>{
+    const run=(i:number)=>healingTrial(spec,{...factors[i],echo:rates?.[i]},group,holy);
+    const base=run(0),swap=run(1);
     return base&&swap?[{base,swap}]:[];
   }):undefined;
-  return {before,after,percent:100*(after/before-1),spell:spell?.[0],trials};
+  const mastery=s.mastery;
+  let echo;
+  if(role==="healer"&&spec===257&&holy&&mastery&&delta.mastery!==undefined&&Number.isSafeInteger(delta.mastery)){
+    const rating=mastery.rating_normalized;
+    const rates=[holyEchoRate(rating),holyEchoRate(rating+delta.mastery)];
+    if(rates.every(Number.isFinite)&&Number.isFinite(mastery.value)&&Number.isFinite(mastery.rating_bonus)&&
+      Math.abs(mastery.value-100*rates[0])<.001&&
+      Math.abs(mastery.rating_bonus-100*(rates[0]-holyEchoRate(0)))<.001){
+      echo={rating,trials:simulate(rates)};
+    }
+  }
+  return {before,after,percent:100*(after/before-1),spell:spell?.[0],trials:simulate(),...(echo?{echo}:{})};
 }
