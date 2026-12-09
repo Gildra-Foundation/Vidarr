@@ -42,6 +42,59 @@ def request(case):
     return profile
 
 
+def native_result(native, case, player, w):
+    spec, index, zone = case["spec"], case["index"], case["location"]
+    conditional = "creature" in case
+    book = Buyouts([])
+    add_drops(book, [zone], player.faction)
+    try:
+        result = compare(
+            native,
+            spec,
+            player,
+            book,
+            w["changes"],
+            winner=w,
+            budget=0,
+            slots=[index],
+            verify=True,
+        )
+    except ValueError as exc:
+        expected = (
+            "Unverified native placement"
+            if spec == "druid-balance"
+            else "Unverified empty native baseline"
+        )
+        if conditional:
+            expected = "Unverified creature placement"
+        if not case["declined"] or str(exc) != expected:
+            raise
+        result = {"unsupported": True}
+    else:
+        require(not case["declined"], "Unexpected secondary estimate")
+        if conditional:
+            active = case["creature"] == "Humanoid"
+            require(
+                result["targetType"] == (6 if active else 3)
+                and result["bonusActive"] is active,
+                "Wrong creature bonus",
+            )
+    return result
+
+
+def preview(reports, database, native, conditional):
+    require(conditional, "Preview requires --conditional")
+    prefix, cases = series(True)
+    before = json.loads((reports / f"{prefix}-before.json").read_bytes())
+    catalog = MarketCatalog.load(database)
+    results = []
+    for case, row in zip(cases, before, strict=True):
+        player = PlayerGear(import_request(request(case)), catalog)
+        result = native_result(native, case, player, row["bestDps"])
+        results.append({"state": case["state"], "native": result})
+    (reports / f"{prefix}-preview.json").write_text(json.dumps(results, indent=2) + "\n")
+
+
 def capture(reports, conditional=False):
     prefix, cases = series(conditional)
     rows = []
@@ -159,40 +212,8 @@ def replay(reports, reference, native, database, primary_only, conditional=False
                 require(row["creature"] == case["creature"], "Wrong creature")
                 record["creature"] = case["creature"]
             if not primary_only:
-                book = Buyouts([])
-                add_drops(book, [zone], player.faction)
-                try:
-                    result = compare(
-                        native,
-                        spec,
-                        player,
-                        book,
-                        w["changes"],
-                        winner=w,
-                        budget=0,
-                        slots=[index],
-                        verify=True,
-                    )
-                except ValueError as exc:
-                    expected = (
-                        "Unverified native placement"
-                        if spec == "druid-balance"
-                        else "Unverified empty native baseline"
-                    )
-                    if conditional:
-                        expected = "Unverified creature placement"
-                    if not case["declined"] or str(exc) != expected:
-                        raise
-                    result = {"unsupported": True}
-                else:
-                    require(not case["declined"], "Unexpected secondary estimate")
-                    if conditional:
-                        active = case["creature"] == "Humanoid"
-                        require(
-                            result["targetType"] == (6 if active else 3)
-                            and result["bonusActive"] is active,
-                            "Wrong creature bonus",
-                        )
+                result = native_result(native, case, player, w)
+                if not case["declined"]:
                     preset(row, spec, "bestDps", "native")
                 require(
                     json.loads(json.dumps(result)) == row["native"],
@@ -218,9 +239,12 @@ if __name__ == "__main__":
     parser.add_argument("--conditional", action="store_true")
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("before")
+    cmd = sub.add_parser("preview")
+    for flag in ("native", "database"):
+        cmd.add_argument("--" + flag, type=Path, required=True)
     cmd = sub.add_parser("replay")
     cmd.add_argument("--primary-only", action="store_true")
     for flag in ("reference", "native", "database"):
         cmd.add_argument("--" + flag, type=Path, required=True)
     args = vars(parser.parse_args())
-    (capture if args.pop("action") == "before" else replay)(**args)
+    {"before": capture, "preview": preview, "replay": replay}[args.pop("action")](**args)
