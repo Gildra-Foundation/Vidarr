@@ -18,6 +18,7 @@ from native_armor import verified_stats
 from native_hands import require_baseline, translate
 import native_regen
 import native_piercing
+import native_utility
 from native_hand_controls import bind, checked_row
 from player_gear import SLOTS as WIRE, Worn
 from variants import Variant, MarketCatalog
@@ -182,7 +183,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     piercing = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get(
         "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
-    if not regen and not piercing:
+    utility = candidate in native_utility.SPELLS
+    if not regen and not piercing and not utility:
         spec,profile,original,hand_table = bind(spec,engine,profile,original,player,book,swaps)
     ids = set()
     changed = {}
@@ -220,7 +222,14 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     # to another loadout by applying multiple conversions in one comparison.
     placement = (spec,next(iter(changed))) if len(changed)==1 else None
     loadouts = {i:trial_gear.values() for i in ids}
-    if piercing:
+    if utility:
+        if regen or piercing or target is not None:
+            raise ValueError("Unverified utility combination")
+        slot, = changed
+        row, expected_result = native_utility.checked_row(
+            player.catalog,spec,engine,trial_gear,slot,trial,player.request["encounter"])
+        source = catalog_data(bundle,engine,ids,[row])
+    elif piercing:
         if regen or target is not None or native_piercing.total(player.catalog,original)>=6:
             raise ValueError("Unverified piercing baseline")
         native_piercing.validate_target(player.request["encounter"])
@@ -262,6 +271,10 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     def limitations(row):
         return dict(effects=row.get("unresolved"),sets=row.get("unresolvedSets"),stats=row.get("unmodeledStats"))
     context = {}
+    if utility:
+        if digest(after)!=expected_result:
+            raise ValueError("Different utility result")
+        context["unmodeledUtilitySpell"] = native_utility.SPELLS[candidate]
     if regen:
         native_regen.verify(after,expected_result)
         context["unmodeledHealthPer5"] = regen
