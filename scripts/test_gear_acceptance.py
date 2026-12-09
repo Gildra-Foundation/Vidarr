@@ -9,6 +9,19 @@ from gear_acceptance import localized_comparison, set_catalog, retail_browser, l
 
 
 class Acceptance(unittest.TestCase):
+    def test_inventory_armor_requires_independent_probe_and_refusal(self):
+        from gear_inventory_audit import armor_control
+        measured = dict(direct="a", probe="a", diagnostic="a", without="b")
+        refused = dict(refused="different armor contributions")
+        self.assertTrue(armor_control(measured))
+        self.assertTrue(armor_control(refused))
+        for field in ("direct", "probe", "diagnostic"):
+            self.assertFalse(armor_control(measured | {field:"b"}))
+        self.assertFalse(armor_control(measured | {"without":"a"}))
+        self.assertFalse(armor_control(measured | refused))
+        self.assertFalse(armor_control({"refused":"engine error"}))
+
+
     def test_only_the_new_shoulder_receives_the_measured_native_control(self):
         from gear_effect_audit import expected_runs
         before = [dict(name=name, data=dict(native={"unsupported": True}, revision="old"))

@@ -13,10 +13,18 @@ SPECS = (
     "shaman-elemental",
     "warrior-fury",
 )
-MEASURED = "34ed3b2161c7f764c696bf88a8c3a46a14b03a2e3c8733293e2eda9c00080fe4"
+TABLE_PROOF = "34ed3b2161c7f764c696bf88a8c3a46a14b03a2e3c8733293e2eda9c00080fe4"
+MEASURED = "412def119e5c848597e090d1cd27f6ec2b8687667fecb13b7cb05438a3e693ff"
 TABLE = "b35e7fb990db2e0b5f37dd7f1b2e72f10564932223f780b16db2ad44f3658fb7"
 BASELINE = "a3728bca52aabbc13027dcdade5d94a1deee4c4e4906c8a0f796187e8e284c14"
 REPLAY = "e29b5028fd385fac4eae75fed902d09b98b123c510f54b3e96d863e1ce797d79"
+
+
+def armor_control(row):
+    if "refused" in row:
+        return (row["refused"] == "different armor contributions"
+                and not any(k in row for k in ("direct", "probe", "diagnostic", "without")))
+    return row["direct"] == row["probe"] == row["diagnostic"] != row["without"]
 
 
 def measurements(first, second, table):
@@ -24,7 +32,11 @@ def measurements(first, second, table):
         digest(first) != MEASURED
         or first != second
         or digest(table) != TABLE
-        or table["proof"] != MEASURED
+        # The shipped placement table retains its original proof. The current
+        # simulator must independently reproduce exactly the same placements.
+        or table["proof"] != TABLE_PROOF
+        or len(first["rows"]) != 26
+        or not all(armor_control(row) for row in first["rows"])
     ):
         return False
     expected = sorted(
