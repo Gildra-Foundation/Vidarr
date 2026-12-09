@@ -18,6 +18,7 @@ import gear_stationary_audit
 import gear_mainhand_audit
 import gear_terrace_audit
 import gear_reactive_audit
+import gear_wind_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -56,6 +57,7 @@ RELEASES = (
     ("forever-stationary-dev", gear_stationary_audit.audit),
     ("forever-mainhand-dev", gear_mainhand_audit.audit),
     ("forever-reactive-dev", gear_reactive_audit.audit),
+    ("forever-wind-dev", gear_wind_audit.audit),
 )
 
 
@@ -188,6 +190,11 @@ def evaluate(root):
         expected = latest_worker if phase=="before" else latest_worker | dict(
             webImage="wowarcana-dev-web:3feca41ff",foreverWorker=gear_reactive_audit.NEW)
         require(snap==expected | {"checkedAt":snap["checkedAt"]},"Reactive DEV regression")
+        latest_worker = snap
+    for phase in ("before","after","final"):
+        snap = gear_tank_queue.read(root/"forever-wind-dev"/("smoke-"+phase+".json"))
+        expected = latest_worker if phase=="before" else latest_worker | dict(foreverWorker=gear_wind_audit.NEW)
+        require(snap==expected | {"checkedAt":snap["checkedAt"]},"Second Wind DEV regression")
         latest_worker = snap
     return dict(historicalChecks=historical["checks"], terrace=routes, forever=forever, mixed=pair, roster=roster, load=load,
                 healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
