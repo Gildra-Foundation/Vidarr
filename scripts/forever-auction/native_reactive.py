@@ -19,7 +19,12 @@ DEFENSIVE = {
     18351: "725c742cc669044d9853e5f901ef0d3df85dd934e3a49c2002e3f9224d1107f1",
     11810: "39bd369014c279c38d11bbd3830636c61c33204ce9f397f042ef008a77546d8a",
 }
+HIDE = {
+    6629: "e1694a1ae70cb8670b45f2dd2023ad0c060f0e6b945942e85d185f078d787091",
+    6907: "5283b9cee10c8ac64fe6f1cfa4f6c345b83e7e3a643d6a06ebe2ed625bc1a01b",
+}
 ITEMS = {
+    **HIDE,
     **DEFENSIVE,
     18326: "1c38041edbf8d57360085d8f9cf9027b01d27055a2367b33e084edb069cb5f91",
     276742: "02405318aa4b6598f8ea6bca60ad07cbb78e28e316ed57ffa0603f0ee75f725d",
@@ -36,8 +41,8 @@ def project(catalog, ident, engine, spec, slot, gear):
     item = deepcopy(catalog.items[ident])
     del item["itemEffects"]
     item.pop("procRate",None)
-    if ident in DEFENSIVE:
-        if ident==18351 and spec!="warrior-fury":
+    if ident in DEFENSIVE or ident in HIDE:
+        if ident in (18351,6907) and spec!="warrior-fury":
             raise ValueError("Spell reduction may affect self-damage")
         stats = item["scalingOptions"]["0"]["stats"]
         bonus = stats.pop(str(BONUS),0)
@@ -61,10 +66,17 @@ DEFENSE_TABLE = Path(__file__).with_name("native-defensive.json")
 DEFENSE_SHA = "4711b99fa05ad5b6e237602cdc040e74046954a36542231b99ba3ed9ad73c211"
 
 
-@lru_cache(maxsize=2)
-def measurements(defensive=False):
-    raw = (DEFENSE_TABLE if defensive else TABLE).read_bytes()
-    if hashlib.sha256(raw).hexdigest()!=(DEFENSE_SHA if defensive else SHA256):
+HIDE_TABLE = TABLE.with_name("native-hide.json")
+HIDE_SHA = "659781e60954fb0cefa02583c15bd6345b66b7feca072926d32c555a0c90fa59"
+
+
+@lru_cache(maxsize=3)
+def measurements(defensive=False,*,hide=False):
+    path,sha = (DEFENSE_TABLE,DEFENSE_SHA) if defensive else (TABLE,SHA256)
+    if hide:
+        path,sha = HIDE_TABLE,HIDE_SHA
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=sha:
         raise ValueError("Changed incoming-hit measurements")
     data = json.loads(raw)
     if any(data.get(k)!=v for k,v in dict(**REVISIONS,patch=PATCH,encounter=ENCOUNTER).items()):
@@ -79,7 +91,7 @@ def validate_request(request):
 
 def checked_row(catalog,spec,engine,gear,slot,trial,encounter):
     ident = gear[slot]
-    record = measurements(ident in DEFENSIVE).get((spec,ident,slot))
+    record = measurements(ident in DEFENSIVE,hide=ident in HIDE).get((spec,ident,slot))
     if (type(ident) is not int or not record or engine!=("paladin" if spec=="paladin-retribution" else "spec")
             or digest(encounter)!=ENCOUNTER or record[1]!=digest(trial)):
         raise ValueError("Unverified incoming hit profile")

@@ -1,0 +1,89 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+  "rows": [
+    [
+      "druid-balance",
+      6629,
+      "back",
+      "8fd51ae62015f7f5255162a57737d44d3d3444044ba18996354dfb8b2bebcd13",
+      "fba367c88c94011e61942072e667760ce8590eeab3a828bee8330bd1ffa52ef2",
+      "3b87fc9bdd4bd183991b597e0a8cb3927a7c889955f4e4c699afc4acfbee32d3"
+    ],
+    [
+      "hunter-marksmanship",
+      6629,
+      "back",
+      "8fd51ae62015f7f5255162a57737d44d3d3444044ba18996354dfb8b2bebcd13",
+      "077bb745752cdceabadca073d3357bef642c337af797a3e53bed926b1d963e73",
+      "4e185515f07cf16929ad16dcb2a47b25f90eb4e00ba9c0176209b7758c9d703c"
+    ],
+    [
+      "mage-fire",
+      6629,
+      "back",
+      "8fd51ae62015f7f5255162a57737d44d3d3444044ba18996354dfb8b2bebcd13",
+      "5de8af9bdc8bbf54a0f237225d4f174d53d4891c3181980dc50b8c13f387e23d",
+      "74eae725721279b8d40b2eda1da512407ec5f7d877971e65db05c02c56032b75"
+    ],
+    [
+      "paladin-retribution",
+      6629,
+      "back",
+      "3df16bdfbf4cd0afa63decbfa0cfbf80216831c2870d7aa578fd62df72300f4e",
+      "e1c8ef18081c63f3fc51fc87a4360e1de46636216672037b43c73c514ca0eb41",
+      "91f2a3023657120ead8b0965d4a3e524ddb8bccac48a818bdaa739f31fe02b9f"
+    ],
+    [
+      "priest-shadow",
+      6629,
+      "back",
+      "8fd51ae62015f7f5255162a57737d44d3d3444044ba18996354dfb8b2bebcd13",
+      "5cb5c772481737fde6c88a9ce3546eb07ccb68ee397b6f4d661289db4c2eefbb",
+      "e9e9112278549c51a5ca675098fdf8f3e0ae848bd9e63f58053f9ea653bd7031"
+    ],
+    [
+      "rogue-combat",
+      6629,
+      "back",
+      "8fd51ae62015f7f5255162a57737d44d3d3444044ba18996354dfb8b2bebcd13",
+      "f6905675597295c357bb58a78c068a58835ed3f0a2e4e08add51670050e76e28",
+      "03796cc48e130e48424b0d5da1293cf980deb80b84637ef25601fb6b9c22e31a"
+    ],
+    [
+      "shaman-elemental",
+      6629,
+      "back",
+      "8fd51ae62015f7f5255162a57737d44d3d3444044ba18996354dfb8b2bebcd13",
+      "21d9faea404b7e53ddd2e8bf92927be9bbda1cb1db783f3508b3556db60bdbc5",
+      "9b070870e5307f3c1f636a8428b3586e553b251c4358742d6f8d8777a8b3c5ed"
+    ],
+    [
+      "warlock-destruction",
+      6629,
+      "back",
+      "8fd51ae62015f7f5255162a57737d44d3d3444044ba18996354dfb8b2bebcd13",
+      "065e3edb869b3269b13e11674598a4c2d8c313a1e2eb3e4ff77ffbf368b78a54",
+      "7ab83b98c262ec9ab5826922cdc10a982117b5eaf77020f5e060b484314aee92"
+    ],
+    [
+      "warrior-fury",
+      6629,
+      "back",
+      "8fd51ae62015f7f5255162a57737d44d3d3444044ba18996354dfb8b2bebcd13",
+      "77ab5ceaad4c8fdd99110421600cda8b03ca1baafddbcd873b42574db6e5c194",
+      "4d455a0afa2b75cb63d6c2e2e3048be931eb21bcf014ed9b7ed1bf3f964e7ec2"
+    ],
+    [
+      "warrior-fury",
+      6907,
+      "chest",
+      "d0ac025cfdd963475d5d3e6b5a53bb8138a813c36277649de4fe1284a26dedd6",
+      "650cb854e128287a8e106221511af706d5ba8b942f7b0c9bcde268d58b2b5173",
+      "be8e5c977862839ed1e04d49e6882751c8daf5849c68f59e1848f86bb9e49499"
+    ]
+  ]
+}
