@@ -12,6 +12,7 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const dalrend=process.argv.includes("--dalrend");
 const silksand=process.argv.includes("--silksand");
 const justice=process.argv.includes("--justice");
 const additional=process.argv.includes("--utility-extra");
@@ -22,11 +23,14 @@ const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=silksand||justice||utility||highland||piercing||passive;
+assert([dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=silksand ? [
+const controls=dalrend ? [
+  {state:"finish",spec:"warrior-fury",index:14,slot:"main_hand",old:5191,location:"blackrock-spire",
+    item:12940,npc:10429,bossRu:"Вождь Ренд Чернорук",scored:6},
+] : silksand ? [
   {state:"held",spec:"mage-fire",index:15,slot:"off_hand",other:22383,location:"zul-farrak",
     item:15964,npc:7272,bossRu:"Тека Мученик",scored:2},
 ] : justice ? [
@@ -108,6 +112,7 @@ try {
     if(uldaman)profile.raid.parties[0].players[0].race=race;
     const gear=profile.raid.parties[0].players[0].equipment.items;
     gear[index]=changes?{id:10410}:old?{id:old}:{};
+    if(dalrend)gear[15]={id:12939};
     if(other)gear[14]={id:other};
     if(state==="exchange"){
       gear[5]={id:16681};
@@ -158,12 +163,12 @@ try {
       if(uldaman)assert.equal(job.native.preset,"warrior-fury-orc-control");
     }
     const effect=job.setEffects?.bestDps;
-    assert.equal(Boolean(effect),Boolean(companion));
+    assert.equal(Boolean(effect),dalrend||Boolean(companion));
     if(effect){
       assert(!effect.unavailable&&effect.iterations===750);
       assert(Math.abs(effect.gain+effect.withoutGain-job.bestDps.gain)<1e-8);
       assert.deepEqual(effect.lost.map(b=>[b.id,b.count]),changes?[[162,2]]:[]);
-      assert.deepEqual(effect.gained.map(b=>[b.id,b.count]),changes?(state==="exchange"?[[186,3]]:[]):[[area?2135:hunter?162:122,2]]);
+      assert.deepEqual(effect.gained.map(b=>[b.id,b.count]),changes?(state==="exchange"?[[186,3]]:[]):[[dalrend?41:area?2135:hunter?162:122,2]]);
     }
     const rows=[];
     for(const lang of ["ru","en"])for(const width of [390,1440]){
@@ -221,7 +226,8 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(highland||utility||justice||silksand){
+        if(highland||utility||justice||silksand||dalrend){
+          if(dalrend)assert(n.gain<0 && effect.gain>0);
           profileCaveat=lang==="ru"?"У примера своя экипировка и ротация. Часть эффектов может не учитываться.":
             "This preset uses its own gear and rotation. Some effects may be missing.";
           assert(content.includes(profileCaveat));
