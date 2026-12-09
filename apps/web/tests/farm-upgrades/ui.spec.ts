@@ -723,3 +723,52 @@ test("Holy priest shows selected casts and excludes a single-target loss",async(
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
   if(process.env.FARM_HOLY_SHOTS)await view.screenshot({path:process.env.FARM_HOLY_SHOTS+"/"+info.project.name+".png"});
 });
+
+import masteryMedia from "./mastery-media.json";
+
+for(const [spec,item,keys] of [
+  [65,251133,["halfLight","fullLight"]],[105,268240,["firstHot","allHots"]],
+  [256,251173,["grace"]],[264,159380,["deep"]],[270,251135,["gust"]],[1468,251145,["halfLife","fullLife"]],
+] as const){
+  test("mastery reverses a positive baseline for "+spec,async({page},info)=>{
+    const targets=masteryFixtures(spec);
+    const safeId=({65:193728,105:159327,256:251154,264:159388,270:159327,1468:273781})[spec];
+    const activities=[item,safeId].map(id=>{
+      const t=targets.find(x=>x.itemId===id)!;
+      const source=masteryMedia.find(x=>x.spec===spec&&x.itemId===id)!;
+      expect(t.currentItemId).toBe(source.currentItemId);
+      return {...location,id:String(id),name:"Source "+id,targets:[{...good,...t,itemLevel:source.itemLevel,
+        currentItem:{itemId:t.currentItemId,name:"Control "+t.currentItemId,itemLevel:source.currentItemLevel,slotType:t.slotType},
+        deltaDps:undefined,deltaPercent:undefined,
+        entityId:String(id),name:"Control "+id,encounterName:"Control "+id}]};
+    });
+    await mockFarm(page,{...result([]),role:"healer",activities});
+    const media=process.env.FARM_MASTERY_MEDIA;
+    const icons=activities.flatMap(a=>a.targets.flatMap(t=>[t.itemId,t.currentItemId]));
+    if(media)for(const id of icons)await page.route("**/api/wow/transmog/icon?item="+id,route=>
+      route.fulfill({path:media+"/"+id+".jpg",contentType:"image/jpeg"}));
+    await page.goto("/?lang="+info.project.metadata.locale);
+    await page.getByRole("button",{name:/^(Выбрать все|Select all)$/}).click();
+    await page.getByRole("button",{name:start}).click();
+    const view=page.locator("[data-farm-role=healer]");
+    const priority=view.locator("[data-farm-priority]");
+    await expect(priority).toContainText("Source "+safeId);
+    await expect(priority).not.toContainText("Source "+item);
+    const slot=view.locator("ol > li").filter({hasText:"Control "+item});
+    await expect(slot.locator("[data-mastery-loss]")).toContainText(info.project.metadata.locale==="ru"?"С искусностью":"With mastery");
+    await slot.locator("summary").filter({hasText:/Лечение одной цели|Single-target and party/}).press("Enter");
+    await expect(slot.locator("[data-mastery-case]")).toHaveCount(keys.length*2);
+    for(const key of keys)await expect(slot.locator('[data-mastery-case="'+key+'"]')).toHaveCount(2);
+    await expect(slot).not.toContainText(/NaN|undefined|Excludes talents, mastery|Без талантов, искусности/);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+    if(media)for(const id of icons){
+      const icon=view.getByRole("button",{name:new RegExp("^Control "+id+",")}).locator("img");
+      await icon.evaluate(async img=>{
+        if(!(img instanceof HTMLImageElement))throw Error("Expected an item image");
+        await img.decode();
+        if(img.naturalWidth!==56||img.naturalHeight!==56)throw Error("Unexpected item icon size");
+      });
+    }
+    if(process.env.FARM_MASTERY_SHOTS)await view.screenshot({path:process.env.FARM_MASTERY_SHOTS+"/"+spec+"-"+info.project.name+".png"});
+  });
+}

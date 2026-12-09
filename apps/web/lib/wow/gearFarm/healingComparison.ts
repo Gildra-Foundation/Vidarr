@@ -64,9 +64,9 @@ export function healingDecision(model:ReturnType<typeof modelChange>,mastery:num
   if(!talents){
     const data=model.sensitivity;
     const cases=data&&masteryScenarios(data.inputs,mastery,model.spell);
-    const invalid={baseline,eligible:false,checks:[]};
+    const invalid={baseline,eligible:false,checks:[]} satisfies {baseline:Outcome;eligible:boolean;checks:never[]};
     if(!model.spell||model.echo||!cases||!Array.isArray(data?.runs)||cases.length!==data.runs.length)return invalid;
-    const checks=cases.map(([left,right],i)=>{
+    const checks=cases.map<{key:MasteryKey;status:Outcome}>(([left,right],i)=>{
       const trials=data.runs[i],status=healingComparison(trials);
       const ok=status!=="unknown"&&trials?.every(({base,swap})=>
         matchesCase(base,left,data.inputs.spec)&&matchesCase(swap,right,data.inputs.spec));

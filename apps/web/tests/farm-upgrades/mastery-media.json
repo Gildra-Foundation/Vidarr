@@ -1,0 +1,86 @@
+[
+  {
+    "spec": 65,
+    "itemId": 251133,
+    "currentItemId": 244742,
+    "itemLevel": 311,
+    "currentItemLevel": 285
+  },
+  {
+    "spec": 65,
+    "itemId": 193728,
+    "currentItemId": 244766,
+    "itemLevel": 311,
+    "currentItemLevel": 285
+  },
+  {
+    "spec": 105,
+    "itemId": 268240,
+    "currentItemId": 244560,
+    "itemLevel": 305,
+    "currentItemLevel": 288
+  },
+  {
+    "spec": 105,
+    "itemId": 159327,
+    "currentItemId": 244553,
+    "itemLevel": 311,
+    "currentItemLevel": 288
+  },
+  {
+    "spec": 256,
+    "itemId": 251173,
+    "currentItemId": 240952,
+    "itemLevel": 311,
+    "currentItemLevel": 292
+  },
+  {
+    "spec": 256,
+    "itemId": 251154,
+    "currentItemId": 239677,
+    "itemLevel": 311,
+    "currentItemLevel": 292
+  },
+  {
+    "spec": 264,
+    "itemId": 159380,
+    "currentItemId": 244568,
+    "itemLevel": 311,
+    "currentItemLevel": 288
+  },
+  {
+    "spec": 264,
+    "itemId": 159388,
+    "currentItemId": 270760,
+    "itemLevel": 311,
+    "currentItemLevel": 292
+  },
+  {
+    "spec": 270,
+    "itemId": 251135,
+    "currentItemId": 244560,
+    "itemLevel": 311,
+    "currentItemLevel": 288
+  },
+  {
+    "spec": 270,
+    "itemId": 159327,
+    "currentItemId": 244553,
+    "itemLevel": 311,
+    "currentItemLevel": 288
+  },
+  {
+    "spec": 1468,
+    "itemId": 251145,
+    "currentItemId": 270727,
+    "itemLevel": 311,
+    "currentItemLevel": 292
+  },
+  {
+    "spec": 1468,
+    "itemId": 273781,
+    "currentItemId": 270587,
+    "itemLevel": 311,
+    "currentItemLevel": 292
+  }
+]
