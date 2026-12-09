@@ -1,0 +1,22 @@
+--- a/sim/core/aura.go
++++ b/sim/core/aura.go
+@@ -4,0 +5 @@
++	"sync/atomic"
+@@ -1048,0 +1050,2 @@
++var ProbeHits, ProbeMain, ProbeRanged atomic.Uint64
++
+@@ -1049,0 +1053,5 @@
++	if spell.Unit.Type == PlayerUnit {
++		ProbeHits.Add(1)
++		if spell.ProcMask.Matches(ProcMaskMeleeMH) { ProbeMain.Add(1) }
++		if spell.ProcMask.Matches(ProcMaskRanged) { ProbeRanged.Add(1) }
++	}
+--- a/cmd/gildra-probe/main.go
++++ b/cmd/gildra-probe/main.go
+@@ -46,0 +47,3 @@
++		core.ProbeHits.Store(0)
++		core.ProbeMain.Store(0)
++		core.ProbeRanged.Store(0)
+@@ -51 +54 @@
+-			_ = out.Encode(map[string]any{"scores": scores})
++			_ = out.Encode(map[string]any{"scores": scores, "hits": core.ProbeHits.Load(), "main": core.ProbeMain.Load(), "ranged": core.ProbeRanged.Load()})

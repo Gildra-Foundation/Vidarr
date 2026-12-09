@@ -5,7 +5,7 @@ checkout=${1:?expected WoWSims Forever Git checkout}
 dest=${2:?expected new reference bundle directory}
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revisions"]["wowSims"])' "$here/../coverage.json")
-case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
+case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control|--attack-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
 test ! -e "$dest"
 mkdir -p "$(dirname "$dest")"
 dest="$(cd "$(dirname "$dest")" && pwd)/$(basename "$dest")"
@@ -42,6 +42,11 @@ if [ "${3:-}" = --utility-control ]; then
   grep -q '^[[:space:]]*core.InstallUtilityControls()$' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-utility ./cmd/gildra-probe)
   rm "$scratch/sim/core/utility_control.go"
+fi
+if [ "${3:-}" = --attack-control ]; then
+  (cd "$scratch" && git apply --unidiff-zero "$here/attack-control.patch" &&
+    CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-attack ./cmd/gildra-probe &&
+    git apply --unidiff-zero -R "$here/attack-control.patch")
 fi
 if [ "${3:-}" = --health-control ]; then
   (cd "$scratch" && git apply --unidiff-zero "$here/health-control.patch" &&
