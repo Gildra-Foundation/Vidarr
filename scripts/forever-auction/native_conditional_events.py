@@ -50,11 +50,19 @@ OFF_TABLE = Path(__file__).with_name("native-shield-controls.json")
 OFF_HASH = "67b884e427f6cb9ea6342812af3173d9b5ce17815dc7d0528afc90b586f9dc50"
 
 
-@lru_cache(maxsize=3)
-def measurements(additional=False,off_hand=False):
+# Only the non-mana presets below, against the fixed target without incoming hits.
+RESOURCE = {18321:1302191,273827:1292598,273137:1291782}
+RESOURCE_TABLE = Path(__file__).with_name("native-resource-hands.json")
+RESOURCE_HASH = "68cc4df47a36e01bb1f5405df80ba0302938e0778b06fc64972fafd77f314b44"
+
+
+@lru_cache(maxsize=4)
+def measurements(additional=False,off_hand=False,resource=False):
     path,expected = (EXTRA_TABLE,EXTRA_HASH) if additional else (TABLE,SHA256)
     if off_hand:
         path,expected = OFF_TABLE,OFF_HASH
+    if resource:
+        path,expected = RESOURCE_TABLE,RESOURCE_HASH
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest()!=expected:
         raise ValueError("Changed main-hand measurements")
@@ -67,7 +75,13 @@ def measurements(additional=False,off_hand=False):
 def checked_row(catalog,spec,engine,gear,slot,trial,encounter):
     ident = gear[slot]
     off = ident in OFF_HAND
-    record = measurements(ident in ADDITIONAL,off).get((spec,ident))
+    if ident in RESOURCE:
+        if spec not in ("rogue-combat","warrior-fury"):
+            raise ValueError("Unverified mana profile")
+        off = ident==273137
+        record = measurements(resource=True).get((spec,ident))
+    else:
+        record = measurements(ident in ADDITIONAL,off).get((spec,ident))
     if (engine!="spec" or slot!=("off_hand" if off else "main_hand") or type(ident) is not int or not record
             or digest(encounter)!=ENCOUNTER or record[0]!=digest(catalog.items[ident]) or record[2]!=digest(trial)):
         raise ValueError("Unverified hand rotation")

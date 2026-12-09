@@ -74,3 +74,25 @@ class ConditionalEvents(unittest.TestCase):
         for changed in (dict(blocks=0),dict(damage={}),dict(enemyDamage=0),dict(scores="a")):
             with self.assertRaises(ValueError):
                 validate(dict(clean=clean,full=full|changed,attacking=True),"17496")
+
+    def test_resource_controls_are_limited_to_non_mana_presets(self):
+        from native_conditional_events import RESOURCE
+        rows = measurements(resource=True)
+        self.assertEqual(set(rows),{(s,i) for s in ("rogue-combat","warrior-fury")
+                                    for i in (18321,273827,273137)})
+        self.assertTrue(set(RESOURCE).isdisjoint(ITEMS))
+        for i in RESOURCE:
+            slot = "off_hand" if i==273137 else "main_hand"
+            for spec in ("priest-shadow","druid-balance","paladin-retribution","shaman-elemental"):
+                with self.assertRaisesRegex(ValueError,"mana profile"):
+                    checked_row(None,spec,"spec",{slot:i},slot,{},{})
+
+    def test_resource_controls_reject_the_other_hand_and_changed_table(self):
+        measurements.cache_clear()
+        with patch("native_conditional_events.RESOURCE_HASH","0"*64):
+            with self.assertRaisesRegex(ValueError,"Changed main-hand measurements"):
+                measurements(resource=True)
+        for spec,i in measurements(resource=True):
+            slot = "main_hand" if i==273137 else "off_hand"
+            with self.assertRaisesRegex(ValueError,"Unverified hand rotation"):
+                checked_row(None,spec,"spec",{slot:i},slot,{}, {})

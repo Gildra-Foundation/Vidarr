@@ -204,7 +204,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                   native_mainhand_events if candidate in native_mainhand_events.ITEMS else
                   native_conditional_events if candidate in (
                       native_conditional_events.ITEMS + native_conditional_events.ADDITIONAL +
-                      native_conditional_events.OFF_HAND) else
+                      native_conditional_events.OFF_HAND + tuple(native_conditional_events.RESOURCE)) else
                   native_relics if candidate in native_relics.ITEMS else
                   native_shots if candidate in native_shots.ITEMS else
                   native_swine if candidate==native_swine.ITEM else
@@ -294,7 +294,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             raise ValueError("Unverified single-item combination")
         slot, = changed
         if projection in (native_reactive,native_dispels) or (projection is native_conditional_events and
-                                             candidate in native_conditional_events.OFF_HAND):
+                                             candidate in native_conditional_events.OFF_HAND + tuple(native_conditional_events.RESOURCE)):
             native_reactive.validate_request(player.request)
         if projection is native_swine and spec in ("rogue-combat","warrior-fury") and original["hands"]:
             raise ValueError("Unverified Primal Batskin replacement")
@@ -384,6 +384,10 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         context["noMeleeAttacks" if candidate==native_shots.SABER else "noRangedAttacks"] = True
     if projection is native_conditional_events and candidate in native_conditional_events.SHIELDS:
         context["noIncomingMelee"] = True
+    elif projection is native_conditional_events and candidate in native_conditional_events.RESOURCE:
+        context["unmodeledUtilitySpells"] = [projection.RESOURCE[candidate]]
+        if candidate==273827:
+            context["noIncomingMelee"] = True
     elif projection in (native_mainhand_events,native_conditional_events):
         context["noMeleeAttacks"] = True
     elif projection is native_reactive:
