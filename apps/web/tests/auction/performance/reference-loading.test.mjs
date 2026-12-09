@@ -13,11 +13,11 @@ const deferred = () => { let resolve; const promise = new Promise(r => {resolve 
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const raw = id => ({id, required_level: 1, preview_item: {item: {id}, level: {value: 100}, requirements: {level: {value: 1}},
   context: 13, bonus_list: [2], modifiers: [], stats: [{type: {type: 'STRENGTH'}, value: id}], spells: []}});
-function fixture(fetch) {
+function fixture(fetch, timers = {}) {
   let now = Date.now();
   const Clock = class extends Date { static now() {return now;} };
   const api = vm.runInNewContext(body + ';({getAuctionItemReferences,parseAuctionItemReference,AUCTION_ITEM_REFERENCE_TTL_MS})',
-    {Map, Set, Object, Number, JSON, Buffer, AbortController, AbortSignal, Date: Clock, supportedAuctionModifiers, nonEquipmentIndex, fetch});
+    {Map, Set, Object, Number, JSON, Buffer, AbortController, AbortSignal, Date: Clock, supportedAuctionModifiers, nonEquipmentIndex, fetch, setTimeout, clearTimeout, ...timers});
   return {...api, advance: ms => {now += ms;}, get: (ids, signal = new AbortController().signal, region = 'eu', locale = 'en_US', token = 'synthetic') =>
     api.getAuctionItemReferences(ids, region, token, signal, locale)};
 }
@@ -44,7 +44,7 @@ test('failure cancels and drains siblings before rejecting; queued IDs and faile
     const id = Number(new URL(url).pathname.split('/').at(-1)); calls++; active++;
     try {
       if (!fail) return Response.json(raw(id));
-      if (id === 1) return Response.json({}, {status: 429});
+      if (id === 1) return Response.json({}, {status: 503});
       await new Promise(resolve => options.signal.addEventListener('abort', resolve, {once: true}));
       cancelled++; await drain.promise; throw options.signal.reason;
     } finally {active--;}
@@ -89,4 +89,84 @@ test('public cache keeps its exact TTL, locale/region scope, and current request
   await h.get([1], undefined, 'eu', 'ru_RU', 'russian-token'); await h.get([1], undefined, 'us', 'ru_RU', 'us-token');
   assert.equal(requests.length, 6); assert(requests[4].url.includes('locale=ru_RU')); assert(requests[5].url.includes('namespace=static-us'));
   assert.equal(requests[4].authorization, 'Bearer russian-token'); assert.equal(requests[5].authorization, 'Bearer us-token');
+});
+
+test('429 pauses same-region lookups across callers, with isolated cancellation and credentials', async () => {
+  const calls = [], timers = new Map();
+  let first = true;
+  const h = fixture(async (url, options) => {
+    const id = Number(new URL(url).pathname.split('/').at(-1));
+    calls.push([id, options.headers.Authorization]);
+    if (first) {
+      first = false;
+      return new Response('throttled', {status:429, headers:{'Retry-After':'4'}});
+    }
+    return Response.json(raw(id));
+  }, {
+    setTimeout(fn, ms) {timers.set(fn, ms); return fn;},
+    clearTimeout(fn) {timers.delete(fn);}
+  });
+  const a = h.get([1]);
+  await tick();
+  const controller = new AbortController();
+  const b = h.get([2], controller.signal, 'eu', 'ru_RU', 'second');
+  const c = h.get([3], undefined, 'eu', 'en_US', 'third');
+  assert.equal((await h.get([4], undefined, 'us')).size, 1);
+  assert.deepEqual([...timers.values()], [4000,4000,4000]);
+  controller.abort();
+  await assert.rejects(b, {name:'AbortError'});
+  assert.equal(timers.size, 2);
+  h.advance(4000);
+  for (const fn of timers.keys()) fn();
+  assert.equal((await a).size, 1);
+  assert.equal((await c).size, 1);
+  assert.deepEqual(calls, [[1,'Bearer synthetic'],[4,'Bearer synthetic'],[1,'Bearer synthetic'],[3,'Bearer third']]);
+});
+
+test('429 uses bounded backoff, discards rejected bodies and never caches failures', async () => {
+  let calls = 0, discarded = 0;
+  const delays = [];
+  const h = fixture(async () => {
+    if (++calls > 3) return Response.json(raw(1));
+    return new Response(new ReadableStream({cancel() {discarded++;}}), {status:429});
+  }, {setTimeout(fn, ms) {delays.push(ms); h.advance(ms); return setImmediate(fn);}});
+  await assert.rejects(h.get([1]), /item_reference_unavailable/);
+  assert.deepEqual(delays, [1000,2000]);
+  assert.equal(discarded, 3);
+  assert.equal((await h.get([1])).size, 1);
+  assert.deepEqual(delays, [1000,2000,3000]);
+  assert.equal(calls, 4);
+});
+
+test('Retry-After beyond deadline fails promptly without retrying early or cancelling other regions', async () => {
+  let calls = 0;
+  const h = fixture(async () => ++calls === 1 ?
+    new Response(null, {status:429, headers:{'Retry-After':new Date(Date.now()+60000).toUTCString()}}) :
+    new Response(null, {status:401}));
+  await assert.rejects(h.get([1]), /item_reference_unavailable/);
+  await assert.rejects(h.get([2]), /item_reference_unavailable/);
+  assert.equal(calls, 1);
+  await assert.rejects(h.get([3], undefined, 'us'), /item_reference_unavailable/);
+  assert.equal(calls, 2);
+});
+
+test('exhausted 429 retries abort and drain the other three workers before rejecting', async () => {
+  let cancelled = 0, calls = 0;
+  const drain = deferred();
+  const h = fixture(async (url, options) => {
+    calls++;
+    if (new URL(url).pathname.endsWith('/1')) return new Response(null, {status:429});
+    await new Promise(resolve => options.signal.addEventListener('abort', resolve, {once:true}));
+    cancelled++;
+    await drain.promise;
+    throw options.signal.reason;
+  }, {setTimeout(fn, ms) {h.advance(ms); return setImmediate(fn);}});
+  let settled = false;
+  const pending = assert.rejects(h.get([1,2,3,4,5]), /item_reference_unavailable/).finally(() => {settled = true;});
+  for (let i=0; i<5 && !cancelled; i++) await tick();
+  assert.equal(cancelled, 3);
+  assert.equal(calls, 6);
+  assert.equal(settled, false);
+  drain.resolve();
+  await pending;
 });

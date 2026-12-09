@@ -10,7 +10,7 @@ import type { BattleNetCharacter } from "../battleNetCharacters";
 import type { BattleNetSimulationSnapshot } from "../battleNetCharacterDetails";
 import type { AuctionOffer } from "../auctionMarket";
 import { auctionVariantKey, resolvedAuctionVariant, type ResolvedAuctionVariant } from "../auctionItemVariant";
-import { type AuctionItemReference, getAuctionItemReferences, nativeMatchesItemReference, parseAuctionItemReference } from "../auctionItemReference";
+import { type AuctionItemReference, fetchAuctionItemReference, getAuctionItemReferences, nativeMatchesItemReference, parseAuctionItemReference } from "../auctionItemReference";
 import {roleBuildFor} from "./roleEngine";
 import { resolveAuctionVariants } from "../auctionVariantResolver";
 import { normalizeInventoryType, type GearLoadoutItem } from "../gearCompatibility";
@@ -54,10 +54,7 @@ const resolveTrees = (roots: number[], contextId: number, inventoryType: number,
 });
 
 async function currentControl(build: string, region: string, token: string, signal: AbortSignal) {
-  const response = await fetch(`https://${region}.api.blizzard.com/data/wow/item/251098?namespace=static-${region}&locale=en_GB`, {
-    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }, cache: "no-store",
-    signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
-  });
+  const response = await fetchAuctionItemReference(region, 251098, "en_GB", token, signal);
   if (!response.ok || !response.body) throw new Error("item_reference_unavailable");
   const reader = response.body.getReader();
   const chunks: Uint8Array[] = [];
