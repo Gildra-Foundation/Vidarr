@@ -18,7 +18,9 @@ cp "$here/piercing.rs" "$scratch/engine-rs/src/"
 cp "$here/score.rs" "$scratch/engine-rs/src/bin/gildra_score.rs"
 (cd "$scratch" && git apply "$here/justice.patch")
 cp "$here/justice.rs" "$scratch/engine-rs/src/"
+(cd "$scratch" && git apply "$here/second-wind.patch")
 case "${3:-}" in
+    --mana-control) (cd "$scratch" && git apply "$here/second-wind-control.patch") ;;
     --justice-control)
         (cd "$scratch" && git apply "$here/justice-control.patch")
         cat "$here/justice_control.rs" >> "$scratch/engine-rs/src/justice.rs"
@@ -51,5 +53,6 @@ cp "$scratch/LICENSE" "$scratch/bundle/FOREVERSIMS-LICENSE"
 printf '%s\n' "$revision" > "$scratch/bundle/FOREVERSIMS-REVISION"
 if [ -z "${3:-}" ]; then
     cat "$here/justice.rs" "$here/justice.patch" | sha256sum | cut -d' ' -f1 > "$scratch/bundle/JUSTICE-REVISION"
+    sha256sum "$here/second-wind.patch" | cut -d' ' -f1 > "$scratch/bundle/MANA-REVISION"
 fi
 mv -T "$scratch/bundle" "$dest"
