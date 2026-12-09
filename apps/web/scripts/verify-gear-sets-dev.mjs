@@ -12,6 +12,7 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const ironweave=process.argv.includes("--ironweave");
 const expertise=process.argv.includes("--expertise");
 const skillItems=process.argv.includes("--skill-items");
 const loksey=process.argv.includes("--loksey");
@@ -26,11 +27,14 @@ const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
+assert([ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=expertise ? [
+const controls=ironweave ? [
+  {state:"lost4",index:9,slot:"feet",item:22247,old:22311,npc:10429,bossRu:"Вождь Ренд Чернорук",scored:4,declined:true},
+  {state:"wrist",index:5,slot:"wrist",item:12626,npc:9236,bossRu:"Темная охотница Вос'гаджин",scored:3},
+].map(r=>({...r,spec:"mage-fire",location:"blackrock-spire"})) : expertise ? [
   {state:"hold",location:"blackmaw-hold",item:280056,npc:247206,bossRu:"Impaan the Imprisoner",scored:4},
   {state:"spire",location:"blackrock-spire",item:22335,npc:16042,bossRu:"Лорд Вальтхалак",scored:10},
 ].map(r=>({...r,spec:"hunter-marksmanship",index:14,slot:"main_hand",old:6220})) : skillItems ? [
@@ -136,6 +140,11 @@ try {
     if(uldaman)profile.raid.parties[0].players[0].race=race;
     const gear=profile.raid.parties[0].players[0].equipment.items;
     gear[index]=changes?{id:10410}:old?{id:old}:{};
+    if(ironweave&&state==="lost4"){
+      gear[0]={id:22302};
+      gear[5]={id:22313};
+      gear[8]={id:22303};
+    }
     if(dalrend)gear[15]={id:12939};
     if(other)gear[14]={id:other};
     if(state==="exchange"){
@@ -187,8 +196,10 @@ try {
       if(uldaman)assert.equal(job.native.preset,"warrior-fury-orc-control");
     }
     const effect=job.setEffects?.bestDps;
-    assert.equal(Boolean(effect),dalrend||Boolean(companion));
-    if(effect){
+    const incomplete=ironweave&&state==="lost4";
+    assert.equal(Boolean(effect),incomplete||dalrend||Boolean(companion));
+    if(incomplete)assert.deepEqual(effect,{unavailable:true});
+    else if(effect){
       assert(!effect.unavailable&&effect.iterations===750);
       assert(Math.abs(effect.gain+effect.withoutGain-job.bestDps.gain)<1e-8);
       assert.deepEqual(effect.lost.map(b=>[b.id,b.count]),changes?[[162,2]]:[]);
@@ -250,7 +261,7 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
+        if(ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
           if(dalrend)assert(n.gain<0 && effect.gain>0);
           profileCaveat=lang==="ru"?"У примера своя экипировка и ротация. Часть эффектов может не учитываться.":
             "This preset uses its own gear and rotation. Some effects may be missing.";
@@ -302,9 +313,14 @@ try {
       }
       const detail=result.locator('[data-set-effect="dps"]');
       const setLines=[];
-      assert.equal(await detail.count(),effect?1:0);
-      assert.equal(await result.locator("[data-set-unavailable]").count(),0);
-      if(effect){
+      assert.equal(await detail.count(),effect&&!incomplete?1:0);
+      const unavailable=result.locator("[data-set-unavailable]");
+      assert.equal(await unavailable.count(),incomplete?1:0);
+      if(incomplete){
+        assert(await unavailable.isVisible());
+        setLines.push(await unavailable.innerText());
+        assert.deepEqual(setLines,[lang==="ru"?"Вклад бонусов посчитать не удалось.":"Set bonus breakdown unavailable."]);
+      }else if(effect){
         const ru=lang==="ru",signed=n=>(n>0?"+":"")+expectedDps(n,lang);
         assert.equal(await detail.getAttribute("open"),null);
         const summary=detail.locator("summary");
