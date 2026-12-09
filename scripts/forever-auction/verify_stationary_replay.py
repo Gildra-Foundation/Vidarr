@@ -63,7 +63,12 @@ if __name__=="__main__":
     parser.add_argument("--reactive",action="store_true")
     parser.add_argument("--wind",action="store_true")
     parser.add_argument("--defensive",action="store_true")
+    parser.add_argument("--swine",action="store_true")
     args = vars(parser.parse_args())
+    if args.pop("swine"):
+        import verify_swine_dev as gloves
+        args.update(cases=gloves.CASES,items=gloves.ITEMS,request=gloves.body,
+                    previous="0a206cf1597e211b25ceb94dc75ff3b18b5a0fb4")
     if args.pop("defensive"):
         import verify_defensive_search as armor
         args.update(cases=armor.CASES,items=armor.ITEMS,request=armor.body,

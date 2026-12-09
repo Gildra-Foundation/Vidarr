@@ -7,6 +7,7 @@ import {chromium} from "playwright";
 
 const output=process.argv[2],scenario=process.argv[3]??"--reactive";
 const controls={
+  "--swine":["razorfen-downs",10760,"paladin-retribution",6,"forever-swine","Hands",3],
   "--wind":["blackrock-depths",11819,"mage-fire",13,"forever-wind","Trinket2",5],
   "--defensive":["blackrock-depths",22255,"warrior-fury",10,"forever-defensive","Finger1",5],
   "--reactive":["alcaz-prison",276742,"paladin-retribution",7,"forever-reactive","Waist",2],
