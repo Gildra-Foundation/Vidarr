@@ -32,6 +32,7 @@ import gear_rod_audit
 import gear_axe_audit
 import gear_trinket_audit
 import gear_survival_audit
+import gear_active_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -83,6 +84,7 @@ RELEASES = (
     ("forever-axes-dev", gear_axe_audit.audit),
     ("forever-trinkets-dev", gear_trinket_audit.audit),
     ("forever-survival-dev", gear_survival_audit.audit),
+    ("forever-active-dev", gear_active_audit.audit),
 )
 
 
@@ -244,6 +246,11 @@ def evaluate(root):
         snap = gear_tank_queue.read(root/"forever-survival-dev"/("smoke-"+phase+".json"))
         expected = latest_worker if phase=="before" else latest_worker | dict(foreverWorker=gear_survival_audit.NEW)
         require(snap==expected|{"checkedAt":snap["checkedAt"]},"Defensive gear DEV regression")
+        latest_worker = snap
+    for phase in ("before","after","final"):
+        snap = gear_tank_queue.read(root/"forever-active-dev"/("smoke-"+phase+".json"))
+        expected = latest_worker if phase=="before" else latest_worker | dict(foreverWorker=gear_active_audit.NEW)
+        require(snap==expected|{"checkedAt":snap["checkedAt"]},"Active trinket DEV regression")
         latest_worker = snap
     return dict(historicalChecks=historical["checks"], terrace=routes, forever=forever, mixed=pair, roster=roster, load=load,
                 healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
