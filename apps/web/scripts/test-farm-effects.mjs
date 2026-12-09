@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {comparisonEngine,effectScope,pairRates,eyeRevision,regenScope,presetLoss} from "../lib/wow/gear/foreverEffects.ts";
+import {comparisonEngine,effectNotice,effectScope,pairRates,eyeRevision,regenScope,presetLoss} from "../lib/wow/gear/foreverEffects.ts";
 import {foreverPickerCopy} from "../components/wow/forever/foreverPickerCopy.ts";
 
 const raw=readFileSync(new URL("../data/wow/forever/picker-effects.json",import.meta.url));
@@ -45,7 +45,21 @@ for(const change of [{},{oldItem:{}},swap(13960,3078),swap(1447,7717)]){
   assert.equal(effectScope(engine,change),undefined);
 }
 for(const lang of ["en","ru"]){
-  const copy=foreverPickerCopy[lang].effects;
+  const messages=foreverPickerCopy[lang];
+  const copy=messages.effects;
+  for(const id of [3456,9492,11808,13382]){
+    for(const revision of [pairRates,eyeRevision]){
+      for(const [scope,change] of [["old",swap(id,11729)],["next",swap(11729,id)],["both",swap(id,3456)]]){
+        assert.deepEqual(effectNotice(engine,change,revision,messages),{scope,text:messages.missingUse[scope]});
+        assert.match(messages.missingUse[scope],lang==="ru"?/использования/:/on-use/);
+      }
+      assert.equal(effectNotice(engine,swap(id,13353),revision,messages).text,copy.both);
+      assert.equal(effectNotice(engine,swap(13353,id),revision,messages).text,copy.both);
+    }
+    assert.equal(effectNotice(engine,swap(11729,id),"unknown",messages).text,copy.next);
+    assert.equal(effectNotice(undefined,swap(id,11729),eyeRevision,messages),undefined);
+  }
+  assert.equal(effectNotice(engine,swap(11729,273840),eyeRevision,messages),undefined);
   assert.equal(new Set(Object.values(copy)).size,4);
   assert.equal(copy.saved,lang==="ru"?"Эффект не проверен":"Unverified effect");
   for(const key of ["next","old","both"])assert(copy[key].includes("DPS"));

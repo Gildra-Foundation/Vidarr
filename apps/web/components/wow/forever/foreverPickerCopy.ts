@@ -7,6 +7,11 @@ export const foreverPickerCopy = {
       both:"The DPS calculation may miss effects on both items.",
       saved:"Unverified effect",
     },
+    missingUse: {
+      old:"DPS excludes the equipped item’s on-use effect.",
+      next:"DPS excludes the new item’s on-use effect.",
+      both:"DPS excludes both items’ on-use effects.",
+    },
     manualSaved: "Bags confirmed manually",
     namedProfile: "Use a named WoWSims profile.",
     confirmOwner: "Confirm whose bags these are.",
@@ -77,6 +82,11 @@ export const foreverPickerCopy = {
       next:"В расчёте DPS мог не учитываться эффект новой вещи.",
       both:"В расчёте DPS могли не учитываться эффекты обеих вещей.",
       saved:"Эффект не проверен",
+    },
+    missingUse: {
+      old:"DPS без эффекта от использования надетой вещи.",
+      next:"DPS без эффекта от использования новой вещи.",
+      both:"DPS без эффектов от использования обеих вещей.",
     },
     manualSaved: "Сумки подтверждены вручную",
     namedProfile: "Выберите профиль WoWSims с именем персонажа.",

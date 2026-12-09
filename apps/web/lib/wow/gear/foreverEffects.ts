@@ -38,6 +38,19 @@ export function effectScope(engine:string|undefined, change:Change, effectRevisi
   return affected(effectRevision===pairRates?corrected:unverified,change);
 }
 
+// The pinned scorer only uses passive stats for these four use effects.
+// Keep the broader warning when another unverified effect is also involved.
+const missingUse = new Set([3456,9492,11808,13382]);
+type NoticeCopy = Record<"old"|"next"|"both",string>;
+export function effectNotice(engine:string|undefined, change:Change, revision:string|undefined,
+  copy:{effects:NoticeCopy;missingUse:NoticeCopy}) {
+  const scope=effectScope(engine,change,revision);
+  if(!scope)return;
+  const known=revision===eyeRevision||revision===pairRates;
+  const useOnly=known&&affected(missingUse,change)===scope;
+  return {scope,text:(useOnly?copy.missingUse:copy.effects)[scope]};
+}
+
 const healthRegen = new Set(Object.keys(regen.hp5).map(Number));
 
 export function regenScope(engine:string|undefined, change:Change) {
