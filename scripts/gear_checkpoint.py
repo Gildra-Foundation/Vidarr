@@ -15,6 +15,7 @@ import gear_stoneflower_audit
 import gear_dire_offhand_audit
 import gear_trueaim_audit
 import gear_stationary_audit
+import gear_mainhand_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -51,6 +52,7 @@ RELEASES = (
     ("forever-dire-offhand-dev", gear_dire_offhand_audit.audit),
     ("forever-trueaim-dev", gear_trueaim_audit.audit),
     ("forever-stationary-dev", gear_stationary_audit.audit),
+    ("forever-mainhand-dev", gear_mainhand_audit.audit),
 )
 
 
@@ -165,8 +167,12 @@ def evaluate(root):
     require((opposite/"before/forever-stationary-dev.json").read_bytes()==
             (root/"forever-stationary-dev/ui/forever-stationary-dev.json").read_bytes(),"Different prior UI")
     latest_web = gear_opposite_audit.audit(opposite,latest_worker)
+    for phase in ("before","after","final"):
+        latest_worker = gear_tank_queue.read(root/"forever-mainhand-dev"/("smoke-"+phase+".json"))
+        expected = latest_web if phase=="before" else latest_web | {"foreverWorker":gear_mainhand_audit.NEW}
+        require(latest_worker==expected | {"checkedAt":latest_worker["checkedAt"]},"Main hand DEV regression")
     return dict(historicalChecks=historical["checks"], forever=forever, mixed=pair, roster=roster, load=load,
-                healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_web,
+                healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
 
 
