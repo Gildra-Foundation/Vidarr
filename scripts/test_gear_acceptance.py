@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import retail_browser, live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import retail_browser, live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_rollover, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
@@ -737,6 +737,21 @@ class Acceptance(unittest.TestCase):
             wrong=deepcopy(report)
             wrong["rows"][index].update(diff)
             self.assertFalse(vault_export_week(wrong,control))
+
+        start = 604800000
+        next_week = dict(startAt=start,resetAt="1970-01-15T00:00:00Z")
+        after = dict(week=next_week,rows=[r | dict(exportedAt=r["exportedAt"]+start,
+                     importedAt=r["importedAt"]+start) for r in report["rows"]])
+        periods = dict(base="https://eu.api.blizzard.com/data/wow/mythic-keystone/period/",
+                       retrieved="1970-01-08T03:00:00Z",
+                       periods=[dict(id=2,start=start,end=2*start-1000),dict(id=1,start=0,end=start-1000)])
+        retry = dict(name="prior",exportedAt=60000,importedAt=start+1000,rejected="vault_week_unverified")
+        repeated = dict(week=next_week,rows=[retry])
+        self.assertTrue(vault_rollover(periods,report,after,repeated,control))
+        for diff in (dict(exportedAt=0),dict(deltaDps=5),dict(importedAt=start-1),dict(rejected="expired")):
+            self.assertFalse(vault_rollover(periods,report,after,repeated | dict(rows=[retry|diff]),control))
+        periods["periods"][1]["end"] -= 1000
+        self.assertFalse(vault_rollover(periods,report,after,repeated,control))
 
     def test_crosscheck_is_bound_to_secondary_routes_dungeon_and_counts(self):
         path=Path(__file__).parent/"forever-auction"

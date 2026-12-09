@@ -749,6 +749,31 @@ def vault_export_week(report, control):
                 for r in (boundary,fresh)))
 
 
+def vault_rollover(periods, previous, current, repeated, control):
+    """Match the same export minute across adjacent public EU periods."""
+    from datetime import datetime
+    def millis(value):
+        return int(datetime.fromisoformat(value.replace("Z","+00:00")).timestamp()*1000)
+    if (periods["base"] != "https://eu.api.blizzard.com/data/wow/mythic-keystone/period/"
+            or len(periods["periods"]) != 2 or len(repeated["rows"]) != 1):
+        return False
+    new, old = periods["periods"]
+    if (new["id"] <= old["id"] or new["start"] != old["end"] + 1000 or
+            not new["start"] <= millis(periods["retrieved"]) <= new["end"]):
+        return False
+    for period, report in ((old,previous),(new,current)):
+        if (report["week"]["startAt"] != period["start"]
+                or millis(report["week"]["resetAt"]) != period["end"] + 1000
+                or not vault_export_week(report, control)):
+            return False
+    retry = repeated["rows"][0]
+    return (repeated["week"] == current["week"] and retry["name"] == "prior"
+            and retry["exportedAt"] == previous["rows"][2]["exportedAt"]
+            and new["start"] <= retry["importedAt"] <= new["end"]
+            and retry["rejected"] == "vault_week_unverified"
+            and set(retry) == {"name","exportedAt","importedAt","rejected"})
+
+
 def live_artifacts(art,table,rolls,previous):
     from re import fullmatch
     paths=art["files"]
