@@ -65,4 +65,36 @@ def audit(root):
                     damage+=proc["damage"]
         require([expected,actual,total,damage]==[r[k] for k in ("expected","actual","total","damage")]
                 and abs(actual-expected)<5*expected**.5,"Caster proc rate mismatch")
+    timed = read(root, "timed")
+    require(len(timed) == 4 and {r["id"] for r in timed} == ACTIVE - {11750,17780,22268},
+            "Missing timed controls")
+    for r in timed:
+        i = r["id"]
+        b = read(root/"native", str(i))
+        swap = read(root/"swaps", str(i))
+        require(all(r[k] == b[k] for k in ("trial","item","spec","slot")) and
+                b["after"] != r["after"] and swap["changes"] == {r["slot"]:i} and
+                swap["iterations"] == len(r["rolls"]) == 750 and
+                isclose(swap["dps"], b["dps"] + r["delta"]), "Different timed comparison")
+        damage = opportunities = activations = shocks = 0
+        for head, flame, meter, shock, strike, burn in r["rolls"]:
+            require([bool(head),bool(flame),bool(meter or shock),bool(strike or burn)] ==
+                    [i == x for x in (13937,280071,280032,274609)], "Crossed timed control")
+            if i in (13937,280071):
+                require((head or flame)["casts"] == 1 and (not flame or flame["hits"] == 1), "Use window")
+            elif i == 274609:
+                require(strike["casts"] == 1 == strike["hits"] + strike["misses"] and
+                        (burn or {}).get("hits",0) == 5 * strike["hits"], "Wrong periodic damage")
+                damage += strike["damage"] + (burn or {}).get("damage",0)
+            else:
+                require(meter["casts"] > 0 and 0 <= (shock or {}).get("casts",0) <= meter["hits"] <= meter["casts"],
+                        "Wrong shock count")
+                opportunities += meter["casts"]
+                activations += meter["hits"]
+                shocks += (shock or {}).get("casts",0)
+                damage += (shock or {}).get("damage",0)
+        require(damage == r["damage"] and (damage > 0) == (i in (274609,280032)), "Wrong damage total")
+        if i == 280032:
+            for n, actual, p in ((opportunities,activations,.15),(activations,shocks,.75)):
+                require(abs(actual-n*p) < 5*(n*p*(1-p))**.5, "Shock frequency drift")
     return items
