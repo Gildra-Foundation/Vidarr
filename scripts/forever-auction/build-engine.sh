@@ -21,7 +21,10 @@ cp "$here/justice.rs" "$scratch/engine-rs/src/"
 (cd "$scratch" && git apply "$here/second-wind.patch")
 mode=${3:-}
 eye=false
+book=false
 case "$mode" in
+    --book-dev) mode=--caster-dev; eye=true; book=true ;;
+    --book-control) mode=--caster-control; eye=true; book=true ;;
     --eye-dev) mode=--caster-dev; eye=true ;;
     --eye-control) mode=--caster-control; eye=true ;;
 esac
@@ -43,6 +46,9 @@ case "${3:-}" in
         esac
         if [ "$eye" = true ]; then
             (cd "$scratch" && git apply "$here/murloc-eye.patch")
+        fi
+        if [ "$book" = true ]; then
+            (cd "$scratch" && git apply "$here/skeleton.patch")
         fi
         if [ "$mode" = --caster-control ]; then
             (cd "$scratch" && git apply "$here/caster-control.patch")
@@ -121,5 +127,8 @@ case "$mode" in
 esac
 if [ "$eye" = true ]; then
     sha256sum "$here/murloc-eye.patch" | cut -d' ' -f1 > "$scratch/bundle/EYE-REVISION"
+fi
+if [ "$book" = true ]; then
+    sha256sum "$here/skeleton.patch" | cut -d' ' -f1 > "$scratch/bundle/BOOK-REVISION"
 fi
 mv -T "$scratch/bundle" "$dest"
