@@ -19,6 +19,7 @@ import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
 import gear_partial_effect_audit
+import gear_opposite_audit
 import gear_piercing_audit
 import gear_regen_audit
 import gear_silksand_audit
@@ -160,8 +161,12 @@ def evaluate(root):
         latest_worker = gear_tank_queue.read(root/"forever-stationary-dev"/("smoke-"+phase+".json"))
         expected = latest_web if phase=="before" else latest_web | {"foreverWorker":gear_stationary_audit.NEW}
         require(latest_worker==expected | {"checkedAt":latest_worker["checkedAt"]},"Stationary DEV regression")
+    opposite = root/"forever-opposite-dev"
+    require((opposite/"before/forever-stationary-dev.json").read_bytes()==
+            (root/"forever-stationary-dev/ui/forever-stationary-dev.json").read_bytes(),"Different prior UI")
+    latest_web = gear_opposite_audit.audit(opposite,latest_worker)
     return dict(historicalChecks=historical["checks"], forever=forever, mixed=pair, roster=roster, load=load,
-                healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
+                healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_web,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
 
 
