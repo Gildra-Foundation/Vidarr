@@ -261,7 +261,7 @@ test("filter bosses, switch sets locally, go deeper and skip one item",async({pa
 });
 
 test("Vault isolates one possible reward and tank view never reports DPS gain",async({page},info)=>{
-  const tank=["melee","magic"].map(profile=>{
+  const tank=["melee","magic","mixed"].map(profile=>{
     const before={profile,dtps:1100,dtpsStandardError:15,healing:420,absorption:78,deaths:0,samples:749};
     return {engine:"SimulationCraft synthetic-ui",before,after:{...before,dtps:profile==="magic"?1090:950}};
   });
@@ -286,7 +286,7 @@ test("Vault isolates one possible reward and tank view never reports DPS gain",a
   const ru=info.project.metadata.locale==="ru";
   await expect(view.getByText(ru?/Урона меньше/:/Less damage taken/).first()).toBeVisible();
   await expect(view.getByText(ru?/В пределах погрешности/:/Within margin of error/)).toBeVisible();
-  await expect(view.getByText(/± 59 /).filter({visible:true})).toHaveCount(2);
+  await expect(view.getByText(/± 59 /).filter({visible:true})).toHaveCount(3);
   if(process.env.FARM_TANK_SHOTS)await view.screenshot({path:process.env.FARM_TANK_SHOTS+"/"+info.project.name+".png"});
   expect(state.posts[0]).toMatchObject({vault:true,dungeonDifficulty:"mythic-plus",mythicKeyLevel:2});
   expect(state.posts[0]).not.toHaveProperty("sources");
@@ -667,6 +667,8 @@ test("tank fallback keeps the accepted item in both the slot and dungeon priorit
   await view.locator("summary").filter({hasText:"SimC"}).press("Enter");
   await expect(view.getByText(ru?/Урона меньше/:/Less damage taken/).first()).toBeVisible();
   await expect(view.locator("[data-tank-warning]")).toHaveCount(0);
+  await expect(view.getByText(ru?"Ближний бой и магия":"Melee and magic",{exact:true})).toBeVisible();
+  await expect(view.getByText(/0 → 0 \/ 3745/)).toBeVisible();
   await page.evaluate(()=>document.fonts.ready.then(()=>true));
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
   if(process.env.FARM_FALLBACK_SHOTS)await view.screenshot({path:process.env.FARM_FALLBACK_SHOTS+"/"+info.project.name+".png"});

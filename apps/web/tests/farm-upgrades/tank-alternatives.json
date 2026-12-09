@@ -59,6 +59,27 @@
           "deaths": 0,
           "samples": 749
         }
+      },
+      {
+        "engine": "SimulationCraft 1210-01 · 2353129",
+        "before": {
+          "profile": "mixed",
+          "samples": 3745,
+          "deaths": 0,
+          "dtpsStandardError": 29.622643895899028,
+          "healing": 27406.194236653268,
+          "dtps": 29860.003716385865,
+          "absorption": 8105.229208999855
+        },
+        "after": {
+          "profile": "mixed",
+          "samples": 3745,
+          "deaths": 0,
+          "dtpsStandardError": 29.88805933178717,
+          "healing": 27717.379656424207,
+          "dtps": 30079.000279107462,
+          "absorption": 8168.563377524136
+        }
       }
     ]
   },
@@ -121,6 +142,27 @@
           "absorption": 6808.156579063362,
           "deaths": 0,
           "samples": 749
+        }
+      },
+      {
+        "engine": "SimulationCraft 1210-01 · 2353129",
+        "before": {
+          "profile": "mixed",
+          "samples": 3745,
+          "deaths": 0,
+          "dtpsStandardError": 29.622643895899028,
+          "healing": 27406.194236653268,
+          "dtps": 29860.003716385865,
+          "absorption": 8105.229208999855
+        },
+        "after": {
+          "profile": "mixed",
+          "samples": 3745,
+          "deaths": 0,
+          "dtpsStandardError": 29.44169912579766,
+          "healing": 28029.62495158932,
+          "dtps": 29888.694019758994,
+          "absorption": 8433.135656257613
         }
       }
     ]
