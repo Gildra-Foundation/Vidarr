@@ -10,6 +10,7 @@ import gear_area_audit
 import gear_dalrend_audit
 import gear_highland_audit
 import gear_justice_audit
+import gear_loksey_audit
 import gear_passive_audit
 import gear_piercing_audit
 import gear_regen_audit
@@ -33,6 +34,7 @@ RELEASES = (
     ("forever-justice-dev", gear_justice_audit.audit),
     ("forever-silksand-dev", gear_silksand_audit.audit),
     ("forever-dalrend-dev", gear_dalrend_audit.audit),
+    ("forever-loksey-dev", gear_loksey_audit.audit),
 )
 
 
@@ -110,7 +112,7 @@ def evaluate(root):
     reserved = {group: gear_tank_queue.audit(gear_tank_queue.read(admission/(group+".json")),
                                             group, latest, admission=True)
                 for group in ("pair", "four")}
-    controls = root/RELEASES[-1][0]/"ui"
+    controls = root/"forever-dalrend-dev"/"ui"
     for path in controls.iterdir():
         require(path.read_bytes() == (admission/"dalrend-web"/path.name).read_bytes(),
                 "Changed Dal Rend UI after the web release")
@@ -122,7 +124,7 @@ def evaluate(root):
         comparable = [{k: v for k, v in t.items() if k not in ("encounter", "token")} for t in new["targets"]]
         require(old["targets"] == comparable, "Changed all-slot results after admission control")
         result["previousMatches"] = len(comparable)
-    worker = gear_tank_queue.read(root/RELEASES[-1][0]/"smoke-final.json")
+    worker = gear_tank_queue.read(root/"forever-dalrend-dev"/"smoke-final.json")
     before = gear_tank_queue.read(admission/"smoke-before.json")
     current = gear_tank_queue.read(admission/"smoke-final.json")
     for snapshot, image in ((before, worker["webImage"]), (current, "wowarcana-dev-web:1649518e8")):
@@ -135,8 +137,11 @@ def evaluate(root):
                 "Incorrect tank admission release")
     require(current["status"]==smoke["status"] and current["simulationImage"]==smoke["simulationImage"]
             and current["locations"]==31, "DEV endpoint regression")
+    latest_worker = gear_tank_queue.read(root/RELEASES[-1][0]/"smoke-final.json")
+    for key in ("origin", "webImage", "simulationImage", "status", "locations", "guestSaved", "unverifiedRaidRequest"):
+        require(latest_worker[key] == current[key], f"Changed DEV setting or response: {key}")
     return dict(historicalChecks=historical["checks"], forever=forever, mixed=pair, roster=roster, load=load,
-                healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=current,
+                healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
 
 
