@@ -45,7 +45,7 @@ const inspectStats=axes||rod||shieldPool||mainhand||stationary||trueaim||dire||s
 const inspectSource=inspectStats||hands||uldaman||area;
 const controls=axes ? [
   {state:"main",spec:"rogue-combat",location:"hall-of-thanes",item:270256,npc:261319,
-    bossRu:"Durgen Dirgehammer",slot:"main_hand",index:14,scored:2,old:271095},
+    bossRu:"Дурген Горемолот",slot:"main_hand",index:14,scored:2,old:271095},
   {state:"off",spec:"rogue-combat",location:"razorfen-kraul",item:6692,npc:4421,
     bossRu:"Чарлга Остробок",slot:"off_hand",index:15,scored:3,old:5196},
 ] : rod ? [
@@ -457,6 +457,9 @@ try {
         setLines.push(await summary.innerText(),...lines);
       }
       await page.evaluate(()=>document.fonts.ready.then(()=>window.scrollTo({top:0,behavior:"instant"})));
+      if(axes&&state==="main"){
+        assert((await result.innerText()).includes(lang==="ru"?"Чертоги танов · Дурген Горемолот":"The Hall of Thanes · Durgen Dirgehammer"));
+      }
       const bosses=lang==="ru"?inspectSource?[bossRu].flat():mobs?[item===6314?"Командир воргенов Нандос":"Псарь Локси"]:changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
         "Равениан","Сказитель Полкелт","Доктор Теолен Крастинов"]:job.bestDps.changes[0].sources.map(s=>s.boss);
       const text=await result.innerText();

@@ -62,6 +62,14 @@ assert.equal(instanceName("Lord Valthalak","en"),"Lord Valthalak");
 assert.equal(instanceName("Lord Hel'nurath","ru"),"Лорд Хел'нурат");
 assert.equal(instanceName("Lyn the Ignored","ru"),"Lyn the Ignored");
 import {dropBossName} from "../components/wow/forever/dropBossNames.ts";
+for(const [zone,ru] of [["Ruins of Lordaeron", "Руины Лордерона"], ["The Hall of Thanes", "Чертоги танов"]]){
+  assert.equal(instanceName(zone,"ru"),ru);
+  assert.equal(instanceName(zone,"en"),zone);
+}
+assert.equal(dropBossName({npcId:261319,boss:"Durgen Dirgehammer"},"ru"),"Дурген Горемолот");
+assert.equal(dropBossName({npcId:250660,boss:"The Baron"},"ru"),"Барон");
+assert.equal(dropBossName({npcId:261319,boss:"The Baron"},"ru"),"The Baron");
+assert.equal(dropBossName({npcId:10812,boss:"Balnazzar"},"ru"),"Balnazzar");
 const localized=new Set(),allBosses=new Set();
 for(const zone of Object.values(loot.sources))for(const drop of zone.drops){
   const en=drop.boss.trim().replaceAll('\\"','"');
@@ -74,11 +82,11 @@ for(const zone of Object.values(loot.sources))for(const drop of zone.drops){
   }
 }
 assert.equal(allBosses.size,238);
-assert.equal(localized.size,188);
+assert.equal(localized.size,198);
 assert.equal(dropBossName({npcId:10502,boss:"Lady Illucia Barov"},"ru"),"Леди Иллюсия Баров");
 assert.equal(dropBossName({npcId:10502,boss:"Other identity"},"ru"),"Other identity");
 assert.equal(dropBossName({npcId:10504,boss:"Lady Illucia Barov"},"ru"),"Lady Illucia Barov");
-console.log("PASS 188 localized Forever bosses and canonical English for all 238 NPCs");
+console.log("PASS 198 localized Forever bosses and canonical English for all 238 NPCs");
 assert.deepEqual(book["blackrock-spire"].samples["10430/12709"],[19.3,3468,12]);
 assert.deepEqual(book.stratholme.samples["10997/22403"],[17.9,2173,4]);
 
