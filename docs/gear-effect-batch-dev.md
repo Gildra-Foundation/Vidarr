@@ -1,0 +1,32 @@
+# Пакетная проверка 53 оставшихся предметов Forever
+
+Исходный список находится в forever-defense-pools-dev/remaining.csv. Для всех предметов сохраняются профиль, слот, источники, идентификаторы эффектов и хеши последовательностей урона. Числа из двух разных профилей напрямую не сравниваются. При одинаковом уроне с копией без эффекта допуск требует отдельного обоснования.
+
+```sh
+cd scripts/forever-auction
+sh reference/build.sh "$WOWSIMS_SRC" "$PAIR" --pair-batch-control
+sh reference/build.sh "$WOWSIMS_SRC" "$ATTACK" --attack-control
+sh build-engine.sh "$FOREVER_SRC" "$ENGINE" --force-dev
+sh build-engine.sh "$FOREVER_SRC" "$PROBE" --force-control
+sh build-engine.sh "$FOREVER_SRC" "$CAST" --caster-dev
+sh build-engine.sh "$FOREVER_SRC" "$METER" --caster-control
+mkdir -p "$OUT" "$REF"
+cp "$PAIR/score-pair" "$REF/score"
+cp "$PAIR/score-pair-effect" "$REF/score-effect"
+cp "$PAIR/WOWSIMS-REVISION" "$REF/"
+cp "$REMAINING" "$OUT/remaining.csv"
+ids=$(awk -F';' 'NR>1 {print $1}' "$REMAINING")
+python3 verify_effect_batch.py --database "$DB" --bundle "$ENGINE" --reference "$REF" --probe "$ATTACK" --output "$OUT/ref" $ids
+python3 verify_effect_components.py --database "$DB" --bundle "$ENGINE" --reference "$OUT/ref" --probe "$PROBE" --output "$OUT/native"
+python3 verify_batch_events.py --database "$DB" --bundle "$ENGINE" --reference "$PAIR" --folder "$OUT"
+python3 verify_cast_items.py --database "$DB" --bundle "$CAST" --probe "$METER" --folder "$OUT"
+python3 export_quiet.py --folder "$OUT" --database "$DB"
+cmp native-quiet.json "$OUT/native-quiet.json"
+python3 verify_quiet_swaps.py --database "$DB" --bundle "$CAST" --folder "$OUT/preview"
+python3 verify_cast_swaps.py --database "$DB" --bundle "$CAST" --folder "$OUT/swaps"
+PYTHONPATH=.. python3 -c 'from gear_effect_batch_audit import audit; import sys; print(len(audit(sys.argv[1])))' "$OUT"
+```
+
+Контрольный набор намеренно использует охотника для 12243 и 273819. ForeverSims отклонил их у друида. В каталоге rejected архива оставлены первичные измерения до смены профиля. При повторе обе стороны сразу используют охотника.
+
+На неподвижной цели типа Dragonkin у посоха 11750 и клинка 17780 вероятность равна числу срабатываний в минуту, умноженному на длительность успешного заклинания в секундах с нижней границей 1,5 и делённому на 60. Ограничения повторных срабатываний составляют 10 и 100 мс. Для 22268 проверены вероятность 8%, прибавка 70 к силе заклинаний и время 10 секунд. Данные взяты из закреплённой версии WoWSims, файлов items_weapons.go, items_trinkets.go, sim/core/procs.go и таблицы spells_auto_gen.go. Изменённый бой, другой профиль и другая версия адаптера отклоняются.
