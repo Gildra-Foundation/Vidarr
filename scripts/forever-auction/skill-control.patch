@@ -1,0 +1,25 @@
+--- a/engine-rs/src/bin/gildra_score.rs
++++ b/engine-rs/src/bin/gildra_score.rs
+@@ -92,3 +92,13 @@
+     };
+-    let config = Config::with_gear_bonus(profile, catalog, delta)?;
++    // Offline reference only. Reintroduce a removed skill directly after
++    // parsing gear so that the control does not reuse the effect-text parser.
++    let skill = profile.as_object_mut().and_then(|p| p.remove("control_skill"));
++    let mut config = Config::with_gear_bonus(profile, catalog, delta)?;
++    if let Some(name) = skill {
++        let kind = name.as_str().ok_or("Expected a skill name")?;
++        if !matches!(kind, "Bow" | "Dagger" | "Fist Weapon") {
++            return Err("Unexpected control skill".into());
++        }
++        *config.weapon_skill_bonus.entry(kind.to_string()).or_default() += 1;
++    }
+     let results = spec_sim::run_range(&config, 0, config.iterations);
+@@ -101,2 +111,7 @@
+               "unresolvedSets":config.unresolved_set_bonuses});
++    answer["skill"] = json!({
++        "bonuses":config.weapon_skill_bonus,
++        "main":config.skill(&config.mh), "off":config.skill(&config.oh),
++        "ranged":config.skill(&config.ranged),
++    });
+     if config.piercing > 0 {

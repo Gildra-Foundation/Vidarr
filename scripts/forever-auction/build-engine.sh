@@ -27,6 +27,9 @@ case "${3:-}" in
     --ranged-control)
         (cd "$scratch" && git apply "$here/slot-control.patch" && git apply "$here/ranged-control.patch")
         ;;
+    --skill-control)
+        (cd "$scratch" && git apply "$here/skill-control.patch" && git apply "$here/slot-control.patch" && git apply "$here/health-control.patch")
+        ;;
     --health-control)
         (cd "$scratch" && git apply "$here/slot-control.patch" && git apply "$here/health-control.patch")
         ;;
