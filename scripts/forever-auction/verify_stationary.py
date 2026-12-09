@@ -20,7 +20,7 @@ from verify_native_drops import controls, neutral_data
 from verify_utility import primary
 
 
-def run(database,bundle,reference,probe,report,specs,*,effects=EFFECTS,convert=project):
+def run(database,bundle,reference,probe,report,specs,*,effects=EFFECTS,convert=project,excluded=()):
     for folder in (bundle,probe):
         require((folder/"FOREVERSIMS-REVISION").read_text().strip()==REVISIONS["native"],"Wrong native revision")
     require((bundle/"JUSTICE-REVISION").read_text().strip()==PATCH and
@@ -38,6 +38,9 @@ def run(database,bundle,reference,probe,report,specs,*,effects=EFFECTS,convert=p
                 require(sources,"No loot source")
                 for index in player.eligible_slots(item):
                     slot = NATIVE_SLOTS[index]
+                    if (spec,ident,slot) in excluded:
+                        skipped.append([spec,ident,slot,"Separate bonus armor channel"])
+                        continue
                     require(ident not in original.values() and EquipLimits(catalog.items).valid(original | {slot:ident}),
                             "Invalid native control")
                     try:
