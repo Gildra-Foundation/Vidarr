@@ -19,9 +19,20 @@ cp "$here/score.rs" "$scratch/engine-rs/src/bin/gildra_score.rs"
 (cd "$scratch" && git apply "$here/justice.patch")
 cp "$here/justice.rs" "$scratch/engine-rs/src/"
 (cd "$scratch" && git apply "$here/second-wind.patch")
+mode=${3:-}
+case "$mode" in
+    --lash-dev) set -- "$1" "$2" --axe-dev ;;
+    --lash-control) set -- "$1" "$2" --axe-control ;;
+esac
 case "${3:-}" in
     --axe-dev|--axe-control|--axe-health-control)
         (cd "$scratch" && git apply "$here/relic.patch" && git apply "$here/rogue-axe.patch")
+        case "$mode" in
+            --lash-dev|--lash-control) (cd "$scratch" && git apply "$here/flame-lash.patch") ;;
+        esac
+        if [ "$mode" = --lash-control ]; then
+            (cd "$scratch" && git apply "$here/lash-control.patch")
+        fi
         if [ "$3" = --axe-health-control ]; then
             (cd "$scratch" && git apply "$here/slot-control.patch" && git apply "$here/health-control.patch")
         elif [ "$3" = --axe-control ]; then
@@ -75,4 +86,9 @@ if [ -z "${3:-}" ] || [ "${3:-}" = --relic-dev ] || [ "${3:-}" = --axe-dev ] || 
     cat "$here/justice.rs" "$here/justice.patch" | sha256sum | cut -d' ' -f1 > "$scratch/bundle/JUSTICE-REVISION"
     sha256sum "$here/second-wind.patch" | cut -d' ' -f1 > "$scratch/bundle/MANA-REVISION"
 fi
+case "$mode" in
+    --lash-dev|--lash-control)
+        sha256sum "$here/flame-lash.patch" | cut -d' ' -f1 > "$scratch/bundle/LASH-REVISION"
+        ;;
+esac
 mv -T "$scratch/bundle" "$dest"

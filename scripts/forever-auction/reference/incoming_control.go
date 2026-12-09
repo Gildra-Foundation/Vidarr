@@ -11,6 +11,7 @@ import (
 func incomingControl(result *proto.RaidSimResult) {
 	p := result.GetRaidMetrics().GetParties()[0].GetPlayers()[0]
 	damage := map[int32]float64{}
+	var casts, hits, misses, crits int32
 	mana := 0.0
 	var procs int32
 	// Damage taken can include self damage. Inspect the encounter side directly.
@@ -26,6 +27,13 @@ func incomingControl(result *proto.RaidSimResult) {
 	}
 	for _, a := range p.GetActions() {
 		for _, t := range a.GetTargets() {
+			if a.GetId().GetSpellId() == 27655 || a.GetId().GetItemId() == 22321 {
+				damage[27655] += t.GetDamage()
+				casts += t.GetCasts()
+				hits += t.GetHits()
+				misses += t.GetMisses()
+				crits += t.GetCrits()
+			}
 			switch id := a.GetId().GetSpellId(); id {
 			case 15438, 1302193, 1308777, 1300782, 27860, 1293539, 17496, 1295065, 21952, 1292039, 1292670, 1291698:
 				if t.GetDamage() > 0 {
@@ -41,7 +49,7 @@ func incomingControl(result *proto.RaidSimResult) {
 		}
 	}
 	if err := json.NewEncoder(os.Stderr).Encode(map[string]any{
-		"taken": p.GetDtps().GetAvg(), "enemyDamage": enemyDamage, "blocks": blocks,
+		"casts": casts, "hits": hits, "misses": misses, "crits": crits, "taken": p.GetDtps().GetAvg(), "enemyDamage": enemyDamage, "blocks": blocks,
 		"damage": damage, "mana": mana, "procs": procs,
 	}); err != nil {
 		panic(err)

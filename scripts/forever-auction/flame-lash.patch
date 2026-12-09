@@ -1,0 +1,36 @@
+--- a/engine-rs/src/config.rs
++++ b/engine-rs/src/config.rs
+@@ -745,6 +745,16 @@
+         let applied = &mut self.item_effects_applied;
+         let unresolved = &mut self.item_effects_unresolved;
+         // Only the verified Forever projection carries this marker. Leave old presets intact.
++        // The adapter verifies the item, a non-orc target and the exact melee-only preset.
++        if item.id == Some(22321) && effect == "Equip: Flame Lash (27656)" {
++            self.item_procs.push(ItemProc {
++                name: "Flame Lash".into(), trigger: "flame_lash".into(), kind: "damage".into(),
++                amount: Some(140.0), school: Some("fire".into()), ppm: Some(1.95),
++                item_id: item.id, item_index: Some(idx), ..Default::default()
++            });
++            applied.push(json!({"item":item.name,"effect":effect,"proc_model":"flame_lash","ppm":1.95}));
++            return;
++        }
+         if item.id == Some(11819) && effect == "Forever: Second Wind (15604)" {
+             self.item_uses.push(ItemUse {
+                 name: item.name.clone(), stat: "second_wind".into(), value: 63.0,
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -1055,7 +1055,13 @@
+             }
+             self.item_icd.insert(key.clone(), self.t);
+             let label = format!("Item - {key}");
+-            if proc.kind == "damage" {
++            if proc.trigger == "flame_lash" && proc.item_id == Some(22321) {
++                let half = 0.4000000059604645 / 2.0;
++                let amount = 140.0 * self.rng.uniform(1.0 - half, 1.0 + half);
++                let (out, mult) = self.spell_outcome(&label, "fire", true);
++                self.row(&label).casts += 1.0;
++                self.deal(&label, amount, "fire", "spell", false, false, 1.0, 0.0, out, mult);
++            } else if proc.kind == "damage" {
+                 let school = proc.school.clone().unwrap();
+                 let (out, m) = if school != "physical" { self.spell_outcome(&label, &school, false) } else { self.melee_outcome(Hand::None, false, Some(&label), true) };
+                 self.row(&label).casts += 1.0;

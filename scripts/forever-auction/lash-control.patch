@@ -1,0 +1,33 @@
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -1050,6 +1050,11 @@
+                 continue;
+             }
+             let chance = match proc.chance { Some(ch) => ch, None => proc.ppm.unwrap_or(0.0) * speed / 60.0 };
++            if proc.trigger == "flame_lash" {
++                self.row("Lash test").casts += 1.0;
++                self.row("Lash test").damage += chance;
++                self.row("Lash test").threat += chance * (1.0 - chance);
++            }
+             if self.rng.random() >= chance {
+                 continue;
+             }
+@@ -1058,6 +1063,8 @@
+             if proc.trigger == "flame_lash" && proc.item_id == Some(22321) {
+                 let half = 0.4000000059604645 / 2.0;
+                 let amount = 140.0 * self.rng.uniform(1.0 - half, 1.0 + half);
++                self.row("Lash test").hits += amount;
++                self.row("Lash test").crits += amount * amount;
+                 let (out, mult) = self.spell_outcome(&label, "fire", true);
+                 self.row(&label).casts += 1.0;
+                 self.deal(&label, amount, "fire", "spell", false, false, 1.0, 0.0, out, mult);
+--- a/engine-rs/src/bin/gildra_score.rs
++++ b/engine-rs/src/bin/gildra_score.rs
+@@ -99,6 +99,7 @@
+     let mut answer =
+         json!({"scores":scores, "stats":config.stats, "unresolved":config.item_effects_unresolved,
+               "unresolvedSets":config.unresolved_set_bonuses});
++    answer["lash"] = json!(results.iter().map(|r| (r.rows.get("Lash test"), r.rows.get("Item - Flame Lash"))).collect::<Vec<_>>());
+     if config.piercing > 0 {
+         let mut rolls = [0_u64; 3];
+         let mut skipped = 0;
