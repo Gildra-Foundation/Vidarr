@@ -57,3 +57,20 @@ class ConditionalEvents(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"Changed main-hand measurements"):
                 measurements(True)
         self.assertEqual(len(measurements(True)),14)
+
+    def test_exact_off_hand_controls(self):
+        from native_conditional_events import CLAW, SHIELDS
+        rows = measurements(off_hand=True)
+        self.assertEqual(set(rows),{("hunter-marksmanship",CLAW)}|{("warrior-fury",i) for i in SHIELDS})
+        for spec,i in rows:
+            with self.assertRaises(ValueError):
+                checked_row(None,spec,"spec",{"main_hand":i},"main_hand",{},{})
+
+    def test_block_damage_and_poison_must_be_observed(self):
+        from export_shield_controls import validate
+        clean = dict(damage={},scores="a",blocks=5,enemyDamage=10)
+        full = clean | dict(damage={"17496":1},scores="b")
+        validate(dict(clean=clean,full=full,attacking=True),"17496")
+        for changed in (dict(blocks=0),dict(damage={}),dict(enemyDamage=0),dict(scores="a")):
+            with self.assertRaises(ValueError):
+                validate(dict(clean=clean,full=full|changed,attacking=True),"17496")

@@ -1,4 +1,4 @@
-"""Translate pinned main-hand procs only for rotations with no melee attacks."""
+"""Translate measured hand effects only when their triggering events are absent."""
 from copy import copy, deepcopy
 from functools import lru_cache
 import hashlib
@@ -43,9 +43,18 @@ TABLE = Path(__file__).with_name("native-conditional-events.json")
 SHA256 = "b3fff28fc81aa44d8a90c11220a8d50ed1b479618476ad57f2e768e1099b3859"
 
 
-@lru_cache(maxsize=2)
-def measurements(additional=False):
+SHIELDS = (7726,13375,274608)
+CLAW = 17738
+OFF_HAND = (*SHIELDS,CLAW)
+OFF_TABLE = Path(__file__).with_name("native-shield-controls.json")
+OFF_HASH = "67b884e427f6cb9ea6342812af3173d9b5ce17815dc7d0528afc90b586f9dc50"
+
+
+@lru_cache(maxsize=3)
+def measurements(additional=False,off_hand=False):
     path,expected = (EXTRA_TABLE,EXTRA_HASH) if additional else (TABLE,SHA256)
+    if off_hand:
+        path,expected = OFF_TABLE,OFF_HASH
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest()!=expected:
         raise ValueError("Changed main-hand measurements")
@@ -57,11 +66,12 @@ def measurements(additional=False):
 
 def checked_row(catalog,spec,engine,gear,slot,trial,encounter):
     ident = gear[slot]
-    record = measurements(ident in ADDITIONAL).get((spec,ident))
-    if (engine!="spec" or slot!="main_hand" or type(ident) is not int or not record
+    off = ident in OFF_HAND
+    record = measurements(ident in ADDITIONAL,off).get((spec,ident))
+    if (engine!="spec" or slot!=("off_hand" if off else "main_hand") or type(ident) is not int or not record
             or digest(encounter)!=ENCOUNTER or record[0]!=digest(catalog.items[ident]) or record[2]!=digest(trial)):
-        raise ValueError("Unverified main-hand rotation")
+        raise ValueError("Unverified hand rotation")
     row = project(catalog,ident,spec)
     if digest(row)!=record[1]:
-        raise ValueError("Changed main-hand translation")
+        raise ValueError("Changed hand translation")
     return row,record[3]
