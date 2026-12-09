@@ -15,15 +15,22 @@ PHRASES = {
 }
 
 
+def expected_runs(rows, worker):
+    shoulders = json.loads((Path(__file__).parent / "fixtures/forever-effect-shoulders.json").read_bytes())
+    if digest(shoulders) != "03e9ffe0ac5da231d203125c524f30a374ff16586205b3c5d481e84e6af68095":
+        raise ValueError("Changed native shoulder control")
+    return [
+        row | {"data": row["data"] | {"revision": worker}
+               | ({"native": shoulders} if row["name"] == "new" else {})}
+        for row in rows
+    ]
+
+
 def valid(before, after, replay, registry, smoke, root):
     # The independent replay script measures the complete candidate domain.
     # Pin its input and result so two matching but altered captures cannot pass.
     if not (
-        [
-            row | {"data": row["data"] | {"revision": smoke["foreverWorker"]}}
-            for row in before["runs"]
-        ]
-        == after["runs"]
+        expected_runs(before["runs"], smoke["foreverWorker"]) == after["runs"]
         and digest(before["runs"])
         == "bb49669d8dc6f8389100627f42db3ae932cdba58a1fda5a0f3d2dcde7c18b663"
         and digest(replay)

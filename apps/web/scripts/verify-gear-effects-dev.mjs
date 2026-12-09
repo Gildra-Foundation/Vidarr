@@ -154,6 +154,11 @@ try {
     if(worker){
       assert.match(worker,/^[0-9a-f]{40}$/);
       for(const row of baseline)row.data.revision=worker;
+      if(!regen&&!partial){
+        const prior=baseline.find(r=>r.name==="new").data;
+        assert.deepEqual(prior.native,{unsupported:true});
+        prior.native=JSON.parse(readFileSync(new URL("../../../scripts/fixtures/forever-effect-shoulders.json",import.meta.url)));
+      }
       if(regen)for(const {name,data} of runs){
         if(!["new","both"].includes(name))continue;
         const old=baseline.find(r=>r.name===name);

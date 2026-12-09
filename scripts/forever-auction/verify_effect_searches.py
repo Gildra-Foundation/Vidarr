@@ -108,7 +108,25 @@ def screens(reports, phase, rows):
     require(not expected, "Missing screen")
 
 
-def verify(database, bundle, reports, before_only, worker=None):
+def shoulders(catalog, winner, native):
+    expected = json.loads((Path(__file__).resolve().parents[1] /
+                           "fixtures/forever-effect-shoulders.json").read_bytes())
+    if native is not None:
+        from native_loot import compare
+        profile = deepcopy(demos()["mage-fire"])
+        player = profile["raid"]["parties"][0]["players"][0]
+        player.update(profession1="Engineering", profession2="Tailoring")
+        player["equipment"]["items"][2] = {}
+        control = PlayerGear(import_request(profile), catalog)
+        book = Buyouts([])
+        add_drops(book, ["shadowfang-keep"], control.faction)
+        result = compare(native, "mage-fire", control, book, winner["changes"],
+                         verify=True, winner=winner, budget=0, slots=[2])
+        require(result == expected, "Different native comparison for item 3748")
+    return expected
+
+
+def verify(database, bundle, reports, before_only, worker=None, native=None):
     catalog = MarketCatalog.load(database)
     require(
         (bundle / "WOWSIMS-REVISION").read_text().strip() == WOWSIMS, "Wrong engine"
@@ -181,6 +199,9 @@ def verify(database, bundle, reports, before_only, worker=None):
             )
             for row in before["runs"]:
                 row["data"]["revision"] = worker
+            first = before["runs"][0]["data"]
+            require(first["native"] == {"unsupported": True}, "Unexpected old shoulder control")
+            first["native"] = shoulders(catalog, first["bestDps"], native)
         require(before["runs"] == after["runs"], "Search changed after deployment")
         require(
             json.loads((reports / "replay.json").read_bytes()) == proof,
@@ -196,4 +217,5 @@ if __name__ == "__main__":
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--before-only", action="store_true")
     parser.add_argument("--worker")
+    parser.add_argument("--native", type=Path)
     verify(**vars(parser.parse_args()))

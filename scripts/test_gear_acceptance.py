@@ -9,6 +9,20 @@ from gear_acceptance import localized_comparison, set_catalog, retail_browser, l
 
 
 class Acceptance(unittest.TestCase):
+    def test_only_the_new_shoulder_receives_the_measured_native_control(self):
+        from gear_effect_audit import expected_runs
+        before = [dict(name=name, data=dict(native={"unsupported": True}, revision="old"))
+                  for name in ("new", "both")]
+        new, both = expected_runs(before, "worker")
+        trial = new["data"]["native"]
+        self.assertEqual(trial["changes"], {"shoulders": 3748})
+        self.assertEqual(trial["unmodeledUtilitySpell"], 1292150)
+        self.assertEqual(trial["iterations"], 750)
+        self.assertAlmostEqual(trial["dps"] - trial["baseline"], trial["gain"])
+        self.assertEqual(both["data"], {"native":{"unsupported": True}, "revision":"worker"})
+        self.assertEqual(before[0]["data"]["native"], {"unsupported": True})
+
+
     def test_comparison_preserves_small_dps_and_error_in_both_languages(self):
         from gear_hand_audit import comparison_line
         row = dict(baseline=1001, dps=1001.01, gain=.00992, standardError=.007121)
