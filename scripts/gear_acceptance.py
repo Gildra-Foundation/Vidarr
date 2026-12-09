@@ -210,6 +210,26 @@ def matches_replay(run, goal, replay):
                 (winner["gain"],replay["gain"]),(winner["gainStandardError"],replay["standardError"]))))
 
 
+def retail_browser(report):
+    """Accept only a complete historical or current set on every screen."""
+    cases = json.loads(Path(__file__).with_name("gear_browser_cases.json").read_text())
+    stats = report["farmStats"]
+    if any(stats[k] != 0 for k in ("flaky", "skipped", "unexpected")):
+        return False
+    if stats["expected"] != len(report["farm"]):
+        return False
+    expanded = stats["expected"] == 132
+    for key in ("farm", "auction"):
+        titles = cases[key] + (cases[key + "Added"] if expanded else [])
+        expected = {(f"{lang}-{width}", title) for lang, width in SCREENS for title in titles}
+        rows = report[key]
+        if len(rows) != len(expected) or any(row["status"] != "passed" for row in rows):
+            return False
+        if {(row["project"], row["title"]) for row in rows} != expected:
+            return False
+    return True
+
+
 def verified_load(data, count, live):
     rows=data["rows"]
     return (len(rows)==data["users"]==count and data["peak"]==2 and
@@ -1880,23 +1900,7 @@ def evaluate(root):
                     r["revision"]==release and r["state"]=="done" and not r["errors"] and not r["overflow"] and r["slots"]==[1]
                     and r["exhaustive"] and r["gain"]==0 and r["changes"]==0 for r in rows))
     def retail_ui():
-        report=read("retail-browser")
-        stats=report["farmStats"]
-        if stats["expected"]!=84 or any(stats[k]!=0 for k in ("flaky","skipped","unexpected")):
-            return False
-        title="reimport and deletion replace all crest balances without resetting slot choices"
-        if {r["project"] for r in report["farm"] if r["title"]==title}!={f"{lang}-{width}" for lang,width in SCREENS}:
-            return False
-        healer="healer routes omit weaker swaps and prefer the safe item in the same slot"
-        if {r["project"] for r in report["farm"] if r["title"]==healer}!={f"{lang}-{width}" for lang,width in SCREENS}:
-            return False
-        for key,n in [("farm",21),("auction",10)]:
-            rows=report[key]
-            if len(rows)!=4*n or not all(r["status"]=="passed" for r in rows):
-                return False
-            if any(len({r["title"] for r in rows if r["project"]==f"{lang}-{width}"})!=n for lang,width in SCREENS):
-                return False
-        return True
+        return retail_browser(read("retail-browser"))
     def healing():
         models=read("healer-swaps")
         if {r["spec"] for r in models}!={65,105,256,257,264,270,1468}:

@@ -5,10 +5,30 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import retail_browser, live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, role_parity, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_retail_browser_requires_every_named_case_on_each_screen(self):
+        cases = json.loads(Path(__file__).with_name("gear_browser_cases.json").read_text())
+        for expanded in (False, True):
+            report = {"farmStats": dict(expected=132 if expanded else 84, flaky=0, skipped=0, unexpected=0)}
+            for key in ("auction", "farm"):
+                titles = cases[key] + (cases[key + "Added"] if expanded else [])
+                report[key] = [dict(project=project, title=t, status="passed")
+                               for project in ("ru-390", "ru-1440", "en-390", "en-1440") for t in titles]
+            self.assertEqual(len(report["auction"]), 76 if expanded else 40)
+            self.assertTrue(retail_browser(report))
+            for key in ("auction", "farm"):
+                for change in (dict(title="substitute"), dict(status="failed"), dict(project="en-390"),
+                               dict(title=report[key][1]["title"])):
+                    bad = deepcopy(report)
+                    bad[key][0].update(change)
+                    self.assertFalse(retail_browser(bad))
+                self.assertFalse(retail_browser({**report, key: report[key][1:]}))
+            report["farmStats"]["flaky"] = 1
+            self.assertFalse(retail_browser(report))
+
     def test_healer_routes_use_their_own_evidence_and_reject_partial_upgrades(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
