@@ -5,7 +5,7 @@ checkout=${1:?expected WoWSims Forever Git checkout}
 dest=${2:?expected new reference bundle directory}
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revisions"]["wowSims"])' "$here/../coverage.json")
-case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control|--attack-control|--incoming-control|--mana-control|--defense-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
+case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control|--attack-control|--incoming-control|--mana-control|--defense-control|--pair-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
 test ! -e "$dest"
 mkdir -p "$(dirname "$dest")"
 dest="$(cd "$(dirname "$dest")" && pwd)/$(basename "$dest")"
@@ -113,6 +113,29 @@ fi
 if [ "${3:-}" = --item-registry ]; then
   cp "$here/item_registry.go" "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/item-registry ./cmd/gildra-probe)
+fi
+if [ "${3:-}" = --pair-control ]; then
+  # Keep the regular score and set-delta executables unchanged.
+  file=sim/common/forever/stat_bonus_procs_auto_gen.go
+  cp "$scratch/$file" "$scratch/original.go"
+  cp "$here/pair_rates.go" "$here/effect_control.go" "$scratch/sim/core/"
+  sed -i '/^func RegisterAllProcs() {/a\
+    shared.NewSpellDataDamageProc(shared.SpellDataProc{TriggerSpellID: 17506, BuffSpellID: 17506, IsWeaponProc: true}, []shared.ItemVariant{{ItemID: 13408, ItemName: "Soul Breaker"}})\
+    shared.NewSpellDataDamageProc(shared.SpellDataProc{TriggerSpellID: 18656, BuffSpellID: 18656, IsWeaponProc: true}, []shared.ItemVariant{{ItemID: 14576, ItemName: "Ebon Hilt of Marduk"}})' "$scratch/$file"
+  sed -i '/^[[:space:]]*sim.RegisterAll()$/i core.InstallPairRates()' "$scratch/cmd/gildra-probe/main.go"
+  (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair ./cmd/gildra-probe)
+  sed -i '/^[[:space:]]*sim.RegisterAll()$/a core.InstallEffectControls()' "$scratch/cmd/gildra-probe/main.go"
+  (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair-effect ./cmd/gildra-probe)
+  sed 's/^func main() {/func scoreStream() {/' "$here/score.go" > "$scratch/cmd/gildra-probe/main.go"
+  sed '/^[[:space:]]*sim.RegisterAll()$/i core.InstallPairRates()' "$here/set_delta.go" > "$scratch/cmd/gildra-probe/set_delta.go"
+  cat > "$scratch/sim/core/gear_control.go" <<'GO'
+package core
+func (e *Equipment) GearControlBonuses() SetBonusCollection { return e.getSetBonuses() }
+GO
+  (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/set-delta-pair ./cmd/gildra-probe)
+  rm "$scratch/cmd/gildra-probe/set_delta.go" "$scratch/sim/core/gear_control.go"
+  mv "$scratch/original.go" "$scratch/$file"
+  rm "$scratch/sim/core/pair_rates.go" "$scratch/sim/core/effect_control.go"
 fi
 # Build a separate one-shot comparator. Keep the primary scorer unchanged.
 rm -f "$scratch/cmd/gildra-probe/set_control.go"

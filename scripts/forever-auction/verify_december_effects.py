@@ -40,13 +40,15 @@ def run(database,candidate,release,comparison,report,part):
     raw = read_candidate(candidate)
     new = MarketCatalog(raw["items"],raw["randomSuffixes"],raw["enchants"])
     verify_change(old,new)
-    bundle,revision = (release,WOWSIMS) if part=="release" else (comparison,CANDIDATE)
+    isolated = part=="isolated"
+    bundle,revision = (release,WOWSIMS) if part=="release" or isolated else (comparison,CANDIDATE)
     require((bundle/"WOWSIMS-REVISION").read_text().strip()==revision,"Wrong comparison revision")
-    if part!="release":
+    if part!="release" and not isolated:
         require((bundle/"COMPARISON-MODE").read_text().strip()==("--disabled" if part=="disabled" else "comparison"),
                 "Wrong comparison build mode")
     rows = []
-    with Reference(bundle/"score") as direct, Reference(bundle/"score-effect") as probe:
+    binary = "score-pair" if isolated else "score"
+    with Reference(bundle/binary) as direct, Reference(bundle/(binary+"-effect")) as probe:
         def score(q):
             values = direct.score(q)
             require(values==probe.score(q) and len(values)==750 and min(values)>0,"Different probe")
@@ -74,8 +76,12 @@ def run(database,candidate,release,comparison,report,part):
         swaps = [dict(old=i,base=digest(v),trial=digest(results[-1][1]),**paired(v,results[-1][1],1))
                  for i,v in results[:-1]]
     require(len(rows)==11,"Different placement count")
-    report.write_text(json.dumps(dict(revision=revision,catalog=CATALOG_SHA256 if part=="release" else DATABASE,
-                                      samples=750,rows=rows,swaps=swaps),indent=2)+"\n")
+    result = dict(revision=revision,catalog=CATALOG_SHA256 if part=="release" or isolated else DATABASE,
+                  samples=750,rows=rows,swaps=swaps)
+    if isolated:
+        result.update(offlineOnly=True,source=CANDIDATE,pairRates=RATES,
+                      binary=hashlib.sha256((bundle/binary).read_bytes()).hexdigest())
+    report.write_text(json.dumps(result,indent=2)+"\n")
 
 
 def validate(release, comparison, disabled):
@@ -111,5 +117,5 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("database","candidate","release","comparison","report"):
         parser.add_argument("--"+name,type=Path,required=True)
-    parser.add_argument("--part",choices=("release","comparison","disabled"),required=True)
+    parser.add_argument("--part",choices=("release","comparison","disabled","isolated"),required=True)
     run(**vars(parser.parse_args()))
