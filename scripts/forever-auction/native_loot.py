@@ -28,6 +28,7 @@ import native_stoneflower
 import native_trueaim
 import native_stationary
 import native_dispels
+import native_survival
 import native_axes
 import native_reactive
 import native_second_wind
@@ -212,6 +213,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                   native_swine if candidate==native_swine.ITEM else
                   native_second_wind if candidate==native_second_wind.ITEM else
                   native_reactive if candidate in native_reactive.ITEMS else
+                  native_survival if candidate in native_survival.EFFECTS else
                   native_dispels if candidate in native_dispels.EFFECTS or candidate in native_dispels.TRINKETS else
                   native_stationary if candidate in native_stationary.EFFECTS else
                   native_stoneflower if candidate==native_stoneflower.ITEM else
@@ -291,13 +293,13 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             player.catalog,candidate,target,trial_gear,control,trial,player.request["encounter"])
         source = catalog_data(bundle,engine,ids,[row])
     elif projection:
-        if ((regen and projection is not native_stoneflower) or piercing or
+        if ((regen and projection not in (native_stoneflower,native_survival)) or piercing or
                 (target is not None and projection is not native_conditional_events)):
             raise ValueError("Unverified single-item combination")
         slot, = changed
         if projection is native_axes:
             native_axes.validate(bundle,spec)
-        if projection in (native_reactive,native_dispels,native_axes) or (projection is native_conditional_events and
+        if projection in (native_reactive,native_dispels,native_axes,native_survival) or (projection is native_conditional_events and
                                              candidate in native_conditional_events.OFF_HAND + tuple(native_conditional_events.RESOURCE)):
             native_reactive.validate_request(player.request)
         if projection is native_swine and spec in ("rogue-combat","warrior-fury") and original["hands"]:
@@ -403,7 +405,10 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         context["noIncomingMelee"] = True
     if projection is native_relics and candidate!=native_relics.TOTEM:
         context["unmodeledUtilitySpells"] = [player.catalog.items[candidate]["itemEffects"][0]["buffId"]]
-    if projection is native_dispels and candidate in (273293,273839,18370):
+    if projection is native_survival:
+        context["noIncomingMelee"] = True
+        context["unmodeledUtilitySpells"] = list(native_survival.EFFECTS[candidate])
+    elif projection is native_dispels and candidate in (273293,273839,18370):
         context["noIncomingMelee"] = True
     elif projection is native_dispels and candidate in native_dispels.TRINKETS:
         context["unmodeledUtilitySpells"] = list(native_dispels.TRINKETS[candidate])
@@ -414,7 +419,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             raise ValueError("Different utility result")
         context["unmodeledUtilitySpell"] = native_utility.SPELLS[candidate]
     if regen:
-        if projection is not native_stoneflower:
+        if projection not in (native_stoneflower,native_survival):
             native_regen.verify(after,expected_result)
         context["unmodeledHealthPer5"] = regen
     if target is not None and projection is not native_conditional_events:
