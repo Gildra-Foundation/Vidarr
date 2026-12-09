@@ -26,6 +26,7 @@ import native_skills
 import native_ironweave
 import native_stoneflower
 import native_trueaim
+import native_stationary
 import native_dire_offhand
 from native_hand_controls import bind, checked_row
 from player_gear import SLOTS as WIRE, Worn
@@ -192,6 +193,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
     projection = (native_trueaim if candidate==native_trueaim.ITEM else
+                  native_stationary if candidate in native_stationary.EFFECTS else
                   native_stoneflower if candidate==native_stoneflower.ITEM else
                   native_skills if candidate in native_skills.ITEMS else
                   native_ironweave if candidate in native_ironweave.ITEMS else None)
@@ -344,6 +346,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     def limitations(row):
         return dict(effects=row.get("unresolved"),sets=row.get("unresolvedSets"),stats=row.get("unmodeledStats"))
     context = {}
+    if projection is native_stationary:
+        context["unmodeledUtilitySpells"] = list(native_stationary.EFFECTS[candidate])
     if utility:
         if not dire and digest(after)!=expected_result:
             raise ValueError("Different utility result")
