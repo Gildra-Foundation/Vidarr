@@ -15,6 +15,7 @@ import gear_tank_load
 import gear_tank_mixed
 import gear_tank_roster
 import gear_utility_audit
+import gear_utility_extra
 from verify_tank_alternatives import require
 
 RELEASES = (
@@ -24,6 +25,7 @@ RELEASES = (
     ("forever-piercing-dev", gear_piercing_audit.audit),
     ("forever-highland-dev", gear_highland_audit.audit),
     ("forever-utility-dev", gear_utility_audit.audit),
+    ("forever-utility-extra-dev", gear_utility_extra.audit),
 )
 
 
@@ -55,10 +57,30 @@ def chain(root):
     return steps
 
 
+def healer_routes(root, historical):
+    folder = root/"retail-healer-conditions-dev"
+    matrix = json.loads((folder/"matrix-check.json").read_bytes())
+    proof = json.loads((folder/"healer-routes.json").read_bytes())
+    require(proof.get("version")==2 and matrix["checks"]==historical["checks"],
+            "Unexpected healer matrix or legacy evidence")
+    paths = {"healer-swaps", "healer-routes", "conditions", "echo"}
+    require(set(matrix["sha256"])==paths and
+            matrix["sha256"]["healer-swaps"]==historical["sha256"]["healer-swaps"],
+            "Different healer source comparisons")
+    # The small archive contains only this section of the matrix. The rest
+    # was independently checked against the historical evidence above.
+    current = gear_acceptance.evaluate(folder)
+    require(current["checks"]["healerRoutes"]=="pass" and
+            all(current["sha256"][name]==matrix["sha256"][name] for name in paths),
+            "Healer route replay or inputs changed")
+    return dict(counts=proof["counts"], sha256=matrix["sha256"])
+
+
 def evaluate(root):
     historical = gear_acceptance.evaluate(root/"holy-dev")
     require(historical == json.loads((root/"holy-dev/gear-gates.json").read_bytes()),
             "Historical gate results or evidence changed")
+    healing = healer_routes(root, historical)
     forever = chain(root)
     mixed = root/"retail-mixed-dev"
     pair = gear_tank_mixed.audit(mixed, "dev")
@@ -73,7 +95,11 @@ def evaluate(root):
             ("web", "api", "simulation", "edge", "postgres", "forever-market")), "Wrong DEV release")
     require(smoke["status"] == json.loads((mixed/"smoke-final.json").read_bytes())["status"]
             and smoke["guestSaved"] == 0 and smoke["unverifiedRaidRequest"] in (400, 422), "DEV smoke changed")
+    current = json.loads((root/"forever-utility-extra-dev/smoke-final.json").read_bytes())
+    require(current["status"]==smoke["status"] and current["simulationImage"]==smoke["simulationImage"]
+            and current["locations"]==31, "DEV endpoint regression")
     return dict(historicalChecks=historical["checks"], forever=forever, mixed=pair, roster=roster, load=load,
+                healerRoutes=healing, latestSmoke=current,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
 
 
