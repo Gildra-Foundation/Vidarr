@@ -7,6 +7,7 @@ from pathlib import Path
 
 import gear_acceptance
 import gear_area_audit
+import gear_dalrend_audit
 import gear_highland_audit
 import gear_justice_audit
 import gear_passive_audit
@@ -31,6 +32,7 @@ RELEASES = (
     ("forever-utility-extra-dev", gear_utility_extra.audit),
     ("forever-justice-dev", gear_justice_audit.audit),
     ("forever-silksand-dev", gear_silksand_audit.audit),
+    ("forever-dalrend-dev", gear_dalrend_audit.audit),
 )
 
 
@@ -104,11 +106,37 @@ def evaluate(root):
     queue = {"four": gear_tank_queue.audit(gear_tank_queue.read(queued/"four.json"), "four", latest)}
     if (queued/"pair.json").is_file():
         queue["pair"] = gear_tank_queue.audit(gear_tank_queue.read(queued/"pair.json"), "pair", latest)
-    current = json.loads((root/RELEASES[-1][0]/"smoke-final.json").read_bytes())
+    admission = root/"retail-tank-admission-dev"
+    reserved = {group: gear_tank_queue.audit(gear_tank_queue.read(admission/(group+".json")),
+                                            group, latest, admission=True)
+                for group in ("pair", "four")}
+    controls = root/RELEASES[-1][0]/"ui"
+    for path in controls.iterdir():
+        require(path.read_bytes() == (admission/"dalrend-web"/path.name).read_bytes(),
+                "Changed Dal Rend UI after the web release")
+    previous_four = gear_tank_queue.read(queued/"four.json")["rows"]
+    current_four = gear_tank_queue.read(admission/"four.json")["rows"]
+    for old, new, result in zip(previous_four, current_four, reserved["four"], strict=True):
+        # The previous capture did not record encounter or token ids. Compare
+        # every other field, including duplicate drops and rejected candidates.
+        comparable = [{k: v for k, v in t.items() if k not in ("encounter", "token")} for t in new["targets"]]
+        require(old["targets"] == comparable, "Changed all-slot results after admission control")
+        result["previousMatches"] = len(comparable)
+    worker = gear_tank_queue.read(root/RELEASES[-1][0]/"smoke-final.json")
+    before = gear_tank_queue.read(admission/"smoke-before.json")
+    current = gear_tank_queue.read(admission/"smoke-final.json")
+    for snapshot, image in ((before, worker["webImage"]), (current, "wowarcana-dev-web:1649518e8")):
+        require(snapshot["webImage"] == image and snapshot["origin"] == smoke["origin"]
+                and snapshot["foreverWorker"] == worker["foreverWorker"] == gear_dalrend_audit.NEW
+                and snapshot["simulationImage"] == worker["simulationImage"]
+                and snapshot["status"] == worker["status"] and snapshot["guestSaved"] == 0
+                and snapshot["unverifiedRaidRequest"] == 400 and snapshot["locations"] == 31
+                and all(snapshot[k] == "healthy" for k in ("web","api","simulation","edge","postgres","forever-market")),
+                "Incorrect tank admission release")
     require(current["status"]==smoke["status"] and current["simulationImage"]==smoke["simulationImage"]
             and current["locations"]==31, "DEV endpoint regression")
     return dict(historicalChecks=historical["checks"], forever=forever, mixed=pair, roster=roster, load=load,
-                healerRoutes=healing, queue=queue, latestSmoke=current,
+                healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=current,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
 
 
