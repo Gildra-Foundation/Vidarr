@@ -12,6 +12,7 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const justice=process.argv.includes("--justice");
 const additional=process.argv.includes("--utility-extra");
 const utility=additional||process.argv.includes("--utility");
 const highland=process.argv.includes("--highland");
@@ -20,11 +21,18 @@ const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=utility||highland||piercing||passive;
+assert([justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=additional ? [
+const controls=justice ? [
+  {state:"fury-empty",spec:"warrior-fury",index:12},
+  {state:"combat-empty",spec:"rogue-combat",index:12},
+  {state:"ret-empty",spec:"paladin-retribution",index:13},
+  {state:"fury-swap",spec:"warrior-fury",index:13,old:273298},
+  {state:"ret-swap",spec:"paladin-retribution",index:12,old:274615},
+].map(r=>({...r,slot:r.index===12?"trinket1":"trinket2",location:"blackrock-depths",
+  item:11815,npc:9019,bossRu:"Император Дагран Тауриссан",scored:5})) : additional ? [
   {state:"seal",spec:"warrior-fury",index:10,slot:"finger1",location:"shadowfang-keep",item:6321,npc:3887,bossRu:"Барон Сребролен"},
   {state:"seal-ret",spec:"paladin-retribution",index:10,slot:"finger1",location:"shadowfang-keep",item:6321,npc:3887,bossRu:"Барон Сребролен"},
   {state:"spirit",spec:"priest-shadow",index:10,slot:"finger1",location:"razorfen-kraul",item:6693,npc:4421,bossRu:"Чарлга Остробок"},
@@ -209,7 +217,7 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(highland||utility){
+        if(highland||utility||justice){
           profileCaveat=lang==="ru"?"У примера своя экипировка и ротация. Часть эффектов может не учитываться.":
             "This preset uses its own gear and rotation. Some effects may be missing.";
           assert(content.includes(profileCaveat));
