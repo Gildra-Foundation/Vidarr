@@ -114,6 +114,8 @@ async function alternatives(mode,capacity="1") {
     const tank={...row.tank,profile,samples:749};
     if(!id&&profile==="magic"&&mode==="baseFailed")return new Response(null,{status:503});
     if(!id&&mode==="baseDeath")tank.deaths=1;
+    if(mode==="secondRejected"&&id===1&&profile==="melee")tank.dtps+=400;
+    if(mode==="secondRejected"&&id===3&&profile==="mixed")tank.dtps+=400;
     if(id===3&&profile==="mixed"){
       if(mode==="mixedRisk")tank.dtps+=400;
       if(mode==="mixedDeath"&&seed==="5187329")tank.deaths=1;
@@ -151,11 +153,22 @@ for(const mode of ["missing","death","worse","mixedRisk","mixedDeath","wrongSeed
 }
 for(const mode of ["safe","baseDeath","baseFailed","allBad"]){
   const {targets,calls}=await alternatives(mode);
-  assert.equal(calls.length,mode==="baseFailed"?19:mode==="allBad"?35:21);
+  if(mode==="allBad"){
+    for(const id of [1,4])assert.deepEqual(calls.filter(c=>c[0]===id).map(c=>c[1]),["melee","magic"]);
+    assert.equal(targets.find(t=>t.itemId===3).tank.length,3);
+  }
+  assert.equal(calls.length,mode==="baseFailed"?19:mode==="allBad"?25:21);
   assert.deepEqual(targets.filter(routeTarget).map(t=>t.itemId),mode==="safe"?[3,2]:mode==="allBad"?[2]:[]);
 }
 await assert.rejects(alternatives("cancel"),/cancelled/);
 console.log("PASS tank alternatives, three baselines, slot order, fallback, cancellation and no stale trials");
+for(const capacity of ["1","2"]){
+  const {targets,calls}=await alternatives("secondRejected",capacity);
+  assert.deepEqual(targets.filter(routeTarget).map(t=>t.itemId),[2,4]);
+  assert.deepEqual(calls.filter(([id])=>id===1).map(c=>c[1]),["melee","magic"]);
+  assert.equal(calls.filter(([id])=>id===4).length,7);
+  assert.equal(targets.find(t=>t.itemId===4).tank[2].after.samples,3745);
+}
 for(const mode of ["safe","worse","missing","baseFailed","baseDeath","mixedDeath","mixedRisk","wrongSeed","allBad"]){
   const serial=await alternatives(mode);
   const parallel=await alternatives(mode,"2");

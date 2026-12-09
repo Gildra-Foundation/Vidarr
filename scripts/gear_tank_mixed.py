@@ -89,20 +89,21 @@ def audit(folder, live=None):
     for report in old:
         spec = report["spec"]
         source = trials[spec, 0]
-        selected, measured = {}, set()
+        selected, measured, leaders = {}, set(), {}
         for r in sorted(report["rows"], key=lambda r: (-r["percent"], -r["gain"], r["itemId"])):
             slot, item = r["slot"], r["itemId"]
             if slot in selected:
                 continue
             measured.add(item)
+            leaders.setdefault(slot, item)
             if all(compare(ref, trials[spec, item][k]) in ("lower", "uncertain")
                    for k, ref in source.items()):
                 selected[slot] = item
         winners[spec] = selected
         if live:
             observed = read(live + str(spec))
-            require(int(observed["spec"]) == spec and observed["executions"] == 7*(1+len(measured)),
-                    "Unexpected number of executions")
+            require(int(observed["spec"]) == spec, "Unexpected spec")
+            executions = 7
             rows = observed["rows"]
             require(len(rows) == 6 and {r["itemId"] for r in rows} == {r["itemId"] for r in report["rows"]},
                     "Different candidate set")
@@ -112,8 +113,15 @@ def audit(folder, live=None):
                 require(r["eligible"] == (item in selected.values()), "Unsafe recommendation")
                 if item not in measured:
                     continue
-                require([t["before"]["profile"] for t in r["tank"]] == ["melee", "magic", "mixed"],
-                        "Incomplete comparisons")
+                profiles = [t["before"]["profile"] for t in r["tank"]]
+                if profiles == ["melee", "magic"]:
+                    require(item not in leaders.values() and not r["eligible"] and
+                            any(compare(source[k], trials[spec, item][k]) == "higher" for k in profiles),
+                            "Premature exclusion")
+                    executions += 2
+                else:
+                    require(profiles == ["melee", "magic", "mixed"], "Incomplete comparisons")
+                    executions += 7
                 for t, decision in zip(r["tank"], r["comparisons"], strict=True):
                     k = t["before"]["profile"]
                     after = trials[spec, item][k]
@@ -124,6 +132,7 @@ def audit(folder, live=None):
                     require(t["engine"] == "SimulationCraft 1210-01 · 2353129" and
                             same(t["before"], source[k]) and same(t["after"], after) and
                             decision["kind"] == compare(source[k], after), "Service and direct engine differ")
+            require(observed["executions"] == executions, "Unexpected number of executions")
     return winners
 
 

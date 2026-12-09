@@ -6,7 +6,7 @@ import type {FarmSimulationOption} from "./confirmation";
 import type {FarmProgress} from "./types";
 import type {BattleNetSimulationSnapshot} from "../battleNetCharacterDetails";
 
-import {mixedSeeds,tankProfiles} from "./tankComparison";
+import {compareTankDamage,mixedSeeds,tankProfiles} from "./tankComparison";
 
 type Profile=typeof tankProfiles[number];
 type Reading={profile:Profile;dtps:number;dtpsStandardError:number;healing:number;absorption:number;deaths:number;samples:number};
@@ -26,7 +26,7 @@ export function tankReading(row:{engine:string;iterations:number;tank?:Reading;f
 // Compare one replacement per slot in each round. Only the first eligible
 // option in the original EHP order can win, even if an earlier trial failed.
 async function compareTankOptions(options:FarmSimulationOption[],signal:AbortSignal,
-  measure:(option:FarmSimulationOption)=>Promise<TankTrial[]>,canQualify:boolean) {
+  measure:(option:FarmSimulationOption,alternate:boolean)=>Promise<TankTrial[]>,canQualify:boolean) {
   const slots=new Map<string,FarmSimulationOption[]>();
   for(const option of options){
     const slot=option.target.slotType;
@@ -38,7 +38,7 @@ async function compareTankOptions(options:FarmSimulationOption[],signal:AbortSig
     for(const [slot,queue] of slots){
       signal.throwIfAborted();
       const option=queue[round];
-      const trials=await measure(option);
+      const trials=await measure(option,round>0);
       signal.throwIfAborted();
       if(trials.length)option.target.tank=trials;
       if(!canQualify||round+1===queue.length||supportsRoleRoute(option.target))slots.delete(slot);
@@ -134,12 +134,24 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
   // With an incomplete or fatal baseline no replacement can pass all
   // encounters. Keep the leading comparisons for diagnosis in that case.
   const canQualify=baselines.size===tankProfiles.length&&[...baselines.values()].every(r=>!r.deaths);
-  await compareTankOptions(sorted,signal,async option=>{
-    const measured=await run([...baselines.keys()],option);
+  await compareTankOptions(sorted,signal,async (option,alternate)=>{
     const trials:TankTrial[]=[];
-    for(const [profile,before] of baselines){
-      const after=measured.get(profile);
-      if(after)trials.push({engine,before,after});
+    const append=async(profiles:Profile[])=>{
+      const measured=await run(profiles,option);
+      for(const profile of profiles){
+        const before=baselines.get(profile),after=measured.get(profile);
+        if(before&&after)trials.push({engine,before,after});
+      }
+    };
+    // Keep every reading for the visible first choice. Lower-ranked items
+    // cannot enter a route once a single encounter has ruled them out.
+    if(!alternate)await append([...baselines.keys()]);
+    else{
+      await append(["melee","magic"]);
+      if(trials.length===2&&trials.every(t=>{
+        const {kind}=compareTankDamage(t);
+        return kind==="lower"||kind==="uncertain";
+      }))await append(["mixed"]);
     }
     return trials;
   },canQualify);

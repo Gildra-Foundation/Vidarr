@@ -32,7 +32,7 @@ for(const id of [268,581]){
     const old=measured.find(x=>x.itemId===t.itemId&&x.slotType===t.slotType);
     assert.deepEqual(old?.tank?.slice(0,2),t.tank);
   }
-  assert.equal(executions,id===268?28:35);
+  assert.equal(executions,id===268?28:30);
   assert.deepEqual(progress.at(-1),{phase:"simulating",completed:executions,total:executions});
   assert.equal(measured.length,id===268?3:4);
   assert.deepEqual(candidates.filter(routeTarget).map(t=>t.itemId).sort(),id===268?[251135,251153]:[251135]);
