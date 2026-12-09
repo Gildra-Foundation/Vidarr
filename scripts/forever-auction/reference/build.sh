@@ -126,6 +126,10 @@ if [ "${3:-}" = --pair-control ]; then
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair ./cmd/gildra-probe)
   sed -i '/^[[:space:]]*sim.RegisterAll()$/a core.InstallEffectControls()' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair-effect ./cmd/gildra-probe)
+  cp "$here/incoming_control.go" "$scratch/cmd/gildra-probe/"
+  sed -i '/scores = result.GetRaidMetrics()/i incomingControl(result)' "$scratch/cmd/gildra-probe/main.go"
+  (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair-defense ./cmd/gildra-probe)
+  rm "$scratch/cmd/gildra-probe/incoming_control.go"
   sed 's/^func main() {/func scoreStream() {/' "$here/score.go" > "$scratch/cmd/gildra-probe/main.go"
   sed '/^[[:space:]]*sim.RegisterAll()$/i core.InstallPairRates()' "$here/set_delta.go" > "$scratch/cmd/gildra-probe/set_delta.go"
   cat > "$scratch/sim/core/gear_control.go" <<'GO'
