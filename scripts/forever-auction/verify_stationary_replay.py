@@ -18,6 +18,7 @@ def verify(database,folder,bundle,revision,*,cases=CASES,items=ITEMS,request=bod
     reference = json.loads((folder/"complete.json").read_bytes())
     proof = {}
     for key,(spec,slot,zone,count) in cases.items():
+        skipped = excluded[key] if isinstance(excluded,dict) else excluded
         old = json.loads((folder/"before"/(key+".json")).read_bytes())
         case = reference["cases"][key]
         best = old["bestDps"]
@@ -31,7 +32,7 @@ def verify(database,folder,bundle,revision,*,cases=CASES,items=ITEMS,request=bod
         require(old["revision"]==previous and old["engineRevision"]==reference["reference"]
                 and old["domainExhausted"] and old["locations"]==[zone] and old["slots"]==[slot]
                 and old["source"]=="loot" and old["mode"]=="full" and old["budgetCopper"]==0
-                and old["visited"]==int(old["domainSize"])==count+excluded and old["scored"]==count==1+len(case["rows"])
+                and old["visited"]==int(old["domainSize"])==count+skipped and old["scored"]==count==1+len(case["rows"])
                 and old["simulationFights"]==750*count,"Wrong domain")
         require(change["slot"]==SLOTS[slot] and change["item"]=={"id":winner["id"]}
                 and change["oldItem"]=={} and change["acquisition"]=="loot"
@@ -61,7 +62,13 @@ if __name__=="__main__":
     parser.add_argument("--revision")
     parser.add_argument("--reactive",action="store_true")
     parser.add_argument("--wind",action="store_true")
+    parser.add_argument("--defensive",action="store_true")
     args = vars(parser.parse_args())
+    if args.pop("defensive"):
+        import verify_defensive_search as armor
+        args.update(cases=armor.CASES,items=armor.ITEMS,request=armor.body,
+                    excluded={k:int(c[1] in (10,12)) for k,c in armor.CASES.items()},
+                    previous="7ff03ac110b980aca1dcedcce8aaa80899cbaf7d")
     if args.pop("wind"):
         import verify_wind_search as wind
         args.update(cases=wind.CASES,items=wind.ITEMS,request=wind.body,excluded=1,
