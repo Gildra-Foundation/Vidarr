@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import {fetchTankSample,TankWorkerBusy} from "./tankQueue";
 import {roleBuild,roleBuildHeader,roleEngine} from "./roleEngine";
 import {rankRoleTargets,supportsRoleRoute} from "./role";
@@ -72,10 +73,13 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
   // Do not carry measurements across retries, characters or engine versions.
   for(const {target} of options)delete target.tank;
   const sorted=options.filter(o=>o.target.roleGain?.metric==="stamina").sort((a,b)=>rankRoleTargets(a.target,b.target));
-  if(!sorted.length)return 0;
+  if(!sorted.length)return {executions:0,cacheHits:0};
   const url=(process.env.ROTATION_WORKER_URL??"http://127.0.0.1:58082").replace(/\/$/,"");
   const capacity=await tankCapacity(url,signal);
-  let executions=0,engine="";
+  // Multiple sources can resolve to the very same equipped variant. Keep
+  // validated readings only for this search, with a distinct key per stream.
+  const readings=new Map<string,Reading>();
+  let executions=0,cacheHits=0,engine="";
   const total=(tankProfiles.length-1+mixedSeeds.length)*(sorted.length+1);
   const sample=async(profile:Profile,option?:FarmSimulationOption,seed?:string)=>{
     signal.throwIfAborted();
@@ -83,18 +87,23 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
     if(prepared.removedSlots.length)throw new Error("extra_slot_removed");
     const expected=option?.candidate.variants.find(v=>v.key===option.variantKey)?.resolution?.engine;
     if(option&&expected!==engine)throw new Error("simulation_version_changed");
+    const body=JSON.stringify({spec,scenario:"single-target",fightLengthSeconds:120,targets:1,
+      precision:"auction-finalist",actionListMode:"native",
+      talentLoadout:armory.activeTalentLoadout,armory:{profile:armory.profile,specializations:armory.specializations,equipment:prepared.equipment},
+      ...(option?{gearChanges:prepared.changes}:{})});
+    const key=createHash("sha256").update(JSON.stringify([roleBuild,profile,seed])).update(body).digest("hex");
+    const cached=readings.get(key);
+    if(cached){cacheHits++;return {...cached};}
     progress({phase:"simulating",completed:executions++,total});
     const res=await fetchTankSample(url+"/v1/wow/rotation/simulations",capacity,signal,{
       headers:{"Content-Type":"application/json","X-Gildra-Tank-Profile":profile,[roleBuildHeader]:roleBuild,...(seed?{"X-Gildra-Tank-Seed":seed}:{})},
-      body:JSON.stringify({spec,scenario:"single-target",fightLengthSeconds:120,targets:1,
-        precision:"auction-finalist",actionListMode:"native",
-        talentLoadout:armory.activeTalentLoadout,armory:{profile:armory.profile,specializations:armory.specializations,equipment:prepared.equipment},
-        ...(option?{gearChanges:prepared.changes}:{})})});
+      body});
     if(!res.ok||res.headers.get(roleBuildHeader)!==roleBuild||res.headers.get("x-gildra-engine")!=="simulationcraft")throw new Error("simulation_unavailable");
     if(seed&&res.headers.get("X-Gildra-Tank-Seed")!==seed)throw new Error("unverified_tank_seed");
     const row=await res.json();
     const reading=tankReading(row,profile,750,engine);
     engine=row.engine;
+    readings.set(key,reading);
     return reading;
   };
   // Keep the search order between items. Only independent simulations of
@@ -161,5 +170,5 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
     return trials;
   },canQualify);
   progress({phase:"simulating",completed:executions,total:executions});
-  return executions;
+  return {executions,cacheHits};
 }

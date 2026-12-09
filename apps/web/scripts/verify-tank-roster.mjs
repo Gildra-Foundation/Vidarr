@@ -39,10 +39,11 @@ for(const spec of ids.map(Number)){
     };
     try{
       const events=[];
-      const n=await measureTanks(options,armory,loadout,slug,AbortSignal.timeout(600000),p=>events.push(p));
+      const {executions:n,cacheHits}=await measureTanks(options,armory,loadout,slug,AbortSignal.timeout(600000),p=>events.push(p));
       assert.equal(peak,2);
       assert.equal(active,0);
       assert.equal(n,success);
+      assert.equal(cacheHits,0);
       assert.equal(n,baseline.coverage.executions);
       assert.deepEqual(events.at(-1),{phase:"simulating",completed:n,total:n});
       assert(events.every((p,i)=>p.completed===i&&p.total>=p.completed));

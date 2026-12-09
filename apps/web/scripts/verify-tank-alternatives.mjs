@@ -25,13 +25,14 @@ for(const id of [268,581]){
   assert.deepEqual(prior.map(t=>t.itemId).sort(),[159327,251135]);
   assert.equal(full,true);
   const progress=[];
-  const executions=await measureTanks(options,armory,loadout,spec,AbortSignal.timeout(600000),p=>progress.push(p));
+  const {executions,cacheHits}=await measureTanks(options,armory,loadout,spec,AbortSignal.timeout(600000),p=>progress.push(p));
   const candidates=options.map(o=>o.target).filter(t=>t.roleGain).sort(rankRoleTargets);
   const measured=candidates.filter(t=>t.tank?.length);
   for(const t of prior){
     const old=measured.find(x=>x.itemId===t.itemId&&x.slotType===t.slotType);
     assert.deepEqual(old?.tank?.slice(0,2),t.tank);
   }
+  assert.equal(cacheHits,0);
   assert.equal(executions,id===268?28:30);
   assert.deepEqual(progress.at(-1),{phase:"simulating",completed:executions,total:executions});
   assert.equal(measured.length,id===268?3:4);

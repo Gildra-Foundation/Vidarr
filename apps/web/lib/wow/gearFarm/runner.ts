@@ -192,7 +192,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       stats?.spec===256?{...stats,grace:hasAtonement(armory.activeTalentLoadout)}:stats;
     for(const option of rewards.options) option.target.roleGain=roleComparison(option.target,role,profile);
   }
-  const tankRuns=role==="tank"?await measureTanks(rewards.options,armory,loadout,theme.slug,signal,progress):0;
+  const tankRuns=role==="tank"?await measureTanks(rewards.options,armory,loadout,theme.slug,signal,progress):{executions:0,cacheHits:0};
   const encounter = parseAuctionGearEncounter(settings);
   const profileFingerprint = createHash("sha256").update(JSON.stringify(["retail",owner??character.accountId,armory])).digest("hex");
   const precision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
@@ -307,11 +307,11 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     settings,
     coverage: {
       moreSets:sets?.limited, checkedSets:sets?.checked,
-      executions:tankRuns+stats.executions+extra.executions, cacheHits:stats.cacheHits+extra.cacheHits, moreMarket, enhancedSets: enhanced?.checked, remaining: supportsDamage ? rewards.options.filter(o=>!o.measurement).length : 0, weighted: confirmation.weighted ?? 0,
+      executions:tankRuns.executions+stats.executions+extra.executions, cacheHits:tankRuns.cacheHits+stats.cacheHits+extra.cacheHits, moreMarket, enhancedSets: enhanced?.checked, remaining: supportsDamage ? rewards.options.filter(o=>!o.measurement).length : 0, weighted: confirmation.weighted ?? 0,
       instancesChecked,
       lootItemsChecked,
       exactVariants: rewards.exactVariants,
-      simulations: tankRuns + extra.executions + extra.cacheHits + confirmation.simulations + (sets?.simulations ?? 0) + (enhanced?.simulations ?? 0), sets: sets?.simulations ?? 0,
+      simulations: tankRuns.executions + tankRuns.cacheHits + extra.executions + extra.cacheHits + confirmation.simulations + (sets?.simulations ?? 0) + (enhanced?.simulations ?? 0), sets: sets?.simulations ?? 0,
       searchLimited: settings.enhancementMode === "enhanced" || marketLimited || Boolean(sets?.limited) || sourceSearchLimited || rewards.searchLimited || confirmation.searchLimited || !supportsDamage ||
         activities.some(activity => activity.targets.some(target => target.verification === "scaling_unverified" || target.verification === "variant_verified")),
       unsupportedSources: activities.filter(activity => activity.unsupportedReason &&

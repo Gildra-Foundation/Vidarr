@@ -32,7 +32,7 @@ globalThis.fetch=async (url,init)=>{
  }finally{active--;}
 };
 const progress=[];
-const executions=await measureTanks(options,armory,loadout,spec,AbortSignal.timeout(600000),p=>{
+const {executions,cacheHits}=await measureTanks(options,armory,loadout,spec,AbortSignal.timeout(600000),p=>{
   progress.push(p);
   if(p.completed%7===0)console.log(p.completed,p.total,Date.now()-start,peak,JSON.stringify(responses));
 });
@@ -42,7 +42,7 @@ const rows=options.map(o=>o.target).filter(t=>t.roleGain).sort(rankRoleTargets).
 }));
 assert.equal(progress.length,executions+1);
 assert(progress.every((p,i)=>p.completed===i&&p.total>=p.completed));
-const metrics={elapsedMs:Date.now()-start,peak,executions,responses,times};
+const metrics={elapsedMs:Date.now()-start,peak,executions,cacheHits,responses,times};
 writeFileSync(output+"/"+name+"-bench.json",JSON.stringify({spec:armory.activeSpecializationId,...metrics,rows},null,2)+"\n");
 assert.equal(peak,2);assert.equal(active,0);assert.equal(responses[201],executions);
 assert(rows.every(r=>!r.tank||r.tank.length===3||

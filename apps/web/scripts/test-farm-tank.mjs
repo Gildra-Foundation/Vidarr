@@ -94,6 +94,11 @@ async function alternatives(mode,capacity="1") {
   const calls=[],progress=[],controller=new AbortController();
   const options=[option(3,"FEET",30),option(2,"WRIST",20),option(1,"FEET",10),option(4,"FEET",5)];
   options[3].target.tank=safe.tank;
+  if(mode.startsWith("repeat")){
+    options[2]=option(3,"FEET",10);
+    if(mode==="repeatBonus")options[2].candidate.variants[0].bonusIds=[12844];
+    if(mode==="repeatEngine")options[2].candidate.variants[0].resolution.engine="other";
+  }
   globalThis.fetch=async(url,init)=>{
     if(url.endsWith("/healthz")){
       health++;
@@ -117,11 +122,14 @@ async function alternatives(mode,capacity="1") {
     if(mode==="secondRejected"&&id===1&&profile==="melee")tank.dtps+=400;
     if(mode==="secondRejected"&&id===3&&profile==="mixed")tank.dtps+=400;
     if(id===3&&profile==="mixed"){
+      if(mode.startsWith("repeat"))tank.dtps+=400;
       if(mode==="mixedRisk")tank.dtps+=400;
       if(mode==="mixedDeath"&&seed==="5187329")tank.deaths=1;
       if(mode==="wrongSeed"&&seed==="2471101")return Response.json({...row,tank},{headers:{"X-Gildra-Engine":"simulationcraft",[roleBuildHeader]:roleBuild,"X-Gildra-Tank-Seed":"31459"}});
     }
     if(id===3&&profile==="magic"){
+      if(mode==="repeatError"&&calls.filter(([i,p])=>i===3&&p==="magic").length===1)
+        return new Response(null,{status:503});
       if(mode==="cancel")controller.abort(new Error("cancelled"));
       if(mode==="missing")return new Response(null,{status:503});
       if(mode==="overloaded")return new Response(null,{status:503,headers:{"Retry-After":"1"}});
@@ -132,17 +140,18 @@ async function alternatives(mode,capacity="1") {
     return Response.json({...row,tank,iterations:750},{headers:{...(seed?{"X-Gildra-Tank-Seed":seed}:{}),"X-Gildra-Engine":"simulationcraft",[roleBuildHeader]:roleBuild}});
   };
   try{
-    const n=await measureTanks(options,{activeSpecializationId:268,equipment:{equipped_items:[]}},[],"brewmaster-monk",
+    const {executions:n,cacheHits}=await measureTanks(options,{activeSpecializationId:268,equipment:{equipped_items:[]}},[],"brewmaster-monk",
       controller.signal,p=>progress.push(p));
     assert.equal(health,1);
     assert.equal(active,0);
     assert.equal(peak,capacity==="2"?2:1);
     assert.equal(n,calls.length);
+    if(!mode.startsWith("repeat"))assert.equal(cacheHits,0);
     assert.deepEqual(progress.at(-1),{phase:"simulating",completed:n,total:n});
     assert(progress.every((p,i)=>p.completed===i&&p.total>=p.completed));
     assert.deepEqual(calls.slice(0,7),[[0,"melee",undefined],[0,"magic",undefined],
       ...["31459","739391","2471101","3241701","5187329"].map(seed=>[0,"mixed",seed])]);
-    return {options,calls,targets:options.map(o=>o.target).sort(rankRoleTargets)};
+    return {options,calls,cacheHits,targets:options.map(o=>o.target).sort(rankRoleTargets)};
   }finally{globalThis.fetch=original;}
 }
 for(const mode of ["missing","death","worse","mixedRisk","mixedDeath","wrongSeed"]){
@@ -184,3 +193,18 @@ console.log("PASS bounded tank concurrency, serial parity, out-of-order streams,
 
 await assert.rejects(alternatives("overloaded","2"),/simulation_busy/);
 console.log("PASS a rejected worker admission cannot promote the runner-up");
+
+for(const capacity of ["1","2"]){
+  for(const [mode,hits,runs] of [["repeat",7,7],["repeatBonus",0,14],["repeatError",6,8],["repeatEngine",0,7]]){
+    const {options,cacheHits,calls}=await alternatives(mode,capacity);
+    assert.equal(cacheHits,hits,mode);
+    assert.equal(calls.filter(([id])=>id===3).length,runs,mode);
+    if(mode==="repeatEngine")assert(!options[2].target.tank);
+    else{
+      assert.equal(options[2].target.tank.length,3);
+      if(mode==="repeat")assert.deepEqual(options[2].target.tank,options[0].target.tank);
+    }
+    assert(routeTarget(options[3].target));
+  }
+}
+console.log("PASS identical tank streams reuse validated readings within one search only");
