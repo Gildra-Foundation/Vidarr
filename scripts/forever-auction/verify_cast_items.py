@@ -21,7 +21,7 @@ def measure(database,bundle,probe,folder):
     catalog=MarketCatalog.load(database)
     profiles=dict(controls(bundle,catalog))
     trials=[]
-    for i in sorted(MARKERS.keys()-TIMED.keys()):
+    for i in sorted(MARKERS.keys()-TIMED.keys()-{273840}):
         ref=json.loads((folder/"ref"/f"{i}.json").read_bytes())
         naked=json.loads((folder/"native"/f"{i}.json").read_bytes())
         spec,slot=ref["spec"],ref["slot"]

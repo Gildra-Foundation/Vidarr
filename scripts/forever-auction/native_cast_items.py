@@ -8,6 +8,14 @@ from native_utility import ENCOUNTER
 
 PATCH = "fa2beaa1b348a95049faa1cfa71c7e3699162cfdd9f0330307a7e23ebca61cf0"
 RECORDS = {
+    273840: {
+        "spec": "mage-fire",
+        "slot": "trinket2",
+        "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+        "row": "771682753e90d48d093d3d833d19e2e838afa8f1799e0eadca9bed5952db59cb",
+        "trial": "198b220978e929bdc6126a9f9a2ef4a35e94ba4a0e06cd68aa503a27d8d427be",
+        "after": "f194dbfa2846790e4a3c389f3cb3d72c052eb64b9a18d98f1025722ff894a6d2",
+    },
     5198: {
         "spec": "mage-fire",
         "slot": "ranged",
@@ -196,8 +204,10 @@ TIMED = {
     280032: "Equip: Grounded Electroshocks (1311505)",
 }
 MARKERS.update(TIMED)
+EYE_PATCH = "939a23bfbb754ec0731b828be81f34a2d3f641f3b68b14eaae1b72286bc80791"
+MARKERS[273840] = "Equip: Cursed Murloc Eye (1292674)"
 NO_CAST = frozenset((9419,10844,18082,18396,273003))
-VACANT = (276743,18354,273041,274159, 13515, 22268, 280071, 274609, 280032)
+VACANT = (273840,276743,18354,273041,274159, 13515, 22268, 280071, 274609, 280032)
 
 
 def project(catalog,i,spec,slot,gear):
@@ -216,7 +226,7 @@ def project(catalog,i,spec,slot,gear):
                                 spellSchool=item["spellSchool"], subclass="Wand", effects=[]), item)
     if i==273817 and scaling.pop("mobTypeStats")!=[{"mobTypes":[8],"stats":{"14":12,"15":12}}]:
         raise ValueError("Changed undead bonus")
-    if i in (13515,280032):
+    if i in (13515,280032,273840):
         if set(scaling)!={"ilvl","randPropPoints"}:
             raise ValueError("Unexpected permanent stats")
         return dict(id=i,name=item["name"],equipSlots=["trinket1","trinket2"],slot="Trinket",stats={},effects=[MARKERS[i]] if i in MARKERS else [])
@@ -237,6 +247,10 @@ def validate(bundle,i,original):
     marker=bundle/"CASTER-REVISION"
     if i in MARKERS and (not marker.is_file() or marker.read_text().strip()!=PATCH):
         raise ValueError("Unverified caster build")
+    if i == 273840:
+        eye = bundle / "EYE-REVISION"
+        if not eye.is_file() or eye.read_text().strip() != EYE_PATCH:
+            raise ValueError("Unverified Eye build")
 
 
 def checked_row(catalog,spec,engine,gear,slot,trial,encounter):
