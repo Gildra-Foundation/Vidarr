@@ -1,4 +1,4 @@
-import {digest,repeatedDrops} from "./verify-tank-reuse.mjs";
+import {compareInputs,digest,repeatedDrops} from "./verify-tank-reuse.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -6,7 +6,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import {execFileSync} from "node:child_process";
 import {join} from "node:path";
 import {battleNetAppToken} from "../lib/wow/playerProfile.ts";
-import {runGearFarmFromSnapshot} from "../lib/wow/gearFarm/runner.ts";
+import {registerHooks} from "node:module";
 import {createGearFarmJobStore} from "../lib/wow/gearFarm/jobs.ts";
 import {routeTarget} from "../lib/wow/gearFarm/itinerary.ts";
 import {compareTankDamage} from "../lib/wow/gearFarm/tankComparison.ts";
@@ -23,6 +23,24 @@ for(const [service,key] of [["simulation","ROTATION_WORKER_URL"],["api","API_INT
 }
 const roster=group==="pair"?[268,581]:[250,104,66,73];
 const repeats=group==="pair"?repeatedDrops(controls):[];
+// Blood initially had no standalone all-slot fixture. Observe the resolved
+// options before measurement without storing the snapshot or modifying it.
+if(group==="four"){
+  globalThis.observeTankInputs=(options,armory,loadout)=>{
+    if(armory.activeSpecializationId===250){
+      assert.equal(repeats.length,0);
+      repeats.push(...compareInputs(options,armory,loadout,[271473,271477]));
+    }
+  };
+  registerHooks({load(url,ctx,next){
+    const res=next(url,ctx);
+    if(!url.endsWith("/gearFarm/tank.ts"))return res;
+    const source=readFileSync(new URL(url),"utf8"),anchor="const sorted=options.filter";
+    assert.equal(source.split(anchor).length,2);
+    return {...res,source:source.replace(anchor,"globalThis.observeTankInputs(options,armory,loadout);"+anchor)};
+  }});
+}
+const {runGearFarmFromSnapshot}=await import("../lib/wow/gearFarm/runner.ts");
 const token=await battleNetAppToken();
 const work=new AsyncLocalStorage();
 const store=createGearFarmJobStore({concurrency:2});
@@ -43,7 +61,7 @@ globalThis.fetch=async (url,init)=>{
    assert.equal(request.precision,"auction-finalist");
    assert.equal(request.fightLengthSeconds,120);
    assert((request.gearChanges?.length??0)<=1);
-   const drop=entry.spec===581&&repeats.find(r=>r.item===change?.itemId);
+   const drop=[250,581].includes(entry.spec)&&repeats.find(r=>r.item===change?.itemId);
    if(drop){
      assert(JSON.stringify(request.armory.equipment)===JSON.stringify(drop.equipment),"Different equipped items");
      assert.equal(digest(request.gearChanges),drop.digest);
@@ -117,14 +135,16 @@ assert.equal(peakSearch,1);assert.equal(running,0);
 assert.equal(peak,2);assert.equal(active,0);
 for(const {record} of tasks){
  assert.equal(record.status.fights_201,record.coverage?.executions);
- if(record.spec===581){
-   assert.equal(record.coverage.cacheHits,14);
-   assert.equal(record.coverage.executions,180);
+ if([250,581].includes(record.spec)){
+   const blood=record.spec===250;
+   assert.equal(repeats.length,2);
+   assert.equal(record.coverage.cacheHits,blood?4:14);
+   assert.equal(record.coverage.executions,blood?124:180);
    for(const drop of repeats){
      const rows=record.targets.filter(t=>t.item===drop.item);
      assert.deepEqual(rows.map(t=>[t.activity,t.encounter,t.token]).sort(),drop.sources);
      assert.deepEqual(rows[0].tank,rows[1].tank);
-     assert.equal(record.attempts.filter(a=>a.digest===drop.digest).length,7);
+     assert.equal(record.attempts.filter(a=>a.digest===drop.digest).length,blood?2:7);
    }
  }
  assert.equal(record.status.fights_201,record.attempts.length);
