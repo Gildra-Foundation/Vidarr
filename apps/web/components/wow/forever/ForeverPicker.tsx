@@ -200,7 +200,9 @@ function Recommendation({ engineRevision, effectRevision, row, freeLead, value, 
           return <div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
             {instanceName(route.zone,lang)} · {dropBossName(route,lang)}</a>
             {sample&&<> · {sample.rare&&<span data-rare-kill>{copy.rareKill} </span>}<a data-drop-rate href={sample.href} target="_blank" rel="noreferrer"
-              aria-label={copy.observed+" "+fmt(sample.percent)+"% · "+fmt(sample.kills)+" "+copy.kills}>
+              aria-label={"provider" in sample ? "Wowhead · "+fmt(sample.percent)+"%" :
+                copy.observed+" "+fmt(sample.percent)+"% · "+fmt(sample.kills)+" "+copy.kills}>
+              {"provider" in sample&&sample.provider+" · "}
               {fmt(sample.percent)}%</a></>}
           </div>;
         })}
@@ -221,9 +223,10 @@ function Recommendation({ engineRevision, effectRevision, row, freeLead, value, 
         <ol aria-live="polite">{estimates.map(({key,source,slot,sample,mean})=>
           <li key={key+"-"+slot}>{slotLabel(slot)} · {dropBossName(source,lang)}
             {mean!==null&&<> · <b>{copy.average} {fmt(mean,1)} {copy.min}</b></>}
-            <div><a href={sample.href} target="_blank" rel="noreferrer">NeverFF · {fmt(sample.percent)}% · {"seen" in sample
-              ? <span data-drop-counts>{copy.drops} {fmt(sample.seen)} / {fmt(sample.kills)}</span>
-              : <>{fmt(sample.kills)} {copy.kills}</>}</a></div>
+            <div><a href={sample.href} target="_blank" rel="noreferrer">
+              {"provider" in sample ? sample.provider : "NeverFF"} · {fmt(sample.percent)}%{"provider" in sample ? null : "seen" in sample
+              ? <> · <span data-drop-counts>{copy.drops} {fmt(sample.seen)} / {fmt(sample.kills)}</span></>
+              : <> · {fmt(sample.kills)} {copy.kills}</>}</a></div>
             {"seen" in sample&&<div data-drop-interval>{copy.interval} · {fmt(sample.lower,3)}–{fmt(sample.upper,3)}%</div>}
           </li>)}</ol>
       </details>}

@@ -150,3 +150,44 @@ assert.equal(king.sample.href,king.source.evidence);
 assert.equal(farmTimes(book,[chest],{},[280027]).estimates.length,0);
 assert.equal(frequency(book,king.source,{id:280031}),undefined);
 console.log("PASS independent Terrace routes including rare King Op");
+
+import {withWowheadRates} from "../lib/wow/gear/dropFrequency.ts";
+const wowhead=read("../data/wow/forever/wowhead-rates.json");
+const combined=withWowheadRates(paired,wowhead);
+let published=0,unknown=0;
+for(const {slug:location,id,npcId,samples} of reviewed){
+  if(samples.neverff)continue;
+  const source={location,npcId},item={id},key=npcId+"/"+id;
+  const target={slot:"Neck",item,sources:[source]};
+  const subset=selectedRates(combined,[target,target]);
+  const rate=wowhead[location]?.[key];
+  if(!rate){
+    assert.deepEqual(subset,{});
+    unknown++;
+    continue;
+  }
+  assert(loot.sources[location].drops.some(d=>d.id===id&&d.npcId===npcId));
+  assert.deepEqual(subset,{[location]:{source:book[location].source,samples:{},wowhead:{[key]:rate}}});
+  assert.deepEqual(frequency(subset,source,item),{...rate,rare:false,provider:"Wowhead"});
+  assert.equal(frequency(subset,source,{id,randomSuffix:1}),undefined);
+  assert.equal(frequency(subset,{...source,npcId:1},item),undefined);
+  const minutes={[location+"/"+npcId]:"10"};
+  assert.equal(farmTimes(subset,[target],minutes,[]).estimates[0].mean,1000/rate.percent);
+  assert.equal(farmTimes(subset,[target],minutes,[id]).estimates.length,0);
+  published++;
+}
+assert.equal(published,36);
+assert.equal(unknown,65);
+assert.equal(Object.values(wowhead).flatMap(zone=>Object.keys(zone)).length,published);
+const heart=wowhead.scholomance["10506/13960"];
+assert.deepEqual(heart,{percent:18.96,href:"https://www.wowhead.com/forever/item=13960/heart-of-the-fiend"});
+for(const patch of [{percent:0},{percent:NaN},{percent:101},{href:"https://www.wowhead.com/classic/item=13960/heart-of-the-fiend"},{href:heart.href.replace("13960","13961")},{href:"javascript:alert(1)"}]){
+  const records={"10506/13960":{...heart,...patch}};
+  assert.throws(()=>withWowheadRates(paired,{scholomance:records}));
+  assert.equal(frequency({scholomance:{source:"scholomance",samples:{},wowhead:records}},{location:"scholomance",npcId:10506},{id:13960}),undefined);
+}
+for(const [zone,key] of [["uldaman","6906/9401"],["dire-maul","11487/18397"]]){
+  const href=heart.href.replace("13960",key.split("/")[1]);
+  assert.throws(()=>withWowheadRates(paired,{[zone]:{[key]:{percent:5,href}}}));
+}
+console.log("PASS",published,"Wowhead rates without invented counts,",unknown,"unpublished pairs");

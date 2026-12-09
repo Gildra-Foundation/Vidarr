@@ -2,7 +2,8 @@
 // number of drops, the player's loot share or the joint chance of two targets.
 type Count={seen:number;kills:number;href:string};
 type Counts=Record<string,Count>;
-export type FrequencyBook=Record<string,{source:string;samples:Record<string,number[]>;counts?:Counts}>;
+type PublishedRates=Record<string,{percent:number;href:string}>;
+export type FrequencyBook=Record<string,{source:string;samples:Record<string,number[]>;counts?:Counts;wowhead?:PublishedRates}>;
 
 export function withItemCounts(book:FrequencyBook,counts:Record<string,Counts>):FrequencyBook{
   const result={...book};
@@ -12,6 +13,26 @@ export function withItemCounts(book:FrequencyBook,counts:Record<string,Counts>):
       throw new Error("Unmatched or overlapping Forever item observations");
     }
     result[location]={...place,counts:records};
+  }
+  return result;
+}
+
+// Wowhead publishes a percentage without a kill count. Keep it separate from samples.
+function published(rate:PublishedRates[string],id:number){
+  return Number.isFinite(rate.percent)&&rate.percent>0&&rate.percent<=100&&
+    /^https:\/\/www\.wowhead\.com\/forever\/item=(\d+)\/[a-z0-9-]+$/.exec(rate.href)?.[1]===String(id);
+}
+
+export function withWowheadRates(book:FrequencyBook,rates:Record<string,PublishedRates>):FrequencyBook{
+  const result={...book};
+  for(const [location,records] of Object.entries(rates)){
+    const place=book[location];
+    if(!Object.hasOwn(book,location)||place.wowhead||Object.entries(records).some(([key,rate])=>
+      !/^[1-9]\d*\/[1-9]\d*$/.test(key)||Object.hasOwn(place.samples,key)||place.counts?.[key]||
+      !published(rate,Number(key.split("/")[1])))){
+      throw new Error("Invalid or overlapping Forever Wowhead rate");
+    }
+    result[location]={...place,wowhead:records};
   }
   return result;
 }
@@ -35,6 +56,11 @@ export function frequency(book:FrequencyBook,src:DropSource,item:Target["item"])
   const place=book[src.location];
   const key=src.npcId+"/"+item.id;
   const sample=place.samples[key],counts=place.counts?.[key];
+  const external=place.wowhead?.[key];
+  if(external){
+    if(sample||counts||!published(external,item.id))return;
+    return {percent:external.percent,href:external.href,rare:false,provider:"Wowhead" as const};
+  }
   if(counts)return sample?undefined:measured(counts);
   if(!sample||(sample.length!==3&&(sample.length!==4||sample[3]!==1))||!/^[-a-z0-9]+$/.test(place.source))return;
   const [percent,kills,section]=sample;
@@ -74,7 +100,9 @@ export function selectedRates(book:FrequencyBook,targets:Target[]){
       const place=book[src.location];
       const key=src.npcId+"/"+item.id;
       const zone=result[src.location]??={source:place.source,samples:{}};
-      if(place.counts?.[key]){
+      if(place.wowhead?.[key]){
+        (zone.wowhead??={})[key]=place.wowhead[key];
+      }else if(place.counts?.[key]){
         (zone.counts??={})[key]=place.counts[key];
       }else zone.samples[key]=place.samples[key];
     }
