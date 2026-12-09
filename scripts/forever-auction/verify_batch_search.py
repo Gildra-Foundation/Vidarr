@@ -14,15 +14,24 @@ def body(key):
     return dict(profile=control(spec,index),source="loot",mode="full",slots=[index],locations=[ZONES[i]])
 
 
+def occupied(key):
+    request = body(key)
+    request["profile"]["raid"]["parties"][0]["players"][0]["equipment"]["items"][14] = {"id":14151}
+    return request
+
+
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder",type=Path)
     parser.add_argument("--database",type=Path)
     parser.add_argument("--bundle",type=Path)
     parser.add_argument("--revision")
+    parser.add_argument("--occupied", action="store_true")
     args = parser.parse_args()
+    cases = {k:v for k,v in CASES.items() if not args.occupied or v[2]==14}
+    make_body = occupied if args.occupied else body
     args.folder.mkdir(exist_ok=True)
     if args.revision:
-        capture(args.folder,args.revision,cases=CASES,make_body=body)
+        capture(args.folder,args.revision,cases=cases,make_body=make_body)
     else:
-        measure(args.folder,args.database,args.bundle,cases=CASES,make_body=body)
+        measure(args.folder,args.database,args.bundle,cases=cases,make_body=make_body,baseline_id=14151 if args.occupied else 0)

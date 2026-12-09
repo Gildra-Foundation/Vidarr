@@ -26,13 +26,13 @@ def body(key):
     return dict(profile=control(spec,index),source="loot",mode="full",slots=[index],locations=[ZONES[i]])
 
 
-def measure(folder,database,bundle,*,cases=CASES,make_body=body):
+def measure(folder,database,bundle,*,cases=CASES,make_body=body,baseline_id=0):
     catalog = MarketCatalog.load(database)
     with Reference(bundle/"score") as direct:
         for key,(spec,i,index) in cases.items():
             player,book = inputs(key,catalog,make_body)
             base = player.fight(direct,player.original)
-            require(len(base)==750 and min(base)>0 and not player.original[index].base,"Wrong baseline")
+            require(len(base)==750 and min(base)>0 and (player.original[index].base or 0)==baseline_id,"Wrong baseline")
             rows,rejected = [],[]
             for option in domains(player,book,[index],0)[index]:
                 if option==player.original[index]:
