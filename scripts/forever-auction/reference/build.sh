@@ -5,7 +5,7 @@ checkout=${1:?expected WoWSims Forever Git checkout}
 dest=${2:?expected new reference bundle directory}
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revisions"]["wowSims"])' "$here/../coverage.json")
-case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control|--attack-control|--incoming-control|--mana-control|--defense-control|--pair-control|--rod-control|--pair-rod-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
+case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control|--attack-control|--incoming-control|--mana-control|--defense-control|--pair-control|--pair-batch-control|--rod-control|--pair-rod-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
 test ! -e "$dest"
 mkdir -p "$(dirname "$dest")"
 dest="$(cd "$(dirname "$dest")" && pwd)/$(basename "$dest")"
@@ -123,7 +123,7 @@ if [ "${3:-}" = --item-registry ]; then
   cp "$here/item_registry.go" "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/item-registry ./cmd/gildra-probe)
 fi
-if [ "${3:-}" = --pair-control ] || [ "${3:-}" = --pair-rod-control ]; then
+if [ "${3:-}" = --pair-batch-control ] || [ "${3:-}" = --pair-control ] || [ "${3:-}" = --pair-rod-control ]; then
   # Keep the regular score and set-delta executables unchanged.
   file=sim/common/forever/stat_bonus_procs_auto_gen.go
   cp "$scratch/$file" "$scratch/original.go"
@@ -135,6 +135,13 @@ if [ "${3:-}" = --pair-control ] || [ "${3:-}" = --pair-rod-control ]; then
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair ./cmd/gildra-probe)
   sed -i '/^[[:space:]]*sim.RegisterAll()$/a core.InstallEffectControls()' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair-effect ./cmd/gildra-probe)
+  if [ "$3" = --pair-batch-control ]; then
+    cp "$here/batch_control.go" "$scratch/cmd/gildra-probe/"
+    sed -i '/scores = result.GetRaidMetrics()/i batchControl(result)' "$scratch/cmd/gildra-probe/main.go"
+    (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair-batch ./cmd/gildra-probe)
+    rm "$scratch/cmd/gildra-probe/batch_control.go"
+    sed -i '/^batchControl(result)$/d' "$scratch/cmd/gildra-probe/main.go"
+  fi
   cp "$here/incoming_control.go" "$scratch/cmd/gildra-probe/"
   sed -i '/scores = result.GetRaidMetrics()/i incomingControl(result)' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair-defense ./cmd/gildra-probe)
