@@ -16,6 +16,7 @@ import gear_dire_offhand_audit
 import gear_trueaim_audit
 import gear_stationary_audit
 import gear_mainhand_audit
+import gear_terrace_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -171,7 +172,12 @@ def evaluate(root):
         latest_worker = gear_tank_queue.read(root/"forever-mainhand-dev"/("smoke-"+phase+".json"))
         expected = latest_web if phase=="before" else latest_web | {"foreverWorker":gear_mainhand_audit.NEW}
         require(latest_worker==expected | {"checkedAt":latest_worker["checkedAt"]},"Main hand DEV regression")
-    return dict(historicalChecks=historical["checks"], forever=forever, mixed=pair, roster=roster, load=load,
+    terrace = root/"forever-december-review-dev"
+    control = gear_tank_queue.read(root/"holy-dev/forever-set-dev.json")[0]
+    routes = gear_terrace_audit.audit(terrace,latest_worker,control)
+    routes.update(gear_terrace_audit.class_controls(terrace))
+    latest_worker = gear_tank_queue.read(terrace/"smoke-final.json")
+    return dict(historicalChecks=historical["checks"], terrace=routes, forever=forever, mixed=pair, roster=roster, load=load,
                 healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
 
