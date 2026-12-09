@@ -200,7 +200,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     hand_table = None
     projection = (native_trueaim if candidate==native_trueaim.ITEM else
                   native_mainhand_events if candidate in native_mainhand_events.ITEMS else
-                  native_conditional_events if candidate in native_conditional_events.ITEMS else
+                  native_conditional_events if candidate in native_conditional_events.ITEMS + native_conditional_events.ADDITIONAL else
                   native_shots if candidate in native_shots.ITEMS else
                   native_swine if candidate==native_swine.ITEM else
                   native_second_wind if candidate==native_second_wind.ITEM else

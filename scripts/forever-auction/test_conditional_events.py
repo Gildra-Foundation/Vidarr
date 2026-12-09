@@ -36,3 +36,24 @@ class ConditionalEvents(unittest.TestCase):
                 project(catalog,17943,spec)
                 row = translate.call_args.args[0].items[17943]["scalingOptions"]["0"]
                 self.assertEqual(sum(row["stats"].values()),amount)
+
+    def test_partial_registrations_only_on_profiles_without_swings(self):
+        from native_conditional_events import ADDITIONAL
+        cases = measurements(True)
+        self.assertEqual(len(cases),14)
+        self.assertEqual({i for _,i in cases},set(ADDITIONAL))
+        self.assertTrue(set(cases).isdisjoint(measurements()))
+        self.assertEqual({s for s,i in cases if i==13408},{"hunter-marksmanship","shaman-elemental"})
+        self.assertEqual({s for s,i in cases if i==14576},{"hunter-marksmanship","mage-fire","warlock-destruction"})
+        for i in ADDITIONAL:
+            for spec in ("rogue-combat","warrior-fury","paladin-retribution"):
+                with self.assertRaises(ValueError):
+                    checked_row(None,spec,"spec",{"main_hand":i},"main_hand",{},{})
+
+    def test_changed_placement_table_is_rejected(self):
+        from unittest.mock import patch
+        measurements.cache_clear()
+        with patch("native_conditional_events.EXTRA_HASH","0"*64):
+            with self.assertRaisesRegex(ValueError,"Changed main-hand measurements"):
+                measurements(True)
+        self.assertEqual(len(measurements(True)),14)
