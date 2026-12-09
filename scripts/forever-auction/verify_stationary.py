@@ -20,7 +20,7 @@ from verify_native_drops import controls, neutral_data
 from verify_utility import primary
 
 
-def run(database,bundle,reference,probe,report,specs):
+def run(database,bundle,reference,probe,report,specs,*,effects=EFFECTS,convert=project):
     for folder in (bundle,probe):
         require((folder/"FOREVERSIMS-REVISION").read_text().strip()==REVISIONS["native"],"Wrong native revision")
     require((bundle/"JUSTICE-REVISION").read_text().strip()==PATCH and
@@ -32,7 +32,7 @@ def run(database,bundle,reference,probe,report,specs):
             if spec not in specs:
                 continue
             profile.update(iterations=750,duration=120,seed=3241701)
-            for ident in EFFECTS:
+            for ident in effects:
                 item = catalog.items[ident]
                 sources = sorted([k,d["npcId"]] for k,z in locations().items() for d in z["drops"] if d["id"]==ident)
                 require(sources,"No loot source")
@@ -45,7 +45,7 @@ def run(database,bundle,reference,probe,report,specs):
                     except ValueError as exc:
                         skipped.append([spec,ident,slot,str(exc)])
                         continue
-                    row = project(catalog,ident,engine,spec,slot,gear)
+                    row = convert(catalog,ident,engine,spec,slot,gear)
                     q = primary(player,index,ident)
                     q["simOptions"].update(iterations=750)
                     clone = deepcopy(q)
@@ -68,7 +68,7 @@ def run(database,bundle,reference,probe,report,specs):
                         injected = neutral.score(engine,trial,dict(slot=key,changes=row["stats"]))
                         require(actual==observed==injected and len(actual["scores"])==750 and min(actual["scores"])>0,
                                 "Different native scores")
-                    rows.append(dict(spec=spec,id=ident,slot=slot,item=digest(item),sources=sources,effects=EFFECTS[ident],
+                    rows.append(dict(spec=spec,id=ident,slot=slot,item=digest(item),sources=sources,effects=effects[ident],
                                      row=digest(row),trial=digest(trial),after=digest(actual),injected=digest(injected),
                                      diagnostic=digest(observed),primary=digest(left),stripped=digest(right),
                                      primaryDps=mean(left),nativeDps=mean(actual["scores"]),samples=len(left),

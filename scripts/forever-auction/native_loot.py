@@ -27,6 +27,7 @@ import native_ironweave
 import native_stoneflower
 import native_trueaim
 import native_stationary
+import native_reactive
 import native_mainhand_events
 import native_dire_offhand
 from native_hand_controls import bind, checked_row
@@ -195,6 +196,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     hand_table = None
     projection = (native_trueaim if candidate==native_trueaim.ITEM else
                   native_mainhand_events if candidate in native_mainhand_events.ITEMS else
+                  native_reactive if candidate in native_reactive.ITEMS else
                   native_stationary if candidate in native_stationary.EFFECTS else
                   native_stoneflower if candidate==native_stoneflower.ITEM else
                   native_skills if candidate in native_skills.ITEMS else
@@ -270,6 +272,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         if (regen and projection is not native_stoneflower) or piercing or target is not None:
             raise ValueError("Unverified single-item combination")
         slot, = changed
+        if projection is native_reactive:
+            native_reactive.validate_request(player.request)
         # These measurements already include the Hand of Justice fix.
         row, projection_result = projection.checked_row(
             player.catalog,spec,engine,trial_gear,slot,trial,player.request["encounter"])
@@ -350,6 +354,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     context = {}
     if projection is native_mainhand_events:
         context["noMeleeAttacks"] = True
+    if projection is native_reactive:
+        context["noIncomingMelee"] = True
     if projection is native_stationary:
         context["unmodeledUtilitySpells"] = list(native_stationary.EFFECTS[candidate])
     if utility:
