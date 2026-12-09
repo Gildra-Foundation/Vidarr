@@ -6,7 +6,7 @@ from pathlib import Path
 from native_loot import compare
 from player_gear import SLOTS
 from variants import MarketCatalog
-from verify_shield_search import body, CASES
+from verify_olaf_search import body, CASES
 from verify_dev_gear import require
 from verify_ironweave_ranking import inputs
 

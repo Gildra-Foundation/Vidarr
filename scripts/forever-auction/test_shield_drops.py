@@ -28,3 +28,9 @@ class ShieldDrops(unittest.TestCase):
                 project(None,i,"spec",spec,"main_hand",equipment)
             with self.assertRaisesRegex(ValueError,"Changed shield effect"):
                 project(SimpleNamespace(items={i:{"id":i}}),i,"spec",spec,"off_hand",equipment)
+
+    def test_pool_suites_are_independent(self):
+        from verify_shield_replay import TARGETS
+        from verify_shield_swaps import CASES
+        self.assertEqual(set(TARGETS),{"scarlet-monastery","stratholme","the-drowned-city","maraudon"})
+        self.assertEqual(set(CASES),{"olaf","buckler"})
