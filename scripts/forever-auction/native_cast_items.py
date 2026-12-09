@@ -8,6 +8,46 @@ from native_utility import ENCOUNTER
 
 PATCH = "fa2beaa1b348a95049faa1cfa71c7e3699162cfdd9f0330307a7e23ebca61cf0"
 RECORDS = {
+    11808: {
+        "spec": "warrior-fury",
+        "slot": "head",
+        "item": "a0101fd495be581d957da1f58dfc5ea4a56ab8723fb3160fe9461b8c4975efb8",
+        "row": "187313e503de096a2a67c16468170cf46a21a8dff0acaa126388d1235574406f",
+        "trial": "a35767da672ca2508020ae1885a2ebbb1f393fc2bb31cf1b9056ce18c161cda8",
+        "after": "c107e8d8f08368e16d1da0cd08a8bd9d437181359f6de71549a7c0f86718d5a3",
+    },
+    13353: {
+        "spec": "warrior-fury",
+        "slot": "off_hand",
+        "item": "6d6ae140a4ec61d2ed5852958d9fed7dd861eba69534bca5673e63106bcb7983",
+        "row": "90540a49aa54fd6d902a6d4d5f0b67fb8beca2685fe54d134fbd9388921bd055",
+        "trial": "f44ccb5119d30466b0a9281826890937e893def96aa16f70e323cf72d201cd83",
+        "after": "6b83e74b4acbbadee16e69492ec8c361b62753968f2fc3f19f20f95b088dc329",
+    },
+    13382: {
+        "spec": "warrior-fury",
+        "slot": "trinket2",
+        "item": "9146a74bad34ed6717588aac2e4ee63446f0022df45e9362162d824e9d039113",
+        "row": "f2d8dee95e140e7deee6a44863fc89177fd55f7a95d2f0f9e32bdcea8f45bc08",
+        "trial": "7ade96a70deb8ad37501b94fdae06788c1c128601ac6b26546781c823954c2ea",
+        "after": "9e0812db83f8f685d05bebc2d5a9da2f9e24b664499adab1b92abf14ecfc7083",
+    },
+    3456: {
+        "spec": "warrior-fury",
+        "slot": "trinket2",
+        "item": "b3bd8ffa36f65c4b33e6a2a9cf08841aa5fd5cabc2d4bfa23ee1a49085728ca9",
+        "row": "49379f34489e981af33cbedebfd6a5d159a00c348080cde2c409e07c39d6b615",
+        "trial": "1eab8b3a483a3cdd161b54c2468c89717725af848cb91c549ee941d5fb51ae05",
+        "after": "05694f5b3dd79adc96767cebafb3d0302518c88ed0e5b997be5b45013fa48db3",
+    },
+    9492: {
+        "spec": "warrior-fury",
+        "slot": "head",
+        "item": "702c4b49fb8c8cbf6d5ee97f9debeff810d31a1700c5f5a77f60a649c1644804",
+        "row": "1b31ad5977c80cd9b08a01bbf3baa87f12d48e8cf4c293fc24645e06e23b26d6",
+        "trial": "e1adf95a24a5dd57490b20a2d6a2c38b6097c4c2594ccfa40863c06410595934",
+        "after": "139ec2e7bd9488ca9521ee2e8a5d9683cfbf53107807465500146ece0256d4bf",
+    },
     273840: {
         "spec": "mage-fire",
         "slot": "trinket2",
@@ -207,7 +247,11 @@ MARKERS.update(TIMED)
 EYE_PATCH = "939a23bfbb754ec0731b828be81f34a2d3f641f3b68b14eaae1b72286bc80791"
 MARKERS[273840] = "Equip: Cursed Murloc Eye (1292674)"
 NO_CAST = frozenset((9419,10844,18082,18396,273003))
-VACANT = (273840,276743,18354,273041,274159, 13515, 22268, 280071, 274609, 280032)
+# Only the measured Fury rotation omits these activations. Never extrapolate
+# to an APL that casts cooldowns, even with identical equipment and target.
+NO_USE = frozenset((3456,9492,11808,13353,13382))
+FURY_ROTATION = "fdc649df49d2985918eeb73ce333c75acf245a35fb6f6efe4227692ae30cf0be"
+VACANT = (3456,9492,11808,13353,13382,273840,276743,18354,273041,274159, 13515, 22268, 280071, 274609, 280032)
 
 
 def project(catalog,i,spec,slot,gear):
@@ -234,6 +278,11 @@ def project(catalog,i,spec,slot,gear):
     plain.items=catalog.items|{i:item}
     row=translate(plain,i,"spec",i) if slot in ("main_hand","off_hand") else passive_row(plain,i,"spec",gear.values(),spec=spec,slot=slot)
     return row|dict(effects=[MARKERS[i]]) if i in MARKERS else row
+
+
+def validate_rotation(i, player):
+    if i in NO_USE and digest(player.get("rotation")) != FURY_ROTATION:
+        raise ValueError("Unverified item activation")
 
 
 def validate_pet(i, player):

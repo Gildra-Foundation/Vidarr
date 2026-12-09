@@ -313,6 +313,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         slot, = changed
         if projection is native_cast_items:
             native_cast_items.validate(bundle,candidate,original)
+            native_cast_items.validate_rotation(candidate,player.player)
             native_cast_items.validate_pet(candidate,player.player)
             native_reactive.validate_request(player.request)
         if projection is native_force:
@@ -428,6 +429,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     elif projection is native_cast_items:
         if candidate not in native_cast_items.MARKERS:
             context["unmodeledUtilitySpells"] = [e["buffId"] for e in player.catalog.items[candidate]["itemEffects"]]
+        if candidate in native_cast_items.NO_USE:
+            context["onUseExcluded"] = True
         if candidate in native_cast_items.NO_CAST:
             context["noHarmfulSpellCasts"] = True
         if candidate == 5198:

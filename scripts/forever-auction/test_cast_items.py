@@ -9,6 +9,18 @@ import native_cast_items as cast
 
 
 class CastItems(unittest.TestCase):
+    def test_active_rotation_is_never_accepted_as_stat_only(self):
+        from verify_item_activation import alternate, FURY
+        request = demos()[FURY]
+        def player(q):
+            return q["raid"]["parties"][0]["players"][0]
+        self.assertEqual(cast.NO_USE, {3456,9492,11808,13353,13382})
+        for i in cast.NO_USE:
+            cast.validate_rotation(i,player(request))
+            for invalid in ({},player(alternate(request,FURY))):
+                with self.assertRaisesRegex(ValueError,"Unverified item activation"):
+                    cast.validate_rotation(i,invalid)
+
     def test_build_marker(self):
         with TemporaryDirectory() as d:
             root=Path(d)
@@ -30,7 +42,7 @@ class CastItems(unittest.TestCase):
 
     def test_changed_projection_and_target(self):
         self.assertEqual(set(cast.MARKERS),{11750,17780,22268,13937,280071,274609,280032,273840})
-        self.assertEqual(set(cast.RECORDS)-cast.MARKERS.keys(),{9449,11625,13515,22332,273817,274159,9419,10844,18082,18396,273003,273041,5198,18354,276743})
+        self.assertEqual(set(cast.RECORDS)-cast.MARKERS.keys(),{9449,11625,13515,22332,273817,274159,9419,10844,18082,18396,273003,273041,5198,18354,276743,3456,9492,11808,13353,13382})
         for i,r in cast.RECORDS.items():
             spec,slot=r["spec"],r["slot"]
             with self.assertRaisesRegex(ValueError,"Unverified effect profile"):
