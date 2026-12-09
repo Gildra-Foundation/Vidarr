@@ -20,8 +20,11 @@ ITEMS = (7717,9418,9477,10758,10805,10847,11750,11816,12463,12592,13183,13361,
 RANGED = (3078,9412,18388,274425,274603)
 
 
-def measure(database,reference,probe,output,ranged=False):
-    items = RANGED if ranged else ITEMS
+HYBRID = (9467,11684,14576)
+
+
+def measure(database,reference,probe,output,ranged=False,hybrid=False,soul=False):
+    items = (13408,) if soul else HYBRID if hybrid else RANGED if ranged else ITEMS
     for folder in (reference,probe):
         require((folder/"WOWSIMS-REVISION").read_text().strip()==WOWSIMS,"Different WoWSims")
     catalog = MarketCatalog.load(database)
@@ -33,9 +36,9 @@ def measure(database,reference,probe,output,ranged=False):
         for info,q in placements(catalog,items):
             spec,i = info["spec"],info["id"]
             slot = info["slot"]
-            if q is None or (slot!=(16 if ranged and i!=274603 else 14)) or (not ranged and spec=="rogue-combat"):
+            if q is None or (slot!=(16 if ranged and i!=274603 else 14)) or (not (ranged or hybrid or soul) and spec=="rogue-combat"):
                 continue
-            count = 750 if ranged or spec in SPECS else 96
+            count = 750 if ranged or hybrid or soul or spec in SPECS else 96
             q["simOptions"] = dict(iterations=count,randomSeed="3241701",useLabeledRands=True)
             samples = direct.score(q)
             counters = events(counted,q,samples)
@@ -54,5 +57,8 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("database","reference","probe","output"):
         parser.add_argument("--"+name,type=Path,required=True)
-    parser.add_argument("--ranged",action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--ranged",action="store_true")
+    mode.add_argument("--hybrid",action="store_true")
+    mode.add_argument("--soul",action="store_true")
     measure(**vars(parser.parse_args()))

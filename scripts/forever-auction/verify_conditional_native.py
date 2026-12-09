@@ -13,14 +13,15 @@ from native_mobs import targeted
 from native_regen import REVISIONS
 from native_utility import ENCOUNTER
 from variants import MarketCatalog
+from verify_conditional_events import HYBRID
 from verify_mainhand_events import SPECS
 from verify_dev_gear import require
 from verify_native_drops import controls, neutral_data
 from verify_native_hands import check_state
 
 
-def measure(database,bundle,probe,output,saber=False):
-    candidates = (274603,) if saber else MELEE
+def measure(database,bundle,probe,output,saber=False,hybrid=False,soul=False):
+    candidates = (13408,) if soul else HYBRID if hybrid else (274603,) if saber else MELEE
     for folder in (bundle,probe):
         require((folder/"FOREVERSIMS-REVISION").read_text().strip()==REVISIONS["native"],"Wrong native revision")
     require((bundle/"JUSTICE-REVISION").read_text().strip()==PATCH,"Wrong native patch")
@@ -73,5 +74,8 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("database","bundle","probe","output"):
         parser.add_argument("--"+name,type=Path,required=True)
-    parser.add_argument("--saber",action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--saber",action="store_true")
+    mode.add_argument("--hybrid",action="store_true")
+    mode.add_argument("--soul",action="store_true")
     measure(**vars(parser.parse_args()))
