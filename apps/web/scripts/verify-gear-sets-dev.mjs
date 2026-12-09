@@ -12,6 +12,7 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const stationary=process.argv.includes("--stationary");
 const trueaim=process.argv.includes("--trueaim");
 const dire=process.argv.includes("--dire-offhand");
 const stoneflower=process.argv.includes("--stoneflower");
@@ -30,11 +31,16 @@ const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
+assert([stationary,trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=trueaim ? [
+const controls=stationary ? [
+  {state:"smelting",spec:"hunter-marksmanship",location:"the-deadmines",index:8,slot:"legs",
+    item:5199,npc:1763,bossRu:"Гилнид",scored:3},
+  {state:"revival",spec:"mage-fire",location:"scarlet-monastery",index:0,slot:"head",
+    item:7720,npc:3977,bossRu:"Верховный инквизитор Вайтмейн",scored:3},
+] : trueaim ? [
   {state:"hunter",spec:"hunter-marksmanship",item:13255,npc:9236,bossRu:"Темная охотница Вос'гаджин"},
   {state:"shaman",spec:"shaman-elemental",item:13253,npc:9736,bossRu:"Интендант Зигрис"},
 ].map(r=>({...r,location:"blackrock-spire",index:6,slot:"hands",scored:8})) : dire ? [
@@ -274,7 +280,7 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
+        if(stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
           if(stoneflower){
             assert.equal(n.unmodeledHealthPer5,18);
             assert(n.gain<0);
@@ -288,6 +294,13 @@ try {
             "This preset uses its own gear and rotation. Some effects may be missing.";
           assert(content.includes(profileCaveat));
           if(highland)assert.equal(n.gain<0,Boolean(old));
+          if(stationary){
+            assert.deepEqual(n.unmodeledUtilitySpells,item===5199?[1291915]:[1293540]);
+            const note=result.locator('[data-item-effects="next"]');
+            assert(await note.isVisible());
+            utilityNote=await note.innerText();
+            assert(utilityNote.includes(lang==="ru"?"новой вещи":"new item"));
+          }
           if(utility){
             assert.equal(n.unmodeledUtilitySpell,({3748:1292150,273457:1292222,274042:1293068,6321:1292121,6693:1293199,273842:1292683})[item]);
             const note=result.locator('[data-item-effects="next"]');
