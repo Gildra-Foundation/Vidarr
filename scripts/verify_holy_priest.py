@@ -39,8 +39,8 @@ def check(ok, where):
         raise ValueError(f"Unverified Holy priest evidence: {where}")
 
 
-def compare(actual, ids, params, group, label):
-    expected = replay(book(ids), params, group, ids)
+def compare(actual, ids, params, group, label, echo=None):
+    expected = replay(book(ids), params, group, ids, echo)
     check(actual.keys() == expected.keys(), label)
     for k, v in expected.items():
         value = actual[k]

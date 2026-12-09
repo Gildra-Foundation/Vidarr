@@ -52,7 +52,7 @@ def factors(s, delta):
     return power, haste, crit, vers
 
 
-def replay(book, params, party, holy=None):
+def replay(book, params, party, holy=None, echo=None):
     power, haste, crit, vers = params
     length = 180 if party else 30
     n = 5 if party else 1
@@ -64,6 +64,7 @@ def replay(book, params, party, holy=None):
     pool = 100
     charges = defaultdict(list)
     hot = {}
+    echoes = {}
     events = []
     sequence = count()
 
@@ -88,15 +89,30 @@ def replay(book, params, party, holy=None):
         bonus = Q(6, 5) if holy and 1250565 in holy else 1
         return 1 + bonus * min(1, crit + spell.get("critBonus", 0))
 
+    def direct(t, j, value):
+        heal(j, value)
+        if echo is None or value == 0:
+            return
+        # An independent queue of future payments per patient. Cancel all
+        # old payments and reallocate their exact sum on the existing clock.
+        previous = echoes.get(j, {})
+        start = min(previous) if previous else t + 2
+        count_ticks = 3 if previous else 2
+        payment = (sum(previous.values()) + value * echo) / count_ticks
+        echoes[j] = {start + 2 * k: payment for k in range(count_ticks)}
+        for when in echoes[j]:
+            if when not in previous:
+                add(when, 1, j)
+
     def apply(t, idx, spell):
         for j in range(n) if spell.get("group") else [idx]:
-            heal(j, spell["direct"] * scale * critical(spell))
+            direct(t, j, spell["direct"] * scale * critical(spell))
         if "splash" in spell:
             for j in range(n):
                 if idx != j and missing[j]:
                     value = spell["splash"] * scale * critical(spell)
                     result["splash"] += min(value, missing[j])
-                    heal(j, value)
+                    direct(t, j, value)
         if holy and 2050 in holy and (
             spell["id"] == 2061 or (spell["id"] == 596 and 1246517 in holy)
         ):
@@ -140,6 +156,8 @@ def replay(book, params, party, holy=None):
                 result["absorbed"] += used
                 result["incoming"] += value
                 missing[j] += value - used
+        elif kind == 1 and isinstance(action, int):
+            heal(action, echoes[action].pop(t), True)
         elif kind == 1:
             key, token, scheduled, hp = action
             if key in hot and hot[key][1] == token:
@@ -198,6 +216,7 @@ def replay(book, params, party, holy=None):
         seconds=length,
         targets=n,
         casts=dict(casts),
+        **({"echo": float(echo)} if echo is not None else {}),
         **({"splash": float(result["splash"]), "holyTalents": holy} if holy is not None else {}),
         mana=float(pool),
         deficit=float(sum(missing)),
