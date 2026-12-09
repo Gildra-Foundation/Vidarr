@@ -681,8 +681,7 @@ test("Holy priest shows selected casts and excludes a single-target loss",async(
   const ru=info.project.metadata.locale==="ru";
   const media=process.env.FARM_HOLY_MEDIA;
   const activities=holyPriest.map(t=>{
-    const safe=t.itemId===159259;
-    const name=safe?(ru?"Храм Сетралисс":"Temple of Sethraliss"):(ru?"Алтарь Клыков":"Altar of Fangs");
+    const name=t.itemId===251127?(ru?"Закоулок душегубов":"Murder Row"):t.itemId===159259?(ru?"Храм Сетралисс":"Temple of Sethraliss"):(ru?"Алтарь Клыков":"Altar of Fangs");
     const target={...good,...t,entityId:String(t.itemId),deltaDps:undefined,deltaPercent:undefined,name:"Control "+t.itemId,
       encounterName:"Control "+t.itemId,currentItem:{itemId:t.currentItemId,name:"Control "+t.currentItemId,
         itemLevel:t.currentItemLevel,slotType:t.slotType}};
@@ -700,9 +699,14 @@ test("Holy priest shows selected casts and excludes a single-target loss",async(
   const priority=view.locator("[data-farm-priority]");
   await expect(priority).toContainText(activities[1].name);
   await expect(priority).not.toContainText(activities[0].name);
-  await expect(view.locator("[data-healing-warning]")).toContainText(/Слабее лечение одной цели|Less single-target healing/);
+  await expect(priority).not.toContainText(activities[2].name);
+  await expect(view.locator("[data-healing-warning]").filter({hasText:/Слабее лечение одной цели|Less single-target healing/})).toBeVisible();
+  await expect(view.locator("[data-echo-loss]")).toContainText(ru?"Слабее лечение группы":"Less party healing");
   const slot=view.locator("ol > li").filter({hasText:"Control 159259"});
   await slot.locator("summary").filter({hasText:/Лечение одной цели|Single-target and party/}).press("Enter");
+  await expect(slot.locator("[data-echo-hps]")).toHaveCount(2);
+  await expect(slot.locator("[data-echo-hps]").last()).toContainText(ru?"С «Эхом Света»":"With Echo of Light");
+  await expect(slot.locator("[data-echo-hps]").last()).toContainText(/HPS/);
   await expect(slot).toContainText(ru?"Безмятежность × 5":"Serenity × 5");
   await expect(slot).toContainText(ru?"Безмятежность на союзников":"Serenity healing on other allies");
   await expect(slot).not.toContainText(/Молитва исцеления|Prayer of Healing/);

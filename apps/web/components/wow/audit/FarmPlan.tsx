@@ -114,7 +114,7 @@ export function FarmRoute({result, ru, exclude, choice, profile}: {
           {tank&&!supportsRoleRoute(t)&&<small data-tank-excluded>{ru?"Только сравнение · вне маршрута":"Comparison only · excluded from route"}</small>}
           <ItemActions result={result} target={t} source={a.id} checks={checks} ru={ru}/>{remove(t.itemId,t.name)}
         </div><small>{metric+" "+signed.format(t.roleGain!.gain)+" · "}{(ru?["Скорость","Искусность","Универсальность","Крит"]:["Haste","Mastery","Versatility","Crit"])
-          .map((label,i)=>label+" "+signed.format([t.roleGain!.haste,t.roleGain!.mastery,t.roleGain!.versatility,t.roleGain!.crit][i])).join(" · ")}</small>{tank?<TankReadings trials={t.tank} ru={ru}/>:<HealingReadings trials={t.roleGain?.model?.trials} ru={ru}/>}</div>
+          .map((label,i)=>label+" "+signed.format([t.roleGain!.haste,t.roleGain!.mastery,t.roleGain!.versatility,t.roleGain!.crit][i])).join(" · ")}</small>{tank?<TankReadings trials={t.tank} ru={ru}/>:<HealingReadings model={t.roleGain!.model} mastery={t.roleGain!.mastery} ru={ru}/>}</div>
       </li>)}</ol>
     </section>;
   }

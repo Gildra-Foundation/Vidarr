@@ -45,10 +45,12 @@ export function healingComparison(trials?:Trials) {
 
 // A positive direct-healing estimate alone cannot qualify a Holy priest swap.
 // Both schedules must also hold when the profile's mastery is applied.
-export function healingDecision(model:ReturnType<typeof modelChange>,mastery:number) {
+type Outcome=ReturnType<typeof healingComparison>;
+export function healingDecision(model:ReturnType<typeof modelChange>,mastery:number):
+  {baseline:Outcome;echo?:Outcome;eligible:boolean} {
   const baseline=healingComparison(model?.trials);
   if(!model||baseline==="unknown"||model.trials?.some(p=>p.base.echo!==undefined||p.swap.echo!==undefined))
-    return {baseline:"unknown" as const,eligible:false};
+    return {baseline:"unknown",eligible:false};
   const talents=model.trials?.[0].base.holyTalents;
   if(!talents)return {baseline,eligible:!model.echo&&baseline==="gain"};
   const echo=model.echo;
@@ -57,5 +59,5 @@ export function healingDecision(model:ReturnType<typeof modelChange>,mastery:num
     echo.trials?.every(({base,swap})=>base.holyTalents?.join()===talents.join()&&
       base.echo===holyEchoRate(echo.rating)&&swap.echo===holyEchoRate(echo.rating+mastery)&&
       base.periodic>0&&swap.periodic>0);
-  return {baseline,echo:verified?status:"unknown" as const,eligible:!!verified&&baseline==="gain"&&status==="gain"};
+  return {baseline,echo:verified?status:"unknown",eligible:!!verified&&baseline==="gain"&&status==="gain"};
 }
