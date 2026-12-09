@@ -52,7 +52,7 @@ def factors(s, delta):
     return power, haste, crit, vers
 
 
-def replay(book, params, party, holy=None, echo=None):
+def replay(book, params, party, holy=None, echo=None, mastery=None):
     power, haste, crit, vers = params
     length = 180 if party else 30
     n = 5 if party else 1
@@ -65,6 +65,9 @@ def replay(book, params, party, holy=None, echo=None):
     charges = defaultdict(list)
     hot = {}
     echoes = {}
+    marked = [0] * n
+    condition, strength, maximum = mastery or (None, 0, 1)
+    gust = 0
     events = []
     sequence = count()
 
@@ -77,7 +80,24 @@ def replay(book, params, party, holy=None, echo=None):
     add(0, 3, None)
     add(length, 4, None)
 
+    def weight(j):
+        if condition == "deep":
+            return min(Q(1), Q(missing[j], maximum))
+        if condition in ("firstHot", "allHots"):
+            active = sum(idx == j for idx, _ in hot)
+            return min(1, active) if condition == "firstHot" else active
+        if condition in ("fullLife", "halfLife"):
+            limit = maximum if condition == "fullLife" else Q(maximum, 2)
+            return int(maximum - missing[j] < limit)
+        if condition == "grace":
+            return int(t < marked[j])
+        if condition == "halfLight":
+            return Q(1, 2)
+        return int(condition == "fullLight")
+
     def heal(target, value, tick=False):
+        if mastery:
+            value += value * strength * weight(target)
         taken = min(missing[target], value)
         missing[target] -= taken
         result["healed"] += taken
@@ -105,6 +125,7 @@ def replay(book, params, party, holy=None, echo=None):
                 add(when, 1, j)
 
     def apply(t, idx, spell):
+        nonlocal gust
         for j in range(n) if spell.get("group") else [idx]:
             direct(t, j, spell["direct"] * scale * critical(spell))
         if "splash" in spell:
@@ -118,7 +139,16 @@ def replay(book, params, party, holy=None, echo=None):
         ):
             charges[2050] = [end - 6 for end in charges[2050] if end > t + 6]
         if "shield" in spell:
-            shield[idx] = (spell["shield"] * scale, t + 15)
+            shield[idx] = (spell["shield"] * scale * (1 + strength * weight(idx)), t + 15)
+        if condition == "grace":
+            if spell["id"] == 194509:
+                marked[:] = [t + 15 * Q(60, 100)] * n
+            elif spell["id"] in (17, 2061):
+                marked[idx] = t + 15
+        if condition == "gust" and spell["id"] in (115151, 124682):
+            amount = scale * (Q(1, 1000) + strength) * (1 + crit)
+            gust += min(amount, missing[idx])
+            heal(idx, amount)
         if "periodic" in spell:
             coeff, period, duration = spell["periodic"]
             key = idx, spell["id"]
@@ -163,9 +193,11 @@ def replay(book, params, party, holy=None, echo=None):
             if key in hot and hot[key][1] == token:
                 heal(key[0], hp, True)
                 if scheduled is None:
-                    del hot[key]
+                    add(t, Q(3, 2), key)
                 else:
                     hot[key] = (scheduled, token)
+        elif kind == Q(3, 2):
+            del hot[action]
         elif kind == 2:
             apply(t, *action)
         elif kind == 3 and t < length:
@@ -216,6 +248,8 @@ def replay(book, params, party, holy=None, echo=None):
         seconds=length,
         targets=n,
         casts=dict(casts),
+        **({"gust": float(gust), "mastery": dict(key=condition, rate=float(strength), health=maximum)}
+           if mastery else {}),
         **({"echo": float(echo)} if echo is not None else {}),
         **({"splash": float(result["splash"]), "holyTalents": holy} if holy is not None else {}),
         mana=float(pool),
