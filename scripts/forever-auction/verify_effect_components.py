@@ -39,7 +39,7 @@ def project(catalog,i,engine,spec,slot,gear):
     return passive_row(plain,i,engine,gear.values(),spec=spec,slot=slot)
 
 
-def sample(catalog,profiles,ref,bundle,probe):
+def sample(catalog,profiles,ref,bundle,probe,*,actions=False):
     i,spec,slot=ref['id'],ref['spec'],ref['slot']
     engine,base,original,player=profiles[spec]
     item=catalog.items[i]
@@ -59,6 +59,11 @@ def sample(catalog,profiles,ref,bundle,probe):
         actual=direct.score(engine,trial)
         observed=counted.score(engine,trial)
         starts,attempts=observed.pop('starts'),observed.pop('attempts')
+        extra = {}
+        if actions:
+            extra["actions"] = observed.pop("actions")
+            require(extra["actions"] and all(not any(row) for name in ("timed","caster")
+                                             for row in observed.pop(name)), "Unexpected item counters")
         force=observed.pop('force',None)
         require(not force or all(not pair[1] for pair in force),'Unexpected glove trigger')
         if item['type']>=13:
@@ -78,7 +83,7 @@ def sample(catalog,profiles,ref,bundle,probe):
             weak=digest(meter.score(engine,trial))
     return dict(spec=spec,id=i,slot=slot,item=ref['item'],row=digest(row),trial=digest(trial),after=digest(actual),
                 restored=digest(restored),observed=digest(observed),weak=weak,starts=starts,attempts=attempts,
-                dps=mean(actual['scores']))
+                dps=mean(actual['scores']),**extra)
 
 
 def measure(database,bundle,probe,reference,output):

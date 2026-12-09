@@ -14,12 +14,24 @@
                  continue;
 --- a/engine-rs/src/bin/gildra_score.rs
 +++ b/engine-rs/src/bin/gildra_score.rs
-@@ -99,6 +99,8 @@
+@@ -99,6 +99,20 @@
      let mut answer =
          json!({"scores":scores, "stats":config.stats, "unresolved":config.item_effects_unresolved,
                "unresolvedSets":config.unresolved_set_bonuses});
 +    answer["caster"] = json!(results.iter().map(|r| (r.rows.get("Caster rolls"), r.rows.get("Item - Ignition"), r.rows.get("Item - Engulfing Shadows"))).collect::<Vec<_>>());
 +    answer["timed"] = json!(results.iter().map(|r| ["Headmaster", "Flamebreak", "Shock rolls", "Item - Electroshocks", "Serpentbane", "Serpentbane burn"].map(|k| r.rows.get(k))).collect::<Vec<_>>());
++    if std::env::var_os("FOREVER_COUNT_ACTIONS").is_some() {
++        let mut actions = std::collections::BTreeMap::new();
++        for fight in &results {
++            for (name, row) in &fight.rows {
++                let entry = actions.entry(name).or_insert([0.0; 3]);
++                entry[0] += row.casts;
++                entry[1] += row.hits;
++                entry[2] += row.damage;
++            }
++        }
++        answer["actions"] = json!(actions);
++    }
      if config.piercing > 0 {
          let mut rolls = [0_u64; 3];
          let mut skipped = 0;

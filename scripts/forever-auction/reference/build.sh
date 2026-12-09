@@ -136,6 +136,13 @@ if [ "${3:-}" = --pair-batch-control ] || [ "${3:-}" = --pair-control ] || [ "${
   sed -i '/^[[:space:]]*sim.RegisterAll()$/a core.InstallEffectControls()' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair-effect ./cmd/gildra-probe)
   if [ "$3" = --pair-batch-control ]; then
+    cp "$here/opportunities.go" "$scratch/cmd/gildra-probe/"
+    sed -i '/scores = result.GetRaidMetrics()/i opportunities(result)' "$scratch/cmd/gildra-probe/main.go"
+    (cd "$scratch" && git apply --unidiff-zero "$here/opportunities.patch" &&
+      CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-opportunities ./cmd/gildra-probe &&
+      git apply --unidiff-zero -R "$here/opportunities.patch")
+    rm "$scratch/cmd/gildra-probe/opportunities.go"
+    sed -i '/^opportunities(result)$/d' "$scratch/cmd/gildra-probe/main.go"
     cp "$here/batch_control.go" "$scratch/cmd/gildra-probe/"
     sed -i '/scores = result.GetRaidMetrics()/i batchControl(result)' "$scratch/cmd/gildra-probe/main.go"
     (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair-batch ./cmd/gildra-probe)
