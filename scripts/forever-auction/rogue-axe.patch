@@ -1,0 +1,17 @@
+--- a/engine-rs/src/items.rs
++++ b/engine-rs/src/items.rs
+@@ -340,7 +340,13 @@
+     }
+     let kind = rules["weapon_kinds"].as_array().and_then(|a| a.iter().filter_map(|x| x.as_str()).find(|s| sub.contains(s)));
+     if let Some(kind) = kind {
+-        if !contains(&rules["class_weapons"][class], kind) { return false; }
++        // Blizzard Forever class preview, October 7 2026. Preserve the earlier
++        // slot, level and class checks, and the dual-wield check below.
++        let rogue_axe = class == "Rogue" && sub == "Axe" && matches!(
++            (slot, item.slot_str()),
++            ("Main Hand", "Main Hand" | "One-Hand") | ("Off Hand", "Off Hand" | "One-Hand")
++        );
++        if !rogue_axe && !contains(&rules["class_weapons"][class], kind) { return false; }
+         if slot == "Main Hand" && !contains(&rules["melee_weapons"], kind) { return false; }
+         if slot == "Off Hand" && contains(&rules["melee_weapons"], kind) {
+             return contains(&rules["dual_wield_classes"], class) && item.slot_str() != "Two-Hand";
