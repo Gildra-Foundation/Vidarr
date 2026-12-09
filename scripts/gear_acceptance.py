@@ -662,16 +662,29 @@ def npc_quotes(fmt, live, ring, trinket, baseline):
             if slot=="TRINKET" and (t.get("tank") or t.get("roleGain")):
                 return False
     trials=ring["rows"][0]["targets"][1]["tank"]
-    return (not remaining and len(trials)==2 and {t["before"]["profile"] for t in trials}=={"melee","magic"} and
-            all(t["engine"]=="SimulationCraft 1210-01 · 2353129" and
-                t["before"]["profile"]==t["after"]["profile"] and
-                all(t[k]["samples"]==99 and math.isfinite(t[k]["dtps"]) and t[k]["dtps"]>=0
-                    for k in ("before","after")) for t in trials))
+    # The 1092 archive predates five-seed mixed attacks. It cannot certify the current run.
+    samples = ({"melee":99,"magic":99} if baseline["hash"] == LEGACY_RANK_HASH
+               else {"melee":749,"magic":749,"mixed":3745})
+    if remaining or len(trials)!=len(samples) or {t["before"]["profile"] for t in trials}!=set(samples):
+        return False
+    for trial in trials:
+        profile = trial["before"]["profile"]
+        if trial["engine"] != ROLE_ENGINE or trial["after"]["profile"] != profile:
+            return False
+        for reading in (trial["before"],trial["after"]):
+            if (reading["samples"] != samples[profile] or type(reading["deaths"]) is not int
+                    or not 0 <= reading["deaths"] <= reading["samples"]
+                    or not all(type(reading[field]) in (int,float) and math.isfinite(reading[field])
+                               and reading[field] >= 0
+                               for field in ("dtps","dtpsStandardError","healing","absorption"))):
+                return False
+    return True
 
 
 # Captured EU controls. Do not mix the costs of one period with another period's inventory.
+LEGACY_RANK_HASH = "95deb5af9a79cd96ee26665d2b81cc151d8ce1a5b54a67f525318c1ae6e38e61"
 RANK_SNAPSHOTS = {
-    "95deb5af9a79cd96ee26665d2b81cc151d8ce1a5b54a67f525318c1ae6e38e61":
+    LEGACY_RANK_HASH:
         (1796184000000, "2026-12-09T04:00:00.000Z"),
     "1ce5ffa6eabe07d391c72191f332e3fbd70c9a1d8185e9b62ff60e725b28f6d4":
         (1796788800000, "2026-12-16T04:00:00.000Z"),

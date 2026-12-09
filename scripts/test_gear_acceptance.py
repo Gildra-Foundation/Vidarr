@@ -80,6 +80,27 @@ class Acceptance(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertFalse(npc_quotes(*changed))
 
+    def test_current_npc_ring_requires_all_five_mixed_seeds_and_paired_profiles(self):
+        def read(name):
+            return json.loads((Path(__file__).parent/"fixtures"/f"retail-{name}.json").read_bytes())
+        ring = read("npc-ring-1093")
+        def current(name):
+            return read(name) | {"hash":ring["hash"], "week":ring["week"]}
+        args = [read("npc-quotes"),current("npc-live"),ring,current("npc-trinket"),current("inventory-ranks")]
+        self.assertTrue(npc_quotes(*args))
+        trials = ring["rows"][0]["targets"][1]["tank"]
+        for index, field, value in ((0,"samples",99),(2,"samples",749),(2,"profile","magic"),
+                                    (2,"dtpsStandardError",-1),(2,"healing",float("inf")),
+                                    (1,"absorption",-1),(1,"deaths",750)):
+            with self.subTest(field=field,index=index):
+                reading = trials[index]["after"]
+                old = reading[field]
+                reading[field] = value
+                self.assertFalse(npc_quotes(*args))
+                reading[field] = old
+        trials.pop()
+        self.assertFalse(npc_quotes(*args))
+
     def test_artwork_must_be_public_decoded_and_match_previous_bytes(self):
         path="/images/wow/forever/icons/123.webp"
         record=dict(width=56,height=56,status=200,sha256="2"*64,contentType="image/webp")
