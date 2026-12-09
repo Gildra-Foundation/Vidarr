@@ -4,7 +4,7 @@ import {getFarmSeason} from "./season";
 import {inventoryStore} from "./inventoryStore";
 import {resolveInventory} from "./inventory";
 import {assertInventoryProfile,type InventoryExport} from "../gear/simcImport";
-import {holyTalents} from "./holyTalents";
+import {hasAtonement,holyTalents} from "./holyTalents";
 import {readRoleProfile} from "./roleModel";
 import { roleComparison } from "./role";
 import { expandRaidTokens } from "./tokens";
@@ -188,7 +188,8 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const role = theme.role === "tank" || theme.role === "healer" ? theme.role : undefined;
   if (role) {
     const stats=await readRoleProfile(character,armory.activeSpecializationId,token,signal);
-    const profile=stats?.spec===257?{...stats,holy:holyTalents(armory.activeTalentLoadout)}:stats;
+    const profile=stats?.spec===257?{...stats,holy:holyTalents(armory.activeTalentLoadout)}:
+      stats?.spec===256?{...stats,grace:hasAtonement(armory.activeTalentLoadout)}:stats;
     for(const option of rewards.options) option.target.roleGain=roleComparison(option.target,role,profile);
   }
   const tankRuns=role==="tank"?await measureTanks(rewards.options,armory,loadout,theme.slug,signal,progress):0;

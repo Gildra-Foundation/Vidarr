@@ -8,3 +8,8 @@ export function holyTalents(code:string) {
   if(!tree.ok||tree.specId!==257||!tree.hashChecked)return null;
   return holySpellIds.filter(id=>tree.selectedSpellIds.includes(id));
 }
+
+export function hasAtonement(code:string) {
+  const tree=decodeMythicTalentImport(code);
+  return !!(tree.ok&&tree.specId===256&&tree.hashChecked&&tree.selectedSpellIds.includes(81749));
+}
