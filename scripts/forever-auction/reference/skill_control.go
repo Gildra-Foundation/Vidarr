@@ -13,6 +13,7 @@ func InstallSkillControls() {
 	pseudo := map[int32]proto.PseudoStat{
 		9414:   proto.PseudoStat_PseudoStatFeralCombatSkill,
 		280016: proto.PseudoStat_PseudoStatFeralCombatSkill,
+		13255:  proto.PseudoStat_PseudoStatRangedHitPercent,
 		17754:  proto.PseudoStat_PseudoStatRangedHitPercent,
 		22207:  proto.PseudoStat_PseudoStatRangedHitPercent,
 	}
@@ -24,7 +25,7 @@ func InstallSkillControls() {
 	}
 	dbMu.Lock()
 	defer dbMu.Unlock()
-	for _, id := range []int32{9414, 280016, 17754, 22207, 18505, 280026, 280068, 18392} {
+	for _, id := range []int32{9414, 280016, 17754, 22207, 18505, 280026, 280068, 18392, 13255} {
 		original, ok := itemsByID[id]
 		clone := id + 81000000
 		_, taken := itemsByID[clone]
@@ -37,7 +38,11 @@ func InstallSkillControls() {
 		scaling := pb.Clone(original.ScalingOptions[0]).(*proto.ScalingItemProperties)
 		item.ScalingOptions = map[int32]*proto.ScalingItemProperties{0: scaling}
 		if ps, ok := pseudo[id]; ok {
-			if len(scaling.WeaponSkills) != 0 || len(original.PseudoStats) <= int(ps) || original.PseudoStats[ps] != 1 {
+			expected := float64(1)
+			if id == 13255 {
+				expected = 3
+			}
+			if len(scaling.WeaponSkills) != 0 || len(original.PseudoStats) <= int(ps) || original.PseudoStats[ps] != expected {
 				panic(fmt.Sprintf("wrong pseudo stat for %d", id))
 			}
 			item.PseudoStats = append([]float64(nil), original.PseudoStats...)
