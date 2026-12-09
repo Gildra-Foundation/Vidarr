@@ -17,6 +17,7 @@ from native_mobs import targeted
 from native_armor import verified_stats
 from native_hands import require_baseline, translate
 import native_justice
+import native_justice_swaps
 import native_regen
 import native_piercing
 import native_utility
@@ -198,7 +199,11 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             raise ValueError("Unverified native swap")
         if not preset_can_acquire(profile,player.catalog.items[ident],book.drops.get(Variant(ident))):
             raise ValueError("Source unavailable to native preset")
-        if empty or (winner is not None and swap["oldItem"]=={}):
+        if candidate == native_justice.ITEM:
+            if winner is None or empty:
+                raise ValueError("Expected verified trinket winner")
+            original = native_justice_swaps.starting_gear(spec, original, key, swap, player)
+        elif empty or (winner is not None and swap["oldItem"]=={}):
             original[key] = 0
         changed[key] = ident
         ids.add(ident)
@@ -226,7 +231,11 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     placement = (spec,next(iter(changed))) if len(changed)==1 else None
     loadouts = {i:trial_gear.values() for i in ids}
     expected_result = None
-    if utility:
+    if candidate == native_justice.ITEM:
+        slot, = changed
+        source, control, trial, expected_pair = native_justice_swaps.prepare(
+            bundle, spec, engine, profile, original, slot, player.catalog)
+    elif utility:
         if regen or piercing or target is not None:
             raise ValueError("Unverified utility combination")
         slot, = changed
@@ -270,6 +279,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             with Scorer(bundle,data) as replay:
                 if replay.score(engine,trial)!=after or replay.score(engine,control)!=before:
                     raise ValueError("Native replay mismatch")
+    if candidate == native_justice.ITEM and [digest(before), digest(after)] != expected_pair:
+        raise ValueError("Different trinket result")
     if piercing and digest(after)!=expected_result:
         raise ValueError("Different piercing result")
     if hand_table and "rangedResult" in hand_table and digest(after)!=expected_result:
