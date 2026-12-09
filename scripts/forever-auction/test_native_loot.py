@@ -16,6 +16,33 @@ class NativeDrops(unittest.TestCase):
         self.item["type"] = 11
         self.assertEqual(passive_row(self.catalog,30,"paladin")["equipSlots"],["finger1","finger2"])
 
+    def test_market_ring_uses_exact_suffix_without_mutating_the_base(self):
+        from native_loot import market_suffix
+        from variants import Variant
+        ring = dict(id=11987, type=11, name="Iridium Circle", randomSuffixOptions=[12730,12731],
+                    scalingOptions={"0":{"ilvl":43,"randPropPoints":10}})
+        stats = [0]*39
+        stats[13] = 10000
+        spirit = dict(id=12730, name="of Spirit", stats=stats)
+        catalog = MarketCatalog([ring],[spirit,dict(spirit,id=12731,stats=[10000]+[0]*38)])
+        change = dict(acquisition="market", item={"id":11987,"randomSuffix":12730})
+        variant = market_suffix(catalog, change)
+        self.assertEqual(variant,Variant(11987,12730))
+        row = passive_row(catalog,11987,"spec",suffix=variant)
+        self.assertEqual(row["stats"],{"spirit":10})
+        self.assertEqual(row["name"],"Iridium Circle of Spirit")
+        self.assertEqual(passive_row(catalog,11987,"spec",suffix=Variant(11987,12731))["stats"],{"strength":10})
+        self.assertNotIn("stats",ring["scalingOptions"]["0"])
+        for patch in (dict(acquisition="owned"),dict(acquisition="loot"),dict(item={"id":11987,"randomSuffix":12732}),
+                      dict(item={"id":11987,"randomSuffix":12730,"enchant":1})):
+            with self.assertRaises(ValueError):
+                market_suffix(catalog,change|patch)
+        for patch in (dict(pseudoStats=[1]),dict(stats=[]),dict(stats=[True]*39),dict(effects=[1])):
+            with self.assertRaises(ValueError):
+                passive_row(MarketCatalog([ring],[spirit|patch]),11987,"spec",suffix=variant)
+        with self.assertRaises(ValueError):
+            passive_row(catalog,11987,"spec")
+
     def test_reject_incomplete_conversions(self):
         for field in ("hp5","mobTypeStats","weaponSkills","unknown"):
             self.scaling[field] = 4

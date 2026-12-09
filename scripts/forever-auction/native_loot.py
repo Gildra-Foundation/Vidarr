@@ -63,9 +63,32 @@ def engine_id(engine, ident):
     return ident + 90_000_000 if engine == "paladin" else ident
 
 
-def passive_row(catalog, ident, engine, equipped=None, *, spec=None, slot=None, target=None):
+def market_suffix(catalog, change):
+    worn = Worn.from_item(change["item"])
+    if worn.enchant or worn.proto() != change["item"]:
+        raise ValueError("Noncanonical market item")
+    if not worn.suffix:
+        return None
+    payload = {"id": worn.base, "bonus_lists": [worn.suffix]}
+    if (change.get("acquisition") != "market" or
+            catalog.resolve(payload)[0] != worn.variant or
+            catalog.items[worn.base]["type"] != 11):
+        raise ValueError("Unverified market ring")
+    suffix = catalog.suffixes[worn.suffix]
+    points = catalog.items[worn.base]["scalingOptions"]["0"].get("randPropPoints")
+    if (set(suffix) != {"id", "name", "stats"} or type(points) is not int or points <= 0
+            or not isinstance(suffix["stats"], list) or len(suffix["stats"]) != 39
+            or not all(type(v) is int for v in suffix["stats"]) or not any(suffix["stats"])):
+        raise ValueError("Unverified market suffix stats")
+    return worn.variant
+
+
+def passive_row(catalog, ident, engine, equipped=None, *, spec=None, slot=None, target=None, suffix=None):
     """Only convert complete, unmodified stat vectors from the pinned database."""
-    if type(ident) is not int or ident <= 0 or catalog.resolve({"id":ident})[0] != Variant(ident):
+    if suffix is not None:
+        if suffix.base != ident or market_suffix(catalog, {"item":suffix.equipment(), "acquisition":"market"}) != suffix:
+            raise ValueError("Different market variant")
+    elif type(ident) is not int or ident <= 0 or catalog.resolve({"id":ident})[0] != Variant(ident):
         raise ValueError("Unresolved base variant")
     item = catalog.items[ident]
     kind = item["type"]
@@ -74,7 +97,7 @@ def passive_row(catalog, ident, engine, equipped=None, *, spec=None, slot=None, 
     conditional = target is not None and item.get("mobTypes")
     area = area_piece(item,engine,spec,slot)
     if any(item.get(k) for k in CONDITIONAL
-           if not (k=="mobTypes" and conditional) and not (k=="areaTypes" and area)):
+           if not (k=="randomSuffixOptions" and suffix) and not (k=="mobTypes" and conditional) and not (k=="areaTypes" and area)):
         raise ValueError("Conditional effect or set")
     isolated(catalog,ident,equipped)
     # Some effects are attached to a scaling row rather than the item itself.
@@ -86,13 +109,13 @@ def passive_row(catalog, ident, engine, equipped=None, *, spec=None, slot=None, 
     if set(scaling) - allowed:
         raise ValueError("Extra scaling effects")
     slots = {11:["finger1","finger2"],12:["trinket1","trinket2"]}.get(kind,[NATIVE_SLOTS[kind-1]])
-    raw = verified_stats(catalog.raw_stats(Variant(ident)),engine,spec,ident,slot)
+    raw = verified_stats(catalog.raw_stats(suffix or Variant(ident)),engine,spec,ident,slot)
     if conditional:
         raw = resolved_stats(item,raw,engine,spec,slot,target)
     stats = market_components(raw,engine)
     if not stats:
         raise ValueError("Missing passive stats")
-    return dict(id=engine_id(engine,ident),name=item["name"],equipSlots=slots,stats=stats,effects=[],
+    return dict(id=engine_id(engine,ident),name=catalog.name(suffix) if suffix else item["name"],equipSlots=slots,stats=stats,effects=[],
                 slot={3:"Shoulder",11:"Finger",12:"Trinket"}.get(kind,slots[0].title()))
 
 
@@ -147,12 +170,13 @@ def verified_swaps(player,book,winner,budget,slots):
         slot = WIRE.index(change["slot"])
         worn = Worn.from_item(change["item"])
         if (slot in seen or slots is not None and slot not in slots or not worn.base or
-                worn.enchant or worn.suffix or set(change["item"])!={"id"} or
+                worn.enchant or worn.proto()!=change["item"] or
                 change["oldItem"]!=gear[slot].proto() or worn.base not in player.catalog.items or
                 slot not in player.eligible_slots(player.catalog.items[worn.base]) or
                 change["acquisition"] not in ("market","loot","owned") or
                 (change["acquisition"] == "owned" and not inventory[worn])):
             raise ValueError("Unverified source or slot")
+        market_suffix(player.catalog,change)
         seen.add(slot)
         gear[slot] = worn
     if not seen or not player.valid(gear) or changes_for(player,gear,book)!=swaps:
@@ -256,6 +280,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         spec,profile,original,hand_table = bind(spec,engine,profile,original,player,book,swaps)
     ids = set()
     changed = {}
+    suffixes = {}
     for swap in swaps:
         slot = WIRE.index(swap["slot"])
         ident = swap["item"].get("id")
@@ -264,8 +289,13 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             native_relics.validate(bundle,player,original,slot)
             key = "relic"
             original[key] = 0
+        variant = market_suffix(player.catalog,swap)
+        if variant:
+            if winner is None or empty or ident in ids:
+                raise ValueError("Expected a unique purchased ring")
+            suffixes[ident] = variant
         if (key in changed or not ident or (winner is None and Variant(ident) not in book.drops) or
-                set(swap["item"])!={"id"} or slot not in player.eligible_slots(player.catalog.items[ident])):
+                (not variant and set(swap["item"])!={"id"}) or slot not in player.eligible_slots(player.catalog.items[ident])):
             raise ValueError("Unverified native swap")
         if not preset_can_acquire(profile,player.catalog.items[ident],book.drops.get(Variant(ident))):
             raise ValueError("Source unavailable to native preset")
@@ -309,7 +339,14 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     loadouts = {i:trial_gear.values() for i in ids}
     expected_result = None
     projection_result = None
-    if equipped_use is not None:
+    if suffixes:
+        if (equipped_use or projection or dalrend or dire or utility or regen or piercing
+                or target is not None or hand_table or candidate==native_justice.ITEM):
+            raise ValueError("Unverified market combination")
+        rows = [passive_row(player.catalog,i,engine,loadouts[i],suffix=suffixes.get(i))
+                for i in sorted(ids)]
+        source = catalog_data(bundle,engine,ids,rows)
+    elif equipped_use is not None:
         slot, = changed
         if (slot not in ("head","trinket2") or projection or dalrend or dire or utility
                 or regen or piercing or target is not None or hand_table or candidate==native_justice.ITEM):
@@ -444,6 +481,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     def limitations(row):
         return dict(effects=row.get("unresolved"),sets=row.get("unresolvedSets"),stats=row.get("unmodeledStats"))
     context = {}
+    if suffixes:
+        context["randomSuffixes"] = {key:suffixes[i].suffix for key,i in changed.items() if i in suffixes}
     if equipped_use is not None:
         context.update(equippedItem=equipped_use,onUseExcluded=True,
                        unmodeledUtilitySpells=[e["buffId"] for e in player.catalog.items[equipped_use]["itemEffects"]])
