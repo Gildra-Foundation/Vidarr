@@ -37,6 +37,7 @@ import native_shields
 import native_violet
 import native_quiet
 import native_cast_items
+import native_skeleton
 import native_second_wind
 import native_swine
 import native_mainhand_events
@@ -208,7 +209,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     piercing = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get(
         "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
-    projection = (native_cast_items if candidate in native_cast_items.RECORDS else
+    projection = (native_skeleton if candidate==native_skeleton.ITEM and spec==native_skeleton.SPEC else
+                  native_cast_items if candidate in native_cast_items.RECORDS else
                   native_quiet if candidate in native_quiet.ITEMS else
                   native_violet if candidate in native_violet.SPELLS else
                   native_shields if candidate in native_shields.RECORDS else
@@ -311,6 +313,9 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                 (target is not None and projection not in (native_conditional_events,native_quiet,native_cast_items))):
             raise ValueError("Unverified single-item combination")
         slot, = changed
+        if projection is native_skeleton:
+            native_skeleton.validate(bundle,original,player.player)
+            native_reactive.validate_request(player.request)
         if projection is native_cast_items:
             native_cast_items.validate(bundle,candidate,original)
             native_cast_items.validate_rotation(candidate,player.player)
@@ -426,6 +431,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             context["noIncomingMelee"] = True
     elif projection in (native_mainhand_events,native_conditional_events):
         context["noMeleeAttacks"] = True
+    elif projection is native_skeleton:
+        context["summonedGuardian"] = 11200
     elif projection is native_cast_items:
         if candidate not in native_cast_items.MARKERS:
             context["unmodeledUtilitySpells"] = [e["buffId"] for e in player.catalog.items[candidate]["itemEffects"]]

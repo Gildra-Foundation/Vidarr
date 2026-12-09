@@ -39,3 +39,34 @@ class SkeletonTest(unittest.TestCase):
         check_actions(self.owner,self.owner,idle,0,False)
         with self.assertRaises(ValueError):
             check_actions(self.actions,self.owner,idle,0,False)
+
+
+class SkeletonProjectionTest(unittest.TestCase):
+    def test_build_rotation_distance_and_slot(self):
+        from hashlib import sha256
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import native_skeleton as model
+        from verify_armor_swaps import control
+        from verify_item_activation import alternate
+
+        self.assertEqual(sha256(Path(__file__).with_name("skeleton.patch").read_bytes()).hexdigest(),model.PATCH)
+        request = control(model.SPEC,15)
+        player = request["raid"]["parties"][0]["players"][0]
+        changed = alternate(request,model.SPEC)["raid"]["parties"][0]["players"][0]
+        slot = {"off_hand":0}
+        with TemporaryDirectory() as name:
+            root = Path(name)
+            marker = root/"BOOK-REVISION"
+            for value in (None,"other"):
+                if value:
+                    marker.write_text(value)
+                with self.assertRaisesRegex(ValueError,"guardian build"):
+                    model.validate(root,slot,player)
+            marker.write_text(model.PATCH)
+            model.validate(root,slot,player)
+            for original,p in ((slot,changed),(slot,player|dict(distanceFromTarget=30)),({"off_hand":23456},player)):
+                with self.assertRaisesRegex(ValueError,"guardian activation"):
+                    model.validate(root,original,p)
+        with self.assertRaisesRegex(ValueError,"guardian trial"):
+            model.checked_row(None,model.SPEC,"spec",{"off_hand":13353},"off_hand",{},request["encounter"])
