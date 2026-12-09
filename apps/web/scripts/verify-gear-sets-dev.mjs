@@ -12,6 +12,7 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const silksand=process.argv.includes("--silksand");
 const justice=process.argv.includes("--justice");
 const additional=process.argv.includes("--utility-extra");
 const utility=additional||process.argv.includes("--utility");
@@ -21,11 +22,14 @@ const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=justice||utility||highland||piercing||passive;
+assert([silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=justice ? [
+const controls=silksand ? [
+  {state:"held",spec:"mage-fire",index:15,slot:"off_hand",other:22383,location:"zul-farrak",
+    item:15964,npc:7272,bossRu:"Тека Мученик",scored:2},
+] : justice ? [
   {state:"fury-empty",spec:"warrior-fury",index:12},
   {state:"combat-empty",spec:"rogue-combat",index:12},
   {state:"ret-empty",spec:"paladin-retribution",index:13},
@@ -217,7 +221,7 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(highland||utility||justice){
+        if(highland||utility||justice||silksand){
           profileCaveat=lang==="ru"?"У примера своя экипировка и ротация. Часть эффектов может не учитываться.":
             "This preset uses its own gear and rotation. Some effects may be missing.";
           assert(content.includes(profileCaveat));
