@@ -46,6 +46,24 @@ async function compareTankOptions(options:FarmSimulationOption[],signal:AbortSig
   }
 }
 
+async function tankCapacity(url:string,signal:AbortSignal) {
+  signal.throwIfAborted();
+  try {
+    const response=await fetch(url+"/healthz",{cache:"no-store",
+      signal:AbortSignal.any([signal,AbortSignal.timeout(2000)])});
+    await response.body?.cancel();
+    return response.ok&&response.headers.get("x-gildra-simulation-concurrency")==="2"?2:1;
+  }catch{signal.throwIfAborted();return 1;}
+}
+
+function combineMixed(rows:Reading[]):Reading {
+  // All five independent streams have the same number of post-warmup fights.
+  const mean=(key:"dtps"|"healing"|"absorption")=>rows.reduce((n,r)=>n+r[key],0)/rows.length;
+  return {profile:"mixed",dtps:mean("dtps"),healing:mean("healing"),absorption:mean("absorption"),
+    dtpsStandardError:Math.hypot(...rows.map(r=>r.dtpsStandardError))/rows.length,
+    deaths:rows.reduce((n,r)=>n+r.deaths,0),samples:rows.length*rows[0].samples};
+}
+
 export async function measureTanks(options:FarmSimulationOption[],armory:BattleNetSimulationSnapshot,
   loadout:GearLoadoutItem[],spec:string,signal:AbortSignal,progress:(p:FarmProgress)=>void) {
   // Role searches hide the DPS precision selector. A 99-fight probe missed
@@ -54,6 +72,8 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
   for(const {target} of options)delete target.tank;
   const sorted=options.filter(o=>o.target.roleGain?.metric==="stamina").sort((a,b)=>rankRoleTargets(a.target,b.target));
   if(!sorted.length)return 0;
+  const url=(process.env.ROTATION_WORKER_URL??"http://127.0.0.1:58082").replace(/\/$/,"");
+  const capacity=await tankCapacity(url,signal);
   let executions=0,engine="";
   const total=(tankProfiles.length-1+mixedSeeds.length)*(sorted.length+1);
   const sample=async(profile:Profile,option?:FarmSimulationOption,seed?:string)=>{
@@ -63,7 +83,6 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
     const expected=option?.candidate.variants.find(v=>v.key===option.variantKey)?.resolution?.engine;
     if(option&&expected!==engine)throw new Error("simulation_version_changed");
     progress({phase:"simulating",completed:executions++,total});
-    const url=(process.env.ROTATION_WORKER_URL??"http://127.0.0.1:58082").replace(/\/$/,"");
     const res=await fetch(url+"/v1/wow/rotation/simulations",{method:"POST",cache:"no-store",
       headers:{"Content-Type":"application/json","X-Gildra-Tank-Profile":profile,[roleBuildHeader]:roleBuild,...(seed?{"X-Gildra-Tank-Seed":seed}:{})},
       signal:AbortSignal.any([signal,AbortSignal.timeout(50000)]),
@@ -78,30 +97,49 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
     engine=row.engine;
     return reading;
   };
-  const run=async(profile:Profile,option?:FarmSimulationOption):Promise<Reading>=>{
-    if(profile!=="mixed")return sample(profile,option);
-    const rows:Reading[]=[];
-    for(const seed of mixedSeeds)rows.push(await sample(profile,option,seed));
-    // Each independent stream has the same number of post-warmup fights.
-    const mean=(key:"dtps"|"healing"|"absorption")=>rows.reduce((n,r)=>n+r[key],0)/rows.length;
-    return {profile,dtps:mean("dtps"),healing:mean("healing"),absorption:mean("absorption"),
-      dtpsStandardError:Math.hypot(...rows.map(r=>r.dtpsStandardError))/rows.length,
-      deaths:rows.reduce((n,r)=>n+r.deaths,0),samples:rows.length*rows[0].samples};
+  // Keep the search order between items. Only independent simulations of
+  // the same loadout may overlap, and results are reduced in seed order.
+  const run=async(profiles:readonly Profile[],option?:FarmSimulationOption)=>{
+    const requests:{profile:Profile;seed?:string;reading?:Reading}[]=[];
+    for(const profile of profiles){
+      if(profile==="mixed")for(const seed of mixedSeeds)requests.push({profile,seed});
+      else requests.push({profile});
+    }
+    let next=0,mixedFailed=false;
+    const consume=async()=>{
+      while(next<requests.length){
+        signal.throwIfAborted();
+        const request=requests[next++];
+        if(request.profile==="mixed"&&mixedFailed)continue;
+        try{request.reading=await sample(request.profile,option,request.seed);}
+        catch{
+          signal.throwIfAborted();
+          if(request.profile==="mixed")mixedFailed=true;
+        }
+      }
+    };
+    await Promise.all(Array.from({length:capacity},consume));
+    signal.throwIfAborted();
+    const results=new Map<Profile,Reading>();
+    const mixed:Reading[]=[];
+    for(const {profile,reading} of requests){
+      if(!reading)continue;
+      if(profile==="mixed")mixed.push(reading);
+      else results.set(profile,reading);
+    }
+    if(mixed.length===mixedSeeds.length)results.set("mixed",combineMixed(mixed));
+    return results;
   };
-  const baselines:Reading[]=[];
-  for(const profile of tankProfiles) {
-    try{baselines.push(await run(profile));}catch{signal.throwIfAborted();}
-  }
+  const baselines=await run(tankProfiles);
   // With an incomplete or fatal baseline no replacement can pass all
   // encounters. Keep the leading comparisons for diagnosis in that case.
-  const canQualify=baselines.length===tankProfiles.length&&baselines.every(r=>!r.deaths);
+  const canQualify=baselines.size===tankProfiles.length&&[...baselines.values()].every(r=>!r.deaths);
   await compareTankOptions(sorted,signal,async option=>{
+    const measured=await run([...baselines.keys()],option);
     const trials:TankTrial[]=[];
-    for(const before of baselines){
-      try{
-        const after=await run(before.profile,option);
-        trials.push({engine,before,after});
-      }catch{signal.throwIfAborted();}
+    for(const [profile,before] of baselines){
+      const after=measured.get(profile);
+      if(after)trials.push({engine,before,after});
     }
     return trials;
   },canQualify);

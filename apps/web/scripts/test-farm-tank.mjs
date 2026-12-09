@@ -89,16 +89,28 @@ function option(id,slotType,gain) {
     candidate:{itemId:id,slotType,eligible:true,inventoryType:slotType==="FEET"?8:9,itemSubclassId:2,
       constraints:{},compatibility:{specId:268},variants:[{key:"base",bonusIds:[12843],resolution:{engine:roleEngine}}]}};
 }
-async function alternatives(mode) {
+async function alternatives(mode,capacity="1") {
+  let active=0,peak=0,health=0;
   const calls=[],progress=[],controller=new AbortController();
   const options=[option(3,"FEET",30),option(2,"WRIST",20),option(1,"FEET",10),option(4,"FEET",5)];
   options[3].target.tank=safe.tank;
-  globalThis.fetch=async(_,init)=>{
+  globalThis.fetch=async(url,init)=>{
+    if(url.endsWith("/healthz")){
+      health++;
+      if(capacity==="offline")throw new Error("unavailable");
+      if(capacity==="aborted")controller.abort(new Error("cancelled"));
+      return new Response(null,{status:capacity==="busy"?503:200,
+        headers:{"X-Gildra-Simulation-Concurrency":capacity==="busy"?"2":capacity}});
+    }
     const req=JSON.parse(init.body),profile=init.headers["X-Gildra-Tank-Profile"];
     const id=req.gearChanges?.[0].itemId??0;
     assert.equal(req.precision,"auction-finalist");
     const seed=init.headers["X-Gildra-Tank-Seed"];
     calls.push([id,profile,seed]);
+    peak=Math.max(peak,++active);
+    try{
+      if(capacity==="2")await new Promise(resolve=>setTimeout(resolve,profile==="melee"||seed==="31459"?4:1));
+    }finally{active--;}
     const tank={...row.tank,profile,samples:749};
     if(!id&&profile==="magic"&&mode==="baseFailed")return new Response(null,{status:503});
     if(!id&&mode==="baseDeath")tank.deaths=1;
@@ -119,6 +131,9 @@ async function alternatives(mode) {
   try{
     const n=await measureTanks(options,{activeSpecializationId:268,equipment:{equipped_items:[]}},[],"brewmaster-monk",
       controller.signal,p=>progress.push(p));
+    assert.equal(health,1);
+    assert.equal(active,0);
+    assert.equal(peak,capacity==="2"?2:1);
     assert.equal(n,calls.length);
     assert.deepEqual(progress.at(-1),{phase:"simulating",completed:n,total:n});
     assert(progress.every((p,i)=>p.completed===i&&p.total>=p.completed));
@@ -141,3 +156,14 @@ for(const mode of ["safe","baseDeath","baseFailed","allBad"]){
 }
 await assert.rejects(alternatives("cancel"),/cancelled/);
 console.log("PASS tank alternatives, three baselines, slot order, fallback, cancellation and no stale trials");
+for(const mode of ["safe","worse","missing","baseFailed","baseDeath","mixedDeath","mixedRisk","wrongSeed","allBad"]){
+  const serial=await alternatives(mode);
+  const parallel=await alternatives(mode,"2");
+  assert.deepEqual(parallel.targets,serial.targets);
+  assert(parallel.calls.every(([id],i)=>i===0||parallel.calls[i-1][0]===id||
+    !parallel.calls.slice(0,i).some(([earlier])=>earlier===id)));
+}
+for(const capacity of ["offline","busy","3","0","unknown"])await alternatives("safe",capacity);
+await assert.rejects(alternatives("safe","aborted"),/cancelled/);
+await assert.rejects(alternatives("cancel","2"),/cancelled/);
+console.log("PASS bounded tank concurrency, serial parity, out-of-order streams, degraded health and cancellation");
