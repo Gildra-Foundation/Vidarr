@@ -1,3 +1,4 @@
+import {checkWowhead} from "./gear-wowhead-expectation.mjs";
 // Public demo data only. This exercises the live DEV site and creates two
 // short-lived guest results per browser. The destination cannot be overridden.
 import {chromium} from "playwright";
@@ -129,10 +130,8 @@ async function verify(lang,width){
       const [percent,kills]=job.observedRates[place].samples["11487/18397"];
       observed={npc:change.sources[0].npcId,item:change.item.id,kills,percent,minutesForTen,minutesForTwenty};
     }else{
-      assert.equal(change.item.id,13960);
-      assert.deepEqual(job.observedRates,{});
-      assert.equal(await rate.count(),0);
-      assert.equal(await times.count(),0);
+      ({observed}=await checkWowhead(job,rate,times,lang));
+      await times.locator("summary").click();
     }
     if(!jobs.length)await library.locator("summary").click();
     await library.locator("input:not([type=checkbox])").first().fill(place);

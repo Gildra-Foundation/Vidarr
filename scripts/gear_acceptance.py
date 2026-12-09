@@ -1623,6 +1623,13 @@ def market_set_results(run,proof,snapshot,worker,engine):
     return True
 
 
+def wowhead_observation(observed,route,item):
+    return (route["location"]=="scholomance" and route["npcId"]==10506 and item==13960
+            and observed==dict(npc=10506,item=13960,provider="Wowhead",percent=18.96,
+                               href="https://www.wowhead.com/forever/item=13960/heart-of-the-fiend",
+                               minutesForTen=52.7,minutesForTwenty=105.5))
+
+
 def evaluate(root):
     checks={}
     inputs={}
@@ -1913,7 +1920,8 @@ def evaluate(root):
         if len(rows)!=8:
             return False
         shown=set()
-        hidden=set()
+        external=set()
+        archived=read("dev-smoke")["webImage"]=="wowarcana-dev-web:a02ef1867"
         for row in rows:
             change,=row["winner"]["changes"]
             route,=change["sources"]
@@ -1922,9 +1930,12 @@ def evaluate(root):
             rate=book[route["location"]]["samples"].get(index)
             screen=row["lang"],row["width"]
             if not rate:
-                if row["observed"] is not None:
+                if archived:
+                    if row["observed"] is not None:
+                        return False
+                elif not wowhead_observation(row["observed"],route,item):
                     return False
-                hidden.add(screen)
+                external.add(screen)
                 continue
             percent,kills,_=rate[:3]
             sample=row["observed"]
@@ -1933,7 +1944,7 @@ def evaluate(root):
                     or abs(sample["minutesForTwenty"]-2000/percent)>.050001):
                 return False
             shown.add(screen)
-        return shown==hidden==SCREENS
+        return shown==external==SCREENS
     def secondary():
         return secondary_coverage(read("dungeon-crosscheck"),read("verified-loot"),read("replay-final/drops"))
     def additional():

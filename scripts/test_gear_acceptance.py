@@ -9,6 +9,19 @@ from gear_acceptance import localized_comparison, set_catalog, retail_browser, l
 
 
 class Acceptance(unittest.TestCase):
+    def test_wowhead_observation_requires_exact_source_and_time_without_counts(self):
+        from gear_acceptance import wowhead_observation
+        route=dict(location="scholomance",npcId=10506)
+        row=dict(npc=10506,item=13960,provider="Wowhead",percent=18.96,
+                 href="https://www.wowhead.com/forever/item=13960/heart-of-the-fiend",
+                 minutesForTen=52.7,minutesForTwenty=105.5)
+        self.assertTrue(wowhead_observation(row,route,13960))
+        for change in (dict(kills=10),dict(provider="NeverFF"),dict(href=""),dict(minutesForTwenty=105)):
+            self.assertFalse(wowhead_observation(row|change,route,13960))
+        self.assertFalse(wowhead_observation(None,route,13960))
+        self.assertFalse(wowhead_observation(row,route|dict(npcId=10507),13960))
+        self.assertFalse(wowhead_observation(row,route,13961))
+
     def test_rogue_corrections_are_bound_to_exact_slots_and_results(self):
         from gear_hand_audit import rogue_placements
         additions = rogue_placements()
