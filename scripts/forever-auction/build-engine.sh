@@ -24,6 +24,9 @@ case "${3:-}" in
         cat "$here/justice_control.rs" >> "$scratch/engine-rs/src/justice.rs"
         ;;
     "") ;;
+    --melee-control)
+        (cd "$scratch" && git apply "$here/slot-control.patch" && git apply "$here/melee-control.patch")
+        ;;
     --ranged-control)
         (cd "$scratch" && git apply "$here/slot-control.patch" && git apply "$here/ranged-control.patch")
         ;;
