@@ -4,6 +4,7 @@ import json
 import unittest
 
 from retail_role_log import analyze
+from retail_tank_schools import incoming
 from retail_echo_timing import APPLY, REFRESH, REMOVE, TICK, timing
 
 
@@ -68,6 +69,28 @@ class TestCombatLog(unittest.TestCase):
                     [*BASE[:-2], event("SPELL_DAMAGE", "boss", "Tank-A", HIT[:-1]), END]):
             with self.assertRaises(ValueError):
                 analyze(log)
+
+
+class TestTankSchools(unittest.TestCase):
+    def test_school_from_damage_suffix_only(self):
+        rows = [event("SPELL_DAMAGE","boss","Tank-A",HIT[:3]+[mask]+HIT[4:]) for mask in (1,4,5,20)]
+        rows += [event("SWING_DAMAGE","boss","Tank-A",HIT),
+                 event("SWING_DAMAGE_LANDED","boss","Tank-A",HIT),
+                 event("SPELL_DAMAGE","boss","Healer-B",HIT)]
+        report = incoming([*BASE[:-1],*rows,END])
+        fight, = report["encounters"]
+        self.assertEqual((fight["physical"],fight["magic"],fight["combined"]),(1600,1600,800))
+        self.assertEqual((fight["amount"],fight["hits"]),(4000,5))
+        self.assertFalse(report["calibration"])
+        self.assertNotIn("Tank-A",json.dumps(report))
+
+    def test_missing_damage_and_invalid_masks(self):
+        with self.assertRaises(ValueError):
+            incoming(BASE)
+        for mask in (0,-1,128,"nan"):
+            hit = event("SPELL_DAMAGE","boss","Tank-A",HIT[:3]+[mask]+HIT[4:])
+            with self.subTest(mask=mask),self.assertRaises(ValueError):
+                incoming([*BASE[:-1],hit,END])
 
 
 def echo(kind, second, target="Tank-A"):
