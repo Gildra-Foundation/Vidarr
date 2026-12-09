@@ -1,0 +1,137 @@
+"""Reconcile queued Retail searches with the standalone and single-search tank controls."""
+import argparse
+from collections import Counter
+import json
+import math
+from pathlib import Path
+
+import gear_tank_load
+import gear_tank_roster
+from gear_tank_alternatives import compare
+from verify_mixed_seeds import SEEDS
+from verify_tank_alternatives import require
+
+
+GROUPS = {"four": [250, 104, 66, 73], "pair": [268, 581]}
+PROFILES = ["melee", "magic", "mixed"]
+ENGINE = "SimulationCraft 1210-01 · 2353129"
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def check_targets(targets):
+    baseline, winners = {}, {}
+    streams = Counter()
+    streams.update([(0, None, "melee", None), (0, None, "magic", None)])
+    streams.update((0, None, "mixed", str(seed)) for seed in SEEDS)
+    slots = set()
+    for row in sorted(targets, key=lambda x: (-x["percent"], -x["gain"], x["item"])):
+        slot, item = row["slot"], row["item"]
+        name = slot.lower().replace("_1", "1").replace("_2", "2")
+        require(slot not in winners and row["before"] > 0 and row["percent"] > .001
+                and math.isclose(100*(row["after"]/row["before"]-1), row["percent"], abs_tol=1e-8),
+                "Invalid slot order or effective health")
+        trials = row["tank"]
+        require(len(trials) == 3 or (len(trials) == 2 and slot in slots), "Missing leading encounter")
+        slots.add(slot)
+        safe = True
+        for profile, trial, verdict in zip(PROFILES[:len(trials)], trials, row["comparisons"], strict=True):
+            for seed in SEEDS if profile == "mixed" else [None]:
+                streams[item, name, profile, str(seed) if seed else None] += 1
+            a, b = trial["before"], trial["after"]
+            require(trial["engine"] == ENGINE and baseline.setdefault(profile, a) == a, "Changed engine or baseline")
+            for r in (a, b):
+                require(r["profile"] == profile and r["samples"] == (3745 if profile == "mixed" else 749)
+                        and type(r["deaths"]) is int and 0 <= r["deaths"] <= r["samples"]
+                        and all(0 <= r[k] < math.inf for k in ("dtps", "dtpsStandardError", "healing", "absorption")),
+                        "Invalid encounter")
+            kind = compare(a, b)
+            require(verdict["kind"] == kind, "Incorrect damage decision")
+            if kind != "deaths":
+                require(math.isclose(verdict["delta"], b["dtps"]-a["dtps"], abs_tol=1e-6) and
+                        math.isclose(verdict["margin"], 1.96*(a["dtpsStandardError"]+b["dtpsStandardError"]),
+                                     abs_tol=1e-6), "Invalid confidence bound")
+            safe &= kind in ("lower", "uncertain")
+        require(not safe or len(trials) == 3, "Missing mixed comparisons for a possible winner")
+        require(row["eligible"] is safe, "Incorrect route decision")
+        if safe:
+            winners[slot] = item
+    require(bool(winners), "No verified route")
+    return streams, winners
+
+
+def reference(folder, spec, targets, winners):
+    if spec in GROUPS["four"]:
+        expected = gear_tank_roster.audit(folder, spec)["accepted"]
+        rows = read(folder/f"parallel{spec}.json")["rows"]
+        checks = [r for r in rows if r["eligible"]]
+    else:
+        expected = gear_tank_load.audit(folder, spec)["accepted"]
+        rows = read(folder/"fast"/f"all{spec}-bench.json")["rows"]
+        checks = [dict(r, item=r["itemId"]) for r in rows if r.get("tank")]
+        require(len(checks) == len(targets), "Different all-slot workload")
+    require(all(winners.get(slot) == item for slot, item in expected.items()), "Different route from control")
+    remaining = list(targets)
+    for check in checks:
+        match = next((r for r in remaining if all(r[key] == check[key] for key in
+                      ("slot", "item", "eligible", "tank", "comparisons", "percent", "gain"))), None)
+        require(match is not None, "Different measurements from reference")
+        remaining.remove(match)
+    return len(checks)
+
+
+def audit(doc, group, folder):
+    rows = doc["rows"]
+    require(doc["peakSearch"] == doc["peak"] == 2 and [r["spec"] for r in rows] == GROUPS[group],
+            "Unexpected roster or concurrency")
+    ready, events, results = [], [], []
+    for i, row in enumerate(rows):
+        spec, start, end = row["spec"], row["start"], row["end"]
+        require(row["initial"] == ("queued" if i >= 2 else "running") and
+                row.get("position") == (i-1 if i >= 2 else None) and
+                row["terminal"] == "completed" and row["error"] is None and
+                0 <= row["created"] <= start < end <= row["observed"] <= doc["elapsed"]
+                and end-start < 600_000, "Queue or timeout failure")
+        if i >= 2:
+            ready.sort()
+            require(start >= ready.pop(0), "Queue bypass")
+        ready.append(end)
+        coverage, status = row["coverage"], row["status"]
+        count = coverage["executions"]
+        require(count == coverage["simulations"] == status["fights_201"] == len(row["fights"]) == len(row["attempts"])
+                and coverage["instancesChecked"] == 10 and coverage["lootItemsChecked"] == 340
+                and coverage["exactVariants"] > 0 and not coverage["unsupportedSources"]
+                and status["catalog_200"] >= 485 and all(key.endswith("_200") or key in
+                ("blizzard_429", "fights_201") for key in status), "Missing source or worker failure")
+        progress = [p for p in row["progress"] if p["phase"] == "simulating"]
+        require([p["completed"] for p in progress] == list(range(count+1)) and progress[-1]["total"] == count
+                and all(p["completed"] <= p["total"] and start <= p["ms"] <= end for p in progress),
+                "Incorrect execution progress")
+        for t, dur, code in row["fights"]:
+            require(code == 201 and start <= t < t+dur <= end and dur < 50_000, "Invalid worker timing")
+            events.extend([(t, 1), (t+dur, -1)])
+        require(sorted(t for t, _, _ in row["fights"]) == sorted(a["ms"] for a in row["attempts"]),
+                "Missing worker request")
+        expected, winners = check_targets(row["targets"])
+        actual = Counter((a["item"], a.get("slot"), a["profile"], a.get("seed")) for a in row["attempts"])
+        require(actual == expected, "Different items, profiles or seeds")
+        matched = reference(folder, spec, row["targets"], winners)
+        results.append(dict(spec=spec, waitMs=start-row["created"], elapsedMs=end-start, calls=count,
+                            matched=matched, accepted=winners, responses=status, limited=coverage["searchLimited"]))
+    active = peak = 0
+    for _, delta in sorted(events):
+        active += delta
+        peak = max(active, peak)
+    require(active == 0 and peak == 2, "Unbounded or serial worker access")
+    return results
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("reference", type=Path)
+    parser.add_argument("groups", nargs="+", choices=GROUPS)
+    args = parser.parse_args()
+    print(json.dumps({g: audit(read(args.folder/(g+".json")), g, args.reference) for g in args.groups}, indent=2))
