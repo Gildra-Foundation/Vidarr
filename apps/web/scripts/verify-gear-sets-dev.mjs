@@ -45,7 +45,7 @@ const passive=cord||totem||wand||process.argv.includes("--passive-ranged");
 const hands=gloves||lash||eye||bones||vigilance||axes||rod||shieldPool||passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([mainhand,stationary,trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+assert([crowd,mainhand,stationary,trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
 const prefix=crowd?"forever-crowd":gloves?"forever-gloves":lash?"forever-lash":eye?"forever-smolderweb":bones?"forever-behemoth":vigilance?"forever-vigilance":axes?"forever-axes":rod?"forever-rod":cord?"forever-cord":totem?"forever-relic":shieldPool?"forever-offhand":wand?"forever-wand":mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
 const inspectStats=crowd||gloves||lash||eye||bones||vigilance||axes||rod||shieldPool||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
@@ -421,7 +421,7 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(axes||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
+        if(crowd||axes||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
           if(stoneflower){
             assert.equal(n.unmodeledHealthPer5,18);
             assert(n.gain<0);
@@ -433,6 +433,12 @@ try {
           if(dalrend)assert(n.gain<0 && effect.gain>0);
           profileCaveat=lang==="ru"?"У примера своя экипировка и ротация. Часть эффектов может не учитываться.":
             "This preset uses its own gear and rotation. Some effects may be missing.";
+          if(crowd){
+            assert.equal(n.noIncomingMelee,true);
+            assert.deepEqual(n.emptySlots,["trinket2"]);
+            profileCaveat=lang==="ru"?"У примера своя экипировка и ротация. Персонаж не получает ударов в ближнем бою, поэтому эффекты от входящих ударов и блокирования не срабатывают.":
+              "This preset uses its own gear and rotation. The character takes no melee hits, so effects triggered by hits taken or blocks are inactive.";
+          }
           assert(content.includes(profileCaveat));
           if(highland)assert.equal(n.gain<0,Boolean(old));
           if(mainhand){
