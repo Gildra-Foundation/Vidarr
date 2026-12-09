@@ -37,6 +37,7 @@ import gear_lash_audit
 import gear_force_audit
 import gear_crowd_audit
 import gear_hide_audit
+import gear_batch_release_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -93,6 +94,7 @@ RELEASES = (
     ("forever-force-dev", gear_force_audit.audit),
     ("forever-crowd-dev", gear_crowd_audit.audit),
     ("forever-defense-pools-dev", gear_hide_audit.audit),
+    ("forever-batch-release-dev", gear_batch_release_audit.audit),
 )
 
 
@@ -247,11 +249,14 @@ def evaluate(root):
         ("forever-force-dev",gear_force_audit.NEW),
         ("forever-crowd-dev",gear_crowd_audit.NEW),
         ("forever-defense-pools-dev",gear_hide_audit.NEW),
+        ("forever-batch-release-dev",gear_batch_release_audit.NEW),
     )
     for folder,worker in releases:
         changes = dict(foreverWorker=worker)
         if folder=="forever-trinkets-dev":
             changes["webImage"] = gear_trinket_audit.WEB
+        if folder=="forever-batch-release-dev":
+            changes["webImage"] = gear_batch_release_audit.WEB
         for phase in ("before","after","final"):
             snap = gear_tank_queue.read(root/folder/("smoke-"+phase+".json"))
             expected = latest_worker if phase=="before" else latest_worker | changes
