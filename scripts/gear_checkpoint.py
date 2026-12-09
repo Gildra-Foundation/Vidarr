@@ -27,6 +27,7 @@ import gear_hybrid_audit
 import gear_shield_audit
 import gear_pair_audit
 import gear_relic_audit
+import gear_dispel_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -73,6 +74,7 @@ RELEASES = (
     ("forever-hybrid-dev", gear_hybrid_audit.audit),
     ("forever-shields-dev", gear_shield_audit.audit),
     ("forever-relics-dev", gear_relic_audit.audit),
+    ("forever-dispels-dev", gear_dispel_audit.audit),
 )
 
 
@@ -215,11 +217,13 @@ def evaluate(root):
             require(snap==expected | {"checkedAt":snap["checkedAt"]},f"{folder} DEV regression")
             latest_worker = snap
     latest_worker = gear_pair_audit.audit(root/"forever-pair-dev",latest_worker)
-    for phase in ("before","after","final"):
-        snap = gear_tank_queue.read(root/"forever-relics-dev"/("smoke-"+phase+".json"))
-        expected = latest_worker if phase=="before" else latest_worker | dict(foreverWorker=gear_relic_audit.NEW)
-        require(snap==expected | {"checkedAt":snap["checkedAt"]},"Relic DEV regression")
-        latest_worker = snap
+    for folder,worker in (("forever-relics-dev",gear_relic_audit.NEW),
+                          ("forever-dispels-dev",gear_dispel_audit.NEW)):
+        for phase in ("before","after","final"):
+            snap = gear_tank_queue.read(root/folder/("smoke-"+phase+".json"))
+            expected = latest_worker if phase=="before" else latest_worker | dict(foreverWorker=worker)
+            require(snap==expected | {"checkedAt":snap["checkedAt"]},f"{folder} DEV regression")
+            latest_worker = snap
     return dict(historicalChecks=historical["checks"], terrace=routes, forever=forever, mixed=pair, roster=roster, load=load,
                 healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
