@@ -1,7 +1,13 @@
 import regen from "@/data/wow/forever/picker-regen.json";
 import reviewed from "@/data/wow/forever/picker-effects.json";
 
-const unverified = new Set(reviewed.unverified);
+// WoWSims stat_bonus_procs_auto_gen.go registers threat reduction for
+// 14576 but leaves Corruption (18656) disabled because its rate is unknown.
+// Keep this separate from the generated list of items without any handler.
+const partialByEngine:Readonly<Record<string,readonly number[]>> = {
+  "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2":[14576],
+};
+const unverified = new Set([...reviewed.unverified,...(partialByEngine[reviewed.engine]??[])]);
 type Change = {oldItem?:{id?:number};item?:{id?:number}};
 
 // A missing item-specific handler does not rule out a generic effect or a
