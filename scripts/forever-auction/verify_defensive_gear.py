@@ -36,7 +36,7 @@ def projection(catalog, ident, engine, spec, slot, gear):
     return passive_row(plain, ident, engine, gear.values(), spec=spec, slot=slot)
 
 
-def channels(database, bundle, stats, output):
+def channels(database, bundle, stats, output, *, effects=EFFECTS, specs=None, slot_index=None, expected=22):
     catalog = MarketCatalog.load(database)
     require((stats/"WOWSIMS-REVISION").read_text().strip()==REVISIONS["reference"], "Wrong stats engine")
     rows = []
@@ -44,15 +44,17 @@ def channels(database, bundle, stats, output):
             stdout=subprocess.PIPE, text=True) as proc):
         try:
             for spec, (engine, control, _, player) in controls(bundle, catalog):
-                if spec not in demos():
+                if spec not in (demos() if specs is None else specs):
                     continue
                 control.update(iterations=2, duration=120, seed=3241701)
                 base = scorer.score(engine,control)["stats"]["armor"]
-                for ident in EFFECTS:
+                for ident in effects:
                     amount = catalog.items[ident]["scalingOptions"]["0"]["stats"].get(str(BONUS))
                     if not amount:
                         continue
                     for index in player.eligible_slots(catalog.items[ident]):
+                        if slot_index is not None and index!=slot_index:
+                            continue
                         q = primary(player, index, ident)
                         slot = NATIVE_SLOTS[index]
                         change = dict(slot=slot if engine=="paladin" else SLOTS[slot],stat="armor",amount=amount)
@@ -67,7 +69,7 @@ def channels(database, bundle, stats, output):
                                          armor=armor,native=native,request=digest(q)))
         finally:
             proc.stdin.close()
-    require(proc.returncode==0 and len(rows)==22, "Incomplete armor controls")
+    require(proc.returncode==0 and len(rows)==expected, "Incomplete armor controls")
     output.write_text(json.dumps(rows,indent=2)+"\n")
     return {(r["spec"],r["id"],r["slot"]) for r in rows if not r["bonus"]}
 
