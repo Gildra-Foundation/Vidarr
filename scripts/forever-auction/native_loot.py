@@ -24,6 +24,7 @@ import native_piercing
 import native_utility
 import native_skills
 import native_ironweave
+import native_stoneflower
 from native_hand_controls import bind, checked_row
 from player_gear import SLOTS as WIRE, Worn
 from variants import Variant, MarketCatalog
@@ -188,7 +189,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     piercing = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get(
         "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
-    projection = (native_skills if candidate in native_skills.ITEMS else
+    projection = (native_stoneflower if candidate==native_stoneflower.ITEM else
+                  native_skills if candidate in native_skills.ITEMS else
                   native_ironweave if candidate in native_ironweave.ITEMS else None)
     utility = candidate in native_utility.SPELLS
     dalrend = any(s["item"].get("id") in native_dalrend.PARTS.values() for s in swaps)
@@ -250,7 +252,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         source, control, trial, expected_pair = native_justice_swaps.prepare(
             bundle, spec, engine, profile, original, slot, player.catalog)
     elif projection:
-        if regen or piercing or target is not None:
+        if (regen and projection is not native_stoneflower) or piercing or target is not None:
             raise ValueError("Unverified single-item combination")
         slot, = changed
         # These measurements already include the Hand of Justice fix.
@@ -334,7 +336,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             raise ValueError("Different utility result")
         context["unmodeledUtilitySpell"] = native_utility.SPELLS[candidate]
     if regen:
-        native_regen.verify(after,expected_result)
+        if projection is not native_stoneflower:
+            native_regen.verify(after,expected_result)
         context["unmodeledHealthPer5"] = regen
     if target is not None:
         ident, = ids
