@@ -35,6 +35,7 @@ import gear_survival_audit
 import gear_active_audit
 import gear_lash_audit
 import gear_force_audit
+import gear_crowd_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -89,6 +90,7 @@ RELEASES = (
     ("forever-active-dev", gear_active_audit.audit),
     ("forever-lash-dev", gear_lash_audit.audit),
     ("forever-force-dev", gear_force_audit.audit),
+    ("forever-crowd-dev", gear_crowd_audit.audit),
 )
 
 
@@ -241,6 +243,7 @@ def evaluate(root):
         ("forever-active-dev",gear_active_audit.NEW),
         ("forever-lash-dev",gear_lash_audit.NEW),
         ("forever-force-dev",gear_force_audit.NEW),
+        ("forever-crowd-dev",gear_crowd_audit.NEW),
     )
     for folder,worker in releases:
         changes = dict(foreverWorker=worker)
