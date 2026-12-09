@@ -84,7 +84,7 @@ type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type SetThreshold = { name:string; id:number; count:number };
 type SetEffect = {unavailable:true}|{unavailable?:false; gained:SetThreshold[]; lost:SetThreshold[];
   gain:number; standardError:number; withoutGain:number; iterations:number};
-type NativeCheck = {unsupported:true;unavailable?:boolean}|{unsupported?:false;targetType?:1|2|3|4|6|8;bonusActive?:boolean;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
+type NativeCheck = {unsupported:true;unavailable?:boolean}|{unsupported?:false;noIncomingMelee?:boolean;targetType?:1|2|3|4|6|8;bonusActive?:boolean;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
 type Job = {setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
@@ -248,7 +248,7 @@ function Recommendation({ engineRevision, row, freeLead, value, lang, finished, 
             {copy.targets[native.targetType]} · {native.bonusActive ? copy.bonusOn : copy.bonusOff}
           </p>}
           <p>{fmt(native.baseline)} → {fmt(native.dps)} DPS · Δ {formatDps(native.gain,lang)} ± {formatDps(native.standardError,lang)}</p>
-          <p>{copy.presetCaveat}</p>
+          <p>{native.noIncomingMelee ? copy.presetNoHits : copy.presetCaveat}</p>
         </>}
       </details>}
       {!!row.purchases.length && <details><summary>{copy.buyouts}</summary><ul>{row.purchases.map(p=>
