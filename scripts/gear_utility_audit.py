@@ -45,6 +45,10 @@ def measured(root):
     require(scope["allowed"]==sorted(map(list,keys)) and scope["denied"]==9*19*17-len(rows)
             and scope["mutations"]==len(rows)*10,"Wrong placement controls")
     require(set(map(key,checks))==keys and len(checks)==len(rows),"Missing comparison")
+    return comparison_domain(checks, spells, 19)
+
+
+def comparison_domain(checks, spells, declined):
     domain = defaultdict(list)
     for check in checks:
         spec,ident,slot = key(check)
@@ -55,13 +59,18 @@ def measured(root):
                 and abs(result["dps"]-result["baseline"]-result["gain"])<1e-8,"Invalid result")
         suffix = " / пустой слот" if check["declined"] else ""
         domain[ident].append(f'{spec} / {slot} / {check["race"]} / DPS без эффекта {spells[ident]}{suffix}')
-    require(sum(bool(r["declined"]) for r in checks)==19,"Different set protections")
+    require(sum(bool(r["declined"]) for r in checks)==declined,"Different set protections")
     return domain
 
 
-def coverage(root, domain, write):
-    for name,sha in (("forever-coverage","3c013a3904d7d94dddf83a980208a346f853598f7bcca02c27cfb1a6135c89b4"),
-                     ("remaining","109e7329e161d9032b0e1e002e3cbcc3285e4f61c22308d9eaecc6c4f2c415e1")):
+PREVIOUS = (
+    ("forever-coverage","3c013a3904d7d94dddf83a980208a346f853598f7bcca02c27cfb1a6135c89b4"),
+    ("remaining","109e7329e161d9032b0e1e002e3cbcc3285e4f61c22308d9eaecc6c4f2c415e1"),
+)
+
+
+def coverage(root, domain, write, *, items=742, placements=1821, previous=PREVIOUS):
+    for name,sha in previous:
         old = root/("previous-"+name+".csv")
         pinned(old,sha)
         def records(path):
@@ -69,15 +78,15 @@ def coverage(root, domain, write):
         table = records(old)
         if name=="remaining":
             table = [table[0]]+[r for r in table[1:] if int(r[0]) not in domain]
-            require(len(table)==187,"Wrong exclusions")
+            require(len(table)==929-items,"Wrong exclusions")
         else:
             for r in table[1:]:
                 if checks:=domain.get(int(r[0])):
                     prior = r[4].split(" | ") if r[4] else []
                     require(not set(prior).intersection(checks),"Duplicate placement")
                     r[3:] = [str(len(prior+checks))," | ".join(sorted(prior+checks)),""]
-            require(len(table)==929 and sum(int(r[3])>0 for r in table[1:])==742 and
-                    sum(int(r[3]) for r in table[1:])==1821,"Different total")
+            require(len(table)==929 and sum(int(r[3])>0 for r in table[1:])==items and
+                    sum(int(r[3]) for r in table[1:])==placements,"Different total")
         path = root/(name+".csv")
         if write:
             with path.open("w",encoding="utf-8-sig",newline="") as stream:
@@ -85,22 +94,23 @@ def coverage(root, domain, write):
         require(records(path)==table,"Altered report")
 
 
-def live(root):
+def live(root, *, old=OLD, new=NEW, web="f0df28ac9", no_gain=("head","cloak"),
+         prefix="forever-utility", preview="0f4fddb0e511d26f699e5d3176eed0bb799bf23f4cb591e88bf4ae3058cd284e"):
     for phase in ("before","after","final"):
         snap = read(root,"smoke-"+phase)
-        require(snap["foreverWorker"]==(OLD if phase=="before" else NEW) and
-                snap["origin"]=="https://dev.wowarcana.com" and snap["webImage"]=="wowarcana-dev-web:f0df28ac9"
+        require(snap["foreverWorker"]==(old if phase=="before" else new) and
+                snap["origin"]=="https://dev.wowarcana.com" and snap["webImage"]=="wowarcana-dev-web:"+web
                 and snap["unverifiedRaidRequest"]==400 and snap["guestSaved"]==0 and
                 all(snap[k]=="healthy" for k in ("web","api","forever-market","simulation","postgres","edge")),
                 "Incorrect release or smoke")
-    pinned(root/"preview/replay.json","0f4fddb0e511d26f699e5d3176eed0bb799bf23f4cb591e88bf4ae3058cd284e")
+    pinned(root/"preview/replay.json",preview)
     proof = read(root,"preview/replay")
     require(proof==read(root,"after/replay") and len(proof)==7,"Different DEV replay")
     cases = {}
     for r in proof:
         case = r["case"]
         a,b = (read(root,phase+"/"+case) for phase in ("before","after"))
-        target = a | {"revision":NEW}
+        target = a | {"revision":new}
         result = r["native"]
         if result:
             require(a.get("native")=={"unsupported":True} and result["iterations"]==750
@@ -109,10 +119,10 @@ def live(root):
             target["native"] = result
             cases[case] = b
         w = b["bestDps"]
-        require(a["revision"]==OLD and b==target and b["domainExhausted"]
+        require(a["revision"]==old and b==target and b["domainExhausted"]
                 and b["scored"]==2 and b["simulationFights"]==1500 and len(b["slots"])==1,
                 "Different DEV result")
-        if case in ("head","cloak"):
+        if case in no_gain:
             require(not w["changes"] and not w["gain"] and "native" not in b
                     and r["gain"]<=1.96*r["error"],"Unconfirmed upgrade")
             continue
@@ -121,15 +131,15 @@ def live(root):
                 and [src["npcId"] for src in change["sources"]]==[r["npc"]]
                 and w["gain"]>1.96*w["gainStandardError"]>=0 and abs(w["gain"]-r["gain"])<1e-8
                 and ("native" in b)==(case!="duration"),"Incorrect swap")
-    ui = read(root,"ui/forever-utility-dev")
-    require(len(ui)==len(cases)==4,"Incomplete UI scope")
+    ui = read(root,f"ui/{prefix}-dev")
+    require(len(ui)==len(cases)==len(proof)-len(no_gain)-1,"Incomplete UI scope")
     for case,job in zip(cases,ui,strict=True):
         require(job["foreignGuestHTTP"]==404 and all(job[k]==v for k,v in cases[case].items()),
                 "Different browser response")
         require(len(job["rows"])==4 and {(v["lang"],v["width"]) for v in job["rows"]}==
                 {(l,w) for l in ("ru","en") for w in (390,1440)},"Missing resolution")
         for v in job["rows"]:
-            path = root/"ui"/f'forever-utility-{case}-{v["lang"]}-{v["width"]}.png'
+            path = root/"ui"/f'{prefix}-{case}-{v["lang"]}-{v["width"]}.png'
             require(not v["errors"] and not v["overflow"] and not v["clipped"] and
                     "DPS · Δ" in v["line"] and len(v["bosses"])==1 and v["matrix"][0]==["2","2"]
                     and ("своя экипировка" if v["lang"]=="ru" else "own gear") in v["profileCaveat"]
