@@ -9,13 +9,12 @@ from calibrate import Scorer, digest
 from inventory import FOREVERSIMS
 from variants import MarketCatalog
 from verify_native_drops import controls
+from verify_native_hands import check_slot_build
 
 
 def verify(database, bundle, control, report):
+    check_slot_build(bundle, control)
     catalog = MarketCatalog.load(database)
-    for folder in (bundle, control):
-        if (folder / "FOREVERSIMS-REVISION").read_text().strip() != FOREVERSIMS:
-            raise ValueError("Wrong ForeverSims revision")
     rows = []
     with Scorer(bundle) as direct, Scorer(control) as inspect:
         for spec, (engine, profile, original, _) in controls(bundle, catalog):

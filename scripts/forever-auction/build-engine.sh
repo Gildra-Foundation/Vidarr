@@ -22,8 +22,10 @@ cp "$here/justice.rs" "$scratch/engine-rs/src/"
 mode=${3:-}
 eye=false
 book=false
+slot_probe=false
 case "$mode" in
     --book-dev) mode=--caster-dev; eye=true; book=true ;;
+    --book-slot-control) mode=--caster-dev; eye=true; book=true; slot_probe=true ;;
     --book-control) mode=--caster-control; eye=true; book=true ;;
     --eye-dev) mode=--caster-dev; eye=true ;;
     --eye-control) mode=--caster-control; eye=true ;;
@@ -92,6 +94,9 @@ case "${3:-}" in
         ;;
     *) echo "Unknown build option" >&2; exit 2 ;;
 esac
+if [ "$slot_probe" = true ]; then
+    (cd "$scratch" && git apply "$here/slot-control.patch")
+fi
 target=${CARGO_TARGET_DIR:-"$scratch/target"}
 cargo build --locked --release --target-dir "$target" --manifest-path "$scratch/engine-rs/Cargo.toml" --bin gildra_score
 mkdir "$scratch/bundle"
@@ -106,7 +111,7 @@ fi
 if [ "${3:-}" = --relic-dev ] || [ "${3:-}" = --axe-dev ] || [ "${3:-}" = --axe-health-control ]; then
     sha256sum "$here/relic.patch" | cut -d' ' -f1 > "$scratch/bundle/RELIC-REVISION"
 fi
-if [ -z "${3:-}" ] || [ "${3:-}" = --relic-dev ] || [ "${3:-}" = --axe-dev ] || [ "${3:-}" = --axe-health-control ]; then
+if [ -z "${3:-}" ] || [ "${3:-}" = --slot-control ] || [ "${3:-}" = --relic-dev ] || [ "${3:-}" = --axe-dev ] || [ "${3:-}" = --axe-health-control ]; then
     cat "$here/justice.rs" "$here/justice.patch" | sha256sum | cut -d' ' -f1 > "$scratch/bundle/JUSTICE-REVISION"
     sha256sum "$here/second-wind.patch" | cut -d' ' -f1 > "$scratch/bundle/MANA-REVISION"
 fi

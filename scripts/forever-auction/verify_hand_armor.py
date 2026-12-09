@@ -20,7 +20,7 @@ from variants import CATALOG_SHA256, MarketCatalog, Variant
 from verify_bonus_armor import read_stats
 from verify_dev_gear import require
 from verify_native_drops import controls, neutral_data
-from verify_native_hands import candidates, check_state, prepared
+from verify_native_hands import candidates, check_slot_build, check_state, prepared
 
 
 def domain(catalog):
@@ -82,11 +82,7 @@ def verify(database, bundle, control, reference, combat, reports):
         (combat / "WOWSIMS-REVISION").read_text().strip() == WOWSIMS,
         "Wrong combat reference",
     )
-    for directory in (control, bundle):
-        require(
-            (directory / "FOREVERSIMS-REVISION").read_text().strip() == FOREVERSIMS,
-            "Wrong native revision",
-        )
+    check_slot_build(bundle, control)
     require(
         (reference / "WOWSIMS-REVISION").read_text().strip() == WOWSIMS,
         "Wrong primary revision",

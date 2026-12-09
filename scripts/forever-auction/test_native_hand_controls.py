@@ -4,6 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
+from inventory import FOREVERSIMS
+from verify_native_hands import check_slot_build
 from auctions import Buyouts
 from loot_sources import add_drops
 from native_hand_controls import (
@@ -19,6 +21,26 @@ from native_hand_controls import (
 )
 from native_loot import preset_can_acquire
 from variants import MarketCatalog, Variant
+
+
+class SlotBuild(unittest.TestCase):
+    def test_patch_mismatch_stops_diagnostics_before_any_fights(self):
+        with TemporaryDirectory() as root:
+            direct, probe = (Path(root) / name for name in ("direct", "probe"))
+            for folder in (direct, probe):
+                folder.mkdir()
+                (folder / "FOREVERSIMS-REVISION").write_text(FOREVERSIMS)
+            (direct / "BOOK-REVISION").write_text("a" * 64)
+            with self.assertRaises(ValueError):
+                check_slot_build(direct, probe)
+            (probe / "BOOK-REVISION").write_text("b" * 64)
+            with self.assertRaises(ValueError):
+                check_slot_build(direct, probe)
+            (probe / "BOOK-REVISION").write_text("a" * 64)
+            check_slot_build(direct, probe)
+            (probe / "EXTRA-REVISION").write_text("c" * 64)
+            with self.assertRaises(ValueError):
+                check_slot_build(direct, probe)
 
 
 class HordePlacement(unittest.TestCase):

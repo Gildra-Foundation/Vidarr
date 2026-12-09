@@ -19,6 +19,15 @@ from verify_native_drops import controls, neutral_data
 ITERATIONS = 750
 
 
+def check_slot_build(bundle, control):
+    def revisions(folder):
+        return {p.name: p.read_text().strip() for p in folder.glob("*-REVISION")}
+
+    direct = revisions(bundle)
+    if direct.get("FOREVERSIMS-REVISION") != FOREVERSIMS or direct != revisions(control):
+        raise ValueError("Slot diagnostic must match the native engine and all its patches")
+
+
 def candidates(catalog, horde_only=False):
     routes = defaultdict(list)
     for slug, zone in locations().items():
@@ -106,10 +115,9 @@ def check_state(engine, gear, slot, record, item, actual, observed):
 
 
 def verify(database, bundle, control, report, horde_only=False):
+    check_slot_build(bundle, control)
     catalog = MarketCatalog.load(database)
     routes = candidates(catalog, horde_only)
-    if (control / "FOREVERSIMS-REVISION").read_text().strip() != FOREVERSIMS:
-        raise ValueError("Wrong diagnostic engine")
     rows = []
     rejected = {}
     for spec, (engine, profile, original, player) in controls(bundle, catalog):
