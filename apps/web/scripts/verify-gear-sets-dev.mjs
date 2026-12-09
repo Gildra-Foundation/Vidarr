@@ -31,7 +31,8 @@ const highland=process.argv.includes("--highland");
 const piercing=process.argv.includes("--piercing");
 const shieldPool=process.argv.includes("--shield-pool");
 const murloc=process.argv.includes("--murloc-eye");
-const batch=murloc||process.argv.includes("--batch-effects");
+const useItem=process.argv.includes("--equipped-use");
+const batch=useItem||murloc||process.argv.includes("--batch-effects");
 const defense=process.argv.includes("--defensive-pools");
 const crowd=process.argv.includes("--crowd-control");
 const gloves=process.argv.includes("--dire-gloves");
@@ -49,10 +50,13 @@ const hands=gloves||lash||eye||bones||vigilance||axes||rod||shieldPool||passive|
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
 assert([batch,defense,crowd,mainhand,stationary,trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=murloc?"forever-murloc-eye":batch?"forever-batch-effects":defense?"forever-defense-pools":crowd?"forever-crowd":gloves?"forever-gloves":lash?"forever-lash":eye?"forever-smolderweb":bones?"forever-behemoth":vigilance?"forever-vigilance":axes?"forever-axes":rod?"forever-rod":cord?"forever-cord":totem?"forever-relic":shieldPool?"forever-offhand":wand?"forever-wand":mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const prefix=useItem?"forever-equipped":murloc?"forever-murloc-eye":batch?"forever-batch-effects":defense?"forever-defense-pools":crowd?"forever-crowd":gloves?"forever-gloves":lash?"forever-lash":eye?"forever-smolderweb":bones?"forever-behemoth":vigilance?"forever-vigilance":axes?"forever-axes":rod?"forever-rod":cord?"forever-cord":totem?"forever-relic":shieldPool?"forever-offhand":wand?"forever-wand":mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
 const inspectStats=batch||defense||crowd||gloves||lash||eye||bones||vigilance||axes||rod||shieldPool||mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=murloc ? [
+const controls=useItem ? [
+  {state:"circle",spec:"warrior-fury",location:"blackrock-depths",item:11729,old:11808,slot:"head",index:0,
+    npc:9032,bossRu:"Хедрум Ползун",scored:5},
+] : murloc ? [
   {state:"murloc",spec:"mage-fire",location:"blackfathom-deeps",item:273840,slot:"trinket2",index:13,
     npc:6243,bossRu:"Гелихаст",scored:2},
 ] : batch ? [
@@ -285,14 +289,19 @@ try {
       else assert.deepEqual(job.native.changes,{[slot]:item});
       if(batch){
         assert.equal(job.simulationFights,750*scored);
-        if(murloc){
+        if(useItem){
+          assert.equal(job.native.equippedItem,old);
+          assert.equal(job.native.onUseExcluded,true);
+          assert.deepEqual(job.native.unmodeledUtilitySpells,[17447]);
+          assert.equal(job.native.baseline,276.98221544650914);
+        }else if(murloc){
           assert.equal(job.effectRevision,"25715669b6084b513abc518950a487d22ebcf9bd");
           assert.equal(job.native.unmodeledUtilitySpells,undefined);
         }else{
           assert.equal(job.native.targetType,3);
           assert.equal(job.native.bonusActive,true);
         }
-        assert.deepEqual(job.native.emptySlots,["trinket2"]);
+        assert.deepEqual(job.native.emptySlots,useItem?[]:["trinket2"]);
         assert(job.native.gain>1.96*job.native.standardError);
         assert(job.bestDps.gain>1.96*job.bestDps.gainStandardError);
       }
@@ -513,7 +522,13 @@ try {
         }
       }
       let bonus;
-      if(murloc){
+      if(useItem){
+        const note=result.locator('[data-item-effects="old"]');
+        assert(await note.isVisible());
+        utilityNote=await note.innerText();
+        assert.equal(utilityNote,lang==="ru"?"DPS без эффекта от использования надетой вещи.":
+          "DPS excludes the equipped item’s on-use effect.");
+      }else if(murloc){
         assert.equal(await result.locator("[data-item-effects]").count(),0);
         assert.equal(await view.locator("[data-creature-bonus]").count(),0);
       }else if(batch){
