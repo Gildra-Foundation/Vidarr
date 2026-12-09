@@ -1,26 +1,18 @@
-"""Measure off-hand dungeon pools without duplicating a locked main hand."""
+"""Verify the warrior shield pools for the Deadmines and Horde Uldaman."""
 import argparse
 from pathlib import Path
 
-from verify_armor_swaps import control
-from verify_ironweave_ranking import measure
-from verify_ironweave_search import capture
+from verify_rod_pool import capture, measure
 
-CASES = {
-    "scarlet-monastery":("warrior-fury",15,"scarlet-monastery",6),
-    "stratholme":("warrior-fury",15,"stratholme",11),
-    "the-drowned-city":("warrior-fury",15,"the-drowned-city",3),
-    "maraudon":("hunter-marksmanship",15,"maraudon",3),
-}
-TARGETS = {"scarlet-monastery":7726,"stratholme":13375,"the-drowned-city":274608,"maraudon":17738}
+from verify_dev_uldaman import profile
+
+CASES = {"buckler":("warrior-fury",5443,15),"olaf":("warrior-fury",9404,15)}
 
 
 def body(key):
-    spec,slot,zone,_ = CASES[key]
-    q = control(spec,slot)
-    if key=="maraudon":
-        q["raid"]["parties"][0]["players"][0]["equipment"]["items"][14] = {"id":6220}
-    return dict(profile=q,source="loot",mode="full",slots=[slot],locations=[zone])
+    spec,i,index = CASES[key]
+    return dict(profile=profile("RaceOrc" if i==9404 else "RaceHuman",index),source="loot",mode="full",
+                slots=[index],locations=["uldaman" if i==9404 else "the-deadmines"])
 
 
 if __name__=="__main__":
@@ -28,10 +20,10 @@ if __name__=="__main__":
     parser.add_argument("folder",type=Path)
     parser.add_argument("--database",type=Path)
     parser.add_argument("--bundle",type=Path)
+    parser.add_argument("--revision")
     args = parser.parse_args()
-    if args.database and args.bundle:
-        measure(args.database,args.bundle,args.folder/"complete.json",CASES,body)
-    elif args.database or args.bundle:
-        parser.error("Provide both --database and --bundle for offline measurement")
+    args.folder.mkdir(exist_ok=True)
+    if args.revision:
+        capture(args.folder,args.revision,cases=CASES,make_body=body)
     else:
-        capture(args.folder,CASES,body,excluded=1)
+        measure(args.folder,args.database,args.bundle,cases=CASES,make_body=body)

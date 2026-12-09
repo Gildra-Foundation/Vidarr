@@ -129,6 +129,35 @@ def conditional_table(table, spec, ident, slot, player):
     return table | {"placements": matches, "target": target, "item": digest(item)}
 
 
+def horde_profile(spec, engine, profile, player, book, change, boss):
+    ident = change["item"]["id"]
+    sources = book.drops.get(Variant(ident), ())
+    if (
+        spec != "warrior-fury"
+        or player.faction != 2
+        or engine != "spec"
+        or change.get("acquisition", "loot") != "loot"
+        or [(r["location"], r["npcId"]) for r in sources]
+        != [("uldaman", boss)]
+    ):
+        raise ValueError("Unverified Horde source")
+    table = read_table(HORDE_TABLE, HORDE_HASH)
+    spec = ORC
+    _, race, items = table["controls"][spec]
+    profile = profile | {"race": race}
+    original = dict(items)
+    if race != "Orc" or any(
+        i
+        and (
+            i not in player.catalog.items
+            or player.catalog.items[i].get("factionRestriction", 0) not in (0, 2)
+        )
+        for i in original.values()
+    ):
+        raise ValueError("Incompatible Horde profile")
+    return spec, profile, original, table
+
+
 def bind(spec, engine, profile, original, player, book, swaps):
     """Select the secondary control before clearing intentionally empty slots."""
     last = [s for s in swaps if s["slot"] in PLACEMENT_SLOTS]
@@ -141,30 +170,7 @@ def bind(spec, engine, profile, original, player, book, swaps):
     if type(ident) is not int or set(change["item"]) != {"id"}:
         raise ValueError("Unverified native placement")
     if ident in HORDE_ROUTES:
-        sources = book.drops.get(Variant(ident), ())
-        if (
-            spec != "warrior-fury"
-            or player.faction != 2
-            or engine != "spec"
-            or change.get("acquisition", "loot") != "loot"
-            or [(r["location"], r["npcId"]) for r in sources]
-            != [("uldaman", HORDE_ROUTES[ident])]
-        ):
-            raise ValueError("Unverified Horde source")
-        table = read_table(HORDE_TABLE, HORDE_HASH)
-        spec = ORC
-        _, race, items = table["controls"][spec]
-        profile = profile | {"race": race}
-        original = dict(items)
-        if race != "Orc" or any(
-            i
-            and (
-                i not in player.catalog.items
-                or player.catalog.items[i].get("factionRestriction", 0) not in (0, 2)
-            )
-            for i in original.values()
-        ):
-            raise ValueError("Incompatible Horde profile")
+        spec,profile,original,table = horde_profile(spec,engine,profile,player,book,change,HORDE_ROUTES[ident])
     else:
         table = read_table(STANDARD_TABLE, STANDARD_HASH)
     slot = PLACEMENT_SLOTS[change["slot"]]

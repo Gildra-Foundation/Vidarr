@@ -33,6 +33,7 @@ import native_dispels
 import native_survival
 import native_axes
 import native_reactive
+import native_shields
 import native_second_wind
 import native_swine
 import native_mainhand_events
@@ -204,7 +205,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     piercing = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get(
         "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
-    projection = (native_force if candidate==native_force.ITEM else
+    projection = (native_shields if candidate in native_shields.RECORDS else
+                  native_force if candidate==native_force.ITEM else
                   native_lash if candidate==native_lash.ITEM else
                   native_axes if native_axes.applies(spec,candidate) else
                   native_trueaim if candidate==native_trueaim.ITEM else
@@ -223,6 +225,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                   native_stoneflower if candidate==native_stoneflower.ITEM else
                   native_skills if candidate in native_skills.ITEMS else
                   native_ironweave if candidate in native_ironweave.ITEMS else None)
+    if projection is native_shields:
+        spec,profile,original = native_shields.bind(spec,engine,profile,original,player,book,swaps[0])
     utility = candidate in native_utility.SPELLS
     dalrend = any(s["item"].get("id") in native_dalrend.PARTS.values() for s in swaps)
     dire = (spec==native_dire_offhand.SPEC and engine=="spec" and candidate in (18392,18463,18310)
@@ -309,7 +313,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             native_reactive.validate_request(player.request)
         if projection is native_axes:
             native_axes.validate(bundle,spec)
-        if projection in (native_reactive,native_dispels,native_axes,native_survival) or (projection is native_conditional_events and
+        if projection in (native_shields,native_reactive,native_dispels,native_axes,native_survival) or (projection is native_conditional_events and
                                              candidate in native_conditional_events.OFF_HAND + tuple(native_conditional_events.RESOURCE)):
             native_reactive.validate_request(player.request)
         if projection is native_swine and spec in ("rogue-combat","warrior-fury") and original["hands"]:
@@ -411,6 +415,9 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             context["noIncomingMelee"] = True
     elif projection in (native_mainhand_events,native_conditional_events):
         context["noMeleeAttacks"] = True
+    elif projection is native_shields:
+        context["noIncomingMelee"] = True
+        context["unmodeledUtilitySpells"] = [native_shields.RECORDS[candidate]["effects"][0]]
     elif projection is native_reactive:
         context["noIncomingMelee"] = True
     if projection is native_relics and candidate!=native_relics.TOTEM:
