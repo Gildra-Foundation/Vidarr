@@ -12,9 +12,14 @@ const phase=before?"before":"after";
 mkdirSync(out,{recursive:true});
 const controls=JSON.parse(gunzipSync(readFileSync(new URL("../../../scripts/forever-auction/reference/controls.json.gz",import.meta.url))));
 const regen=process.argv.includes("--regen");
+const partial=process.argv.includes("--partial");
+assert(!(partial&&regen));
 const noteAttr=regen?"data-item-regen":"data-item-effects";
 const savedAttr=regen?"data-saved-regen":"data-saved-effects";
-const cases=regen?[
+const cases=partial?[
+  ["partial",14,14576,"blackmaw-hold",280068,"old","rogue-combat"],
+  ["clean",14,null,"blackmaw-hold",280068,null,"rogue-combat"],
+]:regen?[
   ["new",10,null,"alcaz-prison",276734,"next","hunter-marksmanship"],
   ["both",10,18315,"alcaz-prison",276734,"both","warrior-fury"],
   ["old",2,6461,"alcaz-prison",276741,"old","rogue-combat"],
@@ -117,15 +122,15 @@ try {
       await library.locator("summary").press("Enter");
       await library.locator("#fa-saved-"+id).waitFor();
       const saved=await library.locator(`[${savedAttr}]`).count();
-      assert.equal(saved,before?0:Math.min(ids.length,4));
+      assert.equal(saved,before?0:Math.min(ids.length,cases.length-1));
       const labels=await library.locator(`[${savedAttr}]`).allInnerTexts();
       assert.deepEqual(labels,Array(saved).fill(regen?regenLabel:lang==="ru"?"Эффект не проверен":"Unverified effect"));
       if(name==="clean"){
-        for(const pos of [0,4])await library.locator("#fa-saved-"+ids[pos]).click();
+        for(const pos of [0,cases.length-1])await library.locator("#fa-saved-"+ids[pos]).click();
         const comparison=library.locator("[data-gear-comparison]");
         await comparison.waitFor();
         const body=await comparison.innerText();
-        assert.equal(body.includes(regen?regenLabel:lang==="ru"?"новой вещи":"new item"),!before);
+        assert.equal(body.includes(regen?regenLabel:partial?(lang==="ru"?"надетой вещи":"equipped item"):lang==="ru"?"новой вещи":"new item"),!before);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
         await library.screenshot({path:path+"-compare.png",animations:"disabled"});
       }
