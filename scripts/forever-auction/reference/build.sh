@@ -5,7 +5,7 @@ checkout=${1:?expected WoWSims Forever Git checkout}
 dest=${2:?expected new reference bundle directory}
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revisions"]["wowSims"])' "$here/../coverage.json")
-case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
+case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
 test ! -e "$dest"
 mkdir -p "$(dirname "$dest")"
 dest="$(cd "$(dirname "$dest")" && pwd)/$(basename "$dest")"
@@ -28,6 +28,13 @@ if [ "${3:-}" = --skill-control ]; then
   grep -q '^[[:space:]]*disablePair()$' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-skill-no-pair ./cmd/gildra-probe)
   rm "$scratch/sim/core/skill_control.go" "$scratch/cmd/gildra-probe/set_control.go"
+fi
+if [ "${3:-}" = --effect-control ]; then
+  cp "$here/effect_control.go" "$scratch/sim/core/"
+  sed -i '/^[[:space:]]*sim.RegisterAll()$/a\	 core.InstallEffectControls()' "$scratch/cmd/gildra-probe/main.go"
+  grep -q '^[[:space:]]*core.InstallEffectControls()$' "$scratch/cmd/gildra-probe/main.go"
+  (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-effect ./cmd/gildra-probe)
+  rm "$scratch/sim/core/effect_control.go"
 fi
 if [ "${3:-}" = --utility-control ]; then
   cp "$here/utility_control.go" "$scratch/sim/core/"
