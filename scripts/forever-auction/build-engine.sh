@@ -20,6 +20,11 @@ cp "$here/score.rs" "$scratch/engine-rs/src/bin/gildra_score.rs"
 cp "$here/justice.rs" "$scratch/engine-rs/src/"
 (cd "$scratch" && git apply "$here/second-wind.patch")
 mode=${3:-}
+eye=false
+case "$mode" in
+    --eye-dev) mode=--caster-dev; eye=true ;;
+    --eye-control) mode=--caster-control; eye=true ;;
+esac
 case "$mode" in
     --caster-dev|--force-dev|--lash-dev) set -- "$1" "$2" --axe-dev ;;
     --caster-control|--force-control|--lash-control) set -- "$1" "$2" --axe-control ;;
@@ -36,6 +41,9 @@ case "${3:-}" in
         case "$mode" in
             --caster-dev|--caster-control) (cd "$scratch" && git apply "$here/caster.patch") ;;
         esac
+        if [ "$eye" = true ]; then
+            (cd "$scratch" && git apply "$here/murloc-eye.patch")
+        fi
         if [ "$mode" = --caster-control ]; then
             (cd "$scratch" && git apply "$here/caster-control.patch")
         elif [ "$mode" = --force-control ]; then
@@ -111,4 +119,7 @@ case "$mode" in
         sha256sum "$here/caster.patch" | cut -d' ' -f1 > "$scratch/bundle/CASTER-REVISION"
         ;;
 esac
+if [ "$eye" = true ]; then
+    sha256sum "$here/murloc-eye.patch" | cut -d' ' -f1 > "$scratch/bundle/EYE-REVISION"
+fi
 mv -T "$scratch/bundle" "$dest"

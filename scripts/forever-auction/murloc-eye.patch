@@ -1,0 +1,51 @@
+--- a/engine-rs/src/config.rs
++++ b/engine-rs/src/config.rs
+@@ -750,6 +750,7 @@
+             (Some(13937), "Use: Headmaster's Charge (18264)") => Some("Headmaster"),
+             (Some(280071), "Use: Flamebreak Talisman (1315878)") => Some("Flamebreak"),
+             (Some(274609), "Use: Serpentbane (1295039)") => Some("Serpentbane"),
++            (Some(273840), "Equip: Cursed Murloc Eye (1292674)") => Some("Cursed Murloc Eye"),
+             (Some(280032), "Equip: Grounded Electroshocks (1311505)") => Some("Electroshocks"),
+             _ => None,
+         };
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -194,6 +194,7 @@
+     pub next_ranged: f64,
+     pub queued_swing: Option<String>,
+     pub last_cast_time: f64,
++    murloc_eye: bool,
+     electroshocks: bool,
+     resolved_cast_duration: f64,
+     wind_next: f64,
+@@ -264,6 +265,7 @@
+             buffs: IndexMap::new(), debuffs: IndexMap::new(), dots: IndexMap::new(), dots_extra: Vec::new(), cooldowns: IndexMap::new(), gcd_until: 0.0, cast: None,
+             next_mh: 0.0, next_oh: if !c.oh.is_empty() { c.oh.speed_or(2.0) / 2.0 } else { 0.0 }, next_ranged: 0.0, queued_swing: None,
+             wind_next: 0.0, wind_remaining: 0,
++            murloc_eye: false,
+             electroshocks: false,
+             resolved_cast_duration: 0.0,
+             last_cast_time: -10.0, next_mana_tick: 2.0, next_energy_tick: 2.0, next_rage_tick: 3.0, next_boss: c.incoming["enemy_swing"], next_heal: c.incoming["heal_interval"],
+@@ -885,6 +887,14 @@
+         }
+         self.record(name, outcome.as_str(), dmg);
+         // WoWSims items_trinkets.go: direct and periodic damage, excluding the shock itself.
++        // The approved fire mage rotation has a Dragonkin target. Only
++        // damaging direct spells roll, never Ignite or the item hit itself.
++        if self.murloc_eye && !periodic && kind == "spell" && dmg > 0.0 && !name.starts_with("Item - ") {
++            let label = "Item - Cursed Murloc Eye";
++            self.row(label).casts += 1.0;
++            let (out, m) = self.spell_outcome(label, "shadow", true);
++            self.deal(label, 2.0, "shadow", "spell", false, false, 1.0, 0.0, out, m);
++        }
+         if self.electroshocks && kind == "spell" && dmg > 0.0 && !name.starts_with("Item - ") {
+             let label = "Item - Electroshocks";
+             self.row("Shock rolls").casts += 1.0;
+@@ -2969,6 +2979,7 @@
+                     self.cooldowns.insert("shared:offensive_trinket".into(), 30.0);
+                     self.row("Flamebreak").casts += 1.0;
+                 }
++                Some(273840) => self.murloc_eye = true,
+                 Some(280032) => self.electroshocks = true,
+                 Some(274609) => {
+                     crown_at = 1.5;
