@@ -52,9 +52,10 @@ for(const patch of [{dtpsStandardError:undefined},{dtpsStandardError:NaN},{sampl
 console.log("PASS conservative damage comparison, deaths and old saved measurements");
 import {routeTarget,dungeonPriority} from "../lib/wow/gearFarm/itinerary.ts";
 const trial=(profile,delta)=>({engine:row.engine,before:{...row.tank,profile},after:{...row.tank,profile,dtps:row.tank.dtps+delta}});
-const safe={itemId:9,verification:"variant_verified",roleGain:{metric:"stamina",gain:5},tank:[trial("magic",-500),trial("melee",10)]};
+const mixed=(delta=0)=>{const t=trial("mixed",delta); t.before.samples=t.after.samples=3745; return t;};
+const safe={itemId:9,verification:"variant_verified",roleGain:{metric:"stamina",gain:5},tank:[trial("magic",-500),trial("melee",10),mixed()]};
 assert(routeTarget(safe));
-// Restored results must still qualify on the item and EHP, not just on the two fights.
+// Restored results must still qualify on the item and EHP, not just on the three fights.
 const modeled={...safe,roleGain:{...safe.roleGain,gain:-2,model:{before:10000,after:10050,percent:0.5}}};
 assert(routeTarget(modeled));
 for(const verification of [undefined,"scaling_unverified","item_level","not_upgrade","simulated"])
@@ -65,18 +66,20 @@ for(const change of [{before:0},{after:9990},{percent:0},{percent:NaN},{percent:
   assert(!routeTarget({...modeled,roleGain:{...modeled.roleGain,model:{...modeled.roleGain.model,...change}}}));
 assert(!routeTarget({...modeled,roleGain:{...modeled.roleGain,gain:NaN}}));
 for(const tank of [undefined,[],[trial("magic",0)],[trial("magic",0),trial("magic",0)],
-  [trial("magic",400),trial("melee",-700)],[trial("melee",0),{...trial("magic",0),after:{...row.tank,deaths:1}}]]){
+  safe.tank.slice(0,2),[trial("magic",0),trial("melee",0),trial("mixed",0)],
+  [trial("magic",0),trial("melee",0),mixed(400)],
+  [trial("magic",400),trial("melee",-700),mixed()],[trial("melee",0),mixed(),{...trial("magic",0),after:{...row.tank,deaths:1}}]]){
   const unsafe={...safe,itemId:10,tank};
   assert(!routeTarget(unsafe));
   assert.equal(dungeonPriority([{group:"dungeon",access:"level_condition_met",targets:[safe,unsafe]}])[0].count,1);
 }
-console.log("PASS route excludes incomplete tank comparisons, deaths and adverse results in either encounter");
+console.log("PASS route excludes incomplete tank comparisons, deaths and adverse results in any encounter");
 
 import {measureTanks} from "../lib/wow/gearFarm/tank.ts";
 import {rankRoleTargets} from "../lib/wow/gearFarm/role.ts";
 for(const patch of [{engine:"unknown"},{before:{...row.tank,deaths:undefined}},
   {before:{...row.tank,samples:99},after:{...row.tank,samples:99}}]){
-  assert(!routeTarget({...safe,tank:[{...trial("magic",0),...patch},trial("melee",0)]}));
+  assert(!routeTarget({...safe,tank:[{...trial("magic",0),...patch},trial("melee",0),mixed()]}));
 }
 function option(id,slotType,gain) {
   return {variantKey:"base",target:{itemId:id,slotType,verification:"variant_verified",roleGain:{metric:"stamina",gain}},
@@ -90,10 +93,16 @@ async function alternatives(mode,full=true) {
   globalThis.fetch=async(_,init)=>{
     const req=JSON.parse(init.body),profile=init.headers["X-Gildra-Tank-Profile"];
     const id=req.gearChanges?.[0].itemId??0;
-    calls.push([id,profile]);
+    const seed=init.headers["X-Gildra-Tank-Seed"];
+    calls.push([id,profile,seed]);
     const tank={...row.tank,profile,samples:full?749:99};
     if(!id&&profile==="magic"&&mode==="baseFailed")return new Response(null,{status:503});
     if(!id&&mode==="baseDeath")tank.deaths=1;
+    if(id===3&&profile==="mixed"){
+      if(mode==="mixedRisk")tank.dtps+=400;
+      if(mode==="mixedDeath"&&seed==="5187329")tank.deaths=1;
+      if(mode==="wrongSeed"&&seed==="2471101")return Response.json({...row,tank},{headers:{"X-Gildra-Engine":"simulationcraft",[roleBuildHeader]:roleBuild,"X-Gildra-Tank-Seed":"31459"}});
+    }
     if(id===3&&profile==="magic"){
       if(mode==="cancel")controller.abort(new Error("cancelled"));
       if(mode==="missing")return new Response(null,{status:503});
@@ -101,7 +110,7 @@ async function alternatives(mode,full=true) {
       if(mode==="worse"||mode==="allBad")tank.dtps+=400;
     }
     if(mode==="allBad"&&id&&id!==2)tank.dtps+=400;
-    return Response.json({...row,tank,iterations:full?750:100},{headers:{"X-Gildra-Engine":"simulationcraft",[roleBuildHeader]:roleBuild}});
+    return Response.json({...row,tank,iterations:full?750:100},{headers:{...(seed?{"X-Gildra-Tank-Seed":seed}:{}),"X-Gildra-Engine":"simulationcraft",[roleBuildHeader]:roleBuild}});
   };
   try{
     const n=await measureTanks(options,{activeSpecializationId:268,equipment:{equipped_items:[]}},[],"brewmaster-monk",
@@ -109,21 +118,22 @@ async function alternatives(mode,full=true) {
     assert.equal(n,calls.length);
     assert.deepEqual(progress.at(-1),{phase:"simulating",completed:n,total:n});
     assert(progress.every((p,i)=>p.completed===i&&p.total>=p.completed));
-    assert.deepEqual(calls.slice(0,2),[[0,"melee"],[0,"magic"]]);
+    assert.deepEqual(calls.slice(0,7),[[0,"melee",undefined],[0,"magic",undefined],
+      ...["31459","739391","2471101","3241701","5187329"].map(seed=>[0,"mixed",seed])]);
     return {options,calls,targets:options.map(o=>o.target).sort(rankRoleTargets)};
   }finally{globalThis.fetch=original;}
 }
-for(const mode of ["missing","death","worse"]){
+for(const mode of ["missing","death","worse","mixedRisk","mixedDeath","wrongSeed"]){
   const {targets,calls}=await alternatives(mode,mode!=="missing");
-  assert.deepEqual(calls.map(([id])=>id),[0,0,3,3,2,2,1,1]);
+  assert.deepEqual(calls.map(([id])=>id),[0,3,2,1].flatMap(id=>Array(id===3&&mode==="wrongSeed"?5:7).fill(id)));
   assert.deepEqual(targets.filter(routeTarget).map(t=>t.itemId),[2,1]);
   assert.equal(targets.find(t=>t.slotType==="FEET").itemId,1);
   assert(!targets.find(t=>t.itemId===4).tank);
 }
 for(const mode of ["safe","baseDeath","baseFailed","allBad"]){
   const {targets,calls}=await alternatives(mode);
-  assert.equal(calls.length,mode==="baseFailed"?4:mode==="allBad"?10:6);
+  assert.equal(calls.length,mode==="baseFailed"?19:mode==="allBad"?35:21);
   assert.deepEqual(targets.filter(routeTarget).map(t=>t.itemId),mode==="safe"?[3,2]:mode==="allBad"?[2]:[]);
 }
 await assert.rejects(alternatives("cancel"),/cancelled/);
-console.log("PASS tank alternatives, two baselines, slot order, fallback, cancellation and no stale trials");
+console.log("PASS tank alternatives, three baselines, slot order, fallback, cancellation and no stale trials");

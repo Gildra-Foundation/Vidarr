@@ -1,4 +1,4 @@
-import {compareTankDamage} from "@/lib/wow/gearFarm/tankComparison";
+import {compareTankDamage,tankProfiles} from "@/lib/wow/gearFarm/tankComparison";
 import type {TankTrial} from "@/lib/wow/gearFarm/tank";
 
 export function TankReadings({trials,ru}:{trials?:TankTrial[];ru:boolean}) {
@@ -9,9 +9,9 @@ export function TankReadings({trials,ru}:{trials?:TankTrial[];ru:boolean}) {
     {lower:"Less damage taken",higher:"More damage taken",uncertain:"Within margin of error",deaths:"Deaths occurred, comparison unreliable"};
   const worse=trials.filter(t=>compareTankDamage(t).kind==="higher");
   const deaths=trials.some(t=>compareTankDamage(t).kind==="deaths");
-  const label=(profile:string)=>profile==="melee"?(ru?"Ближний бой":"Melee"):(ru?"Магия огня":"Fire magic");
+  const label=(profile:string)=>profile==="mixed"?(ru?"Ближний бой и магия":"Melee and magic"):profile==="melee"?(ru?"Ближний бой":"Melee"):(ru?"Магия огня":"Fire magic");
   return <details>
-    <summary>{ru?"Урон по танку":"Damage taken"} · SimC · {trials.length}/2
+    <summary>{ru?"Урон по танку":"Damage taken"} · SimC · {trials.length}/{tankProfiles.length}
       {deaths&&<span> · {labels.deaths}</span>}
       {worse.length>0&&<span data-tank-warning> · {labels.higher} ({worse.map(t=>label(t.before.profile)).join(", ")})</span>}
     </summary>

@@ -14,11 +14,15 @@ export function compareTankDamage({before,after}:TankTrial) {
   return {kind,delta,margin} as const;
 }
 
+export const tankProfiles=["melee","magic","mixed"] as const;
+export const mixedSeeds=["31459","739391","2471101","3241701","5187329"] as const;
+
 // A positive EHP change alone is insufficient to suggest a dungeon.
 export function tankRouteEligible(trials?:TankTrial[]) {
-  return trials?.length===2&&["melee","magic"].every(profile=>trials.some(t=>{
+  const samples=trials?.find(t=>t.before.profile==="melee")?.before.samples??0;
+  return trials?.length===tankProfiles.length&&tankProfiles.every(profile=>trials.some(t=>{
     if(t.engine!==roleEngine||t.before.profile!==profile||t.before.deaths!==0||t.after.deaths!==0||
-      t.before.samples!==trials[0].before.samples||![99,749].includes(t.before.samples))return false;
+      t.before.samples!==(profile==="mixed"?mixedSeeds.length:1)*samples||![99,749].includes(samples))return false;
     const {kind}=compareTankDamage(t);
     return kind==="lower"||kind==="uncertain";
   }));
