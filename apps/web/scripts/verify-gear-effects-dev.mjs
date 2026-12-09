@@ -12,11 +12,16 @@ const phase=before?"before":"after";
 mkdirSync(out,{recursive:true});
 const controls=JSON.parse(gunzipSync(readFileSync(new URL("../../../scripts/forever-auction/reference/controls.json.gz",import.meta.url))));
 const regen=process.argv.includes("--regen");
-const partial=process.argv.includes("--partial");
+const pair=process.argv.includes("--pair");
+const partial=pair||process.argv.includes("--partial");
 assert(!(partial&&regen));
 const noteAttr=regen?"data-item-regen":"data-item-effects";
 const savedAttr=regen?"data-saved-regen":"data-saved-effects";
-const cases=partial?[
+const cases=pair?[
+  ["corruption",14,14576,"blackmaw-hold",280068,"old","rogue-combat"],
+  ["soul",14,13408,"blackmaw-hold",280068,"old","rogue-combat"],
+  ["clean",14,null,"blackmaw-hold",280068,null,"rogue-combat"],
+]:partial?[
   ["partial",14,14576,"blackmaw-hold",280068,"old","rogue-combat"],
   ["clean",14,null,"blackmaw-hold",280068,null,"rogue-combat"],
 ]:regen?[
@@ -37,6 +42,7 @@ const browser=await chromium.launch();
 const context=await browser.newContext({reducedMotion:"reduce"}),api=context.request;
 const other=await browser.newContext();
 const fields=["revision","engineRevision","slots","locations","mode","source","baselineDps","bestDps","native","scored","simulationFights","budgetCopper","domainExhausted"];
+if(pair)fields.push("effectRevision");
 async function fresh(client){
   const res=await client.get(endpoint,{maxRedirects:0});
   assert.equal(res.status(),200);
@@ -93,7 +99,7 @@ try {
       await page.evaluate(()=>document.fonts.ready);
       await page.waitForFunction(count=>[...document.querySelectorAll("#auction-results article [role=img] img")]
         .filter(x=>x.complete&&x.naturalWidth>0).length===count,old?2:1);
-      const expected=before?null:scope;
+      const expected=pair?(before?scope:null):before?null:scope;
       assert.equal(await note.count(),expected?1:0);
       const regenLabel=lang==="ru"?"Расчёт DPS не учитывает восстановление здоровья.":"DPS excludes health regeneration.";
       if(expected){
@@ -122,7 +128,7 @@ try {
       await library.locator("summary").press("Enter");
       await library.locator("#fa-saved-"+id).waitFor();
       const saved=await library.locator(`[${savedAttr}]`).count();
-      assert.equal(saved,before?0:Math.min(ids.length,cases.length-1));
+      assert.equal(saved,(pair?!before:before)?0:Math.min(ids.length,cases.length-1));
       const labels=await library.locator(`[${savedAttr}]`).allInnerTexts();
       assert.deepEqual(labels,Array(saved).fill(regen?regenLabel:lang==="ru"?"Эффект не проверен":"Unverified effect"));
       if(name==="clean"){
@@ -130,7 +136,7 @@ try {
         const comparison=library.locator("[data-gear-comparison]");
         await comparison.waitFor();
         const body=await comparison.innerText();
-        assert.equal(body.includes(regen?regenLabel:partial?(lang==="ru"?"надетой вещи":"equipped item"):lang==="ru"?"новой вещи":"new item"),!before);
+        assert.equal(body.includes(regen?regenLabel:partial?(lang==="ru"?"надетой вещи":"equipped item"):lang==="ru"?"новой вещи":"new item"),pair?before:!before);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
         await library.screenshot({path:path+"-compare.png",animations:"disabled"});
       }
@@ -155,6 +161,19 @@ try {
         assert.equal(data.native.engine,"ForeverSims");
         assert(data.native.unmodeledHealthPer5>0);
         old.data.native=data.native;
+      }
+    }
+    if(pair){
+      assert(worker);
+      for(const {name,data} of runs){
+        const prior=baseline.find(r=>r.name===name).data;
+        assert.equal(prior.effectRevision,null);
+        assert.equal(data.effectRevision,"9d41fb062cec6ed1998a20ab24d83f02e7c7772e");
+        prior.effectRevision=data.effectRevision;
+        if(name==="clean")continue;
+        assert(data.baselineDps>prior.baselineDps && data.bestDps.gain<prior.bestDps.gain);
+        prior.baselineDps=data.baselineDps;
+        for(const key of ["gain","gainStandardError","gainPerGold"])prior.bestDps[key]=data.bestDps[key];
       }
     }
     assert.deepEqual(runs,baseline);

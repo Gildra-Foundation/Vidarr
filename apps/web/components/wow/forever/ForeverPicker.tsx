@@ -1,6 +1,6 @@
 "use client";
 import {formatDps} from "@/lib/wow/gear/formatDps";
-import {effectScope,regenScope,presetLoss} from "@/lib/wow/gear/foreverEffects";
+import {comparisonEngine,effectScope,regenScope,presetLoss} from "@/lib/wow/gear/foreverEffects";
 import {foreverProgressId} from "@/lib/wow/gear/foreverProgress";
 import {farmTimes,frequency,type FrequencyBook} from "@/lib/wow/gear/dropFrequency";
 import {comparisonCopy} from "@/lib/wow/gear/comparisonCopy";
@@ -85,7 +85,7 @@ type SetThreshold = { name:string; id:number; count:number };
 type SetEffect = {unavailable:true}|{unavailable?:false; gained:SetThreshold[]; lost:SetThreshold[];
   gain:number; standardError:number; withoutGain:number; iterations:number};
 type NativeCheck = {unsupported:true;unavailable?:boolean}|{unsupported?:false;noIncomingMelee?:boolean;targetType?:1|2|3|4|6|8;bonusActive?:boolean;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = {setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = {setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;effectRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -102,7 +102,7 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
   return result;
 }
 
-type Saved=Pick<Job,"id"|"manualBags"|"bankImport"|"engineRevision"|"scenarioKey"|"baselineDps"|"profileKey"|"bestDps"|"marketUpdated"|"slots"|"budgetCopper">&{label:string;created:number};
+type Saved=Pick<Job,"id"|"manualBags"|"bankImport"|"engineRevision"|"effectRevision"|"scenarioKey"|"baselineDps"|"profileKey"|"bestDps"|"marketUpdated"|"slots"|"budgetCopper">&{label:string;created:number};
 function snapshot(job:Saved,ru:boolean):Snapshot|undefined {
   const lang=ru?"ru":"en";
   const best=job.bestDps;
@@ -110,10 +110,10 @@ function snapshot(job:Saved,ru:boolean):Snapshot|undefined {
   try {
     if (best.changes.length&&!checkForeverResult(best,job.slots??[],job.budgetCopper??0))return;
   } catch {return;}
-  return {edition:"forever",engine:job.engineRevision,scenario:job.scenarioKey,profile:job.profileKey,
+  return {edition:"forever",engine:comparisonEngine(job.engineRevision,job.effectRevision),scenario:job.scenarioKey,profile:job.profileKey,
     baseline:job.baselineDps,dps:best.dps,cost:best.copper,asOf:job.marketUpdated??new Date(job.created*1000).toISOString(),
     changes:best.changes.map(c=>{
-      const scope=effectScope(job.engineRevision,c);
+      const scope=effectScope(job.engineRevision,c,job.effectRevision);
       return {name:[c.name,c.enchantName,scope&&foreverPickerCopy[lang].effects[scope],regenScope(job.engineRevision,c)&&foreverPickerCopy[lang].regen].filter(Boolean).join(" · ")||"—",slot:c.slot,
       variant:JSON.stringify(c.item),source:c.sources?.map(r=>instanceName(r.zone,lang)+" · "+dropBossName(r,lang)+(c.item?.randomSuffix?" · "+foreverPickerCopy[lang].randomProperty:"")).join(" / ")||
         (c.acquisition==="owned"?comparisonCopy[lang].owned:c.acquisition==="market"?best.purchases.filter(p=>p.name===c.name).map(p=>"#"+p.id).join(", "):"—")};})};
@@ -140,7 +140,7 @@ function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:b
     {rows.map(x=><div key={x.id} className={styles.saved}>
       <div className={styles.savedName}>
         <AtlasButton variant="ghost" disabled={busy||active(job)} onClick={()=>open(x.id)}>{x.label}</AtlasButton>
-        {x.bestDps?.changes.some(c=>effectScope(x.engineRevision,c))&&
+        {x.bestDps?.changes.some(c=>effectScope(x.engineRevision,c,x.effectRevision))&&
           <small className={styles.note} data-saved-effects>{foreverPickerCopy[ru?"ru":"en"].effects.saved}</small>}
         {x.bestDps?.changes.some(c=>regenScope(x.engineRevision,c))&&
           <small className={styles.note} data-saved-regen>{foreverPickerCopy[ru?"ru":"en"].regen}</small>}
@@ -169,7 +169,7 @@ function SwapItem({name,record,lang,item}:{item?:WornItem;name?:string|null;reco
   </AtlasTooltip>;
 }
 
-function Recommendation({ engineRevision, row, freeLead, value, lang, finished, records,checks,native,setEffect,observedRates={} }: { engineRevision?:string; freeLead?:number|null;setEffect?:SetEffect;native?:NativeCheck;observedRates?:FrequencyBook;checks?:ReturnType<typeof useProgress>;records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
+function Recommendation({ engineRevision, effectRevision, row, freeLead, value, lang, finished, records,checks,native,setEffect,observedRates={} }: { engineRevision?:string;effectRevision?:string; freeLead?:number|null;setEffect?:SetEffect;native?:NativeCheck;observedRates?:FrequencyBook;checks?:ReturnType<typeof useProgress>;records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
   const ru=lang==="ru";
   const copy=foreverPickerCopy[lang];
   const fmt=(n:number,d=2)=>n.toLocaleString(lang,{maximumFractionDigits:d});
@@ -184,7 +184,7 @@ function Recommendation({ engineRevision, row, freeLead, value, lang, finished, 
       <p>{row.gain>=0?"+":""}{formatDps(row.gain,lang)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {formatDps(row.gainStandardError,lang)}</span>} · {gold(row.copper)}</p>
       {row.changes.length ? <ul>{row.changes.map(c=>{
         const progressId=foreverProgressId(c.item);
-        const scope=effectScope(engineRevision,c);
+        const scope=effectScope(engineRevision,c,effectRevision);
         const regen=regenScope(engineRevision,c);
         return <li key={c.slot}>{slotLabel(c.slot)} · <span className={styles.swap}>
           <SwapItem item={c.oldItem} name={c.oldName} record={c.oldItem?.id?records?.[c.oldItem.id]:null} lang={lang}/> →
@@ -549,7 +549,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {job.scored!==undefined && <p>{t("Verified loadouts","Проверено сборок")} · {job.scored.toLocaleString(lang)}
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
-      {(pending||job.state==="done")&&<div className={styles.results}><Recommendation engineRevision={job.engineRevision} key={job.id+"-dps"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.native} setEffect={job.setEffects?.bestDps} row={bestDps} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation engineRevision={job.engineRevision} key={job.id+"-value"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.nativeValue} setEffect={job.setEffects?.bestValue} row={bestValue} freeLead={noPurchaseAdvantage(bestDps,bestValue)} finished={job.state==="done"} value/>}</div>}
+      {(pending||job.state==="done")&&<div className={styles.results}><Recommendation engineRevision={job.engineRevision} effectRevision={job.effectRevision} key={job.id+"-dps"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.native} setEffect={job.setEffects?.bestDps} row={bestDps} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation engineRevision={job.engineRevision} effectRevision={job.effectRevision} key={job.id+"-value"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.nativeValue} setEffect={job.setEffects?.bestValue} row={bestValue} freeLead={noPurchaseAdvantage(bestDps,bestValue)} finished={job.state==="done"} value/>}</div>}
       <RouteJournal sync={options?.signedIn&&job.profileKey?checks:undefined} key={job.id} ru={ru} places={[...destinations.values()]}/>
       {checks.failed && <p role="status">{t("Review the latest checks and retry.","Проверьте отметки и повторите изменение.")}</p>}
       {quick && job.bestDps && <div className={styles.weights}>

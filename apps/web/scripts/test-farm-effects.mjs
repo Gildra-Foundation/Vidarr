@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {effectScope,regenScope,presetLoss} from "../lib/wow/gear/foreverEffects.ts";
+import {comparisonEngine,effectScope,pairRates,regenScope,presetLoss} from "../lib/wow/gear/foreverEffects.ts";
 import {foreverPickerCopy} from "../components/wow/forever/foreverPickerCopy.ts";
 
 const raw=readFileSync(new URL("../data/wow/forever/picker-effects.json",import.meta.url));
@@ -17,6 +17,14 @@ for(const id of [...unverified,14576]){
   assert.equal(effectScope(engine,{item:{id,randomSuffix:1}}),"next");
   assert.equal(effectScope("another engine",swap(id,id)),undefined);
 }
+for(const id of [13408,14576]){
+  assert.equal(effectScope(engine,swap(id,id),pairRates),undefined);
+  assert.equal(effectScope(engine,swap(id,9492),pairRates),"next");
+  assert.equal(effectScope(engine,swap(9492,id),pairRates),"old");
+  assert.equal(effectScope(engine,swap(id,id),"unknown"),"both");
+}
+assert.notEqual(comparisonEngine(engine,pairRates),comparisonEngine(engine));
+assert.equal(comparisonEngine(engine),engine);
 assert.equal(effectScope(engine,swap(14576,14576)),"both");
 assert.equal(effectScope(engine,swap(9492,14576)),"both");
 assert.equal(effectScope(undefined,swap(14576,13960)),undefined);

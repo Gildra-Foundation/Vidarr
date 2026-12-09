@@ -8,6 +8,13 @@ const partialByEngine:Readonly<Record<string,readonly number[]>> = {
   "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2":[14576],
 };
 const unverified = new Set([...reviewed.unverified,...(partialByEngine[reviewed.engine]??[])]);
+// Only jobs tagged by the verified two-effect build have these rates.
+// Keep historical jobs and other unregistered effects distinguishable.
+export const pairRates = "9d41fb062cec6ed1998a20ab24d83f02e7c7772e";
+const corrected = new Set([...unverified].filter(id=>id!==14576&&id!==13408));
+export function comparisonEngine(engine:string, effectRevision?:string) {
+  return effectRevision ? engine+"+"+effectRevision : engine;
+}
 type Change = {oldItem?:{id?:number};item?:{id?:number}};
 
 // A missing item-specific handler does not rule out a generic effect or a
@@ -20,8 +27,8 @@ function affected(ids:ReadonlySet<number>, change:Change) {
   if(next) return "next";
 }
 
-export function effectScope(engine:string|undefined, change:Change) {
-  if(engine===reviewed.engine) return affected(unverified, change);
+export function effectScope(engine:string|undefined, change:Change, effectRevision?:string) {
+  if(engine===reviewed.engine) return affected(effectRevision===pairRates?corrected:unverified, change);
 }
 
 const healthRegen = new Set(Object.keys(regen.hp5).map(Number));
