@@ -278,6 +278,7 @@ test("Vault isolates one possible reward and tank view never reports DPS gain",a
   await expect(view).toContainText("+123");
   await expect(view).not.toContainText("DPS");
   await expect(view).toContainText(/Сортировка по выносливости|Ranked by stamina/);
+  await expect(view.locator("[data-tank-excluded]")).toHaveCount(2);
   const warning=view.locator("[data-tank-warning]");
   await expect(warning).toBeVisible();
   await expect(warning).toContainText(/Урона больше \(Магия огня\)|More damage taken \(Fire magic\)/);
@@ -667,6 +668,7 @@ test("tank fallback keeps the accepted item in both the slot and dungeon priorit
   await view.locator("summary").filter({hasText:"SimC"}).press("Enter");
   await expect(view.getByText(ru?/Урона меньше/:/Less damage taken/).first()).toBeVisible();
   await expect(view.locator("[data-tank-warning]")).toHaveCount(0);
+  await expect(view.locator("[data-tank-excluded]")).toHaveCount(0);
   await expect(view.getByText(ru?"Ближний бой и магия":"Melee and magic",{exact:true})).toBeVisible();
   await expect(view.getByText(/0 → 0 \/ 3745/)).toBeVisible();
   await page.evaluate(()=>document.fonts.ready.then(()=>true));

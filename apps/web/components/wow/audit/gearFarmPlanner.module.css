@@ -50,7 +50,7 @@
   margin-block:var(--atlas-space-1);
   color:var(--atlas-caution);
 }
-.route [data-healing-limited] { color:var(--atlas-text-muted); }
+.route [data-healing-limited], .route [data-tank-limited] { color:var(--atlas-text-muted); }
 .route ol { padding:0; list-style:none; margin:0; }
 .route li { display:flex; align-items:center; flex-wrap:wrap; gap:var(--atlas-space-3); padding-block:var(--atlas-space-2); }
 .route li + li { border-top:1px solid var(--atlas-line-soft); }
