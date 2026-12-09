@@ -12,6 +12,7 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const skillItems=process.argv.includes("--skill-items");
 const loksey=process.argv.includes("--loksey");
 const dalrend=process.argv.includes("--dalrend");
 const silksand=process.argv.includes("--silksand");
@@ -24,11 +25,26 @@ const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
+assert([skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=loksey ? ["rogue-combat","warrior-fury"].flatMap(spec=>[
+const controls=skillItems ? [
+  {state:"claws",spec:"rogue-combat",index:15,slot:"off_hand",location:"blackmaw-hold",
+    item:280068,npc:247209,bossRu:"Elder Shaman Bloodmane",scored:2},
+  {state:"grips",spec:"hunter-marksmanship",index:6,slot:"hands",location:"shapers-terrace",
+    item:280026,npc:262297,bossRu:"Snowtalon",scored:2},
+  {state:"wrap",spec:"rogue-combat",index:4,slot:"chest",location:"shapers-terrace",
+    item:280016,npc:261813,bossRu:"Venomridge",scored:2},
+  {state:"trickster",spec:"hunter-marksmanship",index:8,slot:"legs",location:"maraudon",
+    item:17754,npc:12236,bossRu:"Лорд Злоязыкий",scored:3},
+  {state:"oilskin",spec:"rogue-combat",index:8,slot:"legs",location:"uldaman",
+    item:9414,npc:4854,bossRu:"Гримлок",scored:4},
+  {state:"alternative",spec:"rogue-combat",index:7,slot:"waist",location:"dire-maul",
+    item:18451,npc:[14321,14323,14326],bossRu:["Стражник Фенгус","Стражник Слип'кик","Стражник Мол'дар"],scored:5,declined:true},
+  {state:"sash",spec:"hunter-marksmanship",index:7,slot:"waist",location:"blackrock-depths",
+    item:22207,npc:9019,bossRu:"Император Дагран Тауриссан",scored:7},
+] : loksey ? ["rogue-combat","warrior-fury"].flatMap(spec=>[
   {spec,creature:"Beast",item:274292,npc:3974,bossRu:"Псарь Локси"},
   {spec,creature:"Dragonkin",item:274293,npc:6487,bossRu:"Чародей Доан",declined:true},
 ].map(r=>({...r,state:spec+"-"+r.creature,index:16,slot:"ranged",location:"scarlet-monastery",scored:3}))) : dalrend ? [
@@ -160,7 +176,7 @@ try {
       assert.deepEqual(job.bestDps.changes[0].oldItem,changes?{id:10410}:old?{id:old}:{});
       if(inspectSource){
         assert.equal(job.scored,scored);
-        assert.deepEqual(job.bestDps.changes[0].sources.map(s=>s.npcId),[npc]);
+        assert.deepEqual(job.bestDps.changes[0].sources.map(s=>s.npcId),[npc].flat());
       }
       if(declined)assert.deepEqual(job.native,{unsupported:true});
       else assert.deepEqual(job.native.changes,{[slot]:item});
@@ -230,7 +246,7 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(loksey||highland||utility||justice||silksand||dalrend){
+        if(skillItems||loksey||highland||utility||justice||silksand||dalrend){
           if(dalrend)assert(n.gain<0 && effect.gain>0);
           profileCaveat=lang==="ru"?"У примера своя экипировка и ротация. Часть эффектов может не учитываться.":
             "This preset uses its own gear and rotation. Some effects may be missing.";
@@ -304,7 +320,7 @@ try {
         setLines.push(await summary.innerText(),...lines);
       }
       await page.evaluate(()=>document.fonts.ready.then(()=>window.scrollTo({top:0,behavior:"instant"})));
-      const bosses=lang==="ru"?inspectSource?[bossRu]:mobs?[item===6314?"Командир воргенов Нандос":"Псарь Локси"]:changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
+      const bosses=lang==="ru"?inspectSource?[bossRu].flat():mobs?[item===6314?"Командир воргенов Нандос":"Псарь Локси"]:changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
         "Равениан","Сказитель Полкелт","Доктор Теолен Крастинов"]:job.bestDps.changes[0].sources.map(s=>s.boss);
       const text=await result.innerText();
       for(const name of bosses)assert(text.includes(name),name);
