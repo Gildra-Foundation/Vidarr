@@ -17,6 +17,7 @@ from native_mobs import targeted
 from native_armor import verified_stats
 from native_hands import require_baseline, translate
 import native_justice
+import native_lash
 import native_dalrend
 import native_justice_swaps
 import native_regen
@@ -202,7 +203,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     piercing = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get(
         "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
-    projection = (native_axes if native_axes.applies(spec,candidate) else
+    projection = (native_lash if candidate==native_lash.ITEM else
+                  native_axes if native_axes.applies(spec,candidate) else
                   native_trueaim if candidate==native_trueaim.ITEM else
                   native_mainhand_events if candidate in native_mainhand_events.ITEMS else
                   native_conditional_events if candidate in (
@@ -297,6 +299,9 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                 (target is not None and projection is not native_conditional_events)):
             raise ValueError("Unverified single-item combination")
         slot, = changed
+        if projection is native_lash:
+            native_lash.validate(bundle)
+            native_reactive.validate_request(player.request)
         if projection is native_axes:
             native_axes.validate(bundle,spec)
         if projection in (native_reactive,native_dispels,native_axes,native_survival) or (projection is native_conditional_events and
