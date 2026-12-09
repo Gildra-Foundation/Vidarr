@@ -8,12 +8,15 @@ from verify_ironweave_ranking import inputs, measure
 from variants import MarketCatalog
 from verify_dev_gear import FIELDS, check, require, run
 
-CASES = {"hunter":("hunter-marksmanship",15,"dire-maul",6)}
+CASES = {key:("hunter-marksmanship",15,"dire-maul",6) for key in ("hunter","elemental")}
 
 
 def body(key):
     _,index,zone,_ = CASES[key]
-    return hunter(zone) | dict(slots=[index])
+    request = hunter(zone) | dict(slots=[index])
+    if key=="elemental":
+        request["profile"]["encounter"]["targets"][0]["mobType"] = "MobTypeElemental"
+    return request
 
 
 if __name__=="__main__":
@@ -33,11 +36,12 @@ if __name__=="__main__":
     elif args.database or args.bundle:
         parser.error("Provide both --database and --bundle for offline measurement")
     else:
-        job = run(body("hunter"))
-        check(job["bestDps"],job)
-        require(job["domainExhausted"] and job["visited"]==int(job["domainSize"])==7
-                and job["scored"]==6 and job["simulationFights"]==4500,"Expected one invalid duplicate")
-        data = {k:job[k] for k in FIELDS+("visited","domainSize") if k in job}
-        args.folder.mkdir(exist_ok=True,parents=True)
-        (args.folder/"hunter.json").write_text(json.dumps(data,indent=2)+"\n")
-        print(job["bestDps"]["changes"][0]["item"],job["bestDps"]["gain"])
+        for key in CASES:
+            job = run(body(key))
+            check(job["bestDps"],job)
+            require(job["domainExhausted"] and job["visited"]==int(job["domainSize"])==7
+                    and job["scored"]==6 and job["simulationFights"]==4500,"Expected one invalid duplicate")
+            data = {k:job[k] for k in FIELDS+("visited","domainSize") if k in job}
+            args.folder.mkdir(exist_ok=True,parents=True)
+            (args.folder/(key+".json")).write_text(json.dumps(data,indent=2)+"\n")
+            print(job["bestDps"]["changes"][0]["item"],job["bestDps"]["gain"])
