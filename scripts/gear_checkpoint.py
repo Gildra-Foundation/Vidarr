@@ -15,6 +15,7 @@ import gear_passive_audit
 import gear_piercing_audit
 import gear_regen_audit
 import gear_silksand_audit
+import gear_skill_audit
 import gear_tank_load
 import gear_tank_mixed
 import gear_tank_queue
@@ -35,6 +36,7 @@ RELEASES = (
     ("forever-silksand-dev", gear_silksand_audit.audit),
     ("forever-dalrend-dev", gear_dalrend_audit.audit),
     ("forever-loksey-dev", gear_loksey_audit.audit),
+    ("forever-skills-dev", gear_skill_audit.audit),
 )
 
 
