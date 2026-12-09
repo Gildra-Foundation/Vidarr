@@ -99,3 +99,18 @@ class CastItems(unittest.TestCase):
                 cast.validate_pet(18354, {"warlock":{"options":{"classOptions":{"summon":pet}}}})
         cast.validate_pet(18354, {"warlock":{"options":{"classOptions":{"summon":"Succubus"}}}})
         cast.validate_pet(5198, {})
+
+
+class EquippedUseTest(unittest.TestCase):
+    def test_exact_equipped_item_or_no_override(self):
+        from native_loot import equipped_use_item
+        for ident in cast.NO_USE:
+            change = dict(oldItem={"id":ident},item={"id":11729})
+            self.assertEqual(equipped_use_item([change]),ident)
+            for replacements in ([change,dict(oldItem={},item={"id":11728})],
+                                 [change|dict(oldItem={"id":ident,"enchant":123})],
+                                 [change|dict(item={"id":ident})]):
+                with self.assertRaisesRegex(ValueError,"Unverified on-use replacement"):
+                    equipped_use_item(replacements)
+        for old in ({},{"id":12640}):
+            self.assertIsNone(equipped_use_item([dict(oldItem=old,item={"id":11729})]))

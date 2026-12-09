@@ -195,6 +195,16 @@ def validate_set_change(catalog, before, changes):
     return after
 
 
+def equipped_use_item(swaps):
+    for change in swaps:
+        old = change["oldItem"]
+        if old.get("id") in native_cast_items.NO_USE:
+            if len(swaps)!=1 or set(old)!={"id"} or change["item"].get("id")==old["id"]:
+                raise ValueError("Unverified on-use replacement")
+            return old["id"]
+    return None
+
+
 def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=False,verify=False,
             *,winner=None,budget=0,slots=None):
     if winner is not None:
@@ -208,6 +218,9 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     regen = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get("hp5")
     piercing = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get(
         "stats",{}).get(str(native_piercing.STAT))
+    # For verified inactive on-use pieces, never compare the incoming
+    # item's stats against a different, stronger item from the preset.
+    equipped_use = equipped_use_item(swaps) if winner is not None else None
     hand_table = None
     projection = (native_skeleton if candidate==native_skeleton.ITEM and spec==native_skeleton.SPEC else
                   native_cast_items if candidate in native_cast_items.RECORDS else
@@ -296,7 +309,20 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     loadouts = {i:trial_gear.values() for i in ids}
     expected_result = None
     projection_result = None
-    if dalrend:
+    if equipped_use is not None:
+        slot, = changed
+        if (slot not in ("head","trinket2") or projection or dalrend or dire or utility
+                or regen or piercing or target is not None or hand_table or candidate==native_justice.ITEM):
+            raise ValueError("Unverified on-use combination")
+        native_reactive.validate_request(player.request)
+        native_cast_items.validate_rotation(equipped_use,player.player)
+        prior = validate_set_change(player.catalog,original,{slot:equipped_use})
+        control = with_gear(engine,profile,prior)
+        previous_row, prior_digest = native_cast_items.checked_row(
+            player.catalog,spec,engine,prior,slot,control,player.request["encounter"])
+        next_row = passive_row(player.catalog,candidate,engine,trial_gear.values(),spec=spec,slot=slot)
+        source = catalog_data(bundle,engine,ids|{equipped_use},[previous_row,next_row])
+    elif dalrend:
         source = native_dalrend.prepare(bundle, player.catalog, engine, control, trial, set_trial)
     elif candidate == native_justice.ITEM:
         slot, = changed
@@ -392,6 +418,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             with Scorer(bundle,data) as replay:
                 if replay.score(engine,trial)!=after or replay.score(engine,control)!=before:
                     raise ValueError("Native replay mismatch")
+    if equipped_use is not None and digest(before)!=prior_digest:
+        raise ValueError("Changed on-use baseline")
     if dalrend and [digest(before),digest(after)] != [set_trial["before"],set_trial["after"]]:
         raise ValueError("Different set result")
     if dire and (digest(before),digest(after))!=expected_pair:
@@ -416,6 +444,9 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     def limitations(row):
         return dict(effects=row.get("unresolved"),sets=row.get("unresolvedSets"),stats=row.get("unmodeledStats"))
     context = {}
+    if equipped_use is not None:
+        context.update(equippedItem=equipped_use,onUseExcluded=True,
+                       unmodeledUtilitySpells=[e["buffId"] for e in player.catalog.items[equipped_use]["itemEffects"]])
     if projection is native_axes and candidate in native_axes.OTHER:
         if candidate==11702:
             context["unmodeledUtilitySpells"] = [native_axes.OTHER[candidate]]
