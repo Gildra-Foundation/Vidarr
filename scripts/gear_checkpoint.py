@@ -33,6 +33,7 @@ import gear_axe_audit
 import gear_trinket_audit
 import gear_survival_audit
 import gear_active_audit
+import gear_lash_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -85,6 +86,7 @@ RELEASES = (
     ("forever-trinkets-dev", gear_trinket_audit.audit),
     ("forever-survival-dev", gear_survival_audit.audit),
     ("forever-active-dev", gear_active_audit.audit),
+    ("forever-lash-dev", gear_lash_audit.audit),
 )
 
 
@@ -227,31 +229,25 @@ def evaluate(root):
             require(snap==expected | {"checkedAt":snap["checkedAt"]},f"{folder} DEV regression")
             latest_worker = snap
     latest_worker = gear_pair_audit.audit(root/"forever-pair-dev",latest_worker)
-    for folder,worker in (("forever-relics-dev",gear_relic_audit.NEW),
-                          ("forever-dispels-dev",gear_dispel_audit.NEW),
-                          ("forever-rod-dev",gear_rod_audit.NEW),
-                          ("forever-axes-dev",gear_axe_audit.NEW)):
+    releases = (
+        ("forever-relics-dev",gear_relic_audit.NEW),
+        ("forever-dispels-dev",gear_dispel_audit.NEW),
+        ("forever-rod-dev",gear_rod_audit.NEW),
+        ("forever-axes-dev",gear_axe_audit.NEW),
+        ("forever-trinkets-dev",gear_trinket_audit.NEW),
+        ("forever-survival-dev",gear_survival_audit.NEW),
+        ("forever-active-dev",gear_active_audit.NEW),
+        ("forever-lash-dev",gear_lash_audit.NEW),
+    )
+    for folder,worker in releases:
+        changes = dict(foreverWorker=worker)
+        if folder=="forever-trinkets-dev":
+            changes["webImage"] = gear_trinket_audit.WEB
         for phase in ("before","after","final"):
             snap = gear_tank_queue.read(root/folder/("smoke-"+phase+".json"))
-            expected = latest_worker if phase=="before" else latest_worker | dict(foreverWorker=worker)
+            expected = latest_worker if phase=="before" else latest_worker | changes
             require(snap==expected | {"checkedAt":snap["checkedAt"]},f"{folder} DEV regression")
             latest_worker = snap
-    for phase in ("before","after","final"):
-        snap = gear_tank_queue.read(root/"forever-trinkets-dev"/("smoke-"+phase+".json"))
-        expected = latest_worker if phase=="before" else latest_worker | dict(
-            foreverWorker=gear_trinket_audit.NEW,webImage=gear_trinket_audit.WEB)
-        require(snap==expected|{"checkedAt":snap["checkedAt"]},"Localized trinket DEV regression")
-        latest_worker = snap
-    for phase in ("before","after","final"):
-        snap = gear_tank_queue.read(root/"forever-survival-dev"/("smoke-"+phase+".json"))
-        expected = latest_worker if phase=="before" else latest_worker | dict(foreverWorker=gear_survival_audit.NEW)
-        require(snap==expected|{"checkedAt":snap["checkedAt"]},"Defensive gear DEV regression")
-        latest_worker = snap
-    for phase in ("before","after","final"):
-        snap = gear_tank_queue.read(root/"forever-active-dev"/("smoke-"+phase+".json"))
-        expected = latest_worker if phase=="before" else latest_worker | dict(foreverWorker=gear_active_audit.NEW)
-        require(snap==expected|{"checkedAt":snap["checkedAt"]},"Active trinket DEV regression")
-        latest_worker = snap
     return dict(historicalChecks=historical["checks"], terrace=routes, forever=forever, mixed=pair, roster=roster, load=load,
                 healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
