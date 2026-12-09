@@ -69,7 +69,7 @@ PREVIOUS = (
 )
 
 
-def coverage(root, domain, write, *, items=742, placements=1821, previous=PREVIOUS):
+def coverage(root, domain, write, *, items=742, placements=1821, previous=PREVIOUS, additions=None):
     for name,sha in previous:
         old = root/("previous-"+name+".csv")
         pinned(old,sha)
@@ -81,6 +81,10 @@ def coverage(root, domain, write, *, items=742, placements=1821, previous=PREVIO
             require(len(table)==929-items,"Wrong exclusions")
         else:
             for r in table[1:]:
+                if additions and int(r[0]) in additions:
+                    extra = additions[int(r[0])]
+                    require(not set(extra).intersection(r[2].split(" | ")),"Repeated boss")
+                    r[2] += " | " + " | ".join(extra)
                 if checks:=domain.get(int(r[0])):
                     prior = r[4].split(" | ") if r[4] else []
                     require(not set(prior).intersection(checks),"Duplicate placement")

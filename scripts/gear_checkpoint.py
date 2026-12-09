@@ -17,6 +17,7 @@ import gear_trueaim_audit
 import gear_stationary_audit
 import gear_mainhand_audit
 import gear_terrace_audit
+import gear_reactive_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -54,6 +55,7 @@ RELEASES = (
     ("forever-trueaim-dev", gear_trueaim_audit.audit),
     ("forever-stationary-dev", gear_stationary_audit.audit),
     ("forever-mainhand-dev", gear_mainhand_audit.audit),
+    ("forever-reactive-dev", gear_reactive_audit.audit),
 )
 
 
@@ -75,6 +77,10 @@ def chain(root):
             for key in ("forever-coverage.csv", "remaining.csv"):
                 require((folder/("previous-"+key)).read_bytes() == (previous/key).read_bytes(),
                         "Discontinuity in Forever coverage")
+        if name=="forever-reactive-dev":
+            for ident,routes in gear_reactive_audit.additions(folder).items():
+                label,count = table[str(ident)]
+                table[str(ident)] = ([label[0],label[1]+" | "+" | ".join(routes)],count)
         current = coverage(folder)
         require(current.keys() == table.keys() and all(current[i][0] == table[i][0] and
                 current[i][1] >= table[i][1] for i in table), "Lost or renamed loot")
@@ -177,6 +183,12 @@ def evaluate(root):
     routes = gear_terrace_audit.audit(terrace,latest_worker,control)
     routes.update(gear_terrace_audit.class_controls(terrace))
     latest_worker = gear_tank_queue.read(terrace/"smoke-final.json")
+    for phase in ("before","after","final"):
+        snap = gear_tank_queue.read(root/"forever-reactive-dev"/("smoke-"+phase+".json"))
+        expected = latest_worker if phase=="before" else latest_worker | dict(
+            webImage="wowarcana-dev-web:3feca41ff",foreverWorker=gear_reactive_audit.NEW)
+        require(snap==expected | {"checkedAt":snap["checkedAt"]},"Reactive DEV regression")
+        latest_worker = snap
     return dict(historicalChecks=historical["checks"], terrace=routes, forever=forever, mixed=pair, roster=roster, load=load,
                 healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
