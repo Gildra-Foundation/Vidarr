@@ -8,6 +8,7 @@ from pathlib import Path
 import gear_acceptance
 import gear_area_audit
 import gear_highland_audit
+import gear_justice_audit
 import gear_passive_audit
 import gear_piercing_audit
 import gear_regen_audit
@@ -26,6 +27,7 @@ RELEASES = (
     ("forever-highland-dev", gear_highland_audit.audit),
     ("forever-utility-dev", gear_utility_audit.audit),
     ("forever-utility-extra-dev", gear_utility_extra.audit),
+    ("forever-justice-dev", gear_justice_audit.audit),
 )
 
 
@@ -95,7 +97,7 @@ def evaluate(root):
             ("web", "api", "simulation", "edge", "postgres", "forever-market")), "Wrong DEV release")
     require(smoke["status"] == json.loads((mixed/"smoke-final.json").read_bytes())["status"]
             and smoke["guestSaved"] == 0 and smoke["unverifiedRaidRequest"] in (400, 422), "DEV smoke changed")
-    current = json.loads((root/"forever-utility-extra-dev/smoke-final.json").read_bytes())
+    current = json.loads((root/"forever-justice-dev/smoke-final.json").read_bytes())
     require(current["status"]==smoke["status"] and current["simulationImage"]==smoke["simulationImage"]
             and current["locations"]==31, "DEV endpoint regression")
     return dict(historicalChecks=historical["checks"], forever=forever, mixed=pair, roster=roster, load=load,
