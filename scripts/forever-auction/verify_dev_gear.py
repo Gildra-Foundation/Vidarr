@@ -86,7 +86,10 @@ def check(winner, job):
 def preset(job, spec, goal, field):
     result = job[field]
     expected = {NATIVE_SLOTS[SLOTS.index(c["slot"])]: c["item"]["id"] for c in job[goal]["changes"]}
-    require(result["engine"] == "ForeverSims" and result["revision"] == FOREVERSIMS
+    suffixes = {NATIVE_SLOTS[SLOTS.index(c["slot"])]: c["item"]["randomSuffix"]
+                for c in job[goal]["changes"] if "randomSuffix" in c["item"]}
+    require(result.get("randomSuffixes", {}) == suffixes, "Different market variant")
+    require(result.get("engine") == "ForeverSims" and result["revision"] == FOREVERSIMS
             and result["preset"] == spec and result["changes"] == expected
             and result["iterations"] == 750 and result["seed"] == 3241701 and result["duration"] == 120
             and abs(result["dps"] - result["baseline"] - result["gain"]) < 1e-8

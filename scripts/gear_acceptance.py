@@ -973,9 +973,19 @@ def same_continuation(control, resumed):
 def native_match(run, row, goal, revision):
     check=row["presetCheck"]
     slots={"1":"neck","10":"finger1","5":"wrist","8":"legs","3":"back","7":"waist","6":"hands"}
+    suffixes = {}
+    for key, item in row["changes"].items():
+        if set(item) == {"id"}:
+            continue
+        if (key != "10" or set(item) != {"id", "randomSuffix"} or
+                type(item["randomSuffix"]) is not int or item["randomSuffix"] <= 0 or
+                not any(c["slot"] == "Finger1" and c.get("acquisition") == "market" and c["item"] == item
+                        for c in run[goal]["changes"])):
+            return False
+        suffixes[slots[key]] = item["randomSuffix"]
     return (matches_replay(run,goal,row) and check==run["native" if goal=="bestDps" else "nativeValue"]
             and check["preset"]==row["spec"] and check["engine"]=="ForeverSims" and check["revision"]==revision
-            and all(set(item)=={"id"} for item in row["changes"].values())
+            and check.get("randomSuffixes", {}) == suffixes
             and check["changes"]=={slots[k]:item["id"] for k,item in row["changes"].items()}
             and check["emptySlots"]==[slots[k] for k in row["changes"]]
             and check["iterations"]==750 and check["seed"]==3241701 and check["duration"]==120

@@ -589,6 +589,18 @@ class Acceptance(unittest.TestCase):
                      dict(standardError=float("inf")),dict(preset="rogue-combat")):
             self.assertFalse(native_match(run|dict(nativeValue=check|diff),row|dict(presetCheck=check|diff),"bestValue","r"))
 
+        item = {"id":9,"randomSuffix":12730}
+        winner["changes"][1].update(item=item,acquisition="market")
+        row["changes"]["10"] = item
+        self.assertFalse(native_match(run,row,"bestValue","r"))
+        check["randomSuffixes"] = {"finger1":12730}
+        self.assertTrue(native_match(run,row,"bestValue","r"))
+        check["randomSuffixes"]["finger1"] = 12731
+        self.assertFalse(native_match(run,row,"bestValue","r"))
+        check["randomSuffixes"]["finger1"] = 12730
+        winner["changes"][1]["acquisition"] = "loot"
+        self.assertFalse(native_match(run,row,"bestValue","r"))
+
     def test_both_winners_match_the_exact_auction_and_price(self):
         lot=dict(id=14,buyout=125,quantity=1,item=dict(id=77,bonus_lists=[12]))
         snap=dict(house=111,region="eu",updated="stamp",auctions=[lot])
