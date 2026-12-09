@@ -21,6 +21,7 @@ from live_market import LiveMarket, price_expiry
 from loot_sources import add_drops, selection
 from market_search import import_request, permitted_market, run
 from owned_items import BANK_FORMAT, inventory
+from pair_release import effect_revision
 from player_gear import PlayerGear
 from reference_calibrate import CONTROLS
 from variants import MarketCatalog
@@ -204,7 +205,7 @@ class Jobs:
             for row in db.execute(sql,(owner,cutoff)):
                 data = json.loads(row["result"])
                 result.append(dict(id=row["id"],label=row["label"],created=row["created"],
-                    **{k:data.get(k) for k in ("engineRevision","profileKey","scenarioKey","baselineDps",
+                    **{k:data.get(k) for k in ("engineRevision","effectRevision","profileKey","scenarioKey","baselineDps",
                                                "bestDps","manualBags","bankImport","marketUpdated","slots","budgetCopper")}))
             return result
 
@@ -328,6 +329,8 @@ def work(job):
                     region=snap.get("region"),ruleset=snap.get("ruleset"),marketUpdated=snap.get("updated"),
                     commodityUpdated=snap.get("commodityUpdated"),enhanced=enhanced,expiresAt=expires,
                     totalListings=len(snap["auctions"]),revision=revision)
+        if rates := effect_revision(HERE/"reference-engine"):
+            meta["effectRevision"] = rates
         del snap
         def publish(result):
             jobs.checkpoint(job,{**result,**meta})
