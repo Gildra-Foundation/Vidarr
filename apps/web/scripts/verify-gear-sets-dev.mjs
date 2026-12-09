@@ -12,6 +12,7 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const mainhand=process.argv.includes("--mainhand-events");
 const opposite=process.argv.includes("--opposite");
 const stationary=opposite||process.argv.includes("--stationary");
 const trueaim=process.argv.includes("--trueaim");
@@ -32,11 +33,14 @@ const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([stationary,trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
+assert([mainhand,stationary,trueaim,dire,stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=mainhand?"forever-mainhand":stationary?"forever-stationary":trueaim?"forever-trueaim":dire?"forever-dire-offhand":stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=stationary ? [
+const controls=mainhand ? [
+  {state:"paired",spec:"hunter-marksmanship",location:"zul-farrak",index:14,slot:"main_hand",
+    old:6220,item:9478,npc:7267,bossRu:"Вождь Укорз Песчаная Плешь",scored:5},
+] : stationary ? [
   {state:"smelting",spec:"hunter-marksmanship",location:"the-deadmines",index:8,slot:"legs",
     item:5199,npc:1763,bossRu:"Гилнид",scored:3},
   {state:"revival",spec:"mage-fire",location:"scarlet-monastery",index:0,slot:"head",
@@ -165,6 +169,7 @@ try {
       gear[5]={id:22313};
       gear[8]={id:22303};
     }
+    if(mainhand)gear[15]={id:18463};
     if(dalrend)gear[15]={id:12939};
     if(other)gear[14]={id:other};
     if(state==="exchange"){
@@ -261,9 +266,9 @@ try {
       }
       assert.equal(await view.getAttribute("open"),null);
       let summary;
-      if(opposite){
+      if(opposite||mainhand){
         summary=await view.locator("summary").innerText();
-        assert.equal(summary,state==="smelting"
+        assert.equal(summary,mainhand||state==="smelting"
           ? (lang==="ru"?"В примере ForeverSims DPS ниже":"DPS drops in the ForeverSims preset")
           : (lang==="ru"?"Проверка на примере ForeverSims":"ForeverSims preset check"));
         await result.screenshot({path:join(output,prefix+"-"+state+"-"+lang+"-"+width+"-closed.png")});
@@ -289,7 +294,7 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
+        if(mainhand||stationary||trueaim||dire||stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
           if(stoneflower){
             assert.equal(n.unmodeledHealthPer5,18);
             assert(n.gain<0);
@@ -303,6 +308,13 @@ try {
             "This preset uses its own gear and rotation. Some effects may be missing.";
           assert(content.includes(profileCaveat));
           if(highland)assert.equal(n.gain<0,Boolean(old));
+          if(mainhand){
+            assert.equal(n.noMeleeAttacks,true);
+            assert.equal(n.gain < -1.96*n.standardError,true);
+            assert.equal(job.visited,9);
+            assert.equal(Number(job.domainSize),9);
+            assert.equal(job.simulationFights,3750);
+          }
           if(stationary){
             assert.deepEqual(n.unmodeledUtilitySpells,item===5199?[1291915]:[1293540]);
             const note=result.locator('[data-item-effects="next"]');
