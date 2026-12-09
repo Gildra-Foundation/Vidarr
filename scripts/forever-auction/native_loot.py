@@ -36,6 +36,7 @@ import native_reactive
 import native_shields
 import native_violet
 import native_quiet
+import native_cast_items
 import native_second_wind
 import native_swine
 import native_mainhand_events
@@ -207,7 +208,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     piercing = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get(
         "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
-    projection = (native_quiet if candidate in native_quiet.ITEMS else
+    projection = (native_cast_items if candidate in native_cast_items.RECORDS else
+                  native_quiet if candidate in native_quiet.ITEMS else
                   native_violet if candidate in native_violet.SPELLS else
                   native_shields if candidate in native_shields.RECORDS else
                   native_force if candidate==native_force.ITEM else
@@ -306,9 +308,12 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         source = catalog_data(bundle,engine,ids,[row])
     elif projection:
         if ((regen and projection not in (native_stoneflower,native_survival)) or piercing or
-                (target is not None and projection not in (native_conditional_events,native_quiet))):
+                (target is not None and projection not in (native_conditional_events,native_quiet,native_cast_items))):
             raise ValueError("Unverified single-item combination")
         slot, = changed
+        if projection is native_cast_items:
+            native_cast_items.validate(bundle,candidate,original)
+            native_reactive.validate_request(player.request)
         if projection is native_force:
             native_force.validate(bundle,original)
             native_reactive.validate_request(player.request)
@@ -419,6 +424,15 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             context["noIncomingMelee"] = True
     elif projection in (native_mainhand_events,native_conditional_events):
         context["noMeleeAttacks"] = True
+    elif projection is native_cast_items:
+        if candidate not in native_cast_items.MARKERS:
+            context["unmodeledUtilitySpells"] = [e["buffId"] for e in player.catalog.items[candidate]["itemEffects"]]
+        if candidate in (9449,274159):
+            context["noMeleeAttacks"] = True
+        if candidate==22268:
+            context.update(targetType=target,bonusActive=True)
+        if candidate==273817:
+            context.update(targetType=target,bonusActive=False)
     elif projection is native_quiet:
         if candidate in native_quiet.MELEE:
             context["noMeleeAttacks"] = True
@@ -455,7 +469,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         if projection not in (native_stoneflower,native_survival):
             native_regen.verify(after,expected_result)
         context["unmodeledHealthPer5"] = regen
-    if target is not None and projection not in (native_conditional_events,native_quiet):
+    if target is not None and projection not in (native_conditional_events,native_quiet,native_cast_items):
         ident, = ids
         context = dict(targetType=target,bonusActive=target in player.catalog.items[ident]["mobTypes"])
     return dict(**context,engine="ForeverSims",revision=FOREVERSIMS,preset=spec,iterations=iterations,seed=seed,
