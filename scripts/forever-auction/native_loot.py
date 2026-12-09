@@ -22,6 +22,7 @@ import native_justice_swaps
 import native_regen
 import native_piercing
 import native_utility
+import native_skills
 from native_hand_controls import bind, checked_row
 from player_gear import SLOTS as WIRE, Worn
 from variants import Variant, MarketCatalog
@@ -186,9 +187,10 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     piercing = player.catalog.items.get(candidate,{}).get("scalingOptions",{}).get("0",{}).get(
         "stats",{}).get(str(native_piercing.STAT))
     hand_table = None
+    skill = candidate in native_skills.ITEMS
     utility = candidate in native_utility.SPELLS
     dalrend = any(s["item"].get("id") in native_dalrend.PARTS.values() for s in swaps)
-    if not regen and not piercing and not utility and not dalrend:
+    if not regen and not piercing and not utility and not skill and not dalrend:
         spec,profile,original,hand_table = bind(spec,engine,profile,original,player,book,swaps)
     ids = set()
     changed = {}
@@ -238,12 +240,21 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     placement = (spec,next(iter(changed))) if len(changed)==1 else None
     loadouts = {i:trial_gear.values() for i in ids}
     expected_result = None
+    skill_result = None
     if dalrend:
         source = native_dalrend.prepare(bundle, player.catalog, engine, control, trial, set_trial)
     elif candidate == native_justice.ITEM:
         slot, = changed
         source, control, trial, expected_pair = native_justice_swaps.prepare(
             bundle, spec, engine, profile, original, slot, player.catalog)
+    elif skill:
+        if regen or piercing or target is not None:
+            raise ValueError("Unverified skill combination")
+        slot, = changed
+        # These measurements already include the Hand of Justice fix.
+        row, skill_result = native_skills.checked_row(
+            player.catalog,spec,engine,trial_gear,slot,trial,player.request["encounter"])
+        source = catalog_data(bundle,engine,ids,[row])
     elif utility:
         if regen or piercing or target is not None:
             raise ValueError("Unverified utility combination")
@@ -300,6 +311,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         raise ValueError("Different set result")
     if candidate == native_justice.ITEM and [digest(before), digest(after)] != expected_pair:
         raise ValueError("Different trinket result")
+    if skill and digest(after)!=skill_result:
+        raise ValueError("Different skill result")
     if piercing and digest(after)!=expected_result:
         raise ValueError("Different piercing result")
     # Held-item results were recorded after the Hand of Justice correction.
