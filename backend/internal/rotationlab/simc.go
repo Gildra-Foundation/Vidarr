@@ -765,6 +765,9 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 	if input.tankProfile != "" {
 		args = append(args, "role=tank", "enemy=GearTest")
 		args = append(args, "actions="+tankActions(input.tankProfile))
+		if input.tankSeed != "" {
+			args = append(args, "seed="+input.tankSeed)
+		}
 	}
 	if input.Scenario == "execute" {
 		args = append(args, "override.bloodlust=1", "bloodlust_percent=20")

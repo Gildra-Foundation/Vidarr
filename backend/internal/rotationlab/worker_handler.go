@@ -123,6 +123,13 @@ func (h *WorkerHandler) simulate(w http.ResponseWriter, r *http.Request) {
 		}
 		input.tankProfile = mode
 	}
+	if seed := r.Header.Get("X-Gildra-Tank-Seed"); seed != "" {
+		if input.tankProfile != "mixed" || !validTankSeed(seed) {
+			writeProblem(w, http.StatusBadRequest, "invalid_tank_seed", "invalid tank seed")
+			return
+		}
+		input.tankSeed = seed
+	}
 	if mode := r.Header.Get("X-Gildra-Set-Control"); mode != "" {
 		if mode != "midnight-season-2" || input.Armory == nil || !isAuctionMeasurement(input) || input.auctionWeights {
 			writeProblem(w, http.StatusBadRequest, "invalid_set_control", "invalid set control")
@@ -143,6 +150,9 @@ func (h *WorkerHandler) simulate(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		writeWorkerSimulationError(w, err)
 		return
+	}
+	if input.tankSeed != "" {
+		w.Header().Set("X-Gildra-Tank-Seed", input.tankSeed)
 	}
 	if !confirmFarmBuild(w, r, result.Engine) {
 		return

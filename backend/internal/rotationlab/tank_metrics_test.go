@@ -104,3 +104,20 @@ func TestMixedTankProfile(t *testing.T) {
 		}
 	}
 }
+
+func TestTankSamplingStreams(t *testing.T) {
+	for _, seed := range []string{"31459", "739391", "2471101", "3241701", "5187329"} {
+		input := nativeGearInput(t)
+		input.tankProfile = "mixed"
+		input.tankSeed = seed
+		args := (&SimCEngine{iterations: 750}).arguments(input, "out", "armory")
+		if !validTankSeed(seed) || !slices.Contains(args, "seed="+seed) {
+			t.Fatal(args)
+		}
+	}
+	for _, seed := range []string{"", "0", "-1", "31459\n", "31459,threads=8", "123456"} {
+		if validTankSeed(seed) {
+			t.Fatal(seed)
+		}
+	}
+}

@@ -7,6 +7,14 @@ import (
 	"strings"
 )
 
+func validTankSeed(seed string) bool {
+	switch seed {
+	case "31459", "739391", "2471101", "3241701", "5187329":
+		return true
+	}
+	return false
+}
+
 func tankActions(profile string) string {
 	const melee = "auto_attack,damage=275000,attack_speed=2"
 	const magic = "spell_nuke,damage=375000,cooldown=4"
