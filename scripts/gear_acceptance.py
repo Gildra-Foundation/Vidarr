@@ -529,6 +529,43 @@ def healing_outcome(trials):
     return "gain" if max(changes)>1e-6 else "flat"
 
 
+def current_healer_routes(models, proof, conditions, echo):
+    if proof.get("version") != 2 or proof["counts"] != dict(baseline=55, listed=30):
+        return False
+    rows = []
+    profiles = {p["spec"]: p["rows"] for p in conditions["profiles"]}
+    profiles[257] = echo["rows"]
+    if len(models) != 7 or {p["spec"] for p in models} != set(profiles):
+        return False
+    for profile in models:
+        spec = profile["spec"]
+        groups = {}
+        for original, measured in zip(profile["measured"], profiles[spec], strict=True):
+            ident, slot = original["itemId"], original["slotType"]
+            gain = original["roleGain"]
+            new = measured if spec == 257 else measured["roleGain"]
+            keys = ("item", "old", "slot") if spec == 257 else ("itemId", "currentItemId", "slotType")
+            if [measured[k] for k in keys] != [ident, original["currentItemId"], slot]:
+                return False
+            if (new["change"] if spec == 257 else new["mastery"]) != gain["mastery"]:
+                return False
+            if any(new["model"][k] != gain["model"][k] for k in ("before", "after", "percent", "spell")):
+                return False
+            decision = measured["decision"]
+            listed = decision["eligible"]
+            row = dict(spec=spec, itemId=ident, slotType=slot, listed=listed, decision=decision)
+            groups.setdefault(slot, []).append((row, new["model"]["percent"], gain["gain"]))
+            rows.append(row)
+        for group in groups.values():
+            first = min(group, key=lambda x: (not x[0]["listed"], -x[1], -x[2], x[0]["itemId"]))[0]
+            for row, _, _ in group:
+                row["firstInSlot"] = first["itemId"]
+    if (len(rows) != 72 or rows != proof["rows"] or sum(r["listed"] for r in rows) != 30 or
+            sum(r["decision"]["baseline"] == "gain" for r in rows) != 55):
+        return False
+    return all(r["listed"] is r["decision"]["eligible"] and type(r["listed"]) is bool for r in proof["rows"])
+
+
 def healer_routes(models,proof):
     from collections import Counter
     expected=dict(gain=59,both=4,single=6,party=3,flat=0,unknown=0)
@@ -1880,6 +1917,21 @@ def evaluate(root):
                                 math.isclose(m["healed"]+m["absorbed"]+m["deficit"],m["incoming"],abs_tol=1e-6)):
                             return False
         return True
+    def checked_healer_routes():
+        models, proof = read("healer-swaps"), read("healer-routes")
+        if "version" not in proof and not any((root / f"{name}.json").exists() for name in ("conditions", "echo")):
+            return healer_routes(models, proof)  # Original archived report only.
+        conditions, echo = read("conditions"), read("echo")
+
+        if not current_healer_routes(models, proof, conditions, echo):
+            return False
+        from verify_healer_conditions import verify as verify_conditions
+        from verify_holy_echo import verify as verify_echo
+        other = verify_conditions(root / "conditions.json")
+        priest = verify_echo(echo)
+        return (other["searchTrials"] == 600 and other["controls"] == 486 and
+                priest["searchTrials"] == 88 and priest["controls"] == 560)
+
     def ranks():
         data=read("retail-ranks")
         return (len(data["rows"])==200 and len(data["catalyst"])==13 and
@@ -1941,7 +1993,7 @@ def evaluate(root):
             ("holyTalents",lambda:holy.verified(*(read("holy-"+k) for k in ("comparisons","grid","dbc")))),
             ("healerTiming",lambda:healing_audit.valid(
                 *(read("healer-"+key) for key in healing_audit.FIELDS), read("retail-healer-dbc"))),
-            ("healerRoutes",lambda:healer_routes(read("healer-swaps"),read("healer-routes"))),
+            ("healerRoutes",checked_healer_routes),
             ("retailBrowser",retail_ui),("healerScenarioAccounting",healing),
             ("vaultExportWeek",lambda:vault_export_week(read("retail-vault-week"),read("retail-import-check"))),
             ("retailNpc",lambda:npc_quotes(read("retail-npc-quotes"),read("retail-npc-live"),

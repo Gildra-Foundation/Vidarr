@@ -8,6 +8,24 @@ from gear_acceptance import live_price_views, raid_guard, mob_views, price_compa
 
 
 class Acceptance(unittest.TestCase):
+    def test_healer_routes_use_their_own_evidence_and_reject_partial_upgrades(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def write(name, data):
+                (root / f"{name}.json").write_text(json.dumps(data))
+
+            write("healer-swaps", [])
+            write("healer-routes", {"counts": {}, "rows": []})
+            checks = evaluate(root)["checks"]
+            self.assertEqual(checks["healerRoutes"], "unmet")
+            self.assertIn("tank-swaps", checks["roleRoutes"])
+            write("conditions", {})
+            self.assertIn("echo.json", evaluate(root)["checks"]["healerRoutes"])
+            write("echo", {})
+            self.assertEqual(evaluate(root)["checks"]["healerRoutes"], "unmet")
+            write("healer-routes", {"version": 2, "counts": {"baseline": 55, "listed": 30}})
+            self.assertIn("profiles", evaluate(root)["checks"]["healerRoutes"])
+
     def test_healer_timing_distinguishes_ticks_and_cast_counts(self):
         from gear_healing_audit import differences
         ref = {"hps": 8000, "casts": {"774": 12}}
