@@ -12,6 +12,7 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const stoneflower=process.argv.includes("--stoneflower");
 const ironweave=process.argv.includes("--ironweave");
 const expertise=process.argv.includes("--expertise");
 const skillItems=process.argv.includes("--skill-items");
@@ -27,11 +28,14 @@ const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const inspectStats=ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
+assert([stoneflower,ironweave,expertise,skillItems,loksey,dalrend,silksand,justice,utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=stoneflower?"forever-stoneflower":ironweave?"forever-ironweave":expertise?"forever-expertise":skillItems?"forever-skills":loksey?"forever-loksey":dalrend?"forever-dalrend":silksand?"forever-silksand":justice?"forever-justice":additional?"forever-utility-extra":utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=stoneflower||ironweave||expertise||skillItems||loksey||dalrend||silksand||justice||utility||highland||piercing||passive;
 const inspectSource=inspectStats||hands||uldaman||area;
-const controls=ironweave ? [
+const controls=stoneflower ? [
+  {state:"druid",spec:"druid-balance",scored:8},
+  {state:"priest",spec:"priest-shadow",scored:6},
+].map(r=>({...r,location:"dire-maul",index:14,slot:"main_hand",item:18353,old:6220,npc:11489,bossRu:"Тендрис Криводрев"})) : ironweave ? [
   {state:"lost4",index:9,slot:"feet",item:22247,old:22311,npc:10429,bossRu:"Вождь Ренд Чернорук",scored:4,declined:true},
   {state:"wrist",index:5,slot:"wrist",item:12626,npc:9236,bossRu:"Темная охотница Вос'гаджин",scored:3},
 ].map(r=>({...r,spec:"mage-fire",location:"blackrock-spire"})) : expertise ? [
@@ -261,7 +265,15 @@ try {
       let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
+        if(stoneflower||ironweave||expertise||skillItems||loksey||highland||utility||justice||silksand||dalrend){
+          if(stoneflower){
+            assert.equal(n.unmodeledHealthPer5,18);
+            assert(n.gain<0);
+            const note=result.locator('[data-item-regen="next"]');
+            assert(await note.isVisible());
+            utilityNote=await note.innerText();
+            assert(utilityNote.includes(lang==="ru"?"Расчёт DPS не учитывает восстановление здоровья.":"DPS excludes health regeneration."));
+          }
           if(dalrend)assert(n.gain<0 && effect.gain>0);
           profileCaveat=lang==="ru"?"У примера своя экипировка и ротация. Часть эффектов может не учитываться.":
             "This preset uses its own gear and rotation. Some effects may be missing.";
