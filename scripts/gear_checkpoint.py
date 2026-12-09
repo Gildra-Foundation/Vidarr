@@ -12,8 +12,10 @@ import gear_justice_audit
 import gear_passive_audit
 import gear_piercing_audit
 import gear_regen_audit
+import gear_silksand_audit
 import gear_tank_load
 import gear_tank_mixed
+import gear_tank_queue
 import gear_tank_roster
 import gear_utility_audit
 import gear_utility_extra
@@ -28,6 +30,7 @@ RELEASES = (
     ("forever-utility-dev", gear_utility_audit.audit),
     ("forever-utility-extra-dev", gear_utility_extra.audit),
     ("forever-justice-dev", gear_justice_audit.audit),
+    ("forever-silksand-dev", gear_silksand_audit.audit),
 )
 
 
@@ -97,11 +100,15 @@ def evaluate(root):
             ("web", "api", "simulation", "edge", "postgres", "forever-market")), "Wrong DEV release")
     require(smoke["status"] == json.loads((mixed/"smoke-final.json").read_bytes())["status"]
             and smoke["guestSaved"] == 0 and smoke["unverifiedRaidRequest"] in (400, 422), "DEV smoke changed")
-    current = json.loads((root/"forever-justice-dev/smoke-final.json").read_bytes())
+    queued = root/"retail-tank-queue-dev"
+    queue = {"four": gear_tank_queue.audit(gear_tank_queue.read(queued/"four.json"), "four", latest)}
+    if (queued/"pair.json").is_file():
+        queue["pair"] = gear_tank_queue.audit(gear_tank_queue.read(queued/"pair.json"), "pair", latest)
+    current = json.loads((root/RELEASES[-1][0]/"smoke-final.json").read_bytes())
     require(current["status"]==smoke["status"] and current["simulationImage"]==smoke["simulationImage"]
             and current["locations"]==31, "DEV endpoint regression")
     return dict(historicalChecks=historical["checks"], forever=forever, mixed=pair, roster=roster, load=load,
-                healerRoutes=healing, latestSmoke=current,
+                healerRoutes=healing, queue=queue, latestSmoke=current,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
 
 
