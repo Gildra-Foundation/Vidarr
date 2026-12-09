@@ -1,3 +1,4 @@
+import {isUseItem} from "./foreverUse";
 import regen from "@/data/wow/forever/picker-regen.json";
 import reviewed from "@/data/wow/forever/picker-effects.json";
 
@@ -40,14 +41,13 @@ export function effectScope(engine:string|undefined, change:Change, effectRevisi
 
 // The pinned scorer only uses passive stats for these four use effects.
 // Keep the broader warning when another unverified effect is also involved.
-const missingUse = new Set([3456,9492,11808,13382]);
 type NoticeCopy = Record<"old"|"next"|"both",string>;
 export function effectNotice(engine:string|undefined, change:Change, revision:string|undefined,
   copy:{effects:NoticeCopy;missingUse:NoticeCopy}) {
   const scope=effectScope(engine,change,revision);
   if(!scope)return;
   const known=revision===eyeRevision||revision===pairRates;
-  const useOnly=known&&affected(missingUse,change)===scope;
+  const useOnly=known&&(scope==="next"||isUseItem(change.oldItem?.id))&&(scope==="old"||isUseItem(change.item?.id));
   return {scope,text:(useOnly?copy.missingUse:copy.effects)[scope]};
 }
 
