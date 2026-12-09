@@ -33,6 +33,7 @@ import native_swine
 import native_mainhand_events
 import native_conditional_events
 import native_shots
+import native_relics
 import native_dire_offhand
 from native_hand_controls import bind, checked_row
 from player_gear import SLOTS as WIRE, Worn
@@ -203,6 +204,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                   native_conditional_events if candidate in (
                       native_conditional_events.ITEMS + native_conditional_events.ADDITIONAL +
                       native_conditional_events.OFF_HAND) else
+                  native_relics if candidate in native_relics.ITEMS else
                   native_shots if candidate in native_shots.ITEMS else
                   native_swine if candidate==native_swine.ITEM else
                   native_second_wind if candidate==native_second_wind.ITEM else
@@ -223,6 +225,10 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         slot = WIRE.index(swap["slot"])
         ident = swap["item"].get("id")
         key = NATIVE_SLOTS[slot]
+        if projection is native_relics:
+            native_relics.validate(bundle,player,original,slot)
+            key = "relic"
+            original[key] = 0
         if (key in changed or not ident or (winner is None and Variant(ident) not in book.drops) or
                 set(swap["item"])!={"id"} or slot not in player.eligible_slots(player.catalog.items[ident])):
             raise ValueError("Unverified native swap")
@@ -246,6 +252,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         original, set_trial = native_dalrend.transition(player.catalog, spec, primary, original, changed)
         trial_gear = original | changed
     else:
+        if projection is native_relics:
+            primary["relic"] = primary.pop("ranged")
         validate_set_change(player.catalog,primary,changed)
         trial_gear = validate_set_change(player.catalog,original,changed)
     if native_justice.ITEM in original.values() or native_justice.ITEM in ids:
@@ -352,6 +360,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         raise ValueError("Different hunter results")
     if candidate == native_justice.ITEM and [digest(before), digest(after)] != expected_pair:
         raise ValueError("Different trinket result")
+    if projection is native_relics and digest(before["scores"])!=native_relics.measurements()[candidate][3]:
+        raise ValueError("Different empty relic scores")
     if projection and digest(after)!=projection_result:
         raise ValueError("Different projected result")
     if piercing and digest(after)!=expected_result:
@@ -376,6 +386,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         context["noMeleeAttacks"] = True
     elif projection is native_reactive:
         context["noIncomingMelee"] = True
+    if projection is native_relics and candidate!=native_relics.TOTEM:
+        context["unmodeledUtilitySpells"] = [player.catalog.items[candidate]["itemEffects"][0]["buffId"]]
     if projection is native_stationary:
         context["unmodeledUtilitySpells"] = list(native_stationary.EFFECTS[candidate])
     if utility:
