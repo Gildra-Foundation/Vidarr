@@ -35,6 +35,7 @@ class EchoAmounts:
         self.spells = Counter()
         self.delays = []
         self.ratios = []
+        self.tail_spreads = Counter()
 
     def finish_fight(self):
         for rows in self.direct.values():
@@ -67,7 +68,8 @@ class EchoAmounts:
         if self.ratios:
             ratios = dict(min=min(self.ratios), median=median(self.ratios), max=max(self.ratios))
         return dict(windowEachSideMs=250, counts=dict(self.counts), directSpells=dict(self.spells),
-                    delay=summary(self.delays), grossEchoToDirectRatio=ratios)
+                    delay=summary(self.delays), grossEchoToDirectRatio=ratios,
+                    threeTickSpread=dict(self.tail_spreads))
 
 
 def timing(lines,client=CURRENT,*,amounts=False):
@@ -113,7 +115,7 @@ def timing(lines,client=CURRENT,*,amounts=False):
                 if event==APPLY:
                     if key in streams:
                         counts["unfinished"] += 1
-                    streams[key] = (now,[],[],0)
+                    streams[key] = (now,[],[],[])
                     continue
                 if key not in streams:
                     counts["orphanEvents"] += 1
@@ -124,7 +126,7 @@ def timing(lines,client=CURRENT,*,amounts=False):
                 if event==TICK:
                     ticks.append(now)
                     if audit:
-                        streams[key] = (start,updates,ticks,gross+number(values[31]))
+                        gross.append(number(values[31]))
                 elif event==REFRESH:
                     updates.append(now)
                 elif event==REMOVE:
@@ -133,12 +135,18 @@ def timing(lines,client=CURRENT,*,amounts=False):
                         singles[len(ticks)] += 1
                         if len(ticks)==2:
                             if audit:
-                                audit.completed.append((key, start, gross))
+                                audit.completed.append((key, start, sum(gross)))
                             spans.append(now-start)
                             initial.append(ticks[0]-start)
                             unrefreshed.append(ticks[1]-ticks[0])
                     else:
-                        tails[sum(t>updates[-1] for t in ticks)] += 1
+                        remaining = sum(t > updates[-1] for t in ticks)
+                        tails[remaining] += 1
+                        if audit and remaining == 3:
+                            # Gross tick amounts. Damage taken between ticks may
+                            # change effective healing even for identical amounts.
+                            tail = gross[-3:]
+                            audit.tail_spreads[max(tail) - min(tail)] += 1
                         for left,right in zip(ticks,ticks[1:]):
                             # Ties are ambiguous in the log. Count them separately.
                             if left in updates or right in updates:

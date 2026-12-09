@@ -133,6 +133,16 @@ class TestEchoAmounts(unittest.TestCase):
                 self.assertEqual(audit["counts"], {reason: 1})
                 self.assertEqual(audit["grossEchoToDirectRatio"], {})
 
+    def test_spread_uses_only_three_ticks_strictly_after_last_refresh(self):
+        rows = [echo(APPLY, 0), echo(REFRESH, 1),
+                echo(TICK, 2).replace(",90,100,", ",150,150,"), echo(REFRESH, 2),
+                echo(TICK, 4), echo(TICK, 6).replace(",25,0,", ",75,0,"),
+                echo(TICK, 8).replace(",90,100,", ",91,100,"), echo(REMOVE, 8)]
+        doc = timing([*BASE[:-1], *rows, END], amounts=True)
+        self.assertEqual(doc["amounts"]["threeTickSpread"], {1: 1})
+        clipped = timing([*BASE[:-1], *rows[:-2], rows[-1], END], amounts=True)
+        self.assertEqual(clipped["amounts"]["threeTickSpread"], {})
+
     def test_separate_fights_and_refreshed_series(self):
         rows = [HEADER, START, *PARTY, self.direct, END, START, *PARTY, *self.series, END,
                 START, *PARTY, self.direct, self.series[0], echo(REFRESH, 2), *self.series[1:], END]
