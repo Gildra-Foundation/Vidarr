@@ -14,6 +14,8 @@ mkdirSync(output,{recursive:true});
 const host="https://dev.wowarcana.com",endpoint=host+"/api/wow/forever/auction";
 const file=new URL("../../../scripts/forever-auction/reference/controls.json.gz",import.meta.url);
 const profile=JSON.parse(gunzipSync(readFileSync(file)))[spec];
+// Match market_jobs.demos(). The equipped Robe of the Archmage requires Tailoring.
+if(wind)Object.assign(profile.raid.parties[0].players[0],{profession1:"Engineering",profession2:"Tailoring"});
 profile.raid.parties[0].players[0].equipment.items[slot]={};
 const browser=await chromium.launch();
 try {
