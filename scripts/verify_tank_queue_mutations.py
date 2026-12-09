@@ -5,15 +5,15 @@ from gear_tank_queue import GROUPS, audit, read
 from pathlib import Path
 
 
-def verify(doc, group, folder, *, reuse=False):
-    audit(doc, group, folder, reuse=reuse)
+def verify(doc, group, folder, *, reuse=False, admission=False):
+    audit(doc, group, folder, reuse=reuse, admission=admission)
     def reject(label, change):
         data = deepcopy(doc)
         change(data)
         if data == doc:
             raise ValueError(f"No change for {label}")
         try:
-            audit(data, group, folder, reuse=reuse)
+            audit(data, group, folder, reuse=reuse, admission=admission)
         except ValueError:
             print("REJECT", group, label)
             return
@@ -43,7 +43,12 @@ def verify(doc, group, folder, *, reuse=False):
     reject("missing replacement", lambda d: row(d)["targets"].remove(first(d)))
     reject("wrong gain", lambda d: first(d).update(percent=-1))
     reject("unsafe replacement", lambda d: first(d)["tank"][0]["after"].update(deaths=1))
-    if reuse and group == "pair":
+    if admission:
+        reject("double admission", lambda d: d.update(peakSearch=2))
+        reject("reservation bypass", lambda d: d["rows"][1].update(start=row(d)["end"]-1))
+        reject("invisible queue", lambda d: d["rows"][1].update(initial="running"))
+        reject("late request", lambda d: d["rows"][1].update(requested=d["rows"][1]["start"]+1))
+    if (reuse or admission) and group == "pair":
         def repeat(d):
             return next(t for t in d["rows"][1]["targets"] if t["item"] == 271540)
         reject("wrong token", lambda d: repeat(d).update(token=1))
@@ -55,7 +60,7 @@ def verify(doc, group, folder, *, reuse=False):
         reject("queue bypass", lambda d: d["rows"][2].update(start=d["rows"][2]["created"]))
         reject("wrong position", lambda d: d["rows"][3].update(position=1))
         reject("previous overload", lambda d: d["rows"][1]["status"].update(fights_503=7))
-    return audit(doc, group, folder, reuse=reuse)
+    return audit(doc, group, folder, reuse=reuse, admission=admission)
 
 
 if __name__ == "__main__":
@@ -64,6 +69,7 @@ if __name__ == "__main__":
     parser.add_argument("reference", type=Path)
     parser.add_argument("groups", nargs="+", choices=GROUPS)
     parser.add_argument("--reuse", action="store_true")
+    parser.add_argument("--admission", action="store_true")
     args = parser.parse_args()
     for group in args.groups:
-        verify(read(args.folder/(group+".json")), group, args.reference, reuse=args.reuse)
+        verify(read(args.folder/(group+".json")), group, args.reference, reuse=args.reuse, admission=args.admission)

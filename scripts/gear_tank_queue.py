@@ -102,25 +102,31 @@ def reused_streams(row, expected):
             expected[key] -= 1
 
 
-def audit(doc, group, folder, *, reuse=False):
+def audit(doc, group, folder, *, reuse=False, admission=False):
     rows = doc["rows"]
-    require(doc["peakSearch"] == doc["peak"] == 2 and [r["spec"] for r in rows] == GROUPS[group],
+    width = 1 if admission else 2
+    require(doc["peakSearch"] == width and doc["peak"] == 2 and [r["spec"] for r in rows] == GROUPS[group],
             "Unexpected roster or concurrency")
     ready, events, results = [], [], []
     for i, row in enumerate(rows):
         spec, start, end = row["spec"], row["start"], row["end"]
-        require(row["initial"] == ("queued" if i >= 2 else "running") and
-                row.get("position") == (i-1 if i >= 2 else None) and
+        require(row["initial"] == ("queued" if i >= width else "running") and
+                row.get("position") == (i-width+1 if i >= width else None) and
                 row["terminal"] == "completed" and row["error"] is None and
                 0 <= row["created"] <= start < end <= row["observed"] <= doc["elapsed"]
                 and end-start < 600_000, "Queue or timeout failure")
-        if i >= 2:
+        if admission:
+            require(row["created"] <= row["requested"] <= start and start-row["created"] < 1_800_000,
+                    "Unbounded or impossible reservation")
+            if i >= 2:
+                require(row["requested"] >= rows[i-2]["end"], "More than two tasks admitted")
+        if i >= width:
             ready.sort()
             require(start >= ready.pop(0), "Queue bypass")
         ready.append(end)
         coverage, status = row["coverage"], row["status"]
         count = coverage["executions"]
-        hits = 14 if reuse and spec == 581 else 0
+        hits = 14 if (reuse or admission) and spec == 581 else 0
         require(coverage["simulations"] == count + hits and coverage.get("cacheHits") == hits,
                 "Invalid reuse count")
         require(count == status["fights_201"] == len(row["fights"]) == len(row["attempts"])
@@ -159,5 +165,6 @@ if __name__ == "__main__":
     parser.add_argument("reference", type=Path)
     parser.add_argument("groups", nargs="+", choices=GROUPS)
     parser.add_argument("--reuse", action="store_true")
+    parser.add_argument("--admission", action="store_true")
     args = parser.parse_args()
-    print(json.dumps({g: audit(read(args.folder/(g+".json")), g, args.reference, reuse=args.reuse) for g in args.groups}, indent=2))
+    print(json.dumps({g: audit(read(args.folder/(g+".json")), g, args.reference, reuse=args.reuse, admission=args.admission) for g in args.groups}, indent=2))

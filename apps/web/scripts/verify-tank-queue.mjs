@@ -65,17 +65,21 @@ const tasks=roster.map((spec,i)=>{
  const input={characterSlug:"eu--public--qa",locale:"ru",mode:"full",dungeonDifficulty:"mythic-plus",mythicKeyLevel:10,raidDifficulty:"heroic"};
  const owner="q"+i;
  const record={spec,created:Date.now()-begin,progress:[],fights:[],attempts:[],status:{}};
- const job=store.enqueue(owner,(signal,send)=>work.run(record,async()=>{
-  record.start=Date.now()-begin;
-  peakSearch=Math.max(peakSearch,++running);
-  console.log("START",spec,record.start,record.start-record.created);
+ const job=store.enqueue(owner,(signal,send,reserve)=>work.run(record,async()=>{
+  const enter=async()=>{
+    record.requested=Date.now()-begin;
+    await reserve();
+    record.start=Date.now()-begin;
+    peakSearch=Math.max(peakSearch,++running);
+    console.log("START",spec,record.start,record.start-record.created);
+  };
   try{
    return await runGearFarmFromSnapshot(input,character,armory,token,signal,p=>{
     send(p);
     if(p.phase!==record.progress.at(-1)?.phase||p.completed!==record.progress.at(-1)?.completed)
       record.progress.push({ms:Date.now()-begin,phase:p.phase,completed:p.completed,total:p.total});
-   });
-  }finally{record.end=Date.now()-begin;running--;}
+   },undefined,undefined,enter);
+  }finally{record.end=Date.now()-begin;if(record.start!==undefined)running--;}
  }));
  record.initial=job.status;record.position=job.queuePosition;
  assert.equal(store.get("other",job.id),null);
@@ -84,7 +88,7 @@ const tasks=roster.map((spec,i)=>{
 function save(){
  writeFileSync(target+".json",JSON.stringify({peak,peakSearch,elapsed:Date.now()-begin,rows:tasks.map(t=>t.record)},null,2)+"\n",{mode:0o600});
 }
-assert.deepEqual(tasks.map(t=>t.record.initial),roster.map((_,i)=>i<2?"running":"queued"));
+assert.deepEqual(tasks.map(t=>t.record.initial),roster.map((_,i)=>i===0?"running":"queued"));
 let last=0;
 while(tasks.some(t=>!t.record.terminal)){
  await sleep(500);
@@ -109,7 +113,7 @@ while(tasks.some(t=>!t.record.terminal)){
  if(Date.now()-last>30000){save();last=Date.now();console.log("TICK",last-begin,tasks.map(t=>t.record.fights.length).join(","));}
 }
 save();
-assert.equal(peakSearch,2);assert.equal(running,0);
+assert.equal(peakSearch,1);assert.equal(running,0);
 assert.equal(peak,2);assert.equal(active,0);
 for(const {record} of tasks){
  assert.equal(record.status.fights_201,record.coverage?.executions);
