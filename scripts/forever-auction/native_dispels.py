@@ -13,7 +13,10 @@ from native_utility import ENCOUNTER
 
 EFFECTS = {17744:[1294777,21954],273089:[1291758],273293:[1292039],273839:[1292670]}
 TRINKETS = {18370:[1302264],11832:[15646],18371:[1302205]}
+EYE = 13213
+EYE_SPELL = 1308917
 HASHES = {
+    EYE:"aabcbdcdc25489c9b3b25d11d783072854599592de71c409335df49cfba25892",
     18370:"e78bc2c86796b734a58e8e72a7da3d212fbc32610f8704fc67d7909bd3be9473",
     11832:"e0b55691d590b76ed2c1b682c8ace84337f3be14107617c4fbe2cac1e6091b18",
     18371:"89fe6847b26636096e6589979640cf816d46e1df6f332033c3dae993eae9cb33",
@@ -28,11 +31,12 @@ def project(catalog,ident,engine,spec,slot,gear):
     from native_loot import passive_row
     if type(ident) is not int or ident not in HASHES or gear.get(slot)!=ident:
         raise ValueError("Unreviewed gear")
-    if ident in TRINKETS and (slot not in ("trinket1","trinket2") or
+    if (ident in TRINKETS or ident==EYE) and (slot not in ("trinket1","trinket2") or
             (ident!=18370 and spec not in ("rogue-combat","warrior-fury"))):
         raise ValueError("Unverified trinket effect")
     item = deepcopy(catalog.items[ident])
-    if digest(item)!=HASHES[ident] or [e["buffId"] for e in item.pop("itemEffects")]!=(TRINKETS if ident in TRINKETS else EFFECTS)[ident]:
+    spells = [EYE_SPELL] if ident==EYE else (TRINKETS if ident in TRINKETS else EFFECTS)[ident]
+    if digest(item)!=HASHES[ident] or [e["buffId"] for e in item.pop("itemEffects")]!=spells:
         raise ValueError("Changed conditional effect")
     plain = copy(catalog)
     plain.items = catalog.items | {ident:item}
@@ -50,9 +54,15 @@ TRINKET_TABLE = Path(__file__).with_name("native-trinket-controls.json")
 TRINKET_SHA = "38b3aff3ea17bef425cc209f2667e2a833c21abef0836d11350e91ca1e792ece"
 
 
-@lru_cache(maxsize=2)
-def measurements(trinkets=False):
+EYE_TABLE = TABLE.with_name("native-smolderweb.json")
+EYE_SHA = "251135477b7a24922eee82bc49dc50d96bb3465e5fd8e8475c89b0698530dfef"
+
+
+@lru_cache(maxsize=3)
+def measurements(trinkets=False,*,eye=False):
     path,sha = (TRINKET_TABLE,TRINKET_SHA) if trinkets else (TABLE,SHA256)
+    if eye:
+        path,sha = EYE_TABLE,EYE_SHA
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest()!=sha:
         raise ValueError("Changed stationary data")
@@ -64,7 +74,7 @@ def measurements(trinkets=False):
 
 def checked_row(catalog,spec,engine,gear,slot,trial,encounter):
     ident = gear[slot]
-    record = measurements(ident in TRINKETS).get((spec,ident,slot))
+    record = measurements(ident in TRINKETS,eye=ident==EYE).get((spec,ident,slot))
     if (type(ident) is not int or not record or engine!=("paladin" if spec=="paladin-retribution" else "spec")
             or digest(encounter)!=ENCOUNTER or record[0]!=digest(catalog.items[ident]) or record[2]!=digest(trial)):
         raise ValueError("Unverified stationary profile")

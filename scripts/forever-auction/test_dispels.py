@@ -55,3 +55,13 @@ class StationaryChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"Changed stationary data"):
                 measurements(True)
         self.assertEqual(len(measurements(True)),26)
+
+    def test_smolderweb_exact_slots(self):
+        from native_dispels import EYE
+        self.assertEqual(set(measurements(eye=True)),{
+            (spec,EYE,slot) for spec in ("rogue-combat","warrior-fury") for slot in ("trinket1","trinket2")})
+        for spec,slot in (("mage-fire","trinket2"),("rogue-combat","finger1")):
+            with self.assertRaisesRegex(ValueError,"Unverified trinket effect"):
+                project(None,EYE,"spec",spec,slot,{slot:EYE})
+        with self.assertRaisesRegex(ValueError,"Changed conditional effect"):
+            project(SimpleNamespace(items={EYE:{"id":EYE}}),EYE,"spec","warrior-fury","trinket1",{"trinket1":EYE})
