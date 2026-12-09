@@ -5,7 +5,7 @@ checkout=${1:?expected WoWSims Forever Git checkout}
 dest=${2:?expected new reference bundle directory}
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revisions"]["wowSims"])' "$here/../coverage.json")
-case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control|--attack-control|--incoming-control|--mana-control|--defense-control|--pair-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
+case "${3:-}" in ""|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control|--attack-control|--incoming-control|--mana-control|--defense-control|--pair-control|--rod-control|--pair-rod-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
 test ! -e "$dest"
 mkdir -p "$(dirname "$dest")"
 dest="$(cd "$(dirname "$dest")" && pwd)/$(basename "$dest")"
@@ -39,10 +39,19 @@ if [ "${3:-}" = --incoming-control ]; then
 fi
 if [ "${3:-}" = --mana-control ]; then
   cp "$here/mana_control.go" "$scratch/cmd/gildra-probe/"
-  sed -i '/scores = result.GetRaidMetrics()/i manaControl(result)' "$scratch/cmd/gildra-probe/main.go"
-  grep -q '^manaControl(result)' "$scratch/cmd/gildra-probe/main.go"
+  sed -i '/scores = result.GetRaidMetrics()/i manaControl(result,11819)' "$scratch/cmd/gildra-probe/main.go"
+  grep -q '^manaControl(result,11819)' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-mana ./cmd/gildra-probe)
   rm "$scratch/cmd/gildra-probe/mana_control.go"
+  cp "$here/score.go" "$scratch/cmd/gildra-probe/main.go"
+fi
+if [ "${3:-}" = --rod-control ]; then
+  cp "$here/effect_control.go" "$scratch/sim/core/"
+  cp "$here/mana_control.go" "$scratch/cmd/gildra-probe/"
+  sed -i '/^[[:space:]]*sim.RegisterAll()$/a\	 core.InstallEffectControls()' "$scratch/cmd/gildra-probe/main.go"
+  sed -i '/scores = result.GetRaidMetrics()/i manaControl(result,18321)' "$scratch/cmd/gildra-probe/main.go"
+  (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-rod ./cmd/gildra-probe)
+  rm "$scratch/sim/core/effect_control.go" "$scratch/cmd/gildra-probe/mana_control.go"
   cp "$here/score.go" "$scratch/cmd/gildra-probe/main.go"
 fi
 if [ "${3:-}" = --defense-control ]; then
@@ -114,7 +123,7 @@ if [ "${3:-}" = --item-registry ]; then
   cp "$here/item_registry.go" "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/item-registry ./cmd/gildra-probe)
 fi
-if [ "${3:-}" = --pair-control ]; then
+if [ "${3:-}" = --pair-control ] || [ "${3:-}" = --pair-rod-control ]; then
   # Keep the regular score and set-delta executables unchanged.
   file=sim/common/forever/stat_bonus_procs_auto_gen.go
   cp "$scratch/$file" "$scratch/original.go"
@@ -138,6 +147,20 @@ func (e *Equipment) GearControlBonuses() SetBonusCollection { return e.getSetBon
 GO
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/set-delta-pair ./cmd/gildra-probe)
   rm "$scratch/cmd/gildra-probe/set_delta.go" "$scratch/sim/core/gear_control.go"
+  if [ "$3" = --pair-rod-control ]; then
+    data=sim/core/spelldata/spells_auto_gen.go
+    cp "$scratch/$data" "$scratch/spells.orig"
+    sed -i '/{ID: 1302190, Name: "Demonic Energy"/s/RefIDs:/RPPM: 2, RefIDs:/' "$scratch/$data"
+    cp "$here/rod.go" "$scratch/sim/common/forever/"
+    sed -i 's/^func scoreStream() {/func main() {/' "$scratch/cmd/gildra-probe/main.go"
+    (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-rod-full ./cmd/gildra-probe)
+    cp "$here/mana_control.go" "$scratch/cmd/gildra-probe/"
+    sed -i '/scores = result.GetRaidMetrics()/i manaControl(result,18321)' "$scratch/cmd/gildra-probe/main.go"
+    sed -i '/^[[:space:]]*sim.RegisterAll()$/a\	 core.InstallEffectControls()' "$scratch/cmd/gildra-probe/main.go"
+    (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-rod ./cmd/gildra-probe)
+    rm "$scratch/cmd/gildra-probe/mana_control.go" "$scratch/sim/common/forever/rod.go"
+    mv "$scratch/spells.orig" "$scratch/$data"
+  fi
   mv "$scratch/original.go" "$scratch/$file"
   rm "$scratch/sim/core/pair_rates.go" "$scratch/sim/core/effect_control.go"
 fi

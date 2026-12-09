@@ -12,13 +12,15 @@ trap 'rm -rf -- "$temp"' EXIT
 mkdir "$temp/reference"
 cp "$here"/build.sh "$here"/*.go "$here"/*.patch "$temp/reference/"
 printf '{"revisions":{"wowSims":"%s"}}\n' "$revision" > "$temp/coverage.json"
+mode=--effect-control
 case "${3:-}" in
+  --rod-control) mode=--rod-control ;;
   "") ;;
   --disabled)
     cat "$here/disable-december-pair.patch" >> "$temp/reference/slot-bonus.patch"
     sed -i "s/git apply /git apply --unidiff-zero /" "$temp/reference/build.sh" ;;
   *) exit 1 ;;
 esac
-sh "$temp/reference/build.sh" "$checkout" "$dest" --effect-control
+sh "$temp/reference/build.sh" "$checkout" "$dest" "$mode"
 test "$(cat "$dest/WOWSIMS-REVISION")" = "$revision"
 printf "%s\n" "${3:-comparison}" > "$dest/COMPARISON-MODE"
