@@ -25,6 +25,7 @@ import native_utility
 import native_skills
 import native_ironweave
 import native_stoneflower
+import native_dire_offhand
 from native_hand_controls import bind, checked_row
 from player_gear import SLOTS as WIRE, Worn
 from variants import Variant, MarketCatalog
@@ -194,7 +195,9 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                   native_ironweave if candidate in native_ironweave.ITEMS else None)
     utility = candidate in native_utility.SPELLS
     dalrend = any(s["item"].get("id") in native_dalrend.PARTS.values() for s in swaps)
-    if not regen and not piercing and not utility and not projection and not dalrend:
+    dire = (spec==native_dire_offhand.SPEC and engine=="spec" and candidate in (18392,18463,18310)
+            and swaps[0]["slot"]=="OffHand")
+    if not regen and not piercing and not utility and not projection and not dalrend and not dire:
         spec,profile,original,hand_table = bind(spec,engine,profile,original,player,book,swaps)
     ids = set()
     changed = {}
@@ -251,6 +254,12 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         slot, = changed
         source, control, trial, expected_pair = native_justice_swaps.prepare(
             bundle, spec, engine, profile, original, slot, player.catalog)
+    elif dire:
+        if regen or piercing or translated["off_hand"]!=candidate:
+            raise ValueError("Unexpected hunter combination")
+        row, expected_pair = native_dire_offhand.checked_row(
+            player.catalog,candidate,target,trial_gear,control,trial,player.request["encounter"])
+        source = catalog_data(bundle,engine,ids,[row])
     elif projection:
         if (regen and projection is not native_stoneflower) or piercing or target is not None:
             raise ValueError("Unverified single-item combination")
@@ -313,6 +322,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                     raise ValueError("Native replay mismatch")
     if dalrend and [digest(before),digest(after)] != [set_trial["before"],set_trial["after"]]:
         raise ValueError("Different set result")
+    if dire and (digest(before),digest(after))!=expected_pair:
+        raise ValueError("Different hunter results")
     if candidate == native_justice.ITEM and [digest(before), digest(after)] != expected_pair:
         raise ValueError("Different trinket result")
     if projection and digest(after)!=projection_result:
@@ -332,7 +343,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         return dict(effects=row.get("unresolved"),sets=row.get("unresolvedSets"),stats=row.get("unmodeledStats"))
     context = {}
     if utility:
-        if digest(after)!=expected_result:
+        if not dire and digest(after)!=expected_result:
             raise ValueError("Different utility result")
         context["unmodeledUtilitySpell"] = native_utility.SPELLS[candidate]
     if regen:
