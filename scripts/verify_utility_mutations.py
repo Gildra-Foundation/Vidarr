@@ -36,8 +36,24 @@ CASES = (
 )
 
 
-def verify(root):
-    audit(root)
+def verify(root, additional=False):
+    if additional:
+        from gear_utility_extra import audit as check
+        renamed = {"before/shoulder":"before/seal", "after/head":"after/gloves",
+                   "after/plate":"after/treads", "after/neck":"after/spirit",
+                   UI:"ui/forever-utility-extra-dev"}
+        cases = [(renamed.get(n,n),path,value) for n,path,value in CASES] + [
+            ("dungeon-review",(0,"published"),0),
+            ("item-review",("rows",0,"samples","recorder",0),1),
+            ("previous-native-utility",("rows",0,1),123),
+            ("after/treads-fury",("bestDps","changes",0,"sources",0,"npcId"),3887),
+            ("after/seal-ret",("native","changes","finger1"),6693),
+            ("after/spirit",("native","unmodeledUtilitySpell"),1292121),
+            (renamed[UI],(4,"rows",3,"overflow"),1),
+        ]
+    else:
+        check, cases = audit, CASES
+    check(root)
     with TemporaryDirectory() as work:
         folder = Path(work)
         for group in ("ui","before","after","preview"):
@@ -45,12 +61,15 @@ def verify(root):
         for name in ("effects","a","b","scope","native-utility","placements-a","placements-b",
                      "smoke-before","smoke-after","smoke-final"):
             shutil.copyfile(root/(name+".json"),folder/(name+".json"))
+        if additional:
+            for name in ("previous-native-utility.json","dungeon-review.json","item-review.json"):
+                shutil.copyfile(root/name,folder/name)
         for name in ("previous-forever-coverage.csv","previous-remaining.csv","remaining.csv",
                      "forever-coverage.csv"):
             shutil.copyfile(root/name,folder/name)
-        audit(folder)
+        check(folder)
         rejected = []
-        for name,keys,value in CASES:
+        for name,keys,value in cases:
             path = folder/(name+".json")
             original = path.read_bytes()
             doc = read(folder,name)
@@ -61,18 +80,20 @@ def verify(root):
             current[keys[-1]] = value
             path.write_text(json.dumps(doc))
             try:
-                audit(folder)
+                check(folder)
             except ValueError as exc:
                 rejected.append(dict(file=name,path=keys,reason=str(exc)))
             else:
                 raise ValueError(f"Accepted change in {name} {keys}")
             finally:
                 path.write_bytes(original)
-        audit(folder)
+        check(folder)
         return rejected
 
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder",type=Path)
-    print(json.dumps(verify(parser.parse_args().folder),indent=2))
+    parser.add_argument("--additional",action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(verify(args.folder,args.additional),indent=2))
