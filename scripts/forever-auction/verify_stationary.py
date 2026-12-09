@@ -68,6 +68,10 @@ def run(database,bundle,reference,probe,report,specs,*,effects=EFFECTS,convert=p
                           Scorer(bundle,data) as scorer,Scorer(probe,data) as diagnostic,Scorer(bundle,blank) as neutral):
                         actual = scorer.score(engine,trial)
                         observed = diagnostic.score(engine,trial)
+                        force = observed.pop("force",None)
+                        if force is not None:
+                            require(len(force)==750 and all(trigger is None for _,trigger in force),
+                                    "Unexpected Force Imbued proc")
                         state = observed.pop("placement")
                         starts,attempts = observed.pop("starts"),observed.pop("attempts")
                         expected = original | {slot:row["id"]}

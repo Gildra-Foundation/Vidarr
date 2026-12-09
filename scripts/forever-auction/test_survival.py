@@ -69,3 +69,26 @@ class DefensiveControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"Changed defensive measurements"):
                 measurements(True)
         self.assertEqual(len(measurements()),26)
+
+    def test_control_effects_cover_only_measured_placements(self):
+        from native_survival import CONTROL, NIGHTSKULKER
+        self.assertEqual(set(CONTROL),{273820,273643,274152,274641})
+        expected = {(spec,i,slot+str(n)) for spec in demos() for i in CONTROL
+                    for slot in ("finger" if i==NIGHTSKULKER else "trinket",) for n in (1,2)}
+        self.assertEqual(set(measurements(control=True)),expected)
+        self.assertFalse(expected.intersection(measurements()))
+        for i in CONTROL:
+            slot,wrong = ("finger1","trinket2") if i==NIGHTSKULKER else ("trinket2","finger1")
+            with self.assertRaisesRegex(ValueError,"Unverified defensive slot"):
+                project(None,i,"spec","mage-fire",wrong,{wrong:i})
+            with self.assertRaisesRegex(ValueError,"Changed defensive effect"):
+                project(SimpleNamespace(items={i:{"id":i}}),i,"spec","mage-fire",slot,{slot:i})
+            with self.assertRaisesRegex(ValueError,"Unverified defensive profile"):
+                checked_row(None,"mage-fire","spec",{slot:i},slot,{},{"duration":10})
+
+    def test_control_table_is_pinned(self):
+        measurements.cache_clear()
+        with patch("native_survival.CONTROL_SHA","0"*64):
+            with self.assertRaisesRegex(ValueError,"Changed defensive measurements"):
+                measurements(control=True)
+        self.assertEqual(len(measurements(control=True)),72)
