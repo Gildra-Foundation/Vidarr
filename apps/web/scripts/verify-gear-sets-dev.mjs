@@ -12,15 +12,23 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
+const utility=process.argv.includes("--utility");
 const highland=process.argv.includes("--highland");
 const piercing=process.argv.includes("--piercing");
 const passive=process.argv.includes("--passive-ranged");
 const hands=passive||conditional||process.argv.includes("--last-slots");
 const area=process.argv.includes("--area-sets");
 const uldaman=process.argv.includes("--uldaman");
-assert([highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
-const prefix=highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
-const controls=highland ? [
+assert([utility,highland,piercing,hunter,armor,changes,mobs,hands,uldaman,area].filter(Boolean).length<=1,"Select one control group");
+const prefix=utility?"forever-utility":highland?"forever-highland":piercing?"forever-piercing":passive?"forever-passive-ranged":area?"forever-area-sets":conditional?"forever-creature-slots":uldaman?"forever-uldaman":hands?"forever-hands":mobs?"forever-mob":changes?"forever-threshold":armor?"forever-armor-ui":hunter?"forever-hunter":"forever-set";
+const inspectStats=utility||highland||piercing||passive;
+const inspectSource=inspectStats||hands||uldaman||area;
+const controls=utility ? [
+  {state:"shoulder",spec:"mage-fire",index:2,slot:"shoulders",location:"shadowfang-keep",item:3748,npc:3927,bossRu:"Командир воргенов Нандос"},
+  {state:"neck",spec:"mage-fire",index:1,slot:"neck",location:"shadowfang-keep",item:273457,npc:3914,bossRu:"Ретилгор"},
+  {state:"belt",spec:"rogue-combat",index:7,slot:"waist",location:"gnomeregan",item:274042,npc:7361,bossRu:"Грязнюк"},
+  {state:"plate",spec:"paladin-retribution",index:7,slot:"waist",location:"gnomeregan",item:274042,npc:7361,bossRu:"Грязнюк"},
+].map(r=>({...r,scored:2})) : highland ? [
   {spec:"warrior-fury",item:14660},
   {spec:"paladin-retribution",item:274638},
 ].flatMap(r=>[0,5254].map(old=>({...r,old,state:r.spec.split("-")[0]+(old?"-worn":"-empty"),
@@ -122,7 +130,7 @@ try {
       assert.equal(job.bestDps.changes.length,1);
       assert.deepEqual(job.bestDps.changes[0].item,{id:item});
       assert.deepEqual(job.bestDps.changes[0].oldItem,changes?{id:10410}:old?{id:old}:{});
-      if(hands||uldaman||area||piercing||highland){
+      if(inspectSource){
         assert.equal(job.scored,scored);
         assert.deepEqual(job.bestDps.changes[0].sources.map(s=>s.npcId),[npc]);
       }
@@ -163,7 +171,7 @@ try {
         continue;
       }
       await view.waitFor({timeout:30000});
-      if(passive||piercing||highland){
+      if(inspectStats){
         const icons=result.locator("article [role=img] img");
         await icons.first().waitFor();
         assert.equal(await icons.count(),old?2:1);
@@ -180,7 +188,7 @@ try {
         fmt(n.baseline)+" → "+fmt(n.dps)+" DPS · Δ "+expectedDps(n.gain,lang)+" ± "+expectedDps(n.standardError,lang);
       assert(content.includes(line));
       let primaryError;
-      if(passive||piercing||highland){
+      if(inspectStats){
         const error=job.bestDps.gainStandardError;
         primaryError="± "+expectedDps(error,lang);
         assert.equal(await result.locator("article p span[title]").first().innerText(),primaryError);
@@ -191,14 +199,22 @@ try {
           assert(line.endsWith("± "+native));
         }
       }
-      let profileLabel,profileCaveat;
+      let profileLabel,profileCaveat,utilityNote;
       if(!declined){
         assert(!content.includes(n.preset));
-        if(highland){
+        if(highland||utility){
           profileCaveat=lang==="ru"?"У примера своя экипировка и ротация. Часть эффектов может не учитываться.":
             "This preset uses its own gear and rotation. Some effects may be missing.";
           assert(content.includes(profileCaveat));
-          assert.equal(n.gain<0,Boolean(old));
+          if(highland)assert.equal(n.gain<0,Boolean(old));
+          if(utility){
+            assert.equal(n.unmodeledUtilitySpell,({3748:1292150,273457:1292222,274042:1293068})[item]);
+            const note=result.locator('[data-item-effects="next"]');
+            assert(await note.isVisible());
+            utilityNote=await note.innerText();
+            assert.equal(utilityNote,lang==="ru"?"В расчёте DPS мог не учитываться эффект новой вещи.":
+              "The DPS calculation may miss an effect on the new item.");
+          }
           assert(job.bestDps.gain>0);
         }
         profileLabel=await view.locator("[data-native-profile]").innerText();
@@ -249,7 +265,7 @@ try {
         setLines.push(await summary.innerText(),...lines);
       }
       await page.evaluate(()=>document.fonts.ready.then(()=>window.scrollTo({top:0,behavior:"instant"})));
-      const bosses=lang==="ru"?hands||uldaman||area||piercing||highland?[bossRu]:mobs?[item===6314?"Командир воргенов Нандос":"Псарь Локси"]:changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
+      const bosses=lang==="ru"?inspectSource?[bossRu]:mobs?[item===6314?"Командир воргенов Нандос":"Псарь Локси"]:changes?[state==="exchange"?"Барон Ривендер":"Король Гордок"]:armor?["Джандис Баров"]:hunter?["Лорд Кобран"]:["Леди Иллюсия Баров","Лорд Алексей Баров","Инструктор Коварница",
         "Равениан","Сказитель Полкелт","Доктор Теолен Крастинов"]:job.bestDps.changes[0].sources.map(s=>s.boss);
       const text=await result.innerText();
       for(const name of bosses)assert(text.includes(name),name);
@@ -279,12 +295,12 @@ try {
       assert(box&&box.y>100);
       await page.screenshot({fullPage:true,clip:box,path:join(output,prefix+"-"+state+"-"+lang+"-"+width+".png")});
       assert.deepEqual(errors,[]);
-      rows.push({lang,width,overflow,errors,line,bonus,primaryError,profileCaveat,...(hands||uldaman||area||piercing||highland?{profileLabel}:{}),bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
+      rows.push({lang,width,overflow,errors,line,bonus,primaryError,profileCaveat,utilityNote,...(inspectSource?{profileLabel}:{}),bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
       await page.close();
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",
       "bestDps","native","scored","simulationFights","locations","domainExhausted"];
-    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(uldaman?{spec,race}:mobs||conditional?{spec,creature}:armor||changes||hands||piercing||highland?{spec}:hunter||area?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
+    reports.push({...(effect?{setEffects:job.setEffects}:{}),...(uldaman?{spec,race}:mobs||conditional?{spec,creature}:armor||changes||hands||inspectStats?{spec}:hunter||area?{spec,companion}:{companion}),foreignGuestHTTP:404,rows,
       ...Object.fromEntries(fields.map(k=>[k,job[k]]))});
     console.log("PASS",state,job.bestDps.gain,job.native?.gain??"unsupported");
     await context.close();
