@@ -595,7 +595,8 @@ head=,id=15
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
-import healerControl from "./healer-control.json";
+import {masteryFixtures} from "./masteryFixtures";
+const healerControl=masteryFixtures(264).filter(t=>[273781,273775,251145,251125].includes(t.itemId));
 test("healer routes omit weaker swaps and prefer the safe item in the same slot",async({page},info)=>{
   const candidates=healerControl.map(row=>({...good,...row,verification:"variant_verified",deltaDps:undefined,deltaPercent:undefined,
     name:"Control "+row.itemId, encounterName:"Control "+row.itemId}));

@@ -1,4 +1,5 @@
-import {holySpellIds} from "./healing";
+import {masteryScenarios,type MasteryCase,type MasteryKey} from "./healingMastery";
+import {healingBooks,holySpellIds} from "./healing";
 import {holyEchoRate,type modelChange} from "./roleModel";
 
 type Trials=NonNullable<ReturnType<typeof modelChange>>["trials"];
@@ -43,21 +44,42 @@ export function healingComparison(trials?:Trials) {
   return Math.max(single,party)>epsilon?"gain":"flat";
 }
 
-// A positive direct-healing estimate alone cannot qualify a Holy priest swap.
-// Both schedules must also hold when the profile's mastery is applied.
+// Do not accept a missing, duplicated or cross-spec run from a saved plan.
+function matchesCase(x:Reading,expected:MasteryCase,spec:number) {
+  const {mastery:m,gust,casts}=x;
+  return !!m&&m.key===expected.key&&m.health===expected.health&&m.rate===expected.rate&&
+    x.echo===undefined&&x.holyTalents===undefined&&typeof gust==="number"&&Number.isFinite(gust)&&
+    (m.key==="gust"?gust>0&&gust<=x.healed:gust===0)&&
+    !!casts&&Object.keys(casts).length>0&&Object.entries(casts).every(([id,count])=>
+      healingBooks[spec].some(spell=>String(spell.id)===id)&&Number.isSafeInteger(count)&&count>0);
+}
+
 type Outcome=ReturnType<typeof healingComparison>;
 export function healingDecision(model:ReturnType<typeof modelChange>,mastery:number):
-  {baseline:Outcome;echo?:Outcome;eligible:boolean} {
+  {baseline:Outcome;echo?:Outcome;checks?:{key:MasteryKey;status:Outcome}[];eligible:boolean} {
   const baseline=healingComparison(model?.trials);
-  if(!model||baseline==="unknown"||model.trials?.some(p=>p.base.echo!==undefined||p.swap.echo!==undefined))
+  if(!model||baseline==="unknown"||model.trials?.some(p=>[p.base,p.swap].some(x=>x.echo!==undefined||x.mastery!==undefined||x.gust!==undefined)))
     return {baseline:"unknown",eligible:false};
   const talents=model.trials?.[0].base.holyTalents;
-  if(!talents)return {baseline,eligible:!model.echo&&baseline==="gain"};
+  if(!talents){
+    const data=model.sensitivity;
+    const cases=data&&masteryScenarios(data.inputs,mastery,model.spell);
+    const invalid={baseline,eligible:false,checks:[]};
+    if(!model.spell||model.echo||!cases||!Array.isArray(data?.runs)||cases.length!==data.runs.length)return invalid;
+    const checks=cases.map(([left,right],i)=>{
+      const trials=data.runs[i],status=healingComparison(trials);
+      const ok=status!=="unknown"&&trials?.every(({base,swap})=>
+        matchesCase(base,left,data.inputs.spec)&&matchesCase(swap,right,data.inputs.spec));
+      return {key:left.key,status:ok?status:"unknown" as const};
+    });
+    if(checks.some(c=>c.status==="unknown"))return invalid;
+    return {baseline,checks,eligible:baseline==="gain"&&checks.every(c=>c.status==="gain")};
+  }
   const echo=model.echo;
   const status=healingComparison(echo?.trials);
-  const verified=echo&&model.spell===2061&&Number.isSafeInteger(mastery)&&status!=="unknown"&&
+  const verified=echo&&!model.sensitivity&&model.spell===2061&&Number.isSafeInteger(mastery)&&status!=="unknown"&&
     echo.trials?.every(({base,swap})=>base.holyTalents?.join()===talents.join()&&
       base.echo===holyEchoRate(echo.rating)&&swap.echo===holyEchoRate(echo.rating+mastery)&&
-      base.periodic>0&&swap.periodic>0);
+      [base,swap].every(x=>x.mastery===undefined&&x.gust===undefined&&x.periodic>0));
   return {baseline,echo:verified?status:"unknown",eligible:!!verified&&baseline==="gain"&&status==="gain"};
 }

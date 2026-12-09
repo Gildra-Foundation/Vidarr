@@ -27,8 +27,11 @@ import {readFileSync} from "node:fs";
 import {healingComparison} from "../lib/wow/gearFarm/healingComparison.ts";
 import {routeTarget,dungeonPriority} from "../lib/wow/gearFarm/itinerary.ts";
 import {rankRoleTargets} from "../lib/wow/gearFarm/role.ts";
-const controls=JSON.parse(readFileSync(new URL("../tests/farm-upgrades/healer-control.json",import.meta.url)))
+import {masteryFixtures} from "../tests/farm-upgrades/masteryFixtures.ts";
+const legacy=JSON.parse(readFileSync(new URL("../tests/farm-upgrades/healer-control.json",import.meta.url)))
   .map(t=>({...t,verification:"variant_verified"}));
+assert(!legacy.some(routeTarget));
+const controls=legacy.map(t=>masteryFixtures(264).find(row=>row.itemId===t.itemId));
 const [both,single,party,safe]=controls;
 const readings=t=>t.roleGain.model.trials;
 assert.deepEqual(controls.map(t=>healingComparison(readings(t))),["both","single","party","gain"]);

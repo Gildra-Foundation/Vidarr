@@ -36,3 +36,30 @@ const priest=healingTrial(256,{...stats,mastery:{key:"grace",health:1000,rate:.4
 // The first shield lands before Atonement, then subsequent casts keep it up.
 assert(Math.abs(priest.absorbed-4.638*(1+(priest.casts[17]-1)*1.4))<1e-6);
 console.log("PASS six healer masteries, health thresholds, HoT limits, Gust procs and Atonement order");
+
+import {masteryFixtures} from "../tests/farm-upgrades/masteryFixtures.ts";
+import {routeTarget,dungeonPriority} from "../lib/wow/gearFarm/itinerary.ts";
+import {healingComparison} from "../lib/wow/gearFarm/healingComparison.ts";
+const counts=[];
+for(const [spec,n] of [[65,3],[105,6],[256,10],[264,4],[270,2],[1468,3]]){
+  const targets=masteryFixtures(spec);
+  const approved=targets.filter(routeTarget);
+  assert.equal(approved.length,n);
+  const [priority]=dungeonPriority([{group:"dungeon",access:"level_condition_met",targets}]);
+  assert.equal(priority.count,n);
+  counts.push(targets.filter(t=>healingComparison(t.roleGain.model.trials)==="gain").length-n);
+  for(const change of [
+    m=>delete m.sensitivity,m=>m.sensitivity.inputs.rating++,m=>m.sensitivity.inputs.health++,
+    m=>m.sensitivity.inputs.spec=257,m=>m.sensitivity.runs.push(m.sensitivity.runs[0]),
+    m=>m.sensitivity.runs[0].pop(),m=>m.sensitivity.runs[0][0].swap.mastery.rate+=.01,
+    m=>m.sensitivity.runs[0][0].base.mastery.key="fake",m=>m.sensitivity.runs[0][0].swap.gust=-1,
+    m=>m.sensitivity.runs[0][0].swap.casts={},m=>m.sensitivity.runs[0][0].swap.hps+=1,
+    m=>m.sensitivity.runs[0][1].base.echo=.5,m=>m.sensitivity.runs[0][1].swap=null,
+    m=>m.sensitivity.runs[0][0].base.holyTalents=[],m=>m.sensitivity.runs[0][0].base.mastery=null]){
+    const target=structuredClone(approved[0]);
+    change(target.roleGain.model);
+    assert(!routeTarget(target));
+  }
+}
+assert.deepEqual(counts,[7,4,1,2,7,3]);
+console.log("PASS 61 paired swaps, 24 additional exclusions, 90 saved-result mutations");
