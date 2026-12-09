@@ -19,8 +19,8 @@ from verify_native_drops import controls, neutral_data
 from verify_native_hands import check_state
 
 
-
-def measure(database,bundle,probe,output):
+def measure(database,bundle,probe,output,saber=False):
+    candidates = (274603,) if saber else MELEE
     for folder in (bundle,probe):
         require((folder/"FOREVERSIMS-REVISION").read_text().strip()==REVISIONS["native"],"Wrong native revision")
     require((bundle/"JUSTICE-REVISION").read_text().strip()==PATCH,"Wrong native patch")
@@ -32,10 +32,10 @@ def measure(database,bundle,probe,output):
         for spec,(engine,profile,original,player) in controls(bundle,catalog):
             if spec not in SPECS:
                 continue
-            require(engine=="spec" and not set(original.values()).intersection(MELEE)
+            require(engine=="spec" and not set(original.values()).intersection(candidates)
                     and digest(player.request["encounter"])==ENCOUNTER,"Unexpected preset")
             profile.update(iterations=750,seed=3241701,duration=120)
-            items = {i:project(catalog,i,spec) for i in MELEE if 14 in player.eligible_slots(catalog.items[i])}
+            items = {i:project(catalog,i,spec) for i in candidates if 14 in player.eligible_slots(catalog.items[i])}
             with (catalog_data(bundle,engine,set(items),list(items.values())) as data,
                   neutral_data(data,set(items)) as blank,Scorer(bundle,data) as direct,
                   Scorer(bundle,blank) as neutral,Scorer(probe,data) as counted):
@@ -73,4 +73,5 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("database","bundle","probe","output"):
         parser.add_argument("--"+name,type=Path,required=True)
+    parser.add_argument("--saber",action="store_true")
     measure(**vars(parser.parse_args()))
