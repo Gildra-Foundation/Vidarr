@@ -29,6 +29,7 @@ import gear_pair_audit
 import gear_relic_audit
 import gear_dispel_audit
 import gear_rod_audit
+import gear_axe_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -77,6 +78,7 @@ RELEASES = (
     ("forever-relics-dev", gear_relic_audit.audit),
     ("forever-dispels-dev", gear_dispel_audit.audit),
     ("forever-rod-dev", gear_rod_audit.audit),
+    ("forever-axes-dev", gear_axe_audit.audit),
 )
 
 
@@ -221,7 +223,8 @@ def evaluate(root):
     latest_worker = gear_pair_audit.audit(root/"forever-pair-dev",latest_worker)
     for folder,worker in (("forever-relics-dev",gear_relic_audit.NEW),
                           ("forever-dispels-dev",gear_dispel_audit.NEW),
-                          ("forever-rod-dev",gear_rod_audit.NEW)):
+                          ("forever-rod-dev",gear_rod_audit.NEW),
+                          ("forever-axes-dev",gear_axe_audit.NEW)):
         for phase in ("before","after","final"):
             snap = gear_tank_queue.read(root/folder/("smoke-"+phase+".json"))
             expected = latest_worker if phase=="before" else latest_worker | dict(foreverWorker=worker)
