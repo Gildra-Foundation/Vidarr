@@ -5,10 +5,30 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from gear_acceptance import set_catalog, retail_browser, live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_rollover, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, tank_parity, role_parity, role_routes, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
+from gear_acceptance import localized_comparison, set_catalog, retail_browser, live_price_views, raid_guard, mob_views, price_comparison, threshold_samples, threshold_views, armor_views, armor_swaps, armor_placement, paired_samples, npc_quotes, bank_control, count_controls, live_artifacts, restored_domain, missing_rates, bag_copies, bag_proof, roll_domain, healing_outcome, inventory_rank_proof, isolated_member, vault_rollover, vault_export_week, secondary_coverage, same_continuation, native_match, native_probe, tank_parity, role_parity, role_routes, role_swaps, confirmed, crafting_matches, evaluate, matches_replay, price_matches, verified_load, raid_coverage, route_coverage
 
 
 class Acceptance(unittest.TestCase):
+    def test_localized_screens_require_the_current_terrace_boss(self):
+        table = json.loads(Path(__file__).with_name("forever-auction").joinpath("verified-loot.json").read_bytes())
+        ids = (10502, 10504, 10505, 10507, 10901, 11261)
+        sources = {d["npcId"]: (z["zoneId"], d["boss"].strip().replace(chr(92)+'"', '"'))
+                   for z in table["sources"].values() for d in z["drops"]}
+        chosen = sorted(set(sources) - {261993}, key=lambda k: (k not in ids, k))[:178]
+        rows = [dict(id=k, zone=sources[k][0], en=sources[k][1], ru=str(k)) for k in chosen]
+        screens = [dict(lang=lang, width=w, clipped=False,
+                        bosses=[str(k) if lang=="ru" else sources[k][1] for k in ids],
+                        headings=["Режим","Быстрый","Полный"] if lang=="ru" else ["Search","Quick","Full"],
+                        matrix=[["2","2"],["5","5"],["0","0"],["—","—"]])
+                   for lang in ("ru","en") for w in (390,1440)]
+        runs = [dict(rows=screens, bestDps=dict(dps=5)) for _ in range(2)]
+        self.assertTrue(localized_comparison(runs, dict(rows=rows), table))
+        for drop in table["sources"]["shapers-terrace"]["drops"]:
+            if drop["npcId"] == 261993:
+                drop["npcId"] = 999999
+        self.assertFalse(localized_comparison(runs, dict(rows=rows), table))
+
+
     def test_native_catalog_covers_both_highlander_sets_and_rejects_stale_links(self):
         data = Path(__file__).with_name("forever-auction").joinpath("native-sets.json").read_bytes()
         digest = hashlib.sha256(data).hexdigest()

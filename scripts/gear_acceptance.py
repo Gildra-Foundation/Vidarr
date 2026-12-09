@@ -1081,7 +1081,8 @@ def localized_comparison(runs, names, table):
     by_id={row["id"]:row for row in names["rows"]}
     source={drop["npcId"]:(zone["zoneId"],drop["boss"].strip().replace(chr(92)+'"', '"'))
             for zone in table["sources"].values() for drop in zone["drops"]}
-    if not (len(names["rows"])==len(by_id)==178 and len(source)==237 and
+    if not (len(names["rows"])==len(by_id)==178 and len(source)==238 and
+            source.get(261993)==(16667,"King Op") and
             all(source[k]==(r["zone"],r["en"]) and r["ru"]!=r["en"] for k,r in by_id.items())):
         return False
     for run in runs:
