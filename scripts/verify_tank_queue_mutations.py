@@ -5,15 +5,15 @@ from gear_tank_queue import GROUPS, audit, read
 from pathlib import Path
 
 
-def verify(doc, group, folder):
-    audit(doc, group, folder)
+def verify(doc, group, folder, *, reuse=False):
+    audit(doc, group, folder, reuse=reuse)
     def reject(label, change):
         data = deepcopy(doc)
         change(data)
         if data == doc:
             raise ValueError(f"No change for {label}")
         try:
-            audit(data, group, folder)
+            audit(data, group, folder, reuse=reuse)
         except ValueError:
             print("REJECT", group, label)
             return
@@ -43,11 +43,19 @@ def verify(doc, group, folder):
     reject("missing replacement", lambda d: row(d)["targets"].remove(first(d)))
     reject("wrong gain", lambda d: first(d).update(percent=-1))
     reject("unsafe replacement", lambda d: first(d)["tank"][0]["after"].update(deaths=1))
+    if reuse and group == "pair":
+        def repeat(d):
+            return next(t for t in d["rows"][1]["targets"] if t["item"] == 271540)
+        reject("wrong token", lambda d: repeat(d).update(token=1))
+        reject("lost source", lambda d: repeat(d).update(encounter=1))
+        reject("wrong variant", lambda d: next(a for a in d["rows"][1]["attempts"] if a.get("digest")).update(digest="0"*64))
+        reject("wrong reuse count", lambda d: d["rows"][1]["coverage"].update(cacheHits=13))
+        reject("lost comparison", lambda d: d["rows"][1]["coverage"].update(simulations=180))
     if group == "four":
         reject("queue bypass", lambda d: d["rows"][2].update(start=d["rows"][2]["created"]))
         reject("wrong position", lambda d: d["rows"][3].update(position=1))
         reject("previous overload", lambda d: d["rows"][1]["status"].update(fights_503=7))
-    return audit(doc, group, folder)
+    return audit(doc, group, folder, reuse=reuse)
 
 
 if __name__ == "__main__":
@@ -55,6 +63,7 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("reference", type=Path)
     parser.add_argument("groups", nargs="+", choices=GROUPS)
+    parser.add_argument("--reuse", action="store_true")
     args = parser.parse_args()
     for group in args.groups:
-        verify(read(args.folder/(group+".json")), group, args.reference)
+        verify(read(args.folder/(group+".json")), group, args.reference, reuse=args.reuse)

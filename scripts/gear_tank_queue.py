@@ -82,7 +82,27 @@ def reference(folder, spec, targets, winners):
     return len(checks)
 
 
-def audit(doc, group, folder):
+def reused_streams(row, expected):
+    # Independent all-slot inputs. The two token pairs produce exactly the same
+    # prepared changes and equipment in verify-tank-reuse.mjs.
+    controls = {
+        271535: ([(2894, 270923), (2895, 270909)], "632230a2a272117cd280e9f8ccd9a9d9ce02878a512a3d405db6b8ae01420657"),
+        271540: ([(2882, 270927), (2895, 270909)], "37a2bca503caf55784a791761d32fbd50b5a23adcd014290241e732903642970"),
+    }
+    for item, (sources, digest) in controls.items():
+        targets = [t for t in row["targets"] if t["item"] == item]
+        require(len(targets) == 2 and {(t.get("encounter"), t.get("token")) for t in targets} == set(sources)
+                and all(t["activity"] == "venomous-abyss:heroic" for t in targets)
+                and targets[0]["tank"] == targets[1]["tank"], "Missing token source or different readings")
+        attempts = [a for a in row["attempts"] if a["item"] == item]
+        require(len(attempts) == 7 and all(a.get("digest") == digest for a in attempts), "Different equipped variant")
+        keys = [k for k in expected if k[0] == item]
+        require(len(keys) == 7 and all(expected[k] == 2 for k in keys), "Incomplete repeated profile")
+        for key in keys:
+            expected[key] -= 1
+
+
+def audit(doc, group, folder, *, reuse=False):
     rows = doc["rows"]
     require(doc["peakSearch"] == doc["peak"] == 2 and [r["spec"] for r in rows] == GROUPS[group],
             "Unexpected roster or concurrency")
@@ -100,7 +120,10 @@ def audit(doc, group, folder):
         ready.append(end)
         coverage, status = row["coverage"], row["status"]
         count = coverage["executions"]
-        require(count == coverage["simulations"] == status["fights_201"] == len(row["fights"]) == len(row["attempts"])
+        hits = 14 if reuse and spec == 581 else 0
+        require(coverage["simulations"] == count + hits and coverage.get("cacheHits") == hits,
+                "Invalid reuse count")
+        require(count == status["fights_201"] == len(row["fights"]) == len(row["attempts"])
                 and coverage["instancesChecked"] == 10 and coverage["lootItemsChecked"] == 340
                 and coverage["exactVariants"] > 0 and not coverage["unsupportedSources"]
                 and status["catalog_200"] >= 485 and all(key.endswith("_200") or key in
@@ -115,6 +138,8 @@ def audit(doc, group, folder):
         require(sorted(t for t, _, _ in row["fights"]) == sorted(a["ms"] for a in row["attempts"]),
                 "Missing worker request")
         expected, winners = check_targets(row["targets"])
+        if hits:
+            reused_streams(row, expected)
         actual = Counter((a["item"], a.get("slot"), a["profile"], a.get("seed")) for a in row["attempts"])
         require(actual == expected, "Different items, profiles or seeds")
         matched = reference(folder, spec, row["targets"], winners)
@@ -133,5 +158,6 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("reference", type=Path)
     parser.add_argument("groups", nargs="+", choices=GROUPS)
+    parser.add_argument("--reuse", action="store_true")
     args = parser.parse_args()
-    print(json.dumps({g: audit(read(args.folder/(g+".json")), g, args.reference) for g in args.groups}, indent=2))
+    print(json.dumps({g: audit(read(args.folder/(g+".json")), g, args.reference, reuse=args.reuse) for g in args.groups}, indent=2))

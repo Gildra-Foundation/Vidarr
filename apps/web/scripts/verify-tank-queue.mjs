@@ -1,3 +1,4 @@
+import {digest,repeatedDrops} from "./verify-tank-reuse.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -12,7 +13,7 @@ import {compareTankDamage} from "../lib/wow/gearFarm/tankComparison.ts";
 
 // Only allow the running development API and simulation containers.
 // No account tokens, owner identifiers or armory documents are exported.
-const [inputs,target,group="four"]=process.argv.slice(2);
+const [inputs,target,group="four",controls]=process.argv.slice(2);
 assert(inputs && target && ["four","pair"].includes(group));
 for(const [service,key] of [["simulation","ROTATION_WORKER_URL"],["api","API_INTERNAL_URL"]]){
   const ip=execFileSync("docker",["inspect","-f","{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}",
@@ -21,6 +22,7 @@ for(const [service,key] of [["simulation","ROTATION_WORKER_URL"],["api","API_INT
   assert.equal(process.env[key],"http://"+ip+":8080");
 }
 const roster=group==="pair"?[268,581]:[250,104,66,73];
+const repeats=group==="pair"?repeatedDrops(controls):[];
 const token=await battleNetAppToken();
 const work=new AsyncLocalStorage();
 const store=createGearFarmJobStore({concurrency:2});
@@ -41,7 +43,12 @@ globalThis.fetch=async (url,init)=>{
    assert.equal(request.precision,"auction-finalist");
    assert.equal(request.fightLengthSeconds,120);
    assert((request.gearChanges?.length??0)<=1);
-   entry.attempts.push({ms:start-begin,profile:init.headers["X-Gildra-Tank-Profile"],
+   const drop=entry.spec===581&&repeats.find(r=>r.item===change?.itemId);
+   if(drop){
+     assert(JSON.stringify(request.armory.equipment)===JSON.stringify(drop.equipment),"Different equipped items");
+     assert.equal(digest(request.gearChanges),drop.digest);
+   }
+   entry.attempts.push({...(drop?{digest:drop.digest}:{}),ms:start-begin,profile:init.headers["X-Gildra-Tank-Profile"],
      seed:init.headers["X-Gildra-Tank-Seed"],item:change?.itemId??0,slot:change?.slot});
  }
  let status="failed";
@@ -92,7 +99,7 @@ while(tasks.some(t=>!t.record.terminal)){
    assert.equal(res.character.specId,r.spec);assert.equal(res.role,"tank");
    r.coverage=res.coverage;
    r.targets=res.activities.flatMap(a=>a.targets.filter(t=>t.tank).map(t=>({
-     activity:a.id,item:t.itemId,slot:t.slotType,eligible:routeTarget(t),tank:t.tank,comparisons:t.tank.map(compareTankDamage),
+     activity:a.id,encounter:t.encounterId,token:t.tokenId,item:t.itemId,slot:t.slotType,eligible:routeTarget(t),tank:t.tank,comparisons:t.tank.map(compareTankDamage),
      gain:t.roleGain.gain,before:t.roleGain.model?.before,after:t.roleGain.model?.after,percent:t.roleGain.model?.percent
    })));
   }
@@ -106,6 +113,16 @@ assert.equal(peakSearch,2);assert.equal(running,0);
 assert.equal(peak,2);assert.equal(active,0);
 for(const {record} of tasks){
  assert.equal(record.status.fights_201,record.coverage?.executions);
+ if(record.spec===581){
+   assert.equal(record.coverage.cacheHits,14);
+   assert.equal(record.coverage.executions,180);
+   for(const drop of repeats){
+     const rows=record.targets.filter(t=>t.item===drop.item);
+     assert.deepEqual(rows.map(t=>[t.activity,t.encounter,t.token]).sort(),drop.sources);
+     assert.deepEqual(rows[0].tank,rows[1].tank);
+     assert.equal(record.attempts.filter(a=>a.digest===drop.digest).length,7);
+   }
+ }
  assert.equal(record.status.fights_201,record.attempts.length);
  assert(record.end-record.start<600000);
 }
