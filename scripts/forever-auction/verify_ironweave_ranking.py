@@ -16,8 +16,8 @@ from verify_dev_gear import require
 from verify_ironweave_search import CASES, body
 
 
-def inputs(key,catalog):
-    request = body(key)
+def inputs(key,catalog,make_body=body):
+    request = make_body(key)
     profile = import_request(request["profile"])
     profile["simOptions"] = dict(iterations=750,randomSeed="3241701",useLabeledRands=True)
     player = PlayerGear(profile,catalog)
@@ -26,14 +26,14 @@ def inputs(key,catalog):
     return player,book
 
 
-def measure(database,bundle,report):
+def measure(database,bundle,report,cases=CASES,make_body=body,baseline=0):
     require((bundle/"WOWSIMS-REVISION").read_text().strip()==WOWSIMS,"Unexpected WoWSims")
     catalog = MarketCatalog.load(database)
     results = {}
     with Reference(bundle/"score") as direct:
-        for key,(_,slot,_,count) in CASES.items():
-            player,book = inputs(key,catalog)
-            require(player.valid(player.original) and player.original[slot].base==(22311 if key=="lost4" else 0),"Bad baseline")
+        for key,(_,slot,_,count) in cases.items():
+            player,book = inputs(key,catalog,make_body)
+            require(player.valid(player.original) and player.original[slot].base==(22311 if key=="lost4" else baseline),"Bad baseline")
             base = player.fight(direct,player.original)
             rows = []
             for v,sources in book.drops.items():
@@ -58,4 +58,9 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("database","bundle","report"):
         parser.add_argument("--"+name,type=Path,required=True)
-    measure(**vars(parser.parse_args()))
+    parser.add_argument("--stoneflower",action="store_true")
+    args = vars(parser.parse_args())
+    if args.pop("stoneflower"):
+        import verify_stoneflower_search as staff
+        args.update(cases=staff.CASES,make_body=staff.body,baseline=6220)
+    measure(**args)

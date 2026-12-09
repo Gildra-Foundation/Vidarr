@@ -30,10 +30,10 @@ def body(key):
     return dict(profile=profile,source="loot",mode="full",slots=[index],locations=[zone])
 
 
-def capture(folder):
+def capture(folder,cases=CASES,request=body):
     folder.mkdir(exist_ok=True,parents=True)
-    for key,(_,_,_,count) in CASES.items():
-        job = run(body(key))
+    for key,(_,_,_,count) in cases.items():
+        job = run(request(key))
         data = {k:job[k] for k in FIELDS+("visited","domainSize","setEffects") if k in job}
         (folder/f"{key}.json").write_text(json.dumps(data,indent=2)+"\n")
         print(key,job["scored"],job["visited"],[c["item"] for c in job["bestDps"]["changes"]],
