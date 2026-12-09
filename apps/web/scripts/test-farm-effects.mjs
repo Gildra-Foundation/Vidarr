@@ -10,12 +10,18 @@ assert.equal(createHash("sha256").update(raw).digest("hex"),"be58bcfe47702e5e8e7
 assert.equal(unverified.length,496);
 const swap=(old,id)=>({oldItem:{id:old},item:{id}});
 assert(!unverified.includes(14576));
-for(const id of [...unverified,14576]){
+assert(!unverified.includes(13353));
+for(const id of [...unverified,14576,13353]){
   assert.equal(effectScope(engine,swap(13960,id)),"next");
   assert.equal(effectScope(engine,swap(id,13960)),"old");
   assert.equal(effectScope(engine,swap(id,9492)),"both");
   assert.equal(effectScope(engine,{item:{id,randomSuffix:1}}),"next");
   assert.equal(effectScope("another engine",swap(id,id)),undefined);
+}
+for(const id of [3456,5198,9492,11808,13353,13382,18354,273840,276743]){
+  assert.equal(effectScope(engine,swap(13960,id),pairRates),"next");
+  assert.equal(effectScope(engine,swap(id,13960),pairRates),"old");
+  assert.equal(effectScope(engine,swap(id,id),pairRates),"both");
 }
 for(const id of [13408,14576]){
   assert.equal(effectScope(engine,swap(id,id),pairRates),undefined);
@@ -37,7 +43,7 @@ for(const lang of ["en","ru"]){
   assert.equal(copy.saved,lang==="ru"?"Эффект не проверен":"Unverified effect");
   for(const key of ["next","old","both"])assert(copy[key].includes("DPS"));
 }
-console.log("PASS 496 effects plus partial Corruption, old/new/both, empty slots, build isolation and localized copy");
+console.log("PASS 496 effects plus partial Corruption and Book of the Dead, old/new/both, empty slots, build isolation and localized copy");
 
 const regen=readFileSync(new URL("../data/wow/forever/picker-regen.json",import.meta.url));
 assert.equal(createHash("sha256").update(regen).digest("hex"),"3fbe6a85b60bddef58907874c4c6e245a01332537cba67961929d04e7e4ad699");

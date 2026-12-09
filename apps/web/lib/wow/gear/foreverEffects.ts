@@ -3,9 +3,11 @@ import reviewed from "@/data/wow/forever/picker-effects.json";
 
 // WoWSims stat_bonus_procs_auto_gen.go registers threat reduction for
 // 14576 but leaves Corruption (18656) disabled because its rate is unknown.
+// Book of the Dead registers a guardian, but its recorded damage is zero
+// in the measured Fury preset. A registered handler alone cannot confirm it.
 // Keep this separate from the generated list of items without any handler.
 const partialByEngine:Readonly<Record<string,readonly number[]>> = {
-  "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2":[14576],
+  "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2":[14576,13353],
 };
 const unverified = new Set([...reviewed.unverified,...(partialByEngine[reviewed.engine]??[])]);
 // Only jobs tagged by the verified two-effect build have these rates.
