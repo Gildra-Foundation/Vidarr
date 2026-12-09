@@ -428,12 +428,16 @@ try {
         }
       }
       assert.equal(await view.getAttribute("open"),null);
+      const heading=await view.locator("summary").innerText();
+      const loss=!job.native.unsupported&&job.bestDps.gain>1.96*job.bestDps.gainStandardError
+        &&job.native.gain < -1.96*job.native.standardError;
+      assert.equal(heading,loss
+        ? (lang==="ru"?"В примере ForeverSims DPS ниже":"DPS drops in the ForeverSims preset")
+        : (lang==="ru"?"Проверка на примере ForeverSims":"ForeverSims preset check"));
       let summary;
       if(opposite||mainhand||axes){
-        summary=await view.locator("summary").innerText();
-        assert.equal(summary,axes||mainhand||state==="smelting"
-          ? (lang==="ru"?"В примере ForeverSims DPS ниже":"DPS drops in the ForeverSims preset")
-          : (lang==="ru"?"Проверка на примере ForeverSims":"ForeverSims preset check"));
+        assert.equal(loss,axes||mainhand||state==="smelting");
+        summary=heading;
         await result.screenshot({path:join(output,prefix+"-"+state+"-"+lang+"-"+width+"-closed.png")});
       }
       await view.locator("summary").press("Enter");
