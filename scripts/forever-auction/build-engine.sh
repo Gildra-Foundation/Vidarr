@@ -20,9 +20,11 @@ cp "$here/score.rs" "$scratch/engine-rs/src/bin/gildra_score.rs"
 cp "$here/justice.rs" "$scratch/engine-rs/src/"
 (cd "$scratch" && git apply "$here/second-wind.patch")
 case "${3:-}" in
-    --axe-dev|--axe-control)
+    --axe-dev|--axe-control|--axe-health-control)
         (cd "$scratch" && git apply "$here/relic.patch" && git apply "$here/rogue-axe.patch")
-        if [ "$3" = --axe-control ]; then
+        if [ "$3" = --axe-health-control ]; then
+            (cd "$scratch" && git apply "$here/slot-control.patch" && git apply "$here/health-control.patch")
+        elif [ "$3" = --axe-control ]; then
             (cd "$scratch" && git apply "$here/slot-control.patch" && git apply "$here/melee-control.patch")
         fi
         ;;
@@ -63,13 +65,13 @@ cp -r "$scratch/web/data" "$scratch/bundle/data"
 python3 "$here/catalog_ratings.py" install "$scratch/bundle/data"
 cp "$scratch/LICENSE" "$scratch/bundle/FOREVERSIMS-LICENSE"
 printf '%s\n' "$revision" > "$scratch/bundle/FOREVERSIMS-REVISION"
-if [ "${3:-}" = --axe-dev ] || [ "${3:-}" = --axe-control ]; then
+if [ "${3:-}" = --axe-dev ] || [ "${3:-}" = --axe-control ] || [ "${3:-}" = --axe-health-control ]; then
     sha256sum "$here/rogue-axe.patch" | cut -d' ' -f1 > "$scratch/bundle/AXE-REVISION"
 fi
-if [ "${3:-}" = --relic-dev ] || [ "${3:-}" = --axe-dev ]; then
+if [ "${3:-}" = --relic-dev ] || [ "${3:-}" = --axe-dev ] || [ "${3:-}" = --axe-health-control ]; then
     sha256sum "$here/relic.patch" | cut -d' ' -f1 > "$scratch/bundle/RELIC-REVISION"
 fi
-if [ -z "${3:-}" ] || [ "${3:-}" = --relic-dev ] || [ "${3:-}" = --axe-dev ]; then
+if [ -z "${3:-}" ] || [ "${3:-}" = --relic-dev ] || [ "${3:-}" = --axe-dev ] || [ "${3:-}" = --axe-health-control ]; then
     cat "$here/justice.rs" "$here/justice.patch" | sha256sum | cut -d' ' -f1 > "$scratch/bundle/JUSTICE-REVISION"
     sha256sum "$here/second-wind.patch" | cut -d' ' -f1 > "$scratch/bundle/MANA-REVISION"
 fi
