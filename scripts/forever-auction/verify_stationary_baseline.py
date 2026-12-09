@@ -13,17 +13,17 @@ from verify_native_drops import controls, neutral_data
 from verify_stationary_search import CASES, ITEMS
 
 
-def run(database,bundle,folder):
+def run(database,bundle,folder,*,cases=CASES,items=ITEMS,convert=project):
     catalog = MarketCatalog.load(database)
     presets = dict(controls(bundle,catalog))
     preview = json.loads((folder/"preview.json").read_bytes())
     proof = {}
-    for key,(spec,index,zone,count) in CASES.items():
+    for key,(spec,index,zone,count) in cases.items():
         engine,p,original,player = presets[spec]
-        ident = ITEMS[key]
+        ident = items[key]
         slot = NATIVE_SLOTS[index]
         p.update(iterations=750,duration=120,seed=3241701)
-        row = project(catalog,ident,engine,spec,slot,original|{slot:ident})
+        row = convert(catalog,ident,engine,spec,slot,original|{slot:ident})
         trial = with_gear(engine,p,original|{slot:row["id"]})
         with (catalog_data(bundle,engine,{ident},[row]) as data,
               neutral_data(data,{row["id"]}) as blank,Scorer(bundle,blank) as probe):
@@ -36,7 +36,7 @@ def run(database,bundle,folder):
             if key=="smelting":
                 tests.update({k:{k:v} for k,v in row["stats"].items()})
             for name,changes in tests.items():
-                scores = probe.score(engine,trial,dict(slot=SLOTS[slot],changes=changes))["scores"]
+                scores = probe.score(engine,trial,dict(slot=slot if engine=="paladin" else SLOTS[slot],changes=changes))["scores"]
                 delta = paired(a["scores"],scores,1)
                 require(len(scores)==750 and min(scores)>0,"Missing native trials")
                 if name=="all":
@@ -52,4 +52,10 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("database","bundle","folder"):
         parser.add_argument("--"+name,type=Path,required=True)
-    run(**vars(parser.parse_args()))
+    parser.add_argument("--reactive",action="store_true")
+    args = vars(parser.parse_args())
+    if args.pop("reactive"):
+        import native_reactive
+        import verify_reactive_search as reactive
+        args.update(cases=reactive.CASES,items=reactive.ITEMS,convert=native_reactive.project)
+    run(**args)

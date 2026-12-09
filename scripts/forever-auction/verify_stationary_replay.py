@@ -13,22 +13,22 @@ from verify_stationary_search import CASES, ITEMS, body
 PREVIOUS = "0ec7fc705c921525e20425efa4efbcdb50553e6f"
 
 
-def verify(database,folder,bundle,revision):
+def verify(database,folder,bundle,revision,*,cases=CASES,items=ITEMS,request=body,previous=PREVIOUS):
     catalog = MarketCatalog.load(database)
     reference = json.loads((folder/"complete.json").read_bytes())
     proof = {}
-    for key,(spec,slot,zone,count) in CASES.items():
+    for key,(spec,slot,zone,count) in cases.items():
         old = json.loads((folder/"before"/(key+".json")).read_bytes())
         case = reference["cases"][key]
         best = old["bestDps"]
         check(best,old)
         change, = best["changes"]
         winner, = [r for r in case["rows"] if r["id"]==case["winner"]]
-        player,book = inputs(key,catalog,body)
-        item = ITEMS[key]
+        player,book = inputs(key,catalog,request)
+        item = items[key]
         require(not old.get("setEffects") and any(r["id"]==item and r["npcs"]
                 for r in case["rows"]),"Missing candidate or unexpected set")
-        require(old["revision"]==PREVIOUS and old["engineRevision"]==reference["reference"]
+        require(old["revision"]==previous and old["engineRevision"]==reference["reference"]
                 and old["domainExhausted"] and old["locations"]==[zone] and old["slots"]==[slot]
                 and old["source"]=="loot" and old["mode"]=="full" and old["budgetCopper"]==0
                 and old["visited"]==int(old["domainSize"])==old["scored"]==count==1+len(case["rows"])
@@ -48,7 +48,7 @@ def verify(database,folder,bundle,revision):
             old["native"] = native
         if revision:
             now = json.loads((folder/"after"/(key+".json")).read_bytes())
-            require(revision!=PREVIOUS and now==old | dict(revision=revision),"Changed ranking")
+            require(revision!=previous and now==old | dict(revision=revision),"Changed ranking")
         proof[key] = dict(winner=winner["id"],gain=best["gain"],native=native,count=count)
         print(key,winner["id"],native and native["gain"],flush=True)
     (folder/("replay.json" if revision else "preview.json")).write_text(json.dumps(proof,indent=2)+"\n")
@@ -59,4 +59,10 @@ if __name__=="__main__":
     for name in ("database","folder","bundle"):
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--revision")
-    verify(**vars(parser.parse_args()))
+    parser.add_argument("--reactive",action="store_true")
+    args = vars(parser.parse_args())
+    if args.pop("reactive"):
+        import verify_reactive_search as reactive
+        args.update(cases=reactive.CASES,items=reactive.ITEMS,request=reactive.body,
+                    previous="451872973b899383ba4077ff451015baa3d4c431")
+    verify(**args)
