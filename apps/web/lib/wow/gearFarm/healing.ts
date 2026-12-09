@@ -125,6 +125,20 @@ export function healingTrial(spec:number,stats:Factors,group:boolean,holy?:reado
       p.hots.set(s.id,{perTick:coeff*scale*(1+stats.crit),interval,next,until:time+duration});
     }
   };
+  const tick=(now:number)=>{
+    for(const p of patients){
+      // Simultaneous final ticks see the same Harmony stacks regardless of
+      // insertion order. Expire the effects before a cast landing at this time.
+      for(const h of p.hots.values()){
+        if(h.next<=now){periodic+=heal(p,h.perTick);h.next+=h.interval;}
+        if(h.until<=now){
+          const fraction=1-(h.next-h.until)/h.interval;
+          periodic+=heal(p,h.perTick*Math.max(0,fraction));
+        }
+      }
+      for(const [id,h] of p.hots)if(h.until<=now)p.hots.delete(id);
+    }
+  };
   while(time<seconds){
     const now=time+clockTolerance;
     if(hit<=now){
@@ -135,13 +149,7 @@ export function healingTrial(spec:number,stats:Factors,group:boolean,holy?:reado
       }
       hit+=2;
     }
-    for(const p of patients)for(const [id,h] of p.hots){
-      if(h.next<=now){periodic+=heal(p,h.perTick);h.next+=h.interval;}
-      if(h.until<=now){
-        const fraction=1-(h.next-h.until)/h.interval;
-        periodic+=heal(p,h.perTick*Math.max(0,fraction));p.hots.delete(id);
-      }
-    }
+    tick(now);
     if(pending&&pending.at<=now){apply(pending.spell,pending.patient);pending=undefined;}
     if(ready<=now){
       const targets=[...patients].sort((a,b)=>Math.abs(b.debt-a.debt)<=healthTolerance?0:b.debt-a.debt);
@@ -175,10 +183,7 @@ export function healingTrial(spec:number,stats:Factors,group:boolean,holy?:reado
     time=next;
   }
   // Accept a cast or tick that lands exactly at the encounter boundary.
-  for(const p of patients)for(const h of p.hots.values()){
-    if(Math.abs(h.next-seconds)<=clockTolerance)periodic+=heal(p,h.perTick);
-    else if(Math.abs(h.until-seconds)<=clockTolerance)periodic+=heal(p,h.perTick*Math.max(0,1-(h.next-seconds)/h.interval));
-  }
+  tick(seconds+clockTolerance);
   if(pending&&Math.abs(pending.at-seconds)<=clockTolerance)apply(pending.spell,pending.patient);
   const deficit=patients.reduce((sum,p)=>sum+p.debt,0);
   return {...(mastery?{mastery,gust}:{}),...(holy?{holyTalents:holy,splash}:{}),...(echo!==undefined?{echo}:{}),seconds,targets:patients.length,casts,spent,mana,healed,overheal,absorbed,periodic,incoming,deficit,hps:(healed+absorbed)/seconds};

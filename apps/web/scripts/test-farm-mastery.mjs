@@ -63,3 +63,12 @@ for(const [spec,n] of [[65,3],[105,6],[256,10],[264,4],[270,2],[1468,3]]){
 }
 assert.deepEqual(counts,[7,4,1,2,7,3]);
 console.log("PASS 61 paired swaps, 24 additional exclusions, 90 saved-result mutations");
+
+// Two simultaneous final HoT ticks share the same Harmony count. A Regrowth
+// landing at the encounter boundary sees only effects that have not expired.
+for(const [haste,party,hps] of [[.5,false,6350.288908608],[.75,true,6093.543516407988]]){
+  const mastery={key:"allHots",rate:.40527,health:580860};
+  const trial=healingTrial(105,{power:2400,vers:.08,haste,crit:0,mastery},party);
+  assert(Math.abs(trial.hps-hps)<1e-6);
+}
+console.log("PASS Harmony simultaneous ticks, expiration and final direct heal");
