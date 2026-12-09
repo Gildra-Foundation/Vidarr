@@ -1,4 +1,4 @@
-// Feed sanitized measurements from the two native scenarios to the actual
+// Verify archived two-profile results no longer qualify under the updated
 // route selector, including a separate, deliberately unequipped-neck set.
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync} from "node:fs";
@@ -32,13 +32,13 @@ for(const [file,specs] of [["tank-swaps",[66,73,104,250,268,581]],["tank-extra-s
         return {profile:z.before.profile,...compareTankDamage(z)};
       });
       const eligible=routeTarget(t);
-      assert.equal(eligible,encounters.every(e=>["lower","uncertain"].includes(e.kind)));
+      assert.equal(eligible,false,"An old result has no mixed encounter");
       if(eligible)useful++;
       rows.push({spec,extra,itemId:t.itemId,slot:t.slotType,eligible,encounters});
     }
     assert.equal(dungeonPriority([activity])[0]?.count??0,useful);
   }
 }
-assert.deepEqual(rows.filter(r=>!r.extra&&!r.eligible).map(r=>[r.spec,r.itemId]),[[268,159327],[581,159327]]);
+assert.equal(rows.length,17);
 writeFileSync(join(output,"role-route-check.json"),JSON.stringify(rows,null,2)+"\n");
-console.log("PASS route replay for 12 equipped swaps and 5 additional controls");
+console.log("PASS 17 legacy comparisons without mixed damage excluded");
