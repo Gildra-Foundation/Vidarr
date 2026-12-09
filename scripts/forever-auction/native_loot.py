@@ -16,6 +16,7 @@ from mob_placements import creature_type, resolved_stats
 from native_mobs import targeted
 from native_armor import verified_stats
 from native_hands import require_baseline, translate
+import native_justice
 import native_regen
 import native_piercing
 import native_utility
@@ -208,6 +209,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         raise ValueError("Incompatible native control")
     validate_set_change(player.catalog,dict(zip(NATIVE_SLOTS,(i.base for i in player.original),strict=True)),changed)
     trial_gear = validate_set_change(player.catalog,original,changed)
+    if native_justice.ITEM in original.values() or native_justice.ITEM in ids:
+        native_justice.validate(bundle, player.catalog.items[native_justice.ITEM], player.request["encounter"])
     target = None
     if any(player.catalog.items[i].get("mobTypes") for i in ids):
         target = creature_type(player.request["encounter"])
@@ -222,6 +225,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     # to another loadout by applying multiple conversions in one comparison.
     placement = (spec,next(iter(changed))) if len(changed)==1 else None
     loadouts = {i:trial_gear.values() for i in ids}
+    expected_result = None
     if utility:
         if regen or piercing or target is not None:
             raise ValueError("Unverified utility combination")
@@ -248,6 +252,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         native_regen.verify(row,expected_row)
         source = catalog_data(bundle,engine,ids,[row])
     elif hand_table is not None:
+        expected_result = hand_table.get("rangedResult")
         if "rangedTrial" in hand_table and digest(trial)!=hand_table["rangedTrial"]:
             raise ValueError("Different passive ranged trial")
         slot, = changed
@@ -256,6 +261,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         source = catalog_data(bundle,engine,ids,[row])
     else:
         source = combat_data(bundle,engine,player.catalog,ids,loadouts,placement=placement,target=target)
+    if expected_result is not None and native_justice.ITEM in trial_gear.values():
+        expected_result = native_justice.expected(spec, candidate, slot, trial, expected_result)
     with source as data, Scorer(bundle,data) as scorer:
         before = scorer.score(engine,control)
         after = scorer.score(engine,trial)
@@ -265,7 +272,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
                     raise ValueError("Native replay mismatch")
     if piercing and digest(after)!=expected_result:
         raise ValueError("Different piercing result")
-    if hand_table and "rangedResult" in hand_table and digest(after)!=hand_table["rangedResult"]:
+    if hand_table and "rangedResult" in hand_table and digest(after)!=expected_result:
         raise ValueError("Different passive ranged result")
     delta = paired(before["scores"],after["scores"],1)
     def limitations(row):
