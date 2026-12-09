@@ -28,6 +28,7 @@ import native_stoneflower
 import native_trueaim
 import native_stationary
 import native_reactive
+import native_second_wind
 import native_mainhand_events
 import native_dire_offhand
 from native_hand_controls import bind, checked_row
@@ -196,6 +197,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     hand_table = None
     projection = (native_trueaim if candidate==native_trueaim.ITEM else
                   native_mainhand_events if candidate in native_mainhand_events.ITEMS else
+                  native_second_wind if candidate==native_second_wind.ITEM else
                   native_reactive if candidate in native_reactive.ITEMS else
                   native_stationary if candidate in native_stationary.EFFECTS else
                   native_stoneflower if candidate==native_stoneflower.ITEM else
@@ -274,6 +276,8 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         slot, = changed
         if projection is native_reactive:
             native_reactive.validate_request(player.request)
+        if projection is native_second_wind:
+            native_second_wind.validate(bundle,primary,original,player.catalog)
         # These measurements already include the Hand of Justice fix.
         row, projection_result = projection.checked_row(
             player.catalog,spec,engine,trial_gear,slot,trial,player.request["encounter"])

@@ -1,5 +1,12 @@
 """Second Wind on the unmodified raid target, without a shared trinket cooldown."""
 from copy import copy
+from functools import lru_cache
+import hashlib
+import json
+from pathlib import Path
+
+from native_regen import REVISIONS
+from native_utility import ENCOUNTER
 from calibrate import digest
 
 ITEM = 11819
@@ -22,3 +29,39 @@ def project(catalog, spec, engine, gear, slot):
     row = passive_row(plain, ITEM, engine, gear.values(), spec=spec, slot=slot)
     row["effects"] = ["Forever: Second Wind (15604)"]
     return row
+
+
+TABLE = Path(__file__).with_name("native-second-wind.json")
+SHA256 = "e0c8bdfa87b261541261867826d4c9ab3e81640f4bfc05be0e416d9e68929241"
+
+
+@lru_cache(maxsize=1)
+def measurements():
+    raw = TABLE.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != SHA256:
+        raise ValueError("Changed Second Wind measurements")
+    data = json.loads(raw)
+    if any(data.get(k) != v for k, v in dict(**REVISIONS, patch=PATCH).items()):
+        raise ValueError("Different Second Wind revisions")
+    return {r["spec"]: r for r in data["rows"]}
+
+
+def validate(bundle, primary, original, catalog):
+    marker = bundle/"MANA-REVISION"
+    if (not marker.is_file() or marker.read_text().strip() != PATCH
+            or original["trinket2"] or primary["trinket2"]):
+        raise ValueError("Second Wind requires an empty second slot and a measured engine")
+    for ident in primary.values():
+        if ident and any((effect.get("onUse") or {}).get("categoryId") == 2554
+                         for effect in catalog.items[ident].get("itemEffects", [])):
+            raise ValueError("Unverified shared mana cooldown")
+
+
+def checked_row(catalog, spec, engine, gear, slot, trial, encounter):
+    record = measurements().get(spec)
+    if not record or digest(encounter) != ENCOUNTER or record["trial"] != digest(trial):
+        raise ValueError("Unverified Second Wind encounter or trial")
+    row = project(catalog, spec, engine, gear, slot)
+    if digest(row) != record["row"]:
+        raise ValueError("Changed Second Wind stats")
+    return row, record["after"]
