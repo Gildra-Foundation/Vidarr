@@ -10,6 +10,7 @@ import gear_area_audit
 import gear_dalrend_audit
 import gear_expertise_audit
 import gear_highland_audit
+import gear_ironweave_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
@@ -39,6 +40,7 @@ RELEASES = (
     ("forever-loksey-dev", gear_loksey_audit.audit),
     ("forever-skills-dev", gear_skill_audit.audit),
     ("forever-expertise-dev", gear_expertise_audit.audit),
+    ("forever-ironweave-dev", gear_ironweave_audit.audit),
 )
 
 
