@@ -12,7 +12,8 @@ const armor=process.argv.includes("--armor");
 const changes=process.argv.includes("--transitions");
 const conditional=process.argv.includes("--conditional-slots");
 const mobs=process.argv.includes("--creatures");
-const stationary=process.argv.includes("--stationary");
+const opposite=process.argv.includes("--opposite");
+const stationary=opposite||process.argv.includes("--stationary");
 const trueaim=process.argv.includes("--trueaim");
 const dire=process.argv.includes("--dire-offhand");
 const stoneflower=process.argv.includes("--stoneflower");
@@ -259,6 +260,14 @@ try {
         }
       }
       assert.equal(await view.getAttribute("open"),null);
+      let summary;
+      if(opposite){
+        summary=await view.locator("summary").innerText();
+        assert.equal(summary,state==="smelting"
+          ? (lang==="ru"?"В примере ForeverSims DPS ниже":"DPS drops in the ForeverSims preset")
+          : (lang==="ru"?"Проверка на примере ForeverSims":"ForeverSims preset check"));
+        await result.screenshot({path:join(output,prefix+"-"+state+"-"+lang+"-"+width+"-closed.png")});
+      }
       await view.locator("summary").press("Enter");
       const content=await view.innerText(),fmt=n=>n.toLocaleString(lang,{maximumFractionDigits:2});
       const n=job.native;
@@ -404,7 +413,7 @@ try {
       assert(box&&box.y>100);
       await page.screenshot({fullPage:true,clip:box,path:join(output,prefix+"-"+state+"-"+lang+"-"+width+".png")});
       assert.deepEqual(errors,[]);
-      rows.push({lang,width,overflow,errors,line,bonus,primaryError,profileCaveat,utilityNote,...(inspectSource?{profileLabel}:{}),bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
+      rows.push({lang,width,overflow,errors,line,summary,bonus,primaryError,profileCaveat,utilityNote,...(inspectSource?{profileLabel}:{}),bosses,headings,matrix,clipped,...(effect?{setLines}:{})});
       await page.close();
     }
     const fields=["source","engine","engineRevision","revision","mode","slots","budgetCopper","baselineDps",

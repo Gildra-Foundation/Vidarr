@@ -1,6 +1,6 @@
 "use client";
 import {formatDps} from "@/lib/wow/gear/formatDps";
-import {effectScope,regenScope} from "@/lib/wow/gear/foreverEffects";
+import {effectScope,regenScope,presetLoss} from "@/lib/wow/gear/foreverEffects";
 import {foreverProgressId} from "@/lib/wow/gear/foreverProgress";
 import {farmTimes,frequency,type FrequencyBook} from "@/lib/wow/gear/dropFrequency";
 import {comparisonCopy} from "@/lib/wow/gear/comparisonCopy";
@@ -239,7 +239,7 @@ function Recommendation({ engineRevision, row, freeLead, value, lang, finished, 
           <p>WoWSims · {fmt(setEffect.iterations)} {copy.presetFights}</p>
         </details>)}
       {finished&&native&&<details data-native-check={value?"value":"dps"}>
-        <summary>{copy.presetCheck}</summary>
+        <summary>{!native.unsupported&&presetLoss(row,native)?copy.presetLoss:copy.presetCheck}</summary>
         {native.unsupported?<p>{native.unavailable
           ? (copy.presetUnavailable)
           : (copy.presetUnsupported)}</p>:<>

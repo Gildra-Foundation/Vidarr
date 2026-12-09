@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {effectScope,regenScope} from "../lib/wow/gear/foreverEffects.ts";
+import {effectScope,regenScope,presetLoss} from "../lib/wow/gear/foreverEffects.ts";
 import {foreverPickerCopy} from "../components/wow/forever/foreverPickerCopy.ts";
 
 const raw=readFileSync(new URL("../data/wow/forever/picker-effects.json",import.meta.url));
@@ -52,3 +52,20 @@ for(const change of [{},{oldItem:{}},swap(13960,3078),{item:{id:13960,hp5:10}}])
 assert.match(foreverPickerCopy.ru.regen,/восстановление здоровья/);
 assert.match(foreverPickerCopy.en.regen,/health regeneration/);
 console.log("PASS 70 health regeneration caveats");
+
+const primary={gain:0.993,gainStandardError:0.158};
+const secondary={gain:-5.131,standardError:0.231};
+assert(presetLoss(primary,secondary));
+assert(presetLoss({gain:1,gainStandardError:0},{gain:-1,standardError:0}));
+for(const patch of [{gain:0},{gain:-2},{gain:1.96,gainStandardError:1},{gainStandardError:-1},{gain:Infinity}]){
+  assert(!presetLoss({...primary,...patch},secondary));
+}
+for(const patch of [{gain:1},{gain:0},{gain:-1.96,standardError:1},{standardError:-1},{gain:NaN},{standardError:Infinity}]){
+  assert(!presetLoss(primary,{...secondary,...patch}));
+}
+for(const lang of ["en","ru"]){
+  const copy=foreverPickerCopy[lang];
+  assert(copy.presetLoss.includes("ForeverSims")&&copy.presetLoss.includes("DPS"));
+  assert.notEqual(copy.presetLoss,copy.presetCheck);
+}
+console.log("PASS opposite preset direction, confidence boundaries, invalid inputs and RU/EN");

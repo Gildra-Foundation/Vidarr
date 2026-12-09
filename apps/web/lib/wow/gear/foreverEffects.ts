@@ -29,3 +29,11 @@ const healthRegen = new Set(Object.keys(regen.hp5).map(Number));
 export function regenScope(engine:string|undefined, change:Change) {
   if(engine===regen.engine) return affected(healthRegen, change);
 }
+
+// The preset has its own rotation and equipment. Only flag the direction
+// when both paired estimates separately clear their uncertainty bounds.
+export function presetLoss(row:{gain:number;gainStandardError:number}, preset:{gain:number;standardError:number}) {
+  return [row.gain,row.gainStandardError,preset.gain,preset.standardError].every(Number.isFinite)
+    && row.gainStandardError>=0 && preset.standardError>=0
+    && row.gain>1.96*row.gainStandardError && preset.gain < -1.96*preset.standardError;
+}
