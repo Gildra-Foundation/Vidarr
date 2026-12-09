@@ -10,9 +10,51 @@ from inventory import WOWSIMS
 from loot_sources import add_drops
 from market_jobs import demos, import_request
 from native_loot import compare
-from player_gear import PlayerGear, SLOTS
+from player_gear import PlayerGear, SLOTS, Worn
 from reference_calibrate import Reference
 from variants import MarketCatalog
+
+
+def neck_ranking(engine, control, player, row, before, after):
+    """Enumerate the exact DEV dungeon without the optimizer or its shortlists."""
+    book = Buyouts([])
+    add_drops(book, row["locations"], player.faction)
+    change, = row["bestDps"]["changes"]
+    gear = control["raid"]["parties"][0]["players"][0]["equipment"]["items"]
+    selected = gear[1]
+    scores = []
+    try:
+        for variant, sources in sorted(book.drops.items()):
+            if 1 not in player.eligible_slots(player.catalog.items[variant.base]):
+                continue
+            trial = list(player.original)
+            trial[1] = Worn(variant.base, variant.suffix)
+            if not player.valid(trial):
+                continue
+            gear[1] = variant.equipment()
+            if gear[1] == selected:
+                if change["sources"] != sources or change["acquisition"] != "loot":
+                    raise ValueError("Wrong dungeon provenance")
+                samples = after
+            else:
+                samples = engine.score(control)
+            delta = [y-x for x,y in zip(before,samples,strict=True)]
+            if len(delta)!=750 or not all(map(math.isfinite, delta)):
+                raise ValueError("Invalid dungeon samples")
+            gain = statistics.mean(delta)
+            error = statistics.stdev(delta)/math.sqrt(len(delta))
+            if not math.isfinite(gain) or not math.isfinite(error):
+                raise ValueError("Invalid dungeon samples")
+            scores.append(dict(item=gear[1],sources=sources,gain=gain,standardError=error))
+    finally:
+        gear[1] = selected
+    # The empty neck is counted as a scored configuration by the worker.
+    confirmed = [s for s in scores if s["gain"] > 1.96*s["standardError"]]
+    if (not row["domainExhausted"] or len(scores)+1 != row["scored"]
+            or row["simulationFights"] != 750*row["scored"] or not confirmed
+            or max(confirmed,key=lambda s:s["gain"])["item"] != selected):
+        raise ValueError("Different exhaustive dungeon result")
+    return scores
 
 
 def replay(engine, catalog, spec, row, goal):
@@ -41,8 +83,11 @@ def replay(engine, catalog, spec, row, goal):
     actual = [row["baselineDps"],winner["dps"],winner["gain"],winner["gainStandardError"]]
     if len(delta)!=750 or any(not math.isclose(x,y,abs_tol=1e-8,rel_tol=0) for x,y in zip(values,actual,strict=True)):
         raise ValueError(f"{spec} {goal} does not reproduce")
-    return dict(spec=spec,goal=goal,changes=changed,baseline=values[0],dps=values[1],
-                gain=values[2],standardError=values[3])
+    result = dict(spec=spec,goal=goal,changes=changed,baseline=values[0],dps=values[1],
+                  gain=values[2],standardError=values[3])
+    if row["source"] == "loot":
+        result["neckRanking"] = neck_ranking(engine, control, player, row, before, after)
+    return result
 
 
 def verify(database, reference, native, reports):
