@@ -313,6 +313,7 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
         slot, = changed
         if projection is native_cast_items:
             native_cast_items.validate(bundle,candidate,original)
+            native_cast_items.validate_pet(candidate,player.player)
             native_reactive.validate_request(player.request)
         if projection is native_force:
             native_force.validate(bundle,original)
@@ -429,7 +430,13 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
             context["unmodeledUtilitySpells"] = [e["buffId"] for e in player.catalog.items[candidate]["itemEffects"]]
         if candidate in native_cast_items.NO_CAST:
             context["noHarmfulSpellCasts"] = True
-        if candidate == 273041:
+        if candidate == 5198:
+            context["noRangedAttacks"] = True
+        if candidate == 18354:
+            context["petFamily"] = "Succubus"
+        if candidate == 276743:
+            context["noIncomingBleed"] = True
+        if candidate in (273041,276743):
             context["noIncomingMelee"] = True
         if candidate in (9449,274159):
             context["noMeleeAttacks"] = True

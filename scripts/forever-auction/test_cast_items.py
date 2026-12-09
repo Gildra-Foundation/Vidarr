@@ -24,7 +24,7 @@ class CastItems(unittest.TestCase):
 
     def test_changed_projection_and_target(self):
         self.assertEqual(set(cast.MARKERS),{11750,17780,22268,13937,280071,274609,280032})
-        self.assertEqual(set(cast.RECORDS)-cast.MARKERS.keys(),{9449,11625,13515,22332,273817,274159,9419,10844,18082,18396,273003,273041})
+        self.assertEqual(set(cast.RECORDS)-cast.MARKERS.keys(),{9449,11625,13515,22332,273817,274159,9419,10844,18082,18396,273003,273041,5198,18354,276743})
         for i,r in cast.RECORDS.items():
             spec,slot=r["spec"],r["slot"]
             with self.assertRaisesRegex(ValueError,"Unverified effect profile"):
@@ -74,3 +74,10 @@ class CastItems(unittest.TestCase):
         from verify_timed_items import counters
         with self.assertRaises(ValueError):
             counters(280071, [[None, dict(casts=1, hits=0), None, None, None, None]]*750)
+
+    def test_collar_requires_the_measured_pet(self):
+        for pet in (None, "Imp", "Felhunter", "Voidwalker"):
+            with self.assertRaisesRegex(ValueError, "Unverified pet"):
+                cast.validate_pet(18354, {"warlock":{"options":{"classOptions":{"summon":pet}}}})
+        cast.validate_pet(18354, {"warlock":{"options":{"classOptions":{"summon":"Succubus"}}}})
+        cast.validate_pet(5198, {})

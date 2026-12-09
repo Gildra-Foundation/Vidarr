@@ -2,12 +2,36 @@
 from copy import copy,deepcopy
 
 from calibrate import digest
-from native_hands import translate
+from native_hands import translate, with_damage
 from native_sets import isolated
 from native_utility import ENCOUNTER
 
 PATCH = "fa2beaa1b348a95049faa1cfa71c7e3699162cfdd9f0330307a7e23ebca61cf0"
 RECORDS = {
+    5198: {
+        "spec": "mage-fire",
+        "slot": "ranged",
+        "item": "ac4789b1a2922ec0df21ef98ee33548994fcd7886fd3e5ae3c0a3b938c248cc2",
+        "row": "c36aa783b3dbd5df564754e9cf0e3a2a7941b657d5b056c5bae0bc5bc8a38b32",
+        "trial": "2484366f059d3bd625dae39e97fb0151f3323fab872ec4cc2ca42d42f00c6c49",
+        "after": "5d796264d91eb3639118b2196b429d86d7af7bd37106f692bffd75cb2642e8dc",
+    },
+    276743: {
+        "spec": "mage-fire",
+        "slot": "trinket2",
+        "item": "9d52e66f324f43ae3cf9df7f95d9cbf68dc8e0fce7b94ebb0113feaeef9a7d08",
+        "row": "c31ea91a59ae92a5b679cf9cf76b527f3079508e624c92c302fe7bbb1aa5417f",
+        "trial": "806615d9ef6213e9999464557c32fc49c84d6ebdbc30ffe0a75a81920d0fe358",
+        "after": "cef414f9bf2f7b53e2427f5e9c3cd47dda28013ad8be75fa4abbb8ce9eb75b8f",
+    },
+    18354: {
+        "spec": "warlock-destruction",
+        "slot": "trinket2",
+        "item": "85433fb20b58e91a0e0ca2710f7109ff83531b8d73127c231878c8333f859a5b",
+        "row": "31278170c702e387d475e2ab5eac303487e1c40fb75d98510b457b7f09a6fa67",
+        "trial": "9eca78b0a418d70c02cd575138f13382811c4df8bbe4d2dad4311002104da5b7",
+        "after": "75c3b51600af6371338fcd7dd478f770ea067464dac12b3fde824979580e58aa",
+    },
     10844: {
         "spec": "hunter-marksmanship",
         "slot": "main_hand",
@@ -173,7 +197,7 @@ TIMED = {
 }
 MARKERS.update(TIMED)
 NO_CAST = frozenset((9419,10844,18082,18396,273003))
-VACANT = (273041,274159, 13515, 22268, 280071, 274609, 280032)
+VACANT = (276743,18354,273041,274159, 13515, 22268, 280071, 274609, 280032)
 
 
 def project(catalog,i,spec,slot,gear):
@@ -183,6 +207,13 @@ def project(catalog,i,spec,slot,gear):
     for key in ("itemEffects","procRate","mobTypes","creatureFamilies"):
         item.pop(key,None)
     scaling=item["scalingOptions"]["0"]
+    # Cookie's Stirring Rod grants Cooking speed. Validate the weapon itself
+    # even though this fire mage rotation never fires a wand.
+    if i == 5198:
+        if item.get("rangedWeaponType") != 5 or scaling.get("stats") or slot != "ranged":
+            raise ValueError("Unexpected cooking wand")
+        return with_damage(dict(id=i, name=item["name"], equipSlots=["ranged"], slot="Ranged", stats={},
+                                spellSchool=item["spellSchool"], subclass="Wand", effects=[]), item)
     if i==273817 and scaling.pop("mobTypeStats")!=[{"mobTypes":[8],"stats":{"14":12,"15":12}}]:
         raise ValueError("Changed undead bonus")
     if i in (13515,280032):
@@ -193,6 +224,11 @@ def project(catalog,i,spec,slot,gear):
     plain.items=catalog.items|{i:item}
     row=translate(plain,i,"spec",i) if slot in ("main_hand","off_hand") else passive_row(plain,i,"spec",gear.values(),spec=spec,slot=slot)
     return row|dict(effects=[MARKERS[i]]) if i in MARKERS else row
+
+
+def validate_pet(i, player):
+    if i == 18354 and player.get("warlock",{}).get("options",{}).get("classOptions",{}).get("summon") != "Succubus":
+        raise ValueError("Unverified pet for Pimgib's Collar")
 
 
 def validate(bundle,i,original):

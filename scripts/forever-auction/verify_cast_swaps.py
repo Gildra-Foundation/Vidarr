@@ -27,7 +27,7 @@ def verify(database,bundle,folder,only=None):
         zones=[k for k,z in locations().items() if any(d["id"]==i for d in z["drops"])]
         book=Buyouts([])
         add_drops(book,zones,player.faction)
-        index=next(j for j in player.eligible_slots(catalog.items[i]) if j=={"main_hand":14,"off_hand":15,"trinket2":13,"hands":6,"head":0,"waist":7}[slot])
+        index=next(j for j in player.eligible_slots(catalog.items[i]) if j=={"main_hand":14,"off_hand":15,"trinket2":13,"hands":6,"head":0,"waist":7,"ranged":16}[slot])
         path=folder/f"{i}.json"
         if slot in ("hands","trinket2","head","waist"):
             if i==274159:
@@ -47,7 +47,13 @@ def verify(database,bundle,folder,only=None):
                     "Different comparison")
             if i in (9419,10844,18082,18396,273003):
                 require(result.get("noHarmfulSpellCasts") is True,"Missing rotation limitation")
-            if i == 273041:
+            if i == 18354:
+                require(result.get("petFamily") == "Succubus","Missing pet restriction")
+            if i == 5198:
+                require(result.get("noRangedAttacks") is True,"Missing wand restriction")
+            if i == 276743:
+                require(result.get("noIncomingBleed") is True,"Missing bleed restriction")
+            if i in (273041,276743):
                 require(result.get("noIncomingMelee") is True,"Missing incoming limitation")
             path.write_text(json.dumps(result,indent=2)+"\n")
             print("PASS",spec,i,result["gain"],flush=True)
