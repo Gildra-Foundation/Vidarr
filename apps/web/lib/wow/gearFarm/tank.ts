@@ -1,3 +1,4 @@
+import {fetchTankSample,TankWorkerBusy} from "./tankQueue";
 import {roleBuild,roleBuildHeader,roleEngine} from "./roleEngine";
 import {rankRoleTargets,supportsRoleRoute} from "./role";
 import {prepareGearLoadout} from "../gearSimulation";
@@ -83,9 +84,8 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
     const expected=option?.candidate.variants.find(v=>v.key===option.variantKey)?.resolution?.engine;
     if(option&&expected!==engine)throw new Error("simulation_version_changed");
     progress({phase:"simulating",completed:executions++,total});
-    const res=await fetch(url+"/v1/wow/rotation/simulations",{method:"POST",cache:"no-store",
+    const res=await fetchTankSample(url+"/v1/wow/rotation/simulations",capacity,signal,{
       headers:{"Content-Type":"application/json","X-Gildra-Tank-Profile":profile,[roleBuildHeader]:roleBuild,...(seed?{"X-Gildra-Tank-Seed":seed}:{})},
-      signal:AbortSignal.any([signal,AbortSignal.timeout(50000)]),
       body:JSON.stringify({spec,scenario:"single-target",fightLengthSeconds:120,targets:1,
         precision:"auction-finalist",actionListMode:"native",
         talentLoadout:armory.activeTalentLoadout,armory:{profile:armory.profile,specializations:armory.specializations,equipment:prepared.equipment},
@@ -106,20 +106,25 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
       else requests.push({profile});
     }
     let next=0,mixedFailed=false;
+    let busy:TankWorkerBusy|undefined;
     const consume=async()=>{
-      while(next<requests.length){
+      while(!busy&&next<requests.length){
         signal.throwIfAborted();
         const request=requests[next++];
         if(request.profile==="mixed"&&mixedFailed)continue;
         try{request.reading=await sample(request.profile,option,request.seed);}
-        catch{
+        catch(error){
           signal.throwIfAborted();
+          // Admission failure says nothing about this item. Drain siblings
+          // and stop, instead of promoting a lower-ranked alternative.
+          if(error instanceof TankWorkerBusy){busy=error;return;}
           if(request.profile==="mixed")mixedFailed=true;
         }
       }
     };
     await Promise.all(Array.from({length:capacity},consume));
     signal.throwIfAborted();
+    if(busy)throw busy;
     const results=new Map<Profile,Reading>();
     const mixed:Reading[]=[];
     for(const {profile,reading} of requests){

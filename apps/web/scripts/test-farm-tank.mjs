@@ -124,6 +124,7 @@ async function alternatives(mode,capacity="1") {
     if(id===3&&profile==="magic"){
       if(mode==="cancel")controller.abort(new Error("cancelled"));
       if(mode==="missing")return new Response(null,{status:503});
+      if(mode==="overloaded")return new Response(null,{status:503,headers:{"Retry-After":"1"}});
       if(mode==="death")tank.deaths=1;
       if(mode==="worse"||mode==="allBad")tank.dtps+=400;
     }
@@ -180,3 +181,6 @@ for(const capacity of ["offline","busy","3","0","unknown"])await alternatives("s
 await assert.rejects(alternatives("safe","aborted"),/cancelled/);
 await assert.rejects(alternatives("cancel","2"),/cancelled/);
 console.log("PASS bounded tank concurrency, serial parity, out-of-order streams, degraded health and cancellation");
+
+await assert.rejects(alternatives("overloaded","2"),/simulation_busy/);
+console.log("PASS a rejected worker admission cannot promote the runner-up");

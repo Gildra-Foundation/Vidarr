@@ -230,6 +230,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const exclude = (itemId:number) => search({...settings,excludedItems:[...(settings.excludedItems ?? []),itemId]});
   const failure = current?.error || (current?.job?.status === "failed" ? current.job.error : null);
   const messages: Record<string, string> = { session_expired: c.session, plan_already_running: c.running, plan_rate_limited: c.rateLimit,
+    simulation_busy:ru?"Сервис расчёта занят. Повторите поиск через минуту.":"Simulation service is busy. Try again in a minute.",
     vault_week_unverified:ru?"Неделя хранилища не подтверждена. Проверьте свежий экспорт после сброса.":"Vault week unverified. Check your export after reset.",
     inventory_expired:ru?"Импорт устарел. Загрузите /simc заново.":"Import expired. Upload a fresh /simc export.",
     inventory_profile_changed:ru?"Персонаж или надетые вещи не совпадают с экспортом.":"Character or equipped gear differs from the export.",
