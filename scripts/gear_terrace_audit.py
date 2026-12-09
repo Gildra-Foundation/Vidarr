@@ -92,13 +92,13 @@ def audit(root, earlier, control):
                 for r in ui["rows"]),"Incomplete Terrace browser matrix")
     return dict(gains=gains,newSources=6,searches=12,screens=4,raidRefusals=36,raidDrops=0)
 
-def class_controls(root):
+def class_controls(root,revision=NEW):
     folder = root/"classes"
     nine = read(folder,"forever-nine-dev")
     mixed = read(folder,"forever-mixed-dev")
     replay = read(folder,"forever-winner-replay")
     require(len(nine)==9 and {r["spec"].split("-")[0] for r in nine}==CLASSES and
-            len(replay["rows"])==11 and replay["engine"]==ENGINE and replay["revision"]==NEW,
+            len(replay["rows"])==11 and replay["engine"]==ENGINE and replay["revision"]==revision,
             "Incomplete class or engine coverage")
     require(mixed["source"]=="combined" and mixed["slots"]==[1,10] and
             price_matches(mixed,read(folder,"forever-mixed-buyouts")) and mixed["bestValue"]["copper"]>0
@@ -110,7 +110,7 @@ def class_controls(root):
                 and confirmed(run["bestDps"],run["baselineDps"],0),"Incomplete dungeon search")
         controls.append((run,"bestDps"))
     for (run,goal), row in zip(controls,replay["rows"],strict=True):
-        require(run["foreignGuestHTTP"]==404 and run["revision"]==NEW and run["engineRevision"]==ENGINE
+        require(run["foreignGuestHTTP"]==404 and run["revision"]==revision and run["engineRevision"]==ENGINE
                 and native_match(run,row,goal,"ea291ead6723893c4e491197b2b6eb0fcb7b35a7"),
                 "Different live and independent scores")
     return dict(classes=9,verifiedWinners=11,mixedCopper=mixed["bestValue"]["copper"],
