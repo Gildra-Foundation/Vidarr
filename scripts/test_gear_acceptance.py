@@ -9,6 +9,15 @@ from gear_acceptance import localized_comparison, set_catalog, retail_browser, l
 
 
 class Acceptance(unittest.TestCase):
+    def test_comparison_preserves_small_dps_and_error_in_both_languages(self):
+        from gear_hand_audit import comparison_line
+        row = dict(baseline=1001, dps=1001.01, gain=.00992, standardError=.007121)
+        self.assertEqual(comparison_line(row, False), "1,001 → 1,001.01 DPS · Δ 0.0099 ± 0.0071")
+        self.assertEqual(comparison_line(row, True), "1\u00a0001 → 1\u00a0001,01 DPS · Δ 0,0099 ± 0,0071")
+        for value, expected in ((0,"0"), (.01,"0.01"), (.00001,"0.00001"), (-.00000123,"-1.2E-6")):
+            self.assertTrue(comparison_line(row | {"gain":value}, False).endswith(f"Δ {expected} ± 0.0071"))
+
+
     def test_localized_screens_require_the_current_terrace_boss(self):
         table = json.loads(Path(__file__).with_name("forever-auction").joinpath("verified-loot.json").read_bytes())
         ids = (10502, 10504, 10505, 10507, 10901, 11261)

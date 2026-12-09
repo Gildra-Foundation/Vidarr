@@ -1,5 +1,6 @@
 """Cross-check last-slot reports without invoking the simulator or the network."""
 
+from decimal import Decimal, ROUND_HALF_UP, localcontext
 import hashlib
 import json
 import math
@@ -243,6 +244,29 @@ def same_search(old, new, worker, engine, index, zone, count, previous=PREVIOUS)
     )
 
 
+def comparison_line(native, ru):
+    def fmt(value, delta=False):
+        if not value:
+            return "0"
+        if delta and abs(value) < 0.01:
+            # Small deltas use two significant digits in the browser.
+            with localcontext() as ctx:
+                ctx.prec = 2
+                ctx.rounding = ROUND_HALF_UP
+                rounded = (+Decimal.from_float(value)).normalize()
+            if abs(value) < 0.00001:
+                text = format(rounded, "E")
+            else:
+                text = format(rounded, "f")
+        else:
+            rounded = Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            text = format(rounded, ",.2f").rstrip("0").rstrip(".")
+        return text.replace(",", "\u00a0").replace(".", ",") if ru else text
+
+    return (f"{fmt(native['baseline'])} → {fmt(native['dps'])} DPS · Δ "
+            f"{fmt(native['gain'], True)} ± {fmt(native['standardError'], True)}")
+
+
 def screens(run, boss_ru):
     rows = run["rows"]
     if len(rows) != 4 or {(r["lang"], r["width"]) for r in rows} != SCREENS:
@@ -272,11 +296,7 @@ def screens(run, boss_ru):
                 return False
         else:
 
-            def fmt(v, ru=ru):
-                s = f"{v:.2f}".rstrip("0").rstrip(".")
-                return s.replace(".", ",") if ru else s
-
-            line = f"{fmt(n['baseline'])} → {fmt(n['dps'])} DPS · Δ {fmt(n['gain'])} ± {fmt(n['standardError'])}"
+            line = comparison_line(n, ru)
             name = PROFILES[n["preset"]][int(ru)]
             label = name + (" · 120 с · 750 боёв" if ru else " · 120 s · 750 fights")
             if r["line"] != line or r.get("profileLabel") != label:

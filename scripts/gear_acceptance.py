@@ -1454,11 +1454,7 @@ def mob_views(run):
                     else "This preset cannot reproduce the swap.")):
                 return False
             continue
-        def fmt(v):
-            text=("%.2f"%v).rstrip("0").rstrip(".")
-            return text.replace(".",",") if ru else text
-        expected=(fmt(n["baseline"])+" → "+fmt(n["dps"])+" DPS · Δ "+
-                  fmt(n["gain"])+" ± "+fmt(n["standardError"]))
+        expected=hands.comparison_line(n,ru)
         active=run["creature"]=="Beast"
         label=(("Зверь · Бонус предмета действует против этой цели" if active else
                 "Дракон · Бонус предмета не действует против этой цели") if ru else
