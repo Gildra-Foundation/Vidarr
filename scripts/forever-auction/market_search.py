@@ -201,7 +201,10 @@ def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None,m
             for x in values:
                 changed = list(gear)
                 changed[slot] = x
-                if slot==14 and x.base and player.catalog.items[x.base].get("handType")==4:
+                # The preview must stay inside the same selected slots as
+                # exhaustive enumeration. Only a selected off-hand may clear.
+                if (slot==14 and x.base and EMPTY in options.get(15, ())
+                        and player.catalog.items[x.base].get("handType")==4):
                     changed[15] = EMPTY
                 g = tuple(changed)
                 if g in expanded or not player.valid(g):
@@ -247,8 +250,10 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     slots = list(range(17)) if slots is None else list(slots)
     if not slots or len(set(slots))!=len(slots) or any(type(s) is not int or not 0<=s<17 for s in slots):
         raise ValueError("Select distinct equipment slots")
-    implicit_offhand = 15 not in slots
     options = domains(player,book,slots,budget,allowed)
+    fixed_slots = [(i, w) for i, w in enumerate(player.original) if i not in options]
+    def in_scope(gear):
+        return all(gear[i] == worn for i, worn in fixed_slots)
     domain_size = math.prod(len(v) for v in options.values())
     counts = dict(scored=0,unaffordable=0,incompatible=0,cut32=0,cut100=0,batches=0,cacheHits=0,simulationFights=0)
     status = dict(mode=mode,engine="WoWSims Forever",slots=list(options),marketCounts=dict(book.counts),
@@ -358,8 +363,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 for slot,item in zip(domain,items,strict=True):
                     gear[slot] = item
                 gear = tuple(gear)
-                if (implicit_offhand and gear[15]!=player.original[15] and
-                        catalog.items.get(gear[14].base,{}).get("handType")!=4):
+                if not in_scope(gear):
                     continue
                 if player.valid(gear) and player.receipt(gear,book,budget) is not None:
                     pool.append(gear)
@@ -385,6 +389,8 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                for s,items in options.items()}
         upgrades = preview(own)
         early = list(dict.fromkeys(g for pair in zip_longest(early,upgrades) for g in pair if g is not None))
+    if not all(map(in_scope, early)):
+        raise ValueError("Preview changed a locked slot")
     status["previewCount"] = len(early)
     def restore(row):
         items = list(player.original)
@@ -442,8 +448,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     def eligible(gears, totals):
         candidates = []
         for g in gears:
-            if ((implicit_offhand and g[15] != player.original[15]
-                 and catalog.items.get(g[14].base,{}).get("handType") != 4) or not player.valid(g)):
+            if not in_scope(g) or not player.valid(g):
                 totals["incompatible"] += 1
                 continue
             receipt = player.receipt(g,book,budget)
@@ -482,6 +487,9 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 or resume.get("cornerProfile")!=status["cornerProfile"]
                 or resume.get("curveProfile")!=status["curveProfile"]):
             raise ValueError("Search inputs changed since pause")
+        for label in ("bestDps", "bestValue"):
+            if resume.get(label) and not in_scope(restore(resume[label])):
+                raise ValueError("Saved plan changed a locked slot")
         for k in ("visited","bestDps","bestValue","earlyCursor","cursor","weightFights","weaponWeightFights","cornerFights","curveFights"):
             if k in resume:
                 status[k] = resume[k]

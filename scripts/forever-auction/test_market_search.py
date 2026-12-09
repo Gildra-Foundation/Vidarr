@@ -96,3 +96,27 @@ class Picker(unittest.TestCase):
         mage = PlayerGear(self.p,self.catalog)
         self.assertFalse(mage.eligible_slots(dict(type=1,armorType=4)))
         self.assertEqual(mage.eligible_slots(dict(type=13,weaponType=8,handType=4)),(14,))
+
+    def test_preview_cannot_clear_an_unselected_off_hand(self):
+        class Hands:
+            def score(self,request):
+                gear=request["raid"]["parties"][0]["players"][0]["equipment"]["items"]
+                return [100 + (gear[14].get("id")==6)*300] * request["simOptions"]["iterations"]
+        gear=self.p["raid"]["parties"][0]["players"][0]["equipment"]["items"]
+        gear[14:16]=[{"id":4},{"id":5}]
+        for i,weapon,hand in [(4,9,1),(5,5,3),(6,8,4)]:
+            self.catalog.items[i]=dict(id=i,name=str(i),type=13,weaponType=weapon,handType=hand,
+                                       scalingOptions={"0":{"unroundedDps":i}})
+        book=Buyouts([dict(id=101,item={"id":6},quantity=1,buyout=100)],self.catalog.resolve)
+        for mode in ("quick","full"):
+            with self.subTest(mode=mode):
+                locked=run(Hands(),self.p,self.catalog,book,1,100,[14],mode,2)
+                self.assertEqual(locked["bestDps"]["changes"],[])
+                self.assertIsNone(locked["bestValue"])
+                self.assertEqual(locked["scored"],1)
+                if mode=="full":
+                    self.assertTrue(locked["domainExhausted"])
+                    self.assertEqual(locked["visited"],int(locked["domainSize"]))
+                both=run(Hands(),self.p,self.catalog,book,1,100,[14,15],mode,2)
+                self.assertEqual([x["slot"] for x in both["bestDps"]["changes"]],["MainHand","OffHand"])
+                self.assertEqual(both["bestDps"]["gain"],300)
