@@ -17,6 +17,7 @@ import gear_trueaim_audit
 import gear_justice_audit
 import gear_loksey_audit
 import gear_passive_audit
+import gear_partial_effect_audit
 import gear_piercing_audit
 import gear_regen_audit
 import gear_silksand_audit
@@ -152,8 +153,9 @@ def evaluate(root):
     latest_worker = gear_tank_queue.read(root/RELEASES[-1][0]/"smoke-final.json")
     for key in ("origin", "webImage", "simulationImage", "status", "locations", "guestSaved", "unverifiedRaidRequest"):
         require(latest_worker[key] == current[key], f"Changed DEV setting or response: {key}")
+    latest_web = gear_partial_effect_audit.audit(root/"forever-partial-effect-dev", latest_worker)
     return dict(historicalChecks=historical["checks"], forever=forever, mixed=pair, roster=roster, load=load,
-                healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_worker,
+                healerRoutes=healing, queue=queue, reserved=reserved, latestSmoke=latest_web,
                 smoke=smoke, scope="Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation.")
 
 
