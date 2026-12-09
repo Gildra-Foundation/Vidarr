@@ -12,13 +12,12 @@ import subprocess
 from calibrate import digest
 from inventory import WOWSIMS
 from loot_sources import locations
+from native_mainhand_events import ITEMS
 from reference_calibrate import Reference
 from variants import CATALOG_SHA256, MarketCatalog
 from verify_dev_gear import require
 from verify_remaining_effects import placements
 
-ITEMS = (9379,9475,9478,9639,10761,10772,10797,10803,10804,11086,11635,11744,11803,
-         11809,11817,12582,12583,12590,12969,13348,13983,14531,14541,17730,17752,17766,274484)
 SPECS = ("druid-balance","hunter-marksmanship","mage-fire","priest-shadow","shaman-elemental","warlock-destruction")
 SOURCE = "sim/common/forever/stat_bonus_procs_auto_gen.go"
 REMAINING = "f759201aa1df9a2b0f4e1c4d7581dbbd4a56541f08a462033fb07b97526f9696"
