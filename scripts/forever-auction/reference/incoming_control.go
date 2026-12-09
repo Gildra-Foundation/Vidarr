@@ -26,8 +26,11 @@ func incomingControl(result *proto.RaidSimResult) {
 	}
 	for _, a := range p.GetActions() {
 		for _, t := range a.GetTargets() {
-			if id := a.GetId().GetSpellId(); (id == 15438 || id == 1302193 || id == 1308777 || id == 1300782 || id == 27860) && t.GetDamage() > 0 {
-				damage[a.GetId().GetSpellId()] += t.GetDamage()
+			switch id := a.GetId().GetSpellId(); id {
+			case 15438, 1302193, 1308777, 1300782, 27860, 1293539, 17496, 1295065, 21952:
+				if t.GetDamage() > 0 {
+					damage[id] += t.GetDamage()
+				}
 			}
 		}
 	}
