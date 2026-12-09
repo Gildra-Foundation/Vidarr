@@ -1,14 +1,12 @@
 """Measure non-shooting rotations with a positive hunter control."""
 import argparse
-from copy import copy, deepcopy
 import json
 from pathlib import Path
 
 from auctions import EquipLimits, with_gear
 from calibrate import digest, Scorer, SLOTS
-from native_hands import translate
+from native_shots import RANGED as ITEMS, project
 from native_loot import catalog_data
-from native_ranged import stat_row
 from native_regen import REVISIONS
 from native_utility import ENCOUNTER
 from variants import MarketCatalog
@@ -16,20 +14,6 @@ from verify_dev_gear import require
 from verify_native_drops import controls, neutral_data
 from verify_native_hands import check_state
 from verify_passive_ranged import hunter, without_damage
-
-ITEMS = (3078,9412,18388,274425)
-
-
-def project(catalog,i):
-    item = deepcopy(catalog.items[i])
-    del item["itemEffects"],item["procRate"]
-    if i==18388:
-        require(item.pop("creatureFamilies")==[4] and item.pop("pseudoStats")==[0]*24+[1]+[0]*15,
-                "Unexpected creature or skill")
-    plain = copy(catalog)
-    plain.items = catalog.items | {i:item}
-    return stat_row(plain,i) if i==274425 else translate(plain,i,"spec",i)
-
 
 def measure(database,bundle,probe,folder):
     catalog = MarketCatalog.load(database)
