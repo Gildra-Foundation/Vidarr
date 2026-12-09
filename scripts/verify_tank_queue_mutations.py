@@ -48,14 +48,15 @@ def verify(doc, group, folder, *, reuse=False, admission=False):
         reject("reservation bypass", lambda d: d["rows"][1].update(start=row(d)["end"]-1))
         reject("invisible queue", lambda d: d["rows"][1].update(initial="running"))
         reject("late request", lambda d: d["rows"][1].update(requested=d["rows"][1]["start"]+1))
-    if (reuse or admission) and group == "pair":
+    if admission or (reuse and group == "pair"):
+        index, item = (1, 271540) if group == "pair" else (0, 271473)
         def repeat(d):
-            return next(t for t in d["rows"][1]["targets"] if t["item"] == 271540)
+            return next(t for t in d["rows"][index]["targets"] if t["item"] == item)
         reject("wrong token", lambda d: repeat(d).update(token=1))
         reject("lost source", lambda d: repeat(d).update(encounter=1))
-        reject("wrong variant", lambda d: next(a for a in d["rows"][1]["attempts"] if a.get("digest")).update(digest="0"*64))
-        reject("wrong reuse count", lambda d: d["rows"][1]["coverage"].update(cacheHits=13))
-        reject("lost comparison", lambda d: d["rows"][1]["coverage"].update(simulations=180))
+        reject("wrong variant", lambda d: next(a for a in d["rows"][index]["attempts"] if a["item"] == item).update(digest="0"*64))
+        reject("wrong reuse count", lambda d: d["rows"][index]["coverage"].update(cacheHits=0))
+        reject("lost comparison", lambda d: d["rows"][index]["coverage"].update(simulations=0))
     if group == "four":
         reject("queue bypass", lambda d: d["rows"][2].update(start=d["rows"][2]["created"]))
         reject("wrong position", lambda d: d["rows"][3].update(position=1))

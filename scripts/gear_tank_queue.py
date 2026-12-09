@@ -83,21 +83,28 @@ def reference(folder, spec, targets, winners):
 
 
 def reused_streams(row, expected):
-    # Independent all-slot inputs. The two token pairs produce exactly the same
-    # prepared changes and equipment in verify-tank-reuse.mjs.
+    # Separate sources yield identical prepared changes and equipment.
+    # Blood only reached the two initial profiles for these lower-ranked items.
     controls = {
         271535: ([(2894, 270923), (2895, 270909)], "632230a2a272117cd280e9f8ccd9a9d9ce02878a512a3d405db6b8ae01420657"),
         271540: ([(2882, 270927), (2895, 270909)], "37a2bca503caf55784a791761d32fbd50b5a23adcd014290241e732903642970"),
     }
+    profiles = 7
+    if row["spec"] == 250:
+        profiles = 2
+        controls = {
+            271473: ([(2871, 270921), (2895, 270909)], "2fb4d7eb6e6016a3a34fca6579d979b1bbae4bdc801939faac391fadf1ebcfa3"),
+            271477: ([(2882, 270929), (2895, 270909)], "f047d816c261ebe7ae381d09e79b4f4671ea51f256e66444864c57f981fb1300"),
+        }
     for item, (sources, digest) in controls.items():
         targets = [t for t in row["targets"] if t["item"] == item]
         require(len(targets) == 2 and {(t.get("encounter"), t.get("token")) for t in targets} == set(sources)
                 and all(t["activity"] == "venomous-abyss:heroic" for t in targets)
                 and targets[0]["tank"] == targets[1]["tank"], "Missing token source or different readings")
         attempts = [a for a in row["attempts"] if a["item"] == item]
-        require(len(attempts) == 7 and all(a.get("digest") == digest for a in attempts), "Different equipped variant")
+        require(len(attempts) == profiles and all(a.get("digest") == digest for a in attempts), "Different equipped variant")
         keys = [k for k in expected if k[0] == item]
-        require(len(keys) == 7 and all(expected[k] == 2 for k in keys), "Incomplete repeated profile")
+        require(len(keys) == profiles and all(expected[k] == 2 for k in keys), "Incomplete repeated profile")
         for key in keys:
             expected[key] -= 1
 
@@ -126,7 +133,7 @@ def audit(doc, group, folder, *, reuse=False, admission=False):
         ready.append(end)
         coverage, status = row["coverage"], row["status"]
         count = coverage["executions"]
-        hits = 14 if (reuse or admission) and spec == 581 else 0
+        hits = {250: 4, 581: 14}.get(spec, 0) if admission else (14 if reuse and spec == 581 else 0)
         require(coverage["simulations"] == count + hits and coverage.get("cacheHits") == hits,
                 "Invalid reuse count")
         require(count == status["fights_201"] == len(row["fights"]) == len(row["attempts"])
