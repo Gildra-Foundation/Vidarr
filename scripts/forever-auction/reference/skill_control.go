@@ -18,12 +18,13 @@ func InstallSkillControls() {
 	}
 	skills := map[int32]proto.WeaponSkill{
 		18505:  proto.WeaponSkill_WeaponSkillDaggers,
+		18392:  proto.WeaponSkill_WeaponSkillDaggers,
 		280026: proto.WeaponSkill_WeaponSkillBows,
 		280068: proto.WeaponSkill_WeaponSkillFistWeapons,
 	}
 	dbMu.Lock()
 	defer dbMu.Unlock()
-	for _, id := range []int32{9414, 280016, 17754, 22207, 18505, 280026, 280068} {
+	for _, id := range []int32{9414, 280016, 17754, 22207, 18505, 280026, 280068, 18392} {
 		original, ok := itemsByID[id]
 		clone := id + 81000000
 		_, taken := itemsByID[clone]
