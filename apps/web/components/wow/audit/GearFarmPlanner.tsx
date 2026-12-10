@@ -46,7 +46,8 @@ const copy = {
     sourceUnavailable: "не удалось проверить список добычи", worldUnavailable: "не подтверждены награды логова",
     groupDungeon: "Подземелье", groupRaid: "Рейд", all: "Все", filter: "Показать", requiresLevel: "Уровень", requiresGear: "Ур. предметов",
     recommended: "Рекомендуемый ур. предметов", queueNotMet: "Для поиска группы нужен ур. предметов", moreLoot: "Ещё добыча",
-    empty: "Улучшений в добыче не найдено.", replaces: "Вместо", current: "Надето",
+    empty: "Среди проверенных вещей улучшений нет.",
+    noCandidates: "Нет подходящих вещей для сравнения. Попробуйте другую сложность.", found: "Есть замена", unknown: "Не удалось сравнить вещи.", replaces: "Вместо", current: "Надето",
     genericError: "Не удалось завершить подбор. Попробуйте позже.", session: "Войдите в Battle.net повторно.",
     running: "Предыдущий подбор ещё выполняется.", rateLimit: "Слишком много запусков. Подождите минуту.", expired: "Подбор устарел. Запустите его снова.",
     unavailable: "Подбор сейчас недоступен. Попробуйте позже.", equipmentError: "Не хватает данных о надетых вещах.",
@@ -65,7 +66,8 @@ const copy = {
     sourceUnavailable: "the loot list could not be verified", worldUnavailable: "lair rewards are unverified",
     groupDungeon: "Dungeon", groupRaid: "Raid", all: "All", filter: "Show", requiresLevel: "Level", requiresGear: "Item level",
     recommended: "Recommended item level", queueNotMet: "Dungeon Finder needs item level", moreLoot: "More loot",
-    empty: "No upgrades found in the loot.", replaces: "Replaces", current: "Equipped",
+    empty: "No upgrades among the items checked.",
+    noCandidates: "No eligible gear to compare. Try another difficulty.", found: "Upgrade found", unknown: "Could not compare items.", replaces: "Replaces", current: "Equipped",
     genericError: "The search could not finish. Try again later.", session: "Sign in to Battle.net again.",
     running: "Your previous search is still running.", rateLimit: "Too many searches. Wait a minute.", expired: "The search has expired. Start it again.",
     unavailable: "The search is unavailable right now. Try again later.", equipmentError: "Data about your equipped items is incomplete.",
@@ -115,12 +117,11 @@ function Activity({ activity, c, ru }: { activity: FarmActivity; c: Copy; ru: bo
   </li>;
 }
 type GroupFilter = "all" | "dungeon" | "raid";
-function Results({ result, c, ru }: { result: GearFarmResult; c: Copy; ru: boolean }) {
-  const recommendations = useMemo(() => rankedFarmActivities(result.activities), [result]);
-  const [group, setGroup] = useState<GroupFilter>("all");
-  const groups = new Set(recommendations.map(activity => activity.group));
-  const shown = group === "all" || !groups.has(group) ? recommendations : recommendations.filter(activity => activity.group === group);
-  const coverageMessage = farmCoverageMessage(result, ru ? "ru" : "en");
+function FarmOutcome({result, selected, ru, c}: {result: GearFarmResult; selected: readonly string[]; ru: boolean; c: Copy}) {
+  const roleGain = result.role && result.activities.some(activity => activity.targets.some(target => target.roleGain && selected.includes(target.slotType)));
+  const found = result.role ? roleGain : result.plan?.items.some(item => selected.includes(item.target.slotType)) ||
+    rankedFarmActivities(result.activities).some(activity => activity.targets.some(target => selected.includes(target.slotType)));
+  const coverageMessage = result.role ? null : farmCoverageMessage(result, ru ? "ru" : "en");
   const unsupported = new Map<string, Set<string>>();
   for (const activity of result.activities) {
     if (!activity.unsupportedReason || activity.access === "level_locked" || activity.access === "gear_locked") continue;
@@ -132,10 +133,22 @@ function Results({ result, c, ru }: { result: GearFarmResult; c: Copy; ru: boole
   }
   const unavailableMessage = [...unsupported].map(([reason, labels]) => `${[...labels].join(", ")} — ${reason}.`).join(" ");
   const statusMessage = unavailableMessage || coverageMessage;
-  if (!recommendations.length && result.plan && !statusMessage) return null;
-  if (!recommendations.length) return <p className={tools.status} role="status" data-farm-unsupported={unavailableMessage ? true : undefined}>{statusMessage ?? c.empty}</p>;
+  const unverified = !result.role && result.coverage.simulations < 2;
+  const noCandidates = !result.coverage.exactVariants && !result.coverage.simulations && !unavailableMessage && !result.settings?.vault && !result.inventory;
+  const headline = found ? c.found : noCandidates ? c.noCandidates : unverified ? c.unknown : c.empty;
+  return <div role="status" data-farm-outcome data-farm-unsupported={unavailableMessage ? true : undefined} className={styles.outcome}>
+    <strong>{selected.length === 1 && upgradeSlotName(selected[0],ru)+" · "}{headline}</strong>
+    {statusMessage && <span>{statusMessage}</span>}
+  </div>;
+}
+
+function Results({ result, c, ru }: { result: GearFarmResult; c: Copy; ru: boolean }) {
+  const recommendations = useMemo(() => rankedFarmActivities(result.activities), [result]);
+  const [group, setGroup] = useState<GroupFilter>("all");
+  const groups = new Set(recommendations.map(activity => activity.group));
+  const shown = group === "all" || !groups.has(group) ? recommendations : recommendations.filter(activity => activity.group === group);
+  if (!recommendations.length) return null;
   return <>
-    {statusMessage ? <p className={tools.status} role="status" data-farm-unsupported={unavailableMessage ? true : undefined}>{statusMessage}</p> : null}
     <details className={styles.moreTargets} data-farm-locations>
     <summary>{ru ? "Где добыть вещи" : "Where to get the gear"}</summary>
     {groups.size > 1 ? <div className={styles.filters} role="group" aria-label={c.filter}>
@@ -228,7 +241,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   };
   const noSources = !requestedFarmRules(settings).length && !settings.sources && !settings.importId;
   const exclude = (itemId:number) => search({...settings,excludedItems:[...(settings.excludedItems ?? []),itemId]});
-  const failure = current?.error || (current?.job?.status === "failed" ? current.job.error : null);
+  const failure = current?.error || (current?.job?.status === "failed" ? current.job.error || "farm_plan_unavailable" : null);
   const messages: Record<string, string> = { session_expired: c.session, plan_already_running: c.running, plan_rate_limited: c.rateLimit,
     simulation_busy:ru?"Сервис расчёта занят. Повторите поиск через минуту.":"Simulation service is busy. Try again in a minute.",
     vault_week_unverified:ru?"Неделя хранилища не подтверждена. Проверьте свежий экспорт после сброса.":"Vault week unverified. Check your export after reset.",
@@ -269,6 +282,11 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
         <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length || invalidBudget || noSources} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
       </div>
     </div>
+    {running ? <div role="status" className={tools.status}>{current?.cancelling ? c.cancelling : current?.reconnecting ? c.reconnecting : current?.initializing ? c.recovering : progressLabel}{progress && phase !== "sources" && !current?.reconnecting && !current?.initializing ? ` ${progress.completed} / ${progress.total}` : ""}</div> : null}
+    {running && progress?.total ? <div className={tools.progress} aria-hidden="true"><i style={{ transform: `scaleX(${Math.min(1, progress.completed / progress.total)})` }} /></div> : null}
+    {failure ? <p role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages[failure] ?? (failure === "farm_plan_unavailable" ? c.genericError : c.unavailable)}</p> : null}
+    {current?.job?.status === "cancelled" ? <p role="status" className={tools.status}>{c.cancelled}</p> : null}
+    {!running && !failure && completed && !invalidBudget && <FarmOutcome result={completed} selected={selected} ru={ru} c={c}/>}
     <FarmOptions roleStats={roleStats} settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
     <FarmImport key={preferenceKey} character={characterSlug} importId={settings.importId} ru={ru} disabled={canCancel}
       change={snapshot=>changeSettings(replaceImportedBudget(JSON.parse(readPreferences()),snapshot))}/>
@@ -293,10 +311,6 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     {completed?.week && !settings.vault && <span className={tools.status}>{completed.week.resetAt
       ? (ru?"Убито в рейде за неделю":"Raid kills this week")+" · "+completed.week.killed.length+" · "+(ru?"Сброс ":"Reset ")+new Date(completed.week.resetAt).toLocaleString(ru?"ru":"en")
       : ru?"История убийств недоступна. Боссы не скрыты.":"Kill history unavailable. All selected bosses are included."}</span>}
-    {running ? <div role="status" className={tools.status}>{current?.cancelling ? c.cancelling : current?.reconnecting ? c.reconnecting : current?.initializing ? c.recovering : progressLabel}{progress && phase !== "sources" && !current?.reconnecting && !current?.initializing ? ` ${progress.completed} / ${progress.total}` : ""}</div> : null}
-    {running && progress?.total ? <div className={tools.progress} aria-hidden="true"><i style={{ transform: `scaleX(${Math.min(1, progress.completed / progress.total)})` }} /></div> : null}
-    {failure ? <p role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages[failure] ?? (failure === "farm_plan_unavailable" ? c.genericError : c.unavailable)}</p> : null}
-    {current?.job?.status === "cancelled" ? <p role="status" className={tools.status}>{c.cancelled}</p> : null}
     {running ? <ResultsSkeleton /> : null}
     {completed && !invalidBudget && <>
       <div className={styles.step}>

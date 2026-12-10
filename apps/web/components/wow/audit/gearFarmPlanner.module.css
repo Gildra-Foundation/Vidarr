@@ -1,5 +1,8 @@
 /* atlas:strict */
 .panel { grid-column:1 / -1; min-width:0; }
+.outcome { display:grid; gap:var(--atlas-space-1); min-width:0; overflow-wrap:anywhere; }
+.outcome strong { color:var(--atlas-text-strong); }
+.outcome span { color:var(--atlas-text-muted); font-size:var(--atlas-text-small); }
 .panel h4 { margin:0; font-size:var(--atlas-text-title); }
 .panel :is(button,summary,a):focus-visible { outline:2px solid var(--atlas-accent); outline-offset:3px; }
 .note,.requirements,.rewardMeta,.activityHeader > div > span { color:var(--atlas-text-muted); font-size:var(--atlas-text-small); }
