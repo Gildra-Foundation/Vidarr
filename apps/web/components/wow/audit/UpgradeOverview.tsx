@@ -9,7 +9,7 @@ import type { AuditGearQuality, CharacterAuditSnapshot } from "@/lib/wow/charact
 import type { AuctionGearRecommendationGroup } from "@/lib/wow/auctionGearRecommendations";
 import type { GearFarmResult } from "@/lib/wow/gearFarm/types";
 import type { GearPlannerItemData } from "@/lib/wow/gearPlannerPresentation";
-import { buildUpgradePlan, filterUpgradePlan, upgradeFilterCounts, upgradeSlotOrder, type UpgradeFilter, type UpgradeSlotType } from "@/lib/wow/upgradePlan";
+import { buildUpgradePlan, farmUpgradeSources, filterUpgradePlan, upgradeFilterCounts, upgradeSlotOrder, type UpgradeFilter, type UpgradeSlotType } from "@/lib/wow/upgradePlan";
 import type { GearSourceRequest } from "./CharacterEquipment";
 import { GearIcon } from "./GearIcon";
 import { GearPlannerItem } from "./GearPlannerItem";
@@ -54,6 +54,8 @@ export function UpgradeOverview({ request, snapshot, farm, auction, objective, s
       return { ...group, best, alternatives: [] };
     }),
   }), [snapshot, farm, auction, objective]);
+  // An empty slot or a missing armory row must not hide a verified reward.
+  const unplanned = useMemo(() => farmUpgradeSources(farm?.plan ? null : farm), [farm]);
   const counts = upgradeFilterCounts(plan);
   const active = counts[filter] ? filter : "all";
   const bySlot = new Map(plan.map(row => [row.slotType, row]));
@@ -84,7 +86,7 @@ export function UpgradeOverview({ request, snapshot, farm, auction, objective, s
         const best = !checked ? null : farm?.plan ? planned && {
           currentItem: planned.target.currentItem, item: planned.target, place: planned.target.source,
           encounter: undefined, priceCopper: planned.priceCopper, deltaDps: planned.target.deltaDps ?? 0,
-        } : row?.best;
+        } : row?.best ?? unplanned.get(slot)?.[0];
         const index = item && qualityIndex[item.details.quality];
         const tone = row && row.gap >= 8 ? "critical" : row && row.gap >= 1 ? "behind" : undefined;
         const name = upgradeSlotName(slot, ru);

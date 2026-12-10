@@ -82,6 +82,7 @@ export function farmUpgradeSources(result: GearFarmResult | null | undefined): M
       sources.set(target.slotType, list);
     }
   }
+  for (const list of sources.values()) list.sort(byGain);
   return sources;
 }
 
