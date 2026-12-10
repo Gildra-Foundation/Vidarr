@@ -835,3 +835,26 @@ test("chest search reports a verdict beside the button after progress, with no s
   await expect(outcome).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("equipped chest from the character menu keeps the result next to search",async({page},info)=>{
+  const ru=info.project.metadata.locale==="ru";
+  const state=await mockFarm(page,result([]));
+  await page.goto("/?lang="+info.project.metadata.locale);
+  await page.getByRole("button",{name:"Equip synthetic chest"}).click();
+  const panel=page.locator("[data-gear-farm]");
+  const chest=panel.locator('[data-upgrade-slot="CHEST"]');
+  await expect(chest.locator("input")).toBeChecked();
+  await expect(chest.locator("b")).not.toHaveText(/Пусто|Empty/);
+  const search=panel.getByRole("button",{name:start});
+  await search.click();
+  const summary=panel.locator("[data-farm-outcome]");
+  await expect(summary).toContainText(ru?"Грудь · Среди проверенных вещей улучшений нет.":"Chest · No upgrades among the items checked.");
+  await expect(summary).toContainText(ru?"Проверена часть":"Only part");
+  expect(state.posts[0].selectedSlots).toEqual(["CHEST"]);
+  await page.evaluate(()=>document.fonts.ready);
+  if(process.env.FARM_CHEST_SHOTS)await panel.screenshot({path:process.env.FARM_CHEST_SHOTS+"/equipped-"+info.project.name+".png"});
+  state.value=result([{...good,slotType:"CHEST"}]);
+  await search.click();
+  await expect(chest).toHaveAttribute("data-replacement","true");
+  await expect(summary).toContainText(ru?"Есть замена":"Upgrade found");
+});
