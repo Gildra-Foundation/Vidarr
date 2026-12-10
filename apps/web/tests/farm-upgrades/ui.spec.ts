@@ -799,3 +799,39 @@ test("busy simulation preserves slots and permits a fresh search without stale r
   expect(state.posts[1].clientRequestId).not.toBe(state.posts[0].clientRequestId);
   expect(state.posts[1].selectedSlots).toEqual(state.posts[0].selectedSlots);
 });
+
+test("chest search reports a verdict beside the button after progress, with no silent empty states",async({page},info)=>{
+  const ru=info.project.metadata.locale==="ru";
+  const state=await mockFarm(page,{status:"running",result:null,progress:{phase:"simulating",completed:1,total:2}});
+  await page.goto("/?lang="+info.project.metadata.locale);
+  const panel=page.locator("[data-gear-farm]");
+  const button=panel.getByRole("button",{name:start});
+  const outcome=panel.locator("[data-farm-outcome]");
+  await panel.locator('[data-upgrade-slot="CHEST"] input').check();
+  await button.click();
+  await expect(panel.getByRole("status")).toContainText("1 / 2");
+  expect(state.posts[0].selectedSlots).toEqual(["CHEST"]);
+  const none=result([]);
+  const chest={...good,slotType:"CHEST"};
+  state.value={...none,activities:[{...location,variantsUnverified:0,targets:[{...chest,deltaDps:-10}]}],
+    coverage:{...none.coverage,searchLimited:false}};
+  await expect(outcome).toHaveText(ru?"Грудь · Среди проверенных вещей улучшений нет.":"Chest · No upgrades among the items checked.");
+  expect(await outcome.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("[data-upgrade-slot]")!)&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await page.evaluate(()=>document.fonts.ready);
+  if(process.env.FARM_CHEST_SHOTS)await panel.screenshot({path:process.env.FARM_CHEST_SHOTS+"/"+info.project.name+".png"});
+  state.value={...none,coverage:{...none.coverage,simulations:1}};
+  await button.click();
+  await expect(outcome).toContainText(ru?"Не удалось сравнить":"Could not compare");
+  state.value={...none,coverage:{...none.coverage,simulations:0,exactVariants:0}};
+  await button.click();
+  await expect(outcome).toContainText(ru?"Нет подходящих вещей":"No eligible gear");
+  state.value=result([chest]);
+  await button.click();
+  await expect(outcome).toContainText(ru?"Грудь · Есть замена":"Chest · Upgrade found");
+  await expect(panel.locator('[data-upgrade-slot="CHEST"]')).toHaveAttribute("data-replacement","true");
+  state.value={status:"failed",result:null,error:null};
+  await button.click();
+  await expect(panel.getByRole("alert")).toBeVisible();
+  await expect(outcome).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
