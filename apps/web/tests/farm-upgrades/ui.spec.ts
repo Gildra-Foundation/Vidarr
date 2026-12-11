@@ -819,7 +819,7 @@ test("chest search reports a verdict beside the button after progress, with no s
   expect(await outcome.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("[data-upgrade-slot]")!)&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await page.evaluate(()=>document.fonts.ready);
   if(process.env.FARM_CHEST_SHOTS)await panel.screenshot({path:process.env.FARM_CHEST_SHOTS+"/"+info.project.name+".png"});
-  state.value={...none,coverage:{...none.coverage,simulations:1}};
+  state.value={...none,activities:[],coverage:{...none.coverage,simulations:1}};
   await button.click();
   await expect(outcome).toContainText(ru?"Не удалось сравнить":"Could not compare");
   state.value={...none,coverage:{...none.coverage,simulations:0,exactVariants:0}};
