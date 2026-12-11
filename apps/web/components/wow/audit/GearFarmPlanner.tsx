@@ -47,7 +47,11 @@ const copy = {
     groupDungeon: "Подземелье", groupRaid: "Рейд", all: "Все", filter: "Показать", requiresLevel: "Уровень", requiresGear: "Ур. предметов",
     recommended: "Рекомендуемый ур. предметов", queueNotMet: "Для поиска группы нужен ур. предметов", moreLoot: "Ещё добыча",
     empty: "Среди проверенных вещей улучшений нет.",
-    noCandidates: "Нет подходящих вещей для сравнения. Попробуйте другую сложность.", found: "Есть замена", unknown: "Не удалось сравнить вещи.", replaces: "Вместо", current: "Надето",
+    noCandidates: "Не нашли, что можно пофармить.",
+    levelLocked: (level: number, required: number) => `Уровень персонажа — ${level}. Для части выбранных локаций нужен ${required}-й уровень или выше.`,
+    unlockUnknown: "Для части подходящей добычи не удалось подтвердить доступ к подземелью.",
+    rewardUnknown: "Для части подходящей добычи неизвестен точный уровень предмета.",
+    found: "Есть замена", unknown: "Не удалось сравнить вещи.", replaces: "Вместо", current: "Надето",
     genericError: "Не удалось завершить подбор. Попробуйте позже.", session: "Войдите в Battle.net повторно.",
     running: "Предыдущий подбор ещё выполняется.", rateLimit: "Слишком много запусков. Подождите минуту.", expired: "Подбор устарел. Запустите его снова.",
     unavailable: "Подбор сейчас недоступен. Попробуйте позже.", equipmentError: "Не хватает данных о надетых вещах.",
@@ -67,7 +71,11 @@ const copy = {
     groupDungeon: "Dungeon", groupRaid: "Raid", all: "All", filter: "Show", requiresLevel: "Level", requiresGear: "Item level",
     recommended: "Recommended item level", queueNotMet: "Dungeon Finder needs item level", moreLoot: "More loot",
     empty: "No upgrades among the items checked.",
-    noCandidates: "No eligible gear to compare. Try another difficulty.", found: "Upgrade found", unknown: "Could not compare items.", replaces: "Replaces", current: "Equipped",
+    noCandidates: "No confirmed gear to farm.",
+    levelLocked: (level: number, required: number) => `Your character is level ${level}. Some selected locations require level ${required} or higher.`,
+    unlockUnknown: "Access to some dungeons with matching loot could not be verified.",
+    rewardUnknown: "The exact item level of some matching loot could not be verified.",
+    found: "Upgrade found", unknown: "Could not compare items.", replaces: "Replaces", current: "Equipped",
     genericError: "The search could not finish. Try again later.", session: "Sign in to Battle.net again.",
     running: "Your previous search is still running.", rateLimit: "Too many searches. Wait a minute.", expired: "The search has expired. Start it again.",
     unavailable: "The search is unavailable right now. Try again later.", equipmentError: "Data about your equipped items is incomplete.",
@@ -132,10 +140,22 @@ function FarmOutcome({result, selected, ru, c}: {result: GearFarmResult; selecte
     unsupported.set(reason, labels);
   }
   const unavailableMessage = [...unsupported].map(([reason, labels]) => `${[...labels].join(", ")} — ${reason}.`).join(" ");
-  const statusMessage = unavailableMessage || coverageMessage;
+  const lockedLevels = result.activities.flatMap(activity =>
+    activity.access === "level_locked" && activity.minLevel !== undefined && activity.minLevel > result.character.level
+      ? [activity.minLevel] : []);
+  const hasSelectedTarget = (activity: FarmActivity) => activity.targets.some(target => selected.includes(target.slotType));
+  const unlockUnknown = result.activities.some(activity => activity.access === "unlock_unverified" && hasSelectedTarget(activity));
+  const rewardUnknown = result.activities.some(activity => activity.access === "level_condition_met" &&
+    activity.targets.some(target => selected.includes(target.slotType) && target.verification === "scaling_unverified"));
+  const reason = !found && [
+    lockedLevels.length > 0 && c.levelLocked(result.character.level, Math.min(...lockedLevels)),
+    unlockUnknown && c.unlockUnknown,
+    rewardUnknown && c.rewardUnknown,
+  ].filter(Boolean).join(" ");
   const unverified = !result.role && result.coverage.simulations < 2;
+  const statusMessage = [unavailableMessage, reason, (!reason || !unverified) && coverageMessage].filter(Boolean).join(" ");
   const noCandidates = !result.coverage.exactVariants && !result.coverage.simulations && !unavailableMessage && !result.settings?.vault && !result.inventory;
-  const headline = found ? c.found : noCandidates ? c.noCandidates : unverified ? c.unknown : c.empty;
+  const headline = found ? c.found : (noCandidates || (reason && unverified)) ? c.noCandidates : unverified ? c.unknown : c.empty;
   return <div role="status" data-farm-outcome data-farm-unsupported={unavailableMessage ? true : undefined} className={styles.outcome}>
     <strong>{selected.length === 1 && upgradeSlotName(selected[0],ru)+" · "}{headline}</strong>
     {statusMessage && <span>{statusMessage}</span>}

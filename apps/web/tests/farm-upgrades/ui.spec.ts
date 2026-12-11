@@ -824,7 +824,7 @@ test("chest search reports a verdict beside the button after progress, with no s
   await expect(outcome).toContainText(ru?"Не удалось сравнить":"Could not compare");
   state.value={...none,coverage:{...none.coverage,simulations:0,exactVariants:0}};
   await button.click();
-  await expect(outcome).toContainText(ru?"Нет подходящих вещей":"No eligible gear");
+  await expect(outcome).toContainText(ru?"Не нашли, что можно пофармить":"No confirmed gear to farm");
   state.value=result([chest]);
   await button.click();
   await expect(outcome).toContainText(ru?"Грудь · Есть замена":"Chest · Upgrade found");
@@ -857,4 +857,34 @@ test("equipped chest from the character menu keeps the result next to search",as
   await search.click();
   await expect(chest).toHaveAttribute("data-replacement","true");
   await expect(summary).toContainText(ru?"Есть замена":"Upgrade found");
+});
+
+test("level 81 chest search explains locked raid and unverified dungeon access", async ({page},info) => {
+  const ru=info.project.metadata.locale==="ru";
+  const chest={...good,slotType:"CHEST",verification:"scaling_unverified"};
+  const initial=result([]);
+  const state=await mockFarm(page,{
+    ...initial,
+    activities:[
+      {...location,variantsUnverified:0,targets:[]},
+      {...location,id:"unverified",access:"unlock_unverified",unlockLevel:88,targets:[chest]},
+      {...location,id:"raid",group:"raid",difficulty:"raid-finder",access:"level_locked",minLevel:90,targets:[]},
+    ],
+    coverage:{...initial.coverage,exactVariants:0,simulations:0},
+  });
+  await page.goto("/?lang="+info.project.metadata.locale);
+  const panel=page.locator("[data-gear-farm]");
+  await panel.locator('[data-upgrade-slot="CHEST"] input').check();
+  await panel.getByRole("button",{name:start}).click();
+  const outcome=panel.locator("[data-farm-outcome]");
+  await expect(outcome).toContainText(ru?"Не нашли, что можно пофармить":"No confirmed gear to farm");
+  await expect(outcome).toContainText(ru?"Уровень персонажа — 81":"Your character is level 81");
+  await expect(outcome).toContainText(ru?"90-й уровень":"level 90");
+  await expect(outcome).toContainText(ru?"не удалось подтвердить доступ":"could not be verified");
+  await expect(panel.locator('[data-upgrade-slot="CHEST"]')).not.toHaveAttribute("data-replacement","true");
+  expect(state.posts[0].selectedSlots).toEqual(["CHEST"]);
+  if(process.env.FARM_CHEST_SHOTS){
+    await page.evaluate(()=>document.fonts.ready);
+    await outcome.screenshot({path:process.env.FARM_CHEST_SHOTS+"/"+info.project.name+".png"});
+  }
 });
