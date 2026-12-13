@@ -9,6 +9,19 @@ import (
 	"testing"
 )
 
+func TestTankReportRetainsEvidenceWithoutTimelineCharts(t *testing.T) {
+	for _, mode := range []string{"magic", "melee", "mixed"} {
+		input := nativeGearInput(t)
+		input.tankProfile = mode
+		args := (&SimCEngine{iterations: 750}).arguments(input, "out", "armory")
+		for _, required := range []string{"report_details=1", "json=out,version=2,full_states=0", "buff_uptime_timeline=0", "buff_stack_uptime_timeline=0"} {
+			if !slices.Contains(args, required) {
+				t.Fatalf("%s missing %s", mode, required)
+			}
+		}
+	}
+}
+
 func TestTankProfiles(t *testing.T) {
 	for _, mode := range []string{"magic", "melee"} {
 		input := nativeGearInput(t)

@@ -713,6 +713,12 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 	if isAuctionMeasurement(input) && input.tankProfile == "" {
 		details = 0
 	}
+	fullStates := details
+	if input.tankProfile != "" {
+		// Tank validation reads per-fight rates, enemy hits and stagger totals.
+		// It does not consume action snapshots or buff timeline charts.
+		fullStates = 0
+	}
 	args := []string{
 		profilePath,
 		fmt.Sprintf("iterations=%d", e.iterationBudget(input)),
@@ -720,7 +726,7 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 		fmt.Sprintf("desired_targets=%d", input.Targets),
 		"vary_combat_length=0", "fixed_time=1", "threads=1", "deterministic=1",
 		"calculate_scale_factors=0", fmt.Sprintf("report_details=%d", details), "fight_style=Patchwerk",
-		fmt.Sprintf("json=%s,version=2,full_states=%d", reportPath, details),
+		fmt.Sprintf("json=%s,version=2,full_states=%d", reportPath, fullStates),
 	}
 	if input.withoutSeasonSet {
 		args = append(args, "set_bonus=midnight_season_2_2pc=0/midnight_season_2_4pc=0")
@@ -763,7 +769,7 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 		}
 	}
 	if input.tankProfile != "" {
-		args = append(args, "role=tank", "enemy=GearTest")
+		args = append(args, "role=tank", "enemy=GearTest", "buff_uptime_timeline=0", "buff_stack_uptime_timeline=0")
 		args = append(args, "actions="+tankActions(input.tankProfile))
 		if input.tankSeed != "" {
 			args = append(args, "seed="+input.tankSeed)
