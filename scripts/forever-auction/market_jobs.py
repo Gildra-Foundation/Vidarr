@@ -103,6 +103,7 @@ class Jobs:
     def __init__(self,state,revision=None):
         self.revision=revision
         self.wake = threading.Event()
+        self.path = Path(state)/"jobs.sqlite"
         # A single supervisor writes immutable samples, HTTP threads only read.
         self.recent_seconds = ()
         self.started = None
@@ -119,7 +120,6 @@ class Jobs:
             return None
         return 15 * math.ceil((typical * ahead - spent) / 15)
 
-        self.path = Path(state)/"jobs.sqlite"
 
     @contextmanager
     def connect(self):
