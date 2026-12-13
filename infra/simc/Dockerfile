@@ -20,7 +20,8 @@ RUN git init \
 # The market uses proofs tied to its exact DBC. Role simulations use the
 # season's newer DBC in a separate executable and never share item caches.
 FROM simc-toolchain AS role-build
-COPY infra/simc/tank-rates.patch /tmp/
+RUN apt-get update && apt-get install -y --no-install-recommends bolt-19 && rm -rf /var/lib/apt/lists/*
+COPY infra/simc/tank-rates.patch infra/simc/role-spells.patch infra/simc/layout-roles.sh /tmp/
 ARG ROLE_SIMC_REF=8845492f54f3bf191ad79c09491c0c69d034ab28
 # Upstream already initializes content_tuning_id and now sums repeated
 # stat fields. Verify both patched translation units against the audited tree.
@@ -33,8 +34,9 @@ RUN git init \
     && git apply /tmp/batch-initialization.patch /tmp/auction-armor-reads.patch \
     && echo 'cb930a135d8b5ed71e82008a8e81fe5074f3493f4e06a7c28ef47da7c1d88748  engine/report/json/report_json.cpp' | sha256sum -c - \
     && echo 'feb7f88b03b8460e36e360053f2496a2c24c66335cf875eb9acd0b33324d1681  engine/dbc/sc_item_data.cpp' | sha256sum -c - \
-    && git apply /tmp/tank-rates.patch \
-    && make -C engine release -j3 SC_NO_NETWORKING=1
+    && git apply /tmp/tank-rates.patch /tmp/role-spells.patch \
+    && make -C engine release -j3 SC_NO_NETWORKING=1 OPTS=-Wl,--emit-relocs \
+    && sh /tmp/layout-roles.sh
 
 FROM golang:1.26.6-bookworm AS worker-build
 WORKDIR /src
