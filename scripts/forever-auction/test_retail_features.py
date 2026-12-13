@@ -37,8 +37,12 @@ class Parity(unittest.TestCase):
         return run(Combat(),self.p,self.catalog,self.book,1,110000,[10,11],**kwargs)
 
     def test_quick_keeps_both_objectives_full_never_screens(self):
-        full = self.search(mode="full")
-        quick = self.search(mode="quick")
+        # Exercise noisy screening above the 24-combination exact boundary.
+        self.catalog = MarketCatalog([dict(id=i,name=str(i),type=11,scalingOptions={"0":{}}) for i in range(1,7)],[])
+        self.book = Buyouts([dict(id=100+i,item={"id":i},quantity=1,buyout=c)
+                             for i,c in [(2,10000),(3,100000),(4,5000),(5,3000),(6,2000)]],self.catalog.resolve)
+        full = self.search(direct_small=True,mode="full")
+        quick = self.search(direct_small=True,mode="quick")
         self.assertTrue(full["domainExhausted"])
         self.assertEqual(full["cut32"]+full["cut100"],0)
         self.assertGreater(quick["cut32"],0)
