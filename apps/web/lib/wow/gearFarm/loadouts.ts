@@ -134,6 +134,14 @@ export async function measureFarmSets(input: Run) {
         propose(greedy(gains.filter(o => !o.offer)));
         propose(greedy([...gains].sort((a,b) => (a.offer?.costCopper ?? 0) - (b.offer?.costCopper ?? 0))));
       }
+      // A positive but noisy single swap may become significant in a
+      // complete loadout. Measure it, never count its estimated gain.
+      const positive = measured.filter(o=>Number(o.target.deltaDps)>0);
+      if (positive.length>gains.length) {
+        propose(greedy(positive));
+        propose(greedy(positive,best));
+        propose(greedy(positive.filter(o=>!o.offer)));
+      }
       // A low solo score can hide a proc combination. Reserve a bounded
       // part of the first page for distinct pairs without unrelated gains.
       const pairStart = proposals.size;

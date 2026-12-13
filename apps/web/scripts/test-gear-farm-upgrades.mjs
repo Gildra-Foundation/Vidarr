@@ -180,3 +180,10 @@ assert(checked.pool.every(p=>p.measurement.iterations===750 && p.plan.deltaDps<=
 assert.equal(checked.baseline.iterations,750);
 await assert.rejects(verifyFinalists(both.plans,setsInput.settings,base100,prepared,
   async()=>base100,input.signal),/invalid_simulation_result/);
+
+const marginal=structuredClone(lateOptions);
+for(const o of marginal) Object.assign(o.target,{deltaDps:1,deltaPercent:0.01,marginPercent:0.1});
+const combined=await measureFarmSets({...setsInput,options:marginal,settings:{mode:"quick",objective:"dps"},
+  simulate:async p=>measurement(p.changes.length===2?10125:10001)});
+assert.equal(combined.winner.plan.deltaDps,125);
+assert(marginal.every(o=>o.target.verification==="not_upgrade"));
