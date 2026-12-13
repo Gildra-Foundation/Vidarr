@@ -134,6 +134,18 @@ export async function measureFarmSets(input: Run) {
         propose(greedy(gains.filter(o => !o.offer)));
         propose(greedy([...gains].sort((a,b) => (a.offer?.costCopper ?? 0) - (b.offer?.costCopper ?? 0))));
       }
+      // A low solo score can hide a proc combination. Reserve a bounded
+      // part of the first page for distinct pairs without unrelated gains.
+      const pairStart = proposals.size;
+      for (const [left,right] of [["TRINKET_1","TRINKET_2"],["FINGER_1","FINGER_2"],["MAIN_HAND","OFF_HAND"]]) {
+        const pool = (slot:string) => measured.filter(o=>o.candidate.slotType===slot).slice(0,4);
+        const a = pool(left), b = pool(right);
+        const before = proposals.size;
+        for (const x of a) for (const y of b) {
+          if (proposals.size-before >= 2 || proposals.size-pairStart >= cap/4) break;
+          propose([x,y]);
+        }
+      }
       // Count surviving worn pieces. Test both a threshold by itself and a
       // complete setup that keeps the matching worn slots.
       const worn = (input.equipment.equipped_items ?? []) as {slot?:{type:string}; set?: {item_set?: {id:number}}}[];

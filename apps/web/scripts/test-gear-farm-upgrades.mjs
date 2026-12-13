@@ -157,3 +157,15 @@ for(const mode of ["quick","full"]){
   assert(!narrowed.limited);
   console.log("PASS",mode,depth+1,"pages, 289 pairs, late winner, carry-over, reordered inputs and changed pool");
 }
+
+// Both top solo items lose to a proc pair that includes a lower ranked drop.
+const procOptions=structuredClone(lateOptions);
+for(const [i,o] of procOptions.entries()) {
+  o.target.deltaDps=-1-i;
+  o.measurement=measurement(9999-i);
+}
+const procIDs=[procOptions[0],procOptions[18]].map(x=>x.candidate.itemId);
+const procRun=await measureFarmSets({...setsInput,options:procOptions,settings:{mode:"quick",objective:"dps"},
+  simulate:async p=>measurement(procIDs.every(id=>p.changes.some(c=>c.itemId===id))?10500:9900)});
+assert.equal(procRun.winner.plan.deltaDps,500);
+assert(procRun.simulations<=16);
