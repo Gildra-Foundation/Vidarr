@@ -28,7 +28,7 @@ export function tankReading(row:{engine:string;iterations:number;tank?:Reading;f
 // Compare one replacement per slot in each round. Only the first eligible
 // option in the original EHP order can win, even if an earlier trial failed.
 async function compareTankOptions(options:FarmSimulationOption[],signal:AbortSignal,
-  measure:(option:FarmSimulationOption,alternate:boolean)=>Promise<TankTrial[]>,canQualify:boolean) {
+  measure:(option:FarmSimulationOption,alternate:boolean)=>Promise<TankTrial[]>,canQualify:boolean,capacity:1|2) {
   const slots=new Map<string,FarmSimulationOption[]>();
   for(const option of options){
     const slot=option.target.slotType;
@@ -36,15 +36,31 @@ async function compareTankOptions(options:FarmSimulationOption[],signal:AbortSig
     queue.push(option);
     slots.set(slot,queue);
   }
+  // A slot's next candidate depends on its predecessor. Independent slots
+  // can fill the gap after the fifth mixed seed without adding worker permits.
   for(let round=0;slots.size;round++){
-    for(const [slot,queue] of slots){
-      signal.throwIfAborted();
-      const option=queue[round];
-      const trials=await measure(option,round>0);
-      signal.throwIfAborted();
-      if(trials.length)option.target.tank=trials;
-      if(!canQualify||round+1===queue.length||supportsRoleRoute(option.target))slots.delete(slot);
-    }
+    const pending=Array.from(slots);
+    let next=0;
+    let failed=false;
+    const consume=async()=>{
+      while(!failed && next<pending.length){
+        signal.throwIfAborted();
+        const [slot,queue]=pending[next++];
+        const option=queue[round];
+        try{
+          const trials=await measure(option,round>0);
+          signal.throwIfAborted();
+          if(trials.length)option.target.tank=trials;
+          if(!canQualify||round+1===queue.length||supportsRoleRoute(option.target))slots.delete(slot);
+        }catch(error){
+          failed=true;
+          throw error;
+        }
+      }
+    };
+    const results=await Promise.allSettled(Array.from({length:Math.min(capacity,pending.length)},consume));
+    const failure=results.find(r=>r.status==="rejected");
+    if(failure)throw failure.reason;
   }
 }
 
@@ -120,8 +136,8 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
     readings.set(key,reading);
     return reading;
   };
-  // Keep the search order between items. Only independent simulations of
-  // the same loadout may overlap, and results are reduced in seed order.
+  // Reduce in seed order even when independent slots finish out of order.
+  let busy:TankWorkerBusy|undefined;
   const run=async(profiles:readonly Profile[],option?:FarmSimulationOption)=>{
     const requests:{profile:Profile;seed?:string;reading?:Reading}[]=[];
     for(const profile of profiles){
@@ -129,7 +145,6 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
       else requests.push({profile});
     }
     let next=0,mixedFailed=false;
-    let busy:TankWorkerBusy|undefined;
     const consume=async()=>{
       while(!busy&&next<requests.length){
         signal.throwIfAborted();
@@ -181,7 +196,7 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
     if(!ruledOut && baselines.has("mixed") && (!alternate || trials.length===2))
       await append(["mixed"]);
     return trials;
-  },canQualify);
+  },canQualify,capacity);
   progress({phase:"simulating",completed:executions,total:executions});
   return {executions,cacheHits};
 }

@@ -188,8 +188,20 @@ for(const mode of ["safe","worse","missing","baseFailed","baseDeath","mixedDeath
   const serial=await alternatives(mode);
   const parallel=await alternatives(mode,"2");
   assert.deepEqual(parallel.targets,serial.targets);
-  assert(parallel.calls.every(([id],i)=>i===0||parallel.calls[i-1][0]===id||
-    !parallel.calls.slice(0,i).some(([earlier])=>earlier===id)));
+  // Order within each slot must match serial execution, including retries.
+  for(const ids of [[0],[3,1,4],[2]]){
+    const inSlot=([id])=>ids.includes(id);
+    const actual=parallel.calls.filter(inSlot);
+    if(mode==="wrongSeed" && ids.includes(3)){
+      // The next seed may already be in flight when the third echo fails.
+      const mixed=actual.filter(([id,p])=>id===3 && p==="mixed");
+      assert.deepEqual(mixed.map(c=>c[2]),["31459","739391","2471101","3241701"].slice(0,mixed.length));
+      assert(mixed.length===3 || mixed.length===4);
+      assert.deepEqual(actual.filter(c=>c[2]!=="3241701"||c[0]!==3),serial.calls.filter(inSlot));
+    }else assert.deepEqual(actual,serial.calls.filter(inSlot));
+  }
+  if(mode==="safe")assert(parallel.calls.findIndex(([id])=>id===2) <
+    parallel.calls.findLastIndex(([id])=>id===3));
 }
 for(const capacity of ["offline","busy","3","0","unknown"])await alternatives("safe",capacity);
 await assert.rejects(alternatives("safe","aborted"),/cancelled/);
