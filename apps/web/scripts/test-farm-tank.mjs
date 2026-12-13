@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {tankReading} from "../lib/wow/gearFarm/tank.ts";
-const row={engine:"SimulationCraft 1210-01 · 2353129",fightLengthSeconds:120,iterations:750,
+const row={engine:"SimulationCraft 1210-01 · 8845492",fightLengthSeconds:120,iterations:750,
   tank:{profile:"magic",samples:749,dtps:22000,dtpsStandardError:65,healing:8170,absorption:4800,deaths:0}};
 assert.equal(tankReading(row,"magic",750).dtps,22000);
 for(const change of [{dtpsStandardError:undefined},{dtpsStandardError:-1},{profile:"melee"},{deaths:750},{dtps:NaN},{samples:750},{absorption:-1},{healing:undefined}])
@@ -16,6 +16,7 @@ assert.equal(roleBuildFor("tank",roleBuild),roleBuild);
 assert.equal(roleBuildFor("healer",roleBuild),roleBuild);
 assert.equal(roleBuildFor("melee"),undefined);
 assert.throws(()=>roleBuildFor("tank","12.1.5.00001"));
+assert.throws(()=>roleBuildFor("healer","12.1.7.71319"),/farm_rules_update_required/);
 const original=globalThis.fetch;
 const input={spec:"protection-warrior",characterLevel:90,signal:AbortSignal.timeout(10000),farmBuild:roleBuild,
   parallelBatches:true,batchLimit:64,offers:Array.from({length:32},(_,i)=>({slot:"neck",

@@ -19,8 +19,8 @@ type WorkerHandler struct{ engine SimulationEngine }
 func NewWorkerHandler(engine SimulationEngine) *WorkerHandler { return &WorkerHandler{engine: engine} }
 
 const roleBuildHeader = "X-Gildra-Farm-Build"
-const roleBuild = "12.1.7.71319"
-const roleEngineLabel = "SimulationCraft 1210-01 · 2353129"
+const roleBuild = "12.1.7.71401"
+const roleEngineLabel = "SimulationCraft 1210-01 · 8845492"
 
 // A request for a specific DBC cannot silently fall back to the market engine.
 func (h *WorkerHandler) farmEngine(w http.ResponseWriter, r *http.Request) SimulationEngine {

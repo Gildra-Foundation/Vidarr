@@ -14,7 +14,7 @@ from verify_tank_alternatives import require
 
 GROUPS = {"four": [250, 104, 66, 73], "pair": [268, 581]}
 PROFILES = ["melee", "magic", "mixed"]
-ENGINE = "SimulationCraft 1210-01 · 2353129"
+ENGINE = "SimulationCraft 1210-01 · 8845492"
 
 
 def read(path):

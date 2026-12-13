@@ -459,7 +459,7 @@ class Acceptance(unittest.TestCase):
                     tank,encounters=[],[]
                     for profile in ("melee","magic"):
                         base=dict(profile=profile,samples=749,deaths=0,dtps=10,dtpsStandardError=0,healing=0,absorption=0)
-                        tank.append(dict(engine="SimulationCraft 1210-01 · 2353129",before=base,after=base|dict(dtps=9)))
+                        tank.append(dict(engine="SimulationCraft 1210-01 · 8845492",before=base,after=base|dict(dtps=9)))
                         encounters.append(dict(profile=profile,kind="lower",delta=-1,margin=0))
                     measured.append(dict(currentItemId=0,itemId=item,slotType=slot,tank=tank))
                     decisions.append(dict(spec=spec,extra=empty,itemId=item,slot=slot,eligible=False,encounters=encounters))

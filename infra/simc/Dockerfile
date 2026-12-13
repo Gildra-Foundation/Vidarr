@@ -21,14 +21,14 @@ RUN git init \
 # season's newer DBC in a separate executable and never share item caches.
 FROM simc-toolchain AS role-build
 COPY infra/simc/tank-rates.patch /tmp/
-ARG ROLE_SIMC_REF=23531295509a45365c45538c209a764583879d9b
+ARG ROLE_SIMC_REF=8845492f54f3bf191ad79c09491c0c69d034ab28
 # Upstream already initializes content_tuning_id and now sums repeated
 # stat fields. Verify both patched translation units against the audited tree.
 RUN git init \
     && git remote add origin https://github.com/simulationcraft/simc.git \
     && git fetch --depth 1 origin "${ROLE_SIMC_REF}" \
     && git checkout --detach FETCH_HEAD \
-    && grep -Fq 'CLIENT_DATA_WOW_VERSION "12.1.7.71319"' engine/dbc/generated/client_data_version.inc \
+    && grep -Fq 'CLIENT_DATA_WOW_VERSION "12.1.7.71401"' engine/dbc/generated/client_data_version.inc \
     && git apply --exclude=engine/item/item.cpp -C1 /tmp/gear-metadata.patch \
     && git apply /tmp/batch-initialization.patch /tmp/auction-armor-reads.patch \
     && echo 'cb930a135d8b5ed71e82008a8e81fe5074f3493f4e06a7c28ef47da7c1d88748  engine/report/json/report_json.cpp' | sha256sum -c - \
