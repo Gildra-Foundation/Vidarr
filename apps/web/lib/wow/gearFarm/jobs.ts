@@ -1,4 +1,5 @@
 import "server-only";
+import { queueSeconds } from "./wait";
 import { farmArchive, archiveLifetime } from "./archive";
 import { farmScopeKey, parseFarmJob } from "./recovery";
 import { randomUUID } from "node:crypto";
@@ -31,10 +32,16 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
   // The store admits at most two tasks, so at most one can be waiting here.
   let tankOwner: Job | undefined;
   let tankWait: {job:Job; resume:()=>void} | undefined;
-  const view = (job: Job) => ({
-    ...snapshot(job),
-    ...(job.status === "queued" ? { queuePosition: tankWait?.job===job ? 1 : queue.indexOf(job.id) + (tankWait ? 2 : 1) } : {})
-  });
+  const samples: number[] = [];
+  const active = new Map<Job, number>();
+  const view = (job: Job): ReturnType<typeof snapshot> & Pick<GearFarmJob,"queuePosition"|"waitSeconds"> => {
+    if (job.status !== "queued") return snapshot(job);
+    const queuePosition = tankWait?.job===job ? 1 : queue.indexOf(job.id) + (tankWait ? 2 : 1);
+    const ages = [...active].filter(([entry]) => entry.status === "running" &&
+      (tankWait?.job !== job || entry === tankOwner)).map(([,start]) => now()-start);
+    const waitSeconds = queueSeconds(samples, ages, queuePosition);
+    return { ...snapshot(job), queuePosition, ...(waitSeconds ? {waitSeconds} : {}) };
+  };
   let running = 0;
   const retainUntil = (job: Partial<Identity>) => Math.max(now(), Number(job.clientRequestId?.split(":", 1)[0]) || 0) + retention;
   const archive = (owner: string, scope: GearFarmScope) => farmArchive(JSON.stringify(["job",owner,farmScopeKey(scope)]));
@@ -105,6 +112,19 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
         if (!job || job.status !== "queued") continue;
         job.status = "running";
         job.expiresAt = now() + deadline;
+        active.set(job, now());
+        let tick = now(), warned = false;
+        const report = (state: string) => console.info(JSON.stringify({
+          event: "gear_search", game: "retail", state, activeMs: now()-active.get(job)!,
+          totalMs: now()-job.createdAt, depth: queue.length + Number(!!tankWait)
+        }));
+        const watchdog = setInterval(() => {
+          if (!warned && job.status === "running" && now()-tick >= 120_000) {
+            warned = true;
+            report("stalled");
+          }
+        }, 30_000);
+        watchdog.unref();
         const expire = () => job.controller.abort(new Error("plan_timed_out"));
         let timeout = setTimeout(expire, deadline);
         let abort: (() => void) | undefined;
@@ -121,6 +141,7 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
               const remaining = job.expiresAt - now();
               if (remaining <= 0) throw new Error("plan_timed_out");
               clearTimeout(timeout);
+              const paused = now();
               job.status = "queued";
               job.expiresAt = now() + retention;
               timeout = setTimeout(expire, retention);
@@ -129,6 +150,8 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
               if (job.expiresAt <= now()) throw new Error("plan_timed_out");
               // Restore only the unused active time. Profile loading counts.
               clearTimeout(timeout);
+              active.set(job, active.get(job)! + (now()-paused));
+              tick = now();
               job.status = "running";
               job.expiresAt = now() + remaining;
               timeout = setTimeout(expire, remaining);
@@ -137,6 +160,10 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
           };
           const task = job.task!(signal, progress => {
             if (!signal.aborted && job.status === "running" && jobs.get(job.id) === job) {
+              if (!job.progress || progress.completed !== job.progress.completed || progress.phase !== job.progress.phase) {
+                tick = now();
+                warned = false;
+              }
               const preview=progress.preview??job.progress?.preview;
               job.progress=preview?{...progress,preview}:progress;
             }
@@ -159,6 +186,13 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
           const message = error instanceof Error ? error.message : "";
           job.error = /^[a-z_]{3,80}$/.test(message) ? message : "farm_plan_unavailable";
         } finally {
+          clearInterval(watchdog);
+          if (job.status === "completed") {
+            samples.push(now()-active.get(job)!);
+            if (samples.length > 30) samples.shift();
+          }
+          report(job.status);
+          active.delete(job);
           forget(job);
           clearTimeout(timeout);
           if (tankOwner === job) tankOwner = undefined;

@@ -127,6 +127,7 @@ export type GearFarmInput = {
 } & Partial<GearFarmSettings>;
 export type GearFarmJob = {
   queuePosition?: number;
+  waitSeconds?: number;
   id: string;
   status: "queued" | "running" | "completed" | "failed" | "cancelled";
   progress: FarmProgress | null;
