@@ -31,6 +31,7 @@ import { enhanceFarmSet } from "./enhancements";
 import { discoverFarmMarket } from "./market";
 import { recheckFarmPlans } from "./recheck";
 import { measureFarmSets, selectFarmPlans } from "./loadouts";
+import {verifyFinalists} from "./finalists";
 import {compareEncounters} from "./compare";
 import { farmMeasurements } from "./measurement";
 import { parseAuctionGearEncounter } from "../auctionGearScenarios";
@@ -211,7 +212,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const tankRuns=role==="tank"?await measureTanks(rewards.options,armory,loadout,theme.slug,signal,progress):{executions:0,cacheHits:0};
   const encounter = parseAuctionGearEncounter(settings);
   const profileFingerprint = createHash("sha256").update(JSON.stringify(["retail",owner??character.accountId,armory])).digest("hex");
-  const precision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
+  let precision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
   // Weights rank the shortlist only. When every option will be simulated
   // there is no selection decision for the extra stat probes to inform.
   const limit=settings.mode==="full"?128:32;
@@ -279,7 +280,17 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       enhanced = { status: "unavailable", simulations: 0, plans: [], checked:0 };
     }
   }
-  const pool = [...(sets?.plans ?? []), ...(enhanced?.plans ?? [])];
+  let pool = [...(sets?.plans ?? []), ...(enhanced?.plans ?? [])];
+  let finalStats={executions:0,cacheHits:0};
+  if (precision==="auction-candidate" && confirmation.baseline && pool.length) {
+    precision="auction-finalist";
+    const finalRun=createMeasurements(encounter);
+    const checked=await verifyFinalists(pool,settings,confirmation.baseline,preparedByResult,finalRun.simulate,signal);
+    pool=checked.pool;
+    confirmation.baseline=checked.baseline;
+    confirmation.baselineDps=checked.baseline.dps;
+    finalStats=finalRun.stats();
+  }
 
   for (const activity of activities) {
     activity.variantsUnverified = new Set(activity.targets.filter(t => t.verification === "scaling_unverified").map(t => t.itemId)).size;
@@ -307,6 +318,8 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     extra.cacheHits+=probes.cacheHits;
   }
   const stats=measurements.stats();
+  extra.executions+=finalStats.executions;
+  extra.cacheHits+=finalStats.cacheHits;
   sets?.save(ranked?.finalists ?? []);
   if (enhanced?.plans.length && !valid.some(p=>p.plan.consumables?.length)) enhanced.status = "unavailable";
   return {

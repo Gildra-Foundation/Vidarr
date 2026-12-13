@@ -169,3 +169,14 @@ const procRun=await measureFarmSets({...setsInput,options:procOptions,settings:{
   simulate:async p=>measurement(procIDs.every(id=>p.changes.some(c=>c.itemId===id))?10500:9900)});
 assert.equal(procRun.winner.plan.deltaDps,500);
 assert(procRun.simulations<=16);
+
+const {verifyFinalists}=await import("../lib/wow/gearFarm/finalists.ts");
+const base100={...measurement(10000),iterations:100};
+const prepared=new WeakMap([[base100,{changes:[]}]]);
+for(const row of both.plans) prepared.set(row.measurement,{changes:row.options});
+const checked=await verifyFinalists(both.plans,setsInput.settings,base100,prepared,
+  async p=>measurement(p.changes.length===2?9900:10000),input.signal);
+assert(checked.pool.every(p=>p.measurement.iterations===750 && p.plan.deltaDps<=0));
+assert.equal(checked.baseline.iterations,750);
+await assert.rejects(verifyFinalists(both.plans,setsInput.settings,base100,prepared,
+  async()=>base100,input.signal),/invalid_simulation_result/);
