@@ -1,0 +1,2324 @@
+{
+  "hashes": {
+    "https://raw.githubusercontent.com/wowsims/forever/b493565a7fd2627997bb742643b360eb11ef4d6d/assets/database/db.json": "46809bdbf6b220fc0ceef929222374082b16c48b3de92b9b9a7138fd1de7739d",
+    "https://wowforeverraid.com/raid-loot": "401d7e18c507b06cbe17ee39d4b95182c3831c205d20d2c3802a62ab1acebc78",
+    "https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/barrow-deeps/page-data.json": "d5e7ac78129e06baa4e021d8c2c62684bb7fad2890a99b3b55d30eb5c8ce4716",
+    "https://www.neverff.com/wow-forever/raids/barrow-deeps": "8641637c550704c10e864743b44ede1d9145be342320f6175209a8d3fb0f5fb9",
+    "https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/hyjal-summit/page-data.json": "1d2128609bd03d180069dcb966bc979975b48ee866bd5fc297ab2c7f7c82fa13",
+    "https://www.neverff.com/wow-forever/raids/hyjal-summit": "4dc3fbef77f15a1bffbf80830787ac83d1150dd49ca49415d1393c3927896b07",
+    "https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/onyxia-s-lair/page-data.json": "f9a3970d99f10c4ddfd35cc855153701551b259bafe4bc4eb077f3c473eebcfe",
+    "https://www.neverff.com/wow-forever/raids/onyxias-lair": "11202d07730ed0ae553dd339fe599a59da2f365786c92fce8dffc0b37e067a12"
+  },
+  "raids": {
+    "barrow-deeps": {
+      "zoneId": 16871,
+      "bosses": {
+        "Chillhowl": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+            "https://wowforeverraid.com/raid-loot#barrow-chillhowl",
+            "https://www.neverff.com/wow-forever/raids/barrow-deeps"
+          ],
+          "rows": [
+            {
+              "id": 18204,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 277172,
+              "refs": [
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 278555,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278607,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278611,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278615,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278616,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278656,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278657,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278666,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 279493,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            }
+          ]
+        },
+        "Elder Tangleclaw": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+            "https://wowforeverraid.com/raid-loot#barrow-elder-tangleclaw",
+            "https://www.neverff.com/wow-forever/raids/barrow-deeps"
+          ],
+          "rows": [
+            {
+              "id": 277175,
+              "refs": [
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 278668,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278669,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278947,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278958,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278959,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278960,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278961,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278962,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278963,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 279497,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "Khalith the Dreadspinner": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+            "https://wowforeverraid.com/raid-loot#barrow-khalith-the-dreadspinner",
+            "https://www.neverff.com/wow-forever/raids/barrow-deeps"
+          ],
+          "rows": [
+            {
+              "id": 277174,
+              "refs": [
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 278659,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278660,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278664,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278934,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278935,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278936,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278938,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278939,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278942,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 279496,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "Well of Sorrow": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+            "https://wowforeverraid.com/raid-loot#barrow-well-of-sorrow",
+            "https://www.neverff.com/wow-forever/raids/barrow-deeps"
+          ],
+          "rows": [
+            {
+              "id": 277178,
+              "refs": [
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 278661,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278667,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278927,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278928,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278929,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278930,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278931,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278932,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278933,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 279495,
+              "refs": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "Amethrax": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+            "https://wowforeverraid.com/raid-loot#barrow-amethrax",
+            "https://www.neverff.com/wow-forever/raids/barrow-deeps"
+          ],
+          "rows": [
+            {
+              "id": 277179,
+              "refs": [
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 278614,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278658,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278662,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278663,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278914,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278918,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278919,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278920,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278921,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 279494,
+              "refs": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "Del’lynar Songwood": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+            "https://wowforeverraid.com/raid-loot#barrow-del-lynar-songwood",
+            "https://www.neverff.com/wow-forever/raids/barrow-deeps"
+          ],
+          "rows": []
+        },
+        "Ravus and Darlissa": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+            "https://wowforeverraid.com/raid-loot#barrow-ravus-and-darlissa",
+            "https://www.neverff.com/wow-forever/raids/barrow-deeps"
+          ],
+          "rows": []
+        },
+        "Sonya Darkhallow": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+            "https://wowforeverraid.com/raid-loot#barrow-sonya-darkhallow",
+            "https://www.neverff.com/wow-forever/raids/barrow-deeps"
+          ],
+          "rows": []
+        }
+      }
+    },
+    "hyjal-summit": {
+      "zoneId": 16597,
+      "bosses": {
+        "Bandalar": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-bandalar",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 18202,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278202,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278203,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278204,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278205,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278206,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278207,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278208,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278209,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278210,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278211,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278212,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278213,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278214,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278215,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278496,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278509,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278513,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278519,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "Ancient of Decay": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-ancient-of-decay",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 272403,
+              "refs": [
+                1
+              ],
+              "excluded": "needsCorroboration"
+            },
+            {
+              "id": 278216,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278217,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278236,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278237,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278238,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278239,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278240,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278247,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278248,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278250,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278251,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278253,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278270,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278271,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278497,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278511,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 279484,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 279485,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 279486,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "Time-Lost Battalion": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-time-lost-battalion",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 278218,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278254,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278255,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278256,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278257,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278258,
+              "refs": [
+                0
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278259,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278260,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278263,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278264,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278266,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278267,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278268,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278269,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278498,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278520,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278526,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278539,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 279489,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "Sylvestris Dusksong": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-sylvestris-dusksong",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 18203,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278219,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278220,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278272,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278273,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278274,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278275,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278277,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278278,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278280,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278294,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278295,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278296,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278297,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278298,
+              "refs": [
+                0
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278537,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278546,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278547,
+              "refs": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "Old Gloomlurker": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-old-gloomlurker",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 278226,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278227,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278413,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278414,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278416,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278417,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278418,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278419,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278420,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278421,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278422,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278424,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278425,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278426,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278503,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278508,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278510,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278514,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "Gharalis the Abyssal": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-gharalis-the-abyssal",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 278228,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278428,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278430,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278431,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278432,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278433,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278434,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278435,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278436,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278438,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278439,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278440,
+              "refs": [
+                0,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278441,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278442,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278504,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278545,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 279491,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 279492,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 280206,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            }
+          ]
+        },
+        "Kathris the Haunted": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-kathris-the-haunted",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 278229,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278445,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278449,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278450,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278453,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278463,
+              "refs": [
+                0,
+                2
+              ]
+            },
+            {
+              "id": 278474,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278505,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 279028,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 279029,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 279030,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            }
+          ]
+        },
+        "Anara Chillwind": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-anara-chillwind",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 278221,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278299,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278300,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278301,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278302,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278303,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278304,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278305,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278306,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278307,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278308,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278309,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278310,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278311,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278500,
+              "refs": [
+                0,
+                2
+              ]
+            },
+            {
+              "id": 278524,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278538,
+              "refs": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        "Elder Minderel": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-elder-minderel",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 278222,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278312,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278313,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278314,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278315,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278316,
+              "refs": [
+                0
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278317,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278318,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278319,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278320,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278322,
+              "refs": [
+                1
+              ],
+              "excluded": "needsCorroboration"
+            },
+            {
+              "id": 278480,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278501,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278541,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278542,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "Tracker Stillwind": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-tracker-stillwind",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 16665,
+              "refs": [
+                1
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 278224,
+              "refs": [
+                0
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278389,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278390,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278410,
+              "refs": [
+                0,
+                2
+              ]
+            },
+            {
+              "id": 278411,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278412,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278451,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278502,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 279040,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 279041,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 279042,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            }
+          ]
+        },
+        "Council of Thorns": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-council-of-thorns",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 278443,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278455,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278456,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278506,
+              "refs": [
+                0
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 279488,
+              "refs": [
+                0
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 279490,
+              "refs": [
+                0
+              ]
+            }
+          ]
+        },
+        "Nythus the Dreambound": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-nythus-the-dreambound",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 278394,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278395,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278405,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278429,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278461,
+              "refs": [
+                0
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278464,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278473,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278475,
+              "refs": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "The Wild King": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+            "https://wowforeverraid.com/raid-loot#hyjal-the-wild-king",
+            "https://www.neverff.com/wow-forever/raids/hyjal-summit"
+          ],
+          "rows": [
+            {
+              "id": 278477,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278488,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 279024,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 279025,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 279026,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 280213,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "effectOrSet"
+            }
+          ]
+        }
+      }
+    },
+    "onyxias-lair": {
+      "zoneId": 2159,
+      "bosses": {
+        "Onyxia": {
+          "urls": [
+            "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+            "https://wowforeverraid.com/raid-loot#onyxia-onyxia",
+            "https://www.neverff.com/wow-forever/raids/onyxias-lair",
+            "https://raw.githubusercontent.com/wowsims/forever/b493565a7fd2627997bb742643b360eb11ef4d6d/assets/database/db.json"
+          ],
+          "rows": [
+            {
+              "id": 15410,
+              "refs": [
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 17064,
+              "refs": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 17067,
+              "refs": [
+                1,
+                2,
+                3
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 17068,
+              "refs": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 17075,
+              "refs": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 17078,
+              "refs": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": 17966,
+              "refs": [
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 18205,
+              "refs": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 18422,
+              "refs": [
+                1
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 18423,
+              "refs": [
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 18705,
+              "refs": [
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 18813,
+              "refs": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": 228162,
+              "refs": [
+                0,
+                1
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 228165,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 228166,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278548,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278549,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278550,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 278551,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "effectOrSet"
+            },
+            {
+              "id": 278552,
+              "refs": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": 278553,
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": 279031,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 279032,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 279033,
+              "refs": [
+                0,
+                1,
+                2
+              ],
+              "excluded": "outsideCombatDB"
+            },
+            {
+              "id": 279047,
+              "refs": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
