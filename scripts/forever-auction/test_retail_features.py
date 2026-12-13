@@ -111,7 +111,7 @@ class Parity(unittest.TestCase):
             job=jobs.add("me",dict(profile="private"))
             jobs.take()
             jobs.pin(job,dict(auctions=[1]),time.time()+60,"release")
-            jobs.checkpoint(job,dict(cursor="50"))
+            jobs.checkpoint(job,dict(cursor="50",elapsedSeconds=21600))
             jobs.initialize()
             self.assertTrue(jobs.get(job,"me")["canResume"])
             with self.assertRaises(ValueError):
@@ -120,6 +120,7 @@ class Parity(unittest.TestCase):
             self.assertFalse(jobs.get(job,"me")["canResume"])
             self.assertEqual(jobs.pinned(new),dict(auctions=[1]))
             self.assertEqual(jobs.get(new,"me")["cursor"],"50")
+            self.assertEqual(jobs.get(new,"me")["elapsedSeconds"],0)
             self.assertNotIn("profile",str(jobs.get(new,"me")))
             self.assertEqual(jobs.take(),new)
             jobs.stop(new,"me")

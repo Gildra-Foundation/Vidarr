@@ -157,8 +157,13 @@ class Jobs:
                 raise ValueError("Search unavailable or prices expired")
             self.check_queue(db,owner)
             new = secrets.token_hex(16)
+            # A user-requested continuation gets a new CPU time window.
+            # Automatic queue turns keep the original cumulative deadline.
+            checkpoint=json.loads(row["result"])
+            checkpoint["elapsedSeconds"]=0
+            checkpoint.pop("restarted",None)
             db.execute("INSERT INTO jobs VALUES (?,?,?,'queued',?,?,NULL)",
-                       (new,owner,time.time(),row["input"],row["result"]))
+                       (new,owner,time.time(),row["input"],json.dumps(checkpoint)))
             db.execute("UPDATE resume SET job=? WHERE job=?",(new,job))
         self.wake.set()
         return new
