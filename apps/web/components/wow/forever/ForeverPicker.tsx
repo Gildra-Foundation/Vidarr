@@ -27,6 +27,7 @@ import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import type { Lang } from "@/lib/i18n-paths";
 import {instanceName} from "./instanceLocalization";
 import {dropBossName} from "./dropBossNames";
+import { foreverEmpty } from "@/lib/wow/gear/foreverOutcome";
 import { foreverPickerCopy, pickerFailure } from "./foreverPickerCopy";
 import styles from "./foreverPicker.module.css";
 
@@ -184,7 +185,7 @@ function UsePreview({id,ru,equipped}:{id:UseId;ru:boolean;equipped:boolean}) {
   </details>;
 }
 
-function Recommendation({ engineRevision, effectRevision, row, freeLead, value, lang, finished, records,checks,native,setEffect,observedRates={} }: { engineRevision?:string;effectRevision?:string; freeLead?:number|null;setEffect?:SetEffect;native?:NativeCheck;observedRates?:FrequencyBook;checks?:ReturnType<typeof useProgress>;records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
+function Recommendation({ emptyMessage, engineRevision, effectRevision, row, freeLead, value, lang, finished, records,checks,native,setEffect,observedRates={} }: { emptyMessage?:string;engineRevision?:string;effectRevision?:string; freeLead?:number|null;setEffect?:SetEffect;native?:NativeCheck;observedRates?:FrequencyBook;checks?:ReturnType<typeof useProgress>;records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
   const ru=lang==="ru";
   const copy=foreverPickerCopy[lang];
   const fmt=(n:number,d=2)=>n.toLocaleString(lang,{maximumFractionDigits:d});
@@ -193,7 +194,7 @@ function Recommendation({ engineRevision, effectRevision, row, freeLead, value, 
   const [minutes,setMinutes]=useState<Record<string,string>>({});
   const {attempts,estimates}=farmTimes(observedRates,finished&&row?row.changes:[],minutes,checks?.done??[]);
   const slotLabel=(slot:string)=>ru?slotRu[slots.indexOf(slot)]??slot:slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2");
-  const content = !row ? <p>{finished ? copy.noGain :
+  const content = !row ? <p>{finished ? emptyMessage ?? copy.noGain :
       copy.waiting}</p> : <>
       <strong>{value ? formatDps(row.gainPerGold ?? 0,lang,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
       <p>{row.gain>=0?"+":""}{formatDps(row.gain,lang)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {formatDps(row.gainStandardError,lang)}</span>} · {gold(row.copper)}</p>
@@ -425,7 +426,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const gap=quick && job?.bestDps ? job.bestDps.dps-quick.bestDps.dps : 0;
   const number=(n:number,digits=2)=>n.toLocaleString(lang,{maximumFractionDigits:digits});
   function accepted(row?:Winner|null) {
-    if (!row?.changes.length) return null;
+    if (!row?.changes.length || (row.copper>0 && (pending || historical))) return null;
     try {
       return checkForeverResult(row,job?.slots??[],job?.budgetCopper??0) ? row : null;
     } catch { return null; }
@@ -561,7 +562,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {pending ? <div className={styles.status}><AuctionProgress key={job.id} stageKey={(job.stage??job.state)+String(job.roundIterations??"")} locale={lang} label={stage} counted={progress}/>
         <AtlasButton variant="secondary" disabled={busy} onClick={cancel}>{t("Stop search","Остановить")}</AtlasButton></div> :
         <p role="status">{job.state==="done"?(job.domainExhausted?t("All eligible combinations checked.","Проверены все допустимые сочетания."):
-          t("Quick search complete.","Быстрый подбор завершён.")):t("Search incomplete.","Поиск не завершён.")} {job.reason}</p>}
+          t("Quick search complete.","Быстрый подбор завершён.")):t("Search incomplete.","Поиск не завершён.")} {job.reason==="Auction offers changed. Run the search again." ? t(job.reason,"Лоты изменились. Запустите поиск заново.") : job.reason}</p>}
       {!pending && job.canResume && <AtlasButton variant="secondary" disabled={busy} onClick={resume}>
         {t("Resume search","Продолжить подбор")}</AtlasButton>}
       {job.primary && <p>{t("Main encounter","Основной бой")} · {encounterName(job.primary)}</p>}
@@ -576,7 +577,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {job.scored!==undefined && <p>{t("Verified loadouts","Проверено сборок")} · {job.scored.toLocaleString(lang)}
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
-      {(pending||job.state==="done")&&<div className={styles.results}><Recommendation engineRevision={job.engineRevision} effectRevision={job.effectRevision} key={job.id+"-dps"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.native} setEffect={job.setEffects?.bestDps} row={bestDps} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation engineRevision={job.engineRevision} effectRevision={job.effectRevision} key={job.id+"-value"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.nativeValue} setEffect={job.setEffects?.bestValue} row={bestValue} freeLead={noPurchaseAdvantage(bestDps,bestValue)} finished={job.state==="done"} value/>}</div>}
+      {(pending||job.state==="done")&&<div className={styles.results}><Recommendation emptyMessage={historical && job.bestDps?.copper ? t("Refresh auction prices to verify this purchase.","Обновите цены повторным поиском.") : foreverEmpty(job,lang)} engineRevision={job.engineRevision} effectRevision={job.effectRevision} key={job.id+"-dps"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.native} setEffect={job.setEffects?.bestDps} row={bestDps} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation emptyMessage={historical ? t("Refresh auction prices to verify this purchase.","Обновите цены повторным поиском.") : t("No paid upgrade confirmed.","Платного улучшения не найдено.")} engineRevision={job.engineRevision} effectRevision={job.effectRevision} key={job.id+"-value"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.nativeValue} setEffect={job.setEffects?.bestValue} row={bestValue} freeLead={noPurchaseAdvantage(bestDps,bestValue)} finished={job.state==="done"} value/>}</div>}
       <RouteJournal sync={options?.signedIn&&job.profileKey?checks:undefined} key={job.id} ru={ru} places={[...destinations.values()]}/>
       {checks.failed && <p role="status">{t("Review the latest checks and retry.","Проверьте отметки и повторите изменение.")}</p>}
       {quick && job.bestDps && <div className={styles.weights}>
