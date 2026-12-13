@@ -149,7 +149,7 @@ async function alternatives(mode,capacity="1",owner) {
       controller.signal,p=>progress.push(p),owner);
     assert.equal(health,1);
     assert.equal(active,0);
-    assert.equal(peak,capacity==="2"?2:1);
+    assert.equal(peak,capacity==="2" && calls.length>1?2:1);
     assert.equal(n,calls.length);
     if(!owner&&!mode.startsWith("repeat"))assert.equal(cacheHits,0);
     assert.deepEqual(progress.at(-1),{phase:"simulating",completed:n,total:n});
@@ -232,3 +232,32 @@ assert.equal(repeatOwner.calls.length,1);
 assert.deepEqual(repeatOwner.targets,coldOwner.targets);
 assert.equal(repeatOwner.cacheHits,coldOwner.calls.length-1);
 assert.equal((await alternatives("safe","1","second")).cacheHits,0);
+
+import {mkdtempSync,readFileSync,readdirSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {randomUUID} from "node:crypto";
+const stateDir=mkdtempSync(join(tmpdir(),"tank-archive-"));
+const originalNow=Date.now;
+const start=originalNow();
+process.env.AUTH_SECRET=randomUUID();
+process.env.GILDRA_AUCTION_STATE_DIR=stateDir;
+try{
+  const owner="private-tank-test";
+  const first=await alternatives("safe","2",owner);
+  const dir=join(stateDir,"gear-farm-v3");
+  const file=readFileSync(join(dir,readdirSync(dir)[0]));
+  for(const field of ["dtps",owner,"brewmaster-monk"])assert(!file.includes(field));
+  Date.now=()=>start+10*60_000;
+  const resumed=await alternatives("safe","2",owner);
+  assert.equal(resumed.calls.length,1);
+  assert.deepEqual(resumed.targets,first.targets);
+  assert.equal((await alternatives("safe","2","different")).cacheHits,0);
+  assert.equal((await alternatives("baseDeath","2",owner)).cacheHits,0);
+  Date.now=()=>start+42*60_000;
+  assert.equal((await alternatives("safe","2",owner)).cacheHits,0);
+  console.log("PASS encrypted tank readings, live baseline mismatch, expiry and owner isolation");
+}finally{
+  Date.now=originalNow;
+  rmSync(stateDir,{recursive:true,force:true});
+}
