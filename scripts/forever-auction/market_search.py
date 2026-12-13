@@ -234,6 +234,14 @@ def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None,m
     return list(dict.fromkeys([original,*singles[:reserved],*beam,*singles[reserved:]]))[:limit]
 
 
+def free_finalists(rows, scores, budget, domain_size):
+    # Only wide zero-cost searches have a single objective. Rank complete
+    # outfits after the paired screen, never individual items or profiles.
+    if budget or domain_size <= 72 or len(rows) <= 8:
+        return rows
+    return sorted(rows, key=lambda row: -statistics.mean(scores[row[0]][:100]))[:8]
+
+
 def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick",iterations=750,
         limit=72,seed=3241701,allowed=None,publish=None,check_cancel=None,weight_cache=None,
         primary=None,comparisons=(),resume=None,set_bundle=None,direct_small=False):
@@ -490,6 +498,9 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 if screen_rounds:
                     scores={g:statistics.mean(row) for (g,_),row in zip(screened,samples,strict=True)}
                     candidates.sort(key=lambda pair:-scores[pair[0]])
+                    finalists=free_finalists(candidates,dict(zip((g for g,_ in screened),samples,strict=True)),budget,domain_size)
+                    status["shortlistSkipped"]=len(candidates)-len(finalists)
+                    candidates=finalists
                 leaders={k:status[k] for k in ("bestDps","bestValue")}
                 status.update(roundTotal=len(candidates),roundDone=0)
                 offset=0
@@ -559,6 +570,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                         if len(rows)<2:
                             break
                         rows = survivors(rows,[scores[g][:n] for g,_ in rows],baseline)
+                    rows = free_finalists(rows,scores,budget,domain_size)
                 comparison = dict(bestDps=initial,bestValue=None,scored=len(rows)+int(player.original in quick_gears))
                 for gear,receipt in rows:
                     consider(gear,receipt,scores[gear],comparison)
