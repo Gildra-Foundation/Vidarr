@@ -35,6 +35,38 @@ class Persistence(unittest.TestCase):
                 db.execute("UPDATE completed_loot SET until=0")
             self.assertEqual(jobs.get(jobs.add("alice",body),"alice")["state"],"queued")
 
+    def test_market_replay_requires_same_fresh_file_and_faction(self):
+        import time,os
+        from live_market import LiveMarket
+        from email.utils import formatdate
+        with TemporaryDirectory() as path:
+            jobs=Jobs(path,"release")
+            jobs.initialize()
+            market=LiveMarket(path)
+            market.houses=lambda:{111:{"faction":1}}
+            market.get=lambda house:({"id":111,"auctions":[]},{"Last-Modified":formatdate(usegmt=True)})
+            snap=market.snapshot(111)
+            self.assertEqual(market.recent_digest(111,False),market.price_digest)
+            self.assertEqual(market.snapshot(111),snap)
+            body=dict(source="combined",house=111,houseFaction=1,houseUntil=time.time()+180)
+            original=jobs.add("alice",body)
+            self.assertEqual(jobs.take(),original)
+            jobs.checkpoint(original,dict(stage="done",revision="release",expiresAt=time.time()+180))
+            jobs.finish(original,"done",prices=market.price_digest)
+            def run(**patch):
+                job=jobs.add("alice",dict(body,**patch))
+                state=jobs.get(job,"alice")["state"]
+                jobs.stop(job,"alice")
+                return state
+            self.assertEqual(run(houseUntil=time.time()+150),"done")
+            self.assertEqual(run(houseFaction=2),"queued")
+            self.assertEqual(run(enhanced=True),"queued")
+            file=market.snapshot_path(111,False)
+            os.utime(file,(0,0))
+            self.assertEqual(run(),"queued")
+            file.write_bytes(b"updated snapshot")
+            self.assertEqual(run(),"queued")
+
     def test_isolation_queue_cancel_and_recovery(self):
         with TemporaryDirectory() as path:
             jobs=Jobs(path)

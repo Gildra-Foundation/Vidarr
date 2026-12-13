@@ -179,20 +179,23 @@ class Jobs:
             db.execute("DELETE FROM completed_loot WHERE until<=?",(now,))
             db.execute("DELETE FROM jobs WHERE created<? AND state NOT IN ('running','queued')",(now-7*86400,))
 
-    def loot_key(self,body):
+    def result_key(self,body,prices):
         # Auction inputs require a live snapshot, even for a zero budget.
-        if not self.revision or body.get("source")!="loot":
+        if not self.revision or (body.get("source")!="loot" and not prices):
             return None
-        payload=json.dumps([self.revision,body],sort_keys=True,allow_nan=False,separators=(",",":"))
+        payload=json.dumps([self.revision,prices,{k:v for k,v in body.items() if k!="houseUntil"}],sort_keys=True,allow_nan=False,separators=(",",":"))
         return hashlib.sha256(payload.encode()).hexdigest()
 
     def add(self,owner,body):
+        prices=None
+        if body.get("source") in ("market","combined") and body.get("house"):
+            prices=LiveMarket(self.path.parent).recent_digest(body["house"],body.get("enhanced",False))
+        key=self.result_key(body,prices)
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             db.execute("DELETE FROM jobs WHERE created<? AND state NOT IN ('running','queued')",(time.time()-7*86400,))
             self.check_queue(db,owner)
             job = secrets.token_hex(16)
-            key=self.loot_key(body)
             now=time.time()
             cached=key and db.execute("""SELECT j.result FROM completed_loot c JOIN jobs j ON c.job=j.id
                 WHERE c.owner=? AND j.owner=c.owner AND c.digest=? AND c.until>? AND j.state='done'""",
@@ -256,13 +259,13 @@ class Jobs:
             db.execute("UPDATE jobs SET state='cancelled',input=NULL WHERE id=? AND owner=? AND state IN ('queued','running')",
                        (job,owner))
 
-    def finish(self,job,state,reason=None):
+    def finish(self,job,state,reason=None,*,prices=None):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             if state=="done":
                 row=db.execute("SELECT owner,input,result FROM jobs WHERE id=? AND state='running'",(job,)).fetchone()
                 if row:
-                    key=self.loot_key(json.loads(row["input"]))
+                    key=self.result_key(json.loads(row["input"]),prices)
                     result=json.loads(row["result"])
                     if (key and result.get("revision")==self.revision and result.get("stage")=="done"
                             and not any((result.get(k) or {}).get("unavailable") for k in ("native","nativeValue"))):
@@ -339,6 +342,7 @@ def work(job,prepared=None):
         previous = json.loads(row["result"])
         house = body["house"]
         enhanced = body.get("enhanced",False)
+        prices=None
         snap = jobs.pinned(job)
         source = body.get("source","market")
         if not snap and source=="loot":
@@ -355,6 +359,7 @@ def work(job,prepared=None):
                 market.directory_expires=body["houseUntil"]
             faction = market.houses()[house]["faction"]
             snap = market.snapshot(house,enhanced)
+            prices=market.price_digest
             snap["faction"] = faction
             jobs.pin(job,snap,expiry(snap),revision)
         faction = snap["faction"]
@@ -394,7 +399,7 @@ def work(job,prepared=None):
         checks = native_checks(body,catalog,book,result)
         if checks:
             publish(dict(result,**checks))
-        jobs.finish(job,"done")
+        jobs.finish(job,"done",prices=prices)
     except InterruptedError:
         pass
     except TimeoutError as e:

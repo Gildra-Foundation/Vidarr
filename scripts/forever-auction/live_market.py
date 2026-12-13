@@ -2,6 +2,7 @@
 import base64
 from email.utils import parsedate_to_datetime
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -56,14 +57,27 @@ class LiveMarket:
                 self.directory_expires = time.time()+900
             return self.directory
 
+    def snapshot_path(self,house,enhanced):
+        suffix = "-enhanced" if enhanced else ""
+        return self.state/f"eu-normal-{house}{suffix}.json.gz"
+
+    def recent_digest(self,house,enhanced):
+        try:
+            with self.snapshot_path(house,enhanced).open("rb") as f:
+                if 0<=time.time()-os.fstat(f.fileno()).st_mtime<180:
+                    return hashlib.file_digest(f,"sha256").hexdigest()
+        except OSError:
+            return None
+
     def snapshot(self,house,enhanced=False):
         if house not in self.houses():
             raise ValueError("Unknown EU Normal auction house")
-        suffix = "-enhanced" if enhanced else ""
-        path = self.state/f"eu-normal-{house}{suffix}.json.gz"
+        path=self.snapshot_path(house,enhanced)
         if path.is_file() and time.time()-path.stat().st_mtime<180:
-            with gzip.open(path) as f:
-                saved = json.load(f)
+            packed=path.read_bytes()
+            self.price_digest=hashlib.sha256(packed).hexdigest()
+            saved=json.loads(gzip.decompress(packed))
+            del packed
             if min(price_expiry(saved[k]) for k in ("updated","commodityUpdated") if k in saved)>time.time():
                 return saved
         doc,headers = self.get(str(house))
@@ -82,6 +96,8 @@ class LiveMarket:
                 with gzip.GzipFile(fileobj=tmp,mode="wb",compresslevel=1) as out:
                     out.write(json.dumps(snapshot,separators=(",",":")).encode())
                 tmp.flush()
+                tmp.seek(0)
+                self.price_digest=hashlib.file_digest(tmp,"sha256").hexdigest()
                 os.replace(tmp.name,path)
             finally:
                 Path(tmp.name).unlink(missing_ok=True)
