@@ -22,9 +22,10 @@ const input={spec:"protection-warrior",characterLevel:90,signal:AbortSignal.time
   parallelBatches:true,batchLimit:64,offers:Array.from({length:32},(_,i)=>({slot:"neck",
     offer:{itemId:100+i,auctionId:0,buyoutCopper:0,contextId:0,quantity:1,bonusIds:[],modifiers:[]}}))};
 try{
-  let calls=0,mode="ok";
+  let calls=0,mode="ok",refused=0;
   globalThis.fetch=async(_,init)=>{
     ++calls;
+    if(mode==="busy" && refused++ < 2)return new Response(null,{status:503,headers:{"Retry-After":"1"}});
     const farm=mode!=="market";
     assert.equal(new Headers(init.headers).get(roleBuildHeader),farm?roleBuild:null);
     const variants=JSON.parse(init.body).variants.map(({key,change})=>({key,itemId:change.itemId,itemLevel:300,stats:{stamina:50}}));
@@ -38,6 +39,9 @@ try{
   await resolveAuctionVariants({...input,expectedEngine:roleEngine});
   assert.equal(calls,2);
   for(mode of ["missingHeader","old"])await assert.rejects(resolveAuctionVariants(input),/simulation_version_changed/);
+  mode="busy";
+  assert.equal((await resolveAuctionVariants({...input,offers:input.offers.slice(0,1)})).variants.size,1);
+  assert.equal(refused,3);
   mode="market";
   assert.equal((await resolveAuctionVariants({...input,farmBuild:undefined})).engine,"SimulationCraft 1210-01 · 18428cd");
 }finally{globalThis.fetch=original;}

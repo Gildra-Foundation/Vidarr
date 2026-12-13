@@ -1,4 +1,5 @@
 import "server-only";
+import { awaitWorkerAdmission } from "./workerAdmission";
 import {roleBuild,roleBuildHeader,roleEngine} from "./gearFarm/roleEngine";
 import { auctionVariantChange, auctionVariantKey, type ResolvedAuctionVariant } from "./auctionItemVariant";
 import type { AuctionOffer } from "./auctionMarket";
@@ -118,12 +119,14 @@ async function resolveVariantPages(input: VariantResolutionInput, unique: Varian
       })
     });
     // A dropped connection can leave this read-only lookup without a response.
-    // Keep the second attempt under the same deadline as the first.
-    const response = await request().catch((error: unknown) => {
+    // Allow one connection retry across all admission attempts.
+    let retriedConnection = false;
+    const response = await awaitWorkerAdmission(() => request().catch((error: unknown) => {
       signal.throwIfAborted();
-      if (!(error instanceof TypeError) || error.message !== "fetch failed") throw error;
+      if (retriedConnection || !(error instanceof TypeError) || error.message !== "fetch failed") throw error;
+      retriedConnection = true;
       return request();
-    });
+    }), signal);
     const payload = (await response.json()) as {
       engine?: string;
       variants?: ResolvedAuctionVariant[];

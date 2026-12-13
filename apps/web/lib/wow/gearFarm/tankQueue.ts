@@ -1,4 +1,4 @@
-import { setTimeout as delay } from "node:timers/promises";
+import { awaitWorkerAdmission } from "../workerAdmission";
 
 // The worker advertises capacity for the whole engine, not for each search.
 // Keep queued requests in the web process so a slow fight cannot exhaust the
@@ -45,18 +45,12 @@ export async function fetchTankSample(url: string, capacity: 1 | 2, caller: Abor
     caller.throwIfAborted();
     const signal = AbortSignal.any([caller, AbortSignal.timeout(50_000)]);
     const send = () => fetch(url, { ...request, method: "POST", cache: "no-store", signal });
-    const response = await send();
-    // Other workloads can use the engine too. Only retry an explicit admission
-    // refusal, which occurs before native execution. Preserve the seed and body.
-    if (response.status !== 503 || response.headers.get("Retry-After") !== "1") return response;
-    await response.body?.cancel().catch(() => {});
-    await delay(1000, undefined, { signal });
-    const retry = await send();
-    if (retry.status === 503 && retry.headers.get("Retry-After") === "1") {
-      await retry.body?.cancel().catch(() => {});
+    const response = await awaitWorkerAdmission(send, signal);
+    if (response.status === 503 && response.headers.get("Retry-After") === "1") {
+      await response.body?.cancel().catch(() => {});
       throw new TankWorkerBusy();
     }
-    return retry;
+    return response;
   } finally {
     active--;
     drain();
