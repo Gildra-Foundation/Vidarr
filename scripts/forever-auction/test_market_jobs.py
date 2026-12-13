@@ -139,3 +139,33 @@ class Saved(unittest.TestCase):
             with self.assertRaises(ValueError):
                 jobs.library("bob",job)
             self.assertEqual(jobs.library("alice",job),[])
+
+class Dispatch(unittest.TestCase):
+    def test_short_priority_is_bounded_and_displayed(self):
+        with TemporaryDirectory() as path:
+            q=Jobs(path,"v1")
+            q.initialize()
+            big=q.add("a",dict(slots=[1,2,3],mode="full"))
+            small=q.add("b",dict(slots=[1],mode="quick"))
+            self.assertEqual(q.get(big,"a")["ahead"],1)
+            self.assertEqual(q.take(),small)
+            q.finish(small,"done")
+            with q.connect() as db:
+                db.execute("UPDATE jobs SET created=created-50")
+            q.add("c",dict(slots=[1],mode="quick"))
+            self.assertEqual(q.take(),big)
+
+    def test_pinned_loot_restart_once(self):
+        import time
+        with TemporaryDirectory() as path:
+            q=Jobs(path,"v1")
+            q.initialize()
+            job=q.add("a",dict(source="loot"))
+            q.take()
+            q.pin(job,{},time.time()+60,"v1")
+            q.checkpoint(job,dict(earlyCursor=2))
+            q.initialize()
+            self.assertEqual(q.take(),job)
+            self.assertEqual(q.get(job,"a")["earlyCursor"],2)
+            q.initialize()
+            self.assertEqual(q.get(job,"a")["state"],"interrupted")

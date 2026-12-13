@@ -93,6 +93,10 @@ def validate(body,catalog,houses):
                 enhanced=enhanced,primary=primary,comparisons=comparisons)
 
 
+# Bound overtaking to 45 seconds. Both display and dispatch use the same order.
+QUEUE_ORDER = """created + CASE WHEN json_extract(input,'$.mode')='quick'
+    AND json_array_length(input,'$.slots') BETWEEN 1 AND 2 THEN 0 ELSE 45 END, rowid"""
+
 class Jobs:
     def __init__(self,state,revision=None):
         self.revision=revision
@@ -126,6 +130,12 @@ class Jobs:
             db.execute("CREATE INDEX IF NOT EXISTS fights_age ON fights(created)")
             db.execute("CREATE TABLE IF NOT EXISTS snapshots(digest TEXT PRIMARY KEY,expiry REAL,data BLOB)")
             db.execute("CREATE TABLE IF NOT EXISTS resume(job TEXT PRIMARY KEY,input TEXT,digest TEXT,expiry REAL,revision TEXT)")
+            # Replay a pinned loot checkpoint once. Never rerun a crash loop,
+            # a different engine release or a purchase on an old price table.
+            db.execute("""UPDATE jobs SET state='queued',result=json_set(result,'$.restarted',1)
+                WHERE state='running' AND json_extract(input,'$.source')='loot'
+                AND json_extract(result,'$.restarted') IS NULL AND id IN
+                (SELECT job FROM resume WHERE revision=? AND expiry>?)""",(self.revision,time.time()))
             db.execute("UPDATE jobs SET state='interrupted',input=NULL,reason='Worker restarted' WHERE state='running'")
 
     def pin(self,job,snapshot,expiry,revision):
@@ -248,8 +258,11 @@ class Jobs:
         with self.connect() as db:
             row = db.execute("SELECT state,result,reason,created FROM jobs WHERE id=? AND owner=?",(job,owner)).fetchone()
             if row:
-                ahead = db.execute("SELECT COUNT(*) FROM jobs WHERE created<? AND state IN ('queued','running')",
-                                   (row["created"],)).fetchone()[0] if row["state"]=="queued" else 0
+                ahead = 0
+                if row["state"]=="queued":
+                    ordered = db.execute(f"""SELECT id FROM jobs WHERE state IN ('queued','running')
+                        ORDER BY state='queued', {QUEUE_ORDER}""")
+                    ahead = next((i for i,r in enumerate(ordered) if r[0]==job),0)
                 can_resume = row["state"] in ("cancelled","interrupted") and bool(db.execute(
                     "SELECT 1 FROM resume WHERE job=? AND expiry>? AND revision=?",(job,time.time(),self.revision)).fetchone())
                 result=json.loads(row["result"])
@@ -292,7 +305,7 @@ class Jobs:
             db.execute("BEGIN IMMEDIATE")
             if self.revision and db.execute("SELECT 1 FROM drain WHERE revision=?",(self.revision,)).fetchone():
                 return None
-            row = db.execute("SELECT id FROM jobs WHERE state='queued' ORDER BY created LIMIT 1").fetchone()
+            row = db.execute(f"SELECT id FROM jobs WHERE state='queued' ORDER BY {QUEUE_ORDER} LIMIT 1").fetchone()
             if row:
                 db.execute("UPDATE jobs SET state='running' WHERE id=?",(row[0],))
                 return row[0]
@@ -392,6 +405,8 @@ def work(job,prepared=None):
             meta["effectRevision"] = rates
         del snap
         def publish(result):
+            if previous.get("restarted"):
+                meta["restarted"]=1
             jobs.checkpoint(job,{**result,**meta})
             if time.time()>=expires:
                 raise TimeoutError("Auction prices expired")
