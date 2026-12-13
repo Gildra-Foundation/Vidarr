@@ -34,6 +34,12 @@ def generate(database):
         if name and isinstance(file_id,int):
             icons[name].add(file_id)
     local={int(f.stem) for f in (WEB/"public/images/wow/forever/icons").glob("*.webp") if f.stem.isdigit()}
+    raid_icons=json.loads(Path(__file__).with_name("raid-icons.json").read_bytes())
+    for ident,filename in raid_icons.items():
+        path="/images/wow/forever/icons/raid/"+filename
+        if not re.fullmatch(r"[a-z0-9_]+\.(png|jpg)",filename) or not (WEB/"public"/path[1:]).is_file():
+            raise ValueError(f"Missing raid icon for {ident}")
+        direct[int(ident)]=path
     extra={}
     for i,row in catalog.items.items():
         if library.get(i,{}).get("icon"):
@@ -42,7 +48,7 @@ def generate(database):
         icon=direct.get(i) or (next(iter(options)) if len(options)==1 else None)
         scaling=row.get("scalingOptions",{}).get("0",{})
         extra[i]=[row["name"],icon,row.get("quality"),scaling.get("ilvl"),row.get("reqLvl"),
-                  drops[i]["slot"] if i in direct else None,scaling.get("stats",{})]
+                  drops[i]["slot"] if i in direct and i in drops else None,scaling.get("stats",{})]
     loot=json.loads(Path(__file__).with_name("verified-loot.json").read_bytes())
     verified={x["id"] for d in loot["sources"].values() for x in d["drops"]}
     missing=[i for i in verified if not library.get(i,{}).get("icon") and not extra[i][1]]
