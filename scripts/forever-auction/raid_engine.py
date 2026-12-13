@@ -8,8 +8,8 @@ from variants import MarketCatalog, raid_effects
 REVISION = "b493565a7fd2627997bb742643b360eb11ef4d6d"
 BUNDLE = Path(__file__).with_name("raid-engine")
 DIGESTS = {
-    "score": "841f0c6b7530f5cd47416af3ca1008bbd9284af1c63b3a45bfd0e43b60064ac7",
-    "set-delta": "2b5413192d5b6f5f6cf9e697b89feb32dc6f36deac494b45e2524488368f9e55",
+    "score": "74948c2d8276828d4fb21d88116d0cfc0820c9e7d9770acc4f9a7ab5aa0568df",
+    "set-delta": "d7fdbe38753ba73709f7acf303e376ddb9d1e5f4e2c73e0e36ec782208add47e",
     "db.json": "46809bdbf6b220fc0ceef929222374082b16c48b3de92b9b9a7138fd1de7739d",
 }
 
