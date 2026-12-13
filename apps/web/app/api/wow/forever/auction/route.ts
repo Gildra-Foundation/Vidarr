@@ -54,7 +54,8 @@ async function handle(request: NextRequest) {
       body, signal: AbortSignal.timeout(45000) });
     const data = await response.json();
     if (response.ok && path==="/options") data.signedIn=!!account;
-    if (response.ok && id && request.method==="GET" && data.state==="done") {
+    if (response.ok && (data.state==="done" || (request.method==="GET" && data.state==="running" &&
+        (data.bestDps?.changes?.length || data.bestValue?.changes?.length)))) {
       data.observedRates=foreverDropRates(data.bestDps?.changes??[],data.bestValue?.changes??[]);
       const ids = new Set<number>();
       for (const winner of [data.bestDps,data.bestValue]) {

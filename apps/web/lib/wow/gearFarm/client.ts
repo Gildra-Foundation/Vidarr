@@ -104,6 +104,7 @@ export class GearFarmClient {
   }
   private async watch(value: unknown, controller: AbortController) {
     let job = parseFarmJob(value, this.scope);
+    const started=Date.now();
     while (this.current(controller)) {
       if (job.expiresAt <= Date.now()) throw new FarmTransportError("plan_not_found");
       this.publish({ job });
@@ -117,7 +118,8 @@ export class GearFarmClient {
         }, Math.max(1, (refresh ? reset : job.expiresAt) - Date.now()));
         return;
       }
-      await this.wait(1500, controller.signal);
+      const age=Date.now()-started;
+      await this.wait(age<1000?250:age<6500?650:1500,controller.signal);
       const next = parseFarmJob(await this.request(farmRecoveryUrl(this.scope, { id: job.id }), controller.signal), this.scope);
       if (next.id !== job.id || next.clientRequestId !== job.clientRequestId) throw new Error("invalid_plan_result");
       job = next;

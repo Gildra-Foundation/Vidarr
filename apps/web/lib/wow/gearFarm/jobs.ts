@@ -118,7 +118,10 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
             tankOwner = job;
           };
           const task = job.task!(signal, progress => {
-            if (!signal.aborted && job.status === "running" && jobs.get(job.id) === job) job.progress = progress;
+            if (!signal.aborted && job.status === "running" && jobs.get(job.id) === job) {
+              const preview=progress.preview??job.progress?.preview;
+              job.progress=preview?{...progress,preview}:progress;
+            }
           }, reserveTank);
           // A late/non-cooperative task cannot hold the queue forever or republish after cancellation.
           const result = await Promise.race([task, interrupted]);

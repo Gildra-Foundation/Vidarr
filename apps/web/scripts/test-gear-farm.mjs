@@ -88,7 +88,10 @@ const sim=async prepared=>{
  return {dps,dpsError:10,confidence:95,iterations:750,engine};
 };
 const simInput={activities:[activity],options,equipment:{equipped_items:[{item:{id:1},slot:{type:'HEAD'}}]},loadout:[{itemId:1,slotType:'HEAD',inventoryType:1,itemSubclassId:4}],specId:72,characterLevel:81,signal:AbortSignal.timeout(5000),simulate:sim};
-const confirmed=await confirmFarmImprovements(simInput);
+const updates=[];
+const confirmed=await confirmFarmImprovements({...simInput,onProgress:p=>updates.push(p)});
+assert.deepEqual(updates.at(-1).preview,{name:options[0].target.name,gain:500});
+assert.equal(updates[0].preview,undefined);
 assert.equal(confirmed.simulations,4);assert.equal(options[0].target.verification,'simulated');assert.equal(options[0].target.deltaPercent,5);
 assert.equal(options[1].target.verification,'not_upgrade');assert.equal(options[2].target.verification,'not_upgrade','Small positive differences within uncertainty are not upgrades');
 assert(preparedCalls.slice(1).every(p=>p.changes.length===1),'Each comparison changes one drop independently');

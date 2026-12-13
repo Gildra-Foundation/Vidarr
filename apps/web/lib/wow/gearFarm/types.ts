@@ -19,6 +19,7 @@ export type GearFarmSettings = import("./resources").Resources & {
 export type FarmUnsupportedReason = "difficulty_unverified" | "reward_sequence_unverified" | "source_unavailable" | "world_rewards_unverified";
 export type FarmAccess = "level_condition_met" | "unlock_unverified" | "level_locked" | "gear_locked";
 export type FarmProgress = {
+  preview?: { name:string; gain:number };
   phase: "sources" | "rewards" | "simulating" | "market" | "sets" | "enhancements";
   completed: number;
   total: number;

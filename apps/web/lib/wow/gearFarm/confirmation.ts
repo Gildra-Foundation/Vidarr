@@ -83,12 +83,12 @@ export async function confirmFarmImprovements(input: {
     });
   }
   let simulations = 1;
+  let preview:FarmProgress["preview"];
   const check = async (option: FarmSimulationOption) => {
     input.signal.throwIfAborted();
     const result = await input.simulate(prepare(option), input.signal);
     input.signal.throwIfAborted();
     simulations++;
-    input.onProgress?.({ phase: "simulating", completed: simulations, total: selected.length + 1 });
     if (!validMeasurement(result)) {
       throw new Error("invalid_simulation_result");
     }
@@ -103,6 +103,12 @@ export async function confirmFarmImprovements(input: {
       deltaPercent: comparison.deltaPercent,
       marginPercent: comparison.uncertainty.marginPercent,
     });
+    // A verified single drop is provisional until the combined loadouts finish.
+    // Never advertise a purchase before its price and availability are rechecked.
+    if(!option.offer&&option.target.verification==="simulated"&&comparison.deltaDps>(preview?.gain??0)){
+      preview={name:option.target.name,gain:comparison.deltaDps};
+    }
+    input.onProgress?.({phase:"simulating",completed:simulations,total:selected.length+1,...(preview?{preview}:{})});
   };
   const width = input.concurrency ?? 1;
   await boundedMap(selected,width,input.signal,check);

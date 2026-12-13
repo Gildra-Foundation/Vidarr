@@ -338,12 +338,14 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   useEffect(()=>{
     if(!jobId) return;
     let live=true, timer:ReturnType<typeof setTimeout>;
+    const started=Date.now();
     async function read() {
       try {
         const j=await api<Job>(endpoint+"?id="+jobId);
         if(!live) return;
         setJob(j); setError("");
-        if(active(j)) timer=setTimeout(read,1500);
+        const age=Date.now()-started;
+        if(active(j))timer=setTimeout(read,age<3500?400:age<8000?800:1500);
       } catch(e) {
         if(!live) return;
         const message=(e as Error).message;
@@ -394,7 +396,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     try { setJob(await api<Job>(endpoint+"?id="+jobId,"DELETE")); }
     catch(e) {setError((e as Error).message)} finally {setBusy(false)}
   }
-  const stage=job?.state==="queued"?t("Queued","В очереди")+(job.ahead?" · "+job.ahead+" "+t("ahead","впереди"):""):
+  const stage=job?.stage==="done"&&active(job)?t("Checking the result","Перепроверяем результат"):job?.state==="queued"?t("Queued","В очереди")+(job.ahead?" · "+job.ahead+" "+t("ahead","впереди"):""):
     job?.stage==="market"?t("Loading buyouts","Загружаем цены выкупа"):job?.stage==="weights"?t("Measuring stat weights","Измеряем веса характеристик"):
     job?.stage==="weaponWeights"?t("Measuring weapon DPS by hand","Проверяем вес урона оружия по рукам"):
     job?.stage==="sets"?t("Checking set bonuses","Проверяем бонусы комплектов"):
