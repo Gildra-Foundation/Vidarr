@@ -326,7 +326,7 @@ class WeightCache:
             db.execute("""DELETE FROM fights WHERE rowid IN
                 (SELECT rowid FROM fights ORDER BY created DESC,rowid DESC LIMIT -1 OFFSET 8192)""")
 
-def work(job):
+def work(job,prepared=None):
     state = Path(os.environ["FOREVER_STATE"])
     revision = (HERE/"REVISION").read_text().strip()
     jobs = Jobs(state,revision)
@@ -349,17 +349,21 @@ def work(job):
                 raise TimeoutError("Original auction snapshot expired")
             jobs.checkpoint(job,dict(stage="market"))
             market = LiveMarket(state)
+            # Reuse the server-validated directory only within its original TTL.
+            if body.get("houseUntil",0)>time.time():
+                market.directory={house:{"faction":body["houseFaction"]}}
+                market.directory_expires=body["houseUntil"]
             faction = market.houses()[house]["faction"]
             snap = market.snapshot(house,enhanced)
             snap["faction"] = faction
             jobs.pin(job,snap,expiry(snap),revision)
         faction = snap["faction"]
         expires = expiry(snap)
-        catalog = MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
+        catalog = prepared[0] if prepared else MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
         bundle = HERE/"reference-engine"
         if raid_engine.required(body):
             bundle = raid_engine.BUNDLE
-            catalog = raid_engine.combat_catalog(bundle, catalog)
+            catalog = prepared[1] if prepared else raid_engine.combat_catalog(bundle, catalog)
         else:
             # The legacy combat binary cannot equip these new items.
             effects = raid_engine.raid_effects()
@@ -460,6 +464,7 @@ def expiry(snap):
 
 def supervise(jobs):
     cleanup_at = 0
+    standby = None
     while True:
         if time.monotonic()>=cleanup_at:
             jobs.cleanup()
@@ -467,9 +472,24 @@ def supervise(jobs):
         jobs.wake.clear()
         job = jobs.take()
         if not job:
+            # One disposable process. No job input or player data in standby.
+            if standby is None:
+                standby=subprocess.Popen([sys.executable,__file__,"--standby"],stdin=subprocess.PIPE,
+                                         start_new_session=True)
             jobs.wake.wait(1)
             continue
-        proc = subprocess.Popen([sys.executable,__file__,job],start_new_session=True)
+        proc,standby=standby,None
+        if proc is not None and proc.poll() is None:
+            try:
+                with proc.stdin:
+                    proc.stdin.write((job+"\n").encode())
+            except BrokenPipeError:
+                proc.wait()
+                proc=None
+        else:
+            proc=None
+        if proc is None:
+            proc=subprocess.Popen([sys.executable,__file__,job],start_new_session=True)
         deadline=time.monotonic()+6*3600
         while proc.poll() is None:
             try:
@@ -492,4 +512,11 @@ def supervise(jobs):
 
 
 if __name__=="__main__":
-    work(sys.argv[1])
+    if sys.argv[1]=="--standby":
+        base=MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
+        prepared=(base,raid_engine.combat_catalog(raid_engine.BUNDLE,base))
+        job=sys.stdin.readline().strip()
+        if job:
+            work(job,prepared)
+    else:
+        work(sys.argv[1])

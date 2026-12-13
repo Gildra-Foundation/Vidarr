@@ -56,7 +56,10 @@ class Handler(BaseHTTPRequestHandler):
                 if isinstance(body,dict) and set(body)=={"resume"} and isinstance(body["resume"],str):
                     job=service.jobs.resume(owner,body["resume"])
                 else:
-                    params=validate(body,service.catalog,{} if isinstance(body,dict) and body.get("source")=="loot" else service.market.houses())
+                    houses={} if isinstance(body,dict) and body.get("source")=="loot" else service.market.houses()
+                    params=validate(body,service.catalog,houses)
+                    if params["source"]!="loot":
+                        params.update(houseUntil=service.market.directory_expires,houseFaction=houses[params["house"]]["faction"])
                     job=service.jobs.add(owner,params)
                 self.send_json(202,service.jobs.get(job,owner))
                 return
