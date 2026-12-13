@@ -4,7 +4,7 @@ import {foreverUseCopy} from "./foreverUseCopy";
 import {formatDps} from "@/lib/wow/gear/formatDps";
 import {eyeRevision,pairRates,comparisonEngine,effectNotice,effectScope,regenScope,presetLoss} from "@/lib/wow/gear/foreverEffects";
 import {foreverProgressId} from "@/lib/wow/gear/foreverProgress";
-import {farmTimes,frequency,type FrequencyBook} from "@/lib/wow/gear/dropFrequency";
+import {isRaidLocation,farmTimes,frequency,type FrequencyBook} from "@/lib/wow/gear/dropFrequency";
 import {comparisonCopy} from "@/lib/wow/gear/comparisonCopy";
 import {RouteJournal} from "../shared/RouteJournal";
 import type {Destination} from "@/lib/wow/gear/routes";
@@ -81,7 +81,7 @@ type Comparison = Encounter & {baselineDps:number;bestDps:Damage;bestValue?:Dama
 type WornItem={id?:number;randomSuffix?:number;enchant?:number};
 type Winner = { missingSummons?:("eskhandar"|"whelpling")[]; dps:number; gain:number; gainPerGold:number|null; gainStandardError:number; copper:number;
   purchases:{name:string;id:number;quantity:number;copper:number}[]; changes:{slot:string;name:string|null;oldName?:string;enchantName?:string;
-    item?:WornItem;oldItem?:WornItem;acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
+    item?:WornItem;oldItem?:WornItem;acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number|null;encounterId?:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
 type SetThreshold = { name:string; id:number; count:number };
 type SetEffect = {unavailable:true}|{unavailable?:false; gained:SetThreshold[]; lost:SetThreshold[];
@@ -218,13 +218,14 @@ function Recommendation({ engineRevision, effectRevision, row, freeLead, value, 
         </div>}
         {c.sources?.map(route=>{
           const sample=frequency(observedRates,route,c.item);
-          return <div key={route.location+route.npcId}><a href={route.evidence} target="_blank" rel="noreferrer">
+          return <div key={route.location+(route.npcId??route.encounterId??route.boss)}><a href={route.evidence} target="_blank" rel="noreferrer">
             {instanceName(route.zone,lang)} · {dropBossName(route,lang)}</a>
+            {!sample&&isRaidLocation(route.location)&&!c.item?.randomSuffix&&<small> · {copy.unknownRate}</small>}
             {sample&&<> · {sample.rare&&<span data-rare-kill>{copy.rareKill} </span>}<a data-drop-rate href={sample.href} target="_blank" rel="noreferrer"
-              aria-label={"provider" in sample ? "Wowhead · "+fmt(sample.percent)+"%" :
+              aria-label={!("kills" in sample) ? sample.provider+" · "+fmt(sample.percent)+"%" :
                 copy.observed+" "+fmt(sample.percent)+"% · "+fmt(sample.kills)+" "+copy.kills}>
               {"provider" in sample&&sample.provider+" · "}
-              {fmt(sample.percent)}%</a></>}
+              {fmt(sample.percent)}%{"seen" in sample&&"provider" in sample&&" ("+sample.seen+"/"+sample.kills+")"}</a></>}
           </div>;
         })}
         {finished && checks && progressId && c.acquisition!=="owned" && <AtlasCheckbox id={"fa-done-"+(value?"value":"dps")+c.slot}
@@ -245,7 +246,7 @@ function Recommendation({ engineRevision, effectRevision, row, freeLead, value, 
           <li key={key+"-"+slot}>{slotLabel(slot)} · {dropBossName(source,lang)}
             {mean!==null&&<> · <b>{copy.average} {fmt(mean,1)} {copy.min}</b></>}
             <div><a href={sample.href} target="_blank" rel="noreferrer">
-              {"provider" in sample ? sample.provider : "NeverFF"} · {fmt(sample.percent)}%{"provider" in sample ? null : "seen" in sample
+              {"provider" in sample ? sample.provider : "seen" in sample ? "Azeroth.wiki" : "NeverFF"} · {fmt(sample.percent)}%{!("kills" in sample) ? null : "seen" in sample
               ? <> · <span data-drop-counts>{copy.drops} {fmt(sample.seen)} / {fmt(sample.kills)}</span></>
               : <> · {fmt(sample.kills)} {copy.kills}</>}</a></div>
             {"seen" in sample&&<div data-drop-interval>{copy.interval} · {fmt(sample.lower,3)}–{fmt(sample.upper,3)}%</div>}

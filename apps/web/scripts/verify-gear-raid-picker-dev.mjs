@@ -63,7 +63,12 @@ try{
     const icon=result.locator('img').first();
     await icon.waitFor();
     assert((await icon.getAttribute("src")).includes(setCheck?"inv_misc_monsterscales_15":"inv_bracer_cloth_raidwarlockhyjalc60_d_01"));
-    assert.equal(await result.locator("[data-drop-rate]").count(),0);
+    const rate=result.locator("[data-drop-rate]");
+    assert.equal(await rate.count(),1);
+    assert.equal(await rate.getAttribute("href"),"https://www.60.tools/raids/onyxia-s-lair#reported-onyxia");
+    assert((await rate.innerText()).includes(setCheck?"(3/53)":"(2/53)"));
+    assert((await rate.innerText()).includes(((setCheck?3:2)*100/53).toLocaleString(lang,{maximumFractionDigits:2})+"%"));
+    assert.equal(Object.keys(job.observedRates["onyxias-lair"].raid).length,1);
     await page.evaluate(()=>document.fonts.ready);
     await page.evaluate(()=>Promise.all([...document.querySelectorAll("#auction-results img")].map(i=>i.decode())));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
