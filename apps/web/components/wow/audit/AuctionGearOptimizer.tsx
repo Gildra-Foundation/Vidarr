@@ -1024,20 +1024,6 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
         <p className={styles.note}>{t("Проверено сочетаний", "Combinations checked")}: {assembly.combinationsChecked.toLocaleString(locale)}.{" "}
           {t("Вариантов до проверки бюджета и совместимости", "Combinations before budget and compatibility checks")}: {BigInt(assembly.combinationCount).toLocaleString(locale)}.{" "}
           <a href="#auction-assembly">{t("Посмотреть текущий комплект", "View current loadout")}</a></p> : null}
-      <details className={styles.disclosure} data-auction-advanced-settings><summary>{t("Дополнительные настройки", "Advanced settings")}</summary>
-      <div className={styles.advancedSettingsContent}>
-        <div className={tools.fields}>
-        <label className={tools.field}>{t("Длительность, с", "Duration, seconds")}<input type="number" min={30} max={300} step={1} value={fightLengthSeconds} disabled={formLocked} onChange={event => { setFightLengthSeconds(Number(event.target.value)); invalidate({ fightLengthSeconds: Number(event.target.value) }); }} required /></label>
-        <label className={tools.field}>{t("Цели", "Targets")}<input type="number" min={1} max={scenario === "aoe" ? 8 : 1} step={1} value={targets} disabled={formLocked || scenario !== "aoe"} onChange={event => { setTargets(Number(event.target.value)); invalidate({ targets: Number(event.target.value) }); }} required /></label>
-        </div>
-      <fieldset className={styles.slotFieldset} disabled={formLocked}><legend>{t("Сравнить комплект в других боях", "Compare the loadout in other encounters")}</legend>
-        <div className={styles.slots}>{(["single-target", "aoe", "execute"] as const).map(value => <label key={value}><input type="checkbox" checked={compareScenarios.some(e => e.scenario === value)} onChange={event => {
-          const next = event.target.checked ? [...compareScenarios, parseAuctionGearEncounter({ scenario: value })] : compareScenarios.filter(e => e.scenario !== value);
-          setCompareScenarios(next);
-          invalidate({ compareScenarios: next });
-        }} /><span>{value === "aoe" ? t("5 целей · 60 с", "5 targets · 60 s") : value === "execute" ? t("1 цель · 90 с", "1 target · 90 s") : t("1 цель · 120 с", "1 target · 120 s")}</span></label>)}</div>
-      </fieldset>
-      </div></details>
       <fieldset className={styles.slotFieldset} disabled={formLocked} data-auction-objective>
         <legend className={tools.srOnly} id="auction-objective-label">{t("Цель подбора", "Selection objective")}</legend>
         <AtlasSegmented className={styles.buildModeControl} aria-labelledby="auction-objective-label" value={objective} disabled={formLocked} options={[
@@ -1058,6 +1044,20 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           setSelectedSlots(next);
           invalidate({ selectedSlots: next });
         }} />
+      <details className={styles.disclosure} data-auction-advanced-settings><summary>{t("Дополнительные настройки", "Advanced settings")}</summary>
+      <div className={styles.advancedSettingsContent}>
+        <div className={tools.fields}>
+        <label className={tools.field}>{t("Длительность, с", "Duration, seconds")}<input type="number" min={30} max={300} step={1} value={fightLengthSeconds} disabled={formLocked} onChange={event => { setFightLengthSeconds(Number(event.target.value)); invalidate({ fightLengthSeconds: Number(event.target.value) }); }} required /></label>
+        <label className={tools.field}>{t("Цели", "Targets")}<input type="number" min={1} max={scenario === "aoe" ? 8 : 1} step={1} value={targets} disabled={formLocked || scenario !== "aoe"} onChange={event => { setTargets(Number(event.target.value)); invalidate({ targets: Number(event.target.value) }); }} required /></label>
+        </div>
+      <fieldset className={styles.slotFieldset} disabled={formLocked}><legend>{t("Сравнить комплект в других боях", "Compare the loadout in other encounters")}</legend>
+        <div className={styles.slots}>{(["single-target", "aoe", "execute"] as const).map(value => <label key={value}><input type="checkbox" checked={compareScenarios.some(e => e.scenario === value)} onChange={event => {
+          const next = event.target.checked ? [...compareScenarios, parseAuctionGearEncounter({ scenario: value })] : compareScenarios.filter(e => e.scenario !== value);
+          setCompareScenarios(next);
+          invalidate({ compareScenarios: next });
+        }} /><span>{value === "aoe" ? t("5 целей · 60 с", "5 targets · 60 s") : value === "execute" ? t("1 цель · 90 с", "1 target · 90 s") : t("1 цель · 120 с", "1 target · 120 s")}</span></label>)}</div>
+      </fieldset>
+      </div></details>
       {!validBudget ? <p id="auction-budget-error" role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages.invalid_budget}</p> : null}
     </form>}
     {feedback("search")}

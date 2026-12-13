@@ -37,7 +37,7 @@ type Props = {
 
 export function UpgradeOverview({ request, snapshot, farm, auction, objective, selected, onChange, disabled, ru }: Props) {
   const c = characterUpgradesCopy(ru);
-  const [view, setView] = useState<{ request?: GearSourceRequest; filter: UpgradeFilter }>({ filter: "all" });
+  const [view, setView] = useState<{ request?: GearSourceRequest; filter: UpgradeFilter | "selected" }>({ filter: "all" });
   const filter = view.request === request ? view.filter : "all";
   const handled = useRef<GearSourceRequest | undefined>(undefined);
   useEffect(() => {
@@ -56,11 +56,12 @@ export function UpgradeOverview({ request, snapshot, farm, auction, objective, s
   }), [snapshot, farm, auction, objective]);
   // An empty slot or a missing armory row must not hide a verified reward.
   const unplanned = useMemo(() => farmUpgradeSources(farm?.plan ? null : farm), [farm]);
-  const counts = upgradeFilterCounts(plan);
+  const counts = { ...upgradeFilterCounts(plan), selected: selected.length };
   const active = counts[filter] ? filter : "all";
   const bySlot = new Map(plan.map(row => [row.slotType, row]));
   // Keep empty combat slots selectable too (for example an empty off-hand).
-  const slots = active === "all" ? [...plan.map(row => row.slotType), ...upgradeSlotOrder.filter(slot => !bySlot.has(slot))]
+  const slots = active === "selected" ? upgradeSlotOrder.filter(slot => selected.includes(slot))
+    : active === "all" ? [...plan.map(row => row.slotType), ...upgradeSlotOrder.filter(slot => !bySlot.has(slot))]
     : filterUpgradePlan(plan, active).map(row => row.slotType);
   const locale = ru ? "ru" : "en";
   return <section className={styles.overview} aria-label={c.title} data-upgrade-overview>
@@ -74,9 +75,13 @@ export function UpgradeOverview({ request, snapshot, farm, auction, objective, s
       </div>
     </div>
     <div className={styles.selection}>
-      <strong className={styles.count}>{ru ? "Выбрано" : "Selected"} {selected.length} / {upgradeSlotOrder.length}</strong>
+      <button type="button" className={styles.filter} disabled={!selected.length}
+        aria-pressed={active === "selected"}
+        onClick={() => setView({ request, filter: active === "selected" ? "all" : "selected" })}>
+        {ru ? "Выбранные" : "Selected"}<span>{selected.length} / {upgradeSlotOrder.length}</span>
+      </button>
       <button type="button" className={tools.quiet} disabled={disabled} onClick={() => onChange([...upgradeSlotOrder])}>{ru ? "Выбрать все" : "Select all"}</button>
-      <button type="button" className={tools.quiet} disabled={disabled || !selected.length} onClick={() => onChange([])}>{ru ? "Снять выбор" : "Clear selection"}</button>
+      <button type="button" className={tools.quiet} disabled={disabled || !selected.length} onClick={() => { if (active === "selected") setView({ request, filter: "all" }); onChange([]); }}>{ru ? "Снять выбор" : "Clear selection"}</button>
     </div>
     <ol className={styles.slots}>
       {slots.map(slot => {
@@ -91,7 +96,10 @@ export function UpgradeOverview({ request, snapshot, farm, auction, objective, s
         const tone = row && row.gap >= 8 ? "critical" : row && row.gap >= 1 ? "behind" : undefined;
         const name = upgradeSlotName(slot, ru);
         const checkbox = <input type="checkbox" name="selectedSlots" value={slot} checked={checked} disabled={disabled} aria-label={name}
-          onChange={() => onChange(upgradeSlotOrder.filter(key => key === slot ? !checked : selected.includes(key)))} />;
+          onChange={() => {
+            if (active === "selected" && selected.length === 1) setView({ request, filter: "all" });
+            onChange(upgradeSlotOrder.filter(key => key === slot ? !checked : selected.includes(key)));
+          }} />;
         return <li key={slot} className={styles.row} data-upgrade-slot={slot} data-tone={tone} data-selected={checked} data-replacement={best ? true : undefined}>
           {best ? <>
             <label className={styles.slotLabel}>{checkbox}<span>{name}</span></label>
