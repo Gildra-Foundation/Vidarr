@@ -4,7 +4,7 @@ import {gearOwner} from "@/lib/wow/gear/owner";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { runGearFarmPlan } from "@/lib/wow/gearFarm/runner";
-import { latestGearFarmScope, enqueueGearFarmJob, getGearFarmJob, cancelGearFarmJob, discoverGearFarmJob, cancelGearFarmRequest } from "@/lib/wow/gearFarm/jobs";
+import { recoverGearFarmJob, latestGearFarmScope, enqueueGearFarmJob, getGearFarmJob, cancelGearFarmJob, discoverGearFarmJob, cancelGearFarmRequest } from "@/lib/wow/gearFarm/jobs";
 import { parseFarmScope, isFarmRequestId, farmJobActive, type GearFarmScope } from "@/lib/wow/gearFarm/recovery";
 export const dynamic = "force-dynamic";
 function reply(body: unknown, status = 200) {
@@ -85,7 +85,11 @@ export async function GET(request: Request) {
     if (savedId && (id || clientRequestId)) throw new Error("invalid_plan_request");
     if (params.get("latest") === "1" && !id && !clientRequestId) return reply({scope:latestGearFarmScope(user.id,scope)});
     if (id && clientRequestId || clientRequestId && !isFarmRequestId(clientRequestId)) throw new Error("invalid_plan_request");
-    const job = savedId ? farmLibrary(user.id,scope).get(savedId) : id ? getGearFarmJob(user.id, id, scope) : discoverGearFarmJob(user.id, scope, clientRequestId ?? undefined);
+    const {profileKey: _profileKey, ...input}=scope;
+    const restarted=savedId ? null : recoverGearFarmJob(user.id,scope,
+      (signal,progress,reserveTank)=>runGearFarmPlan(input,user.token,signal,progress,user.id,reserveTank),
+      id ?? undefined,clientRequestId ?? undefined);
+    const job = restarted ?? (savedId ? farmLibrary(user.id,scope).get(savedId) : id ? getGearFarmJob(user.id, id, scope) : discoverGearFarmJob(user.id, scope, clientRequestId ?? undefined));
     if (savedId && !job) return reply({error:"plan_not_found"},404);
     if ((savedId || params.get("restore")==="1") && job?.status==="completed" && job.result) {
       const {savedSearchCurrent} = await import("@/lib/wow/gearFarm/recheck");

@@ -48,8 +48,26 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
         (!request || job.clientRequestId === request) ? job : null;
     } catch { return null; }
   }
+  // Only persist the accepted request identity. Rebuild the task from a fresh
+  // authenticated poll, never from a saved token or character snapshot.
+  const pending = (owner:string) => farmArchive(JSON.stringify(["pending-v1",owner]));
+  function interrupted(owner:string, scope:GearFarmScope, id?:string, request?:string) {
+    try {
+      const row=parseFarmJob(pending(owner)?.read(),scope);
+      if(!farmJobActive(row) || row.expiresAt<=now() || (id && row.id!==id) ||
+         (request && row.clientRequestId!==request) || saved(owner,scope,row.id)) return;
+      validateFarmRequestId(row.clientRequestId,now());
+      return row;
+    } catch { return; }
+  }
+  function forget(job:Job) {
+    if(!job.scope) return;
+    const file=pending(job.owner);
+    if(file?.read()?.id===job.id) file?.save(null);
+  }
   function cleanup() {
     for (const [id, job] of jobs) if (job.expiresAt <= now()) {
+      forget(job);
       job.controller.abort(new Error("plan_timed_out"));
       if (job.status === "running" || tankWait?.job === job) {
         job.status = "failed";
@@ -68,11 +86,11 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
     if (existing && (!existing.scope || !sameFarmScope(existing.scope, identity.scope))) throw new Error("plan_request_conflict");
     return existing;
   }
-  function create(owner: string, identity?: Identity): Job {
+  function create(owner: string, identity?: Identity, prior?: ReturnType<typeof interrupted>): Job {
     // Never evict an unexpired cancellation identity: an in-flight POST could otherwise resurrect it.
     if (jobs.size >= 200) throw new Error("plan_queue_full");
-    const job: Job = { id: randomUUID(), owner, ...identity, ...(identity ? { scope: { ...identity.scope } } : {}),
-      controller: new AbortController(), createdAt: now(), expiresAt: retainUntil(identity ?? {}),
+    const job: Job = { id: prior?.id ?? randomUUID(), owner, ...identity, ...(identity ? { scope: { ...identity.scope } } : {}),
+      controller: new AbortController(), createdAt: prior?.createdAt ?? now(), expiresAt: prior?.expiresAt ?? retainUntil(identity ?? {}),
       status: "queued", progress: null, result: null, error: null };
     jobs.set(job.id, job);
     return job;
@@ -141,6 +159,7 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
           const message = error instanceof Error ? error.message : "";
           job.error = /^[a-z_]{3,80}$/.test(message) ? message : "farm_plan_unavailable";
         } finally {
+          forget(job);
           clearTimeout(timeout);
           if (tankOwner === job) tankOwner = undefined;
           if (tankWait && (tankWait.job === job || !tankOwner)) {
@@ -170,7 +189,9 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
       if ([...jobs.values()].some(job => job.owner === owner && farmJobActive(job))) throw new Error("plan_already_running");
       if (queue.length + (tankWait ? 1 : 0) >= 8) throw new Error("plan_queue_full");
       if ([...jobs.values()].filter(job => job.owner === owner && !job.cancelledBeforeAcceptance && job.createdAt > now() - 60_000).length >= 3) throw new Error("plan_rate_limited");
-      const job = create(owner, identity);
+      const prior=identity && interrupted(owner,identity.scope,undefined,identity.clientRequestId);
+      const job = create(owner, identity, prior);
+      if(identity) pending(owner)?.save(snapshot(job));
       job.task = task;
       // Reserve up to 45 seconds of priority for narrow quick runs. Stable
       // sorting preserves FIFO ties and leaves an active tank reservation alone.
@@ -180,6 +201,13 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
       queue.sort((a,b) => rank(jobs.get(a)!) - rank(jobs.get(b)!));
       void drain();
       return view(job);
+    },
+    recover(owner:string, scope:GearFarmScope, task:Task, id?:string, request?:string) {
+      cleanup();
+      if (id && owned(owner,id,scope)) return null;
+      const prior=interrupted(owner,scope,id,request);
+      if(!prior || jobs.has(prior.id)) return null;
+      return this.enqueue(owner,task,{scope,clientRequestId:prior.clientRequestId});
     },
     latest(owner:string, scope:GearFarmScope): GearFarmScope | null {
       const row = last(owner,scope)?.read();
@@ -199,9 +227,14 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
     },
     cancel(owner: string, id: string, scope?: GearFarmScope) {
       cleanup();
-      const job = owned(owner, id, scope);
+      let job = owned(owner, id, scope);
+      if(!job && scope) {
+        const prior=interrupted(owner,scope,id);
+        if(prior) job=create(owner,{scope,clientRequestId:prior.clientRequestId},prior);
+      }
       if (!job) return null;
       if (farmJobActive(job)) {
+        forget(job);
         job.status = "cancelled";
         job.error = "cancelled";
         job.expiresAt = retainUntil(job);
@@ -216,6 +249,8 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
       cleanup();
       const existing = requestJob(owner, identity);
       if (existing) return this.cancel(owner, existing.id, identity.scope)!;
+      const prior=interrupted(owner,identity.scope,undefined,identity.clientRequestId);
+      if(prior) return this.cancel(owner,prior.id,identity.scope)!;
       validateFarmRequestId(identity.clientRequestId, now());
       if ([...jobs.values()].filter(job => job.owner === owner && job.cancelledBeforeAcceptance).length >= 20) throw new Error("plan_rate_limited");
       const job = create(owner, identity);
@@ -227,6 +262,7 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
 const state = globalThis as typeof globalThis & { __gildraFarmJobStoreV3?: ReturnType<typeof createGearFarmJobStore> };
 const store = state.__gildraFarmJobStoreV3 ??= createGearFarmJobStore({concurrency:2});
 export const enqueueGearFarmJob = store.enqueue.bind(store);
+export const recoverGearFarmJob = store.recover.bind(store);
 export const latestGearFarmScope = store.latest.bind(store);
 export const getGearFarmJob = store.get.bind(store);
 export const discoverGearFarmJob = store.discover.bind(store);
