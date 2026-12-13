@@ -87,6 +87,9 @@
 }
 .tile img { flex:none; border-radius:var(--atlas-radius) }
 .pick .places { gap:var(--atlas-space-1) }
+.places[data-kind="dungeon"] { max-height:16rem; overflow-y:auto; padding:var(--atlas-space-1); scrollbar-color:var(--atlas-accent) var(--atlas-surface) }
+.places > button { position:sticky; top:0; z-index:1; background:var(--atlas-surface-raised) }
+.places button[aria-pressed="true"] { background:var(--atlas-surface-raised); color:var(--atlas-accent-strong) }
 .results > :only-child { grid-column:1/-1 }
 @media(max-width:1150px) {
   .pick .tiles { grid-template-columns:repeat(3,minmax(0,1fr)) }
@@ -94,7 +97,7 @@
 }
 @media(max-width:680px) {
   .form { gap:var(--atlas-space-3) }
-  .form > :has(#fa-profile), .form > :has(#fa-source), .form > :has(#fa-file), .form .compare, .form .action { grid-column:1/-1 }
+  .form .wide, .form .compare, .form .action { grid-column:1/-1 }
   .pick .tiles { gap:var(--atlas-space-1) }
   .pick .tile { position:relative; justify-content:center; padding:var(--atlas-space-1) }
   .tile :global(.ui-checkbox__control) { position:absolute; inset:3px 3px auto auto }

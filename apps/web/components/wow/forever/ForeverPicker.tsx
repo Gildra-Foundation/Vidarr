@@ -305,7 +305,7 @@ function Recommendation({ emptyMessage, engineRevision, effectRevision, row, fre
 export function ForeverPicker({lang}:{lang:Lang}) {
   const copy=foreverPickerCopy[lang];
   const ru=lang==="ru";
-  const t=(en:string,ruText:string)=>ru?ruText:en;
+  const t=useMemo(()=>(en:string,ruText:string)=>ru?ruText:en,[ru]);
   const encounterName=(e:Encounter)=>encounters[e.scenario][ru?"ru":"en"]+" · "+e.fightLengthSeconds+t(" s"," с")+
     (e.scenario==="aoe"?" × "+e.targets:"");
   const [scenario,setScenario]=useState<Scenario|"profile">("profile");
@@ -478,7 +478,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   }
   const measured=[...(job?.weights??[]),...(job?.weaponWeights??[])];
   // Job progress updates several times a second. Keep the unchanged controls mounted.
-  const pickerGrid=useMemo(()=><>
+  const locationGrid=useMemo(()=><>
         {source!=="market" && <fieldset className={styles.pick}>
           <legend>{t("Locations","Локации")} · {locations.length}</legend>
           <AtlasButton type="button" variant="ghost" onClick={()=>setLocations(locations.length===available.length?[]:available.map(x=>x.id))}>
@@ -488,7 +488,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
             if(!places.length)return null;
             const ids=places.map(x=>x.id);
             const all=ids.every(id=>locations.includes(id));
-            return <div key={String(raid)} className={styles.places}>
+            return <div key={String(raid)} className={styles.places} data-kind={raid?"raid":"dungeon"}>
               <AtlasButton type="button" variant="ghost" aria-pressed={all} onClick={()=>setLocations(old=>
                 all?old.filter(id=>!ids.includes(id)):[...new Set([...old,...ids])])}>
                 {raid?t("Raids","Рейды"):t("Dungeons","Подземелья")} · {ids.filter(id=>locations.includes(id)).length}/{ids.length}
@@ -505,6 +505,8 @@ export function ForeverPicker({lang}:{lang:Lang}) {
             {t("Awaiting verified drops","Ждём подтверждения добычи")} · {options.locations.filter(x=>!x.count).map(x=>instanceName(x.name,lang)).join(", ")}
           </p>}
         </fieldset>}
+  </>,[source,locations,available,groups,lang,hasRolls,randomProperties,options,copy,t]);
+  const slotGrid=useMemo(()=>
         <fieldset className={styles.pick} id="fa-slots">
           <legend>{t("Slots","Слоты")} · {selected.length}/{slots.length}</legend>
           <div className={styles.tiles}>
@@ -517,7 +519,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
             </AtlasButton>
           </div>
         </fieldset>
-  </>,[source,locations,available,groups,lang,ru,hasRolls,randomProperties,options,selected,copy]);
+  ,[ru,selected,t]);
   const action=!options ? t("Loading…","Загрузка…") : busy||pending ? t("Searching…","Идёт поиск…")
     : !demo&&!file ? t("Choose a file","Выберите файл")
     : !demo&&storage&&!confirmedBags ? t("Confirm inventory","Подтвердите вещи")
@@ -526,14 +528,14 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   return <div className={styles.body}>
     <AtlasSection id="auction-search">
       <form className={styles.form} onSubmit={submit}>
-        <AtlasField htmlFor="fa-profile" label={t("Character","Персонаж")}>
+        <AtlasField className={styles.wide} htmlFor="fa-profile" label={t("Character","Персонаж")}>
           <AtlasSelect id="fa-profile" disabled={!options} value={demo} onChange={e=>{resetImport(null);setDemo(e.target.value);}}>
             {!options && <option value={demo}>{t("Loading…","Загрузка…")}</option>}
             <option value="">{t("Import my WoWSims JSON","Загрузить свой JSON WoWSims")}</option>
             {(options?.profiles??[]).map(x=><option key={x.id} value={x.id}>{t("Example","Пример")} · {names[x.id]?.[ru?1:0]??x.id}</option>)}
           </AtlasSelect>
         </AtlasField>
-        {!demo && <AtlasField htmlFor="fa-file" label={t("WoWSims JSON","Файл WoWSims")} hint={t("Include equipment, an explicit APL rotation and encounter settings.","Включите экипировку, ротацию с явным списком действий APL и настройки боя.")}>
+        {!demo && <AtlasField className={styles.wide} htmlFor="fa-file" label={t("WoWSims JSON","Файл WoWSims")} hint={t("Include equipment, an explicit APL rotation and encounter settings.","Включите экипировку, ротацию с явным списком действий APL и настройки боя.")}>
           <input required id="fa-file" type="file" accept=".json,application/json" onChange={e=>resetImport(e.target.files?.[0]??null)} />
         </AtlasField>}
         {!demo && file && <details className={styles.compare}>
@@ -550,7 +552,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
               label={storage.kind==="bank"?copy.bankConfirm:copy.bagConfirm}/>
           </>}
         </details>}
-        <AtlasField htmlFor="fa-source" label={t("Where to look","Где искать")}>
+        <AtlasField className={styles.wide} htmlFor="fa-source" label={t("Where to look","Где искать")}>
           <AtlasSelect id="fa-source" value={source} onChange={e=>{
             setSource(e.target.value);
             if(e.target.value==="loot" && mode==="enhanced") setMode("full");
@@ -573,14 +575,15 @@ export function ForeverPicker({lang}:{lang:Lang}) {
           <AtlasInput id="fa-budget" type="number" min={0} max={10000000} step={1} required value={budget} onChange={e=>setBudget(e.target.value)} />
         </AtlasField>
         </>}
-        {pickerGrid}
+        {locationGrid}
+        {slotGrid}
         <AtlasField htmlFor="fa-mode" label={copy.searchMode} hint={mode==="quick"?undefined:
           mode==="enhanced"?t("Includes enchants, armor kits and scopes. May take hours.",
             "С чарами, накладками и прицелами. Может занять часы."):copy.fullHint}>
           <AtlasSelect id="fa-mode" value={mode} onChange={e=>setMode(e.target.value)}>
-            <option value="quick">{t("Quick · estimate","Быстрый · оценка")}</option>
-            <option value="full">{t("Full · gear","Полный · экипировка")}</option>
-            {source!=="loot" && <option value="enhanced">{t("Full · gear and enhancements","Полный · экипировка и улучшения")}</option>}
+            <option value="quick">{t("Estimate","Оценка")}</option>
+            <option value="full">{t("Full","Полный")}</option>
+            {source!=="loot" && <option value="enhanced">{t("Full + enchants","Полный + чары")}</option>}
           </AtlasSelect>
         </AtlasField>
         <AtlasField htmlFor="fa-scenario" label={t("Main encounter","Основной бой")}>
@@ -591,7 +594,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
               setSeconds(String(encounters[name].seconds)); setTargets(String(encounters[name].targets));
             }
           }}>
-            <option value="profile">{t("From character profile","Из профиля персонажа")}</option>
+            <option value="profile">{t("Profile","Из профиля")}</option>
             {scenarios.map(name=><option key={name} value={name}>{encounters[name][ru?"ru":"en"]}</option>)}
           </AtlasSelect>
         </AtlasField>
