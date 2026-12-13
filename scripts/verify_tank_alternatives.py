@@ -14,7 +14,7 @@ ENCOUNTERS = {
     "melee": "auto_attack,damage=275000,attack_speed=2",
 }
 SLOTS = {"FEET": "feet", "WRIST": "wrists", "SHOULDER": "shoulders"}
-REV = "8845492f54f3bf191ad79c09491c0c69d034ab28"
+REV = "23531295509a45365c45538c209a764583879d9b"
 
 
 def require(ok, why):

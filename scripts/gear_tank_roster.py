@@ -53,7 +53,7 @@ def verify(spec, direct, search):
             continue
         require(len(r.get("tank", [])) == 3, "Missing encounter")
         for a, b, verdict, trial, decision in zip(reference, target, verdicts, r["tank"], r["comparisons"], strict=True):
-            require(trial["engine"] == "SimulationCraft 1210-01 · 8845492" and same(trial["before"], a) and
+            require(trial["engine"] == "SimulationCraft 1210-01 · 2353129" and same(trial["before"], a) and
                     same(trial["after"], b) and decision["kind"] == verdict, "Different measurement")
             require(math.isclose(decision["delta"], b["dtps"]-a["dtps"], abs_tol=1e-6) and
                     math.isclose(decision["margin"], 1.96*(a["dtpsStandardError"]+b["dtpsStandardError"]),

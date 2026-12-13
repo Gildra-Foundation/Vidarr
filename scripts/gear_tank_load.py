@@ -43,7 +43,7 @@ def verify(doc):
             safe = True
             for profile, t, decision in zip(("melee", "magic", "mixed"), r["tank"], r["comparisons"], strict=True):
                 a, b = t["before"], t["after"]
-                require(t["engine"] == "SimulationCraft 1210-01 · 8845492" and
+                require(t["engine"] == "SimulationCraft 1210-01 · 2353129" and
                         baseline.setdefault(profile, a) == a, "Mixed baseline")
                 for reading in (a, b):
                     require(reading["profile"] == profile and reading["samples"] == (3745 if profile == "mixed" else 749)

@@ -17,8 +17,8 @@ RAIDS={"barrow-deeps","hyjal-summit","onyxias-lair"}
 SCREENS={(lang,w) for lang in ("ru","en") for w in (390,1440)}
 
 
-ROLE_ENGINE="SimulationCraft 1210-01 · 8845492"
-ROLE_BUILD="12.1.7.71401"
+ROLE_ENGINE="SimulationCraft 1210-01 · 2353129"
+ROLE_BUILD="12.1.7.71319"
 
 
 def native_refusal(value):
@@ -69,7 +69,7 @@ def role_parity(report):
     for row in rows:
         native,tank=row["direct"],row["tank"]
         extended=native["control"].startswith("extended")
-        if not (native["engine"]=="8845492" and row["engine"]==ROLE_ENGINE and row["echo"]==ROLE_BUILD
+        if not (native["engine"]=="2353129" and row["engine"]==ROLE_ENGINE and row["echo"]==ROLE_BUILD
                 and row["status"]==201 and native["exit"]==0 and native["spec"]==controls[native["control"]]
                 and native["slots"] in (15,16) and not any(native[k] for k in ("extra","missing","uncertain"))
                 and native["iterations"]==row["iterations"]==750 and native["sampleCount"]==tank["samples"]==749
@@ -721,7 +721,7 @@ RANK_SNAPSHOTS = {
 
 def inventory_rank_proof(report):
     week = report.get("week", {})
-    if (report["build"] != "12.1.7.71401" or
+    if (report["build"] != "12.1.7.71319" or
             RANK_SNAPSHOTS.get(report["hash"]) != (week.get("startAt"), week.get("resetAt"))):
         return False
     # Pinned results with each rank also imported directly, without upgrade credit.

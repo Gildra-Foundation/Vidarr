@@ -8,7 +8,7 @@ from pathlib import Path
 
 from verify_holy_spells import BUILD, ENGINE, capture
 
-REVISION = "8845492f54f3bf191ad79c09491c0c69d034ab28"
+REVISION = "23531295509a45365c45538c209a764583879d9b"
 
 
 def source(engine):

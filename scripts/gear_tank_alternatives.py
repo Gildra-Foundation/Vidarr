@@ -97,7 +97,7 @@ def verified(direct, observed):
                     profile = run["before"]["profile"]
                     before, after = reference[profile], trials[profile]
                     if (
-                        run["engine"] != "SimulationCraft 1210-01 · 8845492"
+                        run["engine"] != "SimulationCraft 1210-01 · 2353129"
                         or not same(run["before"], before)
                         or not same(run["after"], after)
                         or decision["kind"] != compare(before, after)

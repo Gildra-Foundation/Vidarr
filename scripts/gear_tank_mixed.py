@@ -134,7 +134,7 @@ def audit(folder, live=None):
                             and math.isclose(decision["margin"], 1.96*(after["dtpsStandardError"] +
                                                                       source[k]["dtpsStandardError"]), abs_tol=1e-6),
                             "Incorrect uncertainty")
-                    require(t["engine"] == "SimulationCraft 1210-01 · 8845492" and
+                    require(t["engine"] == "SimulationCraft 1210-01 · 2353129" and
                             same(t["before"], source[k]) and same(t["after"], after) and
                             decision["kind"] == compare(source[k], after), "Service and direct engine differ")
             require(observed["executions"] == executions, "Unexpected number of executions")

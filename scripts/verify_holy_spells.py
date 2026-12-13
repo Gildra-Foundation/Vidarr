@@ -6,8 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
-BUILD = "12.1.7.71401"
-ENGINE = "8845492"
+BUILD = "12.1.7.71319"
+ENGINE = "2353129"
 # Values here are reviewed independently of the TypeScript spell book.
 EXPECTED = {
     "17": dict(coefficient=4.638, mana=3.1, cooldown=7.5, duration=15),
