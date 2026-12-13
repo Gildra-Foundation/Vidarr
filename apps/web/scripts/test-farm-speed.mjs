@@ -55,3 +55,14 @@ await assert.rejects(boundedMap([1,2,3],2,live.signal,async i=>{
 assert.deepEqual(runs,[2]);
 await assert.rejects(boundedMap([1,2],2,cancel.signal,async i=>i),{name:"AbortError"});
 console.log("PASS rolling lanes, stable output order, failure drain and abort");
+
+let reads=0;
+const recovering=sourcePool(async key=>{
+  if(++reads===1) throw new DOMException("catalog","TimeoutError");
+  return key;
+},()=>true);
+assert.deepEqual(await Promise.all(Array.from({length:20},()=>recovering("boss",live.signal))),Array(20).fill("boss"));
+assert.equal(reads,2);
+const down=sourcePool(async()=>{reads++;throw Error("game catalog is temporarily unavailable");},()=>true);
+await assert.rejects(down("instance",live.signal),/temporarily unavailable/);
+assert.equal(reads,4);
