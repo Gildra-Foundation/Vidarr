@@ -5,6 +5,7 @@ import math
 import os
 from pathlib import Path
 import statistics
+import sys
 import tempfile
 import time
 
@@ -26,21 +27,23 @@ def main():
     with tempfile.TemporaryDirectory() as state, CombatPool(bundle/"score") as engine, Reference(bundle/"score") as direct:
         jobs=Jobs(state)
         jobs.initialize()
-        for index,name in enumerate(sorted(demos())):
+        wide = "--wide" in sys.argv
+        names = ["druid-balance", "mage-fire", "priest-shadow", "hunter-marksmanship"] if wide else sorted(demos())
+        for index,name in enumerate(names):
             request=import_request(deepcopy(demos()[name]))
             player=PlayerGear(request,catalog)
             book=Buyouts([],catalog.resolve)
             add_drops(book,locations,player.faction)
             options=domains(player,book,list(range(17)),0)
             pairs=[(len(a)*len(b),[i,j]) for i,a in options.items() for j,b in options.items()
-                   if i<j and min(len(a),len(b))>1 and len(a)*len(b)<=40]
+                   if i<j and min(len(a),len(b))>1 and (72<len(a)*len(b)<=180 if wide else len(a)*len(b)<=40)]
             # Rotate target sizes by profile, choose before any scores are known.
-            target=(12,24,36)[index%3]
+            target=80 if wide else (12,24,36)[index%3]
             size,slots=min(pairs,key=lambda p:abs(p[0]-target))
             cache=WeightCache(jobs,name,raid_engine.REVISION)
             for mode in ("quick","full"):
                 start=time.monotonic()
-                result=run(engine,request,catalog,book,3,0,slots,mode,weight_cache=cache,direct_small=True,set_bundle=bundle)
+                result=run(engine,request,catalog,book,3,0,slots,mode,weight_cache=None if wide else cache,direct_small=True,set_bundle=bundle)
                 seconds=time.monotonic()-start
                 if mode=="quick":
                     quick=result
@@ -59,7 +62,7 @@ def main():
                 assert row["copper"]==0
                 assert math.isclose(statistics.mean(direct.score(replay)),row["dps"],abs_tol=1e-8)
             print(json.dumps(dict(profile=name,slots=slots,domain=size,gap=gap,quickSeconds=round(fast,3),
-                                  fullAfterQuick=round(seconds,3),gain=result["bestDps"]["gain"],
+                                  independent=wide,fullAfterQuick=round(seconds,3),quickGain=quick["bestDps"]["gain"],gain=result["bestDps"]["gain"],
                                   scored=quick["scored"],fullScored=result["scored"])),flush=True)
             assert abs(gap)<=1, (name,gap)
 
