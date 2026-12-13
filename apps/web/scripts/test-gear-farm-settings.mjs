@@ -66,7 +66,7 @@ assert.equal(farmRewardCapability({ ...normal, difficultyId: 14 }, 81).reason, "
 assert.equal(farmRewardCapability({ ...normal, journalInstanceId: 99999 }, 81).reason, "source_unavailable");
 for (const difficulty of ["heroic", "mythic"]) {
   const dungeons = requestedFarmRules({ dungeonDifficulty: difficulty }).filter(rule => rule.group === "dungeon");
-  assert(dungeons.every(rule => rule.difficulty === difficulty && rule.unsupportedReason === "difficulty_unverified" && rule.difficultyId === undefined));
+  assert(dungeons.every(rule => rule.difficulty === difficulty && !rule.unsupportedReason && rule.difficultyId === (difficulty === "heroic" ? 2 : 23)));
   assert(dungeons.every(rule => farmAccess(rule, 81, 500) === "level_locked"));
 }
 
@@ -121,3 +121,16 @@ try {
 }
 
 console.log("PASS farm settings: defaults, invalid keys, separate scopes, verified contexts, exact roster, unsupported rank safety");
+
+const advanced = { mode:"full", scenario:"execute", objective:"dps", sources:"combined", enhancementMode:"enhanced", budgetGold:500 };
+for(const settings of [{mode:"false"},{scenario:"raid"},{objective:"cost"},{sources:"both"},{enhancementMode:true},
+  {sources:"combined"},{budgetGold:10}, ...[null,"500",0,-1,10_000_001,2.1].map(budgetGold=>({...advanced,budgetGold}))])
+  assert.throws(()=>normalizeFarmSettings(settings),/invalid_farm_settings/);
+const recovery = await import("../lib/wow/gearFarm/recovery.ts");
+const identity = {profileKey:"revision",characterSlug:"slot",locale:"en"};
+const scopeWithBudget = recovery.parseFarmScope({...identity,...advanced});
+const url = new URL(recovery.farmRecoveryUrl(scopeWithBudget),"http://localhost");
+assert.equal(url.searchParams.get("budgetGold"),"500");
+for (const [field,value] of Object.entries({mode:"quick",scenario:"aoe",objective:"efficient",sources:"loot",enhancementMode:"equipment",budgetGold:501}))
+  assert(!recovery.sameFarmScope(scopeWithBudget,recovery.parseFarmScope({...scopeWithBudget,[field]:value})));
+console.log("PASS modes, budgets, sources and recovery isolation");

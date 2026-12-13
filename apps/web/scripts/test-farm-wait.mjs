@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {queueSeconds,waitLabel} from "../lib/wow/gearFarm/wait.ts";
+const samples=[30000,45000,900000];
+assert.equal(queueSeconds([], [0], 1), undefined);
+assert.equal(queueSeconds(samples, [46000], 1), undefined);
+assert.equal(queueSeconds(samples, [15000], 2), 75);
+assert.equal(queueSeconds(samples, [15000,0], 2), 45);
+assert.equal(waitLabel(undefined,true),"");
+assert.equal(waitLabel(45,true)," · ≈ 45 с");
+assert.equal(waitLabel(75,false)," · ≈ 2 min");

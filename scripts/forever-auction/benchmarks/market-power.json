@@ -1,0 +1,102 @@
+[
+  {
+    "spec": "hunter-marksmanship",
+    "lot": 393960110,
+    "copper": 60000,
+    "item": 274517,
+    "slot": "main_hand",
+    "marketStats": {
+      "14": 16,
+      "15": 16
+    },
+    "nativeBonus": {
+      "attackPower": 16
+    },
+    "identicalFights": 96
+  },
+  {
+    "spec": "warrior-fury",
+    "lot": 391746520,
+    "copper": 420000,
+    "item": 19048,
+    "slot": "feet",
+    "marketStats": {
+      "14": 20,
+      "15": 20
+    },
+    "nativeBonus": {
+      "attackPower": 20
+    },
+    "identicalFights": 96
+  },
+  {
+    "spec": "mage-fire",
+    "lot": 397977991,
+    "copper": 699997,
+    "item": 13001,
+    "slot": "finger1",
+    "marketStats": {
+      "4": 18,
+      "5": 18
+    },
+    "nativeBonus": {
+      "healingPower": 18,
+      "spellPower": 18,
+      "spellDamageOnly": 18
+    },
+    "identicalFights": 96
+  },
+  {
+    "spec": "priest-holy",
+    "lot": 397977991,
+    "copper": 699997,
+    "item": 13001,
+    "slot": "finger1",
+    "marketStats": {
+      "4": 18,
+      "5": 18
+    },
+    "nativeBonus": {
+      "healingPower": 18,
+      "spellPower": 18,
+      "spellDamageOnly": 18
+    },
+    "identicalFights": 96
+  },
+  {
+    "spec": "warlock-destruction",
+    "lot": 397017435,
+    "copper": 119777,
+    "item": 14106,
+    "slot": "chest",
+    "marketStats": {
+      "11": 36
+    },
+    "nativeBonus": {
+      "shadowPower": 36
+    },
+    "identicalFights": 96
+  },
+  {
+    "spec": "warrior-fury",
+    "lot": 394531415,
+    "copper": 19000,
+    "item": 12414,
+    "slot": "legs",
+    "marketStats": {
+      "32": 10,
+      "33": 10,
+      "34": 10,
+      "35": 10,
+      "36": 10
+    },
+    "nativeBonus": {
+      "arcaneResistance": 10,
+      "fireResistance": 10,
+      "frostResistance": 10,
+      "natureResistance": 10,
+      "shadowResistance": 10
+    },
+    "identicalFights": 96
+  }
+]

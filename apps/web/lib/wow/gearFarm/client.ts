@@ -4,13 +4,14 @@ export type FarmClientState = {
   job?: RecoverableGearFarmJob;
   initializing?: boolean;
   starting?: boolean;
+  waitingForSpace?: boolean;
   reconnecting?: boolean;
   cancelling?: boolean;
   recoverable?: boolean;
   pendingRequest?: boolean;
   error?: string;
 };
-type Handle = { clientRequestId: string; cancellationRequested?: boolean };
+type Handle = { clientRequestId: string; waitingForSpace?: boolean; cancellationRequested?: boolean };
 type Storage = Pick<globalThis.Storage, "getItem" | "setItem" | "removeItem">;
 class FarmTransportError extends Error {
   readonly retryable: boolean;
@@ -51,7 +52,7 @@ export class GearFarmClient {
     try {
       const value = JSON.parse(this.storage?.getItem(this.cacheKey) ?? "null") as Handle | null;
       return value && isFarmRequestId(value.clientRequestId) && Number(value.clientRequestId.split(":", 1)[0]) + farmRequestLifetime > Date.now()
-        ? { clientRequestId: value.clientRequestId, ...(value.cancellationRequested ? { cancellationRequested: true } : {}) } : null;
+        ? { clientRequestId: value.clientRequestId, ...(value.waitingForSpace ? {waitingForSpace:true} : {}), ...(value.cancellationRequested ? { cancellationRequested: true } : {}) } : null;
     } catch { return null; }
   }
   private remember(handle: Handle) {
@@ -103,17 +104,22 @@ export class GearFarmClient {
   }
   private async watch(value: unknown, controller: AbortController) {
     let job = parseFarmJob(value, this.scope);
+    const started=Date.now();
     while (this.current(controller)) {
       if (job.expiresAt <= Date.now()) throw new FarmTransportError("plan_not_found");
       this.publish({ job });
       if (!farmJobActive(job)) {
         this.forget(job.clientRequestId);
+        const reset = Date.parse(job.result?.week?.resetAt ?? "");
+        const refresh = job.status==="completed" && reset>Date.now() && reset<=job.expiresAt;
         this.expiryTimer = setTimeout(() => {
+          if (refresh && this.current(controller)) { void this.recover(); return; }
           if (this.current(controller)) this.publish({ error: "plan_not_found" });
-        }, Math.max(1, job.expiresAt - Date.now()));
+        }, Math.max(1, (refresh ? reset : job.expiresAt) - Date.now()));
         return;
       }
-      await this.wait(1500, controller.signal);
+      const age=Date.now()-started;
+      await this.wait(age<1000?250:age<6500?650:1500,controller.signal);
       const next = parseFarmJob(await this.request(farmRecoveryUrl(this.scope, { id: job.id }), controller.signal), this.scope);
       if (next.id !== job.id || next.clientRequestId !== job.clientRequestId) throw new Error("invalid_plan_result");
       job = next;
@@ -127,16 +133,22 @@ export class GearFarmClient {
     // An expired/logged-out owner must never leave their old result visible.
     this.publish({ ...(recoverable ? { job: this.state.job } : {}), error: code, recoverable, pendingRequest: Boolean(this.handle()) });
   }
-  async recover() {
+  async recover(savedId?: string): Promise<void> {
     const handle = this.handle();
     if (handle?.cancellationRequested) { await this.cancel(); return; }
+    if (handle?.waitingForSpace) return this.submit(handle.clientRequestId);
     const controller = this.operation();
     this.publish({ ...this.state, initializing: true, reconnecting: Boolean(this.state.job || handle), error: undefined });
     try {
       let job: unknown;
       let missingRequest = false;
+      const restore = async (url:string) => {
+        const response = await this.request(url+"&restore=1",controller.signal);
+        if (response.refreshRequired) throw new FarmTransportError("farm_refresh_required");
+        return response;
+      };
       if (handle) {
-        try { job = await this.request(farmRecoveryUrl(this.scope, handle), controller.signal); }
+        try { job = await restore(farmRecoveryUrl(this.scope, handle)); }
         catch (error) {
           if (!(error instanceof Error) || error.message !== "plan_not_found") throw error;
           // A lost POST response can precede server acceptance. Never silently launch a replacement.
@@ -145,25 +157,49 @@ export class GearFarmClient {
           missingRequest = true;
         }
       }
-      if (!job) job = (await this.request(farmRecoveryUrl(this.scope), controller.signal)).job;
+      if (!job) job = (await restore(farmRecoveryUrl(this.scope) + (savedId ? "&savedId=" + encodeURIComponent(savedId) : ""))).job;
       if (!this.current(controller)) return;
       if (missingRequest && !farmJobActive(job as RecoverableGearFarmJob | null)) throw new FarmTransportError("plan_not_found");
       if (job === null) { this.publish(handle ? { error: "plan_not_found" } : {}); return; }
       await this.watch(job, controller);
-    } catch (error) { this.failed(error, controller); }
+    } catch (error) {
+      if (this.current(controller) && error instanceof Error && error.message==="farm_refresh_required") {
+        this.forget();
+        this.publish({});
+        await this.start();
+      } else this.failed(error, controller);
+    }
   }
   async start() {
     if (this.detached) return;
     if (this.state.recoverable || this.state.initializing || farmJobActive(this.state.job)) { await this.recover(); return; }
+    await this.submit(`${Date.now()}:${crypto.randomUUID()}`);
+  }
+  private async submit(clientRequestId: string): Promise<void> {
     const controller = this.operation();
-    const clientRequestId = `${Date.now()}:${crypto.randomUUID()}`;
-    this.remember({ clientRequestId });
-    this.publish({ starting: true });
     let accepted = false;
     try {
-      const job = await this.request("/api/wow/gear-farm-plans", controller.signal, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...this.scope, clientRequestId }),
-      }, false);
+      let job: unknown;
+      for (let attempt = 0; ; attempt++) {
+        if (!this.current(controller)) return;
+        this.remember({ clientRequestId });
+        this.publish({ starting:true });
+        try {
+          job = await this.request("/api/wow/gear-farm-plans", controller.signal, {
+            method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ ...this.scope, clientRequestId }),
+          }, false);
+          break;
+        } catch (error) {
+          // Only an explicit refusal is safe to retry. Unknown outcomes go through discovery.
+          if (!(error instanceof FarmTransportError) || error.message !== "plan_queue_full" || !this.current(controller)) throw error;
+          const delay = Math.min(15000, 5000 * (attempt+1)) + Math.floor(Math.random()*1500);
+          if (Date.now()+delay >= Number(clientRequestId.split(":")[0])+farmRequestLifetime)
+            throw new FarmTransportError("plan_request_expired");
+          this.remember({ clientRequestId, waitingForSpace:true });
+          this.publish({ starting:true, waitingForSpace:true });
+          await this.wait(delay, controller.signal);
+        }
+      }
       if (!this.current(controller)) return;
       const owned = parseFarmJob(job, this.scope);
       accepted = true;
@@ -181,6 +217,11 @@ export class GearFarmClient {
     const job = this.state.job;
     if (!handle && !farmJobActive(job)) return;
     const controller = this.operation();
+    if (handle?.waitingForSpace && !job) {
+      this.forget(handle.clientRequestId);
+      this.publish({});
+      return;
+    }
     const clientRequestId = job?.clientRequestId ?? handle!.clientRequestId;
     this.remember({ clientRequestId, cancellationRequested: true });
     this.publish({ job, cancelling: true });

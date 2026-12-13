@@ -48,6 +48,7 @@ func (DeterministicEngine) Simulate(_ context.Context, input SimulationInput) (S
 }
 
 type SimCEngine struct {
+	roleEngine *SimCEngine
 	binary     string
 	profile    string
 	profileDir string
@@ -59,6 +60,19 @@ type SimCEngine struct {
 	variants   gearVariantCache
 	cacheMu    sync.RWMutex
 	baseline   map[string]int
+}
+
+// ConfigureRoleEngine runs once at worker startup. Admission must be shared
+// even though item facts, reference profiles and baseline caches must not be.
+func (e *SimCEngine) ConfigureRoleEngine(binary string) error {
+	engine, err := NewSimCEngine(binary, "", e.iterations)
+	if err != nil {
+		return err
+	}
+	engine.profileDir = ""
+	engine.limit, engine.waiting, engine.queueWait = e.limit, e.waiting, e.queueWait
+	e.roleEngine = engine
+	return nil
 }
 
 func NewSimCEngine(binary, profile string, iterations int) (*SimCEngine, error) {
@@ -710,8 +724,14 @@ func (e *SimCEngine) iterationBudget(input SimulationInput) int {
 
 func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath string) []string {
 	details := 1
-	if isAuctionMeasurement(input) {
+	if isAuctionMeasurement(input) && input.tankProfile == "" {
 		details = 0
+	}
+	fullStates := details
+	if input.tankProfile != "" {
+		// Tank validation reads per-fight rates, enemy hits and stagger totals.
+		// It does not consume action snapshots or buff timeline charts.
+		fullStates = 0
 	}
 	args := []string{
 		profilePath,
@@ -720,7 +740,10 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 		fmt.Sprintf("desired_targets=%d", input.Targets),
 		"vary_combat_length=0", "fixed_time=1", "threads=1", "deterministic=1",
 		"calculate_scale_factors=0", fmt.Sprintf("report_details=%d", details), "fight_style=Patchwerk",
-		fmt.Sprintf("json=%s,version=2,full_states=%d", reportPath, details),
+		fmt.Sprintf("json=%s,version=2,full_states=%d", reportPath, fullStates),
+	}
+	if input.withoutSeasonSet {
+		args = append(args, "set_bonus=midnight_season_2_2pc=0/midnight_season_2_4pc=0")
 	}
 	if input.TalentLoadout != "" {
 		args = append(args, "talents="+input.TalentLoadout)
@@ -757,6 +780,13 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 				continue
 			}
 			args = append(args, "actions+=/"+action)
+		}
+	}
+	if input.tankProfile != "" {
+		args = append(args, "role=tank", "enemy=GearTest", "buff_uptime_timeline=0", "buff_stack_uptime_timeline=0")
+		args = append(args, "actions="+tankActions(input.tankProfile))
+		if input.tankSeed != "" {
+			args = append(args, "seed="+input.tankSeed)
 		}
 	}
 	if input.Scenario == "execute" {

@@ -37,7 +37,7 @@ export function resumeOwnedAuctionGearWork(owner: string, id: string, token: str
         entry.busy = true;
         try {
           await verifyAuctionGearSearch(entry, token, signal);
-          const result = work.action === "assemble" ? await assembleAuctionGearSearch(entry, selection, signal, progress, token, hooks.publishResult, work.runMode === "full")
+          const result = work.action === "assemble" ? await assembleAuctionGearSearch(entry, selection, signal, progress, token, hooks.publishResult, work.runMode === "full", true)
             : await continueAuctionGearSearch(entry, signal, progress, token, hooks.publishResult, work.runMode === "full");
           // A parked manual assembly owns its original selected/excluded IDs.
           // Yield the bootstrap turn fairly, then finish that same assembly.
@@ -53,6 +53,6 @@ export function resumeOwnedAuctionGearWork(owner: string, id: string, token: str
     task = async () => { throw error; };
   }
   try {
-    if (!resumeAuctionGearJob(owner, id, work.runMode === "full" ? fullAuctionGearTask(task, owner, token, work.action === "assemble" ? work.selection : undefined) : task, { onSettled: release, clearResult })) release?.();
+    if (!resumeAuctionGearJob(owner, id, work.runMode === "full" ? fullAuctionGearTask(task, owner, token, work.action === "assemble" ? work.selection : undefined, true) : task, { onSettled: release, clearResult })) release?.();
   } catch (error) { release?.(); throw error; }
 }

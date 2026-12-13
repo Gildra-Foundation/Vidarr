@@ -1,0 +1,38 @@
+name: gildra-forever
+services:
+  market:
+    image: ${FOREVER_PYTHON_IMAGE:?Set the local Python 3.11+ runtime image}
+    init: true
+    user: "65534:65534"
+    restart: unless-stopped
+    entrypoint: [python, /release/serve_market.py]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 96
+    cpus: 2
+    mem_limit: 1300m
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    environment:
+      BATTLENET_CLIENT_ID: ${BATTLENET_CLIENT_ID:?Missing Blizzard client ID}
+      BATTLENET_CLIENT_SECRET: ${BATTLENET_CLIENT_SECRET:?Missing Blizzard client secret}
+      FOREVER_DATABASE: /data/db.json
+      FOREVER_STATE: /state
+      GOMAXPROCS: 2
+      PYTHONDONTWRITEBYTECODE: 1
+    volumes:
+      - ${FOREVER_RELEASE:?Set an immutable checked release}:/release:ro
+      - /opt/gildra/forever-auction/db.json:/data/db.json:ro
+      - /opt/gildra/forever-auction/state:/state
+    networks:
+      production:
+        aliases: [forever-auction]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8192/health',timeout=3))['ready']"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+networks:
+  production:
+    external: true
+    name: gildra_default

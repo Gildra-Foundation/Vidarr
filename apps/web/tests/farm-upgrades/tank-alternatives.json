@@ -1,0 +1,170 @@
+[
+  {
+    "itemId": 159327,
+    "slotType": "FEET",
+    "verification": "variant_verified",
+    "itemLevel": 311,
+    "roleGain": {
+      "metric": "stamina",
+      "gain": 447,
+      "haste": 0,
+      "mastery": -6,
+      "versatility": -63,
+      "crit": 80,
+      "model": {
+        "before": 1089499.8073631343,
+        "after": 1093055.3363789534,
+        "percent": 0.3263450798054235
+      }
+    },
+    "tank": [
+      {
+        "engine": "SimulationCraft 1210-01 · 2353129",
+        "before": {
+          "dtpsStandardError": 41.282619129759446,
+          "profile": "melee",
+          "dtps": 8168.287643427281,
+          "healing": 8791.112166923787,
+          "absorption": 2780.8104442498125,
+          "deaths": 0,
+          "samples": 749
+        },
+        "after": {
+          "dtpsStandardError": 42.35612959707893,
+          "profile": "melee",
+          "dtps": 8176.279337685562,
+          "healing": 8793.137619826608,
+          "absorption": 2799.967625639439,
+          "deaths": 0,
+          "samples": 749
+        }
+      },
+      {
+        "engine": "SimulationCraft 1210-01 · 2353129",
+        "before": {
+          "dtpsStandardError": 58.28332019232561,
+          "profile": "magic",
+          "dtps": 19755.245667584048,
+          "healing": 19515.144193703833,
+          "absorption": 6550.750475299595,
+          "deaths": 0,
+          "samples": 749
+        },
+        "after": {
+          "dtpsStandardError": 60.02160260609632,
+          "profile": "magic",
+          "dtps": 20075.70597816714,
+          "healing": 19844.029890903632,
+          "absorption": 6445.959089758177,
+          "deaths": 0,
+          "samples": 749
+        }
+      },
+      {
+        "engine": "SimulationCraft 1210-01 · 2353129",
+        "before": {
+          "profile": "mixed",
+          "samples": 3745,
+          "deaths": 0,
+          "dtpsStandardError": 29.622643895899028,
+          "healing": 27406.194236653268,
+          "dtps": 29860.003716385865,
+          "absorption": 8105.229208999855
+        },
+        "after": {
+          "profile": "mixed",
+          "samples": 3745,
+          "deaths": 0,
+          "dtpsStandardError": 29.88805933178717,
+          "healing": 27717.379656424207,
+          "dtps": 30079.000279107462,
+          "absorption": 8168.563377524136
+        }
+      }
+    ]
+  },
+  {
+    "itemId": 251153,
+    "slotType": "FEET",
+    "verification": "variant_verified",
+    "itemLevel": 311,
+    "roleGain": {
+      "metric": "stamina",
+      "gain": 447,
+      "haste": 86,
+      "mastery": -63,
+      "versatility": -63,
+      "crit": 51,
+      "model": {
+        "before": 1089499.8073631343,
+        "after": 1093055.3363789534,
+        "percent": 0.3263450798054235
+      }
+    },
+    "tank": [
+      {
+        "engine": "SimulationCraft 1210-01 · 2353129",
+        "before": {
+          "dtpsStandardError": 41.282619129759446,
+          "profile": "melee",
+          "dtps": 8168.287643427281,
+          "healing": 8791.112166923787,
+          "absorption": 2780.8104442498125,
+          "deaths": 0,
+          "samples": 749
+        },
+        "after": {
+          "dtpsStandardError": 40.389251329288065,
+          "profile": "melee",
+          "dtps": 8093.148007090321,
+          "healing": 8737.283867304199,
+          "absorption": 2913.359289073606,
+          "deaths": 0,
+          "samples": 749
+        }
+      },
+      {
+        "engine": "SimulationCraft 1210-01 · 2353129",
+        "before": {
+          "dtpsStandardError": 58.28332019232561,
+          "profile": "magic",
+          "dtps": 19755.245667584048,
+          "healing": 19515.144193703833,
+          "absorption": 6550.750475299595,
+          "deaths": 0,
+          "samples": 749
+        },
+        "after": {
+          "dtpsStandardError": 56.93043212339765,
+          "profile": "magic",
+          "dtps": 19495.05651895651,
+          "healing": 19452.451270772144,
+          "absorption": 6808.156579063362,
+          "deaths": 0,
+          "samples": 749
+        }
+      },
+      {
+        "engine": "SimulationCraft 1210-01 · 2353129",
+        "before": {
+          "profile": "mixed",
+          "samples": 3745,
+          "deaths": 0,
+          "dtpsStandardError": 29.622643895899028,
+          "healing": 27406.194236653268,
+          "dtps": 29860.003716385865,
+          "absorption": 8105.229208999855
+        },
+        "after": {
+          "profile": "mixed",
+          "samples": 3745,
+          "deaths": 0,
+          "dtpsStandardError": 29.44169912579766,
+          "healing": 28029.62495158932,
+          "dtps": 29888.694019758994,
+          "absorption": 8433.135656257613
+        }
+      }
+    ]
+  }
+]

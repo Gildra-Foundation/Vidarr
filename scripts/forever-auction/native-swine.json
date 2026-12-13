@@ -1,0 +1,45 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+  "rows": {
+    "druid-balance": {
+      "item": "0aeb08e0766a3771822328c5884567489f56deb92d46fc9755acef8bcbc74c29",
+      "row": "6531eaa159799cbb670a7b08f12e0d3ea644f3d19cffde603725227d228289be",
+      "trial": "3041884a2ff4f519e1c38b695db8511aa84df0bdaed93dac486de471ee0fbbc4",
+      "after": "e994d024ead6830f2dedeee2d68f4008c17879147ecc18360ee1f331cb3c2488"
+    },
+    "hunter-marksmanship": {
+      "item": "0aeb08e0766a3771822328c5884567489f56deb92d46fc9755acef8bcbc74c29",
+      "row": "6531eaa159799cbb670a7b08f12e0d3ea644f3d19cffde603725227d228289be",
+      "trial": "667d3928364ae287251c63434e50d93b77897eb06bdc032338dbd164b52a1978",
+      "after": "b2666ebe960e5d71c58b082aed5880f1479464610860ec356bb6d2f91a1ed6b8"
+    },
+    "paladin-retribution": {
+      "item": "0aeb08e0766a3771822328c5884567489f56deb92d46fc9755acef8bcbc74c29",
+      "row": "fb4a188af751b399bb1bac08ac388125ccea5a11d89610a9a8625f2d6fad6dee",
+      "trial": "d69c65a8124e607f1657cf0f1d182c06b5ca789b6418e05bb857024f03798612",
+      "after": "0f865a004b93ea42beb502f604d2dd60efdd94b543a8491c5a049764fa47d3dc"
+    },
+    "shaman-elemental": {
+      "item": "0aeb08e0766a3771822328c5884567489f56deb92d46fc9755acef8bcbc74c29",
+      "row": "6531eaa159799cbb670a7b08f12e0d3ea644f3d19cffde603725227d228289be",
+      "trial": "45b5dce54dc04c6e105fc860bd44a1d3c67dd42816998026e88f34a22c42bc1d",
+      "after": "b772b92064154bc5e5020ba78934ba1dc3fa2b7148969dca18e6c112ab6cf4e2"
+    },
+    "rogue-combat": {
+      "item": "0aeb08e0766a3771822328c5884567489f56deb92d46fc9755acef8bcbc74c29",
+      "row": "6531eaa159799cbb670a7b08f12e0d3ea644f3d19cffde603725227d228289be",
+      "trial": "c028a520eee941153253a3949d7eb6b575ac28bc882657328b0940807b563350",
+      "after": "5f9e0bbb3ac2ef2f253a26dfcf145d29577dcee1f5fd9d56bc8168a71643cf44"
+    },
+    "warrior-fury": {
+      "item": "0aeb08e0766a3771822328c5884567489f56deb92d46fc9755acef8bcbc74c29",
+      "row": "6531eaa159799cbb670a7b08f12e0d3ea644f3d19cffde603725227d228289be",
+      "trial": "cf8a98917c9cb29c0d5cbb9d2391eb80609e635de5365c0e72c4a4f43e70f802",
+      "after": "61e96ea351cee772d69856c87c9f09a221e30ea0c8d5410fa021071f3c7f4be0"
+    }
+  }
+}

@@ -50,7 +50,7 @@ export function auctionGearResults(assembly: AuctionGearAssemblyResult): Auction
   const preciseKeys = new Map<string, string>();
   const exactEnhancements = assembly.enhancementOptimization?.traversal === "exhaustive";
   for (const plan of [assembly.bestConfirmed, assembly.bestValueConfirmed, assembly.bestDpsConfirmed, assembly]) {
-    if (!plan) continue;
+    if (!plan || assembly.marketFinalized) continue;
     const key = `items:${signature(plan.purchases)}`;
     if (results.some(result => result.key === key)) continue;
     const equipmentTotal = (assembly.enhancementMode === "equipment" || exactEnhancements) && Number.isSafeInteger(plan.spentCopper) &&
@@ -99,6 +99,8 @@ export function auctionGearResults(assembly: AuctionGearAssemblyResult): Auction
       for (const row of tied) if (row.totalCopper! > preferred.totalCopper!) row.unresolvedCheaperKey = preferred.key;
     }
   }
+  if (assembly.marketFinalized) return results.filter(row => row.enhancement?.simulation.iterations === 750 &&
+    row.significant && row.totalCopper !== null && assembly.discoveryComplete === true);
   return results;
 }
 

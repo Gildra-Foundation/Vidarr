@@ -1,0 +1,179 @@
+{
+  "revisions": {
+    "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234"
+  },
+  "items": {
+    "12940": "8cbe76298c1150be5e565766434e33a64e42d9d8104be0d17ed827dcfa7fcb28",
+    "12939": "ab0f36f1dea821d1d2bd12190dda69a7ba923c424cd7164dae16f4158a30b79b"
+  },
+  "primary": "392b1de895de49a056740ba0d38cad7591f7041fc7b4e0af43c93aadcb90d2ef",
+  "rows": [
+    {
+      "spec": "hunter-marksmanship",
+      "held": [],
+      "changed": [
+        12940
+      ],
+      "records": "1ff749791b481eca32bd3576ccc9c38bc8fd0d8e314573ba9dc89b4034cae839",
+      "control": "f3bb39e5e8d0ae6793c1c54c7bf2f553f5ca6ba74f2190c4ec5f22657cbbe05b",
+      "trial": "45b6fe39168e89cc4ddb52bad43f6ec98e07e77d277284468d1f3451647e2d6e",
+      "before": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+      "after": "9d1e32935d4cc95ef58fb9c77f1918507fdadc68b3525daafacee09bbaf49491",
+      "without": null,
+      "dpsPerUnit": -2.6974160820063973,
+      "standardError": 0.0038570453306429504,
+      "identicalFights": 0
+    },
+    {
+      "spec": "mage-fire",
+      "held": [],
+      "changed": [
+        12940
+      ],
+      "records": "1ff749791b481eca32bd3576ccc9c38bc8fd0d8e314573ba9dc89b4034cae839",
+      "control": "e7c28831cd7520d8c93c41d104209ba9dc76c00704e3fdb600e2c6c0298e5113",
+      "trial": "bd9a37de983a01e816c9eb7f5793a14fd47b731684e0dfa0db536408cc3157c1",
+      "before": "5d796264d91eb3639118b2196b429d86d7af7bd37106f692bffd75cb2642e8dc",
+      "after": "e969a019aac71a3a8888fa6b7fa6832a4620c90300150eb82876f80ff11d4a06",
+      "without": null,
+      "dpsPerUnit": -29.078250810117698,
+      "standardError": 0.46429447646402977,
+      "identicalFights": 0
+    },
+    {
+      "spec": "paladin-retribution",
+      "held": [],
+      "changed": [
+        12940
+      ],
+      "records": "83f76bece5dbf8f69f2c6b7d731554488876de87c506baf660c7df842d56aac9",
+      "control": "62dfad77cb42da13d72f69f043e9ed5bf2cb9a98f0eda4f18eaf9d753ac37b68",
+      "trial": "bec9f7812a33d4515ae83c50473745905f9b9aed1a5adf019222fcb862d4f6e7",
+      "before": "ab9b99c3c26abc0d8272c794cd216a5ecb3b8381bf48860c3c2f81361af2c81f",
+      "after": "05804c3c082aa5a7ea37c2d824a344091a46b4e8362f8ef11eba267d5cb9035a",
+      "without": null,
+      "dpsPerUnit": -122.8703105684031,
+      "standardError": 2.287167392690449,
+      "identicalFights": 0
+    },
+    {
+      "spec": "rogue-combat",
+      "held": [],
+      "changed": [
+        12940
+      ],
+      "records": "1ff749791b481eca32bd3576ccc9c38bc8fd0d8e314573ba9dc89b4034cae839",
+      "control": "758d98d287d2a2ccf040bbc06c47686f69a132c3a74f32629bf72d5abf2c04b6",
+      "trial": "7d93a8016bd2b2b3e70d7366d42437ef23a32c3e4138ed8d22bc7a1029ee02a1",
+      "before": "8496bc9058f2e1066753359110c08fd3c8925c1ca9ca6dbf9e3adbbafd190ce4",
+      "after": "e509943ab8ae00f0ba8d08fef654bf3564b16121112c884b39c0638661def7cb",
+      "without": null,
+      "dpsPerUnit": -34.25336150855069,
+      "standardError": 0.6885717215254593,
+      "identicalFights": 0
+    },
+    {
+      "spec": "warlock-destruction",
+      "held": [],
+      "changed": [
+        12940
+      ],
+      "records": "1ff749791b481eca32bd3576ccc9c38bc8fd0d8e314573ba9dc89b4034cae839",
+      "control": "83e48a2880e70a0ac297f61f3e0c02864861302c8283f554cc2fe94fe4bd62e1",
+      "trial": "fb84c3051d63d3550ee399b6a4e7cf806519233c956c5d847c9a4bcbe2b80fce",
+      "before": "3e0f67eaffec213b878ad563b70e74575d96ab6251ebf0d37de2cf19a9c0ea72",
+      "after": "56b0cba77203822fb8b8cd7b4786bc47bfd00e5e4dcbe03f7ae1447a72fb09d7",
+      "without": null,
+      "dpsPerUnit": -40.602005052012345,
+      "standardError": 0.4098849446078994,
+      "identicalFights": 0
+    },
+    {
+      "spec": "warrior-fury",
+      "held": [],
+      "changed": [
+        12940
+      ],
+      "records": "1ff749791b481eca32bd3576ccc9c38bc8fd0d8e314573ba9dc89b4034cae839",
+      "control": "7a7c124f9039d819270214d505e423c3d69cfc2b3196e7fb7caa0a6626f5e497",
+      "trial": "87daaba8906895eb4f243063dc808f5dbcf1960cf1c1f9e5ed4e841d8693a100",
+      "before": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+      "after": "d000e8cb635048ed97e839051ab9f115e5be8410e97b5a6c3d13fa5034dbbf96",
+      "without": null,
+      "dpsPerUnit": -22.053617349920845,
+      "standardError": 0.959932250121672,
+      "identicalFights": 0
+    },
+    {
+      "spec": "warrior-fury",
+      "held": [],
+      "changed": [
+        12939
+      ],
+      "records": "5922df67564e157b7a1de2756a2e7f35e028bd4b18a0f146e6afbd015947ad70",
+      "control": "7a7c124f9039d819270214d505e423c3d69cfc2b3196e7fb7caa0a6626f5e497",
+      "trial": "2cbe9be90310eb8cf9ea92cc03c0e84bbdf68847085445951f0d71b7fd1af1bd",
+      "before": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+      "after": "2388c6533057b248999ac3a077bf63480ca2f65e1594337d7c993c38f827d669",
+      "without": null,
+      "dpsPerUnit": -17.947796287077278,
+      "standardError": 0.9616406340506614,
+      "identicalFights": 0
+    },
+    {
+      "spec": "warrior-fury",
+      "held": [],
+      "changed": [
+        12940,
+        12939
+      ],
+      "records": "7db92c363b68c7b4bb519cca6186156f439c95435f0012fef26bffb8db89018e",
+      "control": "7a7c124f9039d819270214d505e423c3d69cfc2b3196e7fb7caa0a6626f5e497",
+      "trial": "2361a1cbc9598efba3c2cc302e0cb8b83ae843759375d712c30937d6dec82304",
+      "before": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+      "after": "340ec6f3f89d6b0bc1f0304f3100128f4e9c1786a4946e1abff82af20fd708b8",
+      "without": "00ff251b9937c222963a353373af19655faadec94fee677b58d94cb3956e0270",
+      "dpsPerUnit": -31.812372363332102,
+      "standardError": 0.9547281727780323,
+      "identicalFights": 0
+    },
+    {
+      "spec": "warrior-fury",
+      "held": [
+        12940
+      ],
+      "changed": [
+        12939
+      ],
+      "records": "7db92c363b68c7b4bb519cca6186156f439c95435f0012fef26bffb8db89018e",
+      "control": "87daaba8906895eb4f243063dc808f5dbcf1960cf1c1f9e5ed4e841d8693a100",
+      "trial": "2361a1cbc9598efba3c2cc302e0cb8b83ae843759375d712c30937d6dec82304",
+      "before": "d000e8cb635048ed97e839051ab9f115e5be8410e97b5a6c3d13fa5034dbbf96",
+      "after": "340ec6f3f89d6b0bc1f0304f3100128f4e9c1786a4946e1abff82af20fd708b8",
+      "without": "00ff251b9937c222963a353373af19655faadec94fee677b58d94cb3956e0270",
+      "dpsPerUnit": -9.758755013411255,
+      "standardError": 0.9560592438450713,
+      "identicalFights": 0
+    },
+    {
+      "spec": "warrior-fury",
+      "held": [
+        12939
+      ],
+      "changed": [
+        12940
+      ],
+      "records": "0f2969d9df6fe7fde973a55943524d3295501cc230dbf3ac2bfd910c5d0568d6",
+      "control": "2cbe9be90310eb8cf9ea92cc03c0e84bbdf68847085445951f0d71b7fd1af1bd",
+      "trial": "2361a1cbc9598efba3c2cc302e0cb8b83ae843759375d712c30937d6dec82304",
+      "before": "2388c6533057b248999ac3a077bf63480ca2f65e1594337d7c993c38f827d669",
+      "after": "340ec6f3f89d6b0bc1f0304f3100128f4e9c1786a4946e1abff82af20fd708b8",
+      "without": "00ff251b9937c222963a353373af19655faadec94fee677b58d94cb3956e0270",
+      "dpsPerUnit": -13.864576076254822,
+      "standardError": 0.83475226449276,
+      "identicalFights": 0
+    }
+  ]
+}

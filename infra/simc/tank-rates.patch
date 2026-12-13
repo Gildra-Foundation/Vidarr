@@ -1,0 +1,16 @@
+--- a/engine/report/json/report_json.cpp
++++ b/engine/report/json/report_json.cpp
+@@ -835,4 +835,13 @@
+     {
+       root[ "dtps" ] = cd.dmg_taken;
++      // Preserve the upstream cumulative field. Report the simulator's
++      // per-fight damage rates separately, including shortened fights.
++      if ( !cd.dtps.simple && cd.dtps.count() > 1 )
++      {
++        auto rates = root[ "gildra_tank_rates_v1" ];
++        rates.make_array();
++        for ( auto value : cd.dtps.data() )
++          rates.add() = value;
++      }
+       root[ "timeline_dmg_taken" ] = cd.timeline_dmg_taken;
+       root[ "deaths" ] = cd.deaths;

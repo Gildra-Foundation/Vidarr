@@ -3,6 +3,11 @@ import { test, type QuickHarness } from "./ui-quick-support";
 
 // Synthetic jobs exercise the actual component, including durable browser intent.
 const choice = (app: QuickHarness, mode: string) => app.panel.getByRole("radio").filter({ has: app.page.locator(`[data-auction-build-mode="${mode}"]`) });
+async function showEquipment(app: QuickHarness) {
+  await app.panel.locator("[data-auction-loadout-details] > summary").click();
+  await expect(app.result).toBeVisible();
+}
+
 async function idle(app: QuickHarness) {
   await expect(app.find).toBeEnabled();
   await expect.poll(async () => (await app.cache()).orchestration?.phase).toBe("done");
@@ -12,7 +17,7 @@ test("build modes: three visible choices explain the longer enhanced calculation
   await quick.open();
   for (const mode of ["quick", "full", "enhanced"]) await expect(choice(quick, mode)).toBeVisible();
   await choice(quick, "enhanced").click();
-  await expect(quick.panel).toContainText(/долгий расчёт|longer calculation/i);
+  await expect(quick.panel).toContainText(/до 6 часов|up to 6 hours/i);
   await expect(quick.find).toBeEnabled();
   const help = await quick.panel.locator("#auction-build-mode-help").boundingBox();
   for (const mode of ["quick", "full", "enhanced"]) {
@@ -27,7 +32,7 @@ test("build modes: three visible choices explain the longer enhanced calculation
 });
 
 test("build modes: quick sends equipment only and keeps its bounded turn budget", async ({ quick }) => {
-  await quick.open(); await quick.find.click(); await expect(quick.result).toBeVisible(); await idle(quick);
+  await quick.open(); await quick.find.click(); await showEquipment(quick); await idle(quick);
   expect(quick.requests[0]).toMatchObject({ action: "search", enhancementMode: "equipment" });
   expect(quick.requests.map(body => body.action)).toEqual(["search", "resume", "resume", "assemble"]);
   await expect(quick.result).not.toContainText(/Полная стоимость неизвестна|Full cost is unknown/);
@@ -74,7 +79,7 @@ for (const status of ["unavailable", "no_affordable_configuration"] as const) {
 
 test("build modes: changing from equipment to enhanced starts a new search with the new goal", async ({ quick }) => {
   quick.completeSearch = true; quick.completeAssemblyAt = 1;
-  await quick.open(); await quick.find.click(); await expect(quick.result).toBeVisible(); await idle(quick);
+  await quick.open(); await quick.find.click(); await showEquipment(quick); await idle(quick);
   await choice(quick, "enhanced").click(); await quick.find.click();
   await expect(quick.result.locator("[data-auction-shopping-list]")).toContainText("Synthetic ruby"); await idle(quick);
   expect(quick.requests.filter(body => body.action === "search").map(body => body.enhancementMode)).toEqual(["equipment", "enhanced"]);
@@ -97,7 +102,7 @@ test("build modes: explicit enhanced submit replaces a legacy search that never 
   quick.completeSearch = true; quick.completeAssemblyAt = 1;
   await quick.seed({ kind: "quick", phase: "done", startedAt: Date.now(), searchTurns: 1, assemblyTurns: 1 });
   quick.assembly = quick.makeAssembly();
-  await quick.open(); await expect(quick.result).toBeVisible();
+  await quick.open(false); await showEquipment(quick);
   expect(quick.requests).toHaveLength(0);
   await choice(quick, "enhanced").click(); await quick.find.click();
   await expect(quick.result.locator("[data-auction-shopping-list]")).toContainText("Synthetic ruby"); await idle(quick);

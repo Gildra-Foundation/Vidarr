@@ -1,0 +1,63 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+  "rows": [
+    [
+      "rogue-combat",
+      13143,
+      "finger1",
+      "956aaf37ddbd36b77e8e5b5c1deef450fa6b6e43590858ee3c130559391c2e9c",
+      "7d458b821077c9f7a43755cd98d3669ac35772220dfefa7bbdaa1157860dc646",
+      "3b781a74add1c4560aee1d470fe3004c0b55bd542d65a9a1e509c734bb3c1cd2",
+      "29f01c3f1e9cb2ef4bc7d779a45ea28a9d7ab1bb1edc31b4804b1209472e19ae"
+    ],
+    [
+      "rogue-combat",
+      13143,
+      "finger2",
+      "956aaf37ddbd36b77e8e5b5c1deef450fa6b6e43590858ee3c130559391c2e9c",
+      "7d458b821077c9f7a43755cd98d3669ac35772220dfefa7bbdaa1157860dc646",
+      "505d90b0d3b3bf8f137bc8e4f9ab2f96b7b566d5656aa90d1917ee7a8311f49b",
+      "bd8ba5f77c1e1c9344d793d44b7f7409348fde08a4eba689bb455707aa8ebc29"
+    ],
+    [
+      "rogue-combat",
+      13164,
+      "trinket1",
+      "e165a7ea8d9ac979fe4e184cdd3df764d05c3e88fd77f4cb4fe4f0f507af1de8",
+      "5dc0edca761e4ab06c81aab0abb372f9a469686ea5f9d6140c56277b6ea6a72d",
+      "4a30df30372adb6520191795972635dfcddb31a927948a11f413d3f1a3b1ba52",
+      "4863400be1f1b636cf5e0c778a9839a0017de2d29c9da1ef480ec78fc0a55f2c"
+    ],
+    [
+      "rogue-combat",
+      13164,
+      "trinket2",
+      "e165a7ea8d9ac979fe4e184cdd3df764d05c3e88fd77f4cb4fe4f0f507af1de8",
+      "5dc0edca761e4ab06c81aab0abb372f9a469686ea5f9d6140c56277b6ea6a72d",
+      "245dbe5d311856c82036240641befcb9f2c25ba7e4b89088d9f4c3b8bd089611",
+      "f7b9aa611faeda8a13bdfa0b8e1642112ba020db4397d50fc6dcac5f643982d8"
+    ],
+    [
+      "rogue-combat",
+      280074,
+      "trinket1",
+      "24d3aedfe95bc464f45fe28d1abe9e0bb9acbf7ca38e7337642eb41e85141c87",
+      "e6b5cc5d4c4615f54d948dc0706f2a268707e809f9579a391e770866732d65f1",
+      "28235292c9b6c938bb0a3a709aaea3732f405c80f30a72510218de72764d22ba",
+      "328aec77b28cbf2f370dcd36304f998e0ba428d1251fa53bbd5a559ad67fab13"
+    ],
+    [
+      "rogue-combat",
+      280074,
+      "trinket2",
+      "24d3aedfe95bc464f45fe28d1abe9e0bb9acbf7ca38e7337642eb41e85141c87",
+      "e6b5cc5d4c4615f54d948dc0706f2a268707e809f9579a391e770866732d65f1",
+      "6f07d429d9afe41dd723853b74d8e40f01b11002882102c87831ffa466feb265",
+      "d5783385a9d8309eeb4e3c7f3efa9351b67bea049c3762ea52823f6ee2baa4ac"
+    ]
+  ]
+}

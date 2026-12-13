@@ -1,4 +1,6 @@
+import {snapshotLoadout} from "./snapshotLoadout";
 import "server-only";
+import { finalizeMarket } from "./auctionGearMarketFinal";
 import { createAuctionGearDiagnostics, logAuctionGearDiagnostics } from "./auctionGearDiagnostics";
 const runDiagnostics = new WeakMap<object, ReturnType<typeof createAuctionGearDiagnostics>>();
 const comparedOptions = new WeakMap<object, Set<string>>();
@@ -15,6 +17,7 @@ import { parseAuctionGearEncounter, parseAuctionGearCompareScenarios, type Aucti
 import { evaluateAuctionGearScenarios } from "./auctionGearScenarioExecution";
 import { evaluateAuctionEnhancementStage, auctionEnhancementScenarioFinalists } from "./auctionGearEnhancementStage";
 import { advanceAuctionGearExhaustiveEnhancements } from "./auctionGearExhaustiveEnhancements";
+import { retainEnhancementLeaders, refreshEnhancementLeaders, refineEnhancementLeaders, visibleEnhancementLeaders } from "./auctionEnhancementLeaders";
 import { quickAuctionStatChoices } from "./auctionGearStatChoices";
 import { auctionAppliedStatsKey, auctionSelectionEffectKey } from "./auctionGearEffects";
 import { parseAuctionGearEnhancementMode, type AuctionGearEnhancementMode } from "./auctionGearEnhancementMode";
@@ -35,7 +38,7 @@ import { resolveAuctionVariants } from "./auctionVariantResolver";
 import { auctionGearMechanicalCache, auctionGearMechanicalKey, equivalentBootEnchants, projectUnreadArmor, purchasedJewelryScoreChanges } from "./auctionGearMechanicalCache";
 import { getAuctionEquippedPresentation } from "./auctionGearEquipment";
 import { auctionGearSlots, parseAuctionGearSlots, type AuctionGearSlot } from "./auctionGearSelection";
-import { currentGearSeason, lookupGearEntities } from "./gearCandidateRepository";
+import { currentGearSeason, lookupGearEntities, prefetchAuctionDetails } from "./gearCandidateRepository";
 import { catalogLoadoutItem, gearSlotCategoryPaths } from "./gearCandidates";
 import { ignoresItemContext } from "./gearItemModifiers";
 import { prepareGearLoadout, nativeGearSimulationMeasurement, type GearSimulationScenario } from "./gearSimulation";
@@ -116,7 +119,7 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
   const currentBySlot = new Map<string, AuctionEquippedItem>();
   const loadout = equipped.map(item => {
     const entity = baselineEntities.find(e => e.externalId === item.item!.id);
-    if (!entity) throw new Error("equipment_constraints_unverified");
+    const constraints = entity ? catalogLoadoutItem(entity, item.slot!.type!) : snapshotLoadout(item);
     // Snapshot stats and levels describe the actual equipped variant. Catalog
     // defaults supply presentation only and never substitute their stats.
     const stats = Object.fromEntries((item.stats ?? []).flatMap(stat => {
@@ -127,9 +130,9 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
     const weapon = item.weapon ? { minDamage: Number(item.weapon.damage?.min_value), maxDamage: Number(item.weapon.damage?.max_value),
       dps: Number(item.weapon.dps?.value), speedSeconds: Number(item.weapon.attack_speed?.value) / 1000 } : undefined;
     currentBySlot.set(item.slot!.type!, {
-      itemId: item.item!.id!, name: localizedEquipped.get(item.slot!.type!)?.name || item.name || entity.name, slotType: item.slot!.type!,
-      iconUrl: entity.iconUrl, quality: qualityIds[item.quality?.type ?? ""] ?? entity.quality,
-      itemClassId: [13, 15, 17, 21, 22, 26].includes(catalogLoadoutItem(entity, item.slot!.type!).inventoryType) ? 2 : undefined,
+      itemId: item.item!.id!, name: localizedEquipped.get(item.slot!.type!)?.name || item.name || entity?.name || String(item.item!.id), slotType: item.slot!.type!,
+      iconUrl: entity?.iconUrl, quality: qualityIds[item.quality?.type ?? ""] ?? entity?.quality,
+      itemClassId: [13, 15, 17, 21, 22, 26].includes(constraints.inventoryType) ? 2 : undefined,
       ...(Number.isInteger(item.level?.value) ? { itemLevel: Number(item.level!.value) } : {}),
       ...(Number.isInteger(item.requirements?.level?.value) ? { requiredLevel: Number(item.requirements!.level!.value) } : {}),
       ...(Object.keys(stats).length ? { stats } : {}),
@@ -137,7 +140,7 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
       effectsVerified: true,
       ...(validAuctionWeapon(weapon) ? { weapon } : {}),
     });
-    return catalogLoadoutItem(entity, item.slot!.type!);
+    return constraints;
   });
   const season = currentGearSeason();
   const discovery = createAuctionGearDiscovery(market, input.budgetCopper);
@@ -210,7 +213,9 @@ function invalidateAuctionCursors(entry: AuctionGearSearchEntry) {
   retainAuctionIncumbents(entry);
   entry.searchCheckpoint = undefined;
   entry.assemblyCheckpoint = undefined;
-  entry.enhancementPreview = undefined;
+  // The same leader can survive another discovery batch. Validate its
+  // selected lots before reuse; a new marketplace invalidates its quote.
+  if (!entry.enhancementLeaders) entry.enhancementPreview = undefined;
   entry.exhaustiveEnhancementState = undefined;
   entry.allowedKey = undefined;
 }
@@ -264,6 +269,8 @@ async function discoverAuctionOptions(entry: AuctionGearSearchEntry, token: stri
       equipment: context.armory?.equipment, region: context.character.region, token, spec: context.specSlug, characterLevel: context.character.level,
       selectedSlots: context.input.selectedSlots, context: context.discoveryContext, signal, shouldYield, maxSteps, fullMarket,
       measure: (stage, work) => metricsFor(context.armory ?? context).measureStage(stage, work),
+      prefetchDetails: fullMarket && context.input.enhancementMode === "enhanced"
+        ? records => prefetchAuctionDetails(records, context.input.locale === "en" ? "en_US" : "ru_RU", signal) : undefined,
       stopAfterNewCandidates: !entry.latestSearchResult?.items.some(item => item.comparison), onProgress: progress,
       onCheckpoint: () => { synchronizeAuctionOptions(entry, auctionGearDiscoveryOptions(context.discovery)); scheduleAuctionGearSearchSave(entry); } }));
   }
@@ -291,6 +298,7 @@ async function updateAuctionSearchResult(entry: AuctionGearSearchEntry, signal: 
   const { result, checkpoint } = await diagnostics.measureStage("search", () => searchAuctionGearOptions({
     searchId: entry.id, objective: context.input.objective, budgetCopper: context.input.budgetCopper, options: context.options,
     selectedSlots: context.input.selectedSlots, loadout: context.loadout, specId: context.specId,
+    weightContext: { spec: context.specSlug, equipped: context.currentBySlot },
     market: context.market, signal, simulate: fullMarket
       ? (selection, requestSignal) => context.simulate(selection, requestSignal, undefined, "certified-candidate")
       : context.simulate, checkpoint: entry.searchCheckpoint,
@@ -482,6 +490,10 @@ export async function verifyAuctionGearSearch(entry: AuctionGearSearchEntry, tok
     });
     synchronizeAuctionOptions(entry, options);
   }
+  if (market.id !== context.market.id || Object.values(changes).some(count => count > 0)) {
+    entry.enhancementLeaders = undefined;
+    entry.enhancementPreview = undefined;
+  }
   context.market.id = market.id;
   context.market.sourceUpdatedAt = market.sourceUpdatedAt;
   context.market.fetchedAt = market.fetchedAt;
@@ -546,12 +558,26 @@ async function previewAuctionGearLeader(entry: AuctionGearSearchEntry, options: 
   const byId = new Map(options.map(option => [option.id, option]));
   const selected = ids.map(id => byId.get(id));
   if (!selected.every((option): option is AuctionGearOption => Boolean(option))) return;
-  const deadline = Date.now() + 3000;
+  const deadline = Date.now() + 4200;
   progress({ phase: "enhancements", completed: 0, total: 0 });
   let result: Awaited<ReturnType<typeof evaluateAuctionEnhancementStage>>;
   try {
+    // Recalibrate a changed preview leader once. Never request 16 extra
+    // probes for every combination in the exhaustive traversal.
+    if (selected.length && checkpoint.baseline.auctionWeightsV1 && preview.calibration === undefined &&
+        context.simulate.calibrateLeader) {
+      preview.calibration = null;
+      try {
+        const measured = await context.simulate.calibrateLeader(selected, AbortSignal.any([signal, AbortSignal.timeout(2500)]));
+        if (measured.engine === checkpoint.baseline.engine && measured.auctionWeightsV1?.spec === context.specSlug)
+          preview.calibration = measured;
+      } catch { signal.throwIfAborted(); }
+    }
     result = await evaluateAuctionEnhancementStage({
-      preview: true, finalists: [{label: "leader", options: selected}], selectedSlots: context.input.selectedSlots,
+      leaderCalibration: preview.calibration ?? undefined,
+      weightContext: { spec: context.specSlug, equipped: context.currentBySlot },
+      nativePlayerLevel: typeof context.armory.profile?.level === "number" ? context.armory.profile.level : undefined,
+      preview: true, includeObjectiveAlternatives: true, finalists: [{label: "leader", options: selected}], selectedSlots: context.input.selectedSlots,
       equipment: context.armory.equipment, loadout: context.loadout, specId: context.specId,
       level: context.character.level, professions: context.armory.professions, faction: context.character.faction?.type,
       region: context.character.region, engine: checkpoint.baseline.engine, profileFingerprint: context.profileFingerprint,
@@ -581,7 +607,7 @@ async function previewAuctionGearLeader(entry: AuctionGearSearchEntry, options: 
 
 export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, selection: unknown, signal: AbortSignal,
   progress: (p: AuctionPlanProgress) => void, token?: string,
-  publishResult?: (result: AuctionGearRunResult) => void, fullMarket = false) {
+  publishResult?: (result: AuctionGearRunResult) => void, fullMarket = false, selectFinalists = false) {
   // Publish a useful bounded step on both the first request and continuations.
   // Include discovery in the time budget; an in-flight upstream request may
   // finish after it, but no further native comparison starts after yielding.
@@ -593,6 +619,14 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
   }
   const diagnostics = metricsFor(context.armory ?? context);
   const finishStep = diagnostics.beginStep("assembly");
+  let stopPrefetch: (() => void) | undefined;
+  // A noisy calibration may omit weights. Keep the early pass bounded even
+  // then: the native quick probe scores actual sets without inventing weights.
+  // Only the subsequent unfiltered traversal can establish completion.
+  const baseline = entry.retainedBaseline ?? entry.searchCheckpoint?.baseline;
+  const enhanced = fullMarket && context.input.enhancementMode === "enhanced" &&
+    Boolean(baseline?.auctionWeightsV1 || (baseline?.iterations === 100 && context.simulate.finalistKey));
+  const collecting = enhanced && context.discovery && !context.coverage.discoveryComplete;
   entry.busy = true;
   try {
     signal.throwIfAborted();
@@ -604,35 +638,56 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       await discoverAuctionOptions(entry, token, signal, progress, () => true, 0);
       setAuctionGearPhase(entry, "nextAssemblyPhase", "discovery");
     // Later turns retain discovery/simulation fairness and the full domain.
-    } else if (entry.nextAssemblyPhase !== "simulation") {
+    } else if (collecting || entry.nextAssemblyPhase !== "simulation") {
       setAuctionGearPhase(entry, "nextAssemblyPhase", "simulation");
-      await discoverAuctionOptions(entry, token, signal, progress, shouldYield, 4, fullMarket);
+      await discoverAuctionOptions(entry, token, signal, progress,
+        collecting ? () => Date.now() - started >= 7500 : shouldYield, collecting ? 12 : 4, fullMarket);
     } else {
       setAuctionGearPhase(entry, "nextAssemblyPhase", "discovery");
     }
     const available = selectedAuctionGearAssemblyOptions(entry, selection);
-    const options = !fullMarket && context.input.enhancementMode === "equipment" && !entry.latestAssemblyResult
+    const scanning = collecting && !context.coverage.discoveryComplete;
+    if (scanning && context.discovery.records?.length)
+      stopPrefetch = prefetchAuctionDetails(context.discovery.records, context.input.locale === "en" ? "en_US" : "ru_RU", signal);
+    // Screen the changing market and one final snapshot. The next turn
+    // verifies the original pool, even after a restart. Never reuse a
+    // reduced cursor as evidence of exhaustive coverage.
+    const refreshLeaders = async () => {
+      if (!entry.enhancementLeaders) return;
+      try {
+        entry.enhancementLeaders = await refreshEnhancementLeaders(entry.enhancementLeaders, context, available, signal);
+      } catch { signal.throwIfAborted(); entry.enhancementLeaders = undefined; }
+      if (!entry.enhancementLeaders) entry.enhancementPreview = undefined;
+    };
+    await refreshLeaders();
+    const fullKey = enhanced ? auctionFactsKey(available) : undefined;
+    const screenKey = enhanced ? "enhanced-screen:" + fullKey : undefined;
+    const screenEnhanced = enhanced && entry.allowedKey !== fullKey && entry.allowedKey !== screenKey;
+    const options = screenEnhanced || (!fullMarket && context.input.enhancementMode === "equipment" && !entry.latestAssemblyResult)
       ? quickAuctionStatChoices(available, option => {
           const key = auctionSelectionEffectKey([option]);
           return entry.retainedSimulationCache?.[key]?.dps ?? entry.searchCheckpoint?.simulationCache[key]?.dps;
-        }) : available;
+        }, Boolean(screenEnhanced)) : available;
     const statLimited = options.length < available.length;
-    const allowedKey = auctionFactsKey(options);
+    const proposal = screenEnhanced && statLimited;
+    const allowedKey = proposal ? screenKey! : fullKey ?? auctionFactsKey(options);
     if (entry.allowedKey !== allowedKey) {
       retainAuctionSimulations(entry);
       retainAuctionIncumbents(entry);
       entry.assemblyCheckpoint = undefined;
-      entry.enhancementPreview = undefined;
+      if (!entry.enhancementLeaders && (!enhanced || entry.allowedKey !== screenKey)) entry.enhancementPreview = undefined;
       entry.exhaustiveEnhancementState = undefined;
       entry.allowedKey = allowedKey;
       scheduleAuctionGearSearchSave(entry);
     }
     const quickEquipment = !fullMarket && context.input.enhancementMode === "equipment";
     const workerCapacity = (fullMarket || quickEquipment) && !shouldYield() ? await context.simulate.concurrency?.(signal) : 1;
-    const screenQuick = quickEquipment && context.simulate.quickProbe;
+    const screenQuick = (quickEquipment || proposal || scanning) && context.simulate.quickProbe;
     const capacity = fullMarket || screenQuick ? workerCapacity : 1;
     const assemblyBatchSize = capacity === 2 ? context.simulate.batchSize : undefined;
     const currentPreview = () => {
+      const leaders = entry.enhancementLeaders;
+      if (leaders) return leaders.validUntil > Date.now() ? leaders.stage : undefined;
       const cached = entry.enhancementPreview;
       return cached?.validUntil !== undefined && cached.validUntil > Date.now() ? cached.result : undefined;
     };
@@ -655,6 +710,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       const { result, checkpoint, preciseSingles } = await diagnostics.measureStage("assembly", () => assembleAuctionGear({
         searchId: entry.id, objective: context.input.objective, budgetCopper: context.input.budgetCopper, options,
         selectedSlots: context.input.selectedSlots, loadout: context.loadout, specId: context.specId,
+        weightContext: { spec: context.specSlug, equipped: context.currentBySlot },
         market: context.market, signal, simulate: context.simulate, checkpoint: entry.assemblyCheckpoint,
         baseline: entry.retainedBaseline ?? entry.searchCheckpoint?.baseline, simulationCache: retainAuctionSimulations(entry),
         quickProbe: screenQuick
@@ -671,7 +727,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
             entry.assemblyCheckpoint?.equipmentVerification !== undefined)
           ? (selected, sig) => context.simulate(selected, sig, undefined, "finalist") : undefined,
         simulationConcurrency: capacity, simulationBatchSize: assemblyBatchSize,
-        maxNewSimulations: screenQuick ? 8 : advanceTogether ? 1 : assemblyBatchSize ? 2 * assemblyBatchSize : publishResult ? 1 : 8,
+        maxNewSimulations: proposal && !scanning ? 8 : scanning ? (baseline?.auctionWeightsV1 ? 8 : 3) : screenQuick ? 8 : advanceTogether ? 1 : assemblyBatchSize ? 2 * assemblyBatchSize : publishResult ? 1 : 8,
         shouldYield: advanceTogether && entry.assemblyCheckpoint ? () => true : shouldYield, onProgress: progress, onCacheHit: () => metricsFor(context.armory ?? context).cacheHit(),
         onCheckpoint: state => { entry.assemblyCheckpoint = state; scheduleAuctionGearSearchSave(entry); },
       }));
@@ -698,8 +754,31 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       return { checkpoint, published, poolComplete: result.exhaustiveComplete };
     };
     let { checkpoint, published, poolComplete } = await advanceAssembly();
+    // Interactive enhanced searches finish after discovery and independent
+    // finalist simulations. Leave exhaustive and multi-encounter jobs intact.
+    if (selectFinalists && enhanced && context.coverage.discoveryComplete && !context.input.compareScenarios?.length &&
+        !priorEnhancements) {
+      progress({phase:"enhancements",completed:0,total:0});
+      const leaders = [checkpoint.bestConfirmed ?? checkpoint.best, checkpoint.bestValueConfirmed]
+        .flatMap(row => row ? [row.optionIds] : []);
+      const final = await diagnostics.measureStage("enhancements", () =>
+        finalizeMarket(context,available,checkpoint.baseline,leaders,signal));
+      signal.throwIfAborted();
+      published = {...published,marketFinalized:true,exhaustiveComplete:false,searchLimited:true,enhancementOptimization:final};
+      entry.latestAssemblyResult = published;
+      scheduleAuctionGearSearchSave(entry);
+      await flushPendingAuctionGearSearch(entry);
+      signal.throwIfAborted();
+      return published;
+    }
     if (!advanceTogether && fullMarket && context.input.enhancementMode === "enhanced" && !published.exhaustiveComplete) {
+      const priorResult = entry.enhancementPreview?.result;
       await diagnostics.measureStage("enhancements", () => previewAuctionGearLeader(entry, options, signal, progress));
+      const sampled = entry.enhancementPreview;
+      if (enhanced && sampled?.result && priorResult !== sampled.result && sampled.validUntil && sampled.validUntil > Date.now() &&
+          !entry.enhancementLeaders?.stage.recommendations.some(row => row.simulation.iterations === 750)) {
+        entry.enhancementLeaders = retainEnhancementLeaders(entry.enhancementLeaders, sampled.result, context, sampled.validUntil);
+      }
       const preview = currentPreview();
       scheduleAuctionGearSearchSave(entry);
       if (published.enhancementOptimization !== preview) {
@@ -710,11 +789,27 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
         publishResult?.(published);
       }
     }
-    for (let step = 1; !screenQuick && !advanceTogether && publishResult && step < 8 && !shouldYield() && !poolComplete; step++) {
+    for (let step = 1; !scanning && !proposal && !screenQuick && !advanceTogether && publishResult && step < 8 && !shouldYield() && !poolComplete; step++) {
       ({ checkpoint, published, poolComplete } = await advanceAssembly());
     }
     if (!shouldYield()) setAuctionGearPhase(entry, "nextAssemblyPhase", "discovery");
     const encounters = parseAuctionGearCompareScenarios(context.input.compareScenarios);
+    if (proposal || scanning) return published;
+    if (advanceTogether && entry.enhancementLeaders?.stage.recommendations.some(row => row.simulation.iterations === 100)) {
+      if (shouldYield()) return published;
+      const leaders = entry.enhancementLeaders;
+      entry.enhancementLeaders = await diagnostics.measureStage("enhancements", () =>
+        refineEnhancementLeaders(leaders,context,available,signal));
+      if (!entry.enhancementLeaders) entry.enhancementPreview = undefined;
+      else if (entry.enhancementLeaders.validUntil <= Date.now()) await refreshLeaders();
+      published = { ...published, enhancementOptimization: currentPreview() };
+      entry.latestAssemblyResult = published;
+      scheduleAuctionGearSearchSave(entry);
+      await flushPendingAuctionGearSearch(entry);
+      signal.throwIfAborted();
+      publishResult?.(published);
+      return published;
+    }
     if (published.exhaustiveComplete || advanceTogether) {
       // Publications are snapshots. Do not mutate the result already held by a job.
       published = { ...published, ...(encounters.length ? {scenarioComparisonsComplete: false} : {}) };
@@ -760,7 +855,13 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
             lastPublishedEnhancement = result;
             return;
           }
-          const visible = !result.complete && !result.recommendations.length ? currentPreview() ?? result : result;
+          // A native batch may run past the lifetime of a quote.
+          if (!result.complete && entry.enhancementLeaders && entry.enhancementLeaders.validUntil <= Date.now())
+            await refreshLeaders();
+          const visible = entry.enhancementLeaders
+            ? visibleEnhancementLeaders(result, entry.enhancementLeaders, context.input.objective ?? "dps")
+            : !result.complete && !result.recommendations.length ? currentPreview() ?? result : result;
+          if (result.complete) entry.enhancementLeaders = undefined;
           const bare = entry.exhaustiveEnhancementState?.bareEquipment;
           if (advanceTogether && result.complete && result.traversal === "exhaustive" && bare?.covered && bare.layouts > 0 && !bare.missing) {
             // Every affordable equipment layout returned a bare comparison. Its
@@ -788,10 +889,18 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
         const enhancementConcurrency = shouldYield() ? 1 : await context.simulate.concurrency?.(signal) ?? 1;
         signal.throwIfAborted();
         const enhanced = await diagnostics.measureStage("enhancements", () => advanceAuctionGearExhaustiveEnhancements({
+          weightContext: { spec: context.specSlug, equipped: context.currentBySlot },
           trackBareEquipment: jointMarket,
-          nativePlayerLevel: context.armory.profile?.level === 90 ? 90 : undefined,
+          nativePlayerLevel: typeof context.armory.profile?.level === "number" ? context.armory.profile.level : undefined,
           simulationConcurrency: enhancementConcurrency,
-          get simulationBatchSize() { return enhancementConcurrency === 2 ? context.simulate.batchSize : 0; },
+          get simulationBatchSize() {
+            if (enhancementConcurrency !== 2) return 0;
+            const size = context.simulate.batchSize;
+            // High-variance profiles without calibrated weights can spend minutes
+            // on the first 50 precise jobs. Publish a short first slice and
+            // resume the same cursor at full capacity on the following turn.
+            return jointMarket && !priorEnhancements && !baseline?.auctionWeightsV1 ? Math.min(2, size || 0) : size;
+          },
           get simulationOwnedBatch() { return context.simulate.ownedBatch; },
           finalistKey: context.simulate.finalistKey && ((selected, configuration) =>
             context.simulate.finalistKey(customizedAuctionGearOptions(selected, configuration), ownedAuctionGearChanges(configuration))),
@@ -937,6 +1046,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
     scheduleAuctionGearSearchSave(entry);
     throw error;
   } finally {
+    stopPrefetch?.();
     try { await metricsFor(entry.context.armory ?? entry.context).measureStage("checkpoint", () => flushPendingAuctionGearSearch(entry)); } finally {
       entry.busy = false; finishStep(); logAuctionGearDiagnostics(diagnostics.snapshot());
     }
@@ -1136,7 +1246,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
       const proof = auctionAppliedStatsKey(selections, verifiedEngine, true);
       if (proof) equivalentKey = auctionGearMechanicalKey(fingerprint, { ...request, gearChanges: [{ appliedStats: proof }] });
     } else if (mode === "certified-candidate" && selections.length) {
-      const bare = selections.map(({ customization, ...option }) => option);
+      const bare = selections.map(({ customization: _customization, ...option }) => option);
       const chest = selections.findIndex(o => o.candidate.slotType === "CHEST" && o.customization?.enchantId);
       const withChest = chest >= 0 && !ownedChanges?.some(change => change.slotType === "CHEST")
         ? auctionAppliedStatsKey(bare.map((option, i) => i === chest ? selections[i] : option), verifiedEngine, "enchanted-suffix")
@@ -1206,7 +1316,8 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
           mixed ? "mixed" : prepared.changes.map(change => change.slot).sort(),
           ownedBatch?.changes.map(change => [change.slotType, change.itemId]).sort()])
         : undefined;
-      const result = await transport.submit({base, changes: prepared.changes, group, ownedBatch, probeArmor: Boolean(armorKey), signal: simSignal});
+      const result = await transport.submit({base, changes: prepared.changes, group, ownedBatch, probeArmor: Boolean(armorKey),
+        calibrate: !selections.length && !ownedChanges?.length && base.precision === "auction-candidate", signal: simSignal});
       simSignal.throwIfAborted();
       const simulation = nativeGearSimulationMeasurement(result);
       if (mode === "quick-probe" && simulation.iterations !== 32 || mode === "finalist" && simulation.iterations !== 750) throw new Error("invalid_simulation_result");
@@ -1246,7 +1357,15 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
     try { return await measurement; }
     finally { pending.delete(entry); }
   };
-  return Object.defineProperties(Object.assign(simulate, { finalistKey, concurrency: transport.concurrency, batchSize: 0, ownedBatch: false, quickProbe: false }), {
+  const calibrateLeader = async (selections: AuctionGearOption[], signal: AbortSignal) => {
+    assertFreshMarket(market);
+    const { equipment, changes } = prepareGearLoadout({ selections, equipment: armory.equipment, loadout, specId });
+    const base = { spec: specSlug, scenario, ...encounter, actionListMode: "native", talentLoadout: armory.activeTalentLoadout,
+      armory: { profile: armory.profile, specializations: armory.specializations, equipment }, precision: "auction-candidate" };
+    metrics.simulation();
+    return nativeGearSimulationMeasurement(await transport.submit({ base, changes, calibrate: true, signal }));
+  };
+  return Object.defineProperties(Object.assign(simulate, { calibrateLeader, finalistKey, concurrency: transport.concurrency, batchSize: 0, ownedBatch: false, quickProbe: false }), {
     batchSize: { get: () => transport.batchSize },
     ownedBatch: { get: () => transport.ownedBatch },
     quickProbe: { get: () => transport.quickProbe },
@@ -1258,6 +1377,7 @@ type AuctionNativeChanges = ReturnType<typeof prepareGearLoadout>["changes"];
 type AuctionNativeJob = {
   base: AuctionNativeBase; changes: AuctionNativeChanges; group?: string; signal: AbortSignal;
   probeArmor?: boolean;
+  calibrate?: boolean;
   ownedBatch?: { base: AuctionNativeBase; changes: readonly OwnedAuctionGearChange[] };
   resolve: (result: unknown) => void; reject: (error: unknown) => void; checkGroupAbort?: () => void;
 };
@@ -1374,7 +1494,9 @@ function createAuctionNativeTransport(metrics: ReturnType<typeof metricsFor>) {
     const firstSlots = slotKey(first);
     const mixed = batch && !first.ownedBatch && jobs.some(job => slotKey(job) !== firstSlots);
     const response = await fetch(worker() + "/v1/wow/rotation/simulations" + (batch ? "/batch" : ""), {
-      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, cache: "no-store",
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json",
+        ...(!batch && first.calibrate
+          ? { "X-Gildra-Auction-Weights": "1" } : {}) }, cache: "no-store",
       signal: AbortSignal.any([requestSignal, deadline]),
       body: JSON.stringify(batch ? { ...(mixed ? { mixedSlots: true } : {}), base: first.ownedBatch?.base ?? first.base, candidates: jobs.map(job => ({
         gearChanges: job.changes, ...(job.ownedBatch ? {ownedChanges: job.ownedBatch.changes} : {}) })) }
@@ -1461,7 +1583,7 @@ function createAuctionNativeTransport(metrics: ReturnType<typeof metricsFor>) {
     };
   }
 
-  function submit(input: Pick<AuctionNativeJob, "base" | "changes" | "group" | "signal" | "ownedBatch" | "probeArmor">) {
+  function submit(input: Pick<AuctionNativeJob, "base" | "changes" | "group" | "signal" | "ownedBatch" | "probeArmor" | "calibrate">) {
     input.signal.throwIfAborted();
     let unsubscribe: () => void;
     return new Promise<unknown>((resolve, reject) => {

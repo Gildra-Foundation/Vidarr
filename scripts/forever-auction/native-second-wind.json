@@ -1,0 +1,78 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "91636a6fc2923b9b75dff8c39ba0a1ba255252e1dc06992dc6cf7cfb143cbb05",
+  "rows": [
+    {
+      "spec": "druid-balance",
+      "slot": "trinket2",
+      "row": "49a406db204f8fd3783185a1ee21e5f1bbb01dfb456d4adb8bfe8aeeffb6ac83",
+      "trial": "84787ec51bd1b81a6d1f86f28d5077edf48623b4120424002db6407a7414f976",
+      "after": "006307d4003b98bc3f89f7904222d8d26108ef9e419080e2e72a7785c5ce01fc",
+      "stripped": "93dc35d3ae93375c3af90f790dfa68a907d2feee555935ed5d056192041179ac",
+      "injected": "006307d4003b98bc3f89f7904222d8d26108ef9e419080e2e72a7785c5ce01fc",
+      "diagnostic": "006307d4003b98bc3f89f7904222d8d26108ef9e419080e2e72a7785c5ce01fc",
+      "delta": 15.971842051000408,
+      "casts": 750,
+      "events": 7500,
+      "actual": 472500.0
+    },
+    {
+      "spec": "mage-fire",
+      "slot": "trinket2",
+      "row": "49a406db204f8fd3783185a1ee21e5f1bbb01dfb456d4adb8bfe8aeeffb6ac83",
+      "trial": "6ffa34aad227cff79ddbd674ca391bb99bf2ea832daf1a8c71718f8fb156e49e",
+      "after": "638ccc59b1826f14a447436c85e0a31990593cb624ba37b6d6bd80c3c3b66d43",
+      "stripped": "efa0821201227bfd27a6eadd373aaa865875112f6224cf1262bdc73f40b64f51",
+      "injected": "638ccc59b1826f14a447436c85e0a31990593cb624ba37b6d6bd80c3c3b66d43",
+      "diagnostic": "638ccc59b1826f14a447436c85e0a31990593cb624ba37b6d6bd80c3c3b66d43",
+      "delta": 14.64982022838953,
+      "casts": 750,
+      "events": 7500,
+      "actual": 472500.0
+    },
+    {
+      "spec": "priest-shadow",
+      "slot": "trinket2",
+      "row": "49a406db204f8fd3783185a1ee21e5f1bbb01dfb456d4adb8bfe8aeeffb6ac83",
+      "trial": "2314ca5ab97e37326737459f889dc6cb3b63c632c3393109dc62a29f9fadcb72",
+      "after": "18d46327d22330be6d18e3011590b1a4cc4476b2a09023e83c51c5e12033c8e6",
+      "stripped": "86b80a4a9daccb28bd6e333a9a169f8779fcd6301dfad015c4a404a55ad6957b",
+      "injected": "18d46327d22330be6d18e3011590b1a4cc4476b2a09023e83c51c5e12033c8e6",
+      "diagnostic": "18d46327d22330be6d18e3011590b1a4cc4476b2a09023e83c51c5e12033c8e6",
+      "delta": 30.936797945072385,
+      "casts": 750,
+      "events": 7500,
+      "actual": 472500.0
+    },
+    {
+      "spec": "shaman-elemental",
+      "slot": "trinket2",
+      "row": "49a406db204f8fd3783185a1ee21e5f1bbb01dfb456d4adb8bfe8aeeffb6ac83",
+      "trial": "1ba238baf469bf1336c2c721bd3ca73752ddfda896f6bde2e4acf9674f3e24ee",
+      "after": "d376be911c759998b1b2a7447e906df685bc3262225caef51eb3b95df134a6fa",
+      "stripped": "737f2c5e73bb357251997f503aaded1566a5d3c45a944c548bdba9e6daec3b59",
+      "injected": "d376be911c759998b1b2a7447e906df685bc3262225caef51eb3b95df134a6fa",
+      "diagnostic": "d376be911c759998b1b2a7447e906df685bc3262225caef51eb3b95df134a6fa",
+      "delta": 13.565514941202338,
+      "casts": 750,
+      "events": 7500,
+      "actual": 472500.0
+    },
+    {
+      "spec": "warlock-destruction",
+      "slot": "trinket2",
+      "row": "49a406db204f8fd3783185a1ee21e5f1bbb01dfb456d4adb8bfe8aeeffb6ac83",
+      "trial": "aacb401c4bd2296a4b18ac0097b05082535ac1e431b7824248bfb4e4487f2480",
+      "after": "8e395c312f9df9a2b142c29ff86af8bf26da3632d888817f61fea55c127f3025",
+      "stripped": "cd2ae9bdadbc970ce460db45e66a141b490824fe8627be896ed865ec1aaa4c51",
+      "injected": "8e395c312f9df9a2b142c29ff86af8bf26da3632d888817f61fea55c127f3025",
+      "diagnostic": "8e395c312f9df9a2b142c29ff86af8bf26da3632d888817f61fea55c127f3025",
+      "delta": 0.1488236921799171,
+      "casts": 750,
+      "events": 7500,
+      "actual": 472500.0
+    }
+  ]
+}

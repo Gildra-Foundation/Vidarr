@@ -229,3 +229,6 @@
 @container auditPage (max-width: 1100px) {
   .itemCopy b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; }
 }
+
+.find { display: flex; flex-wrap: wrap; gap: var(--atlas-space-2); margin-top: var(--atlas-space-3); padding-top: var(--atlas-space-2); border-top: 1px solid var(--atlas-line); }
+.find button { flex: 1 0 auto; justify-content: center; background: var(--atlas-accent-wash); }

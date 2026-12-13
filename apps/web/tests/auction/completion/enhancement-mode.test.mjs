@@ -63,7 +63,9 @@ async function runner(mode, { verified = true, stageComplete = true, aborted = f
   const flush = async () => { calls.saved++; if (failSave && entry.latestAssemblyResult?.enhancementOptimization) throw Error('auction_storage_unavailable'); };
   const run = vm.runInNewContext(stripTypeScriptTypes(phase + source.slice(start, end)).replace('export ', '') + ';assembleAuctionGearSearch', {
     Date, Map, Set, quickAuctionStatChoices, logAuctionGearDiagnostics, metricsFor: () => createAuctionGearDiagnostics(),
-    selectedAuctionGearAssemblyOptions: () => [option], auctionFactsKey: () => 'same',
+    selectedAuctionGearAssemblyOptions: () => entry.context.options, auctionFactsKey: () => 'same',
+    auctionSelectionEffectKey: ([item]) => item.id, retainAuctionIncumbents: () => {},
+    previewAuctionGearLeader: async (_entry,options) => { calls.preview=options.map(o=>o.id); },
     publicAuctionResult: (_context, value) => ({ ...value, ...input }),
     discoverAuctionOptions: async () => {}, retainAuctionSimulations: () => ({}),
     assembleAuctionGear: async request => { calls.equipment.push(request); return { checkpoint, result: { kind: 'assembly', exhaustiveComplete: !joint || !!entry.exhaustiveEnhancementState?.bareEquipment?.missing, purchases: [], bestConfirmed: null } }; },
@@ -152,5 +154,40 @@ test('only full assembly enables equivalent bare armor measurements', async () =
     const h = await runner('equipment');
     await h.execute(full);
     assert.equal(h.calls.equipment[0].reuseAppliedStats, full);
+  }
+});
+
+for (const weighted of [true, false]) test('a filtered enhanced proposal resumes with the entire eligible market before certifying completion, weights: '+weighted, async () => {
+  const h=await runner('enhanced',{joint:true});
+  const armor=(id,strength)=>({id,costCopper:100,variantKey:id,candidate:{
+    slotType:'CHEST',itemClassId:4,itemSubclassId:4,inventoryType:5,constraints:{},
+    variants:[{key:id,itemLevel:120,resolution:{nativeNoItemEffects:true,engine:'simc',stats:{strength},
+      enhancements:{status:'verified',socketCount:0}}}]}});
+  h.entry.context.options=[armor('weaker',10),armor('stronger',11)];
+  if (weighted) h.entry.retainedBaseline.auctionWeightsV1={};
+  h.entry.allowedKey=undefined;
+  const proposal=await h.execute(true);
+  assert.deepEqual(h.calls.preview,['stronger']);
+  assert.equal(h.calls.equipment[0].maxNewSimulations, 8);
+  assert.equal(proposal.exhaustiveComplete,false);
+  assert.equal(proposal.searchLimited,true);
+  assert.equal(h.calls.exact,0);
+  assert.equal((await h.execute(true)).exhaustiveComplete,true);
+  assert.deepEqual(h.calls.enhancement[0].options,h.entry.context.options);
+  assert.equal(h.calls.exact,1);
+});
+
+test('uncalibrated native sets start with a small exact wave, then resume full capacity',async()=>{
+  for(const weighted of [false,true]){
+    const h=await runner('enhanced',{joint:true,stageComplete:false});
+    h.entry.context.simulate.concurrency=async()=>2;
+    h.entry.context.simulate.batchSize=25;
+    if(weighted)h.entry.retainedBaseline.auctionWeightsV1={};
+    await h.execute(true);
+    assert.equal(h.calls.enhancement[0].simulationBatchSize,weighted?25:2);
+    const cursor=h.entry.exhaustiveEnhancementState;
+    await h.execute(true);
+    assert.equal(h.calls.enhancement[1].simulationBatchSize,25);
+    assert.equal(h.calls.enhancement[1].state,cursor);
   }
 });

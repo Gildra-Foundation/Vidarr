@@ -1,0 +1,24 @@
+--- a/engine-rs/src/bin/gildra_score.rs
++++ b/engine-rs/src/bin/gildra_score.rs
+@@ -93,2 +93,20 @@
+-    let config = Config::with_gear_bonus(profile, catalog, delta)?;
++    let mut config = Config::with_gear_bonus(profile, catalog, delta)?;
++    // Only the reviewed Forever translation carries this marker. Classic
++    // 22395 in the bundled item table has a different effect.
++    for item in &config.gear {
++        if let Some(spell) = item.extra.get("foreverShock") {
++            if item.id != Some(22395) || spell.as_i64() != Some(27859)
++                || config.spec.id != "shaman-elemental" || !item.effects.is_empty()
++                || !item.stats.is_empty() || item.equipSlots != ["relic"]
++                || !config.gear_slots.iter().any(|r| r.slot.as_deref() == Some("Ranged / Relic")
++                    && r.id_digits() == item.id) {
++                return Err("Unexpected Totem of Rage placement".into());
++            }
++            for name in ["Earth Shock", "Flame Shock", "Frost Shock"] {
++                if let Some(action) = config.actions.get_mut(name) {
++                    action.mult *= 1.02;
++                }
++            }
++        }
++    }
+     let results = spec_sim::run_range(&config, 0, config.iterations);

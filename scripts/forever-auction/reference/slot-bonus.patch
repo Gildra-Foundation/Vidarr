@@ -1,0 +1,45 @@
+--- a/proto/common.proto
++++ b/proto/common.proto
+@@ -702,6 +702,9 @@
+ 	int32 id = 1;
+ 	int32 random_suffix = 2;
+ 	int32 enchant = 3;
++	// Offline calibration: perturb a permanent raw stat on this occurrence only.
++	int32 gildra_probe_stat = 40;
++	double gildra_probe_amount = 41;
+ 	reserved 4, 5;
+ 	reserved "gems", "meta_gem_disabled";
+ }
+--- a/sim/core/database.go
++++ b/sim/core/database.go
+@@ -302,6 +302,8 @@
+ 	ID           int32
+ 	RandomSuffix int32
+ 	Enchant      int32
++	probeStat    int32
++	probeAmount  float64
+ }
+ 
+ type Equipment [NumItemSlots]Item
+@@ -549,6 +551,8 @@
+ 			ID:           item.Id,
+ 			RandomSuffix: item.RandomSuffix,
+ 			Enchant:      item.Enchant,
++			probeStat:    item.GildraProbeStat,
++			probeAmount:  item.GildraProbeAmount,
+ 		}
+ 	}
+ 	return coreEquip
+@@ -569,6 +573,12 @@
+ 
+ 	scalingOptions := item.ScalingOptions[0]
+ 	item.Stats = stats.FromProtoMap(scalingOptions.Stats)
++	if itemSpec.probeAmount != 0 {
++		if _, ok := proto.Stat_name[itemSpec.probeStat]; !ok || math.IsNaN(itemSpec.probeAmount) || math.IsInf(itemSpec.probeAmount, 0) {
++			panic("invalid per-slot stat probe")
++		}
++		item.Stats[itemSpec.probeStat] += itemSpec.probeAmount
++	}
+ 
+ 	item.WeaponDamageMax = scalingOptions.WeaponDamageMax
+ 	item.WeaponDamageMin = scalingOptions.WeaponDamageMin

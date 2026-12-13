@@ -1,0 +1,35 @@
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -5,2 +5,4 @@
+ use crate::data::Ability;
++pub static PROBE_STARTS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++pub static PROBE_RANGED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+ use crate::items::{normalized_speed, parts, weapon_type, Item, SPELL_SCHOOLS};
+@@ -251,2 +253,3 @@
+         let max_rage = 100.0 + c.flag("max_rage");
++        crate::iteration::PROBE_STARTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+         let health_max = st["health"];
+@@ -665,2 +668,3 @@
+     fn ranged_outcome(&mut self, ability: Option<&str>) -> (Outcome, f64) {
++        PROBE_RANGED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+         let c = self.c;
+--- a/engine-rs/src/bin/gildra_score.rs
++++ b/engine-rs/src/bin/gildra_score.rs
+@@ -166,4 +166,8 @@
+     let request: Request = serde_json::from_str(line).map_err(|e| e.to_string())?;
++    use forever_engine::iteration::{PROBE_RANGED, PROBE_STARTS};
++    use std::sync::atomic::Ordering;
++    PROBE_STARTS.store(0, Ordering::Relaxed);
++    PROBE_RANGED.store(0, Ordering::Relaxed);
+     let bonus = request.bonus.map(Bonus::try_from).transpose()?;
+-    match request.engine.as_str() {
++    let mut result = match request.engine.as_str() {
+         "spec" => spec_scores(request.profile, bonus.as_ref(), catalog),
+@@ -171,3 +175,6 @@
+         _ => Err("Unknown simulation engine".into()),
+-    }
++    }?;
++    result["starts"] = json!(PROBE_STARTS.load(Ordering::Relaxed));
++    result["attempts"] = json!(PROBE_RANGED.load(Ordering::Relaxed));
++    Ok(result)
+ }

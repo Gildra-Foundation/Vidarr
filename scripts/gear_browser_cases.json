@@ -1,0 +1,62 @@
+{
+  "farm": [
+    "Vault isolates one possible reward and tank view never reports DPS gain",
+    "a stale saved loadout keeps the selected alternative after recomputing",
+    "continue with only combinations left and stop when exhausted",
+    "crests, Catalyst, both targets, copy, obtained and named restore",
+    "difficulty and key settings isolate recovery and persist across reload",
+    "empty results never suggest farming junk",
+    "failed polling can reconnect without deleting or duplicating work",
+    "filter bosses, switch sets locally, go deeper and skip one item",
+    "healer routes omit weaker swaps and prefer the safe item in the same slot",
+    "last search is explicit after a fresh tab and never repeats POST",
+    "mixed route, gold limit, advanced settings and recovery",
+    "navigation preserves work and restores its completed result",
+    "only checked equipment slots go to the loot search and recovery",
+    "progress cancellation and server errors stay usable",
+    "queue refuses once, admits under the same id and updates the position",
+    "reimport and deletion replace all crest balances without resetting slot choices",
+    "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+    "show only significant attainable upgrades",
+    "the browser sends its timezone and the inventory route keeps the export private",
+    "two browsers, conflict, logout and edition isolation",
+    "weekly reset hides obsolete personal rewards without submitting a new search"
+  ],
+  "auction": [
+    "build modes: three visible choices explain the longer enhanced calculation",
+    "ux flow: empty completed search stays honest and idle",
+    "ux flow: initial budget and encounter lead to one primary action",
+    "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+    "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+    "ux flow: server error keeps a clear retry without a purchase claim",
+    "ux flow: stale recommendation retains facts and visibly requires refresh",
+    "ux flow: visible slot rows constrain both objectives",
+    "ux flow: working state has cancellation and no premature recommendation",
+    "ux layout: intermediate width keeps settings and shopping readable"
+  ],
+  "farmAdded": [
+    "Holy priest shows selected casts and excludes a single-target loss",
+    "busy simulation preserves slots and permits a fresh search without stale results",
+    "mastery reverses a positive baseline for 105",
+    "mastery reverses a positive baseline for 1468",
+    "mastery reverses a positive baseline for 256",
+    "mastery reverses a positive baseline for 264",
+    "mastery reverses a positive baseline for 270",
+    "mastery reverses a positive baseline for 65",
+    "progress hides prior edition while the next account or profile loads",
+    "progress keeps a concurrent device change when a refresh is interrupted",
+    "progress keeps edits during focus refresh in both editions",
+    "tank fallback keeps the accepted item in both the slot and dungeon priority"
+  ],
+  "auctionAdded": [
+    "build modes: changing from equipment to enhanced starts a new search with the new goal",
+    "build modes: enhanced no_affordable_configuration terminates honestly without fabricated purchases",
+    "build modes: enhanced unavailable terminates honestly without fabricated purchases",
+    "build modes: enhanced waits beyond finished equipment and returns gems and enchants",
+    "build modes: explicit enhanced submit replaces a legacy search that never recorded an enhancement goal",
+    "build modes: full equipment starts directly and continues assembly until complete",
+    "build modes: pending enhancements survive reload and cancellation prevents more work",
+    "build modes: quick sends equipment only and keeps its bounded turn budget",
+    "ux flow: catalog progress estimates the current stage and clears on enhancements"
+  ]
+}

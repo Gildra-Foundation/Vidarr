@@ -30,5 +30,25 @@ test('positive fact five-minute TTL refreshes changed metadata',async()=>{const 
 test('failed fetches do not populate either cache',async()=>{const ids=fixtures();state.fail=true;try{await assert.rejects(records(ids),/offline_catalog_failure/);}finally{state.fail=false;}assert.equal((await records(ids)).length,2);state.fail=true;try{await assert.rejects(details(ids),/offline_catalog_failure/);}finally{state.fail=false;}assert.equal((await details(ids)).length,2);});
 test('aborted lookup cannot cache partial facts and a hit still checks cancellation',async()=>{const ids=fixtures();let release;state.hold=new Promise(r=>{release=r;});const c=new AbortController(),before=state.pages.length;const pending=records(ids,'ru_RU',{signal:c.signal});c.abort();release();await assert.rejects(pending);state.hold=null;await records(ids);assert.equal(state.pages.length-before,2);const cancelled=new AbortController();cancelled.abort();await assert.rejects(records(ids,'ru_RU',{signal:cancelled.signal}));});
 test('summary retention remains bounded across diverse catalog traffic',async()=>{const ids=fixtures(12001);await records(ids);state.records.get(ids[0]).name='Evicted then repaired';assert.equal((await records([ids[0]]))[0].name,'Evicted then repaired');});
-test('detail retention has its own bound',async()=>{const ids=fixtures(513);await details(ids);state.entities.get('offline-'+ids[0]+':ru_RU').payload.ItemClass=19;assert.equal((await details([ids[0]]))[0].payload.ItemClass,19);});
+test('detail retention has its own bound',async()=>{const ids=fixtures(8193);await details(ids);state.entities.get('offline-'+ids[0]+':ru_RU').payload.ItemClass=19;assert.equal((await details([ids[0]]))[0].payload.ItemClass,19);});
 test.after(()=>{hook.deregister();delete globalThis.__warmCatalog;});
+
+test('speculative details are bounded, cancellable and usable by the foreground search',async()=>{
+  const {prefetchAuctionDetails}=await import('../../../lib/wow/gearCandidateRepository.ts');
+  const ids=fixtures(520), batch=ids.map(id=>state.records.get(id));
+  const start=state.details.length;
+  assert.equal(prefetchAuctionDetails(batch,'ru_RU',AbortSignal.abort()),undefined);
+  const stop=prefetchAuctionDetails(batch,'ru_RU',signal());
+  assert.equal(typeof stop,'function');
+  assert.equal(prefetchAuctionDetails(batch,'ru_RU',signal()),undefined);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(state.details.length-start,512);
+  await details(ids);
+  assert.equal(state.details.length-start,520);
+  stop();
+  const nextBatch=fixtures(50).map(id=>state.records.get(id));
+  const cancel=prefetchAuctionDetails(nextBatch,'ru_RU',signal());
+  cancel();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.ok(state.details.length-start<=528);
+});

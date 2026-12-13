@@ -25,6 +25,11 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	if path := os.Getenv("SIMC_ROLE_BINARY"); path != "" {
+		if err := engine.ConfigureRoleEngine(path); err != nil {
+			log.Fatal(err)
+		}
+	}
 	mux := http.NewServeMux()
 	rotationlab.NewWorkerHandler(engine).Register(mux)
 	listener, err := net.Listen("tcp4", "127.0.0.1:0")

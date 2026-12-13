@@ -41,7 +41,7 @@ function fixture({ clock = Date, signals = AbortSignal, cache = createAuctionGea
     state.peak = Math.max(state.active, state.peak);
     try {
       return await new Promise((resolve, reject) => {
-        state.requests.push({ base, rows, ids, batch, mixed:body.mixedSlots, signal: request.signal, finish(payload = batch ? {results} : results[0], status = 201, echo = state.ownedBatch) {
+        state.requests.push({ headers: request.headers, base, rows, ids, batch, mixed:body.mixedSlots, signal: request.signal, finish(payload = batch ? {results} : results[0], status = 201, echo = state.ownedBatch) {
           resolve(Response.json(payload, { status, headers: { 'x-gildra-engine': 'simulationcraft',
             ...(echo ? {'x-gildra-simulation-owned-batch': '1'} : {}), ...(body.mixedSlots && state.mixedSlots ? {'x-gildra-simulation-mixed-slots':'1'} : {}) } }));
         } });
@@ -1187,4 +1187,27 @@ test('equal verified tuning caps share only like-precision fights with the same 
     assert.notEqual(key(3321, 'finalist', different), key(3084, 'finalist', different));
   assert.notEqual(key(3321), key(3084, 'finalist', {}, {nativeContentTuningV1: [3321, 90]}));
   assert.notEqual(key(3321), key(3084, 'finalist', {}, {nativeContentTuningV1: [3084, 80]}));
+});
+
+test('only the original candidate baseline requests native stat calibration', async () => {
+  const {state, run} = fixture();
+  for (const [items, mode, expected] of [[[], undefined, '1'], [[option(42)], undefined, undefined], [[], 'finalist', undefined]]) {
+    const pending = run(items, signal(), undefined, mode);
+    await tick();
+    const request = state.requests.at(-1);
+    assert.equal(request.headers['X-Gildra-Auction-Weights'], expected);
+    request.finish();
+    await pending;
+  }
+});
+
+test('a changed enhancement leader requests fresh weights with the purchased gear', async () => {
+  const { state, run } = fixture();
+  const pending = run.calibrateLeader([option(42)], signal());
+  await tick();
+  const request = state.requests.at(-1);
+  assert.equal(request.headers['X-Gildra-Auction-Weights'], '1');
+  assert.equal(request.ids[0], 42);
+  request.finish();
+  await pending;
 });

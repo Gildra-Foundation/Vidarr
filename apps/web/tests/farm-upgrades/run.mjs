@@ -1,4 +1,5 @@
 // Loopback-only Next harness of the actual component; every HTTP result is synthetic.
+import {randomUUID} from "node:crypto";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync, symlinkSync, copyFileSync } from "node:fs";
@@ -12,6 +13,14 @@ const harness = path.join(root, "harness");
 const port = Number(process.env.FARM_UI_PORT ?? 58127), url = `http://127.0.0.1:${port}`;
 if (!Number.isSafeInteger(port) || port < 1024 || port > 65535) throw Error("Invalid private port");
 mkdirSync(path.join(harness, "app"), { recursive: true });
+// The actual API and encrypted archive run on loopback. Only authentication
+// uses an isolated fixture ID. No real account, token or state root is used.
+for(const route of ["gear-progress","gear-inventory"]){
+  mkdirSync(path.join(harness,"app/api/wow",route),{recursive:true});
+  writeFileSync(path.join(harness,"app/api/wow",route,"route.ts"),
+    readFileSync(path.join(web,"app/api/wow",route,"route.ts"),"utf8").replace('import {auth} from "@/auth";',
+      'import {headers} from "next/headers"; async function auth(){const id=(await headers()).get("x-fixture-user");return id?{farmAccount:id,battleNetAccessToken:"fixture"}:null;}'));
+}
 symlinkSync(path.join(project, "node_modules"), path.join(harness, "node_modules"));
 writeFileSync(path.join(harness, "package.json"), JSON.stringify({ private: true, name: "private-synthetic-farm-tests" }));
 writeFileSync(path.join(harness, "next.config.mjs"), `export default {reactStrictMode:true,devIndicators:false,outputFileTracingRoot:${JSON.stringify(project)},webpack(c){c.resolve.alias['@']=${JSON.stringify(web)};return c}};`);
@@ -25,13 +34,15 @@ for (const font of fonts.fonts) copyFileSync(path.join(fontSource, font.file), p
 writeFileSync(path.join(harness, "app/fonts.css"), fonts.fonts.map(font => font.css).join("\n") + '\n:root{--font-ui:"Inter";--font-atlas-display:"Alegreya";--font-display:"Alegreya"}');
 writeFileSync(path.join(harness, "app/layout.tsx"), `import '@/app/globals.css';import './fonts.css';import {AtlasValyroScope} from '@gildra/atlas-ui/AtlasValyroScope';export default function Layout({children}){return <html className="gildra-atlas"><body><AtlasValyroScope>{children}</AtlasValyroScope></body></html>}`);
 writeFileSync(path.join(harness, "app/page.tsx"), `import {FarmPanels} from ${JSON.stringify(path.join(web, "tests/farm-upgrades/harness"))};export const dynamic='force-dynamic';export default async function Page({searchParams}){const q=await searchParams;return <main className="gildra-atlas" data-atlas-scope style={{maxWidth:1000,margin:'auto',padding:16}}><p>Private synthetic farming fixtures — no live character or loot data.</p><FarmPanels locale={q.lang==='ru'?'ru':'en'}/></main>}`);
+mkdirSync(path.join(harness,"app/progress"),{recursive:true});
+writeFileSync(path.join(harness,"app/progress/page.tsx"),'export {default} from "@/tests/farm-upgrades/progress";');
 const finish = child => new Promise((resolve, reject) => { child.once("exit", code => resolve(code)); child.once("error", reject); });
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 // Refuse an already occupied port: tests may only use this run's own server.
 const net = await import("node:net");
 await new Promise((resolve, reject) => { const probe = net.createServer(); probe.once("error", reject); probe.listen(port, "127.0.0.1", () => probe.close(resolve)); });
 const server = spawn(process.execPath, [require.resolve("next/dist/bin/next"), "dev", "--webpack", "--hostname", "127.0.0.1", "--port", String(port)],
-  { cwd: harness, detached: true, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" }, stdio: ["ignore", "pipe", "pipe"] });
+  { cwd: harness, detached: true, env: { ...process.env, AUTH_SECRET:randomUUID(), GILDRA_AUCTION_STATE_DIR:path.join(root,"private"), NEXT_TELEMETRY_DISABLED: "1" }, stdio: ["ignore", "pipe", "pipe"] });
 const stopped = finish(server);
 let log = ""; server.stdout.on("data", data => { log += data; }); server.stderr.on("data", data => { log += data; });
 try {

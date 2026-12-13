@@ -1,0 +1,49 @@
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -5,2 +5,4 @@
+ use crate::data::Ability;
++pub static PROBE_STARTS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++pub static PROBE_LOSSES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+ use crate::items::{normalized_speed, parts, weapon_type, Item, SPELL_SCHOOLS};
+@@ -251,2 +253,3 @@
+         let max_rage = 100.0 + c.flag("max_rage");
++        crate::iteration::PROBE_STARTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+         let health_max = st["health"];
+@@ -1701,2 +1704,3 @@
+             self.gain_mana(gain);
++            if lt > 0.0 { crate::iteration::PROBE_LOSSES.fetch_add(1, std::sync::atomic::Ordering::Relaxed); }
+             self.health -= lt;
+@@ -2597,2 +2601,3 @@
+         self.taken += amount;
++        if amount > 0.0 { crate::iteration::PROBE_LOSSES.fetch_add(1, std::sync::atomic::Ordering::Relaxed); }
+         self.health = (self.health - amount).max(0.0);
+--- a/engine-rs/src/paladin.rs
++++ b/engine-rs/src/paladin.rs
+@@ -835,2 +835,3 @@
+         let race = profile.get("race").and_then(|v| v.as_str()).unwrap_or("Human");
++        crate::iteration::PROBE_STARTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+         Ok(Fight {
+@@ -1453,2 +1454,3 @@
+         let source = if blocked { "Boss block" } else if critical { "Boss critical" } else if crushing { "Boss crushing" } else { "Boss melee" };
++        if amount > 0.0 { crate::iteration::PROBE_LOSSES.fetch_add(1, std::sync::atomic::Ordering::Relaxed); }
+         self.health = (self.health - amount).max(0.0);
+--- a/engine-rs/src/bin/gildra_score.rs
++++ b/engine-rs/src/bin/gildra_score.rs
+@@ -166,4 +166,8 @@
+     let request: Request = serde_json::from_str(line).map_err(|e| e.to_string())?;
++    use forever_engine::iteration::{PROBE_LOSSES, PROBE_STARTS};
++    use std::sync::atomic::Ordering;
++    PROBE_STARTS.store(0, Ordering::Relaxed);
++    PROBE_LOSSES.store(0, Ordering::Relaxed);
+     let bonus = request.bonus.map(Bonus::try_from).transpose()?;
+-    match request.engine.as_str() {
++    let mut result = match request.engine.as_str() {
+         "spec" => spec_scores(request.profile, bonus.as_ref(), catalog),
+@@ -171,3 +175,6 @@
+         _ => Err("Unknown simulation engine".into()),
+-    }
++    }?;
++    result["starts"] = json!(PROBE_STARTS.load(Ordering::Relaxed));
++    result["losses"] = json!(PROBE_LOSSES.load(Ordering::Relaxed));
++    Ok(result)
+ }

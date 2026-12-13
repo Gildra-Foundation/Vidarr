@@ -18,8 +18,10 @@ export function parseFarmScope(input: Record<string, unknown>): GearFarmScope {
       locale !== "en" && locale !== "ru") throw new Error("invalid_plan_request");
   return { characterSlug, profileKey, locale, ...normalizeFarmSettings(input) };
 }
+import {resourceKeys} from "./resources";
+const planFields = [...resourceKeys,"importId","depth", "vault", "thisWeek", "mode", "scenario", "objective", "sources", "enhancementMode", "budgetGold"] as const;
 export function farmScopeKey(scope: GearFarmScope) {
-  return JSON.stringify([scope.characterSlug, scope.profileKey, scope.locale, scope.dungeonDifficulty, scope.raidDifficulty, scope.mythicKeyLevel ?? null]);
+  return JSON.stringify([scope.characterSlug, scope.profileKey, scope.locale, scope.dungeonDifficulty, scope.raidDifficulty, scope.mythicKeyLevel ?? null, scope.excludedSources ?? null, scope.excludedItems ?? null, scope.excludedBosses ?? null, ...planFields.map(key => scope[key] ?? null), ...(scope.selectedSlots ? [scope.selectedSlots] : [])]);
 }
 export function sameFarmScope(a: GearFarmScope, b: GearFarmScope) { return farmScopeKey(a) === farmScopeKey(b); }
 export function isFarmRequestId(value: unknown): value is string {
@@ -36,6 +38,11 @@ export function farmRecoveryUrl(scope: GearFarmScope, identity?: { id?: string; 
   const query = new URLSearchParams({ characterSlug: scope.characterSlug, profileKey: scope.profileKey, locale: scope.locale,
     dungeonDifficulty: scope.dungeonDifficulty, raidDifficulty: scope.raidDifficulty });
   if (scope.mythicKeyLevel !== undefined) query.set("mythicKeyLevel", String(scope.mythicKeyLevel));
+  for (const key of planFields) if (scope[key] !== undefined) query.set(key, String(scope[key]));
+  for (const key of ["excludedSources", "excludedItems", "excludedBosses"] as const) {
+    if (scope[key]) query.set(key, scope[key]!.join(","));
+  }
+  for (const slot of scope.selectedSlots ?? []) query.append("selectedSlots", slot);
   if (identity?.id) query.set("id", identity.id);
   else if (identity?.clientRequestId) query.set("clientRequestId", identity.clientRequestId);
   return `/api/wow/gear-farm-plans?${query}`;

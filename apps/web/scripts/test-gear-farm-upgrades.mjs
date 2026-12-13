@@ -77,3 +77,113 @@ if (process.env.GILDRA_FARM_EFFECTS_REPORT) {
   }
 }
 console.log(JSON.stringify({ status: "passed", checks: ["proc-only candidates", "explicit statless proof", "all 30 rewards checked", "lower-ilvl winner", "noise/downgrade excluded", "partial budgets", "invalid measurements", "access and recommendation gates", "coverage evidence retained"], realEffectsReplay: Boolean(process.env.GILDRA_FARM_EFFECTS_REPORT) }));
+
+const { measureFarmSets, rankFarmSet, prepareFarmSet, farmSetCost } = await import("../lib/wow/gearFarm/loadouts.ts");
+const left = option(1), right = option(2);
+right.activityId="raid";
+right.candidate.slotType=right.target.slotType="TRINKET_2";
+for(const o of [left,right]) Object.assign(o.target,{verification:"simulated",deltaDps:100,deltaPercent:1,marginPercent:0.1});
+const setsInput = { ...input, equipment:{equipped_items:[...input.equipment.equipped_items,{item:{id:98},slot:{type:"TRINKET_2"}}]},
+  loadout:[...input.loadout,{...input.loadout[0],itemId:98,slotType:"TRINKET_2"}], settings:{objective:"dps"},
+  baseline:measurement(10000),options:[left,right],progress(){},simulate:async p=>measurement(p.changes.length===2?10150:10100) };
+const both=await measureFarmSets(setsInput);
+assert.equal(both.winner.plan.deltaDps,150,"Do not add two independent +100 measurements");
+assert.equal(both.winner.plan.route.length,2);
+const efficient=await measureFarmSets({...setsInput,settings:{objective:"efficient"}});
+assert.equal(efficient.winner.plan.route.length,1);
+assert(rankFarmSet(efficient.winner.plan,both.winner.plan,"efficient")<0);
+assert.throws(()=>prepareFarmSet({...setsInput,settings:{selectedSlots:["TRINKET_1"]}},[left,right]),/slot_locked/);
+const lot = {auctionId:5,quantity:1,costCopper:15000,candidate:right.candidate,variantKey:right.variantKey};
+const mix={sources:"combined",budgetGold:2};
+assert.equal(farmSetCost([left,{...right,offer:lot}],mix),15000);
+assert.throws(()=>farmSetCost([{...right,offer:lot}],{...mix,budgetGold:1}),/over_budget/);
+assert.throws(()=>farmSetCost([{...right,offer:lot}],{}),/market_disabled/);
+assert.throws(()=>farmSetCost([{...right,offer:lot},{...right,offer:lot}],mix),/invalid_auction_selection/);
+console.log("PASS confirmed sets, route efficiency, locked slots, budget and duplicate lot rejection");
+const emptySlot = sourceTargets({loot:[{entity,encounterId:1,encounterName:source.name,difficultyMask:-1}],activity,
+  equipment:[{slotType:"TRINKET_2",itemId:0,itemLevel:0}],loadout:[],context,selectedSlots:["TRINKET_2"]});
+assert.equal(emptySlot.length,1);
+assert.equal(emptySlot[0].currentItem,undefined);
+assert.equal(emptySlot[0].currentItemId,0);
+console.log("PASS empty slot without a fabricated equipped item");
+assert.equal(both.alternatives.fast.route.length,1);
+assert.equal(both.alternatives.dps.deltaDps,150);
+const chest=await measureFarmSets({...setsInput,settings:{vault:true}});
+assert.equal(chest.winner.plan.items.length,1);
+const tier=[left,right].map(o=>({...o,target:{...o.target,deltaDps:-50,verification:"not_upgrade"}}));
+const pair=await measureFarmSets({...setsInput,options:tier,simulate:async p=>measurement(p.changes.length===2?10200:9950)});
+assert.equal(pair.winner.plan.deltaDps,200);
+const paid=await measureFarmSets({...setsInput,settings:{...mix,objective:"dps"},options:[left,{...right,offer:lot}]});
+assert.equal(paid.alternatives.cheap.costCopper,0);
+assert.equal(paid.alternatives.dps.costCopper,15000);
+console.log("PASS interacting weak singles, one vault pick, cheap/fast/max loadouts");
+
+// Every individual swap loses DPS. Only a late pair is a clear upgrade.
+const lateOptions=Array.from({length:34},(_,i)=>{
+  const o=option(100+i);
+  if(i>=17)o.candidate.slotType=o.target.slotType="TRINKET_2";
+  o.measurement=measurement(9900);
+  Object.assign(o.target,{verification:"not_upgrade",deltaDps:-100});
+  return o;
+});
+for(const mode of ["quick","full"]){
+  const seen=new Map();
+  const page=async(depth,opts=lateOptions)=>measureFarmSets({...setsInput,options:opts,scanProfile:"scan-"+mode,
+    settings:{mode,objective:"dps",depth},simulate:async p=>{
+      assert.equal(p.changes.length,2);
+      const key=p.changes.map(c=>c.itemId).sort().join("/");
+      if(!seen.has(key))seen.set(key,seen.size===270?12500:seen.size===0?10200:9800);
+      return measurement(seen.get(key));
+    }});
+  let depth=0,previous=0;
+  for(;;){
+    const row=await page(depth,depth%2?[...lateOptions].reverse():lateOptions);
+    assert.equal(row.checked,seen.size);
+    assert(row.checked>previous);
+    assert(row.checked-previous<=(mode==="full"?64:16));
+    assert.equal(row.winner.plan.deltaDps,seen.size>270?2500:200);
+    previous=row.checked;
+    row.save(row.finalists);
+    if(!row.limited)break;
+    assert(++depth<25);
+  }
+  assert.equal(seen.size,289);
+  const done=await page(depth+1);
+  assert(!done.limited);
+  assert.equal(done.checked,289);
+  assert.equal(done.winner.plan.deltaDps,2500);
+  const narrowed=await page(depth+2,[lateOptions[0],lateOptions[20]]);
+  assert.equal(narrowed.checked,1);
+  assert(!narrowed.limited);
+  console.log("PASS",mode,depth+1,"pages, 289 pairs, late winner, carry-over, reordered inputs and changed pool");
+}
+
+// Both top solo items lose to a proc pair that includes a lower ranked drop.
+const procOptions=structuredClone(lateOptions);
+for(const [i,o] of procOptions.entries()) {
+  o.target.deltaDps=-1-i;
+  o.measurement=measurement(9999-i);
+}
+const procIDs=[procOptions[0],procOptions[18]].map(x=>x.candidate.itemId);
+const procRun=await measureFarmSets({...setsInput,options:procOptions,settings:{mode:"quick",objective:"dps"},
+  simulate:async p=>measurement(procIDs.every(id=>p.changes.some(c=>c.itemId===id))?10500:9900)});
+assert.equal(procRun.winner.plan.deltaDps,500);
+assert(procRun.simulations<=16);
+
+const {verifyFinalists}=await import("../lib/wow/gearFarm/finalists.ts");
+const base100={...measurement(10000),iterations:100};
+const prepared=new WeakMap([[base100,{changes:[]}]]);
+for(const row of both.plans) prepared.set(row.measurement,{changes:row.options});
+const checked=await verifyFinalists(both.plans,setsInput.settings,base100,prepared,
+  async p=>measurement(p.changes.length===2?9900:10000),input.signal);
+assert(checked.pool.every(p=>p.measurement.iterations===750 && p.plan.deltaDps<=0));
+assert.equal(checked.baseline.iterations,750);
+await assert.rejects(verifyFinalists(both.plans,setsInput.settings,base100,prepared,
+  async()=>base100,input.signal),/invalid_simulation_result/);
+
+const marginal=structuredClone(lateOptions);
+for(const o of marginal) Object.assign(o.target,{deltaDps:1,deltaPercent:0.01,marginPercent:0.1});
+const combined=await measureFarmSets({...setsInput,options:marginal,settings:{mode:"quick",objective:"dps"},
+  simulate:async p=>measurement(p.changes.length===2?10125:10001)});
+assert.equal(combined.winner.plan.deltaDps,125);
+assert(marginal.every(o=>o.target.verification==="not_upgrade"));

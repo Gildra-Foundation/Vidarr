@@ -1,3 +1,4 @@
+import {boundedMap} from "./gear/boundedMap";
 import "server-only";
 import { contentManifest } from "@gildra/game-data";
 import { getCatalogEntity, getCatalogPage, type CatalogRecord } from "@/lib/api/client";
@@ -34,8 +35,24 @@ async function catalogDetail(id: string, locale: "en_US" | "ru_RU", signal: Abor
   if (hit !== undefined) return hit;
   const entity = await getCatalogEntity(id, locale, "", true, signal);
   signal?.throwIfAborted();
-  if (auctionCache) rememberFact(auctionEntities, key, entity, 512);
+  // Bound both the number and size of reusable public details. Large
+  // payloads still reach the caller, but cannot evict a whole realm.
+  if (auctionCache && JSON.stringify(entity).length <= 16_384) rememberFact(auctionEntities, key, entity, 8192);
   return entity;
+}
+
+// At most one speculative group per process. No discovery cursor is
+// touched here. A failed prefetch falls back to the ordinary verified read.
+let warming = false;
+export function prefetchAuctionDetails(records: readonly CatalogRecord[], locale: "en_US" | "ru_RU", signal: AbortSignal) {
+  if (warming || signal.aborted || !records.length) return;
+  const controller = new AbortController();
+  const stop = AbortSignal.any([signal, controller.signal]);
+  const pending = records.slice(0, 512);
+  warming = true;
+  void gearEntityDetails(pending, locale, false, stop, true)
+    .catch(() => undefined).finally(() => { warming = false; });
+  return () => controller.abort();
 }
 
 export function currentGearSeason() {
@@ -52,21 +69,24 @@ export function currentGearSeason() {
 
 export async function gearEntityDetails(records: CatalogRecord[], locale: "en_US" | "ru_RU", includeSources = true, signal?: AbortSignal, auctionCache = false) {
   signal?.throwIfAborted();
-  const output: CatalogGearEntity[] = [];
-  for (let offset = 0; offset < records.length; offset += 8) {
-    signal?.throwIfAborted();
-    const group = await Promise.all(records.slice(offset, offset + 8).map(async (record) => {
+  // A rolling window avoids a barrier on the slowest request in each
+  // group of eight. Keep catalog order independent of network timing.
+  const output = new Array<CatalogGearEntity | undefined>(records.length);
+  let cursor = 0;
+  await Promise.all(Array.from({ length: Math.min(8, records.length) }, async () => {
+    while (cursor < records.length) {
+      signal?.throwIfAborted();
+      const index = cursor++, record = records[index];
       const localized = await catalogDetail(record.id, locale, signal, auctionCache);
       signal?.throwIfAborted();
-      const english = locale === "en_US" || !includeSources ? localized : await catalogDetail(record.id, "en_US", signal, auctionCache);
-      if (!localized) return null;
+      if (!localized) continue;
+      const english = !includeSources || locale === "en_US" ? localized : await catalogDetail(record.id, "en_US", signal, auctionCache);
       const localizedBlocks = localized.tooltip?.blocks ?? [];
       const englishAcquisition = english?.tooltip?.blocks?.filter((entry) => entry.type === "acquisition") ?? [];
-      return { ...localized, tooltip: { ...localized.tooltip, blocks: [...localizedBlocks.filter((entry) => entry.type !== "acquisition"), ...englishAcquisition] } } as CatalogGearEntity;
-    }));
-    output.push(...group.filter((entity): entity is CatalogGearEntity => Boolean(entity)));
-  }
-  return output;
+      output[index] = { ...localized, tooltip: { ...localized.tooltip, blocks: [...localizedBlocks.filter((entry) => entry.type !== "acquisition"), ...englishAcquisition] } } as CatalogGearEntity;
+    }
+  })).catch(error => { cursor = records.length; throw error; });
+  return output.filter((entity): entity is CatalogGearEntity => Boolean(entity));
 }
 
 export async function getGearCandidatesForEquippedItem(input: {
@@ -107,7 +127,7 @@ export async function lookupGearRecords(ids: number[], locale: "en_US" | "ru_RU"
       known.set(id, hit); return false;
     });
     if (missing.length && !cachedOnly) {
-      const loaded = await lookupGearRecords(missing, locale, classId, maxRequiredLevel, signal);
+      const loaded = await readCatalogPages(missing, locale, classId, maxRequiredLevel, signal, 8);
       signal?.throwIfAborted();
       const found = new Map(loaded.map(record => [record.externalId, record]));
       for (const id of missing) {
@@ -117,14 +137,16 @@ export async function lookupGearRecords(ids: number[], locale: "en_US" | "ru_RU"
     }
     return unique.flatMap(id => known.get(id) ? [known.get(id)!] : []);
   }
-  const result: CatalogRecord[] = [];
-  for (let offset = 0; offset < unique.length; offset += 400) {
-    signal?.throwIfAborted();
-    const pages = await Promise.all(Array.from({length: Math.min(4, Math.ceil((unique.length-offset)/100))}, (_, group) =>
-      getCatalogPage({ externalIds: unique.slice(offset+group*100, offset+(group+1)*100), locale, type: "item", limit: 100, includeTotal: false, itemClassId: classId, maxRequiredLevel, fresh: true, signal })));
-    for (const page of pages) result.push(...page.data);
-  }
-  return result;
+  return readCatalogPages(unique,locale,classId,maxRequiredLevel,signal,4);
+}
+
+async function readCatalogPages(ids:number[], locale:"en_US"|"ru_RU",itemClassId:number|undefined,
+  maxRequiredLevel:number|undefined,signal:AbortSignal|undefined,width:number){
+  const groups=Array.from({length:Math.ceil(ids.length/100)},(_,i)=>ids.slice(i*100,i*100+100));
+  const pages=await boundedMap(groups,width,signal,externalIds=>getCatalogPage({
+    externalIds,locale,type:"item",limit:100,includeTotal:false,itemClassId,maxRequiredLevel,fresh:true,signal
+  }));
+  return pages.flatMap(page=>page.data);
 }
 export async function lookupGearEntities(ids: number[], locale: "en_US" | "ru_RU", signal?: AbortSignal,
   { includeSources = true, auctionCache = false }: { includeSources?: boolean; auctionCache?: boolean } = {}) {

@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 
 const runtime = resolve(process.argv[2]);
 const extension = process.platform === 'win32' ? '.exe' : '';
+const roleBinary = join(runtime,'simc-role' + extension);
+const roleVersion = execFileSync(roleBinary, [join(runtime,'profiles','MID2_Death_Knight_Blood.simc'),'iterations=2','threads=1','max_time=10'], {encoding:'utf8'});
+assert.match(roleVersion, /12\.1\.7\.71401.*8845492/);
 const token = randomBytes(32).toString('hex');
 const worker = spawn(join(runtime, 'gear-engine' + extension), [], {stdio:['pipe','pipe','inherit'], env: {
-  ...process.env, GEAR_ENGINE_KEY: token, SIMC_BINARY: join(runtime,'simc' + extension),
+  ...process.env, GEAR_ENGINE_KEY: token, SIMC_ROLE_BINARY: roleBinary, SIMC_BINARY: join(runtime,'simc' + extension),
   SIMC_PROFILE_DIR: join(runtime,'profiles'), SIMC_FURY_PROFILE: join(runtime,'profiles','MID2_Warrior_Fury.simc'),
 }});
 const input = JSON.parse(await readFile(new URL('fury-profile.json', import.meta.url), 'utf8'));

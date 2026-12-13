@@ -1,0 +1,490 @@
+{
+  "basis": "Synthetic export text using an EU profile, real period API, inventory store and DEV simulation. Character discounts are modeled, not a merchant receipt.",
+  "week": {
+    "killed": [],
+    "startAt": 1796184000000,
+    "resetAt": "2026-12-09T04:00:00.000Z"
+  },
+  "rows": [
+    {
+      "source": "personal-vault",
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "hero": 40,
+      "mark": 0,
+      "account": 321,
+      "targets": [
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 315,
+          "bonusIds": [
+            12844
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 0,
+          "verification": "simulated",
+          "deltaDps": 4394.771305484959,
+          "marginPercent": 1.418374643893084
+        },
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 318,
+          "bonusIds": [
+            12845
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 20,
+          "upgrade": {
+            "crest": "hero",
+            "cost": 20,
+            "from": 315,
+            "rank": 5
+          },
+          "verification": "simulated",
+          "deltaDps": 4612.695401208242,
+          "marginPercent": 1.4196475122553427
+        },
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 321,
+          "bonusIds": [
+            12846
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 40,
+          "upgrade": {
+            "crest": "hero",
+            "cost": 40,
+            "from": 315,
+            "rank": 6
+          },
+          "verification": "simulated",
+          "deltaDps": 4798.683472913137,
+          "marginPercent": 1.4206581376155831
+        }
+      ],
+      "winner": {
+        "route": [
+          "personal-vault"
+        ],
+        "items": 1,
+        "level": 321,
+        "cost": 40,
+        "deltaDps": 4798.683472913137,
+        "copper": 0
+      }
+    },
+    {
+      "source": "personal-vault",
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "hero": 19,
+      "mark": 0,
+      "account": 321,
+      "targets": [
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 315,
+          "bonusIds": [
+            12844
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 0,
+          "verification": "simulated",
+          "deltaDps": 4394.771305484959,
+          "marginPercent": 1.418374643893084
+        }
+      ],
+      "winner": {
+        "route": [
+          "personal-vault"
+        ],
+        "items": 1,
+        "level": 315,
+        "cost": 0,
+        "deltaDps": 4394.771305484959,
+        "copper": 0
+      }
+    },
+    {
+      "source": "personal-vault",
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "hero": 20,
+      "mark": 318,
+      "account": 321,
+      "targets": [
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 315,
+          "bonusIds": [
+            12844
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 0,
+          "verification": "simulated",
+          "deltaDps": 4394.771305484959,
+          "marginPercent": 1.418374643893084
+        },
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 318,
+          "bonusIds": [
+            12845
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 0,
+          "upgrade": {
+            "crest": "hero",
+            "cost": 0,
+            "baseCost": 20,
+            "watermark": 318,
+            "from": 315,
+            "rank": 5
+          },
+          "verification": "simulated",
+          "deltaDps": 4612.695401208242,
+          "marginPercent": 1.4196475122553427
+        },
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 321,
+          "bonusIds": [
+            12846
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 20,
+          "upgrade": {
+            "crest": "hero",
+            "cost": 20,
+            "baseCost": 40,
+            "watermark": 318,
+            "from": 315,
+            "rank": 6
+          },
+          "verification": "simulated",
+          "deltaDps": 4798.683472913137,
+          "marginPercent": 1.4206581376155831
+        }
+      ],
+      "winner": {
+        "route": [
+          "personal-vault"
+        ],
+        "items": 1,
+        "level": 321,
+        "cost": 20,
+        "deltaDps": 4798.683472913137,
+        "copper": 0
+      }
+    },
+    {
+      "source": "inventory",
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "hero": 40,
+      "mark": 0,
+      "account": 321,
+      "targets": [
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 315,
+          "bonusIds": [
+            12844
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 0,
+          "verification": "simulated",
+          "deltaDps": 4394.771305484959,
+          "marginPercent": 1.418374643893084
+        },
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 318,
+          "bonusIds": [
+            12845
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 20,
+          "upgrade": {
+            "crest": "hero",
+            "cost": 20,
+            "from": 315,
+            "rank": 5
+          },
+          "verification": "simulated",
+          "deltaDps": 4612.695401208242,
+          "marginPercent": 1.4196475122553427
+        },
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 321,
+          "bonusIds": [
+            12846
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 40,
+          "upgrade": {
+            "crest": "hero",
+            "cost": 40,
+            "from": 315,
+            "rank": 6
+          },
+          "verification": "simulated",
+          "deltaDps": 4798.683472913137,
+          "marginPercent": 1.4206581376155831
+        }
+      ],
+      "winner": {
+        "route": [
+          "inventory"
+        ],
+        "items": 1,
+        "level": 321,
+        "cost": 40,
+        "deltaDps": 4798.683472913137,
+        "copper": 0
+      }
+    },
+    {
+      "source": "inventory",
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "hero": 19,
+      "mark": 0,
+      "account": 321,
+      "targets": [
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 315,
+          "bonusIds": [
+            12844
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 0,
+          "verification": "simulated",
+          "deltaDps": 4394.771305484959,
+          "marginPercent": 1.418374643893084
+        }
+      ],
+      "winner": {
+        "route": [
+          "inventory"
+        ],
+        "items": 1,
+        "level": 315,
+        "cost": 0,
+        "deltaDps": 4394.771305484959,
+        "copper": 0
+      }
+    },
+    {
+      "source": "inventory",
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "hero": 20,
+      "mark": 318,
+      "account": 321,
+      "targets": [
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 315,
+          "bonusIds": [
+            12844
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 0,
+          "verification": "simulated",
+          "deltaDps": 4394.771305484959,
+          "marginPercent": 1.418374643893084
+        },
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 318,
+          "bonusIds": [
+            12845
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 0,
+          "upgrade": {
+            "crest": "hero",
+            "cost": 0,
+            "baseCost": 20,
+            "watermark": 318,
+            "from": 315,
+            "rank": 5
+          },
+          "verification": "simulated",
+          "deltaDps": 4612.695401208242,
+          "marginPercent": 1.4196475122553427
+        },
+        {
+          "id": 159337,
+          "slot": "HANDS",
+          "level": 321,
+          "bonusIds": [
+            12846
+          ],
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 90
+            }
+          ],
+          "cost": 20,
+          "upgrade": {
+            "crest": "hero",
+            "cost": 20,
+            "baseCost": 40,
+            "watermark": 318,
+            "from": 315,
+            "rank": 6
+          },
+          "verification": "simulated",
+          "deltaDps": 4798.683472913137,
+          "marginPercent": 1.4206581376155831
+        }
+      ],
+      "winner": {
+        "route": [
+          "inventory"
+        ],
+        "items": 1,
+        "level": 321,
+        "cost": 20,
+        "deltaDps": 4798.683472913137,
+        "copper": 0
+      }
+    }
+  ],
+  "build": "12.1.7.71319",
+  "hash": "95deb5af9a79cd96ee26665d2b81cc151d8ce1a5b54a67f525318c1ae6e38e61",
+  "directImports": [
+    {
+      "id": 159337,
+      "slot": "HANDS",
+      "level": 315,
+      "bonusIds": [
+        12844
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        }
+      ],
+      "cost": 0,
+      "verification": "simulated",
+      "deltaDps": 4394.771305484959,
+      "marginPercent": 1.418374643893084
+    },
+    {
+      "id": 159337,
+      "slot": "HANDS",
+      "level": 318,
+      "bonusIds": [
+        12845
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        }
+      ],
+      "cost": 0,
+      "verification": "simulated",
+      "deltaDps": 4612.695401208242,
+      "marginPercent": 1.4196475122553427
+    },
+    {
+      "id": 159337,
+      "slot": "HANDS",
+      "level": 321,
+      "bonusIds": [
+        12846
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        }
+      ],
+      "cost": 0,
+      "verification": "simulated",
+      "deltaDps": 4798.683472913137,
+      "marginPercent": 1.4206581376155831
+    }
+  ]
+}

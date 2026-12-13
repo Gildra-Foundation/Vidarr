@@ -1,0 +1,12 @@
+--- a/sim/common/forever/stat_bonus_procs_auto_gen.go
++++ b/sim/common/forever/stat_bonus_procs_auto_gen.go
+@@ -3795,4 +3794,0 @@
+-	shared.NewSpellDataDamageProc(shared.SpellDataProc{TriggerSpellID: 17506, BuffSpellID: 17506, IsWeaponProc: true},
+-		[]shared.ItemVariant{
+-			{ItemID: 13408, ItemName: "Soul Breaker"},
+-		})
+@@ -3859,4 +3854,0 @@
+-	shared.NewSpellDataDamageProc(shared.SpellDataProc{TriggerSpellID: 18656, BuffSpellID: 18656, IsWeaponProc: true},
+-		[]shared.ItemVariant{
+-			{ItemID: 14576, ItemName: "Ebon Hilt of Marduk"},
+-		})

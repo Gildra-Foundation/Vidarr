@@ -1,0 +1,118 @@
+{
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "items": {
+    "11631": "f8d9fd74e7c8db9a3758f7aed51e1b75cb51ba245f4509bb45c7593e5e8b86b3",
+    "11805": "f84d6c3ff40edc7fead492d35d3997102855ac01a9697ae63349b0da272d479a",
+    "18376": "2328b905711abb29a6901c3bf4e78a2e71221ab954e2e5282f6d318cec649132",
+    "273297": "d058a091bcd2d09edad7ca5a42cb54a1e2a8ec5b6bbe8391ac48775c102752e0",
+    "274432": "3e3a76a0028b80cb83a60bed736ef2aeaccc8d1d042c2bc47928499c0c3dcd92",
+    "6447": "594eb637e926be07216a620c560378244fae34fca24924f7cc39b99a96e4a32f"
+  },
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "placements": [
+    [
+      "druid-balance",
+      11805,
+      "main_hand",
+      "88d54348b520a71fe881ca42e9f28cdfdce58f410d799c8871116a0e21727528"
+    ],
+    [
+      "druid-balance",
+      18376,
+      "main_hand",
+      "cdea3678e53f613d44116e0904188e6ccd043346d8e6a0b5a8691f40c1f86bd2"
+    ],
+    [
+      "druid-balance",
+      273297,
+      "main_hand",
+      "80e6da7d12ebc4f05a370c246422d4b7543a46bbc8d295733b58fec6afee9637"
+    ],
+    [
+      "druid-balance",
+      274432,
+      "main_hand",
+      "f60320534e1e24f55eeba0ccf1d60920c477647f7effae3d2d196dfd12039b65"
+    ],
+    [
+      "paladin-retribution",
+      11805,
+      "main_hand",
+      "3b15b74602e5ae63ba6e3d063a6804ebe9d7eb5958638594b1b859d95a8a29c5"
+    ],
+    [
+      "paladin-retribution",
+      18376,
+      "main_hand",
+      "72d58d1dccaca6a4284967161a881719fb17c2734c1f1bd229199c89db6e0750"
+    ],
+    [
+      "paladin-retribution",
+      273297,
+      "main_hand",
+      "d7efcc9902ea87536d7702596541c29772f6fdcbd27e2a217c0880e6d0b31f2b"
+    ],
+    [
+      "shaman-elemental",
+      11805,
+      "main_hand",
+      "88d54348b520a71fe881ca42e9f28cdfdce58f410d799c8871116a0e21727528"
+    ],
+    [
+      "shaman-elemental",
+      18376,
+      "main_hand",
+      "cdea3678e53f613d44116e0904188e6ccd043346d8e6a0b5a8691f40c1f86bd2"
+    ],
+    [
+      "shaman-elemental",
+      273297,
+      "main_hand",
+      "80e6da7d12ebc4f05a370c246422d4b7543a46bbc8d295733b58fec6afee9637"
+    ],
+    [
+      "shaman-elemental",
+      274432,
+      "main_hand",
+      "f60320534e1e24f55eeba0ccf1d60920c477647f7effae3d2d196dfd12039b65"
+    ],
+    [
+      "warrior-fury",
+      6447,
+      "off_hand",
+      "1448aa7961d4ba9b01e6baff690eeb98373069acdac5199a05bc2a062953942c"
+    ],
+    [
+      "warrior-fury",
+      11631,
+      "off_hand",
+      "6bd47e58c12616a230a008ed01883c4aaabae80e2feaad5da5c82d8c2c712188"
+    ],
+    [
+      "warrior-fury",
+      11805,
+      "main_hand",
+      "88d54348b520a71fe881ca42e9f28cdfdce58f410d799c8871116a0e21727528"
+    ],
+    [
+      "warrior-fury",
+      18376,
+      "main_hand",
+      "cdea3678e53f613d44116e0904188e6ccd043346d8e6a0b5a8691f40c1f86bd2"
+    ],
+    [
+      "warrior-fury",
+      18376,
+      "off_hand",
+      "cdea3678e53f613d44116e0904188e6ccd043346d8e6a0b5a8691f40c1f86bd2"
+    ],
+    [
+      "warrior-fury",
+      273297,
+      "main_hand",
+      "80e6da7d12ebc4f05a370c246422d4b7543a46bbc8d295733b58fec6afee9637"
+    ]
+  ],
+  "proof": "34ed3b2161c7f764c696bf88a8c3a46a14b03a2e3c8733293e2eda9c00080fe4",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+}

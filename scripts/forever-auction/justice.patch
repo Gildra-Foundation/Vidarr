@@ -1,0 +1,62 @@
+--- a/engine-rs/src/config.rs
++++ b/engine-rs/src/config.rs
+@@ -575,4 +575,9 @@
+         for (idx, item) in gear.iter().enumerate() {
+             let mut stats = permanent_item_stats(item);
++            let justice = item.id == Some(crate::justice::ID);
++            if justice {
++                stats.clear();
++                stats.insert("attackPower".into(), crate::justice::POWER);
++            }
+             if let Some((position, changes)) = bonus {
+                 if idx == position {
+@@ -582,4 +587,8 @@
+             for (k, v) in stats {
+                 add(&mut gear_stats, &k, v);
++            }
++            if justice {
++                self.item_procs.push(crate::justice::proc());
++                continue;
+             }
+             for effect in &item.effects {
+--- a/engine-rs/src/paladin.rs
++++ b/engine-rs/src/paladin.rs
+@@ -305,4 +305,8 @@
+             }
+         }
++        if item_id == crate::justice::ID {
++            stats.clear();
++            stats.insert("attackPower".into(), crate::justice::POWER);
++        }
+         if let Some((position, changes)) = bonus {
+             if slot == position {
+@@ -310,5 +314,7 @@
+             }
+         }
+-        if let Some((_, effects, unresolved)) = modeled {
++        if item_id == crate::justice::ID {
++            item_effects.push(json!(crate::justice::proc()));
++        } else if let Some((_, effects, unresolved)) = modeled {
+             item_effects.extend(effects.clone());
+             unresolved_effects.extend(unresolved.clone());
+@@ -1176,5 +1182,12 @@
+                 if ["extra_attack", "strength", "weapon_defense"].contains(&kind) && !(extra && kind == "extra_attack") {
+                     let chance = effect.get("chance").and_then(|v| v.as_f64()).unwrap_or_else(|| obj_f(&effect, "ppm") * self.c.weapon_speed / 60.0);
++                    let justice = kind == "extra_attack" && effect["name"] == crate::justice::NAME;
++                    if justice && self.time < self.item_ready.get(crate::justice::NAME).copied().unwrap_or(0.0) {
++                        continue;
++                    }
+                     if self.rng.random() < chance {
++                        if justice {
++                            self.item_ready.insert(crate::justice::NAME.into(), self.time + crate::justice::ICD);
++                        }
+                         if kind == "extra_attack" { *self.casts.entry(effect["name"].as_str().unwrap_or("").into()).or_insert(0) += 1; self.swing(true, 0.0, effect["name"].as_str().unwrap_or("Hand of Justice")); }
+                         else { self.activate_item(&effect); }
+--- a/engine-rs/src/lib.rs
++++ b/engine-rs/src/lib.rs
+@@ -6,4 +6,5 @@
+ pub mod items;
+ pub mod iteration;
++pub mod justice;
+ pub mod paladin;
+ pub mod piercing;

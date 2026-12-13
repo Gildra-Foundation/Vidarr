@@ -15,7 +15,7 @@ process.env.API_INTERNAL_URL = site;
 const engine = spawn(join(root, 'gear-engine' + suffix), [], {
   windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'],
   env: { ...process.env, GEAR_ENGINE_KEY: engineKey, SIMC_BINARY: join(root, 'simc' + suffix),
-    SIMC_PROFILE_DIR: join(root, 'profiles'), SIMC_FURY_PROFILE: join(root, 'profiles', 'MID2_Warrior_Fury.simc') },
+    SIMC_ROLE_BINARY: join(root, 'simc-role' + suffix), SIMC_PROFILE_DIR: join(root, 'profiles'), SIMC_FURY_PROFILE: join(root, 'profiles', 'MID2_Warrior_Fury.simc') },
 });
 engine.once('error', () => process.exit(1));
 engine.once('exit', () => process.exit(1));
@@ -34,6 +34,10 @@ globalThis.fetch = async (input, options = {}) => {
   // Anonymous published catalog. No session or authorization headers leave the bridge.
   if (url.origin === site && url.pathname.startsWith('/v1/game/')) {
     return nativeFetch(url, { ...options, headers: { Accept: 'application/json' }, redirect: 'error' });
+  }
+  if (url.origin === 'https://www.raidbots.com' && !url.search &&
+      /^\/static\/data\/(?:live\/metadata|[a-f0-9]{32}\/(?:seasons|instances|encounter-items|bonuses|bonus-upgrade-sets|item-curves))\.json$/.test(url.pathname)) {
+    return nativeFetch(url, { signal: options.signal, redirect: 'error' });
   }
   const host = /^(eu|us|kr|tw)\.api\.blizzard\.com$/.exec(url.hostname);
   if (host && url.protocol === 'https:') {

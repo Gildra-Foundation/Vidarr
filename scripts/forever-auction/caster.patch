@@ -1,0 +1,231 @@
+--- a/engine-rs/src/config.rs
++++ b/engine-rs/src/config.rs
+@@ -744,6 +744,37 @@
+         let t = self.t;
+         let applied = &mut self.item_effects_applied;
+         let unresolved = &mut self.item_effects_unresolved;
++        // Only exact, verified Forever rows carry these markers.
++        // These effects are measured only on the pinned two-minute single target profiles.
++        let timed = match (item.id, effect) {
++            (Some(13937), "Use: Headmaster's Charge (18264)") => Some("Headmaster"),
++            (Some(280071), "Use: Flamebreak Talisman (1315878)") => Some("Flamebreak"),
++            (Some(274609), "Use: Serpentbane (1295039)") => Some("Serpentbane"),
++            (Some(280032), "Equip: Grounded Electroshocks (1311505)") => Some("Electroshocks"),
++            _ => None,
++        };
++        if let Some(name) = timed {
++            self.item_procs.push(ItemProc {
++                name: name.into(), trigger: "profile_item".into(), kind: "spell".into(),
++                item_id: item.id, item_index: Some(idx), ..Default::default()
++            });
++            applied.push(json!({"item":item.name,"effect":effect,"proc_model":"profile_item"}));
++            return;
++        }
++        let caster = match (item.id, effect) {
++            (Some(11750), "Equip: Ignition (1300781)") => Some(("Ignition", 1.85)),
++            (Some(17780), "Equip: Engulfing Shadows (21978)") => Some(("Engulfing Shadows", 1.80)),
++            (Some(22268), "Equip: Draconic Infused Emblem (1318931)") => Some(("Draconic Infused Emblem", 0.0)),
++            _ => None,
++        };
++        if let Some((name, ppm)) = caster {
++            self.item_procs.push(ItemProc {
++                name: name.into(), trigger: "landed_cast".into(), kind: "spell".into(),
++                ppm: Some(ppm), item_id: item.id, item_index: Some(idx), ..Default::default()
++            });
++            applied.push(json!({"item":item.name,"effect":effect,"proc_model":"landed_cast"}));
++            return;
++        }
+         if item.id == Some(18383) && effect == "Equip: Force Imbued (1302248)" {
+             self.item_procs.push(ItemProc {
+                 name: "Force Imbued".into(), trigger: "force_imbued".into(), kind: "damage".into(),
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -194,6 +194,8 @@
+     pub next_ranged: f64,
+     pub queued_swing: Option<String>,
+     pub last_cast_time: f64,
++    electroshocks: bool,
++    resolved_cast_duration: f64,
+     wind_next: f64,
+     wind_remaining: u8,
+     pub next_mana_tick: f64,
+@@ -262,6 +264,8 @@
+             buffs: IndexMap::new(), debuffs: IndexMap::new(), dots: IndexMap::new(), dots_extra: Vec::new(), cooldowns: IndexMap::new(), gcd_until: 0.0, cast: None,
+             next_mh: 0.0, next_oh: if !c.oh.is_empty() { c.oh.speed_or(2.0) / 2.0 } else { 0.0 }, next_ranged: 0.0, queued_swing: None,
+             wind_next: 0.0, wind_remaining: 0,
++            electroshocks: false,
++            resolved_cast_duration: 0.0,
+             last_cast_time: -10.0, next_mana_tick: 2.0, next_energy_tick: 2.0, next_rage_tick: 3.0, next_boss: c.incoming["enemy_swing"], next_heal: c.incoming["heal_interval"],
+             healed: 0.0, overheal: 0.0, peak_3s_damage: 0.0, incoming_hits: vec![],
+             flurry: 0, white_crit: false, tog_ready: 0.0, eureka: 0, eureka_until: 0.0, dodged_recently: -10.0, avoided_recently: -10.0, combustion: None, clearcast: false, next_instant: false, next_crit: false, eclipse: 0, inner_focus: false, inner_focus_used: false, last_heal: None, external_innervate: false,
+@@ -880,6 +884,19 @@
+             }
+         }
+         self.record(name, outcome.as_str(), dmg);
++        // WoWSims items_trinkets.go: direct and periodic damage, excluding the shock itself.
++        if self.electroshocks && kind == "spell" && dmg > 0.0 && !name.starts_with("Item - ") {
++            let label = "Item - Electroshocks";
++            self.row("Shock rolls").casts += 1.0;
++            if self.rng.random() < 0.15 {
++                self.row("Shock rolls").hits += 1.0;
++                if self.rng.random() < 0.75 {
++                    self.row(label).casts += 1.0;
++                    let (out, m) = self.spell_outcome(label, "nature", true);
++                    self.deal(label, 60.0, "nature", "spell", false, false, 1.0, 0.0, out, m);
++                }
++            }
++        }
+         dmg
+     }
+
+@@ -1030,6 +1047,7 @@
+             self.add_debuff("Spider's Kiss", 10.0, None);
+         }
+         for proc in &c.item_procs {
++            if matches!(proc.trigger.as_str(), "landed_cast" | "profile_item") { continue; }
+             if proc.trigger == "force_imbued" && proc.item_id == Some(18383) {
+                 let label = "Item - Force Imbued";
+                 let (out, mult) = self.spell_outcome(label, "arcane", true);
+@@ -1820,6 +1838,7 @@
+             self.cooldowns.insert(format!("shared:{s}"), self.t + a.cooldown);
+         }
+         self.gcd_until = if gcd == c.t.GCD { self.t + (gcd / if spell_style { self.haste("spell") } else { 1.0 }).max(1.0) } else { self.t + gcd };
++        self.resolved_cast_duration = cast.max(0.0);
+         if cast > 0.0 {
+             if a.ranged_cast {
+                 self.next_ranged = self.next_ranged.max(self.t + cast);
+@@ -2362,7 +2381,38 @@
+         }
+     }
+
++    // WoWSims Forever items_weapons.go and items_trinkets.go. These presets
++    // have a single Dragonkin target. Item damage cannot trigger another roll.
++    fn landed_cast_items(&mut self) {
++        let c = self.c;
++        for proc in &c.item_procs {
++            if proc.trigger != "landed_cast" { continue; }
++            let id = proc.item_id.unwrap();
++            let ready = self.cooldowns.get(&proc.name).copied().unwrap_or(0.0);
++            if self.t + EPS < ready { continue; }
++            let chance = if id == 22268 { 0.08 } else {
++                proc.ppm.unwrap() * self.resolved_cast_duration.max(1.5) / 60.0
++            };
++            if self.rng.random() >= chance { continue; }
++            if id == 22268 {
++                self.add_buff(&proc.name, 10.0, Buff { stat: Some("spellPower".into()), value: 70.0, ..Default::default() });
++                continue;
++            }
++            let (school, amount, icd) = if id == 11750 { ("fire", 70.0, 0.01) } else { ("shadow", 112.0, 0.1) };
++            self.cooldowns.insert(proc.name.clone(), self.t + icd);
++            let label = format!("Item - {}", proc.name);
++            let (out, mult) = self.spell_outcome(&label, school, true);
++            self.row(&label).casts += 1.0;
++            self.deal(&label, amount, school, "spell", false, false, 1.0, 0.0, out, mult);
++            // The energize effect targets the caster on activation, even on a missed proc.
++            if id == 17780 { self.gain_mana(104.0); }
++        }
++    }
++
+     fn after_spell_hit(&mut self, name: &str, school: &str, out: Outcome, dmg: f64, a: &Ability) {
++        if matches!(out, Outcome::Hit | Outcome::Crit) && a.kind != "channel" {
++            self.landed_cast_items();
++        }
+         let c = self.c;
+         if c.flag("missile_barrage") != 0.0 && ["Arcane Blast", "Arcane Wrath", "Fireball", "Frostbolt", "Frostfire Bolt"].contains(&name) && matches!(out, Outcome::Hit | Outcome::Crit) {
+             let chance = if name == "Arcane Blast" { 0.20 } else { 0.10 } * c.flag("missile_barrage");
+@@ -2863,6 +2913,16 @@
+         }
+     }
+
++    fn change_hunter_agility(&mut self, v: f64) {
++        let cls = &self.c.spec.class_name;
++        self.st["agility"] += v;
++        self.st["attackPower"] += v * self.c.t.AP_PER_AGILITY[cls];
++        self.st["rangedAttackPower"] += v * 2.0;
++        for k in ["rangedCrit", "meleeCrit"] {
++            self.st[k] += v * self.c.t.MELEE_CRIT_PER_AGI[cls];
++        }
++    }
++
+     // ---- main loop -------------------------------------------------------
+     pub fn run(mut self) -> IterResult {
+         let c = self.c;
+@@ -2885,6 +2945,40 @@
+         // one-time 2-combo-point grant at the start of the fight, its only realistic use case.
+         if c.flag("premeditation") != 0.0 {
+             self.cp = 5.min(self.cp + 2);
++        }
++        // The guarded profiles have no second use within the encounter. Dragonkin
++        // grants neither the elemental agility bonus nor the serpent damage bonus.
++        let kings = if c.buffs.contains("blessing_of_kings") { 1.10 } else { 1.0 };
++        let mut agility = 0.0;
++        let mut crown_at = f64::INFINITY;
++        for proc in &c.item_procs {
++            if proc.trigger != "profile_item" { continue; }
++            match proc.item_id {
++                Some(13937) => {
++                    let v = 20.0 * kings * (1.0 + c.mod_("stat_pct:intellect"));
++                    self.st["intellect"] += v;
++                    self.st["spellPower"] += v * c.mod_("sp_from_int");
++                    self.st["spellCrit"] += v * c.t.SPELL_CRIT_PER_INT[&s.class_name];
++                    // Increasing the mana cap in combat does not refill the bar.
++                    self.max_mana += v * 15.0;
++                    self.row("Headmaster").casts += 1.0;
++                }
++                Some(280071) => {
++                    agility = 33.0 * kings * (1.0 + c.mod_("stat_pct:agility"));
++                    self.change_hunter_agility(agility);
++                    self.cooldowns.insert("shared:offensive_trinket".into(), 30.0);
++                    self.row("Flamebreak").casts += 1.0;
++                }
++                Some(280032) => self.electroshocks = true,
++                Some(274609) => {
++                    crown_at = 1.5;
++                    self.gcd_until = crown_at;
++                    self.next_ranged = crown_at;
++                    self.cooldowns.insert("shared:offensive_trinket".into(), 10.0);
++                    self.row("Serpentbane").casts += 1.0;
++                }
++                _ => unreachable!(),
++            }
+         }
+         let dur = self.duration;
+         let mut guard = 0;
+@@ -2905,6 +2999,8 @@
+             }
+             cands.clear();
+             cands.push(dur);
++            if agility > 0.0 { cands.push(30.0); }
++            cands.push(crown_at);
+             if let Some(cast) = &self.cast {
+                 cands.push(cast.until);
+                 if cast.ticks_left > 0 {
+@@ -2971,6 +3067,28 @@
+                 nt = dur;
+             }
+             self.t = nt.min(dur);
++            if agility > 0.0 && self.t + EPS >= 30.0 {
++                self.change_hunter_agility(-agility);
++                agility = 0.0;
++                self.row("Flamebreak").hits += 1.0;
++            }
++            if self.t + EPS >= crown_at && self.t < dur - EPS {
++                if crown_at == 1.5 {
++                    let label = "Serpentbane";
++                    let (out, m) = self.spell_outcome(label, "fire", true);
++                    let base = self.rng.uniform(88.5, 111.5);
++                    self.deal(label, base, "fire", "spell", false, false, 1.0, 0.0, out, m);
++                    crown_at = if out.avoided() { f64::INFINITY } else { 3.5 };
++                } else {
++                    let label = "Serpentbane burn";
++                    let crit = self.crit_chance("spell", Some(label), Some("fire"));
++                    let (out, m) = if self.rng.random() < crit {
++                        (Outcome::Crit, self.crit_multiplier("spell", label, "fire"))
++                    } else { (Outcome::Hit, 1.0) };
++                    self.deal(label, 45.0, "fire", "spell", false, true, 1.0, 0.0, out, m);
++                    crown_at = if crown_at >= 11.5 { f64::INFINITY } else { crown_at + 2.0 };
++                }
++            }
+             if self.t >= dur - EPS {
+                 break;
+             }

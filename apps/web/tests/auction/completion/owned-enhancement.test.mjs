@@ -187,7 +187,7 @@ test('owned jewelry gem substitutions preserve scarce stock, installed gems, and
   const slots=['NECK','FINGER_1'];
   const loadout=slots.map((slotType,i)=>({slotType,itemId:1500+i,inventoryType:i ? 11 : 2,itemSubclassId:0}));
   const baseline={engine,dps:1000,dpsError:1,confidence:95,iterations:750};
-  async function market({ladder=[[2,2]],nativePlayerLevel=90,enabled=true,installed,ringEnchant,unknownHost=false}={}) {
+  async function market({ladder=[[2,2]],nativePlayerLevel=90,level=90,enabled=true,installed,ringEnchant,unknownHost=false}={}) {
     const items=loadout.map((row,i)=>({slot:{type:row.slotType},inventory_type:{type:unknownHost?'UNKNOWN':i?'FINGER':'NECK'},
       item:{id:row.itemId},item_class:{id:4},item_subclass:{id:0},level:{value:270},
       sockets:[{socket_type:{type:'PRISMATIC'},...(i && installed ? {item:{id:installed},bonus_list:[123]}:{})}],
@@ -197,7 +197,7 @@ test('owned jewelry gem substitutions preserve scarce stock, installed gems, and
     for(let turn=0;turn<24;turn++) {
       const result=await evaluateAuctionEnhancementStage({exhaustive:true,pruneOwnedJewelryGems:enabled,nativePlayerLevel,
         finalists:[{label:'exhaustive',options:[]}],equipment:{equipped_items:items},loadout,selectedSlots:slots,
-        specId:72,level:90,region:'eu',engine,profileFingerprint:'owned-gem-cost',encounter:{},budgetCopper:100,
+        specId:72,level,region:'eu',engine,profileFingerprint:'owned-gem-cost',encounter:{},budgetCopper:100,
         baseline,state,signal:new AbortController().signal,shouldYield:()=>false,
         quote:async()=>({prices,sourceUpdatedAt:new Date().toISOString(),fetchedAt:new Date().toISOString()}),
         simulate:async()=>baseline,
@@ -216,6 +216,8 @@ test('owned jewelry gem substitutions preserve scarce stock, installed gems, and
     assert(exact.some(r=>r.edits.length===2 && r.edits.every(([,id])=>id===dear)));
   }
   for(const flags of [{enabled:false},{nativePlayerLevel:89},{unknownHost:true}]) assert.equal((await market(flags)).length,9);
+  for (const level of [80,81,89]) assert.deepEqual(await market({level,nativePlayerLevel:level}),positive);
+  assert.equal((await market({level:79,nativePlayerLevel:79})).length,9);
   const installed=await market({installed:dear});
   assert(installed.some(r=>r.edits.length===0 && r.cost===0),'retaining the installed gem costs nothing');
   const proc=await market({ringEnchant:7967});
@@ -313,14 +315,14 @@ test('Cradle can stay free on a bare weapon, but removing an installed combat en
       contextId:0,bonusIds:[],resolution:{effectsVerified:true,effects:[],metadataVersion:3,enhancements:{
         status:'verified',socketCount:0,socketColors:[0,0,0],socketBonusId:0,requiredProfessionId:0,requiredProfessionRank:0}}}]};
   const option = {id:'axe',auctionId:30,costCopper:3,quantity:1,variantKey:'axe',candidate};
-  async function market({items=[main,off], enabled=true, options=[], cheap=[[1,2]], revision=engine}={}) {
+  async function market({items=[main,off], enabled=true, options=[], cheap=[[1,2]], specId=72, revision=engine}={}) {
     const state={checkpoints:{}}, choices=new Set();
     const baseline={dps:1000,dpsError:1,confidence:95,iterations:100,engine:revision};
     for (let step=0;step<50;step++) {
       const result=await evaluateAuctionEnhancementStage({exhaustive:true,pruneCradleEnchants:enabled,
         finalists:[{label:'exhaustive',options}],equipment:{equipped_items:items},
-        loadout:items.map(i=>({slotType:i.slot.type,itemId:i.item.id,inventoryType:17,itemSubclassId:1})),
-        selectedSlots:items.map(i=>i.slot.type),specId:72,level:90,region:'eu',engine:revision,
+        loadout:items.map(i=>({slotType:i.slot.type,itemId:i.item.id,inventoryType:specId===251?13:17,itemSubclassId:specId===251?0:1})),
+        selectedSlots:items.map(i=>i.slot.type),specId,level:90,region:'eu',engine:revision,
         profileFingerprint:'worldsoul',encounter:{},budgetCopper:100,baseline,state,
         signal:new AbortController().signal,shouldYield:()=>false,
         quote:async()=>({prices:{243996:{ladder:cheap},243997:{ladder:[[5,2]]},243998:{ladder:[[8,2]]},243999:{ladder:[[9,2]]}},
@@ -329,6 +331,14 @@ test('Cradle can stay free on a bare weapon, but removing an installed combat en
       if (result.complete) return choices;
     }
     assert.fail('weapon enchant combinations did not exhaust');
+  }
+  // The same paid scrolls remain available for the unruned hand.
+  for (const rune of [3368,3370,3847,6241,6242,6243,6244,6245]) {
+    const runed=equipped('MAIN_HAND',1001,rune);
+    assert.deepEqual(await market({specId:251,items:[runed,off]}),
+      new Set([7983,8006,8008,8009].map(id=>rune+','+id)));
+    assert.deepEqual(await market({specId:251,items:[runed,equipped('OFF_HAND',1002,3370)],enabled:false}),
+      new Set([rune+',3370']));
   }
   const expected=new Set([0,8008,8009].flatMap(m=>[7983,8006,8008,8009].map(o=>[m,o].join(','))));
   assert.deepEqual(await market(),expected);
@@ -376,12 +386,12 @@ test('both ring positions retain equal-price scrolls and can use the last cheap 
   const items=selectedSlots.map((slot,id)=>({item:{id:173131+id},slot:{type:slot},inventory_type:{type:'FINGER'},
     level:{value:35},item_class:{id:4},item_subclass:{id:0},spells:[],sockets:[]}));
   const loadout=items.map(x=>({slotType:x.slot.type,itemId:x.item.id,inventoryType:11,itemSubclassId:0}));
-  async function choices(ladder,{level=90,enabled=true,revision=engine}={}) {
+  async function choices(ladder,{level=90,profileLevel=90,enabled=true,revision=engine}={}) {
     const state={checkpoints:{}},seen=new Map(),baseline={dps:1000,dpsError:1,confidence:95,iterations:100,engine:revision};
     for(let i=0;i<40;i++) {
       const result=await evaluateAuctionEnhancementStage({exhaustive:true,pruneRingEnchantRanks:enabled,
         finalists:[{label:'exhaustive',options:[]}],equipment:{equipped_items:items},loadout,selectedSlots,
-        nativePlayerLevel:level,specId:72,level:90,region:'eu',engine:revision,profileFingerprint:'dual-ring-scrolls',
+        nativePlayerLevel:level,specId:72,level:profileLevel,region:'eu',engine:revision,profileFingerprint:'dual-ring-scrolls',
         encounter:{},budgetCopper:100,baseline,state,signal:new AbortController().signal,shouldYield:()=>false,
         quote:async()=>({prices:{128538:{ladder},110639:{ladder:[[5,2]]}},sourceUpdatedAt:new Date().toISOString(),fetchedAt:new Date().toISOString()}),
         simulate:async()=>baseline,onMeasured:c=>seen.set(c.slots.map(slot=>slot.enchantId).join(','),c.totalCopper)});
@@ -392,6 +402,8 @@ test('both ring positions retain equal-price scrolls and can use the last cheap 
   const compact=await choices([[1,2]]);
   assert.deepEqual([...compact.keys()].sort(),['0,0','0,5424','5424,0','5424,5424']);
   assert.equal(compact.get('5424,5424'),2);
+  for (const level of [80,81,89]) assert.deepEqual(await choices([[1,2]],{level,profileLevel:level}),compact);
+  assert.equal((await choices([[1,2]],{level:79,profileLevel:79})).get('5325,5325'),10);
   for(const ladder of [[[1,1]],[[1,1],[5,1]],[[1,1],[8,1]]]){
     const all=await choices(ladder);
     assert.equal(all.get('5424,5325'),6);

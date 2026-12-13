@@ -1,0 +1,210 @@
+[
+  {
+    "id": 6447,
+    "name": "Worn Turtle Shell Shield",
+    "icon": "inv_shield_21",
+    "type": 13,
+    "weaponType": 7,
+    "handType": 3,
+    "reqLvl": 16,
+    "phase": 1,
+    "quality": 3,
+    "expansion": 1,
+    "sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 3653,
+          "zoneId": 718
+        }
+      }
+    ],
+    "scalingOptions": {
+      "0": {
+        "randPropPoints": 6,
+        "stats": {
+          "24": 9,
+          "27": 490,
+          "28": 40,
+          "31": 2
+        },
+        "ilvl": 21
+      }
+    }
+  },
+  {
+    "id": 11631,
+    "name": "Stoneshell Guard",
+    "icon": "inv_shield_02",
+    "type": 13,
+    "weaponType": 7,
+    "handType": 3,
+    "reqLvl": 47,
+    "phase": 1,
+    "quality": 3,
+    "expansion": 1,
+    "sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 9025,
+          "zoneId": 1584
+        }
+      }
+    ],
+    "scalingOptions": {
+      "0": {
+        "randPropPoints": 17,
+        "stats": {
+          "0": 7,
+          "2": 9,
+          "24": 31,
+          "27": 1803,
+          "28": 100
+        },
+        "ilvl": 52
+      }
+    }
+  },
+  {
+    "id": 11805,
+    "name": "Rubidium Hammer",
+    "icon": "inv_hammer_09",
+    "type": 13,
+    "weaponType": 4,
+    "handType": 1,
+    "weaponSpeed": 2,
+    "reqLvl": 51,
+    "phase": 1,
+    "quality": 3,
+    "expansion": 1,
+    "sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 9016,
+          "zoneId": 1584
+        }
+      }
+    ],
+    "scalingOptions": {
+      "0": {
+        "randPropPoints": 14,
+        "weaponDamageMin": 51,
+        "weaponDamageMax": 96,
+        "unroundedDps": 37.104073,
+        "stats": {
+          "0": 5,
+          "28": 120
+        },
+        "ilvl": 56
+      }
+    }
+  },
+  {
+    "id": 18376,
+    "name": "Timeworn Mace",
+    "icon": "inv_mace_07",
+    "type": 13,
+    "weaponType": 4,
+    "handType": 2,
+    "weaponSpeed": 2.2,
+    "reqLvl": 57,
+    "phase": 1,
+    "quality": 3,
+    "expansion": 1,
+    "sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 11486,
+          "zoneId": 2557
+        }
+      }
+    ],
+    "scalingOptions": {
+      "0": {
+        "randPropPoints": 15,
+        "weaponDamageMin": 62,
+        "weaponDamageMax": 117,
+        "unroundedDps": 40.838917,
+        "stats": {
+          "0": 7,
+          "2": 11,
+          "28": 50
+        },
+        "ilvl": 62
+      }
+    }
+  },
+  {
+    "id": 273297,
+    "name": "Goblin Hammer",
+    "icon": "inv_mace_07",
+    "type": 13,
+    "weaponType": 4,
+    "handType": 1,
+    "weaponSpeed": 2,
+    "reqLvl": 18,
+    "phase": 1,
+    "quality": 3,
+    "sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 1763,
+          "zoneId": 1581
+        }
+      }
+    ],
+    "scalingOptions": {
+      "0": {
+        "randPropPoints": 5,
+        "weaponDamageMin": 21,
+        "weaponDamageMax": 40,
+        "unroundedDps": 15.237281,
+        "stats": {
+          "2": 4,
+          "28": 20
+        },
+        "ilvl": 23
+      }
+    }
+  },
+  {
+    "id": 274432,
+    "name": "Stone Keeper Spire",
+    "icon": "inv_staff_11",
+    "type": 13,
+    "weaponType": 8,
+    "handType": 4,
+    "weaponSpeed": 3.2,
+    "reqLvl": 44,
+    "phase": 1,
+    "quality": 3,
+    "sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 2748,
+          "zoneId": 1337
+        }
+      }
+    ],
+    "scalingOptions": {
+      "0": {
+        "randPropPoints": 28,
+        "weaponDamageMin": 81,
+        "weaponDamageMax": 122,
+        "unroundedDps": 31.782692,
+        "stats": {
+          "2": 19,
+          "4": 105,
+          "5": 35,
+          "28": 180
+        },
+        "ilvl": 49
+      }
+    }
+  }
+]

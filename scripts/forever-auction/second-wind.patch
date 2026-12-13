@@ -1,0 +1,52 @@
+--- a/engine-rs/src/config.rs
++++ b/engine-rs/src/config.rs
+@@ -746,2 +746,11 @@
+         let unresolved = &mut self.item_effects_unresolved;
++        // Only the verified Forever projection carries this marker. Leave old presets intact.
++        if item.id == Some(11819) && effect == "Forever: Second Wind (15604)" {
++            self.item_uses.push(ItemUse {
++                name: item.name.clone(), stat: "second_wind".into(), value: 63.0,
++                duration: 10.0, cooldown: 900.0, ..Default::default()
++            });
++            applied.push(json!({"item": item.name, "effect": effect, "uses": 1}));
++            return;
++        }
+         let prefix = effect.split(':').next().unwrap_or("");
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -196,2 +196,4 @@
+     pub last_cast_time: f64,
++    wind_next: f64,
++    wind_remaining: u8,
+     pub next_mana_tick: f64,
+@@ -261,2 +263,3 @@
+             next_mh: 0.0, next_oh: if !c.oh.is_empty() { c.oh.speed_or(2.0) / 2.0 } else { 0.0 }, next_ranged: 0.0, queued_swing: None,
++            wind_next: 0.0, wind_remaining: 0,
+             last_cast_time: -10.0, next_mana_tick: 2.0, next_energy_tick: 2.0, next_rage_tick: 3.0, next_boss: c.incoming["enemy_swing"], next_heal: c.incoming["heal_interval"],
+@@ -1521,2 +1524,5 @@
+                 }
++                if stat == "second_wind" && (!self.tracks_mana() || self.max_mana - self.mana < u.value * u.duration) {
++                    continue;
++                }
+                 if stat == "mana" && self.max_mana - self.mana < u.value {
+@@ -1539,2 +1545,6 @@
+                         self.deal(&name, u.value, &school, "spell", false, false, 1.0, 0.0, out, mult);
++                    }
++                    "second_wind" => {
++                        self.wind_next = self.t + 1.0;
++                        self.wind_remaining = u.duration as u8;
+                     }
+@@ -2913,2 +2923,5 @@
+             }
++            if self.wind_remaining > 0 {
++                cands.push(self.wind_next);
++            }
+             if s.resource != "Mana" && self.tracks_mana() {
+@@ -2986,2 +2999,7 @@
+                 self.next_ranged = t + self.attack_delay(c.ranged.speed_or(2.8), "ranged");
++            }
++            if self.wind_remaining > 0 && t + EPS >= self.wind_next {
++                self.gain_mana(63.0);
++                self.wind_remaining -= 1;
++                self.wind_next += 1.0;
+             }

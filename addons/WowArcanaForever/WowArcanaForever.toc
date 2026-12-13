@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: WowArcana Forever
+## Author: Shpuntyara
+## Version: 1.0.0
+## Notes: Open your character bank and use /warcanabank to copy equipped items, bags and bank gear.
+## Notes-ruRU: Откройте личный банк и введите /warcanabank, чтобы скопировать экипировку, сумки и банк.
+Inventory.lua
+Copy.lua

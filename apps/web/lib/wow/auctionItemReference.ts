@@ -139,6 +139,52 @@ function nonEquipmentClassOnMissingReference(itemId: number) {
   }
 }
 
+// Only the public item endpoint shares a regional cooldown. Credentials,
+// cancellation and the 15 second deadline stay local to each lookup.
+const retryAt = new Map<string, number>();
+
+function waitForQuota(ms: number, signal: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    const abort = () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", abort);
+      resolve();
+    }, ms);
+    signal.addEventListener("abort", abort, { once: true });
+  });
+}
+
+export async function fetchAuctionItemReference(region: string, itemId: number, locale: string, token: string, caller: AbortSignal) {
+  if (!["eu", "us", "kr", "tw"].includes(region)) throw new Error("invalid_item_reference_request");
+  const signal = AbortSignal.any([caller, AbortSignal.timeout(15000)]);
+  const deadline = Date.now() + 15000;
+  for (let attempt = 0; ; attempt++) {
+    for (;;) {
+      signal.throwIfAborted();
+      const until = retryAt.get(region) ?? 0;
+      const delay = until - Date.now();
+      if (delay <= 0) break;
+      if (until >= deadline) throw new Error("item_reference_unavailable");
+      await waitForQuota(delay, signal);
+    }
+    const response = await fetch(`https://${region}.api.blizzard.com/data/wow/item/${itemId}?namespace=static-${region}&locale=${locale}`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+      cache: "no-store", signal
+    });
+    if (response.status !== 429) return response;
+    const hint = response.headers.get("Retry-After")?.trim() ?? "";
+    const now = Date.now();
+    const requested = /^\d+$/.test(hint) ? now + Number(hint) * 1000 : Date.parse(hint);
+    const until = Number.isFinite(requested) && requested > now ? requested : now + 1000 * (attempt + 1);
+    retryAt.set(region, Math.max(retryAt.get(region) ?? 0, until));
+    await response.body?.cancel().catch(() => {});
+    if (attempt >= 2) throw new Error("item_reference_unavailable");
+  }
+}
+
 export async function getAuctionItemReferences(ids: number[], region: string, token: string, signal: AbortSignal, locale = "en_GB",
   nonEquipment?: Map<number, number>) {
   if (!["eu", "us", "kr", "tw"].includes(region) || ids.length > 256 || !["en_GB", "en_US", "ru_RU"].includes(locale)) throw new Error("invalid_item_reference_request");
@@ -155,14 +201,7 @@ export async function getAuctionItemReferences(ids: number[], region: string, to
       if (cached.value) result.set(itemId, cached.value);
       return;
     }
-    const response = await fetch(`https://${region}.api.blizzard.com/data/wow/item/${itemId}?namespace=static-${region}&locale=${apiLocale}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/json"
-      },
-      cache: "no-store",
-      signal: AbortSignal.any([requestSignal, AbortSignal.timeout(15000)])
-    });
+    const response = await fetchAuctionItemReference(region, itemId, apiLocale, token, requestSignal);
     let value: AuctionItemReference | null = null;
     let nonEquipmentClass: number | undefined;
     if (response.status === 404) {

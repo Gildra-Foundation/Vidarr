@@ -1,0 +1,98 @@
+--- a/engine-rs/src/config.rs
++++ b/engine-rs/src/config.rs
+@@ -750,6 +750,7 @@
+             (Some(13937), "Use: Headmaster's Charge (18264)") => Some("Headmaster"),
+             (Some(280071), "Use: Flamebreak Talisman (1315878)") => Some("Flamebreak"),
+             (Some(274609), "Use: Serpentbane (1295039)") => Some("Serpentbane"),
++            (Some(13353), "Use: Summon Skeleton (17490)") => Some("Summon Skeleton"),
+             (Some(273840), "Equip: Cursed Murloc Eye (1292674)") => Some("Cursed Murloc Eye"),
+             (Some(280032), "Equip: Grounded Electroshocks (1311505)") => Some("Electroshocks"),
+             _ => None,
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -194,6 +194,7 @@
+     pub next_ranged: f64,
+     pub queued_swing: Option<String>,
+     pub last_cast_time: f64,
++    guardian_seed: u64,
+     murloc_eye: bool,
+     electroshocks: bool,
+     resolved_cast_duration: f64,
+@@ -265,6 +266,7 @@
+             buffs: IndexMap::new(), debuffs: IndexMap::new(), dots: IndexMap::new(), dots_extra: Vec::new(), cooldowns: IndexMap::new(), gcd_until: 0.0, cast: None,
+             next_mh: 0.0, next_oh: if !c.oh.is_empty() { c.oh.speed_or(2.0) / 2.0 } else { 0.0 }, next_ranged: 0.0, queued_swing: None,
+             wind_next: 0.0, wind_remaining: 0,
++            guardian_seed: seed.unsigned_abs() ^ 17490,
+             murloc_eye: false,
+             electroshocks: false,
+             resolved_cast_duration: 0.0,
+@@ -2960,6 +2962,11 @@
+         // grants neither the elemental agility bonus nor the serpent damage bonus.
+         let kings = if c.buffs.contains("blessing_of_kings") { 1.10 } else { 1.0 };
+         let mut agility = 0.0;
++        // EV-0217, level 60 Summoned Skeleton. Use a separate stream so
++        // guardian rolls cannot change the rogue's rotation or poison rolls.
++        let mut book = None;
++        let mut skeleton_at = f64::INFINITY;
++        let mut skeleton_until = 0.0;
+         let mut crown_at = f64::INFINITY;
+         for proc in &c.item_procs {
+             if proc.trigger != "profile_item" { continue; }
+@@ -2978,6 +2985,11 @@
+                     self.change_hunter_agility(agility);
+                     self.cooldowns.insert("shared:offensive_trinket".into(), 30.0);
+                     self.row("Flamebreak").casts += 1.0;
++                }
++                Some(13353) => {
++                    if c.request.get("spec").and_then(|v| v.as_str()) == Some("rogue-combat") {
++                        book = Some(PyRandom::new(self.guardian_seed));
++                    }
+                 }
+                 Some(273840) => self.murloc_eye = true,
+                 Some(280032) => self.electroshocks = true,
+@@ -3076,6 +3088,45 @@
+             }
+             if nt == f64::INFINITY {
+                 nt = dur;
++            }
++            // The measured Combat APL uses other cooldowns during Slice
++            // and Dice. 900 s cooldown, one use in this fixed 120 s fight.
++            if let Some(rng) = book.as_mut() {
++                if skeleton_until == 0.0 && self.buff_active("Slice and Dice") {
++                    skeleton_at = self.t;
++                    skeleton_until = self.t + 60.0;
++                    self.row("Summon Skeleton").casts += 1.0;
++                    self.record("Summon Skeleton", "cast", 0.0);
++                }
++                // Independent melee events between player decisions. Same
++                // level-63 rear attack table as pet_attack, no inherited
++                // crit, damage modifiers, buffs or owner armor penetration.
++                // Include the swing at the 60 s expiration boundary (31 at melee range).
++                while skeleton_at < nt.min(dur) - EPS && skeleton_at <= skeleton_until + EPS {
++                    self.t = skeleton_at;
++                    skeleton_at += 2.0;
++                    let label = "Summoned Skeleton - Melee";
++                    self.row(label).casts += 1.0;
++                    let roll = rng.random();
++                    if roll < 0.145 {
++                        self.row(label).misses += 1.0;
++                        self.record(label, if roll < 0.08 { "miss" } else { "dodge" }, 0.0);
++                        continue;
++                    }
++                    let glance = roll < 0.545;
++                    let mult = if glance { rng.uniform(0.55, 0.75) } else { 1.0 };
++                    let armor = (c.armor_after_debuffs() + c.stats.get("armorPenetration").copied().unwrap_or(0.0)).max(0.0);
++                    let mitigation = 1.0 / (1.0 + armor / (400.0 + 85.0 * c.t.LEVEL));
++                    let dmg = 60.45291519165039 * 2.0 * rng.uniform(0.86, 1.14) * mult * mitigation;
++                    let r = self.row(label);
++                    r.hits += 1.0;
++                    if glance { r.glances += 1.0; }
++                    r.damage += dmg;
++                    r.threat += dmg;
++                    self.total += dmg;
++                    self.pet_threat += dmg;
++                    self.record(label, if glance { "glance" } else { "hit" }, dmg);
++                }
+             }
+             self.t = nt.min(dur);
+             if agility > 0.0 && self.t + EPS >= 30.0 {

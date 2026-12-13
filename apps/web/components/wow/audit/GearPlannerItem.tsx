@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { type CSSProperties, useState } from "react";
-import { Package } from "lucide-react";
 import type { GearPlannerItemData } from "@/lib/wow/gearPlannerPresentation";
+import { GearIcon } from "./GearIcon";
 import { itemQualityColors } from "@/lib/atlas/dataPalette";
 import { WarcraftTooltip } from "./WarcraftTooltip";
 import styles from "./gearPlannerItem.module.css";
@@ -37,10 +36,8 @@ function qualityStyle(quality?: number): CSSProperties | undefined {
 }
 
 function FramedIcon({ item, showLevel = true }: { item: GearPlannerItemData; showLevel?: boolean }) {
-  const [failed, setFailed] = useState<string | null>(null);
-  const src = item.iconUrl;
   return <span className={styles.icon} style={qualityStyle(item.quality)} data-quality={item.quality} aria-hidden="true">
-    {src && failed !== src ? <Image src={src} alt="" fill sizes="48px" unoptimized onError={() => setFailed(src)} /> : <Package />}
+    <GearIcon item={item} size={48} />
     {showLevel && item.itemLevel !== undefined && item.itemLevel > 0 ? <span className={styles.iconLevel}>{item.itemLevel}</span> : null}
   </span>;
 }
