@@ -181,3 +181,19 @@ class Dispatch(unittest.TestCase):
                             ("auctions",[dict(row,item={"id":8})]),("commodities",[]),
                             ("commodities",[dict(product,quantity=2)])]:
             self.assertFalse(purchases_current(result,snap,{**snap,field:items}))
+
+    def test_completed_results_do_not_wait_for_compute_capacity(self):
+        import time
+        with TemporaryDirectory() as path:
+            q=Jobs(path,"v1")
+            q.initialize()
+            body=dict(source="loot",slots=[1])
+            job=q.add("a",body)
+            q.take()
+            q.checkpoint(job,dict(stage="done",expiresAt=time.time()+180,revision="v1"))
+            q.finish(job,"done")
+            for i in range(12):
+                q.add(str(i),body)
+            with self.assertRaises(OverflowError):
+                q.add("a",dict(body,slots=[2]))
+            self.assertTrue(q.get(q.add("a",body),"a")["resultReused"])

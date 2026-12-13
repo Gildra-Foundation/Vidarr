@@ -172,10 +172,10 @@ class Jobs:
                 raise TimeoutError("Search version changed or auction prices expired")
             return json.loads(gzip.decompress(row["data"]))
 
-    def check_queue(self,db,owner):
+    def check_queue(self,db,owner,*,replay=False):
         if db.execute("SELECT id FROM jobs WHERE owner=? AND state IN ('queued','running')",(owner,)).fetchone():
             raise OverflowError("You already have an active search")
-        if db.execute("SELECT COUNT(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]>=12:
+        if not replay and db.execute("SELECT COUNT(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]>=12:
             raise OverflowError("Search queue is full")
 
     def cleanup(self):
@@ -204,12 +204,12 @@ class Jobs:
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             db.execute("DELETE FROM jobs WHERE created<? AND state NOT IN ('running','queued')",(time.time()-7*86400,))
-            self.check_queue(db,owner)
             job = secrets.token_hex(16)
             now=time.time()
             cached=key and db.execute("""SELECT j.result FROM completed_loot c JOIN jobs j ON c.job=j.id
                 WHERE c.owner=? AND j.owner=c.owner AND c.digest=? AND c.until>? AND j.state='done'""",
                 (owner,key,now)).fetchone()
+            self.check_queue(db,owner,replay=bool(cached))
             if cached:
                 result=json.loads(cached["result"])
                 result.update(resultReused=True,elapsedSeconds=0)
