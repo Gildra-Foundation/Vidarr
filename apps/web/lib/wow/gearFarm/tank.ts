@@ -66,18 +66,22 @@ function combineMixed(rows:Reading[]):Reading {
     deaths:rows.reduce((n,r)=>n+r.deaths,0),samples:rows.length*rows[0].samples};
 }
 
+// Retain only validated numeric samples indexed by a private digest. No
+// armory, names or talents are stored. Without an owner all reuse is local.
+const recent=new Map<string,{until:number;reading:Reading}>();
+
 export async function measureTanks(options:FarmSimulationOption[],armory:BattleNetSimulationSnapshot,
-  loadout:GearLoadoutItem[],spec:string,signal:AbortSignal,progress:(p:FarmProgress)=>void) {
+  loadout:GearLoadoutItem[],spec:string,signal:AbortSignal,progress:(p:FarmProgress)=>void,owner?:string) {
   // Role searches hide the DPS precision selector. A 99-fight probe missed
   // adverse magic damage in both reference tanks, so always confirm the swap.
-  // Do not carry measurements across retries, characters or engine versions.
+  // A fresh control must confirm the engine before prior samples can be reused.
   for(const {target} of options)delete target.tank;
   const sorted=options.filter(o=>o.target.roleGain?.metric==="stamina").sort((a,b)=>rankRoleTargets(a.target,b.target));
   if(!sorted.length)return {executions:0,cacheHits:0};
   const url=(process.env.ROTATION_WORKER_URL??"http://127.0.0.1:58082").replace(/\/$/,"");
   const capacity=await tankCapacity(url,signal);
   // Multiple sources can resolve to the very same equipped variant. Keep
-  // validated readings only for this search, with a distinct key per stream.
+  // separate keys for every damage profile, seed and submitted loadout.
   const readings=new Map<string,Reading>();
   let executions=0,cacheHits=0,engine="";
   const total=(tankProfiles.length-1+mixedSeeds.length)*(sorted.length+1);
@@ -91,9 +95,15 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
       precision:"auction-finalist",actionListMode:"native",
       talentLoadout:armory.activeTalentLoadout,armory:{profile:armory.profile,specializations:armory.specializations,equipment:prepared.equipment},
       ...(option?{gearChanges:prepared.changes}:{})});
-    const key=createHash("sha256").update(JSON.stringify([roleBuild,profile,seed])).update(body).digest("hex");
+    const key=createHash("sha256").update(JSON.stringify([owner,url,roleBuild,roleEngine,profile,seed])).update(body).digest("hex");
     const cached=readings.get(key);
     if(cached){cacheHits++;return {...cached};}
+    const saved=owner && engine===roleEngine ? recent.get(key) : undefined;
+    if(saved && saved.until>Date.now()) {
+      cacheHits++;
+      readings.set(key,saved.reading);
+      return {...saved.reading};
+    }
     progress({phase:"simulating",completed:executions++,total});
     const res=await fetchTankSample(url+"/v1/wow/rotation/simulations",capacity,signal,{
       headers:{"Content-Type":"application/json","X-Gildra-Tank-Profile":profile,[roleBuildHeader]:roleBuild,...(seed?{"X-Gildra-Tank-Seed":seed}:{})},
@@ -103,6 +113,10 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
     const row=await res.json();
     const reading=tankReading(row,profile,750,engine);
     engine=row.engine;
+    if(owner){
+      recent.set(key,{until:Date.now()+300_000,reading:{...reading}});
+      if(recent.size>4096)recent.delete(recent.keys().next().value!);
+    }
     readings.set(key,reading);
     return reading;
   };

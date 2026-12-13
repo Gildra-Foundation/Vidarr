@@ -209,7 +209,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       stats?.spec===256?{...stats,grace:hasAtonement(armory.activeTalentLoadout)}:stats;
     for(const option of rewards.options) option.target.roleGain=roleComparison(option.target,role,profile);
   }
-  const tankRuns=role==="tank"?await measureTanks(rewards.options,armory,loadout,theme.slug,signal,progress):{executions:0,cacheHits:0};
+  const tankRuns=role==="tank"?await measureTanks(rewards.options,armory,loadout,theme.slug,signal,progress,owner):{executions:0,cacheHits:0};
   const encounter = parseAuctionGearEncounter(settings);
   const profileFingerprint = createHash("sha256").update(JSON.stringify(["retail",owner??character.accountId,armory])).digest("hex");
   const initialPrecision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";

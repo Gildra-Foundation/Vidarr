@@ -90,7 +90,7 @@ function option(id,slotType,gain) {
     candidate:{itemId:id,slotType,eligible:true,inventoryType:slotType==="FEET"?8:9,itemSubclassId:2,
       constraints:{},compatibility:{specId:268},variants:[{key:"base",bonusIds:[12843],resolution:{engine:roleEngine}}]}};
 }
-async function alternatives(mode,capacity="1") {
+async function alternatives(mode,capacity="1",owner) {
   let active=0,peak=0,health=0;
   const calls=[],progress=[],controller=new AbortController();
   const options=[option(3,"FEET",30),option(2,"WRIST",20),option(1,"FEET",10),option(4,"FEET",5)];
@@ -142,15 +142,15 @@ async function alternatives(mode,capacity="1") {
   };
   try{
     const {executions:n,cacheHits}=await measureTanks(options,{activeSpecializationId:268,equipment:{equipped_items:[]}},[],"brewmaster-monk",
-      controller.signal,p=>progress.push(p));
+      controller.signal,p=>progress.push(p),owner);
     assert.equal(health,1);
     assert.equal(active,0);
     assert.equal(peak,capacity==="2"?2:1);
     assert.equal(n,calls.length);
-    if(!mode.startsWith("repeat"))assert.equal(cacheHits,0);
+    if(!owner&&!mode.startsWith("repeat"))assert.equal(cacheHits,0);
     assert.deepEqual(progress.at(-1),{phase:"simulating",completed:n,total:n});
     assert(progress.every((p,i)=>p.completed===i&&p.total>=p.completed));
-    assert.deepEqual(calls.slice(0,7),[[0,"melee",undefined],[0,"magic",undefined],
+    if(!owner || !cacheHits) assert.deepEqual(calls.slice(0,7),[[0,"melee",undefined],[0,"magic",undefined],
       ...["31459","739391","2471101","3241701","5187329"].map(seed=>[0,"mixed",seed])]);
     return {options,calls,cacheHits,targets:options.map(o=>o.target).sort(rankRoleTargets)};
   }finally{globalThis.fetch=original;}
@@ -209,3 +209,10 @@ for(const capacity of ["1","2"]){
   }
 }
 console.log("PASS identical tank streams reuse validated readings within one search only");
+
+const coldOwner=await alternatives("safe","1","first");
+const repeatOwner=await alternatives("safe","1","first");
+assert.equal(repeatOwner.calls.length,1);
+assert.deepEqual(repeatOwner.targets,coldOwner.targets);
+assert.equal(repeatOwner.cacheHits,coldOwner.calls.length-1);
+assert.equal((await alternatives("safe","1","second")).cacheHits,0);
