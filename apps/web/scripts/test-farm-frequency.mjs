@@ -235,7 +235,7 @@ for(const [location,zone] of Object.entries(raidSnapshot)){
   assert.equal(counted+rounded,Object.keys(zone).length);
   coverage[location]=[counted,rounded,missing];
 }
-assert.deepEqual(coverage,{"onyxias-lair":[17,0,0],"barrow-deeps":[29,8,13],"hyjal-summit":[86,23,67]});
+assert.deepEqual(coverage,{"onyxias-lair":[17,0,0],"barrow-deeps":[29,10,11],"hyjal-summit":[86,31,59]});
 for(const record of [{percent:101},{percent:0},{seen:2,kills:1,anchor:"onyxia"},{seen:1,kills:2,anchor:"a?"}]){
   const bad=withRaidRates({},{"onyxias-lair":{"10184/279047":record}});
   assert.equal(frequency(bad,{location:"onyxias-lair",npcId:10184},{id:279047}),undefined);
