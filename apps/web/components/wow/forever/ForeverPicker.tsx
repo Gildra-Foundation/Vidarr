@@ -67,6 +67,13 @@ function statName(field:string,lang:Lang) {
 
 
 const slots: readonly string[] = foreverWireSlots;
+// Decorative slot symbols, independent of the selected character's inventory.
+const slotIcons = [
+  "helmet_01.png","jewelry_necklace_01.png","shoulder_01.png","misc_cape_01.png","chest_chain_04.png",
+  "bracer_02.png","gauntlets_06.png","belt_03.png","pants_03.png","boots_01.png",
+  "jewelry_ring_08.png","jewelry_ring_09.png","misc_monsterscales_15.png","misc_monsterscales_15.png",
+  "sword_13.png","shield_1h_raidbarrowc60_d_01.jpg","bow_1h_raidbarrowc60_d_01.jpg",
+] as const satisfies readonly string[] & { length: typeof foreverWireSlots.length };
 const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
 type Location = {id:string;name:string;kind:"dungeon"|"raid";count:number;randomCount?:number};
 type Options = { saved?:Saved[];signedIn?:boolean;locations?:Location[]; houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
@@ -330,7 +337,10 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const [source,setSource]=useState("market");
   const [randomProperties,setRandomProperties]=useState(false);
   const [locations,setLocations]=useState<string[]>([]);
-  const available=options?.locations?.filter(x=>x.count>0)??[];
+  const available=useMemo(()=>options?.locations?.filter(x=>x.count>0)??[],[options]);
+  const groups=useMemo(()=>[true,false].map(raid=>({
+    raid, places:available.filter(x=>(x.kind==="raid")===raid),
+  })),[available]);
   const hasRolls=source!=="market"&&available.some(x=>locations.includes(x.id)&&x.randomCount);
   const faction=options?.profiles.find(x=>x.id===demo)?.faction;
   useEffect(()=>{
@@ -467,11 +477,58 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     }
   }
   const measured=[...(job?.weights??[]),...(job?.weaponWeights??[])];
+  // Job progress updates several times a second. Keep the unchanged controls mounted.
+  const pickerGrid=useMemo(()=><>
+        {source!=="market" && <fieldset className={styles.pick}>
+          <legend>{t("Locations","Локации")} · {locations.length}</legend>
+          <AtlasButton type="button" variant="ghost" onClick={()=>setLocations(locations.length===available.length?[]:available.map(x=>x.id))}>
+            {locations.length===available.length?t("Clear locations","Снять все локации"):t("Select all locations","Выбрать все локации")}
+          </AtlasButton>
+          {groups.map(({raid,places})=>{
+            if(!places.length)return null;
+            const ids=places.map(x=>x.id);
+            const all=ids.every(id=>locations.includes(id));
+            return <div key={String(raid)} className={styles.places}>
+              <AtlasButton type="button" variant="ghost" aria-pressed={all} onClick={()=>setLocations(old=>
+                all?old.filter(id=>!ids.includes(id)):[...new Set([...old,...ids])])}>
+                {raid?t("Raids","Рейды"):t("Dungeons","Подземелья")} · {ids.filter(id=>locations.includes(id)).length}/{ids.length}
+              </AtlasButton>
+              {places.map(x=><AtlasCheckbox key={x.id} id={"fa-location-"+x.id}
+                label={instanceName(x.name,lang)} checked={locations.includes(x.id)}
+                onCheckedChange={on=>setLocations(old=>on?[...old,x.id]:old.filter(id=>id!==x.id))}/>)}
+            </div>;
+          })}
+          {hasRolls&&<AtlasCheckbox id="fa-random-properties" checked={randomProperties}
+            label={copy.randomOption}
+            onCheckedChange={setRandomProperties}/>}
+          {options?.locations?.some(x=>!x.count) && <p className={styles.note}>
+            {t("Awaiting verified drops","Ждём подтверждения добычи")} · {options.locations.filter(x=>!x.count).map(x=>instanceName(x.name,lang)).join(", ")}
+          </p>}
+        </fieldset>}
+        <fieldset className={styles.pick} id="fa-slots">
+          <legend>{t("Slots","Слоты")} · {selected.length}/{slots.length}</legend>
+          <div className={styles.tiles}>
+            {slots.map((name,i)=><AtlasCheckbox key={name} className={styles.tile} id={"fa-slot-"+i}
+              label={<><img alt="" width={32} height={32} src={"/images/wow/forever/icons/raid/inv_"+slotIcons[i]}/>
+                {ru?slotRu[i]:name.replace(/([a-z])([A-Z0-9])/g,"$1 $2")}</>}
+              checked={selected.includes(i)} onCheckedChange={on=>setSelected(old=>on?[...old,i]:old.filter(x=>x!==i))}/>)}
+            <AtlasButton type="button" variant="ghost" onClick={()=>setSelected(selected.length===slots.length?[]:slots.map((_,i)=>i))}>
+              {selected.length===slots.length?t("Clear all slots","Снять все слоты"):t("Select all slots","Выбрать все слоты")}
+            </AtlasButton>
+          </div>
+        </fieldset>
+  </>,[source,locations,available,groups,lang,ru,hasRolls,randomProperties,options,selected,copy]);
+  const action=!options ? t("Loading…","Загрузка…") : busy||pending ? t("Searching…","Идёт поиск…")
+    : !demo&&!file ? t("Choose a file","Выберите файл")
+    : !demo&&storage&&!confirmedBags ? t("Confirm inventory","Подтвердите вещи")
+    : source!=="market"&&!locations.length ? t("Select a location","Выберите локацию")
+    : !selected.length ? t("Select slots","Выберите слоты") : t("Find gear","Подобрать экипировку");
   return <div className={styles.body}>
-    <AtlasSection id="auction-search" title={t("Character and gear sources","Персонаж и источники экипировки")}>
+    <AtlasSection id="auction-search">
       <form className={styles.form} onSubmit={submit}>
         <AtlasField htmlFor="fa-profile" label={t("Character","Персонаж")}>
-          <AtlasSelect id="fa-profile" value={demo} onChange={e=>{resetImport(null);setDemo(e.target.value);}}>
+          <AtlasSelect id="fa-profile" disabled={!options} value={demo} onChange={e=>{resetImport(null);setDemo(e.target.value);}}>
+            {!options && <option value={demo}>{t("Loading…","Загрузка…")}</option>}
             <option value="">{t("Import my WoWSims JSON","Загрузить свой JSON WoWSims")}</option>
             {(options?.profiles??[]).map(x=><option key={x.id} value={x.id}>{t("Example","Пример")} · {names[x.id]?.[ru?1:0]??x.id}</option>)}
           </AtlasSelect>
@@ -504,7 +561,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
           </AtlasSelect>
         </AtlasField>
         {source!=="loot" && <>
-        <AtlasField htmlFor="fa-market" label={t("EU · Normal auction house","Аукцион EU · обычные миры")}>
+        <AtlasField htmlFor="fa-market" label={t("EU · Normal","EU · Обычные миры")}>
           <AtlasSelect id="fa-market" value={house} onChange={e=>setHouse(Number(e.target.value))}>
             {!options && <option value={0}>{t("Loading markets…","Загружаем аукционы…")}</option>}
             {options?.houses.filter(h=>!faction||h.faction===faction||h.faction===3).map(h=><option key={h.id} value={h.id}>
@@ -512,39 +569,16 @@ export function ForeverPicker({lang}:{lang:Lang}) {
             </option>)}
           </AtlasSelect>
         </AtlasField>
-        <AtlasField htmlFor="fa-budget" label={t("Total budget in gold","Общий бюджет в золоте")}>
+        <AtlasField htmlFor="fa-budget" label={t("Budget, gold","Бюджет, золото")}>
           <AtlasInput id="fa-budget" type="number" min={0} max={10000000} step={1} required value={budget} onChange={e=>setBudget(e.target.value)} />
         </AtlasField>
         </>}
-        {source!=="market" && <fieldset className={styles.pick}>
-          <legend>{t("Locations","Локации")} · {locations.length}</legend>
-          <AtlasButton type="button" variant="ghost" onClick={()=>setLocations(locations.length===available.length?[]:available.map(x=>x.id))}>
-            {locations.length===available.length?t("Clear locations","Снять все локации"):t("Select all locations","Выбрать все локации")}
-          </AtlasButton>
-          <div>{available.map(x=><AtlasCheckbox key={x.id} id={"fa-location-"+x.id}
-            label={instanceName(x.name,lang)+" · "+x.count} checked={locations.includes(x.id)}
-            onCheckedChange={on=>setLocations(old=>on?[...old,x.id]:old.filter(id=>id!==x.id))}/>)}</div>
-          {hasRolls&&<AtlasCheckbox id="fa-random-properties" checked={randomProperties}
-            label={copy.randomOption}
-            onCheckedChange={setRandomProperties}/>}
-          {options?.locations?.some(x=>!x.count) && <p className={styles.note}>
-            {t("Awaiting verified drops","Ждём подтверждения добычи")} · {options.locations.filter(x=>!x.count).map(x=>instanceName(x.name,lang)).join(", ")}
-          </p>}
-        </fieldset>}
-        <fieldset className={styles.pick} id="fa-slots">
-          <legend>{t("Equipment slots","Слоты экипировки")} · {selected.length} / {slots.length}</legend>
-          <AtlasButton type="button" variant="ghost" onClick={()=>setSelected(selected.length===slots.length?[]:slots.map((_,i)=>i))}>
-            {selected.length===slots.length?t("Clear all slots","Снять все слоты"):t("Select all slots","Выбрать все слоты")}
-          </AtlasButton>
-          <div>{slots.map((name,i)=><AtlasCheckbox key={name} id={"fa-slot-"+i} label={ru?slotRu[i]:name.replace(/([a-z])([A-Z0-9])/g,"$1 $2")}
-            checked={selected.includes(i)} onCheckedChange={on=>setSelected(old=>on?[...old,i]:old.filter(x=>x!==i))}/>)}</div>
-        </fieldset>
-        <AtlasField htmlFor="fa-mode" label={copy.searchMode} hint={mode==="quick"?t("Screens up to 72 loadouts in 32 and 100 fights. Finalists get 750. May miss a better option.","До 72 сборок. Отбор за 32 и 100 боёв, финал за 750. Можно пропустить лучший вариант."):
-          mode==="enhanced"?t("Includes available permanent enchants, armor kits and scopes in your budget. Can take hours.",
-            "Включает в бюджет доступные чары, накладки и прицелы для своих вещей и покупок. Может занять часы."):
-          copy.fullHint}>
+        {pickerGrid}
+        <AtlasField htmlFor="fa-mode" label={copy.searchMode} hint={mode==="quick"?undefined:
+          mode==="enhanced"?t("Includes enchants, armor kits and scopes. May take hours.",
+            "С чарами, накладками и прицелами. Может занять часы."):copy.fullHint}>
           <AtlasSelect id="fa-mode" value={mode} onChange={e=>setMode(e.target.value)}>
-            <option value="quick">{t("Quick · gear","Быстрый · экипировка")}</option>
+            <option value="quick">{t("Quick · estimate","Быстрый · оценка")}</option>
             <option value="full">{t("Full · gear","Полный · экипировка")}</option>
             {source!=="loot" && <option value="enhanced">{t("Full · gear and enhancements","Полный · экипировка и улучшения")}</option>}
           </AtlasSelect>
@@ -568,12 +602,12 @@ export function ForeverPicker({lang}:{lang:Lang}) {
           <AtlasInput id="fa-targets" type="number" required min={1} max={8} value={targets} onChange={e=>setTargets(e.target.value)}/>
         </AtlasField>}
         <details className={styles.compare}>
-          <summary>{t("Compare both winners in other encounters","Сравнить обе сборки в других боях")}</summary>
+          <summary>{t("Compare encounters","Сравнить бои")}</summary>
           <div>{scenarios.filter(x=>!sameAsPrimary(x)).map(name=>
             <AtlasCheckbox key={name} id={"fa-compare-"+name} label={encounterName(preset(name))} checked={compare.includes(name)}
               onCheckedChange={checked=>setCompare(old=>checked?[...old,name]:old.filter(x=>x!==name))}/>)}</div>
         </details>
-        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={(!demo&&!!storage&&!confirmedBags)||!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{t("Find gear","Подобрать экипировку")}</AtlasButton></div>
+        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={(!demo&&(!file||!!storage&&!confirmedBags))||!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{action}</AtlasButton></div>
       </form>
       {waiting && <div className={styles.action} data-admission>
         <span role="status">{t("Queue full. Retrying automatically…","Очередь заполнена. Повторим автоматически…")}</span>
@@ -584,7 +618,6 @@ export function ForeverPicker({lang}:{lang:Lang}) {
           {failure.open??t("Retry","Повторить")}
         </AtlasButton>}</p>}
     </AtlasSection>
-    {options?.saved&&<ForeverLibrary initial={options.saved} job={job} ru={ru} open={setJobId}/>}
     {job && <AtlasSection id="auction-results" title={pending?t("Best so far","Лучшие на данный момент"):t("Search results","Результаты подбора")}>
       {pending ? <div className={styles.status}><AuctionProgress key={job.id} stageKey={(job.stage??job.state)+String(job.roundIterations??"")} locale={lang} label={stage} counted={progress}/>
         <AtlasButton variant="secondary" disabled={busy} onClick={cancel}>{t("Stop search","Остановить")}</AtlasButton></div> :
@@ -604,10 +637,10 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         {job.commodityUpdated && job.commodityUpdated!==job.marketUpdated && <> · {t("Enhancements","Улучшения")} {new Date(job.commodityUpdated).toLocaleString(lang)}</>}
         {historical && <strong> · {t("Historical prices. Search again to check availability.","Цены устарели. Запустите подбор заново для проверки лотов.")}</strong>}
         {job.expiresAt && !historical && <> · {t("Valid until","Действуют до")} {new Date(job.expiresAt*1000).toLocaleTimeString(lang)}</>}</p>}
+      {(pending||job.state==="done")&&<div className={styles.results}><Recommendation emptyMessage={historical && job.bestDps?.copper ? t("Refresh auction prices to verify this purchase.","Обновите цены повторным поиском.") : foreverEmpty(job,lang)} engineRevision={job.engineRevision} effectRevision={job.effectRevision} key={job.id+"-dps"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.native} setEffect={job.setEffects?.bestDps} row={bestDps} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation emptyMessage={historical ? t("Refresh auction prices to verify this purchase.","Обновите цены повторным поиском.") : t("No paid upgrade confirmed.","Платного улучшения не найдено.")} engineRevision={job.engineRevision} effectRevision={job.effectRevision} key={job.id+"-value"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.nativeValue} setEffect={job.setEffects?.bestValue} row={bestValue} freeLead={noPurchaseAdvantage(bestDps,bestValue)} finished={job.state==="done"} value/>}</div>}
       {job.scored!==undefined && <p>{t("Verified loadouts","Проверено сборок")} · {job.scored.toLocaleString(lang)}
         {job.mode==="quick" && !!(job.cut32||job.cut100) && <> · {t("Screened out","Отсеяно")} {((job.cut32??0)+(job.cut100??0)).toLocaleString(lang)}</>}
         {job.simulationFights!==undefined && <> · {t("Loadout fights","Боёв для сборок")} {job.simulationFights.toLocaleString(lang)}</>}</p>}
-      {(pending||job.state==="done")&&<div className={styles.results}><Recommendation emptyMessage={historical && job.bestDps?.copper ? t("Refresh auction prices to verify this purchase.","Обновите цены повторным поиском.") : foreverEmpty(job,lang)} engineRevision={job.engineRevision} effectRevision={job.effectRevision} key={job.id+"-dps"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.native} setEffect={job.setEffects?.bestDps} row={bestDps} finished={job.state==="done"}/>{job.source!=="loot" && <Recommendation emptyMessage={historical ? t("Refresh auction prices to verify this purchase.","Обновите цены повторным поиском.") : t("No paid upgrade confirmed.","Платного улучшения не найдено.")} engineRevision={job.engineRevision} effectRevision={job.effectRevision} key={job.id+"-value"} checks={options?.signedIn?checks:undefined} observedRates={job.observedRates} records={job.records} lang={lang} native={job.nativeValue} setEffect={job.setEffects?.bestValue} row={bestValue} freeLead={noPurchaseAdvantage(bestDps,bestValue)} finished={job.state==="done"} value/>}</div>}
       <RouteJournal sync={options?.signedIn&&job.profileKey?checks:undefined} key={job.id} ru={ru} places={[...destinations.values()]}/>
       {checks.failed && <p role="status">{t("Review the latest checks and retry.","Проверьте отметки и повторите изменение.")}</p>}
       {quick && job.bestDps && <div className={styles.weights}>
@@ -649,5 +682,6 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       </details>}
       {!!unresolved && <p className={styles.note}>{t("Listings excluded because their exact item variant is unknown","Пропущено лотов, у которых не удалось определить точную версию предмета")} · {unresolved.toLocaleString(lang)}</p>}
     </AtlasSection>}
+    {options?.saved&&<ForeverLibrary initial={options.saved} job={job} ru={ru} open={setJobId}/>}
   </div>;
 }

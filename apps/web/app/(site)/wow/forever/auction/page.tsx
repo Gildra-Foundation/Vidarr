@@ -8,13 +8,13 @@ import { pairedAlternates } from "@/lib/seo/metadata";
 
 const lang = "en";
 export const dynamic = "force-dynamic";
-const title = { en: "Auction gear finder", ru: "Подбор экипировки с аукциона" }[lang];
+const title = { en: "Gear finder", ru: "Подбор экипировки" }[lang];
 export const metadata = { title, alternates: pairedAlternates(lang, "/wow/forever/auction"), robots: { index: false } };
 
 export default function Page() {
   if (!foreverAuctionUrl()) notFound();
   return <ForeverFrame lang={lang} page="classes">
-    <ForeverHero lang={lang} title={title} trail={[{ label: title }]} />
+    <ForeverHero lang={lang} title={title} />
     <ForeverPicker lang={lang} />
   </ForeverFrame>;
 }
