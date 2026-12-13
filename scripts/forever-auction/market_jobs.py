@@ -346,6 +346,23 @@ class WeightCache:
             db.execute("""DELETE FROM fights WHERE rowid IN
                 (SELECT rowid FROM fights ORDER BY created DESC,rowid DESC LIMIT -1 OFFSET 8192)""")
 
+def purchases_current(result,original,current):
+    # Equipment and commodity auction IDs belong to separate namespaces.
+    for field in ("auctions","commodities"):
+        ids={line["id"] for label in ("bestDps","bestValue")
+             for line in (result.get(label) or {}).get("purchases",[])
+             if bool(line.get("enhancement")) == (field=="commodities")}
+        if not ids:
+            continue
+        def selected(snapshot):
+            return [(row["id"],row["item"],row["quantity"],row.get("buyout"),row.get("unit_price"))
+                    for row in snapshot.get(field,[]) if row["id"] in ids]
+        old,new=selected(original),selected(current)
+        if len(old)!=len(ids) or len(new)!=len(ids) or sorted(old,key=lambda x:x[0])!=sorted(new,key=lambda x:x[0]):
+            return False
+    return True
+
+
 def work(job,prepared=None):
     state = Path(os.environ["FOREVER_STATE"])
     revision = (HERE/"REVISION").read_text().strip()
@@ -418,6 +435,13 @@ def work(job,prepared=None):
         checks = native_checks(body,catalog,book,result)
         if checks:
             publish(dict(result,**checks))
+        if source!="loot" and any((result.get(k) or {}).get("copper") for k in ("bestDps","bestValue")):
+            live=LiveMarket(state)
+            if not prices or prices!=live.recent_digest(house,enhanced):
+                current=live.snapshot(house,enhanced)
+                if not purchases_current(result,jobs.pinned(job),current):
+                    jobs.checkpoint(job,dict(stage="market"))
+                    raise ValueError("Auction offers changed. Run the search again.")
         jobs.finish(job,"done",prices=prices)
     except InterruptedError:
         pass

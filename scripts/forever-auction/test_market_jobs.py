@@ -169,3 +169,15 @@ class Dispatch(unittest.TestCase):
             self.assertEqual(q.get(job,"a")["earlyCursor"],2)
             q.initialize()
             self.assertEqual(q.get(job,"a")["state"],"interrupted")
+
+    def test_market_refresh_checks_both_leaders_and_commodities(self):
+        from market_jobs import purchases_current
+        row=dict(id=5,item={"id":7},quantity=2,buyout=8)
+        product=dict(id=5,item={"id":9},quantity=1,unit_price=4)
+        snap=dict(auctions=[row],commodities=[product])
+        result=dict(bestDps=dict(purchases=[dict(id=5)]),bestValue=dict(purchases=[dict(id=5,enhancement=True)]))
+        self.assertTrue(purchases_current(result,snap,dict(snap,auctions=[dict(row,id=99),row])))
+        for field,items in [("auctions",[]),("auctions",[dict(row,buyout=9)]),
+                            ("auctions",[dict(row,item={"id":8})]),("commodities",[]),
+                            ("commodities",[dict(product,quantity=2)])]:
+            self.assertFalse(purchases_current(result,snap,{**snap,field:items}))
