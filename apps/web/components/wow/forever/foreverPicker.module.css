@@ -1,5 +1,5 @@
 .body { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--atlas-space-6); min-width:0 }
-.form,.results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--atlas-space-5); align-items:start }
+.results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--atlas-space-5); align-items:start }
 .form,.result { padding:clamp(1rem,3vw,2rem); border:1px solid var(--atlas-line); border-radius:var(--atlas-radius-panel, 12px); background:var(--atlas-surface) }
 .action { align-self:center }
 .status { display:grid; gap:var(--atlas-space-3); justify-items:start }
@@ -9,7 +9,7 @@
 .result p,.note { color:var(--atlas-text-muted) }
 .result ul { padding-inline-start:1.2rem }
 .result summary { cursor:pointer }
-@media(max-width:680px) { .form,.results { grid-template-columns:1fr } }
+@media(max-width:680px) { .results { grid-template-columns:1fr } }
 .weights { margin-block:1rem; overflow-x:auto }
 .weights summary { cursor:pointer }
 .weights th,.weights td { text-align:start; padding:.35rem .7rem; font-variant-numeric:tabular-nums }
@@ -43,3 +43,68 @@
 .weights .modeTable th { overflow-wrap:normal; white-space:normal }
 .modeTable tr > :not(:first-child) { text-align:end; white-space:nowrap; font-variant-numeric:tabular-nums }
 .modeTable th[scope="row"] { font-weight:normal; color:var(--atlas-text-muted) }
+
+.form {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:start;
+  gap:var(--atlas-space-4);
+  padding:clamp(.75rem,2vw,1.5rem);
+  background:linear-gradient(130deg,var(--atlas-surface-raised),var(--atlas-surface) 75%);
+}
+.form > * { min-width:0 }
+.form .compare { grid-column:auto; align-self:center }
+.form .compare:has(textarea), .form .compare[open] { grid-column:1/-1 }
+.form .action { grid-column:-2/-1; align-self:end }
+.action button[type=submit] { width:100%; white-space:normal; line-height:var(--atlas-leading-snug) }
+.pick { padding-block:var(--atlas-space-2) }
+.pick legend { font:600 var(--atlas-text-title)/var(--atlas-leading-snug) var(--atlas-font-display) }
+.pick .tiles { grid-template-columns:repeat(6,minmax(0,1fr)); gap:var(--atlas-space-2); margin:0 }
+.pick .tile, .tiles > button, .places > label {
+  display:flex;
+  align-items:center;
+  gap:var(--atlas-space-2);
+  min-width:0;
+  min-height:var(--atlas-control-height);
+  padding:var(--atlas-space-2);
+  border:1px solid var(--atlas-line);
+  border-radius:var(--atlas-radius);
+  background:var(--atlas-surface-sunken);
+  cursor:pointer;
+  white-space:normal;
+}
+.pick .tile:hover, .places > label:hover { border-color:var(--atlas-line-strong) }
+.pick label[data-state="checked"], .places button[aria-pressed="true"] {
+  border-color:var(--atlas-accent);
+  background:var(--atlas-accent-wash);
+}
+.pick label:has(:focus-visible) { outline:2px solid var(--atlas-accent-strong); outline-offset:2px }
+.tile :global(.ui-checkbox__control) { order:1; margin-inline-start:auto; flex:none }
+.tile :global(.ui-checkbox__label) {
+  display:flex; gap:var(--atlas-space-2); align-items:center;
+  font-size:var(--atlas-text-small); line-height:var(--atlas-leading-snug);
+  overflow-wrap:anywhere; color:var(--atlas-text-strong);
+}
+.tile img { flex:none; border-radius:var(--atlas-radius) }
+.pick .places { gap:var(--atlas-space-1) }
+.places[data-kind="dungeon"] { max-height:16rem; overflow-y:auto; padding:var(--atlas-space-1); scrollbar-color:var(--atlas-accent) var(--atlas-surface) }
+.places > button { position:sticky; top:0; z-index:1; background:var(--atlas-surface-raised) }
+.places button[aria-pressed="true"] { background:var(--atlas-surface-raised); color:var(--atlas-accent-strong) }
+.results > :only-child { grid-column:1/-1 }
+@media(max-width:1150px) {
+  .pick .tiles { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .form { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:680px) {
+  .form { gap:var(--atlas-space-3) }
+  .form .wide, .form .compare, .form .action { grid-column:1/-1 }
+  .pick .tiles { gap:var(--atlas-space-1) }
+  .pick .tile { position:relative; justify-content:center; padding:var(--atlas-space-1) }
+  .tile :global(.ui-checkbox__control) { position:absolute; inset:3px 3px auto auto }
+  .tile :global(.ui-checkbox__label) { flex-direction:column; text-align:center; font-size:var(--atlas-text-meta); gap:var(--atlas-space-1) }
+  .tiles > button { padding:var(--atlas-space-1); font-size:var(--atlas-text-meta) }
+}
+@media(max-width:365px) {
+  .form { grid-template-columns:minmax(0,1fr) }
+  .pick .tiles { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}

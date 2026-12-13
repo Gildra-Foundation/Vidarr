@@ -317,6 +317,8 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     {failure ? <p role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages[failure] ?? (failure === "farm_plan_unavailable" ? c.genericError : c.unavailable)}</p> : null}
     {current?.job?.status === "cancelled" ? <p role="status" className={tools.status}>{c.cancelled}</p> : null}
     {!running && !failure && completed && !invalidBudget && <FarmOutcome result={completed} selected={selected} ru={ru} c={c}/>}
+    <UpgradeOverview request={request} snapshot={snapshot} selected={selected} disabled={!preferencesHydrated || canCancel} ru={ru} farm={invalidBudget ? null : completed}
+      onChange={next => changeSettings({ ...settings, selectedSlots: next.length ? next : undefined })} />
     <FarmOptions roleStats={roleStats} settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
     <FarmImport key={preferenceKey} character={characterSlug} importId={settings.importId} ru={ru} disabled={canCancel}
       change={snapshot=>changeSettings(replaceImportedBudget(JSON.parse(readPreferences()),snapshot))}/>
@@ -360,8 +362,6 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       </div>}
       <FarmRoute profile={preferenceKey} result={completed} ru={ru} exclude={(settings.excludedItems?.length ?? 0)<48 ? exclude : undefined} choice={choice}/>
     </>}
-    <UpgradeOverview request={request} snapshot={snapshot} selected={selected} disabled={!preferencesHydrated || canCancel} ru={ru} farm={invalidBudget ? null : completed}
-      onChange={next => changeSettings({ ...settings, selectedSlots: next.length ? next : undefined })} />
     {completed && !completed.role && !invalidBudget ? <Results result={completed} c={c} ru={ru} /> : null}
   </section>;
 }
