@@ -104,3 +104,14 @@ for(const lang of ["en","ru"]){
   assert.notEqual(copy.presetLoss,copy.presetCheck);
 }
 console.log("PASS opposite preset direction, confidence boundaries, invalid inputs and RU/EN");
+const raidEngine="b493565a7fd2627997bb742643b360eb11ef4d6d";
+assert.equal(effectScope(raidEngine,swap(278304,278501)),undefined);
+assert.equal(effectScope(raidEngine,swap(17067,13382)),undefined);
+assert.equal(regenScope(raidEngine,swap(278250,278476)),"both");
+const tips=JSON.parse(readFileSync(new URL("../data/wow/forever/raid-tooltips.json",import.meta.url)));
+assert.equal(Object.keys(tips).length,52);
+for(const lang of ["en","ru"]){
+  for(const tip of Object.values(tips))assert(tip[lang].trim());
+  for(const msg of Object.values(foreverPickerCopy[lang].missingSummons))assert(msg.includes("DPS"));
+}
+console.log("PASS raid tooltip languages and summon limits");

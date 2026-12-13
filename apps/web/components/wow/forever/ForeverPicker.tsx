@@ -79,7 +79,7 @@ const preset = (scenario:Scenario):Encounter=>({scenario,fightLengthSeconds:enco
 type Damage = {dps:number;gain:number};
 type Comparison = Encounter & {baselineDps:number;bestDps:Damage;bestValue?:Damage};
 type WornItem={id?:number;randomSuffix?:number;enchant?:number};
-type Winner = { dps:number; gain:number; gainPerGold:number|null; gainStandardError:number; copper:number;
+type Winner = { missingSummons?:("eskhandar"|"whelpling")[]; dps:number; gain:number; gainPerGold:number|null; gainStandardError:number; copper:number;
   purchases:{name:string;id:number;quantity:number;copper:number}[]; changes:{slot:string;name:string|null;oldName?:string;enchantName?:string;
     item?:WornItem;oldItem?:WornItem;acquisition?:string;sources?:{location:string;zone:string;boss:string;npcId:number;evidence:string}[]}[] };
 type Weight = {stat:string;step:number;dpsPerUnit:number;standardError:number};
@@ -142,7 +142,7 @@ function ForeverLibrary({initial,job,ru,open}:{initial:Saved[];job:Job|null;ru:b
     {rows.map(x=><div key={x.id} className={styles.saved}>
       <div className={styles.savedName}>
         <AtlasButton variant="ghost" disabled={busy||active(job)} onClick={()=>open(x.id)}>{x.label}</AtlasButton>
-        {x.bestDps?.changes.some(c=>effectScope(x.engineRevision,c,x.effectRevision))&&
+        {(x.bestDps?.missingSummons?.length||x.bestDps?.changes.some(c=>effectScope(x.engineRevision,c,x.effectRevision)))&&
           <small className={styles.note} data-saved-effects>{foreverPickerCopy[ru?"ru":"en"].effects.saved}</small>}
         {x.bestDps?.changes.some(c=>regenScope(x.engineRevision,c))&&
           <small className={styles.note} data-saved-regen>{foreverPickerCopy[ru?"ru":"en"].regen}</small>}
@@ -197,6 +197,9 @@ function Recommendation({ engineRevision, effectRevision, row, freeLead, value, 
       copy.waiting}</p> : <>
       <strong>{value ? formatDps(row.gainPerGold ?? 0,lang,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
       <p>{row.gain>=0?"+":""}{formatDps(row.gain,lang)} DPS {row.gainStandardError>0 && <span title={copy.gainError}>± {formatDps(row.gainStandardError,lang)}</span>} · {gold(row.copper)}</p>
+      {row.missingSummons?.map(pet=><p className={styles.note} key={pet} data-missing-summon={pet}>
+        {copy.missingSummons[pet]}
+      </p>)}
       {row.changes.length ? <ul>{row.changes.map(c=>{
         const progressId=foreverProgressId(c.item);
         const notice=effectNotice(engineRevision,c,effectRevision,copy);

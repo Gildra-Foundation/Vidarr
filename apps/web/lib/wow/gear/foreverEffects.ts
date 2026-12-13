@@ -1,5 +1,6 @@
 import {isUseItem} from "./foreverUse";
 import regen from "@/data/wow/forever/picker-regen.json";
+import raids from "@/data/wow/forever/raid-unverified.json";
 import reviewed from "@/data/wow/forever/picker-effects.json";
 
 // WoWSims stat_bonus_procs_auto_gen.go registers threat reduction for
@@ -10,6 +11,7 @@ import reviewed from "@/data/wow/forever/picker-effects.json";
 const partialByEngine:Readonly<Record<string,readonly number[]>> = {
   "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2":[14576,13353],
 };
+const raidUnverified = new Set(raids.unverified);
 const unverified = new Set([...reviewed.unverified,...(partialByEngine[reviewed.engine]??[])]);
 // Each revision identifies a matched scorer and set comparator.
 // Keep historical jobs and other unregistered effects distinguishable.
@@ -34,6 +36,7 @@ function affected(ids:ReadonlySet<number>, change:Change) {
 }
 
 export function effectScope(engine:string|undefined, change:Change, effectRevision?:string) {
+  if(engine===raids.engine)return affected(raidUnverified,change);
   if(engine!==reviewed.engine) return;
   if(effectRevision===eyeRevision) return affected(eyeCorrected,change);
   return affected(effectRevision===pairRates?corrected:unverified,change);
@@ -53,7 +56,9 @@ export function effectNotice(engine:string|undefined, change:Change, revision:st
 
 const healthRegen = new Set(Object.keys(regen.hp5).map(Number));
 
+const raidRegen = new Set([...healthRegen,278250,278476]);
 export function regenScope(engine:string|undefined, change:Change) {
+  if(engine===raids.engine)return affected(raidRegen,change);
   if(engine===regen.engine) return affected(healthRegen, change);
 }
 

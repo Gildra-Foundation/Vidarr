@@ -1,5 +1,9 @@
 export const foreverPickerCopy = {
   en: {
+    missingSummons:{
+      eskhandar:"DPS excludes the spirit summoned by the four-piece Eskhandar bonus.",
+      whelpling:"DPS excludes the whelpling summoned by Matron’s Call.",
+    },
     regen:"DPS excludes health regeneration.",
     effects: {
       old:"The DPS calculation may miss an effect on your equipped item.",
@@ -76,6 +80,10 @@ export const foreverPickerCopy = {
     buyouts: "Buyout listings",
   },
   ru: {
+    missingSummons:{
+      eskhandar:"DPS без урона духа, которого призывают четыре вещи Эскхандара.",
+      whelpling:"DPS без урона дракончика от Matron’s Call.",
+    },
     regen:"Расчёт DPS не учитывает восстановление здоровья.",
     effects: {
       old:"В расчёте DPS мог не учитываться эффект надетой вещи.",
