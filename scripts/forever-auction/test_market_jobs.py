@@ -6,6 +6,35 @@ from market_jobs import Jobs
 
 
 class Persistence(unittest.TestCase):
+    def test_exact_private_loot_replay_with_expiry(self):
+        import time
+        with TemporaryDirectory() as path:
+            jobs=Jobs(path,"release")
+            jobs.initialize()
+            body=dict(source="loot",slots=[5],profile={"id":7})
+            original=jobs.add("alice",body)
+            self.assertTrue(jobs.wake.is_set())
+            self.assertEqual(jobs.take(),original)
+            jobs.checkpoint(original,dict(stage="done",revision="release",expiresAt=time.time()+180,bestDps={"gain":4}))
+            jobs.finish(original,"done")
+            replay=jobs.add("alice",body)
+            self.assertNotEqual(replay,original)
+            self.assertTrue(jobs.get(replay,"alice")["resultReused"])
+            self.assertEqual(jobs.get(replay,"alice")["bestDps"],{"gain":4})
+            self.assertIsNone(jobs.get(replay,"bob"))
+            for owner,request in [("bob",body),("alice",dict(body,slots=[6])),
+                                  ("alice",dict(body,source="combined")),("alice",dict(body,profile={"id":8}))]:
+                job=jobs.add(owner,request)
+                self.assertEqual(jobs.get(job,owner)["state"],"queued")
+                jobs.stop(job,owner)
+            newer=Jobs(path,"new")
+            job=newer.add("alice",body)
+            self.assertEqual(newer.get(job,"alice")["state"],"queued")
+            newer.stop(job,"alice")
+            with jobs.connect() as db:
+                db.execute("UPDATE completed_loot SET until=0")
+            self.assertEqual(jobs.get(jobs.add("alice",body),"alice")["state"],"queued")
+
     def test_isolation_queue_cancel_and_recovery(self):
         with TemporaryDirectory() as path:
             jobs=Jobs(path)

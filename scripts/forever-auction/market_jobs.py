@@ -12,6 +12,7 @@ import sqlite3
 import subprocess
 import sys
 import time
+import threading
 
 from auctions import COPPER_PER_GOLD
 from combat_batches import CombatPool
@@ -95,6 +96,7 @@ def validate(body,catalog,houses):
 class Jobs:
     def __init__(self,state,revision=None):
         self.revision=revision
+        self.wake = threading.Event()
         self.path = Path(state)/"jobs.sqlite"
 
     @contextmanager
@@ -110,6 +112,8 @@ class Jobs:
     def initialize(self):
         with self.connect() as db:
             db.execute("PRAGMA journal_mode=WAL")
+            db.execute("""CREATE TABLE IF NOT EXISTS completed_loot(
+                owner TEXT, digest TEXT, job TEXT, until REAL, PRIMARY KEY(owner,digest))""")
             db.execute("CREATE TABLE IF NOT EXISTS saved(job TEXT PRIMARY KEY, label TEXT NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS drain(revision TEXT PRIMARY KEY)")
             db.execute("DELETE FROM drain WHERE revision=?",(self.revision,))
@@ -146,7 +150,8 @@ class Jobs:
             db.execute("INSERT INTO jobs VALUES (?,?,?,'queued',?,?,NULL)",
                        (new,owner,time.time(),row["input"],row["result"]))
             db.execute("UPDATE resume SET job=? WHERE job=?",(new,job))
-            return new
+        self.wake.set()
+        return new
 
     def pinned(self,job):
         with self.connect() as db:
@@ -171,7 +176,15 @@ class Jobs:
             db.execute("DELETE FROM fights WHERE created<?",(now-86400,))
             db.execute("DELETE FROM saved WHERE job NOT IN (SELECT id FROM jobs)")
             db.execute("DELETE FROM weights WHERE created<?",(now-7*86400,))
+            db.execute("DELETE FROM completed_loot WHERE until<=?",(now,))
             db.execute("DELETE FROM jobs WHERE created<? AND state NOT IN ('running','queued')",(now-7*86400,))
+
+    def loot_key(self,body):
+        # Auction inputs require a live snapshot, even for a zero budget.
+        if not self.revision or body.get("source")!="loot":
+            return None
+        payload=json.dumps([self.revision,body],sort_keys=True,allow_nan=False,separators=(",",":"))
+        return hashlib.sha256(payload.encode()).hexdigest()
 
     def add(self,owner,body):
         with self.connect() as db:
@@ -179,9 +192,21 @@ class Jobs:
             db.execute("DELETE FROM jobs WHERE created<? AND state NOT IN ('running','queued')",(time.time()-7*86400,))
             self.check_queue(db,owner)
             job = secrets.token_hex(16)
+            key=self.loot_key(body)
+            now=time.time()
+            cached=key and db.execute("""SELECT j.result FROM completed_loot c JOIN jobs j ON c.job=j.id
+                WHERE c.owner=? AND j.owner=c.owner AND c.digest=? AND c.until>? AND j.state='done'""",
+                (owner,key,now)).fetchone()
+            if cached:
+                result=json.loads(cached["result"])
+                result.update(resultReused=True,elapsedSeconds=0)
+                db.execute("INSERT INTO jobs VALUES (?,?,?,'done',NULL,?,NULL)",
+                           (job,owner,now,json.dumps(result)))
+                return job
             db.execute("INSERT INTO jobs VALUES (?,?,?,'queued',?,'{}',NULL)",
-                       (job,owner,time.time(),json.dumps(body,allow_nan=False)))
-            return job
+                       (job,owner,now,json.dumps(body,allow_nan=False)))
+        self.wake.set()
+        return job
 
     def library(self,owner,job=None,label=None):
         with self.connect() as db:
@@ -233,6 +258,17 @@ class Jobs:
 
     def finish(self,job,state,reason=None):
         with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            if state=="done":
+                row=db.execute("SELECT owner,input,result FROM jobs WHERE id=? AND state='running'",(job,)).fetchone()
+                if row:
+                    key=self.loot_key(json.loads(row["input"]))
+                    result=json.loads(row["result"])
+                    if (key and result.get("revision")==self.revision and result.get("stage")=="done"
+                            and not any((result.get(k) or {}).get("unavailable") for k in ("native","nativeValue"))):
+                        until=min(time.time()+3600,result.get("expiresAt",0))
+                        db.execute("INSERT OR REPLACE INTO completed_loot VALUES (?,?,?,?)",
+                                   (row["owner"],key,job,until))
             updated = db.execute("UPDATE jobs SET state=?,input=NULL,reason=? WHERE id=? AND state='running'",(state,reason,job))
 
             if updated.rowcount and state in ("done","error"):
@@ -428,14 +464,19 @@ def supervise(jobs):
         if time.monotonic()>=cleanup_at:
             jobs.cleanup()
             cleanup_at = time.monotonic()+300
+        jobs.wake.clear()
         job = jobs.take()
         if not job:
-            time.sleep(.5)
+            jobs.wake.wait(1)
             continue
         proc = subprocess.Popen([sys.executable,__file__,job],start_new_session=True)
         deadline=time.monotonic()+6*3600
         while proc.poll() is None:
-            time.sleep(.4)
+            try:
+                proc.wait(timeout=.4)
+                break
+            except subprocess.TimeoutExpired:
+                pass
             with jobs.connect() as db:
                 state = db.execute("SELECT state FROM jobs WHERE id=?",(job,)).fetchone()[0]
             if state not in ACTIVE or time.monotonic()>=deadline:
