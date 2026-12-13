@@ -21,11 +21,18 @@ class Variant:
         return {"id": self.base}
 
 
+def raid_effects():
+    raw = Path(__file__).with_name("raid-effects.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "6fa12ab10537947af48dfd215ad00dbf9cfc8c808c17e15a30888b408cd0c15f":
+        raise ValueError("Unexpected Forever raid effects")
+    return json.loads(raw)
+
+
 def raid_items():
     raw = Path(__file__).with_name("raid-items.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != "2a2c49399773c665594089d35a46154c9b72fe14e1141c2f735947ea0dbeebbd":
         raise ValueError("Unexpected Forever raid supplement")
-    return json.loads(raw)["items"]
+    return json.loads(raw)["items"] + raid_effects()["items"]
 
 
 class MarketCatalog:
@@ -42,7 +49,7 @@ class MarketCatalog:
         if hashlib.sha256(data).hexdigest() != CATALOG_SHA256:
             raise ValueError("Unexpected Forever market catalog")
         document = json.loads(data)
-        extra = raid_items()
+        extra = raid_items() + raid_effects()["owned"]
         if {i["id"] for i in document["items"]}.intersection(i["id"] for i in extra):
             raise ValueError("Raid supplement overlaps base database")
         document["items"].extend(extra)

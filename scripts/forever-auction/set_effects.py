@@ -7,6 +7,7 @@ import statistics
 import subprocess
 
 from inventory import WOWSIMS
+from raid_engine import REVISION as RAID_REVISION
 from native_sets import RULES
 
 
@@ -22,7 +23,7 @@ def membership(catalog, gear):
 
 
 def simulate(bundle, request, before, after):
-    if (bundle/"WOWSIMS-REVISION").read_text().strip()!=WOWSIMS:
+    if (bundle/"WOWSIMS-REVISION").read_text().strip() not in (WOWSIMS, RAID_REVISION):
         raise ValueError("Unexpected set comparator version")
     def equip(gear):
         document = deepcopy(request)
@@ -82,6 +83,8 @@ def missing_threshold(before,after):
     # The comparator only returns implemented ones, so check both directions.
     for key in before.keys() | after.keys():
         low,high = sorted((before[key],after[key]))
+        if key == 261 and low < 4 <= high:
+            return True
         if any(low<n<=high for n in RULES.get(str(key),{}).get("unsupportedCounts",())):
             return True
     return False

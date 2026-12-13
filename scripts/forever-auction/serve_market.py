@@ -85,6 +85,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    from raid_engine import check_bundle, BUNDLE
+    check_bundle(BUNDLE)
     from pair_release import effect_revision
     effect_revision(Path(__file__).with_name("reference-engine"), require_raids=True)
     state=Path(os.environ["FOREVER_STATE"])

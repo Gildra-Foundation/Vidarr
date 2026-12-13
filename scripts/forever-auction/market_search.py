@@ -21,6 +21,7 @@ from player_gear import EMPTY, PlayerGear, SLOTS, Worn
 from reference_calibrate import FIELDS, perturb
 from loot_sources import changes_for
 from inventory import WOWSIMS
+import raid_engine
 from variants import MarketCatalog
 
 
@@ -278,7 +279,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     base_dps = statistics.mean(baseline)
     status["baselineDps"] = base_dps
     status["bestDps"] = dict(changes=[],lots=[],purchases=[],copper=0,dps=base_dps,gain=0,gainPerGold=None,gainStandardError=0)
-    status["engineRevision"] = WOWSIMS
+    status["engineRevision"] = getattr(catalog, "engine_revision", WOWSIMS)
     def fingerprint(value):
         return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     status["profileKey"] = fingerprint(request["raid"])
@@ -286,7 +287,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     event("weights")
     # Calibration is independent of auction, budget, slots and ranking seed. Include the
     # complete combat profile and measurement contract in its private cache identity.
-    context = dict(request={k:v for k,v in player.request.items() if k!="simOptions"},engine=WOWSIMS,
+    context = dict(request={k:v for k,v in player.request.items() if k!="simOptions"},engine=status["engineRevision"],
                    fields=FIELDS,seeds=WEIGHT_SEEDS,steps=WEIGHT_STEPS,iterations=WEIGHT_ITERATIONS,
                    protocol=1)
     digest = hashlib.sha256(json.dumps(context,sort_keys=True,separators=(",",":")).encode()).hexdigest()
@@ -430,6 +431,10 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                     change["enchantName"] = player.enchant_effect(w)["name"]
         row = dict(changes=changes,lots=ids,purchases=purchased,copper=cost,dps=dps,gain=gain,gainPerGold=value,
                    gainStandardError=error)
+        if status["engineRevision"] == raid_engine.REVISION:
+            missing = raid_engine.missing_summons(player.original, g)
+            if missing:
+                row["missingSummons"] = missing
         if wins:
             leaders["bestDps"] = row
         if saves:

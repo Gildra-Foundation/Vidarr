@@ -25,6 +25,7 @@ from pair_release import effect_revision
 from player_gear import PlayerGear
 from reference_calibrate import CONTROLS
 from variants import MarketCatalog
+import raid_engine
 
 HERE = Path(__file__).resolve().parent
 ACTIVE = ("queued","running")
@@ -319,6 +320,15 @@ def work(job):
         faction = snap["faction"]
         expires = expiry(snap)
         catalog = MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
+        bundle = HERE/"reference-engine"
+        if raid_engine.required(body):
+            bundle = raid_engine.BUNDLE
+            catalog = raid_engine.combat_catalog(bundle, catalog)
+        else:
+            # The legacy combat binary cannot equip these new items.
+            effects = raid_engine.raid_effects()
+            for item in effects["items"] + effects["owned"]:
+                catalog.items.pop(item["id"], None)
         book = market_book(snap,catalog,enhanced)
         if source!="market":
             add_drops(book,body["locations"],PlayerGear(body["profile"],catalog).faction,
@@ -329,16 +339,16 @@ def work(job):
                     region=snap.get("region"),ruleset=snap.get("ruleset"),marketUpdated=snap.get("updated"),
                     commodityUpdated=snap.get("commodityUpdated"),enhanced=enhanced,expiresAt=expires,
                     totalListings=len(snap["auctions"]),revision=revision)
-        if rates := effect_revision(HERE/"reference-engine"):
+        if bundle != raid_engine.BUNDLE and (rates := effect_revision(bundle)):
             meta["effectRevision"] = rates
         del snap
         def publish(result):
             jobs.checkpoint(job,{**result,**meta})
             if time.time()>=expires:
                 raise TimeoutError("Auction prices expired")
-        with CombatPool(HERE/"reference-engine/score") as engine:
+        with CombatPool(bundle/"score") as engine:
             result = run(engine,body["profile"],catalog,book,faction,body["budget"],body["slots"],body["mode"],publish=publish,
-                weight_cache=WeightCache(jobs,row["owner"],revision),set_bundle=HERE/"reference-engine",
+                weight_cache=WeightCache(jobs,row["owner"],revision+bundle.name),set_bundle=bundle,
                 primary=body.get("primary"),
                 comparisons=body.get("comparisons",[]),resume=previous if "earlyCursor" in previous else None)
         checks = native_checks(body,catalog,book,result)
