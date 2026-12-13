@@ -108,3 +108,18 @@ for(const cancel of [0,1]){
   store.cancel("tank",running.id);
 }
 console.log("PASS full tank admission, preserved active deadlines, transfer, cancellation and short searches");
+
+for (const age of [100,46_000]) {
+  let clock=Date.now(), finish;
+  const store=createGearFarmJobStore({now:()=>clock});
+  store.enqueue("active",()=>new Promise(resolve=>{finish=resolve;}));
+  const add=(name,mode)=>store.enqueue(name,async()=>result,{
+    scope:{...scope,mode,selectedSlots:["CHEST"]},clientRequestId:clock+":"+crypto.randomUUID()});
+  const large=add("large","full");
+  clock+=age;
+  const small=add("small","quick");
+  assert.equal(small.queuePosition,age<45000?1:2);
+  assert.equal(store.get("large",large.id).queuePosition,age<45000?2:1);
+  finish(result);
+  await delay(5);
+}

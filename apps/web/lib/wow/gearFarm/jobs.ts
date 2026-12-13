@@ -172,7 +172,12 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
       if ([...jobs.values()].filter(job => job.owner === owner && !job.cancelledBeforeAcceptance && job.createdAt > now() - 60_000).length >= 3) throw new Error("plan_rate_limited");
       const job = create(owner, identity);
       job.task = task;
+      // Reserve up to 45 seconds of priority for narrow quick runs. Stable
+      // sorting preserves FIFO ties and leaves an active tank reservation alone.
+      const rank = (entry: Job) => entry.createdAt + (entry.scope?.mode === "quick" &&
+        (entry.scope.selectedSlots?.length ?? 99) <= 2 ? 0 : 45_000);
       queue.push(job.id);
+      queue.sort((a,b) => rank(jobs.get(a)!) - rank(jobs.get(b)!));
       void drain();
       return view(job);
     },
