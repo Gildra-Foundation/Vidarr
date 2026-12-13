@@ -1,4 +1,5 @@
 "use client";
+import { waitLabel } from "@/lib/wow/gearFarm/wait";
 import {activation,activationParameters,isUseItem,type UseId} from "@/lib/wow/gear/foreverUse";
 import {foreverUseCopy} from "./foreverUseCopy";
 import {formatDps} from "@/lib/wow/gear/formatDps";
@@ -88,7 +89,7 @@ type SetThreshold = { name:string; id:number; count:number };
 type SetEffect = {unavailable:true}|{unavailable?:false; gained:SetThreshold[]; lost:SetThreshold[];
   gain:number; standardError:number; withoutGain:number; iterations:number};
 type NativeCheck = {unsupported:true;unavailable?:boolean}|{unsupported?:false;noIncomingMelee?:boolean;targetType?:1|2|3|4|6|8;bonusActive?:boolean;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = {setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;effectRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = {waitSeconds?:number;setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;effectRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -397,7 +398,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     try { setJob(await api<Job>(endpoint+"?id="+jobId,"DELETE")); }
     catch(e) {setError((e as Error).message)} finally {setBusy(false)}
   }
-  const stage=job?.stage==="done"&&active(job)?t("Checking the result","Перепроверяем результат"):job?.state==="queued"?t("Queued","В очереди")+(job.ahead?" · "+job.ahead+" "+t("ahead","впереди"):""):
+  const stage=job?.stage==="done"&&active(job)?t("Checking the result","Перепроверяем результат"):job?.state==="queued"?t("Queue position","Место в очереди")+" · "+((job.ahead??0)+1)+waitLabel(job.waitSeconds,lang==="ru"):
     job?.stage==="market"?t("Loading buyouts","Загружаем цены выкупа"):job?.stage==="weights"?t("Measuring stat weights","Измеряем веса характеристик"):
     job?.stage==="weaponWeights"?t("Measuring weapon DPS by hand","Проверяем вес урона оружия по рукам"):
     job?.stage==="sets"?t("Checking set bonuses","Проверяем бонусы комплектов"):

@@ -1,5 +1,7 @@
 "use client";
 
+import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
+import { waitLabel } from "@/lib/wow/gearFarm/wait";
 import Image from "next/image";
 import { AlertTriangle, LoaderCircle, MapPin, Search } from "lucide-react";
 import { MaterialButton } from "@/components/wow/shared/materialAtlas";
@@ -273,7 +275,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const progressLabel = current?.waitingForSpace
     ? (ru ? "Очередь заполнена. Повторим автоматически…" : "Queue full. Retrying automatically…")
     : current?.job?.status === "queued" && current.job.queuePosition
-    ? (ru ? "Место в очереди · " : "Queue position · ") + current.job.queuePosition
+    ? (ru ? "Место в очереди · " : "Queue position · ") + current.job.queuePosition + waitLabel(current.job.waitSeconds,ru)
     : phase === "market" ? (ru ? "Ищем на рынке" : "Checking the market")
     : phase === "sets" ? (ru ? "Сравниваем комплекты" : "Comparing loadouts")
     : phase === "enhancements" ? (ru ? "Подбираем чары и камни" : "Checking enchants and gems")
@@ -302,12 +304,16 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
         <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length || invalidBudget || noSources} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
       </div>
     </div>
-    {running ? <div role="status" className={tools.status}>{current?.cancelling ? c.cancelling : current?.reconnecting ? c.reconnecting : current?.initializing ? c.recovering : progressLabel}{progress && phase !== "sources" && !current?.reconnecting && !current?.initializing ? ` ${progress.completed} / ${progress.total}` : ""}</div> : null}
+    {running && <div className={tools.status}>
+      {current?.job?.status==="running" && !current.cancelling && !current.reconnecting && !current.initializing
+        ? <AuctionProgress key={current.job.id} stageKey={phase??"starting"} locale={ru?"ru":"en"} label={progressLabel}
+            counted={progress && progress.total>0 ? progress : null}/>
+        : <span role="status">{current?.cancelling ? c.cancelling : current?.reconnecting ? c.reconnecting : current?.initializing ? c.recovering : progressLabel}</span>}
+    </div>}
     {running && progress?.preview && !current?.cancelling && !current?.reconnecting &&
       <p className={tools.status} data-farm-preview>
         {ru?"Предварительно":"Preliminary"} · {progress.preview.name} · +{progress.preview.gain.toLocaleString(ru?"ru":"en",{maximumFractionDigits:2})} DPS
       </p>}
-    {running && progress?.total ? <div className={tools.progress} aria-hidden="true"><i style={{ transform: `scaleX(${Math.min(1, progress.completed / progress.total)})` }} /></div> : null}
     {failure ? <p role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages[failure] ?? (failure === "farm_plan_unavailable" ? c.genericError : c.unavailable)}</p> : null}
     {current?.job?.status === "cancelled" ? <p role="status" className={tools.status}>{c.cancelled}</p> : null}
     {!running && !failure && completed && !invalidBudget && <FarmOutcome result={completed} selected={selected} ru={ru} c={c}/>}
