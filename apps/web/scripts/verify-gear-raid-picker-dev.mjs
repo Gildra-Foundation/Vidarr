@@ -1,0 +1,82 @@
+// One real guest search, four views. Do not persist the visitor cookie or job identifier.
+import assert from "node:assert/strict";
+import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {gunzipSync} from "node:zlib";
+import {setTimeout as delay} from "node:timers/promises";
+import {chromium} from "playwright";
+
+const output=process.argv[2];
+assert(output);
+mkdirSync(output,{recursive:true});
+const host="https://dev.wowarcana.com",endpoint=host+"/api/wow/forever/auction";
+const file=new URL("../../../scripts/forever-auction/reference/controls.json.gz",import.meta.url);
+const profile=JSON.parse(gunzipSync(readFileSync(file)))["mage-fire"];
+const player=profile.raid.parties[0].players[0];
+Object.assign(player,{profession1:"Engineering",profession2:"Tailoring"});
+player.equipment.items[5]={};
+const browser=await chromium.launch();
+const rows=[];
+try{
+  const context=await browser.newContext({reducedMotion:"reduce"}),api=context.request;
+  assert(!(await (await api.get(endpoint)).json()).latest);
+  const post=await api.post(endpoint,{headers:{Origin:host},
+    data:{profile,source:"loot",mode:"full",locations:["onyxias-lair"],slots:[5]}});
+  assert.equal(post.status(),202);
+  const {id}=await post.json();
+  const url=endpoint+"?id="+encodeURIComponent(id);
+  const until=Date.now()+600000;
+  let job;
+  do{
+    await delay(2000);
+    const res=await api.get(url);
+    assert.equal(res.status(),200);
+    job=await res.json();
+  }while(["queued","running"].includes(job.state)&&Date.now()<until);
+  assert.equal(job.state,"done");
+  const other=await browser.newContext();
+  assert.equal((await other.request.get(url)).status(),403);
+  assert.equal((await other.request.get(endpoint)).status(),200);
+  assert.equal((await other.request.get(url)).status(),404);
+  await other.close();
+  for(const lang of ["ru","en"])for(const width of [390,1440]){
+    const page=await context.newPage(),errors=[];
+    page.on("pageerror",error=>errors.push(error.message));
+    await page.setViewportSize({width,height:width===390?844:960});
+    await page.goto(host+(lang==="ru"?"/ru":"")+"/wow/forever/auction",{waitUntil:"domcontentloaded"});
+    if(!rows.length)await page.getByRole("button",{name:"Отклонить"}).click({timeout:15000});
+    const result=page.locator("#auction-results");
+    const change=job.bestDps.changes[0];
+    assert.equal(change.item.id,279047);
+    assert.equal(change.sources[0].boss,"Onyxia");
+    const link=result.locator('a[href="'+change.sources[0].evidence+'"]').first();
+    await link.waitFor({timeout:30000});
+    const icon=result.locator('img').first();
+    await icon.waitFor();
+    assert((await icon.getAttribute("src")).includes("inv_bracer_cloth_raidwarlockhyjalc60_d_01"));
+    assert.equal(await result.locator("[data-drop-rate]").count(),0);
+    await page.evaluate(()=>document.fonts.ready);
+    await page.evaluate(()=>Promise.all([...document.querySelectorAll("#auction-results img")].map(i=>i.decode())));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+    assert.equal(await result.evaluate(e=>e.scrollWidth-e.clientWidth),0);
+    assert.deepEqual(errors,[]);
+    const image="raid-"+lang+"-"+width+".png";
+    await result.screenshot({path:join(output,image),animations:"disabled"});
+    await icon.hover();
+    await page.getByText(change.name,{exact:true}).filter({visible:true}).first().waitFor({timeout:6000});
+    await page.locator("#fa-source").selectOption("loot");
+    const names=[];
+    for(const key of ["barrow-deeps","hyjal-summit","onyxias-lair"]){
+      const box=page.locator("#fa-location-"+key);
+      await box.focus();
+      await box.press("Space");
+      assert(await box.isChecked());
+      names.push(await box.evaluate(e=>e.closest("label")?.textContent || document.querySelector("label[for="+e.id+"]")?.textContent));
+    }
+    assert.deepEqual(errors,[]);
+    rows.push({lang,width,names,image});
+    await page.close();
+    console.log("PASS",lang,width,names);
+  }
+  writeFileSync(join(output,"dev.json"),JSON.stringify({rows,item:279047,npc:10184,withoutCookieHTTP:403,foreignGuestHTTP:404},null,2));
+}finally{await browser.close();}
