@@ -3,6 +3,8 @@ from contextlib import contextmanager
 import gzip
 import hashlib
 import struct
+import statistics
+import math
 import json
 import os
 from pathlib import Path
@@ -101,6 +103,22 @@ class Jobs:
     def __init__(self,state,revision=None):
         self.revision=revision
         self.wake = threading.Event()
+        # A single supervisor writes immutable samples, HTTP threads only read.
+        self.recent_seconds = ()
+        self.started = None
+
+    def wait_seconds(self, ahead):
+        samples = self.recent_seconds
+        if not ahead or len(samples) < 3:
+            return None
+        typical = statistics.median(samples)
+        started = self.started
+        spent = 0 if started is None else max(0, time.monotonic() - started)
+        # Once the running job exceeds the median there is no useful countdown.
+        if spent >= typical:
+            return None
+        return 15 * math.ceil((typical * ahead - spent) / 15)
+
         self.path = Path(state)/"jobs.sqlite"
 
     @contextmanager
@@ -288,6 +306,9 @@ class Jobs:
                 provisional=result.pop("provisional",None)
                 if provisional and row["state"]=="running":
                     result.update(provisional)
+                wait = self.wait_seconds(ahead)
+                if wait:
+                    result["waitSeconds"] = wait
                 return dict(id=job,canResume=can_resume,state=row["state"],reason=row["reason"],ahead=ahead,**result)
 
     def stop(self,job,owner):
@@ -556,6 +577,14 @@ def expiry(snap):
     return min(price_expiry(snap[k]) for k in ("updated","commodityUpdated") if k in snap)
 
 
+def report_search(state, seconds, total=None):
+    # No owner, input, character, job ID or exception text in service logs.
+    print(json.dumps(dict(event="gear_search", game="forever", state=state,
+                          activeMs=round(1000*seconds),
+                          totalMs=None if total is None else round(1000*max(0,total)))),
+          file=sys.stderr, flush=True)
+
+
 def supervise(jobs):
     cleanup_at = 0
     standby = None
@@ -572,6 +601,10 @@ def supervise(jobs):
                                          start_new_session=True)
             jobs.wake.wait(1)
             continue
+        jobs.started = last_progress = time.monotonic()
+        next_check = last_progress + 30
+        previous = None
+        warned = False
         proc,standby=standby,None
         if proc is not None and proc.poll() is None:
             try:
@@ -595,7 +628,18 @@ def supervise(jobs):
                 pass
             with jobs.connect() as db:
                 state = db.execute("SELECT state FROM jobs WHERE id=?",(job,)).fetchone()[0]
-            if state not in ACTIVE or time.monotonic()>=deadline:
+            now = time.monotonic()
+            if now >= next_check and state == "running":
+                next_check = now + 30
+                with jobs.connect() as db:
+                    marker = db.execute("""SELECT json_extract(result,'$.stage'),
+                        json_extract(result,'$.elapsedSeconds') FROM jobs WHERE id=?""", (job,)).fetchone()
+                if marker and tuple(marker) != previous:
+                    previous, last_progress, warned = tuple(marker), now, False
+                elif not warned and now-last_progress >= 120:
+                    report_search("stalled", now-jobs.started)
+                    warned = True
+            if state not in ACTIVE or now>=deadline:
                 if state in ACTIVE:
                     jobs.finish(job,"interrupted","Time limit reached")
                 if proc.poll() is None:
@@ -605,6 +649,14 @@ def supervise(jobs):
                         pass
                 proc.wait()
         jobs.finish(job,"error","Combat worker exited before completing")
+        seconds = time.monotonic()-jobs.started
+        jobs.started = None
+        with jobs.connect() as db:
+            final = db.execute("SELECT state,created FROM jobs WHERE id=?", (job,)).fetchone()
+        if final:
+            if final[0] == "done":
+                jobs.recent_seconds = (*jobs.recent_seconds[-29:], seconds)
+            report_search(final[0], seconds, time.time()-final[1])
 
 
 if __name__=="__main__":
