@@ -33,7 +33,7 @@ import { recheckFarmPlans } from "./recheck";
 import { measureFarmSets, selectFarmPlans } from "./loadouts";
 import {verifyFinalists} from "./finalists";
 import {compareEncounters} from "./compare";
-import { farmMeasurements } from "./measurement";
+import { farmMeasurements, weightedControl } from "./measurement";
 import { parseAuctionGearEncounter } from "../auctionGearScenarios";
 import { confirmFarmImprovements } from "./confirmation";
 import type { GearPlanSimulation } from "../auctionGearPlanner";
@@ -218,21 +218,26 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const limit=settings.mode==="full"?128:32;
   const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>,withoutTier=false, precision=initialPrecision, verifiedEngine="") => farmMeasurements(JSON.stringify([profileFingerprint,withoutTier, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
     async (prepared, simSignal): Promise<GearPlanSimulation> => {
-      const response = await fetch(`${(process.env.ROTATION_WORKER_URL ?? "http://127.0.0.1:58082").replace(/\/$/, "")}/v1/wow/rotation/simulations`, {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json",
-          ...(withoutTier?{"X-Gildra-Set-Control":"midnight-season-2"}:{}),
-          ...(rewards.options.length>limit && !withoutTier && !prepared.changes.length && precision === "auction-candidate" ? { "X-Gildra-Auction-Weights": "1" } : {}) }, cache: "no-store",
-        signal: AbortSignal.any([simSignal, AbortSignal.timeout(50_000)]),
-        body: JSON.stringify({
-          spec: theme.slug, ...encounter, precision,
-          actionListMode: "native", talentLoadout: armory.activeTalentLoadout,
-          armory: { profile: armory.profile, specializations: armory.specializations, equipment: prepared.equipment },
-          ...(prepared.changes.length ? { gearChanges: prepared.changes } : {}),
-        }),
-      });
-      if(withoutTier&&response.headers.get("x-gildra-set-control")!=="midnight-season-2")throw new Error("unverified_set_control");
-      if (!response.ok || response.headers.get("x-gildra-engine") !== "simulationcraft") throw new Error("simulation_unavailable");
-      return nativeGearSimulationMeasurement(await response.json());
+      const run=async(weights:boolean)=>{
+        const response = await fetch(`${(process.env.ROTATION_WORKER_URL ?? "http://127.0.0.1:58082").replace(/\/$/, "")}/v1/wow/rotation/simulations`, {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json",
+            ...(withoutTier?{"X-Gildra-Set-Control":"midnight-season-2"}:{}),
+            ...(weights ? { "X-Gildra-Auction-Weights": "1" } : {}) }, cache: "no-store",
+          signal: AbortSignal.any([simSignal, AbortSignal.timeout(50_000)]),
+          body: JSON.stringify({
+            spec: theme.slug, ...encounter, precision,
+            actionListMode: "native", talentLoadout: armory.activeTalentLoadout,
+            armory: { profile: armory.profile, specializations: armory.specializations, equipment: prepared.equipment },
+            ...(prepared.changes.length ? { gearChanges: prepared.changes } : {}),
+          }),
+        });
+        if(withoutTier&&response.headers.get("x-gildra-set-control")!=="midnight-season-2")throw new Error("unverified_set_control");
+        if (!response.ok || response.headers.get("x-gildra-engine") !== "simulationcraft") throw new Error("simulation_unavailable");
+        return nativeGearSimulationMeasurement(await response.json());
+      };
+      if (rewards.options.length>limit && !withoutTier && !prepared.changes.length && precision === "auction-candidate")
+        return weightedControl(JSON.stringify([profileFingerprint,theme.slug,encounter,process.env.ROTATION_WORKER_URL]),run);
+      return run(false);
     },verifiedEngine);
   const measurements=createMeasurements(encounter);
   const preparedByResult=new WeakMap<GearPlanSimulation,Parameters<typeof measurements.simulate>[0]>();

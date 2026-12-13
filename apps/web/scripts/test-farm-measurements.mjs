@@ -26,3 +26,16 @@ await reused.simulate(baseline,signal);
 assert.deepEqual(reused.stats(),{executions:0,cacheHits:1});
 const changed=farmMeasurements("auxiliary-750",measure,"SimulationCraft new");
 await assert.rejects(changed.simulate(baseline,signal),/simulation_version_changed/);
+
+const {weightedControl}=await import("../lib/wow/gearFarm/measurement.ts");
+const probes=[];
+const trial=(key,engine,dps)=>weightedControl(key,async weights=>{
+  probes.push(weights);
+  return {engine,dps,dpsError:1,iterations:100,confidence:95,...(weights?{auctionWeightsV1:{spec:"test"}}:{})};
+});
+await trial("profile1","v1",100);
+assert.equal((await trial("profile1","v1",100)).auctionWeightsV1.spec,"test");
+await trial("profile2","v1",100);
+await trial("profile1","v2",100);
+await trial("profile1","v2",101);
+assert.deepEqual(probes,[true,false,true,false,true,false,true]);

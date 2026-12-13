@@ -50,3 +50,23 @@ export function farmMeasurements(scope: string, run: FarmSimulation, verifiedEng
   };
   return { simulate, cached, stats: () => { if (records.size) disk?.save([...records]); return { cacheHits: hits, executions }; } };
 }
+
+const controls=new Map<string,{until:number;sample:GearPlanSimulation}>();
+// A weight probe depends on the equipped profile and encounter, not the
+// candidates. Still run an unweighted baseline and reject any drift.
+export async function weightedControl(scope:string, run:(weights:boolean)=>Promise<GearPlanSimulation>) {
+  const prior=controls.get(scope);
+  if(prior && prior.until>Date.now()) {
+    const value=await run(false);
+    const old=prior.sample;
+    if(value.engine===old.engine && value.iterations===old.iterations && value.dps===old.dps &&
+       value.dpsError===old.dpsError && value.confidence===old.confidence)
+      return {...value,auctionWeightsV1:structuredClone(old.auctionWeightsV1)};
+  }
+  const sample=await run(true);
+  if(sample.auctionWeightsV1) {
+    controls.set(scope,{sample:structuredClone(sample),until:Date.now()+600_000});
+    if(controls.size>64) controls.delete(controls.keys().next().value!);
+  }
+  return sample;
+}
