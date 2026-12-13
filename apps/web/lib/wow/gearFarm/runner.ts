@@ -212,12 +212,15 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const encounter = parseAuctionGearEncounter(settings);
   const profileFingerprint = createHash("sha256").update(JSON.stringify(["retail",owner??character.accountId,armory])).digest("hex");
   const precision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
+  // Weights rank the shortlist only. When every option will be simulated
+  // there is no selection decision for the extra stat probes to inform.
+  const limit=settings.mode==="full"?128:32;
   const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>,withoutTier=false) => farmMeasurements(JSON.stringify([profileFingerprint,withoutTier, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
     async (prepared, simSignal): Promise<GearPlanSimulation> => {
       const response = await fetch(`${(process.env.ROTATION_WORKER_URL ?? "http://127.0.0.1:58082").replace(/\/$/, "")}/v1/wow/rotation/simulations`, {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json",
           ...(withoutTier?{"X-Gildra-Set-Control":"midnight-season-2"}:{}),
-          ...(!withoutTier && !prepared.changes.length && precision === "auction-candidate" ? { "X-Gildra-Auction-Weights": "1" } : {}) }, cache: "no-store",
+          ...(rewards.options.length>limit && !withoutTier && !prepared.changes.length && precision === "auction-candidate" ? { "X-Gildra-Auction-Weights": "1" } : {}) }, cache: "no-store",
         signal: AbortSignal.any([simSignal, AbortSignal.timeout(50_000)]),
         body: JSON.stringify({
           spec: theme.slug, ...encounter, precision,
@@ -258,7 +261,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     activities, options: supportsDamage ? rewards.options : [], equipment: armory.equipment, loadout,
     specId: armory.activeSpecializationId, characterLevel: character.level, signal, onProgress: progress,
     simulate, weightContext: { spec: theme.slug, equipped },
-    concurrency: 2, limit: settings.mode === "full" ? 128 : 32, cached: settings.depth ? measurements.cached : undefined,
+    concurrency: 2, limit, cached: settings.depth ? measurements.cached : undefined,
   });
   if (market) market.measured = rewards.options.filter(o => o.offer && o.target.deltaDps !== undefined).length;
   const sets = confirmation.baseline ? await measureFarmSets({
