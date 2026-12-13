@@ -30,7 +30,7 @@ def raid_effects():
 
 def raid_items():
     raw = Path(__file__).with_name("raid-items.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != "2a2c49399773c665594089d35a46154c9b72fe14e1141c2f735947ea0dbeebbd":
+    if hashlib.sha256(raw).hexdigest() != "9b72043c3a0fdb49be3177d4d9c6ea25b06e0ed39ebe15f725ff7fd377242d61":
         raise ValueError("Unexpected Forever raid supplement")
     return json.loads(raw)["items"] + raid_effects()["items"]
 

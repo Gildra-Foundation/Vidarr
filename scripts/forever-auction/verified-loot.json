@@ -6734,6 +6734,13 @@
           "encounterId": 3340
         },
         {
+          "id": 278499,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
           "id": 278537,
           "boss": "Sylvestris Dusksong",
           "npcId": 257638,
@@ -7146,6 +7153,12 @@
           "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
         },
         {
+          "id": 279487,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
           "id": 278222,
           "boss": "Elder Minderel",
           "npcId": 253861,
@@ -7210,6 +7223,27 @@
         },
         {
           "id": 278320,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278321,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278322,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278323,
           "boss": "Elder Minderel",
           "npcId": 253861,
           "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
@@ -7292,7 +7326,42 @@
           "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
         },
         {
+          "id": 278407,
+          "boss": "Council of Thorns",
+          "npcId": 250082,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3347
+        },
+        {
+          "id": 278408,
+          "boss": "Council of Thorns",
+          "npcId": 250082,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3347
+        },
+        {
+          "id": 278409,
+          "boss": "Council of Thorns",
+          "npcId": 250082,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3347
+        },
+        {
           "id": 278443,
+          "boss": "Council of Thorns",
+          "npcId": 250082,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3347
+        },
+        {
+          "id": 278447,
+          "boss": "Council of Thorns",
+          "npcId": 250082,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3347
+        },
+        {
+          "id": 278454,
           "boss": "Council of Thorns",
           "npcId": 250082,
           "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
@@ -7307,6 +7376,13 @@
         },
         {
           "id": 278456,
+          "boss": "Council of Thorns",
+          "npcId": 250082,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3347
+        },
+        {
+          "id": 278457,
           "boss": "Council of Thorns",
           "npcId": 250082,
           "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
@@ -7390,7 +7466,32 @@
           "encounterId": 3348
         },
         {
+          "id": 278507,
+          "boss": "Nythus the Dreambound",
+          "npcId": 250078,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3348
+        },
+        {
+          "id": 278427,
+          "boss": "The Wild King",
+          "npcId": 250079,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
           "id": 278477,
+          "boss": "The Wild King",
+          "npcId": 250079,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278481,
+          "boss": "The Wild King",
+          "npcId": 250079,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278487,
           "boss": "The Wild King",
           "npcId": 250079,
           "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
@@ -7426,7 +7527,7 @@
           "id": 17067,
           "boss": "Onyxia",
           "npcId": 10184,
-          "evidence": "https://wowforeverraid.com/raid-loot#onyxia-onyxia",
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
           "encounterId": 1084
         },
         {

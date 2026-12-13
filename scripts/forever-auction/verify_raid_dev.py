@@ -14,7 +14,7 @@ def verify(folder):
     folder.mkdir(exist_ok=True)
     owner = session()
     raids = {r["id"]:r["count"] for r in read(owner)["locations"] if r["kind"] == "raid"}
-    require(raids == {"barrow-deeps":50, "hyjal-summit":176, "onyxias-lair":17}, "Unexpected DEV raids")
+    require(raids == {"barrow-deeps":50, "hyjal-summit":191, "onyxias-lair":17}, "Unexpected DEV raids")
     base = dict(profile=control("mage-fire", 5), source="loot", mode="full", slots=[5])
     for ids in (["unknown", *raids], ["barrow-deeps"]*2, []):
         try:

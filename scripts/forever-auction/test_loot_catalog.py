@@ -106,10 +106,12 @@ class RaidSources(unittest.TestCase):
         from auctions import Buyouts
         from loot_sources import add_drops, choices, locations, selection
         from variants import raid_items
-        expected = {"hyjal-summit":176, "barrow-deeps":50, "onyxias-lair":17}
+        expected = {"hyjal-summit":191, "barrow-deeps":50, "onyxias-lair":17}
         self.assertEqual({s["id"]:s["count"] for s in choices() if s["kind"]=="raid"}, expected)
         roster = json.loads(VERIFIED.with_name("raid-evidence.json").read_bytes())
         items = {i["id"] for i in raid_items()}
+        self.assertIn(278487, items)
+        self.assertNotIn(291869, items)
         for mode in ("loot", "combined"):
             book = Buyouts([])
             for slug, count in expected.items():

@@ -76,6 +76,10 @@ def review(folder):
                     reason = 'identityConflict'
                 elif len(sources) == 1 and sources[0] != 0:
                     reason = 'needsCorroboration'
+                # Wild God's Blessing grants +47 spell damage against Beasts.
+                # b493565 only contains its Nature resistance.
+                elif i == 291869:
+                    reason = "unmodeledBeastDamage"
                 elif item.get('itemEffects') or item.get('setId') or item.get('procRate'):
                     effects[i] = item
                 else:

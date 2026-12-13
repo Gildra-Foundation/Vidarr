@@ -1,13 +1,13 @@
 {
   "hashes": {
     "https://raw.githubusercontent.com/wowsims/forever/b493565a7fd2627997bb742643b360eb11ef4d6d/assets/database/db.json": "46809bdbf6b220fc0ceef929222374082b16c48b3de92b9b9a7138fd1de7739d",
-    "https://wowforeverraid.com/raid-loot": "401d7e18c507b06cbe17ee39d4b95182c3831c205d20d2c3802a62ab1acebc78",
-    "https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/barrow-deeps/page-data.json": "d5e7ac78129e06baa4e021d8c2c62684bb7fad2890a99b3b55d30eb5c8ce4716",
-    "https://www.neverff.com/wow-forever/raids/barrow-deeps": "8641637c550704c10e864743b44ede1d9145be342320f6175209a8d3fb0f5fb9",
-    "https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/hyjal-summit/page-data.json": "1d2128609bd03d180069dcb966bc979975b48ee866bd5fc297ab2c7f7c82fa13",
-    "https://www.neverff.com/wow-forever/raids/hyjal-summit": "4dc3fbef77f15a1bffbf80830787ac83d1150dd49ca49415d1393c3927896b07",
-    "https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/onyxia-s-lair/page-data.json": "f9a3970d99f10c4ddfd35cc855153701551b259bafe4bc4eb077f3c473eebcfe",
-    "https://www.neverff.com/wow-forever/raids/onyxias-lair": "11202d07730ed0ae553dd339fe599a59da2f365786c92fce8dffc0b37e067a12"
+    "https://wowforeverraid.com/raid-loot": "bf3e7ed4e3d30c582b5d6a0b6bdfd92abe615d21c88fb280843c929d19971650",
+    "https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/barrow-deeps/page-data.json": "19e1b776b1a5d6579ae7a85333a6e8f4eebcb2fc8de98d3df700515e2aea0a21",
+    "https://www.neverff.com/wow-forever/raids/barrow-deeps": "3079b511d6798e4bf0e4d97be494a4564eff3e2fae7a1fc0e3f33852d1fa45aa",
+    "https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/hyjal-summit/page-data.json": "eb392813627a8f3097223d6f2cd34846abad37201c1013a97a79931790d6abe1",
+    "https://www.neverff.com/wow-forever/raids/hyjal-summit": "1c6735634a470c5fb2da58859cee90a784a8e733ae29433612b2f981561eafda",
+    "https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/onyxia-s-lair/page-data.json": "bfdf086aa0d398056a0df1cfe6762a62a2844c9f472c31c65eadeaea384d9d47",
+    "https://www.neverff.com/wow-forever/raids/onyxias-lair": "2d53dd52a6cbb93e192ac035ed335075a58d54c66b929034846f712b5fda8ef4"
   },
   "raids": {
     "barrow-deeps": {
@@ -1136,6 +1136,12 @@
               "supplement": "effects"
             },
             {
+              "id": 278499,
+              "refs": [
+                0
+              ]
+            },
+            {
               "id": 278537,
               "refs": [
                 0
@@ -1699,6 +1705,12 @@
                 0,
                 2
               ]
+            },
+            {
+              "id": 279487,
+              "refs": [
+                0
+              ]
             }
           ]
         },
@@ -1785,11 +1797,23 @@
               ]
             },
             {
+              "id": 278321,
+              "refs": [
+                0
+              ]
+            },
+            {
               "id": 278322,
               "refs": [
+                0,
                 1
-              ],
-              "excluded": "needsCorroboration"
+              ]
+            },
+            {
+              "id": 278323,
+              "refs": [
+                0
+              ]
             },
             {
               "id": 278480,
@@ -1933,11 +1957,41 @@
           ],
           "rows": [
             {
+              "id": 278407,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278408,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278409,
+              "refs": [
+                0
+              ]
+            },
+            {
               "id": 278443,
               "refs": [
                 0,
                 1,
                 2
+              ]
+            },
+            {
+              "id": 278447,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278454,
+              "refs": [
+                0
               ]
             },
             {
@@ -1954,6 +2008,12 @@
                 2
               ],
               "supplement": "effects"
+            },
+            {
+              "id": 278457,
+              "refs": [
+                0
+              ]
             },
             {
               "id": 278506,
@@ -2038,6 +2098,12 @@
                 0,
                 1
               ]
+            },
+            {
+              "id": 278507,
+              "refs": [
+                0
+              ]
             }
           ]
         },
@@ -2049,10 +2115,28 @@
           ],
           "rows": [
             {
+              "id": 278427,
+              "refs": [
+                0
+              ]
+            },
+            {
               "id": 278477,
               "refs": [
                 0,
                 1
+              ]
+            },
+            {
+              "id": 278481,
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": 278487,
+              "refs": [
+                0
               ]
             },
             {
@@ -2092,6 +2176,13 @@
                 1
               ],
               "supplement": "effects"
+            },
+            {
+              "id": 291869,
+              "refs": [
+                0
+              ],
+              "excluded": "unmodeledBeastDamage"
             }
           ]
         }
@@ -2128,6 +2219,7 @@
             {
               "id": 17067,
               "refs": [
+                0,
                 1,
                 2,
                 3
