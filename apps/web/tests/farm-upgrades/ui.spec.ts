@@ -101,7 +101,7 @@ test("progress cancellation and server errors stay usable", async ({ page }, inf
   const state = await mockFarm(page, { status: "running", result: null, progress: { phase: "simulating", completed: 2, total: 31 }, error: null });
   await page.goto(`/?lang=${info.project.metadata.locale}`);
   await page.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click(); await page.getByRole("button", { name: start }).click();
-  await expect(page.getByRole("status")).toContainText("2 / 31");
+  await expect(page.locator("progress + small")).toContainText("2 / 31");
   const cancel = page.getByRole("button", { name: /^(Отменить|Cancel)$/ });
   await cancel.focus(); await page.keyboard.press("Enter");
   await expect(page.getByRole("status")).toContainText(/Подбор отменён|Search cancelled/);
@@ -115,8 +115,8 @@ test("navigation preserves work and restores its completed result", async ({ pag
   const state = await mockFarm(page, { status: "running", result: null, progress: { phase: "simulating", completed: 2, total: 31 }, error: null });
   await page.goto(`/?lang=${info.project.metadata.locale}`);
   await page.getByRole("button", { name: /^(Выбрать все|Select all)$/ }).click(); await page.getByRole("button", { name: start }).click();
-  await expect(page.getByRole("status")).toContainText("2 / 31");
-  await page.reload(); await expect(page.getByRole("status")).toContainText("2 / 31");
+  await expect(page.locator("progress + small")).toContainText("2 / 31");
+  await page.reload(); await expect(page.locator("progress + small")).toContainText("2 / 31");
   state.value = result([good]); await expect(page.locator("[data-farm-verification]")).toHaveCount(1);
   await page.reload(); await expect(page.locator("[data-farm-verification]")).toHaveCount(1);
   expect(state.posts).toHaveLength(1); expect(state.deletes).toBe(0);
@@ -177,6 +177,15 @@ test("only checked equipment slots go to the loot search and recovery", async ({
   await expect(page.locator('[data-upgrade-slot=FINGER_2] input')).toBeEnabled();
   await page.locator('[data-upgrade-slot=FINGER_2] label').click();
   await page.locator('[data-upgrade-slot=WRIST] label').click();
+  const review = page.getByRole("button", { name: /^(Выбранные|Selected) 2/ });
+  await review.focus();
+  await page.keyboard.press("Space");
+  await expect(review).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-upgrade-slot]")).toHaveCount(2);
+  await expect(checked).toHaveCount(2);
+  await review.click();
+  await expect(page.locator("[data-upgrade-slot]")).toHaveCount(16);
+  await expect(checked).toHaveCount(2);
   await page.getByRole("button", { name: start }).click();
   await expect.poll(() => state.posts.length).toBe(1);
   expect(state.posts[0].selectedSlots).toEqual(["WRIST", "FINGER_2"]);
@@ -809,7 +818,7 @@ test("chest search reports a verdict beside the button after progress, with no s
   const outcome=panel.locator("[data-farm-outcome]");
   await panel.locator('[data-upgrade-slot="CHEST"] input').check();
   await button.click();
-  await expect(panel.getByRole("status")).toContainText("1 / 2");
+  await expect(panel.locator("progress + small")).toContainText("1 / 2");
   expect(state.posts[0].selectedSlots).toEqual(["CHEST"]);
   const none=result([]);
   const chest={...good,slotType:"CHEST"};
