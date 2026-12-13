@@ -23,6 +23,16 @@ class Shopping(unittest.TestCase):
             self.assertEqual(book.receipt(dict(finger1=42, finger2=42), Counter({42:1}), 5), (5,(3,)))
             self.assertIsNone(book.receipt(dict(finger1=42, finger2=42), Counter({42:1}), 4))
 
+    def test_same_listing_is_only_purchasable_once(self):
+        lot = row(607066347, 10000, 1)
+        book = Buyouts([lot, dict(reversed(list(lot.items()))), lot.copy()])
+        self.assertEqual(book.quote(42, 1), (10000, (607066347,)))
+        self.assertIsNone(book.quote(42, 2))
+        self.assertEqual(book.counts, {"baseBuyout": 1})
+        for diff in (dict(quantity=True), dict(quantity=2), dict(buyout=0), dict(item={"id": 43})):
+            with self.assertRaises(ValueError):
+                Buyouts([lot, lot | diff])
+
     def test_slot_restrictions(self):
         limits = EquipLimits({1:dict(unique=True), 2:dict(limitCategory=8), 3:dict(limitCategory=8),
                               4:dict(handType=4), 5:{}, 6:{}})
