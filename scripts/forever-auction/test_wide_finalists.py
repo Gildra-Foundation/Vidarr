@@ -18,3 +18,10 @@ class WideFinalists(unittest.TestCase):
         options = {1:["enchanted", "equipped"], 2:["suffix"]}
         self.assertEqual(ranking_fields(Gear(), options), [r for r in FIELDS if r[1] in (0,3,4)])
         self.assertEqual(ranking_fields(Gear(), {}), [])
+
+    def test_first_round_uses_only_the_paired_prefix_and_preserves_paid_choices(self):
+        rows = [(i,(0,[])) for i in range(72)]
+        scores = {i:[i]*32+[-i]*718 for i,_ in rows}
+        self.assertEqual(free_finalists(rows,scores,0,1000,32), rows[::-1][:24])
+        self.assertEqual(free_finalists(rows,scores,1,1000,32), rows)
+        self.assertEqual(free_finalists(rows,scores,0,72,32), rows)

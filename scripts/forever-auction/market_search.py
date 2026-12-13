@@ -242,12 +242,13 @@ def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None,m
     return list(dict.fromkeys([original,*singles[:reserved],*beam,*singles[reserved:]]))[:limit]
 
 
-def free_finalists(rows, scores, budget, domain_size):
+def free_finalists(rows, scores, budget, domain_size, fights=100):
     # Only wide zero-cost searches have a single objective. Rank complete
     # outfits after the paired screen, never individual items or profiles.
-    if budget or domain_size <= 72 or len(rows) <= 8:
+    limit = 24 if fights == 32 else 8
+    if budget or domain_size <= 72 or len(rows) <= limit:
         return rows
-    return sorted(rows, key=lambda row: -statistics.mean(scores[row[0]][:100]))[:8]
+    return sorted(rows, key=lambda row: -statistics.mean(scores[row[0]][:fights]))[:limit]
 
 
 def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick",iterations=750,
@@ -497,6 +498,9 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 screened=candidates
                 samples = measure(candidates,n)
                 kept = survivors(candidates,samples,baseline)
+                if n == 32:
+                    short = dict(zip((g for g,_ in screened), samples, strict=True))
+                    kept = free_finalists(kept, short, budget, domain_size, n)
                 status["pendingCut"+str(n)] = len(candidates)-len(kept)
                 candidates = kept
         status["roundIterations"] = iterations
@@ -579,6 +583,8 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                         if len(rows)<2:
                             break
                         rows = survivors(rows,[scores[g][:n] for g,_ in rows],baseline)
+                        if n == 32:
+                            rows = free_finalists(rows, scores, budget, domain_size, n)
                     rows = free_finalists(rows,scores,budget,domain_size)
                 comparison = dict(bestDps=initial,bestValue=None,scored=len(rows)+int(player.original in quick_gears))
                 for gear,receipt in rows:
