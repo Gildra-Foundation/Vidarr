@@ -14,7 +14,7 @@ class Persistence(unittest.TestCase):
                 body=dict(source="loot",mode="quick",slots=[5])
                 job=jobs.add("alice",body)
                 jobs.take()
-                jobs.checkpoint(job,dict(mode="quick",stage="done",directSearch=True,iterations=750,
+                jobs.checkpoint(job,dict(mode="quick",stage="done",revision="release",expiresAt=9999999999,directSearch=True,iterations=750,
                     domainSize=str(size),domainExhausted=exhausted,scored=size,bestDps={"gain":4},bestValue=None))
                 jobs.finish(job,"done")
                 full=dict(body,mode="full")
