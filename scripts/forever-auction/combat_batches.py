@@ -81,7 +81,11 @@ class Battles:
             and not fight.get("durationVariation") and not fight.get("useHealth")
             and options.get("useLabeledRands") and int(options["randomSeed"]) > 0
         )
-        self.profile = hashlib.sha256(json.dumps(player.request,sort_keys=True,separators=(",",":")).encode()).digest()
+        # measure replaces the entire item vector. Keep all other combat
+        # inputs, and hash the actual target equipment separately below.
+        context = deepcopy(player.request)
+        context["raid"]["parties"][0]["players"][0]["equipment"]["items"] = []
+        self.profile = hashlib.sha256(json.dumps(context,sort_keys=True,separators=(",",":")).encode()).digest()
 
     def measure(self, gears, iterations, encounter=None):
         progressive = self.continue_rounds and encounter is None

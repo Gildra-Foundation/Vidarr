@@ -164,3 +164,24 @@ class PairSearch(unittest.TestCase):
             quick,full=search("quick"),search("full")
             self.assertEqual(quick["bestDps"],full["bestDps"])
             self.assertEqual(quick["bestDps"]["gain"]>0,budget==50000)
+
+    def test_only_identical_target_fights_survive_gear_change(self):
+        from combat_batches import Battles
+        from copy import deepcopy
+        fixture=Picker()
+        fixture.setUp()
+        with TemporaryDirectory() as state:
+            jobs=Jobs(state)
+            jobs.initialize()
+            cache=WeightCache(jobs,"alice","release")
+            player=PlayerGear(fixture.p,fixture.catalog)
+            def hits(p):
+                counts=dict(batches=0,simulationFights=0,cacheHits=0)
+                Battles(Fights(),p,cache,counts).measure([player.original],10)
+                return counts["cacheHits"]
+            self.assertEqual(hits(player),0)
+            changed=deepcopy(player)
+            changed.request["raid"]["parties"][0]["players"][0]["equipment"]["items"][10]={"id":3}
+            self.assertEqual(hits(changed),1)
+            changed.request["encounter"]["duration"]=1234
+            self.assertEqual(hits(changed),0)
