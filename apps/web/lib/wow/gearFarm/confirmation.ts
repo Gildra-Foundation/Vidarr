@@ -1,3 +1,4 @@
+import {boundedMap} from "../gear/boundedMap";
 import { fairFarmOrder } from "./fair";
 import { auctionWeightEstimator, type AuctionWeightContext } from "../auctionGearWeights";
 import type { GearCandidate } from "../gearCandidates";
@@ -104,9 +105,7 @@ export async function confirmFarmImprovements(input: {
     });
   };
   const width = input.concurrency ?? 1;
-  for (let offset = 0; offset < selected.length; offset += width) {
-    await Promise.all(selected.slice(offset, offset + width).map(check));
-  }
+  await boundedMap(selected,width,input.signal,check);
   return { baseline, weighted, simulations, searchLimited: selected.length < options.length, engine: baseline.engine, baselineDps: baseline.dps };
 }
 export const farmSimulationScenario: GearSimulationScenario = "single-target";

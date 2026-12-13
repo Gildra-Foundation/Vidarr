@@ -1,3 +1,4 @@
+import {boundedMap} from "../gear/boundedMap";
 import {checkBudget,checkScope,confirmedGain} from "../gear/recommendation";
 import {retailSlots} from "../gear/slots";
 import {setScan} from "./setScan";
@@ -184,10 +185,10 @@ export async function measureFarmSets(input: Run) {
     const { prepared, costCopper } = prepareFarmSet(input, options);
     const measurement = await input.simulate(prepared, input.signal);
     const plan = describeFarmSet(options, costCopper, baseline, measurement);
-    plans.push({ options, plan, measurement });
     input.progress({ phase: "sets", completed: ++completed, total: jobs.length });
+    return {options,plan,measurement};
   };
-  for (let i=0; i<jobs.length; i+=2) await Promise.all(jobs.slice(i,i+2).map(run));
+  plans.push(...await boundedMap(jobs,2,input.signal,run));
   const ranked = selectFarmPlans(plans,settings);
   const contenders = [...new Set([...(ranked.finalists ?? []), ...plans.sort((a,b)=>b.plan.dps-a.plan.dps)])];
   const checked = scan.checked + [...proposals.values()].filter(rows=>rows.length>1).length - carried;

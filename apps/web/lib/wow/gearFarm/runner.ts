@@ -103,6 +103,11 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const rules = personalVault?[]:requestedFarmRules(settings);
   const week = settings.vault ? await readRaidWeek(character,settings.raidDifficulty,token,signal,true) : settings.thisWeek && rules.some(r => r.slug === "venomous-abyss") ? await readRaidWeek(character, settings.raidDifficulty, token, signal) : undefined;
   if(personalVault&&inventory)requireVaultWeek(inventory,week,Date.now());
+  const supportsDamage = ["melee", "ranged"].includes(theme.role);
+  // Both discoveries use the same validated snapshot and independent sources.
+  const marketRead=supportsDamage&&settings.sources==="combined"
+    ? discoverFarmMarket(input,settings,equipment,character,armory,token,signal).catch(()=>undefined)
+    : undefined;
   // Pool reads across accessible instances. Apply results in the original rule order.
   const sources=rules.map(rule=>{
     const access=farmAccess(rule,character.level,equippedItemLevel);
@@ -196,7 +201,6 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   }
   // Damage simulation only confirms damage specializations. Exact rewards for
   // tanks and healers stay explicitly unmeasured instead of claiming readiness.
-  const supportsDamage = ["melee", "ranged"].includes(theme.role);
   const role = theme.role === "tank" || theme.role === "healer" ? theme.role : undefined;
   if (role) {
     const stats=await readRoleProfile(character,armory.activeSpecializationId,token,signal);
@@ -236,16 +240,16 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const equipped = new Map(equipment.flatMap(e => e.presentation ? [[e.slotType, { ...e.presentation, slotType: e.slotType }] as const] : []));
   let market: GearFarmResult["market"];
   let marketLimited = false, moreMarket = false;
-  if (supportsDamage && settings.sources === "combined") {
+  if (marketRead) {
     progress({ phase: "market", completed: 0, total: 1 });
-    try {
-      const result = await discoverFarmMarket(input, settings, equipment, character, armory, token, signal);
+    const result=await marketRead;
+    signal.throwIfAborted();
+    if(result){
       rewards.options.push(...result.options);
       marketLimited = result.limited;
       moreMarket = result.more;
       market = { status: "available", updatedAt: result.updatedAt, variants: result.options.length, measured: 0 };
-    } catch {
-      signal.throwIfAborted();
+    } else {
       marketLimited = true;
       market = { status: "unavailable", variants: 0, measured: 0 };
     }

@@ -41,3 +41,17 @@ await delay(20);
 await pool("en",live.signal);
 assert.equal(attempts,6);
 console.log("PASS isolated public reads, cancellation, retry and expiry");
+import {boundedMap} from "../lib/wow/gear/boundedMap.ts";
+const order=[];
+assert.deepEqual(await boundedMap([0,1,2],2,live.signal,async i=>{
+  await delay(i===0?30:1);order.push(i);return i;
+}),[0,1,2]);
+assert.deepEqual(order,[1,2,0]);
+const runs=[];
+await assert.rejects(boundedMap([1,2,3],2,live.signal,async i=>{
+  if(i===1)throw Error("stop");
+  await delay(2);runs.push(i);
+}),/stop/);
+assert.deepEqual(runs,[2]);
+await assert.rejects(boundedMap([1,2],2,cancel.signal,async i=>i),{name:"AbortError"});
+console.log("PASS rolling lanes, stable output order, failure drain and abort");
