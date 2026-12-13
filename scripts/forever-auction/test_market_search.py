@@ -146,3 +146,21 @@ class Picker(unittest.TestCase):
                 both=run(Hands(),self.p,self.catalog,book,1,100,[14,15],mode,2)
                 self.assertEqual([x["slot"] for x in both["bestDps"]["changes"]],["MainHand","OffHand"])
                 self.assertEqual(both["bestDps"]["gain"],300)
+
+class PairSearch(unittest.TestCase):
+    def test_slow_pair_beats_two_individual_losses(self):
+        fixture=Picker()
+        fixture.setUp()
+        class Delayed:
+            def score(self,request):
+                ids={x.get("id") for x in request["raid"]["parties"][0]["players"][0]["equipment"]["items"]}
+                n=request["simOptions"]["iterations"]
+                if {2,3} <= ids:
+                    return [1]*min(n,100)+[200]*max(0,n-100)
+                return [80 if ids & {2,3} else 100]*n
+        for budget in (0,40000,50000):
+            def search(mode):
+                return run(Delayed(),fixture.p,fixture.catalog,fixture.book,1,budget,[10,11],mode,750,direct_small=True)
+            quick,full=search("quick"),search("full")
+            self.assertEqual(quick["bestDps"],full["bestDps"])
+            self.assertEqual(quick["bestDps"]["gain"]>0,budget==50000)

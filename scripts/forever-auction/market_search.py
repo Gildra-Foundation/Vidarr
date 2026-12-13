@@ -469,9 +469,11 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 candidates.append((g,receipt))
         return candidates
 
+    # For bounded domains a noisy early fight must never eliminate a pair.
+    screen_rounds = iterations>100 and domain_size>24
     def evaluate(gears):
         candidates = eligible(gears, counts)
-        if mode=="quick" and iterations>100:
+        if mode=="quick" and screen_rounds:
             for n in (32,100):
                 if len(candidates)<2:
                     break
@@ -485,7 +487,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             if mode=="quick" and len(candidates)>2:
                 # The screening round only orders work. Publish complete, paired
                 # fights for the front-runners while the rest are still running.
-                if iterations>100:
+                if screen_rounds:
                     scores={g:statistics.mean(row) for (g,_),row in zip(screened,samples,strict=True)}
                     candidates.sort(key=lambda pair:-scores[pair[0]])
                 leaders={k:status[k] for k in ("bestDps","bestValue")}
@@ -552,7 +554,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 for offset in range(0,len(rows),WINDOW):
                     gears = [g for g,_ in rows[offset:offset+WINDOW]]
                     scores.update(zip(gears,battles.measure(gears,iterations),strict=True))
-                if iterations>100:
+                if screen_rounds:
                     for n in (32,100):
                         if len(rows)<2:
                             break
