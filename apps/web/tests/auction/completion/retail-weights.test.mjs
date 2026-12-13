@@ -143,13 +143,14 @@ async function verify(spec, data) {
   const old=await assembleAuctionGear({...input,baseline:measurement(base),maxNewSimulations:1});
   const dual=await assembleAuctionGear({...input,maxNewSimulations:2});
   const oldDual=await assembleAuctionGear({...input,baseline:measurement(base),maxNewSimulations:2});
+  const batch=await assembleAuctionGear({...input,maxNewSimulations:8});
   const full=await assembleAuctionGear({...input,checkpoint:structuredClone(quick.checkpoint)});
   const oracle=Math.max(...values);
   assert.equal(full.result.exhaustiveComplete,true);
   assert.equal(full.result.comparison.candidateDps,oracle);
   assert.equal(full.result.validCombinations,27);
   const loss=result=>100*(oracle-result.comparison.candidateDps)/oracle;
-  return {spec:spec.slug,errors:combined?.errors,old:loss(old.result),oldDual:loss(oldDual.result),dual:loss(dual.result),weighted:loss(quick.result),full:loss(full.result),seconds,plain:data.empty[0]};
+  return {spec:spec.slug,errors:combined?.errors,old:loss(old.result),oldDual:loss(oldDual.result),dual:loss(dual.result),weighted:loss(quick.result),batch:loss(batch.result),full:loss(full.result),seconds,plain:data.empty[0]};
 }
 
 test("weighted seed resumes to the exact nonlinear winner, even with misleading weights",async()=>{
@@ -168,6 +169,7 @@ if(process.env.GILDRA_WEIGHT_REPORTS) test("replay every native Retail DPS profi
     assert.equal(data.slug,spec.slug);
     rows.push(await verify(spec,data));
   }
+  for(const row of rows) assert(row.batch<=1, row.spec+" exceeded one percent after a batch");
   console.log(JSON.stringify(rows));
 });
 
@@ -208,6 +210,7 @@ if(process.env.GILDRA_AOE_REPORTS) test("paired ratings on five targets with the
     const slopes=Object.fromEntries(data.axes.map((key,i)=>[key,[(base-scores[i*2])/150,(scores[i*2+1]-base)/150]]));
     return {spec:spec.slug,errors:verifyPairs(spec,data,slopes).errors};
   });
+  for(const row of rows) assert(row.batch<=1, row.spec+" exceeded one percent after a batch");
   console.log(JSON.stringify(rows));
 });
 

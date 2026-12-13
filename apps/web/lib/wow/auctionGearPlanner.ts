@@ -441,7 +441,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
     if (checkpoint.pairScores.length !== flatGroups.length || checkpoint.pairScores.some(score => !Number.isFinite(score) || score <= 0) ||
         !Number.isSafeInteger(checkpoint.nextPair) || checkpoint.nextPair < 0) throw new Error("invalid_search_checkpoint");
     if (!Number.isSafeInteger(checkpoint.nextSeed) || checkpoint.nextSeed < 0 ||
-        checkpoint.seedSelections !== null && (!Array.isArray(checkpoint.seedSelections) || checkpoint.seedSelections.length > 6 ||
+        checkpoint.seedSelections !== null && (!Array.isArray(checkpoint.seedSelections) || checkpoint.seedSelections.length > 8 ||
           checkpoint.seedSelections.some(seed => !Array.isArray(seed) || seed.length < 3 || seed.length > slots.length ||
             new Set(seed.map(index => flatGroups[index]?.options[0].candidate.slotType)).size !== seed.length ||
             seed.some(index => !Number.isSafeInteger(index) || index < 0 || index >= flatGroups.length))) ||
@@ -687,6 +687,38 @@ export async function assembleAuctionGear(input: PlannerInput & {
       if (purchase && compatibleSelection(purchase.options)) affordable = trial;
     }
     if (!input.shouldYield?.()) await addSeed(affordable);
+    // With weak or noisy derivatives the best alternate may depend on all
+    // other slots. Vary one slot at a time around the best legal seed.
+    // Leave room for pairs in broad searches, retain full traversal.
+    if (estimateSet && seeds.length && seeds.length<6 && !input.shouldYield?.()) {
+      const first=seeds[0];
+      const neighbors:number[][]=[];
+      for (const slot of rankedBySlot) {
+        const index=first.findIndex(i=>slot.includes(i));
+        if (index<0 || slot.length<2) continue;
+        const alternate=first.slice();
+        alternate[index]=slot[0]===first[index]?slot[1]:slot[0];
+        neighbors.push(alternate);
+      }
+      for(const row of neighbors.map(indices=>({indices,score:jointScore(indices)}))
+        .filter(row=>row.score!==undefined).sort((a,b)=>b.score!-a.score!)) {
+        if (seeds.length>=6 || input.shouldYield?.()) break;
+        input.signal.throwIfAborted();
+        await addSeed(row.indices);
+      }
+    }
+    // When all complete outfits fit into one batch, include multi-slot
+    // alternatives too. The full cursor still covers keeping worn items.
+    const filled=rankedBySlot.filter(slot=>slot.length);
+    if (estimateSet && filled.length>=3 && filled.reduce((n,slot)=>n*slot.length,1)<=8) {
+      let outfits:number[][]=[[]];
+      for(const slot of filled) outfits=outfits.flatMap(prefix=>slot.map(index=>[...prefix,index]));
+      for(const outfit of outfits) {
+        if(seeds.length>=8 || input.shouldYield?.()) break;
+        input.signal.throwIfAborted();
+        await addSeed(outfit);
+      }
+    }
     checkpoint.seedSelections = seeds;
     save();
   }
