@@ -5,11 +5,25 @@ import json
 import os
 from pathlib import Path
 import tempfile
-import threading
+import subprocess
+import sys
+from contextlib import contextmanager
 import time
 
-from market_jobs import Jobs, demos, supervise, validate
+from market_jobs import Jobs, demos, validate
 from variants import MarketCatalog
+
+
+@contextmanager
+def worker():
+    # Keep the temporary database alive until the supervisor has stopped.
+    command = ("from market_jobs import Jobs,supervise; import os; from pathlib import Path; "
+               "supervise(Jobs(os.environ['FOREVER_STATE'],Path('REVISION').read_text().strip()))")
+    with subprocess.Popen([sys.executable,"-c",command]) as process:
+        try:
+            yield
+        finally:
+            process.terminate()
 
 
 def main():
@@ -20,7 +34,6 @@ def main():
         os.environ["FOREVER_STATE"]=state
         jobs=Jobs(state,revision)
         jobs.initialize()
-        threading.Thread(target=supervise,args=(jobs,),daemon=True).start()
 
         def run(i):
             name,profile=profiles[i%len(profiles)]
@@ -64,10 +77,9 @@ def main():
                 nativeGain=(full.get("native") or {}).get("gain"))),flush=True)
             assert abs(gap)<=1 and latency<1
 
-        with ThreadPoolExecutor(max_workers=20) as pool:
-            for count in (1,5,10,20):
-                batch=count
-                list(pool.map(run,range(count)))
+        with worker(), ThreadPoolExecutor(max_workers=20) as pool:
+            for batch in (1,5,10,20):
+                list(pool.map(run,range(batch)))
 
 
 if __name__=="__main__":
