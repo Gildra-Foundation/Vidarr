@@ -1,3 +1,4 @@
+import {boundedMap} from "./gear/boundedMap";
 import "server-only";
 import { contentManifest } from "@gildra/game-data";
 import { getCatalogEntity, getCatalogPage, type CatalogRecord } from "@/lib/api/client";
@@ -126,7 +127,7 @@ export async function lookupGearRecords(ids: number[], locale: "en_US" | "ru_RU"
       known.set(id, hit); return false;
     });
     if (missing.length && !cachedOnly) {
-      const loaded = await lookupGearRecords(missing, locale, classId, maxRequiredLevel, signal);
+      const loaded = await readCatalogPages(missing, locale, classId, maxRequiredLevel, signal, 8);
       signal?.throwIfAborted();
       const found = new Map(loaded.map(record => [record.externalId, record]));
       for (const id of missing) {
@@ -136,14 +137,16 @@ export async function lookupGearRecords(ids: number[], locale: "en_US" | "ru_RU"
     }
     return unique.flatMap(id => known.get(id) ? [known.get(id)!] : []);
   }
-  const result: CatalogRecord[] = [];
-  for (let offset = 0; offset < unique.length; offset += 400) {
-    signal?.throwIfAborted();
-    const pages = await Promise.all(Array.from({length: Math.min(4, Math.ceil((unique.length-offset)/100))}, (_, group) =>
-      getCatalogPage({ externalIds: unique.slice(offset+group*100, offset+(group+1)*100), locale, type: "item", limit: 100, includeTotal: false, itemClassId: classId, maxRequiredLevel, fresh: true, signal })));
-    for (const page of pages) result.push(...page.data);
-  }
-  return result;
+  return readCatalogPages(unique,locale,classId,maxRequiredLevel,signal,4);
+}
+
+async function readCatalogPages(ids:number[], locale:"en_US"|"ru_RU",itemClassId:number|undefined,
+  maxRequiredLevel:number|undefined,signal:AbortSignal|undefined,width:number){
+  const groups=Array.from({length:Math.ceil(ids.length/100)},(_,i)=>ids.slice(i*100,i*100+100));
+  const pages=await boundedMap(groups,width,signal,externalIds=>getCatalogPage({
+    externalIds,locale,type:"item",limit:100,includeTotal:false,itemClassId,maxRequiredLevel,fresh:true,signal
+  }));
+  return pages.flatMap(page=>page.data);
 }
 export async function lookupGearEntities(ids: number[], locale: "en_US" | "ru_RU", signal?: AbortSignal,
   { includeSources = true, auctionCache = false }: { includeSources?: boolean; auctionCache?: boolean } = {}) {
