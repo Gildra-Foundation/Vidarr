@@ -6,6 +6,23 @@ from market_jobs import Jobs
 
 
 class Persistence(unittest.TestCase):
+    def test_missing_market_rows_are_not_zero_prices(self):
+        from live_market import LiveMarket
+        from email.utils import formatdate
+        with TemporaryDirectory() as path:
+            market = LiveMarket(path)
+            market.houses = lambda: {112: {"faction": 3}}
+            stamp = {"Last-Modified": formatdate(usegmt=True)}
+            market.get = lambda key: ({"id": 112}, stamp)
+            with self.assertRaisesRegex(ValueError, "Auction listings unavailable"):
+                market.snapshot(112)
+            market.get = lambda key: ({"id": 112, "auctions": []} if key=="112" else {"_links": {}}, stamp)
+            with self.assertRaisesRegex(ValueError, "Enhancement prices unavailable"):
+                market.snapshot(112, True)
+            self.assertFalse(market.snapshot_path(112, True).exists())
+            self.assertEqual(market.snapshot(112)["auctions"], [])
+
+
     def test_full_reuses_only_exhausted_private_loot(self):
         for size,exhausted,expected in [(24,True,"done"),(25,True,"queued"),(3,False,"queued")]:
             with TemporaryDirectory() as path:

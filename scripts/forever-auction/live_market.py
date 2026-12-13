@@ -84,12 +84,16 @@ class LiveMarket:
         updated = headers.get("Last-Modified")
         if doc.get("id")!=house or not updated or price_expiry(updated)<=time.time():
             raise ValueError("Blizzard has no recent price snapshot for this house")
+        if not isinstance(doc.get("auctions"), list):
+            raise ValueError("Auction listings unavailable. Choose another auction house.")
         snapshot = dict(updated=updated,house=house,region=REGION,ruleset=RULESET,auctions=doc["auctions"])
         if enhanced:
             products,metadata = self.get(f"{house}/commodities")
             stamp = metadata.get("Last-Modified")
             if not stamp or price_expiry(stamp)<=time.time():
                 raise ValueError("No recent prices for permanent enhancements")
+            if not isinstance(products.get("auctions"), list):
+                raise ValueError("Enhancement prices unavailable. Try without enhancements.")
             snapshot.update(commodities=products["auctions"],commodityUpdated=stamp)
         with tempfile.NamedTemporaryFile(dir=self.state,delete=False) as tmp:
             try:

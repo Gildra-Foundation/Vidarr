@@ -562,7 +562,10 @@ export function ForeverPicker({lang}:{lang:Lang}) {
       {pending ? <div className={styles.status}><AuctionProgress key={job.id} stageKey={(job.stage??job.state)+String(job.roundIterations??"")} locale={lang} label={stage} counted={progress}/>
         <AtlasButton variant="secondary" disabled={busy} onClick={cancel}>{t("Stop search","Остановить")}</AtlasButton></div> :
         <p role="status">{job.state==="done"?(job.domainExhausted?t("All eligible combinations checked.","Проверены все допустимые сочетания."):
-          t("Quick search complete.","Быстрый подбор завершён.")):t("Search incomplete.","Поиск не завершён.")} {job.reason==="Auction offers changed. Run the search again." ? t(job.reason,"Лоты изменились. Запустите поиск заново.") : job.reason}</p>}
+          t("Quick search complete.","Быстрый подбор завершён.")):t("Search incomplete.","Поиск не завершён.")} {job.reason==="Auction offers changed. Run the search again." ? t(job.reason,"Лоты изменились. Запустите поиск заново.")
+          : job.reason==="Auction listings unavailable. Choose another auction house." ? t(job.reason,"Список лотов недоступен. Выберите другой аукцион.")
+          : job.reason==="Enhancement prices unavailable. Try without enhancements." ? t(job.reason,"Цены на улучшения недоступны. Попробуйте без чар и камней.")
+          : job.reason}</p>}
       {!pending && job.canResume && <AtlasButton variant="secondary" disabled={busy} onClick={resume}>
         {t("Resume search","Продолжить подбор")}</AtlasButton>}
       {job.primary && <p>{t("Main encounter","Основной бой")} · {encounterName(job.primary)}</p>}
