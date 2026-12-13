@@ -37,6 +37,7 @@ def review(folder):
     finder = fetch('finder', FINDER)
     raids = {}
     gear = {}
+    effects = {}
     for slug, roster in json.loads((HERE/'raid-evidence.json').read_bytes()).items():
         zone = zones[key(roster['name'])]
         path = slug.replace('onyxias', 'onyxia-s') + '/'
@@ -76,15 +77,15 @@ def review(folder):
                 elif len(sources) == 1 and sources[0] != 0:
                     reason = 'needsCorroboration'
                 elif item.get('itemEffects') or item.get('setId') or item.get('procRate'):
-                    reason = 'effectOrSet'
+                    effects[i] = item
                 else:
                     if i in gear:
                         raise ValueError(f'Review shared item {i}')
                     gear[i] = item
-                rows.append(dict(id=i, refs=sources, **({'excluded': reason} if reason else {})))
+                rows.append(dict(id=i, refs=sources, **({"supplement":"effects"} if i in effects else {}), **({'excluded': reason} if reason else {})))
             bosses[boss] = dict(urls=list(refs), rows=rows)
         raids[slug] = dict(zoneId=zone, bosses=bosses)
-    return dict(hashes=hashes, raids=raids), dict(items=list(gear.values()))
+    return dict(hashes=hashes, raids=raids), dict(items=list(gear.values())), dict(items=list(effects.values()), owned=[db[278476]])
 
 
 if __name__ == '__main__':
@@ -93,7 +94,7 @@ if __name__ == '__main__':
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
     args.folder.mkdir(exist_ok=True)
-    for name, result in zip(('raid-proof', 'raid-items'), review(args.folder)):
+    for name, result in zip(('raid-proof', 'raid-items', 'raid-effects'), review(args.folder)):
         out = HERE/(name+'.json')
         if args.write:
             out.write_text(json.dumps(result, indent=2, ensure_ascii=False)+'\n')

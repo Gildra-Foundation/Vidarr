@@ -1,0 +1,380 @@
+{
+  "api": "https://nether.wowhead.com/forever/tooltip/",
+  "revision": "b493565a7fd2627997bb742643b360eb11ef4d6d",
+  "records": [
+    {
+      "id": 17064,
+      "icon": "inv_misc_monsterscales_15",
+      "sha256": "2da26a00548afdb222a643b94b7ad606fe5cafba3c47084758c986c47c5c83d0",
+      "ownedOnly": false
+    },
+    {
+      "id": 17067,
+      "icon": "inv_misc_book_07",
+      "sha256": "e975f7bfb4bcad978c869f690d1385a33f36b64f3d2dbd5878d88d2039fdf791",
+      "ownedOnly": false
+    },
+    {
+      "id": 17068,
+      "icon": "inv_axe_09",
+      "sha256": "318578e7998673d9c3976f99fceb7e7e5b3dd3083599b283d04fa4c19fa7c36e",
+      "ownedOnly": false
+    },
+    {
+      "id": 17075,
+      "icon": "inv_sword_18",
+      "sha256": "42a93fb8e0b5e81b4e911ab2ed57021a7aae4712a11ffeebe755229e0e5a6791",
+      "ownedOnly": false
+    },
+    {
+      "id": 18202,
+      "icon": "inv_misc_monsterclaw_04",
+      "sha256": "6315cb90ce94fe80c53ddc4bc7bb39a50d1ba2677714a2b7ae4d6c96aad3a1f1",
+      "ownedOnly": false
+    },
+    {
+      "id": 18203,
+      "icon": "inv_misc_monsterclaw_04",
+      "sha256": "92dfbea956b0ecfb34e86c7cd3853180b87c057320d7307600d11c1c9dbd03dc",
+      "ownedOnly": false
+    },
+    {
+      "id": 18204,
+      "icon": "inv_misc_cape_07",
+      "sha256": "e0992ee0614f8da49e43f6f4d9a8282439f35950f33d087b1ef54b51253725a1",
+      "ownedOnly": false
+    },
+    {
+      "id": 18205,
+      "icon": "inv_belt_12",
+      "sha256": "368e299e176b87fd196ae3d51dec13b940326850a224997866c2f031dae0b975",
+      "ownedOnly": false
+    },
+    {
+      "id": 228162,
+      "icon": "inv_sword_13",
+      "sha256": "60d1398f82aafd3583a8520aadde806d4f851a38c1fb9469ab55ada6b2f63da9",
+      "ownedOnly": false
+    },
+    {
+      "id": 278202,
+      "icon": "inv_polearm_2h_emeralddreamoutdoor_d_01",
+      "sha256": "5c03d4526e80b68335338ed35d2f38a98b780cdb054702e6fbea167665c5ad73",
+      "ownedOnly": false
+    },
+    {
+      "id": 278208,
+      "icon": "spell_lifegivingseed",
+      "sha256": "10ab26c3fc2c2898f5fb24502c90269cd754aa4356542b4ed386d1508c0139c2",
+      "ownedOnly": false
+    },
+    {
+      "id": 278211,
+      "icon": "inv_boots_05",
+      "sha256": "59a6b5760027357d8e0a6890542eea5d790f194ee114e5ae5b8861ed504d0250",
+      "ownedOnly": false
+    },
+    {
+      "id": 278216,
+      "icon": "inv_shield_1h_raidhyjalc60_d_01",
+      "sha256": "1d2c7b692ebb2d7d1b030afb4a1160eb0265682f88f06f53974fec445de49db4",
+      "ownedOnly": false
+    },
+    {
+      "id": 278217,
+      "icon": "inv_axe_2h_raidhyjalc60_d_01",
+      "sha256": "ad6036d4b900fac9cd080aff41ac1c8afd2c9712da45bdb3cf788c3d414f5c59",
+      "ownedOnly": false
+    },
+    {
+      "id": 278218,
+      "icon": "inv_sword_1h_raidhyjalc60_d_01",
+      "sha256": "be96556078d1f1b82665b6ddd7589f924e5bd4cb406e1d0c0c79fbce7ffb3090",
+      "ownedOnly": false
+    },
+    {
+      "id": 278219,
+      "icon": "inv_bow_1h_raidhyjalc60_d_01",
+      "sha256": "42f6018914c55dc0200f2e77032ee25f42183b820ae82729834f10b6fb218d95",
+      "ownedOnly": false
+    },
+    {
+      "id": 278224,
+      "icon": "inv_sword_1h_raidhyjalc60_d_01",
+      "sha256": "180d3eb3ac1db18e4d723b8cc2b95710b1c6c990d5e3e033fd4bf060ac51dd36",
+      "ownedOnly": false
+    },
+    {
+      "id": 278229,
+      "icon": "inv_staff_2h_raidhyjalc60_d_01",
+      "sha256": "d25dcb62b486c6915cca214305fc83872c7ad289ab2ed695c8c427929cbfd64f",
+      "ownedOnly": false
+    },
+    {
+      "id": 278236,
+      "icon": "inv_chest_cloth_42",
+      "sha256": "43e71553badb73013bcff08e3df17e6782a448158c121465a1b9e735201be0eb",
+      "ownedOnly": false
+    },
+    {
+      "id": 278237,
+      "icon": "inv_misc_bandana_01",
+      "sha256": "c6ae699abfb32d8cc32a50513f2986f20c4118618c5f8b3e9cfe8da2c1e0bc0b",
+      "ownedOnly": false
+    },
+    {
+      "id": 278238,
+      "icon": "inv_boots_04",
+      "sha256": "02a0bd32def55af91c5dc59d7a0b73238a541e0d53f8b3fc1e6ab4048dd57cf3",
+      "ownedOnly": false
+    },
+    {
+      "id": 278250,
+      "icon": "inv_bracer_12",
+      "sha256": "ffff19c7eb918c02c3f1797f97c3775e23ed64ccba15b964907235738fb0398c",
+      "ownedOnly": false
+    },
+    {
+      "id": 278258,
+      "icon": "inv_helmet_01",
+      "sha256": "2eb7be2f16db9d2462df1011d19ab77e785343aa12b6676de298c16ef000ba84",
+      "ownedOnly": false
+    },
+    {
+      "id": 278259,
+      "icon": "inv_cape_leather_raidroguehyjalc60_d_01",
+      "sha256": "c959079e7fc982f4984296ae3b7154e3241a00ebc68ef4c88dc17a277225bfe5",
+      "ownedOnly": false
+    },
+    {
+      "id": 278264,
+      "icon": "inv_gauntlets_22",
+      "sha256": "147d3aa71d506dbd7ef6c162a175c9ad234a982a645f0fc7d49a6745a8331ee4",
+      "ownedOnly": false
+    },
+    {
+      "id": 278278,
+      "icon": "inv_misc_book_02",
+      "sha256": "8a59e2030bced55980acf08914c4a979881673a5fb1a27ca4fa9132d65846cf5",
+      "ownedOnly": false
+    },
+    {
+      "id": 278298,
+      "icon": "inv_jewelry_necklace_22",
+      "sha256": "f3cdf6cab1d7347477635c6b6b448871d217a1d42651a669c35291948fb0948a",
+      "ownedOnly": false
+    },
+    {
+      "id": 278299,
+      "icon": "inv_shirt_17",
+      "sha256": "1f3a86f761f4b423edd721a8aa34059b69fe3107fe25317b5a8556208665ffc3",
+      "ownedOnly": false
+    },
+    {
+      "id": 278304,
+      "icon": "ability_druid_eclipse",
+      "sha256": "377129e22f269cd3a49454d648b931ff3a06fa3e54e775c49d44ae2907655cd7",
+      "ownedOnly": false
+    },
+    {
+      "id": 278316,
+      "icon": "inv_boots_plate_07",
+      "sha256": "0daba5f5d95e82b920667de1e9726d88db6a228434c4c55b07f223ec4b4cb2ea",
+      "ownedOnly": false
+    },
+    {
+      "id": 278419,
+      "icon": "inv_elemental_primal_life",
+      "sha256": "f54870027a9340a4f19af97d906a3df6d9c4a1477fdb84fd4ac8ec558f890c15",
+      "ownedOnly": false
+    },
+    {
+      "id": 278436,
+      "icon": "inv_pants_03",
+      "sha256": "b939bd7cb8969568e51c09857cdffe535ce4fe74508a83ccb08582a0b0aec131",
+      "ownedOnly": false
+    },
+    {
+      "id": 278440,
+      "icon": "spell_nature_diseasecleansingtotem",
+      "sha256": "711997ea72d102ddffd2f573eeb37d974e272a109d1365f29bdb197968a69f49",
+      "ownedOnly": false
+    },
+    {
+      "id": 278456,
+      "icon": "inv_boots_cloth_04",
+      "sha256": "f33065ec10daf2039386eeeb7d653531ab764b3a51c808d026ddec1157a84470",
+      "ownedOnly": false
+    },
+    {
+      "id": 278461,
+      "icon": "inv_weapon_shortblade_39",
+      "sha256": "e988cd3795d132029687539357274d759828c09a8175c21d9c5586623bf021a6",
+      "ownedOnly": false
+    },
+    {
+      "id": 278476,
+      "icon": "inv_misc_herb_nightmareseed",
+      "sha256": "765ab34754a34ea6854c3b82dda726efd0ab21128469f6d4cb86eb230acf6020",
+      "ownedOnly": true
+    },
+    {
+      "id": 278480,
+      "icon": "inv_boots_cloth_02",
+      "sha256": "09e03c4a5889c5da9dbc79520b7c7a1fe5fffa7470be4f97ccc7e4087a2f09e1",
+      "ownedOnly": false
+    },
+    {
+      "id": 278501,
+      "icon": "inv_boots_cloth_11",
+      "sha256": "7015d99bcdb92b2f2ac4fe8e2a37aa95207f2bbb808fd8207964dead8d211540",
+      "ownedOnly": false
+    },
+    {
+      "id": 278503,
+      "icon": "inv_boots_cloth_15",
+      "sha256": "b62d7501c6dc91f5dbd985287febd604c740a97641e9f105457bda407c78260e",
+      "ownedOnly": false
+    },
+    {
+      "id": 278504,
+      "icon": "spell_shadow_evileye",
+      "sha256": "c92210049da8e5db5ce3c0fb9b6771f369b27aab02cc5538488e12697cf2361a",
+      "ownedOnly": false
+    },
+    {
+      "id": 278506,
+      "icon": "inv_misc_root_02",
+      "sha256": "552e22290ecc07dcf3c7c3b98ef52bcf4a4073af1fcb9c99f82b7a18188d7682",
+      "ownedOnly": false
+    },
+    {
+      "id": 278551,
+      "icon": "inv_mace_08",
+      "sha256": "337d901ea899e48223ffa53b767219d2f142f55556cc78e579a708dd00622727",
+      "ownedOnly": false
+    },
+    {
+      "id": 278661,
+      "icon": "inv_sword_2h_raidbarrowc60_d_01",
+      "sha256": "ed046539df66c113ede053231300887a08149930ed92e9dc4ac68f61289859f6",
+      "ownedOnly": false
+    },
+    {
+      "id": 278929,
+      "icon": "inv_helm_leather_skybornec60_b_01",
+      "sha256": "ddd9e44ab5133e2f32abf7c0bacc5ab2e4f29a418a0ffe451e3ea63aa56d4893",
+      "ownedOnly": false
+    },
+    {
+      "id": 278936,
+      "icon": "inv_misc_bandana_03",
+      "sha256": "314fb0b6ee52a56b8da3e781e86adecc25b8debbd64d22a558d61884ef535782",
+      "ownedOnly": false
+    },
+    {
+      "id": 278938,
+      "icon": "inv_gauntlets_10",
+      "sha256": "d0ee65909ba2a0dc719978a46d06e20f12e6ce062398d6af8ba311a7b376c9da",
+      "ownedOnly": false
+    },
+    {
+      "id": 278939,
+      "icon": "spell_nature_web",
+      "sha256": "542630041437daff3e0add7c2386341763b790d05cd803222e8e26043f7ac33b",
+      "ownedOnly": false
+    },
+    {
+      "id": 278963,
+      "icon": "inv_relics_totemofrebirth",
+      "sha256": "dbce28fd0cc1c713a4d5a1c1f533d892b854d02df97c0d7d628a75556f148a35",
+      "ownedOnly": false
+    },
+    {
+      "id": 279488,
+      "icon": "inv_pants_cloth_08",
+      "sha256": "ca8171bbbfe3bc4ed5b06df74b2f4b3bb1bb4014a912e39dd7961c7ca48205be",
+      "ownedOnly": false
+    },
+    {
+      "id": 279493,
+      "icon": "inv_gauntlets_32",
+      "sha256": "ab49d9e52814d178a3f909bf346d3f3a16ae554718316c8f1d291cf819a4b1e8",
+      "ownedOnly": false
+    },
+    {
+      "id": 280206,
+      "icon": "inv_mace_2h_raidbarrowc60_d_01",
+      "sha256": "fcaf7f0874ee39b88c38712d003dc9a1b1fd63fe0f650ea0a79c565e2345db5c",
+      "ownedOnly": false
+    },
+    {
+      "id": 280213,
+      "icon": "inv_jewelry_ring_45",
+      "sha256": "a56197821cf7693216753dfad0c77bea817afb2176ff7ce2e3ed3f08905d2afa",
+      "ownedOnly": false
+    }
+  ],
+  "spells": {
+    "16908": "770edcd12ffc9f94baf5d58e66c3d3bc63c671ef9c45d988ba688f148b2d0277",
+    "17330": "b1865f8ae569816ef01e6bcfb0bd4bd3538faebbb5159a6f9887b06a0c574829",
+    "17490": "0732c1533db2c019d0d31ff7b45f20ab5505eab2ecf65dff9e777d0f7d085fd6",
+    "18681": "f670e7cc8b52f7ecab6f9d269a9edf6d1b2504bebc23dba899193c0b34a86622",
+    "22639": "996c74e52f5a4fc7aaf92f40f3b1a77d0481f01ca61bba8e5b06d9c2d0823c4d",
+    "22640": "852a4179a5c7e8bffd8d539b440d42c3e0ebc584972f2842c38ff33c3d92c74a",
+    "22648": "06871eac14cee4267691dd8e0093ed396265dc68e635ac9270028b5f6eea4c72",
+    "22649": "514885fa9f5843c8403f4e449a7a4f33592ab4b257e3d6b10e3d9b24469c6072",
+    "1292684": "fb07b152fc1ceec50afe6148e658770ebec49a2d59c7bc4f4c0e8ccbf75302e4",
+    "1293069": "2cda5c92f12abdaeb0d02f8558ca14c0101744b696ceb1057e82bb43eec349c2",
+    "1294777": "21bd0bd414c91d7522b0d4cbe37aa519838b67c66155b7d4180242dd998db7ad",
+    "1294786": "c102eaa8d2d60c94023f5a67a8a81d5cd9b9a15d407a4f6356f0adbbc64aa9a8",
+    "1298478": "87bef687746486d42e5ef1b841f6725c8b858cfb655b6cfa2226348624fc51ca",
+    "1298502": "57b0fbfc703c3a4ecb17c2cea409c641d3a20132826df91196925c1168054611",
+    "1298505": "8b2584d14ac694646cc43a1eb2be0865bd8f862325df7d99a5d423c773f83c81",
+    "1300925": "34515cee56a8d26ce492a5c9c35f24de99821f1765d78418ed6ad8ea81cf53fd",
+    "1305394": "bdb89004a0b40475bb8c432c5bf217f9729e0ecd35a94a21b25eea4b83a1b49c",
+    "1305398": "c88a0252fceb222172abc7d86bda28a4f22bc36ef03ff7132337a5e685b89161",
+    "1305405": "c00968a7e74e0f7b6652b32de928286be9c7793f7293c695ea6b8ead65d17a04",
+    "1305416": "114eb85fa7b010b76b14bc0beb6aa0f2bf210cbd50144ee40419659954198fa0",
+    "1305426": "45723d9564ed4039eab540c8adc26e23d65e1ff13547b35c583a74a5e115c283",
+    "1305718": "0fbfe6a017022421231906021d64ffd38d4c170ff3b9c27edb18181c6e50ada7",
+    "1305732": "8e880900372f565a7ea840fa4d5e4568438840b942f0beb43c20f89e9f2352e3",
+    "1306076": "8fc90275b96f288b76cbe204b49c26959308572f4dd51892e1aee0be22ee93d9",
+    "1306362": "d47c1635fa0a7568a5c953ac24c3033a7f8c973096cb6cede8721685ec92b9dc",
+    "1306607": "f9b46e7d6898cf43e270c3720b247e1b09fa0fbcabeea0f2820419b6e0e523f9",
+    "1306622": "232a0222474aed61a3e8175b7fc44651d060f4b4dbd521f75030bcba013de6a2",
+    "1306650": "c947c1297003313e46df39f3c79cafad845872a384618292508549567e80b9a6",
+    "1306672": "b4e5350278c13496d40f8e5b2dba7802b4b571b1e7c87e8d302d9f16d7f5748b",
+    "1306676": "2c6b81cf3950b778e0e6dc4f1a3e0b5a51db7ea5a7401a974e1ffb8c1aa41a59",
+    "1306680": "b20765c2aed5d02d7e1920498a63923b81a2204c920dfbfa26a6d868e5cb2bdb",
+    "1306681": "a2a391213e843bab8d5ba03a5b1180a167c9c11e2c45d98bd6e099b478be64c9",
+    "1306682": "5dfbbe8971e191d4fa6a04cc777ad1dcc49c662e15908497d46517f76a84ca5d",
+    "1306686": "e1c8be16e28f722a717495e35b8fd7a3516c56b4c99f8489d48d2058152bc246",
+    "1306687": "44cbc0acd1162af504060bdbf19008897193b0b35ed641243a655b164569bc94",
+    "1306759": "28cdfd191e739937368672e10c91e3d56cc16db68b09787cf0a614c41a3b8d27",
+    "1306765": "57bfdea4d887b4ada03f37b1603b01c47a743ed13935009b33bbc45cd4e1bd7d",
+    "1306786": "51ad3ed7905c142513d4c182b2958392df1ad09fc301be8dae370f9d4f493d58",
+    "1306900": "e325ef3bfcd0a60297606fa03eb4cdd882808b632fbda0eb6d86be8a4a7e6f7a",
+    "1306908": "a4e9317f39edc416c834df8b53da2d037f36744a80b4267f0b31a48cfff6adab",
+    "1306933": "be4cf21d657a692d1c09888b77bf19f2317525220047e95b76646cfede327771",
+    "1307014": "7981429234dc3ffc0b82b1a6a2f94405ab6800756eb25b373b57eb51ec81bdc7",
+    "1307208": "3561095d9c7113c797302f5e8a064ba82dbe275f23202c147b7094a0879fac00",
+    "1307288": "88e80a7df1cb2c1c559fa37700c9f55b34c3915fc027f57e60b9e91dcdfd449f",
+    "1307508": "49d203cda0d1ad09674bd42db5f838cd2367fb3bcb12bf2f0980a68da1f1fc3e",
+    "1307509": "81ca2dff68cb4f1e9d31dc73c195e80c5bb8c34fe9e28c272cc50138de611684",
+    "1307519": "77bd686365c30159587487fa702e2bf6d47aad017b54f2906cfd919600b1632c",
+    "1307696": "87373cdedaf82c6c754a1bc8299b51f1c50bffb998add3296eb89275bd83d7bd",
+    "1307791": "0fc56c97aa13bac1f43dd92f8c97fb22f7e285148151d26248b480f681bb4a69",
+    "1307792": "4204f1a99cd87288adc4573fb2d04d1377244a15d20217270c6bba4d8d3532d1",
+    "1307940": "bd1e826369a3ff9dda38e9ccb67e415c48c2e1fc92ac57e727cb9412cc0fe2d5",
+    "1308020": "2c651bbb8b4ede64a03cbd298496e30c8f300e1231b5e282305ebd7a2492ab34",
+    "1308022": "73c59c9ec47ca4cf610c2e643c1b760fb9ded066c96cca7e762ad9aab750bee3",
+    "1308118": "f10a2b20078139d15195e423f2b241bcdf95c11c6507b5de3693835642dd0287",
+    "1308128": "b11bca0aed4b7041bd854a9c27189228556b92045bd1b303cc15c3d021fca2e4",
+    "1308237": "a353a0e2ad34af7e561b29f212ca8d3514ccb9b963be51d0c3cf44a4936aca05",
+    "1308843": "7a6794b3eb43769a57f1baf95f5ca4cf0f9a8e8643c83ada06783b4a4480c681",
+    "1308910": "72799cc8a827844b7294ed37f122a827e62a0fcc181c0efacef3367dd6735e7d",
+    "1308939": "de4948406c583f5c1afcca72959298b69a3569b4a0c86c7a61e62532441e2b20",
+    "1314828": "e9711898a07065186cdb2a6244e8e451c0034e095a311dca7ec5c0909e0bfeae"
+  }
+}

@@ -27,7 +27,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 277172,
@@ -108,7 +108,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             }
           ]
         },
@@ -197,7 +197,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 279497,
@@ -270,7 +270,7 @@
                 0,
                 1
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278938,
@@ -279,7 +279,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278939,
@@ -288,7 +288,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278942,
@@ -330,7 +330,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278667,
@@ -359,7 +359,7 @@
                 0,
                 1
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278930,
@@ -537,7 +537,7 @@
                 0,
                 1
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278202,
@@ -546,7 +546,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278203,
@@ -595,7 +595,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278209,
@@ -620,7 +620,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278212,
@@ -709,7 +709,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278217,
@@ -718,7 +718,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278236,
@@ -727,7 +727,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278237,
@@ -736,7 +736,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278238,
@@ -745,7 +745,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278239,
@@ -786,7 +786,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278251,
@@ -874,7 +874,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278254,
@@ -911,7 +911,7 @@
               "refs": [
                 0
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278259,
@@ -920,7 +920,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278260,
@@ -943,7 +943,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278266,
@@ -1027,7 +1027,7 @@
                 0,
                 1
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278219,
@@ -1036,7 +1036,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278220,
@@ -1090,7 +1090,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278280,
@@ -1133,7 +1133,7 @@
               "refs": [
                 0
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278537,
@@ -1228,7 +1228,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278420,
@@ -1285,7 +1285,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278508,
@@ -1383,7 +1383,7 @@
                 0,
                 1
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278438,
@@ -1404,7 +1404,7 @@
                 0,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278441,
@@ -1425,7 +1425,7 @@
                 0,
                 1
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278545,
@@ -1457,7 +1457,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             }
           ]
         },
@@ -1475,7 +1475,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278445,
@@ -1581,7 +1581,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278300,
@@ -1622,7 +1622,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278305,
@@ -1750,7 +1750,7 @@
               "refs": [
                 0
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278317,
@@ -1798,7 +1798,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278501,
@@ -1806,7 +1806,7 @@
                 0,
                 1
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278541,
@@ -1845,7 +1845,7 @@
               "refs": [
                 0
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278389,
@@ -1953,21 +1953,21 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278506,
               "refs": [
                 0
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 279488,
               "refs": [
                 0
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 279490,
@@ -2016,7 +2016,7 @@
               "refs": [
                 0
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278464,
@@ -2091,7 +2091,7 @@
                 0,
                 1
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             }
           ]
         }
@@ -2123,7 +2123,7 @@
                 2,
                 3
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 17067,
@@ -2132,7 +2132,7 @@
                 2,
                 3
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 17068,
@@ -2142,7 +2142,7 @@
                 2,
                 3
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 17075,
@@ -2152,7 +2152,7 @@
                 2,
                 3
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 17078,
@@ -2179,7 +2179,7 @@
                 2,
                 3
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 18422,
@@ -2219,7 +2219,7 @@
                 0,
                 1
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 228165,
@@ -2265,7 +2265,7 @@
                 1,
                 2
               ],
-              "excluded": "effectOrSet"
+              "supplement": "effects"
             },
             {
               "id": 278552,
