@@ -13,15 +13,24 @@ import type { EquippedFarmItem } from "./planner";
 import { matchesFarmSpec } from "./drops";
 import { prepareFarmSet } from "./loadouts";
 
+import {marketPages} from "./marketPages";
+const pages=marketPages<{options:FarmSimulationOption[];limited:boolean;more:boolean;updatedAt:string}>();
+
 export async function discoverFarmMarket(input: GearFarmInput, settings: GearFarmSettings, equipment: EquippedFarmItem[],
-  character: BattleNetCharacter, armory: BattleNetSimulationSnapshot, token: string, signal: AbortSignal) {
+  character: BattleNetCharacter, armory: BattleNetSimulationSnapshot, token: string, signal: AbortSignal, owner?:string) {
   if (settings.sources !== "combined" || !settings.budgetGold) throw new Error("market_disabled");
   const full = settings.mode === "full";
   const context = await createAuctionGearContextFromSnapshot({
     characterSlug: input.characterSlug, locale: input.locale, scenario: settings.scenario ?? "single-target",
     budgetCopper: settings.budgetGold * 10000, selectedSlots: settings.selectedSlots, objective: "dps",
   }, character, armory, token, signal, () => {});
-  const key = JSON.stringify([context.profileFingerprint,context.market.id,input.locale,settings.budgetGold,settings.selectedSlots]);
+  assertFreshMarket(context.market);
+  // market.id covers every offer, quantity, variant and price. Only the
+  // requested page is reusable. A deeper search still advances discovery.
+  const key = JSON.stringify([owner??character.accountId,character.id,context.profileFingerprint,context.market.id,input.locale,settings.budgetGold,settings.selectedSlots,full]);
+  const pageKey=JSON.stringify([key,settings]);
+  const cached=pages.read(pageKey);
+  if(cached) return cached;
   for (const [k,v] of checkpoints) if(v.until<=Date.now()) checkpoints.delete(k);
   const previous = checkpoints.get(key);
   checkpoints.delete(key);
@@ -66,5 +75,7 @@ export async function discoverFarmMarket(input: GearFarmInput, settings: GearFar
     if (options.length >= limit) { more = limited = true; break; }
     options.push(option);
   }
-  return { options, limited, more, updatedAt: context.market.sourceUpdatedAt };
+  const page={options,limited,more,updatedAt:context.market.sourceUpdatedAt};
+  if(options.length && options.length<=96) pages.save(pageKey,page);
+  return page;
 }

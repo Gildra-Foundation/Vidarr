@@ -66,3 +66,13 @@ assert.equal(reads,2);
 const down=sourcePool(async()=>{reads++;throw Error("game catalog is temporarily unavailable");},()=>true);
 await assert.rejects(down("instance",live.signal),/temporarily unavailable/);
 assert.equal(reads,4);
+
+const {marketPages}=await import("../lib/wow/gearFarm/marketPages.ts");
+const pages=marketPages();
+const page={limited:true,options:[{target:{itemId:5}}]};
+pages.save("account1-snapshot1-depth0",page,10);
+page.options[0].target.deltaDps=100;
+pages.read("account1-snapshot1-depth0",20).options.length=0;
+assert.deepEqual(pages.read("account1-snapshot1-depth0",20),{limited:true,options:[{target:{itemId:5}}]});
+for(const key of ["account2-snapshot1-depth0","account1-snapshot2-depth0","account1-snapshot1-depth1"])assert.equal(pages.read(key,20),undefined);
+assert.equal(pages.read("account1-snapshot1-depth0",120010),undefined);

@@ -107,7 +107,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const supportsDamage = ["melee", "ranged"].includes(theme.role);
   // Both discoveries use the same validated snapshot and independent sources.
   const marketRead=supportsDamage&&settings.sources==="combined"
-    ? discoverFarmMarket(input,settings,equipment,character,armory,token,signal).catch(()=>undefined)
+    ? discoverFarmMarket(input,settings,equipment,character,armory,token,signal,owner).catch(()=>undefined)
     : undefined;
   // Pool reads across accessible instances. Apply results in the original rule order.
   const sources=rules.map(rule=>{
