@@ -252,7 +252,11 @@ class Jobs:
                                    (row["created"],)).fetchone()[0] if row["state"]=="queued" else 0
                 can_resume = row["state"] in ("cancelled","interrupted") and bool(db.execute(
                     "SELECT 1 FROM resume WHERE job=? AND expiry>? AND revision=?",(job,time.time(),self.revision)).fetchone())
-                return dict(id=job,canResume=can_resume,state=row["state"],reason=row["reason"],ahead=ahead,**json.loads(row["result"]))
+                result=json.loads(row["result"])
+                provisional=result.pop("provisional",None)
+                if provisional and row["state"]=="running":
+                    result.update(provisional)
+                return dict(id=job,canResume=can_resume,state=row["state"],reason=row["reason"],ahead=ahead,**result)
 
     def stop(self,job,owner):
         with self.connect() as db:

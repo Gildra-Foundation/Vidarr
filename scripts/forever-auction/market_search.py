@@ -475,15 +475,37 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             for n in (32,100):
                 if len(candidates)<2:
                     break
+                screened=candidates
                 samples = measure(candidates,n)
                 kept = survivors(candidates,samples,baseline)
                 status["pendingCut"+str(n)] = len(candidates)-len(kept)
                 candidates = kept
         status["roundIterations"] = iterations
         if candidates:
-            scores = measure(candidates,iterations)
-            for (g,receipt),samples in zip(candidates,scores,strict=True):
-                consider(g,receipt,samples,status)
+            if mode=="quick" and len(candidates)>2:
+                # The screening round only orders work. Publish complete, paired
+                # fights for the front-runners while the rest are still running.
+                if iterations>100:
+                    scores={g:statistics.mean(row) for (g,_),row in zip(screened,samples,strict=True)}
+                    candidates.sort(key=lambda pair:-scores[pair[0]])
+                leaders={k:status[k] for k in ("bestDps","bestValue")}
+                status.update(roundTotal=len(candidates),roundDone=0)
+                offset=0
+                while offset<len(candidates):
+                    size=2 if offset==0 else WINDOW
+                    rows=candidates[offset:offset+size]
+                    measured=battles.measure([g for g,_ in rows],iterations)
+                    for (g,receipt),values in zip(rows,measured,strict=True):
+                        consider(g,receipt,values,leaders)
+                    offset+=len(rows)
+                    status.update(roundDone=offset,provisional=dict(leaders))
+                    event("simulate",True)
+                status.pop("provisional")
+                status.update(leaders)
+            else:
+                scores = measure(candidates,iterations)
+                for (g,receipt),samples in zip(candidates,scores,strict=True):
+                    consider(g,receipt,samples,status)
             counts["scored"] += len(candidates)
         if player.original in gears:
             counts["scored"] += 1

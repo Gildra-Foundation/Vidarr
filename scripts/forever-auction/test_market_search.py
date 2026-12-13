@@ -56,6 +56,16 @@ class Picker(unittest.TestCase):
             self.assertFalse(search(direct_small=True,limit=1)["directSearch"])
             self.assertFalse(search(direct_small=True,resume=original)["directSearch"])
 
+    def test_quick_preview_only_contains_final_precision_winners(self):
+        rows=[]
+        result=run(Fights(),self.p,self.catalog,self.book,1,40000,[10,11],"quick",150,
+                   direct_small=True,publish=lambda row:rows.append(dict(row)))
+        partial=[row for row in rows if row.get("provisional")]
+        self.assertTrue(partial)
+        self.assertTrue(all(row["roundIterations"]==150 and row["earlyCursor"]==0 for row in partial))
+        self.assertEqual(partial[-1]["provisional"]["bestDps"],result["bestDps"])
+        self.assertNotIn("provisional",result)
+
     def test_every_raw_stat_at_both_steps_and_seeds_with_private_cache(self):
         with TemporaryDirectory() as state:
             jobs=Jobs(state)
