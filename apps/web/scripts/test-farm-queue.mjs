@@ -114,7 +114,7 @@ for (const age of [100,46_000]) {
   const store=createGearFarmJobStore({now:()=>clock});
   store.enqueue("active",()=>new Promise(resolve=>{finish=resolve;}));
   const add=(name,mode)=>store.enqueue(name,async()=>result,{
-    scope:{...scope,mode,selectedSlots:["CHEST"]},clientRequestId:clock+":"+crypto.randomUUID()});
+    scope:parseFarmScope({...scope,mode,selectedSlots:["CHEST"]}),clientRequestId:clock+":"+crypto.randomUUID()});
   const large=add("large","full");
   clock+=age;
   const small=add("small","quick");

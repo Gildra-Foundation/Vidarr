@@ -174,7 +174,7 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
       job.task = task;
       // Reserve up to 45 seconds of priority for narrow quick runs. Stable
       // sorting preserves FIFO ties and leaves an active tank reservation alone.
-      const rank = (entry: Job) => entry.createdAt + (entry.scope?.mode === "quick" &&
+      const rank = (entry: Job) => entry.createdAt + (entry.scope && entry.scope.mode !== "full" &&
         (entry.scope.selectedSlots?.length ?? 99) <= 2 ? 0 : 45_000);
       queue.push(job.id);
       queue.sort((a,b) => rank(jobs.get(a)!) - rank(jobs.get(b)!));
