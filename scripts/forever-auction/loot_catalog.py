@@ -213,7 +213,7 @@ def audit(database,secondary=True,*,terrace=True):
     if set(raids)!={"barrow-deeps","hyjal-summit","onyxias-lair"}:
         raise ValueError("Review changed raid list")
     raw_proof = (HERE/"raid-proof.json").read_bytes()
-    if hashlib.sha256(raw_proof).hexdigest() != "f85687d6bffa53881c760d41909b7e13ee3c7285f5df15289b31410abf952c73":
+    if hashlib.sha256(raw_proof).hexdigest() != "cb493bd65b36b22ab0ebd792f99b2fe7deb0647b11f4b738219402273d6d6974":
         raise ValueError("Review updated raid tables")
     proof = json.loads(raw_proof)["raids"]
     remaining = {i["id"] for i in raid_items()}
