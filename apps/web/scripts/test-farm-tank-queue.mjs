@@ -48,17 +48,20 @@ try {
   assert.deepEqual(attempts[0],attempts[1]);
   attempts = [];
   await assert.rejects(run("saturated",1),/simulation_busy/);
-  assert.equal(attempts.length,2);
+  assert.equal(attempts.length,3);
+  assert.deepEqual(attempts[0],attempts[1]);
+  assert.deepEqual(attempts[1],attempts[2]);
+  attempts = [];
   await assert.rejects(run("transport",1),/transport/);
   assert.equal((await run("build",1)).status,503);
-  assert.equal(attempts.length,4);
+  assert.equal(attempts.length,2);
   const stop = new AbortController();
   const pending = run("cancel",1,stop.signal);
   await tick();
   stop.abort();
   await assert.rejects(pending,{name:"AbortError"});
   assert.equal((await run("build",1)).status,503);
-  assert.equal(attempts.length,6);
+  assert.equal(attempts.length,4);
   console.log("PASS retry only explicit busy, exact payload, bounded wait, abort and transport failure");
 } finally {
   globalThis.fetch = original;
