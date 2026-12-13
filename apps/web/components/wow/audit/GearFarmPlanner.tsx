@@ -312,7 +312,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     </div>}
     {running && progress?.preview && !current?.cancelling && !current?.reconnecting &&
       <p className={tools.status} data-farm-preview>
-        {ru?"Предварительно":"Preliminary"} · {progress.preview.name} · +{progress.preview.gain.toLocaleString(ru?"ru":"en",{maximumFractionDigits:2})} DPS
+        {ru?"Предварительно":"Preliminary"} · {progress.preview.name} · +{progress.preview.gain.toLocaleString(ru?"ru":"en",{maximumSignificantDigits:4})}{progress.preview.percentOf ? "% "+progress.preview.percentOf : " DPS"}
       </p>}
     {failure ? <p role="alert" className={tools.alert}><AlertTriangle aria-hidden="true" />{messages[failure] ?? (failure === "farm_plan_unavailable" ? c.genericError : c.unavailable)}</p> : null}
     {current?.job?.status === "cancelled" ? <p role="status" className={tools.status}>{c.cancelled}</p> : null}

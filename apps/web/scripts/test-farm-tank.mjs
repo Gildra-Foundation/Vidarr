@@ -96,7 +96,7 @@ function option(id,slotType,gain) {
 }
 async function alternatives(mode,capacity="1",owner) {
   let active=0,peak=0,health=0;
-  const calls=[],progress=[],controller=new AbortController();
+  const calls=[],progress=[],previews=[],controller=new AbortController();
   const options=[option(3,"FEET",30),option(2,"WRIST",20),option(1,"FEET",10),option(4,"FEET",5)];
   options[3].target.tank=safe.tank;
   if(mode.startsWith("repeat")){
@@ -146,7 +146,8 @@ async function alternatives(mode,capacity="1",owner) {
   };
   try{
     const {executions:n,cacheHits}=await measureTanks(options,{activeSpecializationId:268,equipment:{equipped_items:[]}},[],"brewmaster-monk",
-      controller.signal,p=>progress.push(p),owner);
+      controller.signal,p=>progress.push(p),owner,o=>previews.push(o.target.itemId));
+    assert.deepEqual(previews.sort(),options.filter(o=>routeTarget(o.target)).map(o=>o.target.itemId).sort());
     assert.equal(health,1);
     assert.equal(active,0);
     assert.equal(peak,capacity==="2" && calls.length>1?2:1);

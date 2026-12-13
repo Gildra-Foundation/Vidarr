@@ -29,7 +29,7 @@ export function tankReading(row:{engine:string;iterations:number;tank?:Reading;f
 // Compare one replacement per slot in each round. Only the first eligible
 // option in the original EHP order can win, even if an earlier trial failed.
 async function compareTankOptions(options:FarmSimulationOption[],signal:AbortSignal,
-  measure:(option:FarmSimulationOption,alternate:boolean)=>Promise<TankTrial[]>,canQualify:boolean,capacity:1|2) {
+  measure:(option:FarmSimulationOption,alternate:boolean)=>Promise<TankTrial[]>,canQualify:boolean,capacity:1|2,qualified?:(option:FarmSimulationOption)=>void) {
   const slots=new Map<string,FarmSimulationOption[]>();
   for(const option of options){
     const slot=option.target.slotType;
@@ -52,7 +52,9 @@ async function compareTankOptions(options:FarmSimulationOption[],signal:AbortSig
           const trials=await measure(option,round>0);
           signal.throwIfAborted();
           if(trials.length)option.target.tank=trials;
-          if(!canQualify||round+1===queue.length||supportsRoleRoute(option.target))slots.delete(slot);
+          const eligible=canQualify && supportsRoleRoute(option.target);
+          if(eligible)qualified?.(option);
+          if(!canQualify||round+1===queue.length||eligible)slots.delete(slot);
         }catch(error){
           failed=true;
           throw error;
@@ -117,7 +119,7 @@ function privateSamples(owner?:string){
 }
 
 export async function measureTanks(options:FarmSimulationOption[],armory:BattleNetSimulationSnapshot,
-  loadout:GearLoadoutItem[],spec:string,signal:AbortSignal,progress:(p:FarmProgress)=>void,owner?:string) {
+  loadout:GearLoadoutItem[],spec:string,signal:AbortSignal,progress:(p:FarmProgress)=>void,owner?:string,qualified?:(option:FarmSimulationOption)=>void) {
   // Role searches hide the DPS precision selector. A 99-fight probe missed
   // adverse magic damage in both reference tanks, so always confirm the swap.
   // A fresh control must confirm the engine before prior samples can be reused.
@@ -243,7 +245,7 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
     if(!ruledOut && baselines.has("mixed") && (!alternate || trials.length===2))
       await append(["mixed"]);
     return trials;
-  },canQualify,capacity);
+  },canQualify,capacity,qualified);
   history.save();
   progress({phase:"simulating",completed:executions,total:executions});
   return {executions,cacheHits};

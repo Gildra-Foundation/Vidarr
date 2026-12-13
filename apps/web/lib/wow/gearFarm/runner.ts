@@ -6,7 +6,7 @@ import {resolveInventory} from "./inventory";
 import {assertInventoryProfile,type InventoryExport} from "../gear/simcImport";
 import {hasAtonement,holyTalents} from "./holyTalents";
 import {readRoleProfile} from "./roleModel";
-import { roleComparison } from "./role";
+import { roleComparison, supportsRoleRoute } from "./role";
 import { expandRaidTokens } from "./tokens";
 import {requireVaultWeek} from "./vaultExport";
 import { readRaidWeek } from "./weekly";
@@ -35,7 +35,7 @@ import {verifyFinalists} from "./finalists";
 import {compareEncounters} from "./compare";
 import { farmMeasurements, weightedControl } from "./measurement";
 import { parseAuctionGearEncounter } from "../auctionGearScenarios";
-import { confirmFarmImprovements } from "./confirmation";
+import { confirmFarmImprovements, type FarmSimulationOption } from "./confirmation";
 import type { GearPlanSimulation } from "../auctionGearPlanner";
 import { nativeGearSimulationMeasurement } from "../gearSimulation";
 import type { FarmActivity, FarmProgress, GearFarmInput, GearFarmResult } from "./types";
@@ -209,7 +209,19 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       stats?.spec===256?{...stats,grace:hasAtonement(armory.activeTalentLoadout)}:stats;
     for(const option of rewards.options) option.target.roleGain=roleComparison(option.target,role,profile);
   }
-  const tankRuns=role==="tank"?await measureTanks(rewards.options,armory,loadout,theme.slug,signal,progress,owner):{executions:0,cacheHits:0};
+  const available = new Set(activities.filter(a=>a.access==="level_condition_met").map(a=>a.id));
+  let preview: FarmProgress["preview"];
+  const consider = ({target,offer,activityId}: FarmSimulationOption) => {
+    const gain = target.roleGain?.model?.percent;
+    if (offer || !available.has(activityId) || !gain || gain <= (preview?.gain ?? 0) || !supportsRoleRoute(target)) return;
+    preview = {name:target.name, gain, percentOf:role==="tank"?"EHP":"HPS"};
+  };
+  if (role==="healer") {
+    rewards.options.forEach(consider);
+    if (preview) progress({phase:"simulating",completed:1,total:1,preview});
+  }
+  const tankRuns=role==="tank"?await measureTanks(rewards.options,armory,loadout,theme.slug,signal,
+    p=>progress(preview ? {...p,preview} : p),owner,consider):{executions:0,cacheHits:0};
   const encounter = parseAuctionGearEncounter(settings);
   const profileFingerprint = createHash("sha256").update(JSON.stringify(["retail",owner??character.accountId,armory])).digest("hex");
   const initialPrecision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
