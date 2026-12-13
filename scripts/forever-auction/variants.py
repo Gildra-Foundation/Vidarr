@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import hashlib
 import json
+from pathlib import Path
 
 from auctions import positive_int
 
@@ -20,6 +21,13 @@ class Variant:
         return {"id": self.base}
 
 
+def raid_items():
+    raw = Path(__file__).with_name("raid-items.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "2a2c49399773c665594089d35a46154c9b72fe14e1141c2f735947ea0dbeebbd":
+        raise ValueError("Unexpected Forever raid supplement")
+    return json.loads(raw)["items"]
+
+
 class MarketCatalog:
     def __init__(self, items, suffixes, enchants=()):
         self.items = {r["id"]: r for r in items}
@@ -34,6 +42,10 @@ class MarketCatalog:
         if hashlib.sha256(data).hexdigest() != CATALOG_SHA256:
             raise ValueError("Unexpected Forever market catalog")
         document = json.loads(data)
+        extra = raid_items()
+        if {i["id"] for i in document["items"]}.intersection(i["id"] for i in extra):
+            raise ValueError("Raid supplement overlaps base database")
+        document["items"].extend(extra)
         return cls(document["items"], document["randomSuffixes"], document["enchants"])
 
     def resolve(self, payload):

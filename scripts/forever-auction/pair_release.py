@@ -16,20 +16,32 @@ EYE_PAIR = {
 }
 
 
+RAID_PAIR = {
+    "score": "cb1d2ab21d1491543a0b599ba032c973f3cc1c07616a4658354491c4e2c52381",
+    "set-delta": "233b70c26d314450fd316e710551a5fd06d172761ff4d6db991ea10eb6d3d3ae",
+}
+
+
 def checksum(path):
     with path.open("rb") as binary:
         return hashlib.file_digest(binary, "sha256").hexdigest()
 
 
-def effect_revision(bundle):
+def effect_revision(bundle, *, require_raids=False):
     marker = bundle / "PAIR-RATES"
     builds = {REVISION: PAIR, EYE_REVISION: EYE_PAIR}
+    if require_raids:
+        builds = {EYE_REVISION: RAID_PAIR}
     if not marker.exists():
-        if any((bundle/name).is_file() and checksum(bundle/name) in {pair[name] for pair in builds.values()}
+        if require_raids:
+            raise ValueError("Missing raid combat build")
+        if any((bundle/name).is_file() and checksum(bundle/name) in {pair[name] for pair in (*builds.values(), RAID_PAIR)}
                for name in PAIR):
             raise ValueError("Missing DEV effect manifest")
         return None
     revision = marker.read_text().strip()
+    if revision == EYE_REVISION and checksum(bundle/"score") == RAID_PAIR["score"]:
+        builds[EYE_REVISION] = RAID_PAIR
     if (revision not in builds or
             (bundle/"WOWSIMS-REVISION").read_text().strip() != WOWSIMS or
             any(checksum(bundle/name) != digest for name, digest in builds[revision].items())):

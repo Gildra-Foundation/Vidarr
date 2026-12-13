@@ -41,6 +41,18 @@ class PairReleaseTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 effect_revision(self.root)
 
+    def test_raids_require_matching_binaries(self):
+        from pair_release import EYE_REVISION, PAIR
+        self.marker.write_text(EYE_REVISION)
+        with patch("pair_release.EYE_PAIR", PAIR):
+            with self.assertRaises(ValueError):
+                effect_revision(self.root, require_raids=True)
+        with patch("pair_release.RAID_PAIR", PAIR):
+            self.assertEqual(effect_revision(self.root, require_raids=True), EYE_REVISION)
+            (self.root/"set-delta").write_bytes(b"old")
+            with self.assertRaises(ValueError):
+                effect_revision(self.root, require_raids=True)
+
     def test_matched(self):
         self.assertEqual(effect_revision(self.root), REVISION)
 

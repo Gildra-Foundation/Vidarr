@@ -14,6 +14,12 @@ trap 'rm -rf -- "$scratch"' EXIT
 git -C "$checkout" archive -o "$scratch/source.tar" "$revision" proto sim assets buf.yaml go.mod go.sum LICENSE
 tar xf "$scratch/source.tar" -C "$scratch"
 (cd "$scratch" && git apply "$here/slot-bonus.patch")
+# Bind the same reviewed raid records to both combat binaries.
+printf '%s  %s\n' 2a2c49399773c665594089d35a46154c9b72fe14e1141c2f735947ea0dbeebbd "$here/../raid-items.json" | sha256sum -c -
+cp "$here/../raid-items.json" "$scratch/assets/database/raid-items.json"
+cp "$here/raid_items.go" "$scratch/assets/database/"
+sed -i '/^[[:space:]]*return db$/i\    appendRaidItems(db)' "$scratch/assets/database/loader.go"
+grep -q 'appendRaidItems(db)' "$scratch/assets/database/loader.go"
 mkdir -p "$scratch/cmd/gildra-probe" "$scratch/bundle"
 cp "$here/score.go" "$scratch/cmd/gildra-probe/main.go"
 (cd "$scratch" && buf generate --template '{"version":"v2","plugins":[{"local":"protoc-gen-go","out":"sim/core","opt":["Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb"]}]}'

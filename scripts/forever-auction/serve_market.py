@@ -85,6 +85,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    from pair_release import effect_revision
+    effect_revision(Path(__file__).with_name("reference-engine"), require_raids=True)
     state=Path(os.environ["FOREVER_STATE"])
     revision=Path(__file__).with_name("REVISION").read_text().strip()
     jobs=Jobs(state,revision)
