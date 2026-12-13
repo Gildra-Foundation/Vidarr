@@ -139,3 +139,12 @@ for(const change of [m=>delete m.echo,m=>m.echo.rating++,m=>m.echo.trials.pop(),
 for(const echo of [0,NaN,-.1,Infinity])assert(!healingTrial(257,{...stats,echo},true,verifiedHoly));
 assert(!healingTrial(256,{...stats,echo:.2},true));
 console.log("PASS Echo cadence, residual balance, rating bands, mastery-sensitive routes and corrupted saves");
+
+const {itemProbe}=await import("../lib/wow/gearFarm/itemProbe.ts");
+const {talentSpecThemes:themesForItems}=await import("../lib/talentSpecThemes.ts");
+for(const theme of themesForItems){
+  const probe=themesForItems.find(t=>t.slug===itemProbe(theme));
+  assert.equal(probe.classId,theme.classId);
+  if(theme.role==="healer") assert(["melee","ranged"].includes(probe.role));
+  else assert.equal(probe.slug,theme.slug);
+}

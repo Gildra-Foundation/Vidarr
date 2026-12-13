@@ -1,3 +1,4 @@
+import {itemProbe} from "./itemProbe";
 import "server-only";
 import {comparisonCopy} from "@/lib/wow/gear/comparisonCopy";
 import {talentSpecThemes} from "@/lib/talentSpecThemes";
@@ -68,7 +69,7 @@ export async function resolveInventory(data:InventoryExport,input:Parameters<typ
       expanded.push({...probe,rank,offer:{...probe.offer,bonusIds:rank.bonusIds}});
     }
   }
-  const metadata=await resolveAuctionVariants({farmBuild:roleBuildFor(theme.role),offers:expanded.map(({slot,offer})=>({slot,offer})),spec:theme.slug,
+  const metadata=await resolveAuctionVariants({farmBuild:roleBuildFor(theme.role),offers:expanded.map(({slot,offer})=>({slot,offer})),spec:itemProbe(theme),
     characterLevel:character.level,parallelBatches:true,batchLimit:64,signal});
   const accepted=new Set<number>();
   const originals=new Set<string>();

@@ -1,3 +1,4 @@
+import {itemProbe} from "./itemProbe";
 import { catalystOutputs, upgradeSteps,highWatermark } from "./resources";
 import { fairFarmOrder } from "./fair";
 import "server-only";
@@ -407,13 +408,13 @@ export async function resolveFarmRewards(input: {
     ...probes.map((probe) => ({ offer: probe.offer, slot: slot(probe.target.slotType) })),
   ];
   const farmBuild=roleBuildFor(theme.role,live.build);
-  const metadata = await resolveAuctionVariants({farmBuild, offers:requests, parallelBatches: true, batchLimit: 64, spec: theme.slug, characterLevel: character.level, signal,
+  const metadata = await resolveAuctionVariants({farmBuild, offers:requests, parallelBatches: true, batchLimit: 64, spec: itemProbe(theme), characterLevel: character.level, signal,
   onProgress: (completed, total) => input.onProgress?.({ phase: "rewards", completed, total }) });
   const season = currentGearSeason();
-  // Some healer profiles cannot initialize SimC's attack-only item probe.
+  // Some tank profiles cannot initialize SimC's attack-only item probe.
   // Read only static variant facts with a same-class probe in that case.
   // The actual spec still gates item drops, stats, equipment and the role model.
-  if (["healer","tank"].includes(theme.role) && [...metadata.variants.values()].every(row=>row.error==="item_resolution_failed")) {
+  if (theme.role==="tank" && [...metadata.variants.values()].every(row=>row.error==="item_resolution_failed")) {
     const sibling=talentSpecThemes.find(t=>t.classId===theme.classId && ["melee","ranged"].includes(t.role));
     if (sibling) {
       const retry=await resolveAuctionVariants({farmBuild,offers:requests,parallelBatches:true,batchLimit:64,spec:sibling.slug,characterLevel:character.level,signal});
