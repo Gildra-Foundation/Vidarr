@@ -44,6 +44,9 @@ def candidates(player, book):
 
 def verify(bundle, database, report):
     catalog = MarketCatalog.load(database)
+    from raid_engine import check_bundle, combat_catalog
+    check_bundle(bundle)
+    catalog = combat_catalog(bundle, catalog)
     zones = [slug for slug, zone in locations().items() if zone["drops"]]
     missing = {(slug, row["id"], row["npcId"]) for slug in zones for row in locations()[slug]["drops"]}
     players = dict(profiles(catalog))
@@ -75,7 +78,7 @@ def verify(bundle, database, report):
                              sampleHash=hashlib.sha256(json.dumps(first).encode()).hexdigest()))
             if len(rows) % 100 == 0:
                 print(len(rows), "items replayed", flush=True)
-    data = dict(engine=WOWSIMS, catalog=CATALOG_SHA256, loot=hashlib.sha256(VERIFIED.read_bytes()).hexdigest(),
+    data = dict(engine=catalog.engine_revision, catalog=hashlib.sha256((bundle/"db.json").read_bytes()).hexdigest(), loot=hashlib.sha256(VERIFIED.read_bytes()).hexdigest(),
                 iterations=ITERATIONS, seed=3241701, scope="Compatibility and repeatability only. Not a DPS estimate.",
                 additionalControl="warrior-fury with RaceOrc for Horde-only drops",
                 profiles=used, rows=rows, missing=sorted(missing))
