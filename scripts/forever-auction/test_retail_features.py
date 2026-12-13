@@ -179,6 +179,7 @@ class Parity(unittest.TestCase):
     def test_screening_continues_at_first_unused_seed_only_for_fixed_duration(self):
         class SeedStream(CombatPool):
             def score_many(self,requests):
+                self.sizes = [r["simOptions"]["iterations"] for r in requests]
                 return [list(range(int(r["simOptions"]["randomSeed"]),
                                    int(r["simOptions"]["randomSeed"])+r["simOptions"]["iterations"]))
                         for r in requests]
@@ -191,6 +192,7 @@ class Parity(unittest.TestCase):
             battles = Battles(SeedStream(None),player,None,counts)
             for n in (32,100,750):
                 self.assertEqual(battles.measure([player.original],n)[0],list(range(1701,1701+n)))
+            self.assertEqual(battles.scorer.sizes,[325,325] if not variation else [750])
             self.assertEqual(counts["simulationFights"],expected)
             other = deepcopy(self.p["encounter"])
             other["duration"] += 5

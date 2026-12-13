@@ -1,5 +1,6 @@
 """Independent ForeverSims sensitivity check for passive drops on its own presets."""
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from copy import copy, deepcopy
 import json
@@ -449,8 +450,12 @@ def compare(bundle,spec,player,book,swaps,iterations=750,seed=3241701,empty=Fals
     if expected_result is not None and native_justice.ITEM in trial_gear.values():
         expected_result = native_justice.expected(spec, candidate, slot, trial, expected_result)
     with source as data, Scorer(bundle,data) as scorer:
-        before = scorer.score(engine,control)
-        after = scorer.score(engine,trial)
+        # Independent streams keep the secondary check within the same two
+        # CPU lanes as the main search, which has already closed by this point.
+        with Scorer(bundle,data) as other, ThreadPoolExecutor(max_workers=1) as pool:
+            pending = pool.submit(other.score,engine,trial)
+            before = scorer.score(engine,control)
+            after = pending.result()
         if verify:
             with Scorer(bundle,data) as replay:
                 if replay.score(engine,trial)!=after or replay.score(engine,control)!=before:

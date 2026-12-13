@@ -112,7 +112,20 @@ class Battles:
                 req["encounter"] = deepcopy(encounter)
             requests.append(req)
         if requests:
-            samples = dict(zip(missing,batch(self.scorer,requests),strict=True))
+            # For an odd batch the last loadout otherwise occupies one stream
+            # alone. Keep the same seed sequence, including any screening offset.
+            split = progressive and len(requests)%2 and requests[-1]["simOptions"]["iterations"]>=200
+            if split:
+                first=requests[-1]["simOptions"]
+                second=first.copy()
+                first["iterations"]//=2
+                second["iterations"]-=first["iterations"]
+                second["randomSeed"]=str(int(first["randomSeed"])+first["iterations"])
+                requests.append(dict(requests[-1],simOptions=second))
+            results = batch(self.scorer,requests)
+            if split:
+                results[-2:]=[results[-2]+results[-1]]
+            samples = dict(zip(missing,results,strict=True))
             for key, prefix in prefixes.items():
                 samples[key] = prefix + samples[key]
             if self.cache:
