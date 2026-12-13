@@ -79,7 +79,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     await reserveTank();
     signal.throwIfAborted();
   }
-  const entities = await lookupGearEntities(equipment.map(e => e.itemId), input.locale === "ru" ? "ru_RU" : "en_US");
+  const entities = await lookupGearEntities(equipment.map(e => e.itemId), input.locale === "ru" ? "ru_RU" : "en_US",signal,{includeSources:false,auctionCache:true});
   signal.throwIfAborted();
   const loadout = equipment.map(e => {
     const entity = entities.find(i => i.externalId === e.itemId);
@@ -103,6 +103,12 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const rules = personalVault?[]:requestedFarmRules(settings);
   const week = settings.vault ? await readRaidWeek(character,settings.raidDifficulty,token,signal,true) : settings.thisWeek && rules.some(r => r.slug === "venomous-abyss") ? await readRaidWeek(character, settings.raidDifficulty, token, signal) : undefined;
   if(personalVault&&inventory)requireVaultWeek(inventory,week,Date.now());
+  // Pool reads across accessible instances. Apply results in the original rule order.
+  const sources=rules.map(rule=>{
+    const access=farmAccess(rule,character.level,equippedItemLevel);
+    if(rule.unsupportedReason||access==="level_locked"||access==="gear_locked")return;
+    return getFarmLoot(rule,input.locale,signal).then(source=>({source}),error=>({error}));
+  });
   for (const [index, rule] of rules.entries()) {
     signal.throwIfAborted();
     progress({
@@ -130,7 +136,9 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       activities.push(activity);
       continue;
     }
-    const source = await getFarmLoot(rule, input.locale, signal);
+    const loaded=await sources[index]!;
+    if("error" in loaded)throw loaded.error;
+    const source=loaded.source;
     instancesChecked += 1;
     if (!source.instance) activity.unsupportedReason = "source_unavailable";
     if (source.instance) {
