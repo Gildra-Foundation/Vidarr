@@ -14,14 +14,18 @@ const file=new URL("../../../scripts/forever-auction/reference/controls.json.gz"
 const profile=JSON.parse(gunzipSync(readFileSync(file)))["mage-fire"];
 const player=profile.raid.parties[0].players[0];
 Object.assign(player,{profession1:"Engineering",profession2:"Tailoring"});
-player.equipment.items[5]={};
+const setCheck=process.argv.includes("--set");
+const slot=setCheck?12:5;
+const expected=setCheck?17064:279047;
+player.equipment.items[slot]={};
+if(setCheck)player.equipment.items[13]={id:278476};
 const browser=await chromium.launch();
 const rows=[];
 try{
   const context=await browser.newContext({reducedMotion:"reduce"}),api=context.request;
   assert(!(await (await api.get(endpoint)).json()).latest);
   const post=await api.post(endpoint,{headers:{Origin:host},
-    data:{profile,source:"loot",mode:"full",locations:["onyxias-lair"],slots:[5]}});
+    data:{profile,source:"loot",mode:"full",locations:["onyxias-lair"],slots:[slot]}});
   assert.equal(post.status(),202);
   const {id}=await post.json();
   const url=endpoint+"?id="+encodeURIComponent(id);
@@ -47,13 +51,18 @@ try{
     if(!rows.length)await page.getByRole("button",{name:"Отклонить"}).click({timeout:15000});
     const result=page.locator("#auction-results");
     const change=job.bestDps.changes[0];
-    assert.equal(change.item.id,279047);
+    assert.equal(change.item.id,expected);
+    if(setCheck){
+      assert.deepEqual(job.setEffects.bestDps.gained.map(b=>[b.id,b.count]),[[241,2]]);
+      assert(job.setEffects.bestDps.gain>0);
+      assert(job.records[expected].description[lang]);
+    }
     assert.equal(change.sources[0].boss,"Onyxia");
     const link=result.locator('a[href="'+change.sources[0].evidence+'"]').first();
     await link.waitFor({timeout:30000});
     const icon=result.locator('img').first();
     await icon.waitFor();
-    assert((await icon.getAttribute("src")).includes("inv_bracer_cloth_raidwarlockhyjalc60_d_01"));
+    assert((await icon.getAttribute("src")).includes(setCheck?"inv_misc_monsterscales_15":"inv_bracer_cloth_raidwarlockhyjalc60_d_01"));
     assert.equal(await result.locator("[data-drop-rate]").count(),0);
     await page.evaluate(()=>document.fonts.ready);
     await page.evaluate(()=>Promise.all([...document.querySelectorAll("#auction-results img")].map(i=>i.decode())));
@@ -64,6 +73,10 @@ try{
     await result.screenshot({path:join(output,image),animations:"disabled"});
     await icon.hover();
     await page.getByText(change.name,{exact:true}).filter({visible:true}).first().waitFor({timeout:6000});
+    if(setCheck){
+      await page.getByText(job.records[expected].description[lang],{exact:true}).filter({visible:true}).first().waitFor({timeout:6000});
+      await page.keyboard.press("Escape");
+    }
     await page.locator("#fa-source").selectOption("loot");
     const names=[];
     for(const key of ["barrow-deeps","hyjal-summit","onyxias-lair"]){
@@ -78,5 +91,5 @@ try{
     await page.close();
     console.log("PASS",lang,width,names);
   }
-  writeFileSync(join(output,"dev.json"),JSON.stringify({rows,item:279047,npc:10184,withoutCookieHTTP:403,foreignGuestHTTP:404},null,2));
+  writeFileSync(join(output,"dev.json"),JSON.stringify({rows,item:expected,npc:10184,withoutCookieHTTP:403,foreignGuestHTTP:404},null,2));
 }finally{await browser.close();}
