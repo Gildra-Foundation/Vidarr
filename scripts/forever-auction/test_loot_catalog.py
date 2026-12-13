@@ -58,7 +58,7 @@ class LootAudit(unittest.TestCase):
 class Sources(unittest.TestCase):
     def test_selection(self):
         from loot_sources import selection
-        for ids in [[], ["onyxias-lair"],["unknown"], ["maraudon"]*2, [1]]:
+        for ids in [[], ["onyxias-lair","unknown"],["unknown"], ["maraudon"]*2, [1]]:
             with self.assertRaises(ValueError):
                 selection(dict(source="loot",locations=ids))
         self.assertEqual(selection(dict(source="combined",locations=["maraudon"])),("combined",["maraudon"]))
@@ -99,3 +99,36 @@ class Owned(unittest.TestCase):
         for diff in (dict(edition="retail"),dict(name="Wrong"),dict(equipped={})):
             with self.assertRaises(ValueError):
                 inventory({**data,**diff},player)
+
+
+class RaidSources(unittest.TestCase):
+    def test_reviewed_raid_routes(self):
+        from auctions import Buyouts
+        from loot_sources import add_drops, choices, locations, selection
+        from variants import raid_items
+        expected = {"hyjal-summit":140, "barrow-deeps":42, "onyxias-lair":10}
+        self.assertEqual({s["id"]:s["count"] for s in choices() if s["kind"]=="raid"}, expected)
+        roster = json.loads(VERIFIED.with_name("raid-evidence.json").read_bytes())
+        items = {i["id"] for i in raid_items()}
+        for mode in ("loot", "combined"):
+            book = Buyouts([])
+            for slug, count in expected.items():
+                _, ids = selection(dict(source=mode,locations=[slug]))
+                add_drops(book, ids)
+                self.assertEqual(len(book.drops), count)
+                bosses = set()
+                for variant, routes in book.drops.items():
+                    route, = routes
+                    bosses.add(route["boss"])
+                    self.assertIn(variant.base, items)
+                    self.assertEqual(route["location"], slug)
+                    self.assertEqual(route["kind"], "raid")
+                    self.assertEqual(book.quote(variant, 1)[0], 0)
+                    self.assertTrue(route["evidence"].startswith("https://"))
+                    identity = roster[slug]["identifiers"][route["boss"]]
+                    self.assertEqual(route["npcId"], identity.get("creatureId"))
+                    self.assertEqual(route.get("encounterId"), identity.get("encounterId"))
+                missing = set(roster[slug]["encounters"]) - bosses
+                self.assertEqual(missing, {"Del’lynar Songwood", "Ravus and Darlissa", "Sonya Darkhallow"}
+                                 if slug=="barrow-deeps" else set())
+        self.assertEqual({r["id"] for slug in expected for r in locations()[slug]["drops"]}, items)

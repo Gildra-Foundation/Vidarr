@@ -5904,25 +5904,1297 @@
       ]
     },
     "barrow-deeps": {
-      "zoneId": null,
+      "zoneId": 16871,
       "name": "The Barrow Deeps",
       "kind": "raid",
-      "source": null,
-      "drops": []
+      "source": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+      "drops": [
+        {
+          "id": 278555,
+          "boss": "Chillhowl",
+          "npcId": 259867,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3491
+        },
+        {
+          "id": 278607,
+          "boss": "Chillhowl",
+          "npcId": 259867,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3491
+        },
+        {
+          "id": 278611,
+          "boss": "Chillhowl",
+          "npcId": 259867,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3491
+        },
+        {
+          "id": 278615,
+          "boss": "Chillhowl",
+          "npcId": 259867,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3491
+        },
+        {
+          "id": 278616,
+          "boss": "Chillhowl",
+          "npcId": 259867,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3491
+        },
+        {
+          "id": 278656,
+          "boss": "Chillhowl",
+          "npcId": 259867,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3491
+        },
+        {
+          "id": 278657,
+          "boss": "Chillhowl",
+          "npcId": 259867,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3491
+        },
+        {
+          "id": 278666,
+          "boss": "Chillhowl",
+          "npcId": 259867,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3491
+        },
+        {
+          "id": 278668,
+          "boss": "Elder Tangleclaw",
+          "npcId": 259904,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3486
+        },
+        {
+          "id": 278669,
+          "boss": "Elder Tangleclaw",
+          "npcId": 259904,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3486
+        },
+        {
+          "id": 278947,
+          "boss": "Elder Tangleclaw",
+          "npcId": 259904,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3486
+        },
+        {
+          "id": 278958,
+          "boss": "Elder Tangleclaw",
+          "npcId": 259904,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3486
+        },
+        {
+          "id": 278959,
+          "boss": "Elder Tangleclaw",
+          "npcId": 259904,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3486
+        },
+        {
+          "id": 278960,
+          "boss": "Elder Tangleclaw",
+          "npcId": 259904,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3486
+        },
+        {
+          "id": 278961,
+          "boss": "Elder Tangleclaw",
+          "npcId": 259904,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3486
+        },
+        {
+          "id": 278962,
+          "boss": "Elder Tangleclaw",
+          "npcId": 259904,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3486
+        },
+        {
+          "id": 279497,
+          "boss": "Elder Tangleclaw",
+          "npcId": 259904,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3486
+        },
+        {
+          "id": 278659,
+          "boss": "Khalith the Dreadspinner",
+          "npcId": 259902,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3489
+        },
+        {
+          "id": 278660,
+          "boss": "Khalith the Dreadspinner",
+          "npcId": 259902,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3489
+        },
+        {
+          "id": 278664,
+          "boss": "Khalith the Dreadspinner",
+          "npcId": 259902,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3489
+        },
+        {
+          "id": 278934,
+          "boss": "Khalith the Dreadspinner",
+          "npcId": 259902,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3489
+        },
+        {
+          "id": 278935,
+          "boss": "Khalith the Dreadspinner",
+          "npcId": 259902,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3489
+        },
+        {
+          "id": 278942,
+          "boss": "Khalith the Dreadspinner",
+          "npcId": 259902,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3489
+        },
+        {
+          "id": 279496,
+          "boss": "Khalith the Dreadspinner",
+          "npcId": 259902,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3489
+        },
+        {
+          "id": 278667,
+          "boss": "Well of Sorrow",
+          "npcId": 259866,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3483
+        },
+        {
+          "id": 278927,
+          "boss": "Well of Sorrow",
+          "npcId": 259866,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3483
+        },
+        {
+          "id": 278928,
+          "boss": "Well of Sorrow",
+          "npcId": 259866,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3483
+        },
+        {
+          "id": 278930,
+          "boss": "Well of Sorrow",
+          "npcId": 259866,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3483
+        },
+        {
+          "id": 278931,
+          "boss": "Well of Sorrow",
+          "npcId": 259866,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3483
+        },
+        {
+          "id": 278932,
+          "boss": "Well of Sorrow",
+          "npcId": 259866,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3483
+        },
+        {
+          "id": 278933,
+          "boss": "Well of Sorrow",
+          "npcId": 259866,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3483
+        },
+        {
+          "id": 279495,
+          "boss": "Well of Sorrow",
+          "npcId": 259866,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3483
+        },
+        {
+          "id": 278614,
+          "boss": "Amethrax",
+          "npcId": 259907,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3484
+        },
+        {
+          "id": 278658,
+          "boss": "Amethrax",
+          "npcId": 259907,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3484
+        },
+        {
+          "id": 278662,
+          "boss": "Amethrax",
+          "npcId": 259907,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3484
+        },
+        {
+          "id": 278663,
+          "boss": "Amethrax",
+          "npcId": 259907,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3484
+        },
+        {
+          "id": 278914,
+          "boss": "Amethrax",
+          "npcId": 259907,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3484
+        },
+        {
+          "id": 278918,
+          "boss": "Amethrax",
+          "npcId": 259907,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3484
+        },
+        {
+          "id": 278919,
+          "boss": "Amethrax",
+          "npcId": 259907,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3484
+        },
+        {
+          "id": 278920,
+          "boss": "Amethrax",
+          "npcId": 259907,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3484
+        },
+        {
+          "id": 278921,
+          "boss": "Amethrax",
+          "npcId": 259907,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3484
+        },
+        {
+          "id": 279494,
+          "boss": "Amethrax",
+          "npcId": 259907,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+          "encounterId": 3484
+        }
+      ]
     },
     "hyjal-summit": {
-      "zoneId": null,
+      "zoneId": 16597,
       "name": "Hyjal Summit",
       "kind": "raid",
-      "source": null,
-      "drops": []
+      "source": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+      "drops": [
+        {
+          "id": 278203,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278204,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278205,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278206,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278207,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278209,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278210,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278212,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278213,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278214,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278215,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278496,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278509,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278513,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278519,
+          "boss": "Bandalar",
+          "npcId": 249790,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278239,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278240,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278247,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278248,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278251,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278253,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278270,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278271,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278497,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278511,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 279484,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 279485,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 279486,
+          "boss": "Ancient of Decay",
+          "npcId": 250076,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278254,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278255,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278256,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278257,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278260,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278263,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278266,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278267,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278268,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278269,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278498,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278520,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278526,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278539,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 279489,
+          "boss": "Time-Lost Battalion",
+          "npcId": null,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3339
+        },
+        {
+          "id": 278220,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278272,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278273,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278274,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278275,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278277,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278280,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278294,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278295,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278296,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278297,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278537,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278546,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278547,
+          "boss": "Sylvestris Dusksong",
+          "npcId": 257638,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3340
+        },
+        {
+          "id": 278226,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278227,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278413,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278414,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278416,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278417,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278418,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278420,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278421,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278422,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278424,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278425,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278426,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278508,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278510,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278514,
+          "boss": "Old Gloomlurker",
+          "npcId": 250070,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278228,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278428,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278430,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278431,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278432,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278433,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278434,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278435,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278438,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278439,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278441,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278442,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278545,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 279491,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 279492,
+          "boss": "Gharalis the Abyssal",
+          "npcId": 250075,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3345
+        },
+        {
+          "id": 278445,
+          "boss": "Kathris the Haunted",
+          "npcId": 250077,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278449,
+          "boss": "Kathris the Haunted",
+          "npcId": 250077,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278450,
+          "boss": "Kathris the Haunted",
+          "npcId": 250077,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278453,
+          "boss": "Kathris the Haunted",
+          "npcId": 250077,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278463,
+          "boss": "Kathris the Haunted",
+          "npcId": 250077,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278474,
+          "boss": "Kathris the Haunted",
+          "npcId": 250077,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278505,
+          "boss": "Kathris the Haunted",
+          "npcId": 250077,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278221,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278300,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278301,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278302,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278303,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278305,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278306,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278307,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278308,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278309,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278310,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278311,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278500,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278524,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278538,
+          "boss": "Anara Chillwind",
+          "npcId": 249787,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278222,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278312,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278313,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278314,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278315,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278317,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278318,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278319,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278320,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278541,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278542,
+          "boss": "Elder Minderel",
+          "npcId": 253861,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3342
+        },
+        {
+          "id": 278389,
+          "boss": "Tracker Stillwind",
+          "npcId": 250074,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278390,
+          "boss": "Tracker Stillwind",
+          "npcId": 250074,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278410,
+          "boss": "Tracker Stillwind",
+          "npcId": 250074,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278411,
+          "boss": "Tracker Stillwind",
+          "npcId": 250074,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278412,
+          "boss": "Tracker Stillwind",
+          "npcId": 250074,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278451,
+          "boss": "Tracker Stillwind",
+          "npcId": 250074,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278502,
+          "boss": "Tracker Stillwind",
+          "npcId": 250074,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278443,
+          "boss": "Council of Thorns",
+          "npcId": 250082,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3347
+        },
+        {
+          "id": 278455,
+          "boss": "Council of Thorns",
+          "npcId": 250082,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3347
+        },
+        {
+          "id": 279490,
+          "boss": "Council of Thorns",
+          "npcId": 250082,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3347
+        },
+        {
+          "id": 278394,
+          "boss": "Nythus the Dreambound",
+          "npcId": 250078,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3348
+        },
+        {
+          "id": 278395,
+          "boss": "Nythus the Dreambound",
+          "npcId": 250078,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3348
+        },
+        {
+          "id": 278405,
+          "boss": "Nythus the Dreambound",
+          "npcId": 250078,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3348
+        },
+        {
+          "id": 278429,
+          "boss": "Nythus the Dreambound",
+          "npcId": 250078,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3348
+        },
+        {
+          "id": 278464,
+          "boss": "Nythus the Dreambound",
+          "npcId": 250078,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3348
+        },
+        {
+          "id": 278473,
+          "boss": "Nythus the Dreambound",
+          "npcId": 250078,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3348
+        },
+        {
+          "id": 278475,
+          "boss": "Nythus the Dreambound",
+          "npcId": 250078,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+          "encounterId": 3348
+        },
+        {
+          "id": 278477,
+          "boss": "The Wild King",
+          "npcId": 250079,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        },
+        {
+          "id": 278488,
+          "boss": "The Wild King",
+          "npcId": 250079,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+        }
+      ]
     },
     "onyxias-lair": {
       "zoneId": 2159,
       "name": "Onyxia’s Lair",
       "kind": "raid",
-      "source": null,
-      "drops": []
+      "source": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+      "drops": [
+        {
+          "id": 17078,
+          "boss": "Onyxia",
+          "npcId": 10184,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+          "encounterId": 1084
+        },
+        {
+          "id": 18813,
+          "boss": "Onyxia",
+          "npcId": 10184,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+          "encounterId": 1084
+        },
+        {
+          "id": 228165,
+          "boss": "Onyxia",
+          "npcId": 10184,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+          "encounterId": 1084
+        },
+        {
+          "id": 228166,
+          "boss": "Onyxia",
+          "npcId": 10184,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+          "encounterId": 1084
+        },
+        {
+          "id": 278548,
+          "boss": "Onyxia",
+          "npcId": 10184,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+          "encounterId": 1084
+        },
+        {
+          "id": 278549,
+          "boss": "Onyxia",
+          "npcId": 10184,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+          "encounterId": 1084
+        },
+        {
+          "id": 278550,
+          "boss": "Onyxia",
+          "npcId": 10184,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+          "encounterId": 1084
+        },
+        {
+          "id": 278552,
+          "boss": "Onyxia",
+          "npcId": 10184,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+          "encounterId": 1084
+        },
+        {
+          "id": 278553,
+          "boss": "Onyxia",
+          "npcId": 10184,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+          "encounterId": 1084
+        },
+        {
+          "id": 279047,
+          "boss": "Onyxia",
+          "npcId": 10184,
+          "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+          "encounterId": 1084
+        }
+      ]
     }
   }
 }

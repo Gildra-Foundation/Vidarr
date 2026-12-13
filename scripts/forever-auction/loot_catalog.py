@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import unicodedata
 
-from variants import CATALOG_SHA256, MarketCatalog
+from variants import CATALOG_SHA256, MarketCatalog, raid_items
 
 HERE = Path(__file__).resolve().parent
 TABLE = HERE.parent.parent/"apps/web/components/wow/forever/instanceSupplement.json"
@@ -212,29 +212,44 @@ def audit(database,secondary=True,*,terrace=True):
     raids = json.loads((HERE/"raid-evidence.json").read_bytes())
     if set(raids)!={"barrow-deeps","hyjal-summit","onyxias-lair"}:
         raise ValueError("Review changed raid list")
-    for slug,data in raids.items():
-        matches = [z for z,name in zones.items() if key(name)==key(data["name"])]
-        zone = matches[0] if len(matches)==1 else None
-        encounters = raid_roster(slug,data)
-        npcs_in_zone = raid_npcs(encounters,zone,npcs)
-        counts = Counter()
+    raw_proof = (HERE/"raid-proof.json").read_bytes()
+    if hashlib.sha256(raw_proof).hexdigest() != "f85687d6bffa53881c760d41909b7e13ee3c7285f5df15289b31410abf952c73":
+        raise ValueError("Review updated raid tables")
+    proof = json.loads(raw_proof)["raids"]
+    remaining = {i["id"] for i in raid_items()}
+    for slug, data in raids.items():
+        raid_roster(slug, data)
+        table = proof[slug]
+        zone = table["zoneId"]
+        if set(data["encounters"]) != set(table["bosses"]) or data["loot"]:
+            raise ValueError("Raid roster changed")
         drops = []
-        if data["loot"] and not re.fullmatch(r"https://(?:azeroth\.wiki/forever/raids/|foreverdb\.net/)[^ ]+",data["source"] or ""):
-            raise ValueError("Raid evidence requires a Forever source")
-        for index,row in enumerate(data["loot"]):
-            match = reconcile(row,zone,catalog,npcs) if zone and key(row["boss"]) in encounters else "unknownEncounter"
-            if isinstance(match,dict) and encounters[key(row["boss"])] != match["npcId"]:
-                match = "unverifiedCreature"
-            if include_drop(drops, match):
+        counts = Counter()
+        for boss, group in table["bosses"].items():
+            identity = data["identifiers"][boss]
+            for row in group["rows"]:
+                ident = row["id"]
+                if reason := row.get("excluded"):
+                    counts[reason] += 1
+                    report["excluded"].append(dict(slug=slug, id=ident, boss=boss, reason=reason))
+                    continue
+                remaining.remove(ident)
+                if not catalog.resolve({"id": ident})[0]:
+                    raise ValueError("Invalid raid equipment")
+                # A group encounter may have no single creature (Time-Lost Battalion).
+                drop = dict(id=ident, boss=boss, npcId=identity.get("creatureId"),
+                            evidence=group["urls"][row["refs"][0]])
+                if "encounterId" in identity:
+                    drop["encounterId"] = identity["encounterId"]
+                drops.append(drop)
                 counts["verified"] += 1
-            else:
-                reason = "duplicate" if isinstance(match,dict) else match
-                counts[reason] += 1
-                report["excluded"].append(dict(slug=slug,row=index,id=row["id"],boss=row["boss"],reason=reason))
-        report["locations"][slug] = dict(total=len(data["loot"]),counts=counts,source=data["source"],
-            matchingNpcs=npcs_in_zone,encounters=data["encounters"],rosterSource=data["rosterSource"],
-            identifiers=data["identifiers"],status="verifiedDrops" if drops else "awaitingEvidence")
-        result["sources"][slug] = dict(zoneId=zone,name=data["name"],kind="raid",source=data["source"],drops=drops)
+        source = next(iter(table["bosses"].values()))["urls"][0]
+        report["locations"][slug] = dict(total=sum(counts.values()), counts=counts, source=source,
+            matchingNpcs=raid_npcs(raid_roster(slug, data), zone, npcs), encounters=data["encounters"],
+            rosterSource=data["rosterSource"], identifiers=data["identifiers"], status="verifiedDrops")
+        result["sources"][slug] = dict(zoneId=zone, name=data["name"], kind="raid", source=source, drops=drops)
+    if remaining:
+        raise ValueError("Raid items without a verified route")
     return result,report
 
 

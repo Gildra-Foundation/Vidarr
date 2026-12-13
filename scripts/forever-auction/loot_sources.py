@@ -51,7 +51,8 @@ def add_drops(book,ids,faction=None,*,random_properties=False):
                 if not side or side in row["friendly"]:
                     continue
             routes[Variant(row["id"])].append(dict(location=slug,kind=source["kind"],zone=source["name"],
-                zoneId=source["zoneId"],boss=row["boss"],npcId=row["npcId"],evidence=row.get("evidence",source["source"])))
+                zoneId=source["zoneId"],boss=row["boss"],npcId=row["npcId"],evidence=row.get("evidence",source["source"]),
+                **({"encounterId":row["encounterId"]} if "encounterId" in row else {})))
         if random_properties:
             for row in conditional_drops().get(slug,[]):
                 for suffix in row["suffixes"]:
