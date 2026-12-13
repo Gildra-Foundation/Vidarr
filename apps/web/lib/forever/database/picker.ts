@@ -1,4 +1,5 @@
 import "server-only";
+import raidTooltips from "@/data/wow/forever/raid-tooltips.json";
 import media from "@/data/wow/forever/picker-media.json";
 import type {ForeverRecord} from "./contract";
 import {foreverRecord} from "./server";
@@ -20,6 +21,8 @@ export async function pickerRecord(id:number):Promise<ForeverRecord|null>{
       attributes:Object.entries(stats).flatMap(([k,value])=>en[+k]&&value?[{name:{en:en[+k],ru:ru[+k]},value}]:[]),
       ...record,icon:typeof icon==="number"?icon:undefined,localIcon:typeof icon==="string"?icon:undefined};
   }
+  const description=raidTooltips[id as keyof typeof raidTooltips];
+  if(record&&description)record={...record,description};
   if(record?.icon&&local.has(record.icon))return {...record,localIcon:"/images/wow/forever/icons/"+record.icon+".webp"};
   return record;
 }
