@@ -348,7 +348,7 @@ def work(job):
                 raise TimeoutError("Auction prices expired")
         with CombatPool(bundle/"score") as engine:
             result = run(engine,body["profile"],catalog,book,faction,body["budget"],body["slots"],body["mode"],publish=publish,
-                weight_cache=WeightCache(jobs,row["owner"],revision+bundle.name),set_bundle=bundle,
+                weight_cache=WeightCache(jobs,row["owner"],revision+bundle.name),set_bundle=bundle,direct_small=True,
                 primary=body.get("primary"),
                 comparisons=body.get("comparisons",[]),resume=previous if "earlyCursor" in previous else None)
         checks = native_checks(body,catalog,book,result)

@@ -236,7 +236,7 @@ def quick_baskets(player,book,options,weights,budget,limit,weapon_weights=None,m
 
 def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick",iterations=750,
         limit=72,seed=3241701,allowed=None,publish=None,check_cancel=None,weight_cache=None,
-        primary=None,comparisons=(),resume=None,set_bundle=None):
+        primary=None,comparisons=(),resume=None,set_bundle=None,direct_small=False):
     if mode not in ("quick","full") or type(budget) is not int or budget<0:
         raise ValueError("Invalid search mode or copper budget")
     if type(iterations) is not int or iterations<2 or type(limit) is not int or limit<1:
@@ -284,76 +284,80 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     status["profileKey"] = fingerprint(request["raid"])
     status["scenarioKey"] = fingerprint(request["encounter"])
-    event("weights")
     # Calibration is independent of auction, budget, slots and ranking seed. Include the
     # complete combat profile and measurement contract in its private cache identity.
     context = dict(request={k:v for k,v in player.request.items() if k!="simOptions"},engine=status["engineRevision"],
                    fields=FIELDS,seeds=WEIGHT_SEEDS,steps=WEIGHT_STEPS,iterations=WEIGHT_ITERATIONS,
                    protocol=1)
     digest = hashlib.sha256(json.dumps(context,sort_keys=True,separators=(",",":")).encode()).hexdigest()
-    def weight_progress(done,total):
-        status.update(weightsDone=done,weightsTotal=total)
-        event("weights")
-    details = weight_cache.get_weights(digest) if weight_cache else None
-    status["weightsReused"] = details is not None
-    if details is None:
-        weights,details = slopes(scorer,player.request,weight_progress)
-        if weight_cache:
-            weight_cache.put_weights(digest,details)
-    else:
-        indices = dict(FIELDS)
-        weights = {}
-        for row in details:
-            index = indices[row["stat"]]
-            weights[index] = weights.get(index,0)+row["dpsPerUnit"]/len(WEIGHT_STEPS)
-    status["weights"] = details
-    status["weightProfile"] = digest
-    status["weightFights"] = 0 if status["weightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(FIELDS)*len(WEIGHT_STEPS))
-    weapon_weights = {}
-    if any(slot in options for slot in (14,15,16)):
-        key = digest+":weapon-dps-v1"
-        hand_rows = weight_cache.get_weights(key) if weight_cache else None
-        status["weaponWeightsReused"] = hand_rows is not None
-        if hand_rows is None:
-            event("weaponWeights")
-            _,hand_rows = slopes(scorer,player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
-            if weight_cache:
-                weight_cache.put_weights(key,hand_rows)
-        for hand,slot in zip(SLOTS[14:17],(14,15,16),strict=True):
-            weapon_weights[slot] = statistics.mean(row["dpsPerUnit"] for row in hand_rows if row["stat"]==hand)
-        status["weaponWeights"] = hand_rows
-        status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(WEAPON_FIELDS)*len(WEIGHT_STEPS))
-    spans = stat_corners.all_ranges(player,options,weights)
-    axes,curve_axes = stat_corners.designs(spans,weights)
     model = None
     status.update(cornerFights=0,cornerProfile=None,curveProfile=None,curveFights=0,previewScreened=0)
-    if axes:
-        def corner_progress(done,total):
-            completed = 0 if status["weightsReused"] else len(FIELDS)*len(WEIGHT_STEPS)*len(WEIGHT_SEEDS)
-            status.update(weightsDone=completed+done,weightsTotal=completed+total)
+    # When every combination fits, no model is needed to choose the shortlist.
+    # Preserve the preview order of paused jobs, including pre-optimization jobs.
+    direct = direct_small and domain_size<=limit and (resume is None or resume.get("directSearch",False))
+    status.update(weightProfile=digest,directSearch=direct,weightFights=0)
+    if not direct:
+        event("weights")
+        def weight_progress(done,total):
+            status.update(weightsDone=done,weightsTotal=total)
             event("weights")
-        model,key,reused = stat_corners.calibrate(
-            scorer,player.request,axes,digest,weight_cache,corner_progress)
-        def curve_progress(done,total):
-            corner_progress(len(model.means)+done,len(model.means)+total)
-        curves,curve_key,curve_reused,cost = stat_curves.calibrate(
-            scorer,player.request,curve_axes,digest,weight_cache,curve_progress)
-        model = model.with_curves(curves)
-        status.update(curveProfile=curve_key,curvesReused=curve_reused,curveFights=cost,
-                      statCurves=[dict(c.record(),stat=stat_corners.NAMES[c.stat],applied=c.material(),
-                                       observedBreakpoints=c.boundaries()) for c in curves])
-        fitted = model.adjusted(weights)
-        status.update(cornerProfile=key,cornersReused=reused,
-                      cornerFights=0 if reused else len(model.means)*stat_corners.CORNER_FIGHTS,
-                      cornerWeights=[dict(stat=stat_corners.NAMES[i],low=lo,high=hi,dpsPerUnit=fitted[i])
-                                     for i,lo,hi in axes])
+        details = weight_cache.get_weights(digest) if weight_cache else None
+        status["weightsReused"] = details is not None
+        if details is None:
+            weights,details = slopes(scorer,player.request,weight_progress)
+            if weight_cache:
+                weight_cache.put_weights(digest,details)
+        else:
+            indices = dict(FIELDS)
+            weights = {}
+            for row in details:
+                index = indices[row["stat"]]
+                weights[index] = weights.get(index,0)+row["dpsPerUnit"]/len(WEIGHT_STEPS)
+        status["weights"] = details
+        status["weightFights"] = 0 if status["weightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(FIELDS)*len(WEIGHT_STEPS))
+        weapon_weights = {}
+        if any(slot in options for slot in (14,15,16)):
+            key = digest+":weapon-dps-v1"
+            hand_rows = weight_cache.get_weights(key) if weight_cache else None
+            status["weaponWeightsReused"] = hand_rows is not None
+            if hand_rows is None:
+                event("weaponWeights")
+                _,hand_rows = slopes(scorer,player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
+                if weight_cache:
+                    weight_cache.put_weights(key,hand_rows)
+            for hand,slot in zip(SLOTS[14:17],(14,15,16),strict=True):
+                weapon_weights[slot] = statistics.mean(row["dpsPerUnit"] for row in hand_rows if row["stat"]==hand)
+            status["weaponWeights"] = hand_rows
+            status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(WEAPON_FIELDS)*len(WEIGHT_STEPS))
+        spans = stat_corners.all_ranges(player,options,weights)
+        axes,curve_axes = stat_corners.designs(spans,weights)
+        if axes:
+            def corner_progress(done,total):
+                completed = 0 if status["weightsReused"] else len(FIELDS)*len(WEIGHT_STEPS)*len(WEIGHT_SEEDS)
+                status.update(weightsDone=completed+done,weightsTotal=completed+total)
+                event("weights")
+            model,key,reused = stat_corners.calibrate(
+                scorer,player.request,axes,digest,weight_cache,corner_progress)
+            def curve_progress(done,total):
+                corner_progress(len(model.means)+done,len(model.means)+total)
+            curves,curve_key,curve_reused,cost = stat_curves.calibrate(
+                scorer,player.request,curve_axes,digest,weight_cache,curve_progress)
+            model = model.with_curves(curves)
+            status.update(curveProfile=curve_key,curvesReused=curve_reused,curveFights=cost,
+                          statCurves=[dict(c.record(),stat=stat_corners.NAMES[c.stat],applied=c.material(),
+                                           observedBreakpoints=c.boundaries()) for c in curves])
+            fitted = model.adjusted(weights)
+            status.update(cornerProfile=key,cornersReused=reused,
+                          cornerFights=0 if reused else len(model.means)*stat_corners.CORNER_FIGHTS,
+                          cornerWeights=[dict(stat=stat_corners.NAMES[i],low=lo,high=hi,dpsPerUnit=fitted[i])
+                                         for i,lo,hi in axes])
 
-    errors = stat_corners.weight_errors(details)
+        errors = stat_corners.weight_errors(details)
 
     def preview(domain, replay_quick=False):
         def propose(coefficients, calibration=None):
             return quick_baskets(player,book,domain,coefficients,budget,limit,weapon_weights,calibration)
-        if model is None:
+        if not direct and model is None:
             return propose(weights)
         reserved = ()
         if math.prod(map(len,domain.values()))<=limit:
@@ -379,6 +383,8 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 pool = swap_calibration.refine(player,book,budget,pool,estimate,battles,baseline,
                                                limit,lambda: event("simulate" if replay_quick else "weights"),
                                                full_iterations=iterations if replay_quick else None)
+        if direct:
+            return pool
         selected,screened = stat_corners.screen(player,book,budget,pool,weights,model,base_dps,limit,reserved,errors=errors)
         if not replay_quick:
             status["previewScreened"] += screened

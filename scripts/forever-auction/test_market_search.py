@@ -40,6 +40,22 @@ class Picker(unittest.TestCase):
         self.assertEqual(result["bestValue"]["purchases"][0]["id"],11)
         self.assertEqual(result["simulationFights"],result["scored"]*2)
 
+    def test_direct_search_preserves_winners_and_skips_calibration(self):
+        for mode in ("full","quick"):
+            def search(**kwargs):
+                return run(Fights(),self.p,self.catalog,self.book,1,40000,[10,11],mode,150,**kwargs)
+            original=search()
+            stages=[]
+            fast=search(direct_small=True,limit=int(original["domainSize"]),publish=lambda r: stages.append(r["stage"]))
+            self.assertTrue(fast["directSearch"])
+            self.assertNotIn("weights",stages)
+            self.assertEqual(fast["weightFights"],0)
+            for key in ("bestDps","bestValue","baselineDps","scored","quickComparison"):
+                self.assertEqual(fast.get(key),original.get(key))
+            self.assertEqual(search(direct_small=True,resume=fast)["bestDps"],fast["bestDps"])
+            self.assertFalse(search(direct_small=True,limit=1)["directSearch"])
+            self.assertFalse(search(direct_small=True,resume=original)["directSearch"])
+
     def test_every_raw_stat_at_both_steps_and_seeds_with_private_cache(self):
         with TemporaryDirectory() as state:
             jobs=Jobs(state)
