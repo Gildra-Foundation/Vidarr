@@ -161,7 +161,7 @@ async function alternatives(mode,capacity="1",owner) {
 }
 for(const mode of ["missing","death","worse","mixedRisk","mixedDeath","wrongSeed"]){
   const {targets,calls}=await alternatives(mode);
-  assert.deepEqual(calls.map(([id])=>id),[0,3,2,1].flatMap(id=>Array(id===3&&mode==="wrongSeed"?5:7).fill(id)));
+  assert.deepEqual(calls.map(([id])=>id),[0,3,2,1].flatMap(id=>Array(id===3&&["death","worse"].includes(mode)?2:id===3&&mode==="wrongSeed"?5:7).fill(id)));
   assert.deepEqual(targets.filter(routeTarget).map(t=>t.itemId),[2,1]);
   assert.equal(targets.find(t=>t.slotType==="FEET").itemId,1);
   assert(!targets.find(t=>t.itemId===4).tank);
@@ -170,9 +170,9 @@ for(const mode of ["safe","baseDeath","baseFailed","allBad"]){
   const {targets,calls}=await alternatives(mode);
   if(mode==="allBad"){
     for(const id of [1,4])assert.deepEqual(calls.filter(c=>c[0]===id).map(c=>c[1]),["melee","magic"]);
-    assert.equal(targets.find(t=>t.itemId===3).tank.length,3);
+    assert.equal(targets.find(t=>t.itemId===3).tank.length,2);
   }
-  assert.equal(calls.length,mode==="baseFailed"?19:mode==="allBad"?25:21);
+  assert.equal(calls.length,mode==="baseFailed"?19:mode==="allBad"?20:mode==="baseDeath"?11:21);
   assert.deepEqual(targets.filter(routeTarget).map(t=>t.itemId),mode==="safe"?[3,2]:mode==="allBad"?[2]:[]);
 }
 await assert.rejects(alternatives("cancel"),/cancelled/);

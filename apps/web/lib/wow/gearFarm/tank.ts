@@ -171,16 +171,15 @@ export async function measureTanks(options:FarmSimulationOption[],armory:BattleN
         if(before&&after)trials.push({engine,before,after});
       }
     };
-    // Keep every reading for the visible first choice. Lower-ranked items
-    // cannot enter a route once a single encounter has ruled them out.
-    if(!alternate)await append([...baselines.keys()]);
-    else{
-      await append(["melee","magic"]);
-      if(trials.length===2&&trials.every(t=>{
-        const {kind}=compareTankDamage(t);
-        return kind==="lower"||kind==="uncertain";
-      }))await append(["mixed"]);
-    }
+    // A confirmed death or higher damage already disqualifies this swap.
+    // Keep the measured reason visible. Never qualify a partial comparison.
+    await append((["melee","magic"] as Profile[]).filter(p=>baselines.has(p)));
+    const ruledOut=trials.some(t=>{
+      const {kind}=compareTankDamage(t);
+      return kind==="higher"||kind==="deaths";
+    });
+    if(!ruledOut && baselines.has("mixed") && (!alternate || trials.length===2))
+      await append(["mixed"]);
     return trials;
   },canQualify);
   progress({phase:"simulating",completed:executions,total:executions});
