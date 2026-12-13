@@ -1,0 +1,330 @@
+{
+  "retail": {
+    "full-two": {
+      "before": 18.181943376,
+      "after": 12.69515526,
+      "coverage": {
+        "moreSets": false,
+        "checkedSets": 0,
+        "executions": 4,
+        "cacheHits": 0,
+        "moreMarket": false,
+        "remaining": 0,
+        "instancesChecked": 9,
+        "lootItemsChecked": 242,
+        "exactVariants": 1,
+        "simulations": 4,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "resultDigest": "9cc35f02c6b23bee1dec348f8b1a34641c91af867f58a096c4418bdab120cf96"
+    },
+    "full-two-repeat": {
+      "before": 14.380365384000001,
+      "after": 3.7110930939999998,
+      "coverage": {
+        "moreSets": false,
+        "checkedSets": 0,
+        "executions": 2,
+        "cacheHits": 2,
+        "moreMarket": false,
+        "remaining": 0,
+        "instancesChecked": 9,
+        "lootItemsChecked": 242,
+        "exactVariants": 1,
+        "simulations": 4,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "resultDigest": "24f11a22d4722f731769807be140616c702b24ccc6eb2583442a5485fc5e33de"
+    },
+    "quick-all": {
+      "before": 21.048870595999997,
+      "after": 11.016228914,
+      "coverage": {
+        "moreSets": true,
+        "checkedSets": 16,
+        "executions": 33,
+        "cacheHits": 0,
+        "moreMarket": false,
+        "remaining": 0,
+        "instancesChecked": 9,
+        "lootItemsChecked": 242,
+        "exactVariants": 9,
+        "simulations": 33,
+        "sets": 16,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "resultDigest": "e2b3a5594ddbca1ade3a57ea7b9be6809dda839156250f24fa0192d036925dc0"
+    },
+    "quick-all-repeat": {
+      "before": 14.156109186000002,
+      "after": 0.8561484149999996,
+      "coverage": {
+        "moreSets": true,
+        "checkedSets": 16,
+        "executions": 2,
+        "cacheHits": 31,
+        "moreMarket": false,
+        "remaining": 0,
+        "instancesChecked": 9,
+        "lootItemsChecked": 242,
+        "exactVariants": 9,
+        "simulations": 33,
+        "sets": 16,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "resultDigest": "c4883bcbd23492990d81c37a2c53a4d52aac3936b0d7c6f988976540483201f0"
+    },
+    "chest": {
+      "before": 15.644547286000002,
+      "after": 3.9071656840000006,
+      "coverage": {
+        "executions": 0,
+        "cacheHits": 0,
+        "moreMarket": false,
+        "remaining": 0,
+        "instancesChecked": 9,
+        "lootItemsChecked": 242,
+        "exactVariants": 0,
+        "simulations": 0,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "resultDigest": "4a9be07ee486b90898d0a84e5ac073d607b1bfa1a86b65df91ecc73b07d8fa9e"
+    },
+    "chest-repeat": {
+      "before": 10.349874873999998,
+      "after": 0.033861987999999656,
+      "coverage": {
+        "executions": 0,
+        "cacheHits": 0,
+        "moreMarket": false,
+        "remaining": 0,
+        "instancesChecked": 9,
+        "lootItemsChecked": 242,
+        "exactVariants": 0,
+        "simulations": 0,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "resultDigest": "4a9be07ee486b90898d0a84e5ac073d607b1bfa1a86b65df91ecc73b07d8fa9e"
+    }
+  },
+  "forever": {
+    "barrow-deeps-loot": {
+      "before": 6.84,
+      "after": 3.64,
+      "first": 1.94,
+      "domain": "2",
+      "scored": 2,
+      "resultDigest": "86f9373b211c86c127f3c7028e713d818c527e0435dcc71b25d958e45abad1ba"
+    },
+    "hyjal-summit-combined": {
+      "before": 7.58,
+      "after": 5.83,
+      "first": 4.16,
+      "domain": "4",
+      "scored": 4,
+      "resultDigest": "6ea0bf40c86a8bab62e18d3dc76a50a6374cd74bd4db6c7f2c4d3f45ba61f1f2"
+    },
+    "hyjal-summit-loot": {
+      "before": 14.2,
+      "after": 14.34,
+      "first": 4.04,
+      "domain": "24",
+      "scored": 21,
+      "resultDigest": "1ba1c646de4789715e8e5662455d7d039a2de0398d48ab81ea758fa4c50c8568"
+    },
+    "onyxias-lair-loot-again": {
+      "before": 4.92,
+      "after": 0.14,
+      "first": null,
+      "domain": "2",
+      "scored": 2,
+      "resultDigest": "609a4a255ec087e2cc4fa4e75661a531d52815bddd90163d685523f936a7c42c"
+    },
+    "onyxias-lair-loot": {
+      "before": 6.38,
+      "after": 2.88,
+      "first": 1.66,
+      "domain": "2",
+      "scored": 2,
+      "resultDigest": "609a4a255ec087e2cc4fa4e75661a531d52815bddd90163d685523f936a7c42c"
+    },
+    "scholomance-loot": {
+      "before": 6.54,
+      "after": 4.73,
+      "first": 3.02,
+      "domain": "2",
+      "scored": 2,
+      "resultDigest": "5f82ee3ebfbc1997b11571e7b5e8c4d3b4c7e8f942f8152d886ca561378ce73a"
+    }
+  },
+  "isolated": {
+    "3351c6d4f": [
+      {
+        "case": "all",
+        "seconds": 24.283,
+        "first": 23.977,
+        "stages": {
+          "queued": 0.002,
+          "running": 0.605,
+          "profile": 1.512,
+          "weights": 2.721,
+          "weaponWeights": 7.405,
+          "simulate": 13.184,
+          "sets": 23.977,
+          "done": 24.283
+        },
+        "gain": 57.58744501450019,
+        "domain": "97773806592000",
+        "scored": 45,
+        "memoryMiB": 345,
+        "sha256": "1a42f50ff99094f2b1f998f9be57d25a9aadc7a9ed309c6b6ad05d34e8a65d75"
+      },
+      {
+        "case": "two",
+        "seconds": 13.015,
+        "first": 10.294,
+        "stages": {
+          "queued": 0.003,
+          "running": 0.306,
+          "profile": 1.364,
+          "simulate": 2.58,
+          "done": 10.294
+        },
+        "gain": 22.654432024826974,
+        "domain": "24",
+        "scored": 21,
+        "memoryMiB": 345,
+        "sha256": "eddf703c04dd16d51fdafe419f556b3c56a156a6b4cd340bea1830902a846cae"
+      },
+      {
+        "case": "twoFull",
+        "seconds": 13.919,
+        "first": 7.859,
+        "stages": {
+          "queued": 0.002,
+          "running": 0.154,
+          "profile": 1.212,
+          "simulate": 2.119,
+          "done": 11.348
+        },
+        "gain": 22.654432024826974,
+        "domain": "24",
+        "scored": 24,
+        "memoryMiB": 345,
+        "sha256": "e7fc52c153b7f37d9f679f812fd61fbf327edbba4c2c802d6fe086a12463063e"
+      }
+    ],
+    "0b3726504": [
+      {
+        "case": "all",
+        "seconds": 22.493,
+        "first": 14.409,
+        "stages": {
+          "queued": 0.002,
+          "profile": 0.153,
+          "weights": 0.909,
+          "weaponWeights": 5.592,
+          "simulate": 11.519,
+          "sets": 22.037,
+          "done": 22.34
+        },
+        "gain": 57.58744501450019,
+        "domain": "97773806592000",
+        "scored": 45,
+        "memoryMiB": 322,
+        "sha256": "1a42f50ff99094f2b1f998f9be57d25a9aadc7a9ed309c6b6ad05d34e8a65d75"
+      },
+      {
+        "case": "two",
+        "seconds": 12.885,
+        "first": 3.48,
+        "stages": {
+          "queued": 0.002,
+          "profile": 0.154,
+          "simulate": 0.909,
+          "done": 11.062
+        },
+        "gain": 22.654432024826974,
+        "domain": "24",
+        "scored": 21,
+        "memoryMiB": 322,
+        "sha256": "eddf703c04dd16d51fdafe419f556b3c56a156a6b4cd340bea1830902a846cae"
+      },
+      {
+        "case": "twoFull",
+        "seconds": 11.484,
+        "first": 6.348,
+        "stages": {
+          "queued": 0.002,
+          "profile": 0.153,
+          "simulate": 0.757,
+          "done": 9.823
+        },
+        "gain": 22.654432024826974,
+        "domain": "24",
+        "scored": 24,
+        "memoryMiB": 322,
+        "sha256": "e7fc52c153b7f37d9f679f812fd61fbf327edbba4c2c802d6fe086a12463063e"
+      }
+    ]
+  },
+  "retailLoad": [
+    {
+      "users": 1,
+      "ms": 4591,
+      "cpuMs": 1470,
+      "peakMB": 220
+    },
+    {
+      "users": 5,
+      "ms": 154,
+      "cpuMs": 209,
+      "peakMB": 236
+    },
+    {
+      "users": 10,
+      "ms": 292,
+      "cpuMs": 501,
+      "peakMB": 254
+    },
+    {
+      "users": 20,
+      "ms": 705,
+      "cpuMs": 870,
+      "peakMB": 286
+    }
+  ],
+  "foreverLoad": [
+    {
+      "cold": 12,
+      "deferred": 8,
+      "seconds": 44.968
+    },
+    {
+      "repeated": 1,
+      "seconds": 0.003
+    },
+    {
+      "repeated": 5,
+      "seconds": 0.04
+    },
+    {
+      "repeated": 10,
+      "seconds": 0.137
+    },
+    {
+      "repeated": 20,
+      "seconds": 0.566
+    }
+  ]
+}
