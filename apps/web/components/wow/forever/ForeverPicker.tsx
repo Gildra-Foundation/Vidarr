@@ -348,6 +348,11 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     api<Options>(endpoint).then(o=>{
       if(!live) return;
       setOptions(o);
+      const dungeon = new URLSearchParams(location.search).get("dungeon");
+      if (dungeon && o.locations?.some(x => x.id === dungeon && x.kind !== "raid" && x.count > 0)) {
+        setSource("loot"); setLocations([dungeon]); setSelected(slots.map((_, i) => i));
+        return;
+      }
       const old=o.latest;
       if(old) setJobId(old);
     }).catch(e=>{if(live) setError(e.message)});
