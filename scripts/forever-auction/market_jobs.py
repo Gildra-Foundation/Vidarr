@@ -94,7 +94,7 @@ def validate(body,catalog,houses):
 
 
 # Bound overtaking to 45 seconds. Both display and dispatch use the same order.
-QUEUE_ORDER = """created + CASE WHEN json_extract(input,'$.mode')='quick'
+QUEUE_ORDER = """COALESCE(json_extract(result,'$.nextTurn'),0) DESC, created + CASE WHEN json_extract(input,'$.mode')='quick'
     AND json_array_length(input,'$.slots') BETWEEN 1 AND 2 THEN 0 ELSE 45 END, rowid"""
 
 class Jobs:
@@ -300,6 +300,27 @@ class Jobs:
             if not cur.rowcount:
                 raise InterruptedError()
 
+    def yield_turn(self,job):
+        # Called only after committing a complete enumeration window. Give
+        # one short request the next turn even when the long job has aged.
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            if db.execute("SELECT 1 FROM drain WHERE revision=?",(self.revision,)).fetchone():
+                return False
+            short=db.execute("""SELECT id FROM jobs WHERE state='queued'
+                AND json_extract(input,'$.mode')='quick'
+                AND json_array_length(input,'$.slots') BETWEEN 1 AND 2
+                ORDER BY created,rowid LIMIT 1""").fetchone()
+            if not short:
+                return False
+            changed=db.execute("""UPDATE jobs SET state='queued' WHERE id=? AND state='running'
+                AND json_extract(input,'$.mode')='full' AND id IN
+                (SELECT job FROM resume WHERE revision=? AND expiry>?)""",(job,self.revision,time.time()))
+            if not changed.rowcount:
+                return False
+            db.execute("UPDATE jobs SET result=json_set(result,'$.nextTurn',1) WHERE id=?",(short[0],))
+            return True
+
     def take(self):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -421,10 +442,16 @@ def work(job,prepared=None):
         if bundle != raid_engine.BUNDLE and (rates := effect_revision(bundle)):
             meta["effectRevision"] = rates
         del snap
+        turn_start=time.monotonic()
         def publish(result):
             if previous.get("restarted"):
                 meta["restarted"]=1
             jobs.checkpoint(job,{**result,**meta})
+            if (body["mode"]=="full" and result["stage"]=="simulate"
+                    and int(result.get("cursor",0))>int(previous.get("cursor",0))
+                    and int(result["cursor"])<int(result["domainSize"])
+                    and time.monotonic()-turn_start>=20 and jobs.yield_turn(job)):
+                raise InterruptedError()
             if time.time()>=expires:
                 raise TimeoutError("Auction prices expired")
         with CombatPool(bundle/"score") as engine:
@@ -538,7 +565,9 @@ def supervise(jobs):
             proc=None
         if proc is None:
             proc=subprocess.Popen([sys.executable,__file__,job],start_new_session=True)
-        deadline=time.monotonic()+6*3600
+        with jobs.connect() as db:
+            elapsed=db.execute("SELECT json_extract(result,'$.elapsedSeconds') FROM jobs WHERE id=?",(job,)).fetchone()[0]
+        deadline=time.monotonic()+6*3600-(elapsed or 0)
         while proc.poll() is None:
             try:
                 proc.wait(timeout=.4)

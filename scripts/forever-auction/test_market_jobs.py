@@ -197,3 +197,25 @@ class Dispatch(unittest.TestCase):
             with self.assertRaises(OverflowError):
                 q.add("a",dict(body,slots=[2]))
             self.assertTrue(q.get(q.add("a",body),"a")["resultReused"])
+
+    def test_running_enumeration_yields_once_without_losing_cursor(self):
+        import time
+        with TemporaryDirectory() as path:
+            q=Jobs(path,"v1")
+            q.initialize()
+            big=q.add("a",dict(mode="full",source="loot"))
+            q.take()
+            q.pin(big,{"faction":3},time.time()+300,"v1")
+            q.checkpoint(big,dict(cursor="108",earlyCursor=30))
+            with q.connect() as db:
+                db.execute("UPDATE jobs SET created=created-100")
+            self.assertFalse(q.yield_turn(big))
+            small=q.add("b",dict(mode="quick",slots=[1]))
+            self.assertTrue(q.yield_turn(big))
+            self.assertEqual(q.get(big,"a")["ahead"],1)
+            q.finish(big,"error")
+            self.assertEqual(q.take(),small)
+            q.finish(small,"done")
+            self.assertEqual(q.take(),big)
+            self.assertEqual(q.get(big,"a")["cursor"],"108")
+            self.assertEqual(q.pinned(big),{"faction":3})
