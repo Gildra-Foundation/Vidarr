@@ -89,6 +89,14 @@ def weapon_perturb(request,index,step):
     return trial
 
 
+def ranking_fields(player, options):
+    # Include equipped instances, enchants, suffixes and all legal alternatives.
+    # An absent stat contributes zero to every linear score and every delta.
+    indices = {index for items in options.values() for worn in items
+               for index, value in player.ranking_stats(worn).items() if value}
+    return [field for field in FIELDS if field[1] in indices]
+
+
 def slopes(scorer, request, progress=None, fields=FIELDS, add=perturb):
     """Measure each raw stat at each step on both seed ranges of this exact player."""
     samples = {}
@@ -292,10 +300,11 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     status["profileKey"] = fingerprint(request["raid"])
     status["scenarioKey"] = fingerprint(request["encounter"])
-    # Calibration is independent of auction, budget, slots and ranking seed. Include the
+    fields = ranking_fields(player,options) if budget == 0 and domain_size > 72 else FIELDS
+    # The field mask is part of the private cache key. Include the
     # complete combat profile and measurement contract in its private cache identity.
     context = dict(request={k:v for k,v in player.request.items() if k!="simOptions"},engine=status["engineRevision"],
-                   fields=FIELDS,seeds=WEIGHT_SEEDS,steps=WEIGHT_STEPS,iterations=WEIGHT_ITERATIONS,
+                   fields=fields,seeds=WEIGHT_SEEDS,steps=WEIGHT_STEPS,iterations=WEIGHT_ITERATIONS,
                    protocol=1)
     digest = hashlib.sha256(json.dumps(context,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     model = None
@@ -312,7 +321,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         details = weight_cache.get_weights(digest) if weight_cache else None
         status["weightsReused"] = details is not None
         if details is None:
-            weights,details = slopes(scorer,player.request,weight_progress)
+            weights,details = slopes(scorer,player.request,weight_progress,fields) if fields else ({},[])
             if weight_cache:
                 weight_cache.put_weights(digest,details)
         else:
@@ -322,7 +331,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 index = indices[row["stat"]]
                 weights[index] = weights.get(index,0)+row["dpsPerUnit"]/len(WEIGHT_STEPS)
         status["weights"] = details
-        status["weightFights"] = 0 if status["weightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(FIELDS)*len(WEIGHT_STEPS))
+        status["weightFights"] = 0 if status["weightsReused"] or not fields else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(fields)*len(WEIGHT_STEPS))
         weapon_weights = {}
         if any(slot in options for slot in (14,15,16)):
             key = digest+":weapon-dps-v1"
@@ -341,7 +350,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         axes,curve_axes = stat_corners.designs(spans,weights)
         if axes:
             def corner_progress(done,total):
-                completed = 0 if status["weightsReused"] else len(FIELDS)*len(WEIGHT_STEPS)*len(WEIGHT_SEEDS)
+                completed = 0 if status["weightsReused"] else len(fields)*len(WEIGHT_STEPS)*len(WEIGHT_SEEDS)
                 status.update(weightsDone=completed+done,weightsTotal=completed+total)
                 event("weights")
             model,key,reused = stat_corners.calibrate(
