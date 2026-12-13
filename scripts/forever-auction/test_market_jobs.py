@@ -6,6 +6,25 @@ from market_jobs import Jobs
 
 
 class Persistence(unittest.TestCase):
+    def test_full_reuses_only_exhausted_private_loot(self):
+        for size,exhausted,expected in [(24,True,"done"),(25,True,"queued"),(3,False,"queued")]:
+            with TemporaryDirectory() as path:
+                jobs=Jobs(path,"release")
+                jobs.initialize()
+                body=dict(source="loot",mode="quick",slots=[5])
+                job=jobs.add("alice",body)
+                jobs.take()
+                jobs.checkpoint(job,dict(mode="quick",stage="done",directSearch=True,iterations=750,
+                    domainSize=str(size),domainExhausted=exhausted,scored=size,bestDps={"gain":4},bestValue=None))
+                jobs.finish(job,"done")
+                full=dict(body,mode="full")
+                result=jobs.get(jobs.add("alice",full),"alice")
+                self.assertEqual(result["state"],expected)
+                if expected=="done":
+                    self.assertEqual(result["mode"],"full")
+                    self.assertEqual(result["quickComparison"]["bestDps"],result["bestDps"])
+                self.assertEqual(jobs.get(jobs.add("bob",full),"bob")["state"],"queued")
+
     def test_exact_private_loot_replay_with_expiry(self):
         import time
         with TemporaryDirectory() as path:

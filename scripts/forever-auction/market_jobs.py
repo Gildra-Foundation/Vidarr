@@ -214,9 +214,23 @@ class Jobs:
             cached=key and db.execute("""SELECT j.result FROM completed_loot c JOIN jobs j ON c.job=j.id
                 WHERE c.owner=? AND j.owner=c.owner AND c.digest=? AND c.until>? AND j.state='done'""",
                 (owner,key,now)).fetchone()
+            # A fully enumerated small loot preview has already paid for both
+            # engines. Only the same owner, revision and identical inputs qualify.
+            if not cached and key and body.get("source")=="loot" and body.get("mode")=="full":
+                quick=self.result_key(dict(body,mode="quick"),None)
+                cached=db.execute("""SELECT j.result FROM completed_loot c JOIN jobs j ON c.job=j.id
+                    WHERE c.owner=? AND j.owner=c.owner AND c.digest=? AND c.until>? AND j.state='done'
+                    AND json_extract(j.result,'$.directSearch')=1
+                    AND json_extract(j.result,'$.domainExhausted')=1
+                    AND json_extract(j.result,'$.iterations')=750
+                    AND CAST(json_extract(j.result,'$.domainSize') AS INTEGER) BETWEEN 1 AND 24""",
+                    (owner,quick,now)).fetchone()
             self.check_queue(db,owner,replay=bool(cached))
             if cached:
                 result=json.loads(cached["result"])
+                if body.get("mode")=="full" and result.get("mode")=="quick":
+                    result.update(mode="full",cursor=result["domainSize"],
+                                  quickComparison={k:result[k] for k in ("bestDps","bestValue","scored")})
                 result.update(resultReused=True,elapsedSeconds=0)
                 db.execute("INSERT INTO jobs VALUES (?,?,?,'done',NULL,?,NULL)",
                            (job,owner,now,json.dumps(result)))
