@@ -14,6 +14,7 @@ printf '%s  %s\n' 46809bdbf6b220fc0ceef929222374082b16c48b3de92b9b9a7138fd1de773
 (
 cd "$temp"
 git apply "$here/slot-bonus.patch"
+git apply --unidiff-zero "$here/queue-window.patch"
 mkdir -p cmd/gildra-probe bundle
 cp "$here/murloc_eye.go" sim/common/forever/
 cp "$here/effect_control.go" sim/core/

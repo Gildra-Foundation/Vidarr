@@ -1,0 +1,45 @@
+--- a/sim/core/apl_action.go
++++ b/sim/core/apl_action.go
+@@ -10,0 +11 @@
++	queueGate *Spell
+@@ -26,0 +28,16 @@
++	// Only plain casts with read-only conditions may move the GCD test
++	// ahead of evaluation. Leave mana checks, sequences and custom values alone.
++	if cast, ok := action.impl.(*APLActionCastSpell); ok && action.condition != nil {
++		for _, v := range action.GetAllAPLValues() {
++			switch v.(type) {
++			case *APLValueAnd, *APLValueOr, *APLValueNot, *APLValueCompare, *APLValueCoerced,
++				*APLValueConst, *APLValueVariableRef, *APLValueRemainingTime, *APLValueNumberTargets,
++				*APLValueDotIsActive, *APLValueDotRemainingTime, *APLValueDotBaseDuration,
++				*APLValueAuraIsActive, *APLValueAuraIsInactive, *APLValueAuraIsActiveOnAnyTarget,
++				*APLValueSpellIsReady, *APLValueSpellCastTime, *APLValueSpellTravelTime:
++			default:
++				return
++			}
++		}
++		action.queueGate = cast.spell
++	}
+@@ -29,0 +47,3 @@
++	if spell := action.queueGate; spell != nil && spell.DefaultCast.GCD > 0 && spell.Unit.GCD.TimeToReady(sim) > MaxSpellQueueWindow {
++		return false
++	}
+--- a/sim/core/apl_helpers.go
++++ b/sim/core/apl_helpers.go
+@@ -167,2 +167,2 @@
+-	} else if ar.targetRef.Get() != nil {
+-		return ar.allDots.Get(ar.targetRef.Get())
++	} else if target := ar.targetRef.Get(); target != nil {
++		return ar.allDots.Get(target)
+--- a/sim/core/apl_values_dot.go
++++ b/sim/core/apl_values_dot.go
+@@ -29 +29,9 @@
+-	return readDot(sim, value.dot.Get()).active
++	dot := value.dot.Get()
++	if dot == nil {
++		return false
++	}
++	unit := dot.Spell.Unit
++	if unit.endedChannel == nil && !unit.hardcastRuns(sim) {
++		return dot.Aura.IsActive()
++	}
++	return readDot(sim, dot).active
