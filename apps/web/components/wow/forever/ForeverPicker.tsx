@@ -1,4 +1,5 @@
 "use client";
+import { admit, QueueFull } from "@/lib/wow/gear/admit";
 import { waitLabel } from "@/lib/wow/gearFarm/wait";
 import {activation,activationParameters,isUseItem,type UseId} from "@/lib/wow/gear/foreverUse";
 import {foreverUseCopy} from "./foreverUseCopy";
@@ -16,7 +17,7 @@ import {parseSimcExport} from "@/lib/wow/gear/simcImport";
 import {useProgress} from "@/lib/wow/gear/useProgress";
 import {foreverWireSlots} from "@/lib/wow/gear/slots";
 import {checkForeverResult,noPurchaseAdvantage} from "@/lib/wow/gear/recommendation";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { AtlasCheckbox, AtlasField, AtlasInput, AtlasSelect } from "@gildra/atlas-ui/AtlasField";
 import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
 import { AtlasTooltip } from "@gildra/atlas-ui/AtlasTooltip";
@@ -102,6 +103,7 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
   const res = await fetch(url, { method, cache:"no-store", ...(data === undefined ? {} : {
     headers:{"Content-Type":"application/json"}, body:JSON.stringify(data) }) });
   const result = await res.json();
+  if (res.status===429 && result.error==="Search queue is full") throw new QueueFull(result.error);
   if (!res.ok) throw new Error(result.error ?? String(res.status));
   return result;
 }
@@ -317,6 +319,13 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const [file,setFile]=useState<File|null>(null), [selected,setSelected]=useState<number[]>([]), [mode,setMode]=useState("quick");
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState(0);
+  const stopWaiting=useRef<(()=>void)|null>(null);
+  const [waiting,setWaiting]=useState(false);
+  const mounted=useRef(false);
+  useEffect(()=>{
+    mounted.current=true;
+    return ()=>{mounted.current=false;stopWaiting.current?.();};
+  },[]);
   const failure=pickerFailure(error,lang);
   const [source,setSource]=useState("market");
   const [randomProperties,setRandomProperties]=useState(false);
@@ -377,9 +386,22 @@ export function ForeverPicker({lang}:{lang:Lang}) {
           }else owned={format:"wowsims-bags",edition:"forever",name,confirmed:true,export:storage.data};
         } else owned=parseSimcExport(inventory,"forever");
       }
-      const j=await api<Job>(endpoint,"POST",{source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
+      const body={source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
         ...(hasRolls&&randomProperties?{randomProperties:true}:{}),enhanced:mode==="enhanced",slots:selected,encounter:primary,compareScenarios:compare.filter(x=>!sameAsPrimary(x)).map(preset),
-        ...(demo?{demo}:{profile,inventory:owned})});
+        ...(demo?{demo}:{profile,inventory:owned})};
+      const j=await admit(()=>api<Job>(endpoint,"POST",body),ms=>new Promise<boolean>(resolve=>{
+        if(!mounted.current){resolve(false);return;}
+        setWaiting(true);
+        const finish=(retry:boolean)=>{
+          clearTimeout(timer);
+          stopWaiting.current=null;
+          if(mounted.current)setWaiting(false);
+          resolve(retry && mounted.current);
+        };
+        const timer=setTimeout(()=>finish(true),ms);
+        stopWaiting.current=()=>finish(false);
+      }));
+      if(!j)return;
       setJob(j); setJobId(j.id);
     } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
   }
@@ -553,6 +575,10 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         </details>
         <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={(!demo&&!!storage&&!confirmedBags)||!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{t("Find gear","Подобрать экипировку")}</AtlasButton></div>
       </form>
+      {waiting && <div className={styles.action} data-admission>
+        <span role="status">{t("Queue full. Retrying automatically…","Очередь заполнена. Повторим автоматически…")}</span>
+        <AtlasButton variant="ghost" onClick={()=>stopWaiting.current?.()}>{t("Stop waiting","Не ждать")}</AtlasButton>
+      </div>}
       {error && <p role="alert">{failure.text} {(!options||failure.open) &&
         <AtlasButton variant="ghost" onClick={()=>{setError("");setReload(n=>n+1)}}>
           {failure.open??t("Retry","Повторить")}

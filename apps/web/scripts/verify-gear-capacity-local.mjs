@@ -44,14 +44,19 @@ for(const lang of ["ru","en"])for(const width of [390,1440]){
  const full=await post();
  assert.equal(full.status(),429);
  assert.equal((await full.json()).error,"Search queue is full");
- await alert.waitFor();
- const fullText=(await alert.innerText()).trim();
- assert.equal(fullText,newUI?(ru?"Очередь заполнена. Повторите подбор чуть позже.":"The queue is full. Try your search again shortly."):"Search queue is full");
- assert(await submit.isEnabled());
- await alert.scrollIntoViewIfNeeded();
+ const notice=newUI?page.locator('[data-admission] [role=status]'):alert;
+ await notice.waitFor();
+ const fullText=(await notice.innerText()).trim();
+ assert.equal(fullText,newUI?(ru?"Очередь заполнена. Повторим автоматически…":"Queue full. Retrying automatically…"):"Search queue is full");
+ assert.equal(await submit.isEnabled(),!newUI);
+ await notice.scrollIntoViewIfNeeded();
  await page.screenshot({path:d+"/capacity-"+revision+"-"+lang+"-"+width+".png"});
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
  assert(overflow<=0);
+ if(newUI) {
+   await page.locator("[data-admission] button").click();
+   await notice.waitFor({state:"detached"});
+ }
  for(const fn of release)await fn();
  const started=await page.evaluate(async({api,input})=>{
   const r=await fetch(api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(input)});
