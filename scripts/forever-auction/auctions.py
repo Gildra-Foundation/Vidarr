@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
 from itertools import product
+import json
 import math
 import statistics
 
@@ -33,12 +34,18 @@ class Buyouts:
         self.by_item = defaultdict(list)
         self.drops = {}
         self.counts = Counter()
-        seen = set()
+        seen = {}
         for row in rows:
             lot_id = row["id"]
-            if not positive_int(lot_id) or lot_id in seen:
-                raise ValueError(f"Invalid or repeated auction ID {lot_id}")
-            seen.add(lot_id)
+            if not positive_int(lot_id):
+                raise ValueError(f"Invalid auction ID {lot_id}")
+            if lot_id in seen:
+                # Blizzard can repeat one listing in a single snapshot. Compare
+                # only collisions and keep JSON booleans distinct from numbers.
+                if json.dumps(row, sort_keys=True) != json.dumps(seen[lot_id], sort_keys=True):
+                    raise ValueError(f"Conflicting auction ID {lot_id}")
+                continue
+            seen[lot_id] = row
             item = row["item"]
             if not positive_int(item.get("id")):
                 raise ValueError("Invalid item ID")
