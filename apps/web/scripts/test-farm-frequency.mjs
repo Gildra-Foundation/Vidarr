@@ -70,10 +70,14 @@ assert.equal(dropBossName({npcId:261319,boss:"Durgen Dirgehammer"},"ru"),"Дур
 assert.equal(dropBossName({npcId:250660,boss:"The Baron"},"ru"),"Барон");
 assert.equal(dropBossName({npcId:261319,boss:"The Baron"},"ru"),"The Baron");
 assert.equal(dropBossName({npcId:10812,boss:"Balnazzar"},"ru"),"Balnazzar");
-const localized=new Set(),allBosses=new Set();
+const localized=new Set(),allBosses=new Set(),raidBosses=new Set();
 for(const zone of Object.values(loot.sources))for(const drop of zone.drops){
   const en=drop.boss.trim().replaceAll('\\"','"');
   assert.equal(dropBossName(drop,"en"),en);
+  if(zone.kind==="raid"){
+    raidBosses.add(drop.npcId??"encounter-"+drop.encounterId);
+    continue;
+  }
   allBosses.add(drop.npcId);
   const ru=dropBossName(drop,"ru");
   if(ru!==en){
@@ -82,6 +86,7 @@ for(const zone of Object.values(loot.sources))for(const drop of zone.drops){
   }
 }
 assert.equal(allBosses.size,238);
+assert.equal(raidBosses.size,19);
 assert.equal(localized.size,198);
 assert.equal(dropBossName({npcId:10502,boss:"Lady Illucia Barov"},"ru"),"Леди Иллюсия Баров");
 assert.equal(dropBossName({npcId:10502,boss:"Other identity"},"ru"),"Other identity");
@@ -191,3 +196,48 @@ for(const [zone,key] of [["uldaman","6906/9401"],["dire-maul","11487/18397"]]){
   assert.throws(()=>withWowheadRates(paired,{[zone]:{[key]:{percent:5,href}}}));
 }
 console.log("PASS",published,"Wowhead rates without invented counts,",unknown,"unpublished pairs");
+
+import {withRaidRates} from "../lib/wow/gear/dropFrequency.ts";
+const raidSnapshot=read("../data/wow/forever/raid-rates.json");
+const allRates=withRaidRates(combined,raidSnapshot);
+const coverage={};
+for(const [location,zone] of Object.entries(raidSnapshot)){
+  let counted=0,rounded=0,missing=0;
+  for(const drop of loot.sources[location].drops){
+    const src={...drop,location},item={id:drop.id};
+    const target={slot:"Wrist",item,sources:[src]};
+    const subset=selectedRates(allRates,[target,target]);
+    const sample=frequency(allRates,src,item);
+    assert.deepEqual(frequency(subset,src,item),sample);
+    if(!sample){
+      missing++;
+      assert.deepEqual(subset,{});
+      assert.equal(farmTimes(allRates,[target],{},[]).attempts.size,0);
+      continue;
+    }
+    assert.equal(Object.keys(subset[location].raid).length,1);
+    assert.equal(frequency(allRates,{...src,npcId:9999999},item),undefined);
+    assert.equal(frequency(allRates,src,{...item,randomSuffix:1}),undefined);
+    if(src.npcId===null)assert.equal(frequency(allRates,{...src,encounterId:0},item),undefined);
+    assert(sample.percent>0&&sample.percent<=100);
+    if(sample.provider==="60.tools"){
+      counted++;
+      assert(sample.seen>0&&sample.seen<=sample.kills);
+      assert.equal(new URL(sample.href).hostname,"www.60.tools");
+      assert.equal(sample.percent,100*(sample.seen/sample.kills));
+    }else{
+      rounded++;
+      assert.equal(sample.provider,"NeverFF");
+      assert.equal(sample.href,"https://www.neverff.com/wow-forever/raids/"+location);
+      assert(!("kills" in sample));
+    }
+  }
+  assert.equal(counted+rounded,Object.keys(zone).length);
+  coverage[location]=[counted,rounded,missing];
+}
+assert.deepEqual(coverage,{"onyxias-lair":[17,0,0],"barrow-deeps":[29,8,13],"hyjal-summit":[86,23,67]});
+for(const record of [{percent:101},{percent:0},{seen:2,kills:1,anchor:"onyxia"},{seen:1,kills:2,anchor:"a?"}]){
+  const bad=withRaidRates({},{"onyxias-lair":{"10184/279047":record}});
+  assert.equal(frequency(bad,{location:"onyxias-lair",npcId:10184},{id:279047}),undefined);
+}
+console.log("PASS raid routes by counts, published rates and unknown",coverage);
