@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-13",
+  "scope": "dev",
+  "wide": [
+    {
+      "profile": "warlock-destruction",
+      "seconds": 203.445,
+      "repeat": 0.007,
+      "first": 155.917,
+      "domain": "97773806592000",
+      "gain": 20.67075944893554,
+      "scored": 9,
+      "exhaustive": false,
+      "previousSeconds": 219.3,
+      "previousFirst": 178.209,
+      "previousGain": 20.67075944893554,
+      "difference": 0.0
+    },
+    {
+      "profile": "rogue-combat",
+      "seconds": 110.666,
+      "repeat": 0.007,
+      "first": 94.251,
+      "domain": "375139084320000000",
+      "gain": 3.8244086487293885,
+      "scored": 9,
+      "exhaustive": false,
+      "previousSeconds": 122.537,
+      "previousFirst": 106.916,
+      "previousGain": 3.8244086487293885,
+      "difference": 0.0
+    },
+    {
+      "profile": "warrior-fury",
+      "seconds": 63.213,
+      "repeat": 0.007,
+      "first": 55.735,
+      "domain": "144430163446947840000",
+      "gain": 5.270913452502612,
+      "scored": 9,
+      "exhaustive": false,
+      "previousSeconds": 69.512,
+      "previousFirst": 61.201,
+      "previousGain": 5.270913452502612,
+      "difference": 0.0
+    },
+    {
+      "profile": "mage-fire",
+      "seconds": 16.351,
+      "repeat": 0.005,
+      "first": 14.125,
+      "domain": "97773806592000",
+      "gain": 20.747236709512663,
+      "scored": 9,
+      "exhaustive": false,
+      "previousSeconds": 20.809,
+      "previousFirst": 18.379,
+      "previousGain": 20.747236709512663,
+      "difference": 0.0
+    },
+    {
+      "profile": "paladin-retribution",
+      "seconds": 33.461,
+      "repeat": 0.007,
+      "first": 29.022,
+      "domain": "9743304676976640000",
+      "gain": 15.622988180994412,
+      "scored": 9,
+      "exhaustive": false,
+      "previousSeconds": 56.05,
+      "previousFirst": 46.014,
+      "previousGain": 15.622988180994412,
+      "difference": 0.0
+    },
+    {
+      "profile": "shaman-elemental",
+      "seconds": 14.546,
+      "repeat": 0.005,
+      "first": 12.114,
+      "domain": "1846707401448000000",
+      "gain": 16.136788313198736,
+      "scored": 9,
+      "exhaustive": false,
+      "previousSeconds": 31.559,
+      "previousFirst": 26.677,
+      "previousGain": 16.136788313198736,
+      "difference": 0.0
+    },
+    {
+      "profile": "priest-shadow",
+      "seconds": 10.48,
+      "repeat": 0.006,
+      "first": 9.068,
+      "domain": "88885278720000",
+      "gain": 15.355742626583265,
+      "scored": 9,
+      "exhaustive": false,
+      "previousSeconds": 18.246,
+      "previousFirst": 16.424,
+      "previousGain": 15.355742626583265,
+      "difference": 0.0
+    },
+    {
+      "profile": "druid-balance",
+      "seconds": 12.293,
+      "repeat": 0.003,
+      "first": 10.88,
+      "domain": "15888243571200000",
+      "gain": 3.88828303096534,
+      "scored": 9,
+      "exhaustive": false,
+      "previousSeconds": 18.189,
+      "previousFirst": 16.36,
+      "previousGain": 3.88828303096534,
+      "difference": 0.0
+    },
+    {
+      "profile": "hunter-marksmanship",
+      "seconds": 14.514,
+      "repeat": 0.014,
+      "first": 11.882,
+      "domain": "4470975814032000000",
+      "gain": 36.0815934296553,
+      "scored": 9,
+      "exhaustive": false,
+      "previousSeconds": 22.432,
+      "previousFirst": 18.584,
+      "previousGain": 36.0815934296553,
+      "difference": 0.0
+    }
+  ],
+  "warlock": [
+    {
+      "roundDone": 8,
+      "roundTotal": 8,
+      "simulationFights": 13210,
+      "weightFights": 7584,
+      "weaponWeightFights": 672,
+      "cornerFights": 768,
+      "curveFights": 1728,
+      "cut32": 0,
+      "profile": "warlock-destruction",
+      "gain": 20.67075944893554,
+      "items": [
+        [
+          "Shoulder",
+          278441
+        ],
+        [
+          "Back",
+          278539
+        ],
+        [
+          "Wrist",
+          279047
+        ],
+        [
+          "Legs",
+          278389
+        ],
+        [
+          "Finger1",
+          278395
+        ],
+        [
+          "Trinket1",
+          278304
+        ],
+        [
+          "Ranged",
+          278226
+        ]
+      ],
+      "totalFights": 23962
+    },
+    {
+      "roundDone": 8,
+      "roundTotal": 8,
+      "simulationFights": 10014,
+      "weightFights": 5472,
+      "weaponWeightFights": 672,
+      "cornerFights": 768,
+      "curveFights": 1728,
+      "cut32": 47,
+      "profile": "warlock-destruction",
+      "gain": 20.67075944893554,
+      "items": [
+        [
+          "Shoulder",
+          278441
+        ],
+        [
+          "Back",
+          278539
+        ],
+        [
+          "Wrist",
+          279047
+        ],
+        [
+          "Legs",
+          278389
+        ],
+        [
+          "Finger1",
+          278395
+        ],
+        [
+          "Trinket1",
+          278304
+        ],
+        [
+          "Ranged",
+          278226
+        ]
+      ],
+      "totalFights": 18654
+    }
+  ],
+  "pairedTankRuns": [
+    {
+      "profile": "268",
+      "times": [
+        {
+          "implementation": "old",
+          "seconds": 56.489701426,
+          "executions": 23,
+          "cacheHits": 0
+        },
+        {
+          "implementation": "new",
+          "seconds": 57.891486984000004,
+          "executions": 23,
+          "cacheHits": 0
+        }
+      ],
+      "identical": true
+    },
+    {
+      "profile": "250",
+      "times": [
+        {
+          "implementation": "new",
+          "seconds": 36.14042053700001,
+          "executions": 21,
+          "cacheHits": 0
+        },
+        {
+          "implementation": "old",
+          "seconds": 35.723644405,
+          "executions": 21,
+          "cacheHits": 0
+        }
+      ],
+      "identical": true
+    }
+  ],
+  "schedulerOnly": [
+    {
+      "profile": "268",
+      "times": [
+        {
+          "implementation": "old",
+          "seconds": 54.878139618,
+          "executions": 23,
+          "cacheHits": 0
+        },
+        {
+          "implementation": "new",
+          "seconds": 57.535955712,
+          "executions": 23,
+          "cacheHits": 0
+        }
+      ],
+      "identical": true
+    },
+    {
+      "profile": "250",
+      "times": [
+        {
+          "implementation": "new",
+          "seconds": 36.15689009000002,
+          "executions": 21,
+          "cacheHits": 0
+        },
+        {
+          "implementation": "old",
+          "seconds": 35.598364306,
+          "executions": 21,
+          "cacheHits": 0
+        }
+      ],
+      "identical": true
+    }
+  ],
+  "native": [
+    [
+      "268",
+      "0",
+      "4.68",
+      "487222"
+    ],
+    [
+      "268",
+      "1",
+      "4.066",
+      "293822"
+    ],
+    [
+      "268",
+      "1",
+      "4.09",
+      "293821"
+    ],
+    [
+      "268",
+      "0",
+      "4.278",
+      "487221"
+    ],
+    [
+      "250",
+      "0",
+      "3.198",
+      "468614"
+    ],
+    [
+      "250",
+      "1",
+      "3.01",
+      "313516"
+    ],
+    [
+      "250",
+      "1",
+      "3.091",
+      "313513"
+    ],
+    [
+      "250",
+      "0",
+      "3.209",
+      "468614"
+    ]
+  ],
+  "tankSearches": [
+    {
+      "id": "268",
+      "eligible": 2,
+      "measured": 3,
+      "sameReadings": true,
+      "seconds": 86.065809013,
+      "executions": 23,
+      "previousSeconds": 80.63892177399998
+    },
+    {
+      "id": "250",
+      "eligible": 2,
+      "measured": 2,
+      "sameReadings": true,
+      "seconds": 64.66228132500001,
+      "executions": 21,
+      "previousSeconds": 54.381088524000006
+    },
+    {
+      "id": "104",
+      "eligible": 1,
+      "measured": 5,
+      "sameReadings": true,
+      "seconds": 39.408868466,
+      "executions": 22,
+      "previousSeconds": null
+    },
+    {
+      "id": "581",
+      "eligible": 1,
+      "measured": 4,
+      "sameReadings": true,
+      "seconds": 72.670970288,
+      "executions": 25,
+      "previousSeconds": null
+    },
+    {
+      "id": "66",
+      "eligible": 2,
+      "measured": 2,
+      "sameReadings": true,
+      "seconds": 36.733252408,
+      "executions": 21,
+      "previousSeconds": null
+    },
+    {
+      "id": "73",
+      "eligible": 2,
+      "measured": 2,
+      "sameReadings": true,
+      "seconds": 37.81217878499999,
+      "executions": 21,
+      "previousSeconds": null
+    }
+  ],
+  "failures": [
+    {
+      "id": "104",
+      "error": "item_reference_unavailable"
+    }
+  ],
+  "webTests": [
+    "0 test-gear-farm-api.mjs",
+    "0 test-gear-farm-coverage.mjs",
+    "0 test-gear-farm-recovery.mjs",
+    "0 test-gear-farm-reward-generation.mjs",
+    "0 test-gear-farm-settings.mjs",
+    "0 test-gear-farm-upgrades.mjs",
+    "0 test-gear-farm.mjs",
+    "0 test-farm-archive.mjs",
+    "0 test-farm-burst.mjs",
+    "0 test-farm-depth.mjs",
+    "0 test-farm-dps-format.mjs",
+    "0 test-farm-drops.mjs",
+    "0 test-farm-editions.mjs",
+    "0 test-farm-effects.mjs",
+    "0 test-farm-frequency.mjs",
+    "0 test-farm-healing.mjs",
+    "0 test-farm-import.mjs",
+    "0 test-farm-library.mjs",
+    "0 test-farm-load.mjs",
+    "0 test-farm-mastery.mjs",
+    "0 test-farm-measurements.mjs",
+    "0 test-farm-next.mjs",
+    "0 test-farm-npc.mjs",
+    "0 test-farm-outcomes.mjs",
+    "0 test-farm-owned-ranking.mjs",
+    "0 test-farm-picker-media.mjs",
+    "0 test-farm-process-restart.mjs",
+    "0 test-farm-progress.mjs",
+    "0 test-farm-queue.mjs",
+    "0 test-farm-routes.mjs",
+    "0 test-farm-run-report.mjs",
+    "0 test-farm-season.mjs",
+    "0 test-farm-speed.mjs",
+    "0 test-farm-storage.mjs",
+    "0 test-farm-tank-queue.mjs",
+    "0 test-farm-tank.mjs",
+    "0 test-farm-tier.mjs",
+    "0 test-auction-gear-api.mjs",
+    "0 test-auction-gear-enhancements.mjs",
+    "0 test-auction-gear-equipment.mjs",
+    "0 test-auction-gear-exhaustive.mjs",
+    "0 test-auction-gear-quality.mjs",
+    "0 test-auction-gear-recommendations.mjs",
+    "0 test-auction-gear-result.mjs",
+    "0 test-auction-gear-review-fixes.mjs",
+    "0 test-auction-gear-search-store.mjs",
+    "0 test-auction-gear.mjs",
+    "0 test-auction-discovery.mjs"
+  ],
+  "foreverTests": 375,
+  "smoke": {
+    "checkedAt": "2026-12-13T14:02:41.740058+00:00",
+    "origin": "https://dev.wowarcana.com",
+    "status": {
+      "/ru/wow/characters": 200,
+      "/wow/characters": 200,
+      "/ru/wow/forever/auction": 200,
+      "/wow/forever/auction": 200,
+      "/api/wow/gear-progress anonymous": 401,
+      "/api/wow/gear-progress cross origin": 403,
+      "/api/wow/gear-inventory?character=qa anonymous": 401,
+      "/api/wow/gear-inventory?character=qa cross origin": 403
+    },
+    "guestSaved": 0,
+    "locations": 31,
+    "unverifiedRaidRequest": 400,
+    "web": "healthy",
+    "webImage": "wowarcana-dev-web:30681aeff",
+    "simulation": "healthy",
+    "simulationImage": "wowarcana-dev-sim:0666372ff",
+    "forever-market": "healthy",
+    "api": "healthy",
+    "postgres": "healthy",
+    "edge": "healthy",
+    "foreverWorker": "53c5eb103e57ef7fb2c12567c36b7d7788de4f37"
+  },
+  "browser": {
+    "wrist": 4,
+    "set": 4,
+    "unknown": 4
+  },
+  "restored": [
+    {
+      "id": "268",
+      "cold": 69.500918261,
+      "again": 14.411128751,
+      "fresh": 1,
+      "hits": 22,
+      "identical": true
+    },
+    {
+      "id": "250",
+      "cold": 55.46784654699999,
+      "again": 4.864827798000002,
+      "fresh": 1,
+      "hits": 20,
+      "identical": true
+    }
+  ]
+}
