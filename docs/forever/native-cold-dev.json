@@ -1,0 +1,210 @@
+{
+  "dev": {
+    "checkedAt": "2026-12-13T14:15:46.751154+00:00",
+    "origin": "https://dev.wowarcana.com",
+    "status": {
+      "/ru/wow/characters": 200,
+      "/wow/characters": 200,
+      "/ru/wow/forever/auction": 200,
+      "/wow/forever/auction": 200,
+      "/api/wow/gear-progress anonymous": 401,
+      "/api/wow/gear-progress cross origin": 403,
+      "/api/wow/gear-inventory?character=qa anonymous": 401,
+      "/api/wow/gear-inventory?character=qa cross origin": 403
+    },
+    "guestSaved": 0,
+    "locations": 31,
+    "unverifiedRaidRequest": 400,
+    "web": "healthy",
+    "webImage": "wowarcana-dev-web:30681aeff",
+    "simulation": "healthy",
+    "simulationImage": "wowarcana-dev-sim:b6db30da7",
+    "forever-market": "healthy",
+    "api": "healthy",
+    "postgres": "healthy",
+    "edge": "healthy",
+    "foreverWorker": "aa693148fcedb951eddd7a815efdf9ceb253f04a"
+  },
+  "retail": [
+    {
+      "profile": "268",
+      "times": [
+        {
+          "implementation": "old",
+          "seconds": 62.380305495,
+          "executions": 23,
+          "cacheHits": 0
+        },
+        {
+          "implementation": "new",
+          "seconds": 41.604195943,
+          "executions": 23,
+          "cacheHits": 0
+        }
+      ],
+      "identical": true,
+      "before": 62.38,
+      "after": 41.604,
+      "percentSaved": 33.3
+    },
+    {
+      "profile": "250",
+      "times": [
+        {
+          "implementation": "new",
+          "seconds": 31.796028659999998,
+          "executions": 21,
+          "cacheHits": 0
+        },
+        {
+          "implementation": "old",
+          "seconds": 37.323762806999994,
+          "executions": 21,
+          "cacheHits": 0
+        }
+      ],
+      "identical": true,
+      "before": 37.324,
+      "after": 31.796,
+      "percentSaved": 14.8
+    }
+  ],
+  "forever": {
+    "profile": "warlock-destruction",
+    "before": 136.67,
+    "after": 114.542,
+    "percentSaved": 16.2,
+    "first": {
+      "before": 110.793,
+      "after": 95.153,
+      "percentSaved": 14.1
+    },
+    "sameBest": true,
+    "scored": 9,
+    "exhaustive": false,
+    "gain": 20.67075944893554,
+    "standardError": 1.7589761526980987,
+    "items": {
+      "Shoulder": 278441,
+      "Back": 278539,
+      "Wrist": 279047,
+      "Legs": 278389,
+      "Finger1": 278395,
+      "Trinket1": 278304,
+      "Ranged": 278226
+    }
+  },
+  "controls": [
+    {
+      "profile": "druid-balance",
+      "equalFights": 192,
+      "seconds": [
+        0.404,
+        0.489
+      ]
+    },
+    {
+      "profile": "hunter-marksmanship",
+      "equalFights": 192,
+      "seconds": [
+        0.436,
+        0.401
+      ]
+    },
+    {
+      "profile": "mage-fire",
+      "equalFights": 192,
+      "seconds": [
+        0.489,
+        0.486
+      ]
+    },
+    {
+      "profile": "paladin-retribution",
+      "equalFights": 192,
+      "seconds": [
+        0.75,
+        0.725
+      ]
+    },
+    {
+      "profile": "priest-shadow",
+      "equalFights": 192,
+      "seconds": [
+        0.438,
+        0.394
+      ]
+    },
+    {
+      "profile": "rogue-combat",
+      "equalFights": 192,
+      "seconds": [
+        1.328,
+        1.236
+      ]
+    },
+    {
+      "profile": "shaman-elemental",
+      "equalFights": 192,
+      "seconds": [
+        0.406,
+        0.413
+      ]
+    },
+    {
+      "profile": "warlock-destruction",
+      "equalFights": 192,
+      "seconds": [
+        2.755,
+        2.26
+      ]
+    },
+    {
+      "profile": "warrior-fury",
+      "equalFights": 192,
+      "seconds": [
+        1.004,
+        1.092
+      ]
+    }
+  ],
+  "native": [
+    {
+      "spec": 268,
+      "secondsABBA": [
+        4.105,
+        2.831,
+        2.899,
+        4.732
+      ],
+      "before": 4.418,
+      "after": 2.865,
+      "percentSaved": 35.2
+    },
+    {
+      "spec": 250,
+      "secondsABBA": [
+        3.233,
+        2.69,
+        2.81,
+        3.115
+      ],
+      "before": 3.174,
+      "after": 2.75,
+      "percentSaved": 13.4
+    },
+    {
+      "spec": "warlock-destruction",
+      "secondsABBA": [
+        19.831,
+        17.336,
+        19.548,
+        19.468
+      ],
+      "before": 19.649,
+      "after": 18.442,
+      "percentSaved": 6.1
+    }
+  ],
+  "webPassed": 48
+}
