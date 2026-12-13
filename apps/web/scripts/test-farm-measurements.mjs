@@ -18,3 +18,11 @@ await other.simulate(item,signal);
 assert.equal(calls,5);
 await assert.rejects(other.simulate(item,AbortSignal.abort()),{name:"AbortError"});
 console.log("PASS cache, repeat baseline, concurrent deduplication, scenario isolation, cancellation");
+
+const aux=()=>farmMeasurements("auxiliary-750",measure,"SimulationCraft test");
+await aux().simulate(baseline,signal);
+const reused=aux();
+await reused.simulate(baseline,signal);
+assert.deepEqual(reused.stats(),{executions:0,cacheHits:1});
+const changed=farmMeasurements("auxiliary-750",measure,"SimulationCraft new");
+await assert.rejects(changed.simulate(baseline,signal),/simulation_version_changed/);

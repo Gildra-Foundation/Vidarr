@@ -212,11 +212,11 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const tankRuns=role==="tank"?await measureTanks(rewards.options,armory,loadout,theme.slug,signal,progress):{executions:0,cacheHits:0};
   const encounter = parseAuctionGearEncounter(settings);
   const profileFingerprint = createHash("sha256").update(JSON.stringify(["retail",owner??character.accountId,armory])).digest("hex");
-  let precision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
+  const initialPrecision = settings.mode === "full" ? "auction-finalist" : "auction-candidate";
   // Weights rank the shortlist only. When every option will be simulated
   // there is no selection decision for the extra stat probes to inform.
   const limit=settings.mode==="full"?128:32;
-  const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>,withoutTier=false) => farmMeasurements(JSON.stringify([profileFingerprint,withoutTier, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
+  const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>,withoutTier=false, precision=initialPrecision, verifiedEngine="") => farmMeasurements(JSON.stringify([profileFingerprint,withoutTier, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
     async (prepared, simSignal): Promise<GearPlanSimulation> => {
       const response = await fetch(`${(process.env.ROTATION_WORKER_URL ?? "http://127.0.0.1:58082").replace(/\/$/, "")}/v1/wow/rotation/simulations`, {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json",
@@ -233,7 +233,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
       if(withoutTier&&response.headers.get("x-gildra-set-control")!=="midnight-season-2")throw new Error("unverified_set_control");
       if (!response.ok || response.headers.get("x-gildra-engine") !== "simulationcraft") throw new Error("simulation_unavailable");
       return nativeGearSimulationMeasurement(await response.json());
-    });
+    },verifiedEngine);
   const measurements=createMeasurements(encounter);
   const preparedByResult=new WeakMap<GearPlanSimulation,Parameters<typeof measurements.simulate>[0]>();
   const simulate:typeof measurements.simulate=async (prepared,child)=>{
@@ -282,9 +282,12 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   }
   let pool = [...(sets?.plans ?? []), ...(enhanced?.plans ?? [])];
   let finalStats={executions:0,cacheHits:0};
-  if (precision==="auction-candidate" && confirmation.baseline && pool.length) {
-    precision="auction-finalist";
-    const finalRun=createMeasurements(encounter);
+  // The primary baseline has just pinned this engine. Auxiliary runs can
+  // reuse their own scoped baselines, including the 750-iteration control.
+  const finalMeasurements=(fight:typeof encounter,withoutTier=false)=>
+    createMeasurements(fight,withoutTier,"auction-finalist",confirmation.engine);
+  if (initialPrecision==="auction-candidate" && confirmation.baseline && pool.length) {
+    const finalRun=finalMeasurements(encounter);
     const checked=await verifyFinalists(pool,settings,confirmation.baseline,preparedByResult,finalRun.simulate,signal);
     pool=checked.pool;
     confirmation.baseline=checked.baseline;
@@ -306,9 +309,9 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const valid = verified?.plans ?? pool;
   const ranked = valid.length ? selectFarmPlans(valid,settings) : undefined;
   const extra=ranked?.finalists && confirmation.baseline ? await compareEncounters(ranked.finalists,preparedByResult,confirmation.baseline,
-    settings.scenario,scenario=>createMeasurements(parseAuctionGearEncounter({scenario})),signal) : {executions:0,cacheHits:0};
+    settings.scenario,scenario=>finalMeasurements(parseAuctionGearEncounter({scenario})),signal) : {executions:0,cacheHits:0};
   if(ranked?.finalists&&confirmation.baseline&&character.level===90) {
-    const control=createMeasurements(encounter,true);
+    const control=finalMeasurements(encounter,true);
     try {
       const id=tierId(await getFarmSeason(signal),character.playableClass.id);
       if(id)await measureTier(id,armory.equipment,confirmation.baseline,ranked.finalists,preparedByResult,control.simulate,signal);

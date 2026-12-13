@@ -7,12 +7,12 @@ import type { GearPlanSimulation } from "../auctionGearTypes";
 // A fresh baseline pins the native engine for every run. The cache stores
 // measurements by content digest only, never profiles, tokens or market prices.
 const cache = new Map<string, { until: number; value: GearPlanSimulation }>();
-export function farmMeasurements(scope: string, run: FarmSimulation) {
+export function farmMeasurements(scope: string, run: FarmSimulation, verifiedEngine = "") {
   const disk = farmArchive("measurements:" + scope);
   const records = new Map<string,{until:number;value:GearPlanSimulation}>();
   const entries = disk?.read();
   if (Array.isArray(entries)) for (const [k,v] of entries) if (v.until > Date.now()) records.set(k,v);
-  let engine = "", hits = 0, executions = 0;
+  let engine = verifiedEngine, hits = 0, executions = 0;
   const pending = new Map<string, Promise<GearPlanSimulation>>();
   const keyOf = (prepared:Parameters<FarmSimulation>[0]) => createHash("sha256").update(JSON.stringify([scope, engine, prepared])).digest("hex");
   const cached = (prepared:Parameters<FarmSimulation>[0]) => {
