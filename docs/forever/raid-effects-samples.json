@@ -1,0 +1,1152 @@
+{
+  "engine": "b493565a7fd2627997bb742643b360eb11ef4d6d",
+  "iterations": 750,
+  "items": [
+    {
+      "id": 17064,
+      "spec": "mage-fire",
+      "slot": 12,
+      "registered": true,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 17067,
+      "spec": "rogue-combat",
+      "slot": 15,
+      "registered": true,
+      "changed": 750,
+      "meanDelta": 15.47330677768386
+    },
+    {
+      "id": 17068,
+      "spec": "warrior-fury",
+      "slot": 14,
+      "registered": true,
+      "changed": 744,
+      "meanDelta": 5.154927043212297
+    },
+    {
+      "id": 17075,
+      "spec": "warrior-fury",
+      "slot": 14,
+      "registered": true,
+      "changed": 744,
+      "meanDelta": 10.86241801302856
+    },
+    {
+      "id": 18202,
+      "spec": "warrior-fury",
+      "slot": 15,
+      "registered": true,
+      "changed": 744,
+      "meanDelta": 3.1792679792880563
+    },
+    {
+      "id": 18203,
+      "spec": "warrior-fury",
+      "slot": 14,
+      "registered": true,
+      "changed": 746,
+      "meanDelta": 6.397693300412129
+    },
+    {
+      "id": 18204,
+      "spec": "mage-fire",
+      "slot": 3,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 18205,
+      "spec": "mage-fire",
+      "slot": 1,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 228162,
+      "spec": "warrior-fury",
+      "slot": 14,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278202,
+      "spec": "warrior-fury",
+      "slot": 14,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278208,
+      "spec": "mage-fire",
+      "slot": 12,
+      "registered": true,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278211,
+      "spec": "druid-balance",
+      "slot": 9,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278216,
+      "spec": "warrior-fury",
+      "slot": 15,
+      "registered": true,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278217,
+      "spec": "warrior-fury",
+      "slot": 14,
+      "registered": true,
+      "changed": 750,
+      "meanDelta": 9.902437946466307
+    },
+    {
+      "id": 278218,
+      "spec": "warrior-fury",
+      "slot": 14,
+      "registered": true,
+      "changed": 746,
+      "meanDelta": 10.871946278474752
+    },
+    {
+      "id": 278219,
+      "spec": "hunter-marksmanship",
+      "slot": 16,
+      "registered": true,
+      "changed": 750,
+      "meanDelta": 11.988574913692673
+    },
+    {
+      "id": 278224,
+      "spec": "warrior-fury",
+      "slot": 14,
+      "registered": true,
+      "changed": 750,
+      "meanDelta": 6.0833006078875655
+    },
+    {
+      "id": 278229,
+      "spec": "mage-fire",
+      "slot": 14,
+      "registered": true,
+      "changed": 741,
+      "meanDelta": 3.702351592777404
+    },
+    {
+      "id": 278236,
+      "spec": "mage-fire",
+      "slot": 4,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278237,
+      "spec": "druid-balance",
+      "slot": 0,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278238,
+      "spec": "shaman-elemental",
+      "slot": 9,
+      "registered": true,
+      "changed": 419,
+      "meanDelta": 0.03317222773546291
+    },
+    {
+      "id": 278250,
+      "spec": "druid-balance",
+      "slot": 5,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278258,
+      "spec": "paladin-retribution",
+      "slot": 0,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278259,
+      "spec": "mage-fire",
+      "slot": 3,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278264,
+      "spec": "rogue-combat",
+      "slot": 6,
+      "registered": true,
+      "changed": 749,
+      "meanDelta": 1.873864026810793
+    },
+    {
+      "id": 278278,
+      "spec": "paladin-retribution",
+      "slot": 16,
+      "registered": true,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278298,
+      "spec": "mage-fire",
+      "slot": 1,
+      "registered": true,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278299,
+      "spec": "mage-fire",
+      "slot": 4,
+      "registered": true,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278304,
+      "spec": "mage-fire",
+      "slot": 12,
+      "registered": true,
+      "changed": 746,
+      "meanDelta": 7.712652787551178
+    },
+    {
+      "id": 278316,
+      "spec": "paladin-retribution",
+      "slot": 9,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278419,
+      "spec": "mage-fire",
+      "slot": 12,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278436,
+      "spec": "hunter-marksmanship",
+      "slot": 8,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278440,
+      "spec": "shaman-elemental",
+      "slot": 16,
+      "registered": true,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278456,
+      "spec": "druid-balance",
+      "slot": 9,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278461,
+      "spec": "rogue-combat",
+      "slot": 14,
+      "registered": true,
+      "changed": 750,
+      "meanDelta": 18.169194228046024
+    },
+    {
+      "id": 278480,
+      "spec": "druid-balance",
+      "slot": 9,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278501,
+      "spec": "mage-fire",
+      "slot": 9,
+      "registered": true,
+      "changed": 620,
+      "meanDelta": 7.897342162964378
+    },
+    {
+      "id": 278503,
+      "spec": "druid-balance",
+      "slot": 9,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278504,
+      "spec": "mage-fire",
+      "slot": 1,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278506,
+      "spec": "mage-fire",
+      "slot": 10,
+      "registered": true,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278551,
+      "spec": "warrior-fury",
+      "slot": 14,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278661,
+      "spec": "paladin-retribution",
+      "slot": 14,
+      "registered": true,
+      "changed": 750,
+      "meanDelta": 12.005017617969543
+    },
+    {
+      "id": 278929,
+      "spec": "druid-balance",
+      "slot": 0,
+      "registered": true,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278936,
+      "spec": "druid-balance",
+      "slot": 0,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278938,
+      "spec": "paladin-retribution",
+      "slot": 6,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278939,
+      "spec": "mage-fire",
+      "slot": 12,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 278963,
+      "spec": "shaman-elemental",
+      "slot": 16,
+      "registered": true,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 279488,
+      "spec": "druid-balance",
+      "slot": 8,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 279493,
+      "spec": "paladin-retribution",
+      "slot": 6,
+      "registered": true,
+      "changed": 0,
+      "meanDelta": 0.0
+    },
+    {
+      "id": 280206,
+      "spec": "warrior-fury",
+      "slot": 14,
+      "registered": true,
+      "changed": 749,
+      "meanDelta": 10.250251335127814
+    },
+    {
+      "id": 280213,
+      "spec": "mage-fire",
+      "slot": 10,
+      "registered": false,
+      "changed": 0,
+      "meanDelta": 0.0
+    }
+  ],
+  "sets": [
+    {
+      "pieces": {
+        "12": 17064,
+        "13": 278476
+      },
+      "bonuses": [
+        {
+          "id": 241,
+          "name": "Scale of the Gods",
+          "count": 2
+        }
+      ],
+      "meanDelta": 28.63953395080523
+    },
+    {
+      "pieces": {
+        "1": 18205,
+        "3": 18204
+      },
+      "bonuses": [
+        {
+          "id": 261,
+          "name": "Spirit of Eskhandar",
+          "count": 2
+        }
+      ],
+      "meanDelta": 5.866643023705649
+    },
+    {
+      "pieces": {
+        "1": 18205,
+        "3": 18204,
+        "14": 18203
+      },
+      "bonuses": [
+        {
+          "id": 261,
+          "name": "Spirit of Eskhandar",
+          "count": 2
+        },
+        {
+          "id": 261,
+          "name": "Spirit of Eskhandar",
+          "count": 3
+        }
+      ],
+      "meanDelta": 11.657160717567649
+    }
+  ],
+  "conditions": [
+    {
+      "id": 278216,
+      "spec": "warrior-fury",
+      "scenario": "incoming",
+      "iterations": 750,
+      "changed": 717,
+      "meanDelta": 1.389080482515567
+    },
+    {
+      "id": 278506,
+      "spec": "warrior-fury",
+      "scenario": "incoming",
+      "iterations": 750,
+      "changed": 750,
+      "meanDelta": 2.2512997258842233
+    },
+    {
+      "id": 278278,
+      "spec": "paladin-retribution",
+      "scenario": "beast",
+      "iterations": 750,
+      "changed": 750,
+      "meanDelta": 8.57323239614675
+    },
+    {
+      "id": 278963,
+      "spec": "shaman-elemental",
+      "scenario": "beast",
+      "iterations": 750,
+      "changed": 0,
+      "meanDelta": 0.0
+    }
+  ],
+  "browser": {
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "names": [
+          "The Barrow Deeps · 50",
+          "Hyjal Summit · 176",
+          "Onyxia’s Lair · 17"
+        ],
+        "image": "raid-ru-390.png"
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "names": [
+          "The Barrow Deeps · 50",
+          "Hyjal Summit · 176",
+          "Onyxia’s Lair · 17"
+        ],
+        "image": "raid-ru-1440.png"
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "names": [
+          "The Barrow Deeps · 50",
+          "Hyjal Summit · 176",
+          "Onyxia’s Lair · 17"
+        ],
+        "image": "raid-en-390.png"
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "names": [
+          "The Barrow Deeps · 50",
+          "Hyjal Summit · 176",
+          "Onyxia’s Lair · 17"
+        ],
+        "image": "raid-en-1440.png"
+      }
+    ],
+    "item": 17064,
+    "npc": 10184,
+    "withoutCookieHTTP": 403,
+    "foreignGuestHTTP": 404
+  },
+  "summons": {
+    "whelpling": {
+      "changes": [
+        {
+          "slot": "Wrist",
+          "item": {
+            "id": 279494
+          },
+          "name": "Vambraces of Echoing Stone",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "barrow-deeps",
+              "kind": "raid",
+              "zone": "The Barrow Deeps",
+              "zoneId": 16871,
+              "boss": "Amethrax",
+              "npcId": 259907,
+              "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+              "encounterId": 3484
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 762.7915888062156,
+      "gain": 17.298233369965942,
+      "gainPerGold": null,
+      "gainStandardError": 0.24990514457569227,
+      "missingSummons": [
+        "whelpling"
+      ]
+    },
+    "eskhandar": {
+      "changes": [
+        {
+          "slot": "Wrist",
+          "item": {
+            "id": 279494
+          },
+          "name": "Vambraces of Echoing Stone",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "barrow-deeps",
+              "kind": "raid",
+              "zone": "The Barrow Deeps",
+              "zoneId": 16871,
+              "boss": "Amethrax",
+              "npcId": 259907,
+              "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+              "encounterId": 3484
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 388.5885553417662,
+      "gain": 6.170755546413147,
+      "gainPerGold": null,
+      "gainStandardError": 0.7182581822248832,
+      "missingSummons": [
+        "eskhandar"
+      ]
+    }
+  },
+  "dev": {
+    "barrow-deeps": {
+      "engineRevision": "b493565a7fd2627997bb742643b360eb11ef4d6d",
+      "revision": "172323a1f7baa99ccf3b1f0f766f4462dc9fca12",
+      "source": "loot",
+      "locations": [
+        "barrow-deeps"
+      ],
+      "slots": [
+        5
+      ],
+      "simulationFights": 1500,
+      "baselineDps": 557.5163456906934,
+      "seconds": 13.41,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "Wrist",
+            "item": {
+              "id": 278928
+            },
+            "name": "Manaflow Bracers",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "barrow-deeps",
+                "kind": "raid",
+                "zone": "The Barrow Deeps",
+                "zoneId": 16871,
+                "boss": "Well of Sorrow",
+                "npcId": 259866,
+                "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+                "encounterId": 3483
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 566.1166558944884,
+        "gain": 8.600310203795061,
+        "gainPerGold": null,
+        "gainStandardError": 0.8872342305997851
+      }
+    },
+    "hyjal-summit": {
+      "engineRevision": "b493565a7fd2627997bb742643b360eb11ef4d6d",
+      "revision": "172323a1f7baa99ccf3b1f0f766f4462dc9fca12",
+      "source": "loot",
+      "locations": [
+        "hyjal-summit"
+      ],
+      "slots": [
+        5
+      ],
+      "simulationFights": 3000,
+      "baselineDps": 557.5163456906934,
+      "seconds": 24.92,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "Wrist",
+            "item": {
+              "id": 278210
+            },
+            "name": "Moonwake Bands",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "hyjal-summit",
+                "kind": "raid",
+                "zone": "Hyjal Summit",
+                "zoneId": 16597,
+                "boss": "Bandalar",
+                "npcId": 249790,
+                "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 580.1707777155203,
+        "gain": 22.654432024826974,
+        "gainPerGold": null,
+        "gainStandardError": 0.9720812648245493
+      }
+    },
+    "onyxias-lair": {
+      "engineRevision": "b493565a7fd2627997bb742643b360eb11ef4d6d",
+      "revision": "172323a1f7baa99ccf3b1f0f766f4462dc9fca12",
+      "source": "loot",
+      "locations": [
+        "onyxias-lair"
+      ],
+      "slots": [
+        5
+      ],
+      "simulationFights": 1500,
+      "baselineDps": 557.5163456906934,
+      "seconds": 17.55,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "Wrist",
+            "item": {
+              "id": 279047
+            },
+            "name": "Black Court Bindings",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "onyxias-lair",
+                "kind": "raid",
+                "zone": "Onyxia’s Lair",
+                "zoneId": 2159,
+                "boss": "Onyxia",
+                "npcId": 10184,
+                "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+                "encounterId": 1084
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 579.528286444589,
+        "gain": 22.0119407538956,
+        "gainPerGold": null,
+        "gainStandardError": 0.8834406828389756
+      }
+    },
+    "combined": {
+      "engineRevision": "b493565a7fd2627997bb742643b360eb11ef4d6d",
+      "revision": "172323a1f7baa99ccf3b1f0f766f4462dc9fca12",
+      "source": "combined",
+      "locations": [
+        "barrow-deeps",
+        "hyjal-summit",
+        "onyxias-lair"
+      ],
+      "slots": [
+        5
+      ],
+      "simulationFights": 4500,
+      "baselineDps": 557.5163456906934,
+      "seconds": 49.61,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "Wrist",
+            "item": {
+              "id": 278210
+            },
+            "name": "Moonwake Bands",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "hyjal-summit",
+                "kind": "raid",
+                "zone": "Hyjal Summit",
+                "zoneId": 16597,
+                "boss": "Bandalar",
+                "npcId": 249790,
+                "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 580.1707777155203,
+        "gain": 22.654432024826974,
+        "gainPerGold": null,
+        "gainStandardError": 0.9720812648245493
+      }
+    },
+    "scholomance": {
+      "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+      "revision": "172323a1f7baa99ccf3b1f0f766f4462dc9fca12",
+      "source": "loot",
+      "locations": [
+        "scholomance"
+      ],
+      "slots": [
+        5
+      ],
+      "simulationFights": 1500,
+      "baselineDps": 557.5163456906934,
+      "seconds": 11.2,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "Wrist",
+            "item": {
+              "id": 14629
+            },
+            "name": "Necropile Cuffs",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Lady Illucia Barov",
+                "npcId": 10502,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Lord Alexei Barov",
+                "npcId": 10504,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Instructor Malicia",
+                "npcId": 10505,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "The Ravenian",
+                "npcId": 10507,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Lorekeeper Polkelt",
+                "npcId": 10901,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Doctor Theolen Krastinov",
+                "npcId": 11261,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 570.1833811767299,
+        "gain": 12.667035486036525,
+        "gainPerGold": null,
+        "gainStandardError": 0.8807380328584002
+      }
+    },
+    "barrow-deepspaladin-retribution": {
+      "engineRevision": "b493565a7fd2627997bb742643b360eb11ef4d6d",
+      "revision": "172323a1f7baa99ccf3b1f0f766f4462dc9fca12",
+      "source": "loot",
+      "locations": [
+        "barrow-deeps"
+      ],
+      "slots": [
+        14
+      ],
+      "simulationFights": 3750,
+      "baselineDps": 531.8264858370237,
+      "seconds": 21.96,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "MainHand",
+            "item": {
+              "id": 278614
+            },
+            "name": "Strataspike",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "barrow-deeps",
+                "kind": "raid",
+                "zone": "The Barrow Deeps",
+                "zoneId": 16871,
+                "boss": "Amethrax",
+                "npcId": 259907,
+                "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/barrow-deeps/",
+                "encounterId": 3484
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 929.5211878677287,
+        "gain": 397.694702030705,
+        "gainPerGold": null,
+        "gainStandardError": 2.0374477626617375
+      }
+    },
+    "hyjal-summithunter-marksmanship": {
+      "engineRevision": "b493565a7fd2627997bb742643b360eb11ef4d6d",
+      "revision": "172323a1f7baa99ccf3b1f0f766f4462dc9fca12",
+      "source": "loot",
+      "locations": [
+        "hyjal-summit"
+      ],
+      "slots": [
+        16
+      ],
+      "simulationFights": 1500,
+      "baselineDps": 2.810895756214189,
+      "seconds": 6.96,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "Ranged",
+            "item": {
+              "id": 278219
+            },
+            "name": "Featherstorm Longbow",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "hyjal-summit",
+                "kind": "raid",
+                "zone": "Hyjal Summit",
+                "zoneId": 16597,
+                "boss": "Sylvestris Dusksong",
+                "npcId": 257638,
+                "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/",
+                "encounterId": 3340
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 953.5644803087409,
+        "gain": 950.7535845525267,
+        "gainPerGold": null,
+        "gainStandardError": 1.510384842917957
+      }
+    },
+    "hyjal-summitmage-fire": {
+      "engineRevision": "b493565a7fd2627997bb742643b360eb11ef4d6d",
+      "revision": "172323a1f7baa99ccf3b1f0f766f4462dc9fca12",
+      "source": "loot",
+      "locations": [
+        "hyjal-summit"
+      ],
+      "slots": [
+        12
+      ],
+      "simulationFights": 3000,
+      "baselineDps": 582.6251258655375,
+      "seconds": 10.35,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "Trinket1",
+            "item": {
+              "id": 278304
+            },
+            "name": "Prism of Duality",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "hyjal-summit",
+                "kind": "raid",
+                "zone": "Hyjal Summit",
+                "zoneId": 16597,
+                "boss": "Anara Chillwind",
+                "npcId": 249787,
+                "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/hyjal-summit/"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 597.8637931345903,
+        "gain": 15.238667269052826,
+        "gainPerGold": null,
+        "gainStandardError": 1.5790118754497893
+      }
+    },
+    "onyxias-lairmage-fire": {
+      "engineRevision": "b493565a7fd2627997bb742643b360eb11ef4d6d",
+      "revision": "172323a1f7baa99ccf3b1f0f766f4462dc9fca12",
+      "source": "loot",
+      "locations": [
+        "onyxias-lair"
+      ],
+      "slots": [
+        12
+      ],
+      "simulationFights": 1500,
+      "baselineDps": 571.4745306179943,
+      "seconds": 11.14,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "Trinket1",
+            "item": {
+              "id": 17064
+            },
+            "name": "Shard of the Scale",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "onyxias-lair",
+                "kind": "raid",
+                "zone": "Onyxia’s Lair",
+                "zoneId": 2159,
+                "boss": "Onyxia",
+                "npcId": 10184,
+                "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+                "encounterId": 1084
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 606.7695731264522,
+        "gain": 35.29504250845787,
+        "gainPerGold": null,
+        "gainStandardError": 0.822095116585453
+      },
+      "setEffects": {
+        "bestDps": {
+          "gained": [
+            {
+              "id": 241,
+              "name": "Scale of the Gods",
+              "count": 2
+            }
+          ],
+          "lost": [],
+          "gain": 28.639533950805163,
+          "standardError": 0.0846485428427355,
+          "withoutGain": 6.65550855765274,
+          "iterations": 750,
+          "controlFights": 750
+        }
+      }
+    },
+    "onyxias-lairrogue-combat": {
+      "engineRevision": "b493565a7fd2627997bb742643b360eb11ef4d6d",
+      "revision": "172323a1f7baa99ccf3b1f0f766f4462dc9fca12",
+      "source": "loot",
+      "locations": [
+        "onyxias-lair"
+      ],
+      "slots": [
+        14
+      ],
+      "simulationFights": 3750,
+      "baselineDps": 200.218332093072,
+      "seconds": 58.86,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "MainHand",
+            "item": {
+              "id": 17068
+            },
+            "name": "Deathbringer",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "onyxias-lair",
+                "kind": "raid",
+                "zone": "Onyxia’s Lair",
+                "zoneId": 2159,
+                "boss": "Onyxia",
+                "npcId": 10184,
+                "evidence": "https://wowtbc.gg/warcraftforever/loot-tables/raids/onyxia-s-lair/",
+                "encounterId": 1084
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 366.7120894881203,
+        "gain": 166.49375739504828,
+        "gainPerGold": null,
+        "gainStandardError": 0.5631558994013589
+      }
+    }
+  }
+}
