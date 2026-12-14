@@ -31,9 +31,9 @@ try{
       await active.waitFor();
       names[slug]=[];
       for(const [index,boss] of raid.encounters.entries()){
-        if(index){
+        if(raid.encounters.length>1){
           if(width===390)await page.locator("#raid-encounter").selectOption(String(index));
-          else await page.locator('[aria-controls="raid-boss"]').nth(index).click();
+          else await page.locator('[aria-controls="raid-boss"][data-raid-index="'+index+'"]').click();
         }
         await page.waitForFunction(name=>document.querySelector("#raid-boss [data-encounter]")?.dataset.encounter===name,boss);
         names[slug].push(await active.getAttribute("data-encounter"));
