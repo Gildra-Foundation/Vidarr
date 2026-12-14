@@ -23,18 +23,31 @@ try{
     await page.getByRole("button",{name:lang==="ru"?"Отклонить":"Decline"}).click({timeout:15000});
     const names={};
     for(const [slug,raid] of Object.entries(raids)){
-      const list=page.locator("article#"+slug+" ol");
-      await list.waitFor();
-      names[slug]=await list.locator("li").evaluateAll(items=>items.map(li=>li.lastChild.textContent.trim()));
+      const link=page.locator("li#"+slug+" article a");
+      assert.equal(await link.getAttribute("href"),new URL(url).pathname+"/"+slug);
+      const guide=await page.goto(url+"/"+slug,{waitUntil:"domcontentloaded"});
+      assert.equal(guide.status(),200);
+      const active=page.locator("#raid-boss [data-encounter]");
+      await active.waitFor();
+      names[slug]=[];
+      for(const [index,boss] of raid.encounters.entries()){
+        if(index){
+          if(width===390)await page.locator("#raid-encounter").selectOption(String(index));
+          else await page.locator('[aria-controls="raid-boss"]').nth(index).click();
+        }
+        await page.waitForFunction(name=>document.querySelector("#raid-boss [data-encounter]")?.dataset.encounter===name,boss);
+        names[slug].push(await active.getAttribute("data-encounter"));
+      }
       assert.deepEqual(names[slug],raid.encounters);
-      assert.equal(await list.evaluate(el=>el.scrollWidth-el.clientWidth),0);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+      await page.goto(url,{waitUntil:"domcontentloaded"});
     }
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
     assert.equal(overflow,0);
     assert.deepEqual(errors,[]);
     // The fixed DEV badge can obscure the first name in a full-page crop.
     // After checking the actual viewport, leave room below the card for it.
-    const card=page.locator("article#barrow-deeps");
+    const card=page.locator("li#barrow-deeps article");
     const bounds=await card.boundingBox();
     assert(bounds);
     await page.setViewportSize({width,height:Math.ceil(bounds.y+bounds.height+100)});
