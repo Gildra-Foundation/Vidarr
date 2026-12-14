@@ -6,13 +6,13 @@ export async function checkWowhead(job,rate,times,lang){
   assert.equal(change.item.id,13960);
   assert.equal(change.sources[0].npcId,10506);
   assert.deepEqual(job.observedRates,{scholomance:{source:"scholomance",samples:{},wowhead:{"10506/13960":{href,percent:18.96}}}});
-  const label="Wowhead · "+(lang==="ru"?"18,96":"18.96")+"%";
+  const label=(lang==="ru"?"18,96":"18.96")+"%";
   assert.equal(await rate.innerText(),label);
   assert.equal(await rate.getAttribute("aria-label"),label);
-  assert.equal(await rate.getAttribute("href"),href);
+  assert.equal(await rate.getAttribute("href"),null);
   await times.locator("summary").press("Enter");
-  assert.equal(await times.locator("li a").innerText(),label);
-  assert.equal(await times.locator("li a").getAttribute("href"),href);
+  assert.equal(await times.locator("li > div > span").innerText(),label);
+  assert.equal(await times.locator("li a").count(),0);
   assert.equal(await times.locator("[data-drop-counts],[data-drop-interval],li b").count(),0);
   await times.locator("input").fill("10");
   const estimate=await times.locator("li b").innerText();

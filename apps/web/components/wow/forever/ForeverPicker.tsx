@@ -236,9 +236,9 @@ function Recommendation({ emptyMessage, engineRevision, effectRevision, row, fre
             {instanceName(route.zone,lang)} · {dropBossName(route,lang)}</DropSource>
             {!sample&&isRaidLocation(route.location)&&!c.item?.randomSuffix&&<small> · {copy.unknownRate}</small>}
             {sample&&<> · {sample.rare&&<span data-rare-kill>{copy.rareKill} </span>}<DropSource data-drop-rate href={sample.href}
-              aria-label={!("kills" in sample) ? fmt(sample.percent)+"%" :
+              aria-label={!("kills" in sample) ? (sample.provider==="Wowhead"?"":sample.provider+" · ")+fmt(sample.percent)+"%" :
                 copy.observed+" "+fmt(sample.percent)+"% · "+fmt(sample.kills)+" "+copy.kills}>
-              {"provider" in sample&&"kills" in sample&&sample.provider+" · "}
+              {"provider" in sample&&sample.provider!=="Wowhead"&&sample.provider+" · "}
               {fmt(sample.percent)}%{"seen" in sample&&"provider" in sample&&" ("+sample.seen+"/"+sample.kills+")"}</DropSource></>}
           </div>;
         })}
@@ -260,7 +260,7 @@ function Recommendation({ emptyMessage, engineRevision, effectRevision, row, fre
           <li key={key+"-"+slot}>{slotLabel(slot)} · {dropBossName(source,lang)}
             {mean!==null&&<> · <b>{copy.average} {fmt(mean,1)} {copy.min}</b></>}
             <div><DropSource href={sample.href}>
-              {"kills" in sample && (("provider" in sample ? sample.provider : "seen" in sample ? "Azeroth.wiki" : "NeverFF")+" · ")}{fmt(sample.percent)}%{!("kills" in sample) ? null : "seen" in sample
+              {(!("provider" in sample)||sample.provider!=="Wowhead") && (("provider" in sample ? sample.provider : "seen" in sample ? "Azeroth.wiki" : "NeverFF")+" · ")}{fmt(sample.percent)}%{!("kills" in sample) ? null : "seen" in sample
               ? <> · <span data-drop-counts>{copy.drops} {fmt(sample.seen)} / {fmt(sample.kills)}</span></>
               : <> · {fmt(sample.kills)} {copy.kills}</>}</DropSource></div>
             {"seen" in sample&&<div data-drop-interval>{copy.interval} · {fmt(sample.lower,3)}–{fmt(sample.upper,3)}%</div>}
