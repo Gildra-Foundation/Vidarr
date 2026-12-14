@@ -1,4 +1,5 @@
 "use client";
+import { DropSource } from "./DropSource";
 import { useSearchParams } from "next/navigation";
 import { rememberGuideSearch, restoreSearch } from "./foreverPickerRestore";
 import { admit, QueueFull } from "@/lib/wow/gear/admit";
@@ -231,14 +232,14 @@ function Recommendation({ emptyMessage, engineRevision, effectRevision, row, fre
         </div>}
         {c.sources?.map(route=>{
           const sample=frequency(observedRates,route,c.item);
-          return <div key={route.location+(route.npcId??route.encounterId??route.boss)}><a href={route.evidence} target="_blank" rel="noreferrer">
-            {instanceName(route.zone,lang)} · {dropBossName(route,lang)}</a>
+          return <div key={route.location+(route.npcId??route.encounterId??route.boss)}><DropSource href={route.evidence}>
+            {instanceName(route.zone,lang)} · {dropBossName(route,lang)}</DropSource>
             {!sample&&isRaidLocation(route.location)&&!c.item?.randomSuffix&&<small> · {copy.unknownRate}</small>}
-            {sample&&<> · {sample.rare&&<span data-rare-kill>{copy.rareKill} </span>}<a data-drop-rate href={sample.href} target="_blank" rel="noreferrer"
-              aria-label={!("kills" in sample) ? sample.provider+" · "+fmt(sample.percent)+"%" :
+            {sample&&<> · {sample.rare&&<span data-rare-kill>{copy.rareKill} </span>}<DropSource data-drop-rate href={sample.href}
+              aria-label={!("kills" in sample) ? fmt(sample.percent)+"%" :
                 copy.observed+" "+fmt(sample.percent)+"% · "+fmt(sample.kills)+" "+copy.kills}>
-              {"provider" in sample&&sample.provider+" · "}
-              {fmt(sample.percent)}%{"seen" in sample&&"provider" in sample&&" ("+sample.seen+"/"+sample.kills+")"}</a></>}
+              {"provider" in sample&&"kills" in sample&&sample.provider+" · "}
+              {fmt(sample.percent)}%{"seen" in sample&&"provider" in sample&&" ("+sample.seen+"/"+sample.kills+")"}</DropSource></>}
           </div>;
         })}
         {finished && checks && progressId && c.acquisition!=="owned" && <AtlasCheckbox id={"fa-done-"+(value?"value":"dps")+c.slot}
@@ -258,10 +259,10 @@ function Recommendation({ emptyMessage, engineRevision, effectRevision, row, fre
         <ol aria-live="polite">{estimates.map(({key,source,slot,sample,mean})=>
           <li key={key+"-"+slot}>{slotLabel(slot)} · {dropBossName(source,lang)}
             {mean!==null&&<> · <b>{copy.average} {fmt(mean,1)} {copy.min}</b></>}
-            <div><a href={sample.href} target="_blank" rel="noreferrer">
-              {"provider" in sample ? sample.provider : "seen" in sample ? "Azeroth.wiki" : "NeverFF"} · {fmt(sample.percent)}%{!("kills" in sample) ? null : "seen" in sample
+            <div><DropSource href={sample.href}>
+              {"kills" in sample && (("provider" in sample ? sample.provider : "seen" in sample ? "Azeroth.wiki" : "NeverFF")+" · ")}{fmt(sample.percent)}%{!("kills" in sample) ? null : "seen" in sample
               ? <> · <span data-drop-counts>{copy.drops} {fmt(sample.seen)} / {fmt(sample.kills)}</span></>
-              : <> · {fmt(sample.kills)} {copy.kills}</>}</a></div>
+              : <> · {fmt(sample.kills)} {copy.kills}</>}</DropSource></div>
             {"seen" in sample&&<div data-drop-interval>{copy.interval} · {fmt(sample.lower,3)}–{fmt(sample.upper,3)}%</div>}
           </li>)}</ol>
       </details>}
