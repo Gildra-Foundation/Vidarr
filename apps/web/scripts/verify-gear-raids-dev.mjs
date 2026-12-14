@@ -25,10 +25,13 @@ try{
     for(const [slug,raid] of Object.entries(raids)){
       const link=page.locator("li#"+slug+" article a");
       assert.equal(await link.getAttribute("href"),new URL(url).pathname+"/"+slug);
-      const guide=await page.goto(url+"/"+slug,{waitUntil:"domcontentloaded"});
+      // A non-default deep link proves the journal has hydrated before the first input.
+      const linked=raid.encounters.length>1 ? 1 : 0;
+      const guide=await page.goto(url+"/"+slug+"?boss="+(linked+1)+"#route",{waitUntil:"domcontentloaded"});
       assert.equal(guide.status(),200);
       const active=page.locator("#raid-boss [data-encounter]");
       await active.waitFor();
+      await page.waitForFunction(name=>document.querySelector("#raid-boss [data-encounter]")?.dataset.encounter===name,raid.encounters[linked]);
       names[slug]=[];
       for(const [index,boss] of raid.encounters.entries()){
         if(raid.encounters.length>1){
