@@ -34,3 +34,30 @@ for slug, raid in proof["raids"].items():
     ]
 target = here.parents[1] / "apps/web/components/wow/forever/raids/drops.json"
 target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+
+# Use the same class and weapon restrictions as the player gear validator.
+# Keep the raw positive stat indices for the optional specialization filter.
+from types import SimpleNamespace
+from player_gear import RULES, PlayerGear
+
+profiles = [
+    SimpleNamespace(rules=RULES["classes"][spec["className"]], dual_wield=spec["dualWield"],
+                    professions=set(), faction=0)
+    for spec in RULES["specs"].values()
+]
+gear = {}
+for group in result.values():
+    for encounter in group:
+        for row in encounter["items"]:
+            item = items[row["id"]]
+            if item.get("factionRestriction") or item.get("requiredProfession"):
+                raise ValueError(f"Review restricted raid drop {item['id']}")
+            classes = sorted({profile.rules["id"] for profile in profiles
+                              if PlayerGear.eligible_slots(profile, item)})
+            if not classes:
+                raise ValueError(f"No eligible class for {item['id']}")
+            stats = item["scalingOptions"]["0"].get("stats", {})
+            gear[item["id"]] = dict(classes=classes, stats=sorted(int(k) for k, v in stats.items() if v > 0))
+target.with_name("gear.json").write_text("{\n" + ",\n".join(
+    f'  "{key}": {json.dumps(value)}' for key, value in sorted(gear.items())
+) + "\n}\n")
