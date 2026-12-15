@@ -29,6 +29,8 @@ def required(body):
         return True
     effects = raid_effects()
     ids = {i["id"] for i in effects["items"] + effects["owned"]}
+    # The ordinary scorer predates the HP5 stat. Use the raid scorer for these imports.
+    ids.update(i["id"] for i in raid_items() if i["scalingOptions"]["0"].get("stats", {}).get("39"))
     player = body["profile"]["raid"]["parties"][0]["players"][0]
     return any(item.get("id") in ids for item in player["equipment"]["items"] + body.get("owned", []))
 

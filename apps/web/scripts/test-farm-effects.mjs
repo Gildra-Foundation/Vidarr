@@ -110,6 +110,7 @@ assert.equal(effectScope(raidEngine,swap(17067,13382)),undefined);
 assert.equal(regenScope(raidEngine,swap(278250,278476)),"both");
 const hotfixEngine="46289988c07ec4f7b09694f5c16fa6eea0ba82f7";
 assert.equal(regenScope(hotfixEngine,swap(278250,278476)),"both");
+assert.equal(regenScope(hotfixEngine,swap(6461,278239)),undefined);
 assert.equal(effectScope(hotfixEngine,swap(934,937)),"both");
 const tips=JSON.parse(readFileSync(new URL("../data/wow/forever/raid-tooltips.json",import.meta.url)));
 assert.equal(Object.keys(tips).length,52);

@@ -56,9 +56,11 @@ export function effectNotice(engine:string|undefined, change:Change, revision:st
 
 const healthRegen = new Set(Object.keys(regen.hp5).map(Number));
 
-const raidRegen = new Set([...healthRegen,278250,278476]);
+const raidProcs = new Set([278250,278476]);
+const raidRegen = new Set([...healthRegen,...raidProcs]);
 export function regenScope(engine:string|undefined, change:Change) {
-  if(engine===raids.engine||engine===raids.previousEngine)return affected(raidRegen,change);
+  if(engine===raids.previousEngine)return affected(raidRegen,change);
+  if(engine===raids.engine)return affected(raidProcs,change);
   if(engine===regen.engine) return affected(healthRegen, change);
 }
 

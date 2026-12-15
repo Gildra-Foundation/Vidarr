@@ -18,6 +18,8 @@ class RaidEngineTest(unittest.TestCase):
         self.assertFalse(required(request()))
         self.assertFalse(required(request("scholomance", worn=14629)))
         self.assertTrue(required(request("scholomance", "hyjal-summit")))
+        self.assertTrue(required(request(worn=278239)))
+        self.assertTrue(required(request(owned=278239)))
         for row in raid_effects()["items"] + raid_effects()["owned"]:
             self.assertTrue(required(request(worn=row["id"])))
             self.assertTrue(required(request("scholomance", owned=row["id"])))
