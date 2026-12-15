@@ -1,5 +1,5 @@
 """Rebuild Forever journal drops from reviewed evidence and the pinned WoWSims db.json."""
-import hashlib
+from raid_data import combat_items
 import json
 from pathlib import Path
 import sys
@@ -8,10 +8,7 @@ here = Path(__file__).resolve().parent
 proof = json.loads((here / "raid-proof.json").read_text())
 raids = json.loads((here / "raid-evidence.json").read_text())
 raw = Path(sys.argv[1]).read_bytes()
-digest = next(v for k, v in proof["hashes"].items() if k.endswith("/assets/database/db.json"))
-if hashlib.sha256(raw).hexdigest() != digest:
-    raise ValueError("Wrong Forever database revision")
-items = {i["id"]: i for i in json.loads(raw)["items"]}
+items = combat_items(raw)
 
 
 def inventory_slot(item):
@@ -33,7 +30,8 @@ for slug, raid in proof["raids"].items():
         for ids in [raids[slug]["identifiers"][boss]]
     ]
 target = here.parents[1] / "apps/web/components/wow/forever/raids/drops.json"
-target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+if "--gear-only" not in sys.argv:
+    target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
 
 # Use the same class and weapon restrictions as the player gear validator.
 # Keep the raw positive stat indices for the optional specialization filter.

@@ -4,7 +4,8 @@ import media from "@/data/wow/forever/picker-media.json";
 import type {ForeverRecord} from "./contract";
 import {foreverRecord} from "./server";
 
-type Extra=[string,number|string|null,number|null,number|null,number|null,number|null,Record<string,number>];
+type Extra=[string,number|string|null,number|null,number|null,number|null,number|null,Record<string,number>,{speed:number;damage:string}?];
+const raidIds=new Set(media.raidIds);
 const extras=media.extra as unknown as Record<number,Extra>;
 const local=new Set(media.local);
 // WoWSims stat indices from the pinned combat catalog. Never query Retail
@@ -14,12 +15,15 @@ const ru=["Сила","Ловкость","Выносливость","Интелл
 export async function pickerRecord(id:number):Promise<ForeverRecord|null>{
   let record=await foreverRecord("item",id);
   const extra=extras[id];
-  if(!record?.icon&&extra){
-    const [name,icon,quality,level,required,slot,stats]=extra;
-    record={edition:"forever",build:media.catalog,type:"item",id,name:{en:name},facts:{},relations:[],
+  const raid=raidIds.has(id);
+  if(extra&&(raid||!record?.icon)){
+    const [name,icon,quality,level,required,slot,stats,weapon]=extra;
+    const attributes=Object.entries(stats).flatMap(([k,value])=>en[+k]&&value?[{name:{en:en[+k],ru:ru[+k]},value}]:[]);
+    record={edition:"forever",build:media.catalog,type:"item",id,name:{en:name},relations:[],
       quality:quality??undefined,level:level??undefined,requiredLevel:required??undefined,slotId:slot??undefined,
-      attributes:Object.entries(stats).flatMap(([k,value])=>en[+k]&&value?[{name:{en:en[+k],ru:ru[+k]},value}]:[]),
-      ...record,icon:typeof icon==="number"?icon:undefined,localIcon:typeof icon==="string"?icon:undefined};
+      attributes,
+      ...record,...(raid?{build:media.raidRevision,level:level??undefined,attributes}:{}),
+      facts:{...record?.facts,...weapon},icon:typeof icon==="number"?icon:undefined,localIcon:typeof icon==="string"?icon:undefined};
   }
   const description=raidTooltips[String(id) as keyof typeof raidTooltips];
   if(record&&description)record={...record,description};
