@@ -3,14 +3,14 @@ import hashlib
 import json
 from pathlib import Path
 
-from variants import MarketCatalog, raid_effects
+from variants import MarketCatalog, raid_effects, raid_items
+from raid_data import REVISION, DIGEST
 
-REVISION = "b493565a7fd2627997bb742643b360eb11ef4d6d"
 BUNDLE = Path(__file__).with_name("raid-engine")
 DIGESTS = {
-    "score": "74948c2d8276828d4fb21d88116d0cfc0820c9e7d9770acc4f9a7ab5aa0568df",
-    "set-delta": "d7fdbe38753ba73709f7acf303e376ddb9d1e5f4e2c73e0e36ec782208add47e",
-    "db.json": "46809bdbf6b220fc0ceef929222374082b16c48b3de92b9b9a7138fd1de7739d",
+    "score": "c501934a1544416ebcb34d2ea06c17f5aa10f33125d606a892a79b4ad51182cb",
+    "set-delta": "f5ede5bfafbdf6aa23af9376df3292c9d9c226d87cb592149f4fdb8cb04603fc",
+    "db.json": DIGEST,
 }
 
 
@@ -43,6 +43,11 @@ def combat_catalog(bundle, base):
                             doc["randomSuffixes"], doc["enchants"])
     if catalog.items.keys() != base.items.keys():
         raise ValueError("Missing combat records")
+    for item in raid_items() + raid_effects()["owned"]:
+        actual = catalog.items[item["id"]]
+        for field in ("scalingOptions", "weaponSpeed", "mobTypes", "itemEffects", "procRate"):
+            if actual.get(field) != item.get(field):
+                raise ValueError(f"Raid catalog mismatch for {item['id']}: {field}")
     catalog.engine_revision = REVISION
     return catalog
 
