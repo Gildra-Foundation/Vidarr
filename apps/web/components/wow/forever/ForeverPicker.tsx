@@ -1,4 +1,5 @@
 "use client";
+import { ForeverSkeleton } from "./shared/ForeverStates";
 import { DropSource } from "./DropSource";
 import { useSearchParams } from "next/navigation";
 import { rememberGuideSearch, restoreSearch } from "./foreverPickerRestore";
@@ -561,6 +562,9 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
     : !demo&&storage&&!confirmedBags ? t("Confirm inventory","Подтвердите вещи")
     : source!=="market"&&!locations.length ? t("Select a location","Выберите локацию")
     : !selected.length ? t("Select slots","Выберите слоты") : t("Find gear","Подобрать экипировку");
+  if (!options && !error) return <AtlasSection id="auction-search">
+    <ForeverSkeleton lang={lang} count={5} />
+  </AtlasSection>;
   return <div className={styles.body}>
     <AtlasSection id="auction-search">
       <form className={styles.form} inert={!options} onSubmit={submit}>
