@@ -16,16 +16,32 @@
         "0": {
           "randPropPoints": 27,
           "stats": {
-            "2": 15,
+            "2": 10,
+            "14": 16,
+            "15": 16,
             "17": 10,
             "18": 14,
             "27": 50
           },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                6
+              ],
+              "stats": {
+                "14": 15,
+                "15": 15
+              }
+            }
+          ],
           "ilvl": 65
         }
       },
       "areaTypes": [
         12
+      ],
+      "mobTypes": [
+        6
       ]
     },
     {
@@ -35,7 +51,7 @@
       "type": 7,
       "armorType": 4,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
@@ -92,15 +108,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
             "0": 19,
             "1": 14,
-            "2": 27,
+            "2": 28,
             "22": 10,
-            "27": 160
+            "27": 167
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -121,15 +137,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 18,
-            "4": 31,
-            "5": 10,
+            "2": 19,
+            "4": 33,
+            "5": 11,
             "18": 14,
-            "27": 461
+            "27": 482
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -154,13 +170,14 @@
       "unique": true,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
+            "2": 10,
             "14": 30,
             "15": 30,
-            "36": 20
+            "36": 15
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -182,22 +199,23 @@
       "type": 13,
       "weaponType": 9,
       "handType": 4,
-      "weaponSpeed": 3.2,
+      "weaponSpeed": 3.4,
       "reqLvl": 60,
       "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 157,
-          "weaponDamageMax": 236,
-          "unroundedDps": 61.543453,
+          "randPropPoints": 49,
+          "weaponDamageMin": 182,
+          "weaponDamageMax": 274,
+          "unroundedDps": 67.12978,
           "stats": {
-            "0": 27,
-            "2": 19,
-            "3": 19
+            "0": 28,
+            "2": 20,
+            "3": 16,
+            "9": 13
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -214,14 +232,14 @@
             }
           },
           "proc": {
-            "ppm": 1.95
+            "ppm": 2
           }
         }
       ],
       "procRate": {
         "kind": 1,
-        "rate": 1.95,
-        "status": 3
+        "rate": 2,
+        "status": 1
       }
     },
     {
@@ -234,16 +252,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
             "2": 14,
-            "3": 19,
+            "3": 28,
             "4": 29,
             "5": 10,
-            "13": 27,
-            "27": 160
+            "13": 19,
+            "27": 167
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -269,15 +287,15 @@
       "expansion": 1,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 49,
-          "weaponDamageMax": 92,
-          "unroundedDps": 47.341118,
+          "randPropPoints": 21,
+          "weaponDamageMin": 54,
+          "weaponDamageMax": 101,
+          "unroundedDps": 51.638294,
           "stats": {
             "0": 7,
-            "1": 8
+            "1": 9
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -305,22 +323,22 @@
       "type": 13,
       "weaponType": 6,
       "handType": 4,
-      "weaponSpeed": 3,
+      "weaponSpeed": 3.2,
       "reqLvl": 60,
       "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 147,
-          "weaponDamageMax": 222,
-          "unroundedDps": 61.543453,
+          "randPropPoints": 49,
+          "weaponDamageMin": 171,
+          "weaponDamageMax": 258,
+          "unroundedDps": 67.12978,
           "stats": {
-            "0": 21,
-            "2": 18,
-            "13": 14
+            "0": 22,
+            "2": 19,
+            "13": 15
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -375,8 +393,9 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "0": 15,
+            "0": 10,
             "1": 20,
+            "17": 10,
             "27": 136
           },
           "ilvl": 65
@@ -405,13 +424,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "22": 12,
-            "24": 44,
-            "27": 2468
+            "2": 13,
+            "22": 8,
+            "24": 48,
+            "27": 2645
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -434,19 +454,19 @@
       "type": 13,
       "weaponType": 1,
       "handType": 4,
-      "weaponSpeed": 3.4,
+      "weaponSpeed": 3.7,
       "reqLvl": 60,
       "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 167,
-          "weaponDamageMax": 251,
-          "unroundedDps": 61.543453,
+          "randPropPoints": 49,
+          "weaponDamageMin": 198,
+          "weaponDamageMax": 298,
+          "unroundedDps": 67.12978,
           "stats": {
-            "0": 27,
-            "2": 23
+            "0": 29,
+            "2": 24
           },
           "mobTypeStats": [
             {
@@ -459,7 +479,7 @@
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -497,10 +517,11 @@
         "0": {
           "randPropPoints": 47,
           "stats": {
-            "2": 20,
-            "3": 17,
+            "2": 11,
+            "3": 12,
             "4": 30,
             "5": 30,
+            "17": 20,
             "27": 100
           },
           "ilvl": 65
@@ -527,7 +548,9 @@
           "randPropPoints": 47,
           "stats": {
             "1": 27,
-            "2": 22,
+            "2": 17,
+            "14": 22,
+            "15": 22,
             "17": 12,
             "27": 160,
             "36": 5
@@ -555,11 +578,11 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "2": 18,
+            "2": 8,
+            "3": 18,
             "4": 18,
             "5": 6,
-            "27": 286,
-            "28": 80
+            "27": 286
           },
           "ilvl": 65
         }
@@ -584,7 +607,8 @@
         "0": {
           "randPropPoints": 27,
           "stats": {
-            "2": 13,
+            "2": 10,
+            "3": 7,
             "4": 26,
             "5": 9,
             "27": 86,
@@ -617,15 +641,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 82,
-          "weaponDamageMax": 154,
-          "unroundedDps": 47.341118,
+          "randPropPoints": 21,
+          "weaponDamageMin": 90,
+          "weaponDamageMax": 168,
+          "unroundedDps": 51.638294,
           "stats": {
-            "14": 20,
-            "15": 20
+            "14": 24,
+            "15": 24
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -651,14 +675,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
-            "0": 32,
+            "0": 33,
+            "2": 23,
             "17": 10,
-            "27": 599,
-            "28": 230
+            "27": 626
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -682,14 +706,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "1": 22,
+            "1": 23,
             "14": 10,
             "15": 10,
-            "27": 50
+            "27": 52
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -710,11 +734,12 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
+            "0": 10,
             "1": 17,
-            "2": 16,
-            "27": 123,
+            "2": 11,
+            "27": 128,
             "33": 10
           },
           "mobTypeStats": [
@@ -728,7 +753,7 @@
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -750,27 +775,18 @@
       "handType": 1,
       "weaponSpeed": 1.5,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "setName": "Spirit of Eskhandar",
       "setId": 261,
       "expansion": 1,
-      "sources": [
-        {
-          "drop": {
-            "difficulty": 2,
-            "npcId": 11982,
-            "zoneId": 2717
-          }
-        }
-      ],
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 49,
-          "weaponDamageMax": 92,
-          "unroundedDps": 47.341118,
-          "ilvl": 65
+          "randPropPoints": 21,
+          "weaponDamageMin": 54,
+          "weaponDamageMax": 101,
+          "unroundedDps": 51.638294,
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -804,11 +820,11 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 15,
-          "weaponDamageMin": 74,
-          "weaponDamageMax": 139,
-          "unroundedDps": 36.92607,
-          "ilvl": 65
+          "randPropPoints": 16,
+          "weaponDamageMin": 81,
+          "weaponDamageMax": 152,
+          "unroundedDps": 40.27787,
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -837,8 +853,8 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
-          "ilvl": 65
+          "randPropPoints": 28,
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -861,13 +877,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "1": 13,
-            "2": 10,
-            "17": 10
+            "2": 6,
+            "17": 10,
+            "18": 7
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -927,14 +944,14 @@
       "type": 10,
       "armorType": 2,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
           "randPropPoints": 40,
           "stats": {
-            "1": 20,
-            "2": 26,
+            "1": 30,
+            "2": 12,
             "27": 153
           },
           "ilvl": 75
@@ -958,15 +975,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
-            "1": 31,
+            "1": 32,
             "3": 21,
-            "13": 10,
+            "15": 24,
             "18": 14,
-            "27": 364
+            "27": 380
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -987,8 +1004,8 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
-          "ilvl": 65
+          "randPropPoints": 28,
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -1007,7 +1024,7 @@
       "icon": "spell_shadow_evileye",
       "type": 2,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
@@ -1018,9 +1035,9 @@
                 8
               ],
               "stats": {
-                "5": 23,
-                "14": 42,
-                "15": 42
+                "5": 30,
+                "14": 51,
+                "15": 51
               }
             }
           ],
@@ -1049,13 +1066,13 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 177,
-          "weaponDamageMax": 266,
-          "unroundedDps": 61.543453,
+          "randPropPoints": 49,
+          "weaponDamageMin": 193,
+          "weaponDamageMax": 290,
+          "unroundedDps": 67.12978,
           "stats": {
-            "0": 26,
-            "2": 24
+            "0": 27,
+            "2": 25
           },
           "mobTypeStats": [
             {
@@ -1063,12 +1080,12 @@
                 8
               ],
               "stats": {
-                "14": 33,
-                "15": 33
+                "14": 36,
+                "15": 36
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -1103,18 +1120,18 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 113,
-          "weaponDamageMax": 170,
-          "unroundedDps": 45.76308,
+          "randPropPoints": 49,
+          "weaponDamageMin": 123,
+          "weaponDamageMax": 186,
+          "unroundedDps": 49.917015,
           "stats": {
-            "2": 21,
-            "3": 15,
-            "4": 94,
-            "5": 94,
-            "13": 31
+            "2": 28,
+            "3": 19,
+            "4": 98,
+            "5": 98,
+            "18": 28
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -1208,15 +1225,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 21,
-            "3": 15,
+            "2": 15,
+            "3": 22,
             "4": 29,
             "5": 10,
-            "27": 507
+            "27": 530
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -1241,14 +1258,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "1": 18,
-            "2": 20,
+            "1": 21,
+            "2": 19,
             "18": 14,
-            "27": 136
+            "27": 141
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -1269,7 +1286,7 @@
       "type": 10,
       "armorType": 1,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
@@ -1305,15 +1322,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 86,
-          "weaponDamageMax": 160,
-          "unroundedDps": 47.341118,
+          "randPropPoints": 21,
+          "weaponDamageMin": 93,
+          "weaponDamageMax": 175,
+          "unroundedDps": 51.638294,
           "stats": {
-            "1": 10,
-            "2": 8
+            "1": 7,
+            "2": 6,
+            "17": 11
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -1342,14 +1360,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "2": 20,
-            "3": 10,
-            "13": 10,
-            "27": 136
+            "2": 21,
+            "3": 11,
+            "4": 24,
+            "5": 8,
+            "27": 144
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -1370,16 +1389,16 @@
       "icon": "inv_misc_root_02",
       "type": 11,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "unique": true,
       "scalingOptions": {
         "0": {
           "randPropPoints": 30,
           "stats": {
-            "0": 11,
-            "1": 7,
+            "0": 7,
             "2": 15,
+            "21": 11,
             "22": 4
           },
           "ilvl": 75
@@ -1407,14 +1426,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "1": 27,
-            "2": 28,
+            "1": 28,
+            "2": 29,
             "17": 10,
-            "27": 173
+            "27": 184
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -1437,15 +1456,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 53,
-          "weaponDamageMax": 98,
-          "unroundedDps": 47.341118,
+          "randPropPoints": 21,
+          "weaponDamageMin": 57,
+          "weaponDamageMax": 107,
+          "unroundedDps": 51.638294,
           "stats": {
             "2": 8,
-            "17": 10
+            "17": 13
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -1477,14 +1496,14 @@
       "unique": true,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 29,
           "stats": {
-            "2": 9,
-            "3": 8,
-            "4": 37,
-            "5": 12
+            "2": 10,
+            "3": 9,
+            "4": 40,
+            "5": 13
           },
-          "ilvl": 65
+          "ilvl": 72
         }
       },
       "itemEffects": [
@@ -1506,22 +1525,23 @@
       "setName": "Scale of the Gods",
       "setId": 241,
       "expansion": 1,
-      "sources": [
-        {
-          "drop": {
-            "difficulty": 2,
-            "npcId": 10184,
-            "zoneId": 2159
-          }
-        }
-      ],
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "31": 10
+            "31": 8
           },
-          "ilvl": 65
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                3
+              ],
+              "stats": {
+                "5": 33
+              }
+            }
+          ],
+          "ilvl": 68
         }
       },
       "itemEffects": [
@@ -1548,26 +1568,17 @@
       "phase": 1,
       "quality": 4,
       "expansion": 1,
-      "sources": [
-        {
-          "drop": {
-            "difficulty": 2,
-            "npcId": 10184,
-            "zoneId": 2159
-          }
-        }
-      ],
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "2": 8,
             "3": 14,
-            "4": 20,
-            "5": 20,
+            "4": 21,
+            "5": 21,
             "13": 7
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -1599,22 +1610,13 @@
       "phase": 1,
       "quality": 4,
       "expansion": 1,
-      "sources": [
-        {
-          "drop": {
-            "difficulty": 2,
-            "npcId": 10184,
-            "zoneId": 2159
-          }
-        }
-      ],
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 96,
-          "weaponDamageMax": 178,
-          "unroundedDps": 47.341118,
-          "ilvl": 65
+          "randPropPoints": 21,
+          "weaponDamageMin": 104,
+          "weaponDamageMax": 195,
+          "unroundedDps": 51.638294,
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -1622,14 +1624,14 @@
           "buffId": 1305398,
           "buffName": "Shadow Bolt (1305398)",
           "proc": {
-            "ppm": 1
+            "ppm": 2
           }
         }
       ],
       "procRate": {
         "kind": 1,
-        "rate": 1,
-        "status": 5
+        "rate": 2,
+        "status": 3
       }
     },
     {
@@ -1645,22 +1647,13 @@
       "quality": 4,
       "unique": true,
       "expansion": 1,
-      "sources": [
-        {
-          "drop": {
-            "difficulty": 2,
-            "npcId": 10184,
-            "zoneId": 2159
-          }
-        }
-      ],
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 86,
-          "weaponDamageMax": 160,
-          "unroundedDps": 47.341118,
-          "ilvl": 65
+          "randPropPoints": 21,
+          "weaponDamageMin": 93,
+          "weaponDamageMax": 175,
+          "unroundedDps": 51.638294,
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -1689,28 +1682,34 @@
       "setName": "Spirit of Eskhandar",
       "setId": 261,
       "expansion": 1,
-      "sources": [
-        {
-          "drop": {
-            "difficulty": 2,
-            "npcId": 10184,
-            "zoneId": 2159
-          }
-        }
-      ],
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "2": 14,
-            "18": 14,
-            "25": 12
+            "2": 12,
+            "14": 22,
+            "15": 22,
+            "18": 14
           },
-          "ilvl": 65
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                6
+              ],
+              "stats": {
+                "14": 27,
+                "15": 27
+              }
+            }
+          ],
+          "ilvl": 68
         }
       },
       "areaTypes": [
         12
+      ],
+      "mobTypes": [
+        6
       ]
     },
     {
@@ -1725,15 +1724,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 53,
-          "weaponDamageMax": 98,
-          "unroundedDps": 47.341118,
+          "randPropPoints": 21,
+          "weaponDamageMin": 57,
+          "weaponDamageMax": 107,
+          "unroundedDps": 51.638294,
           "stats": {
-            "2": 7,
+            "2": 9,
             "25": 12
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -1761,17 +1760,18 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 50,
-          "weaponDamageMax": 94,
-          "unroundedDps": 31.560745,
+          "randPropPoints": 21,
+          "weaponDamageMin": 55,
+          "weaponDamageMax": 103,
+          "unroundedDps": 34.42553,
           "stats": {
-            "2": 11,
-            "4": 176,
-            "5": 58,
-            "13": 10
+            "2": 9,
+            "3": 5,
+            "4": 184,
+            "5": 61,
+            "13": 11
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "itemEffects": [
@@ -1800,13 +1800,21 @@
       "setId": 241,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "35": 20,
-            "39": 15
+            "35": 15
           },
-          "ilvl": 65,
-          "hp5": 15
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                3
+              ],
+              "stats": {
+                "5": 33
+              }
+            }
+          ],
+          "ilvl": 72
         }
       },
       "itemEffects": [

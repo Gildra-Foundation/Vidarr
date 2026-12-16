@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 import re
 import sys
-from variants import MarketCatalog, CATALOG_SHA256
+from variants import MarketCatalog, CATALOG_SHA256, raid_items, raid_effects
+from raid_data import REVISION
 
 WEB=Path(__file__).resolve().parents[2]/"apps/web"
 OUTPUT=WEB/"data/wow/forever/picker-media.json"
@@ -40,15 +41,19 @@ def generate(database):
         if not re.fullmatch(r"[a-z0-9_]+\.(png|jpg)",filename) or not (WEB/"public"/path[1:]).is_file():
             raise ValueError(f"Missing raid icon for {ident}")
         direct[int(ident)]=path
+    raid_ids={row['id'] for row in raid_items()+raid_effects()['owned']}
     extra={}
     for i,row in catalog.items.items():
-        if library.get(i,{}).get("icon"):
+        if i not in raid_ids and library.get(i,{}).get("icon"):
             continue
         options=icons[row.get("icon")]
         icon=direct.get(i) or (next(iter(options)) if len(options)==1 else None)
         scaling=row.get("scalingOptions",{}).get("0",{})
         extra[i]=[row["name"],icon,row.get("quality"),scaling.get("ilvl"),row.get("reqLvl"),
                   drops[i]["slot"] if i in direct and i in drops else None,scaling.get("stats",{})]
+        if i in raid_ids and row.get("weaponSpeed"):
+            extra[i].append(dict(speed=round(row["weaponSpeed"]*1000),
+                                 damage=f'{scaling["weaponDamageMin"]}–{scaling["weaponDamageMax"]}'))
     loot=json.loads(Path(__file__).with_name("verified-loot.json").read_bytes())
     verified={x["id"] for d in loot["sources"].values() for x in d["drops"]}
     missing=[i for i in verified if not library.get(i,{}).get("icon") and not extra[i][1]]
@@ -56,7 +61,7 @@ def generate(database):
         raise ValueError(f"Missing picker media for verified drops {missing}")
     print("Picker metadata",len(extra),"extra rows,",len(verified),"unique verified drops with icons,",
           sum(not x[1] for x in extra.values()),"other catalog items without verified artwork")
-    return dict(catalog=CATALOG_SHA256,local=sorted(local),extra=extra)
+    return dict(catalog=CATALOG_SHA256,raidRevision=REVISION,raidIds=sorted(raid_ids),local=sorted(local),extra=extra)
 
 
 if __name__=="__main__":

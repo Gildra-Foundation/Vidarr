@@ -23,16 +23,20 @@ class Variant:
 
 def raid_effects():
     raw = Path(__file__).with_name("raid-effects.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != "6fa12ab10537947af48dfd215ad00dbf9cfc8c808c17e15a30888b408cd0c15f":
+    if hashlib.sha256(raw).hexdigest() != "b528a4be8209f7dd6d2989fdd6052742861f50cf35d63ea3023d9d1d9193398a":
         raise ValueError("Unexpected Forever raid effects")
     return json.loads(raw)
 
 
-def raid_items():
+def raid_base_items():
     raw = Path(__file__).with_name("raid-items.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != "9b72043c3a0fdb49be3177d4d9c6ea25b06e0ed39ebe15f725ff7fd377242d61":
+    if hashlib.sha256(raw).hexdigest() != "dc3526e0c59a460e63eec1ee0bf143e6acd8dbfb8b17fc098aa0a177f1050fd4":
         raise ValueError("Unexpected Forever raid supplement")
-    return json.loads(raw)["items"] + raid_effects()["items"]
+    return json.loads(raw)["items"]
+
+
+def raid_items():
+    return raid_base_items() + raid_effects()["items"]
 
 
 class MarketCatalog:

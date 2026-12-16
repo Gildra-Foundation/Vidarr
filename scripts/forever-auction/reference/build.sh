@@ -15,7 +15,7 @@ git -C "$checkout" archive -o "$scratch/source.tar" "$revision" proto sim assets
 tar xf "$scratch/source.tar" -C "$scratch"
 (cd "$scratch" && git apply "$here/slot-bonus.patch")
 # Bind the same reviewed raid records to both combat binaries.
-printf '%s  %s\n' 2a2c49399773c665594089d35a46154c9b72fe14e1141c2f735947ea0dbeebbd "$here/../raid-items.json" | sha256sum -c -
+printf '%s  %s\n' dc3526e0c59a460e63eec1ee0bf143e6acd8dbfb8b17fc098aa0a177f1050fd4 "$here/../raid-items.json" | sha256sum -c -
 cp "$here/../raid-items.json" "$scratch/assets/database/raid-items.json"
 cp "$here/raid_items.go" "$scratch/assets/database/"
 sed -i '/^[[:space:]]*return db$/i\    appendRaidItems(db)' "$scratch/assets/database/loader.go"
@@ -24,6 +24,7 @@ mkdir -p "$scratch/cmd/gildra-probe" "$scratch/bundle"
 cp "$here/score.go" "$scratch/cmd/gildra-probe/main.go"
 (cd "$scratch" && buf generate --template '{"version":"v2","plugins":[{"local":"protoc-gen-go","out":"sim/core","opt":["Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb"]}]}'
  CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score ./cmd/gildra-probe)
+sh "$here/check-raid-db.sh" "$scratch" regular
 if [ "${3:-}" = --use-values ]; then
   cp "$here/use_values.go" "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/use-values ./cmd/gildra-probe)

@@ -1,5 +1,6 @@
 """Rebuild the reviewed Forever raid supplement from public boss tables."""
 import argparse
+import raid_data
 import hashlib
 import html
 import json
@@ -98,7 +99,17 @@ if __name__ == '__main__':
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
     args.folder.mkdir(exist_ok=True)
-    for name, result in zip(('raid-proof', 'raid-items', 'raid-effects'), review(args.folder)):
+    proof, gear, effects = review(args.folder)
+    # Keep historical identity and drop-source checks reproducible even after an ilvl change.
+    path = args.folder / ("combat-" + raid_data.REVISION)
+    if not path.exists():
+        with urlopen(raid_data.URL, timeout=40) as response:
+            raw = response.read()
+        raid_data.combat_items(raw)
+        path.write_bytes(raw)
+    db = raid_data.combat_items(path.read_bytes())
+    for name, result in (("raid-proof", proof), ("raid-items", raid_data.refresh(gear, db)),
+                         ("raid-effects", raid_data.refresh(effects, db))):
         out = HERE/(name+'.json')
         if args.write:
             out.write_text(json.dumps(result, indent=2, ensure_ascii=False)+'\n')
