@@ -1,4 +1,7 @@
 "use client";
+import { DropSource } from "./DropSource";
+import { useSearchParams } from "next/navigation";
+import { rememberGuideSearch, restoreSearch } from "./foreverPickerRestore";
 import { admit, QueueFull } from "@/lib/wow/gear/admit";
 import { waitLabel } from "@/lib/wow/gearFarm/wait";
 import {activation,activationParameters,isUseItem,type UseId} from "@/lib/wow/gear/foreverUse";
@@ -97,7 +100,7 @@ type SetThreshold = { name:string; id:number; count:number };
 type SetEffect = {unavailable:true}|{unavailable?:false; gained:SetThreshold[]; lost:SetThreshold[];
   gain:number; standardError:number; withoutGain:number; iterations:number};
 type NativeCheck = {unsupported:true;unavailable?:boolean}|{unsupported?:false;noIncomingMelee?:boolean;targetType?:1|2|3|4|6|8;bonusActive?:boolean;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = {waitSeconds?:number;setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;effectRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = {locations?:string[];randomProperties?:boolean;waitSeconds?:number;setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;effectRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -229,14 +232,14 @@ function Recommendation({ emptyMessage, engineRevision, effectRevision, row, fre
         </div>}
         {c.sources?.map(route=>{
           const sample=frequency(observedRates,route,c.item);
-          return <div key={route.location+(route.npcId??route.encounterId??route.boss)}><a href={route.evidence} target="_blank" rel="noreferrer">
-            {instanceName(route.zone,lang)} · {dropBossName(route,lang)}</a>
+          return <div key={route.location+(route.npcId??route.encounterId??route.boss)}><DropSource href={route.evidence}>
+            {instanceName(route.zone,lang)} · {dropBossName(route,lang)}</DropSource>
             {!sample&&isRaidLocation(route.location)&&!c.item?.randomSuffix&&<small> · {copy.unknownRate}</small>}
-            {sample&&<> · {sample.rare&&<span data-rare-kill>{copy.rareKill} </span>}<a data-drop-rate href={sample.href} target="_blank" rel="noreferrer"
-              aria-label={!("kills" in sample) ? sample.provider+" · "+fmt(sample.percent)+"%" :
+            {sample&&<> · {sample.rare&&<span data-rare-kill>{copy.rareKill} </span>}<DropSource data-drop-rate href={sample.href}
+              aria-label={!("kills" in sample) ? (sample.provider==="Wowhead"?"":sample.provider+" · ")+fmt(sample.percent)+"%" :
                 copy.observed+" "+fmt(sample.percent)+"% · "+fmt(sample.kills)+" "+copy.kills}>
-              {"provider" in sample&&sample.provider+" · "}
-              {fmt(sample.percent)}%{"seen" in sample&&"provider" in sample&&" ("+sample.seen+"/"+sample.kills+")"}</a></>}
+              {"provider" in sample&&sample.provider!=="Wowhead"&&sample.provider+" · "}
+              {fmt(sample.percent)}%{"seen" in sample&&"provider" in sample&&" ("+sample.seen+"/"+sample.kills+")"}</DropSource></>}
           </div>;
         })}
         {finished && checks && progressId && c.acquisition!=="owned" && <AtlasCheckbox id={"fa-done-"+(value?"value":"dps")+c.slot}
@@ -256,10 +259,10 @@ function Recommendation({ emptyMessage, engineRevision, effectRevision, row, fre
         <ol aria-live="polite">{estimates.map(({key,source,slot,sample,mean})=>
           <li key={key+"-"+slot}>{slotLabel(slot)} · {dropBossName(source,lang)}
             {mean!==null&&<> · <b>{copy.average} {fmt(mean,1)} {copy.min}</b></>}
-            <div><a href={sample.href} target="_blank" rel="noreferrer">
-              {"provider" in sample ? sample.provider : "seen" in sample ? "Azeroth.wiki" : "NeverFF"} · {fmt(sample.percent)}%{!("kills" in sample) ? null : "seen" in sample
+            <div><DropSource href={sample.href}>
+              {(!("provider" in sample)||sample.provider!=="Wowhead") && (("provider" in sample ? sample.provider : "seen" in sample ? "Azeroth.wiki" : "NeverFF")+" · ")}{fmt(sample.percent)}%{!("kills" in sample) ? null : "seen" in sample
               ? <> · <span data-drop-counts>{copy.drops} {fmt(sample.seen)} / {fmt(sample.kills)}</span></>
-              : <> · {fmt(sample.kills)} {copy.kills}</>}</a></div>
+              : <> · {fmt(sample.kills)} {copy.kills}</>}</DropSource></div>
             {"seen" in sample&&<div data-drop-interval>{copy.interval} · {fmt(sample.lower,3)}–{fmt(sample.upper,3)}%</div>}
           </li>)}</ol>
       </details>}
@@ -303,6 +306,11 @@ function Recommendation({ emptyMessage, engineRevision, effectRevision, row, fre
 }
 
 export function ForeverPicker({lang}:{lang:Lang}) {
+  const dungeon = useSearchParams().get("dungeon");
+  return <PickerForm key={dungeon} lang={lang} dungeon={dungeon} />;
+}
+
+function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
   const copy=foreverPickerCopy[lang];
   const ru=lang==="ru";
   const t=useMemo(()=>(en:string,ruText:string)=>ru?ruText:en,[ru]);
@@ -325,7 +333,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   }
   const [file,setFile]=useState<File|null>(null), [selected,setSelected]=useState<number[]>([]), [mode,setMode]=useState("quick");
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
-  const [error,setError]=useState(""), [reload,setReload]=useState(0);
+  const [error,setError]=useState(""), [reload,setReload]=useState({openCurrent:false});
   const stopWaiting=useRef<(()=>void)|null>(null);
   const [waiting,setWaiting]=useState(false);
   const mounted=useRef(false);
@@ -345,29 +353,50 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   const faction=options?.profiles.find(x=>x.id===demo)?.faction;
   useEffect(()=>{
     let live=true;
-    api<Options>(endpoint).then(o=>{
+    api<Options>(endpoint).then(async o=>{
+      if(!live) return;
+      const availableIds = new Set(o.locations?.filter(x=>x.count>0).map(x=>x.id));
+      const guide = !reload.openCurrent && dungeon && o.locations?.some(x=>x.id===dungeon && x.kind==="dungeon" && x.count>0) ? dungeon : null;
+      const restored = await restoreSearch(o.latest,guide,async id=>{
+        if(!live) return null;
+        try { return await api<Job>(endpoint+"?id="+encodeURIComponent(id)); }
+        catch(e) {
+          const message=(e as Error).message;
+          if(message==="Search not found" || message.includes("browser session")) return null;
+          throw e;
+        }
+      });
       if(!live) return;
       setOptions(o);
-      const dungeon = new URLSearchParams(location.search).get("dungeon");
-      if (dungeon && o.locations?.some(x => x.id === dungeon && x.kind !== "raid" && x.count > 0)) {
-        setSource("loot"); setLocations([dungeon]); setSelected(slots.map((_, i) => i));
-        return;
+      const previous = restored?.job;
+      const places = previous?.locations?.filter(id=>availableIds.has(id)) ?? [];
+      if(guide && !places.length) places.push(guide);
+      setSource(!places.length ? "market" : previous?.source==="combined" ? "combined" : "loot");
+      setLocations(places);
+      setRandomProperties(!!previous?.randomProperties);
+      setSelected(restored?.slots ?? (guide ? slots.map((_,i)=>i) : []));
+      if(previous) {
+        if(previous.mode) setMode(previous.enhanced ? "enhanced" : previous.mode);
+        if(previous.house) setHouse(previous.house);
+        if(previous.source!=="loot" && previous.budgetCopper!=null) setBudget(String(previous.budgetCopper/10000));
+        setJob(previous);
+        setJobId(previous.id);
       }
-      const old=o.latest;
-      if(old) setJobId(old);
     }).catch(e=>{if(live) setError(e.message)});
     return ()=>{live=false};
-  },[reload]);
+  },[reload,dungeon]);
   const validHouses=options?.houses.filter(h=>!faction||h.faction===faction||h.faction===3)??[];
   const house=validHouses.some(h=>h.id===preferredHouse)?preferredHouse:
     (validHouses.find(h=>h.id===(faction===2?113:111))??validHouses[0])?.id??0;
+  // A restored completed job is already loaded. Only poll active or newly opened searches.
+  const pollId = job?.id===jobId && !active(job) ? "" : jobId;
   useEffect(()=>{
-    if(!jobId) return;
+    if(!pollId) return;
     let live=true, timer:ReturnType<typeof setTimeout>;
     const started=Date.now();
     async function read() {
       try {
-        const j=await api<Job>(endpoint+"?id="+jobId);
+        const j=await api<Job>(endpoint+"?id="+pollId);
         if(!live) return;
         setJob(j); setError("");
         const age=Date.now()-started;
@@ -382,7 +411,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     }
     void read();
     return ()=>{live=false;clearTimeout(timer)};
-  },[jobId]);
+  },[pollId]);
   async function submit(event:FormEvent) {
     event.preventDefault(); setBusy(true); setError("");
     try {
@@ -417,6 +446,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         stopWaiting.current=()=>finish(false);
       }));
       if(!j)return;
+      if(dungeon && body.locations.includes(dungeon)) rememberGuideSearch(dungeon,j.id,selected);
       setJob(j); setJobId(j.id);
     } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
   }
@@ -424,6 +454,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     setBusy(true); setError("");
     try {
       const j=await api<Job>(endpoint,"POST",{resume:jobId});
+      if(dungeon && job?.locations?.includes(dungeon) && job.slots) rememberGuideSearch(dungeon,j.id,job.slots);
       setJob(j); setJobId(j.id);
     } catch(e) {
       setError((e as Error).message==="Search unavailable or prices expired" ?
@@ -532,7 +563,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
     : !selected.length ? t("Select slots","Выберите слоты") : t("Find gear","Подобрать экипировку");
   return <div className={styles.body}>
     <AtlasSection id="auction-search">
-      <form className={styles.form} onSubmit={submit}>
+      <form className={styles.form} inert={!options} onSubmit={submit}>
         <AtlasField className={styles.wide} htmlFor="fa-profile" label={t("Character","Персонаж")}>
           <AtlasSelect id="fa-profile" disabled={!options} value={demo} onChange={e=>{resetImport(null);setDemo(e.target.value);}}>
             {!options && <option value={demo}>{t("Loading…","Загрузка…")}</option>}
@@ -622,7 +653,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
         <AtlasButton variant="ghost" onClick={()=>stopWaiting.current?.()}>{t("Stop waiting","Не ждать")}</AtlasButton>
       </div>}
       {error && <p role="alert">{failure.text} {(!options||failure.open) &&
-        <AtlasButton variant="ghost" onClick={()=>{setError("");setReload(n=>n+1)}}>
+        <AtlasButton variant="ghost" onClick={()=>{setError("");setReload({openCurrent:!!failure.open})}}>
           {failure.open??t("Retry","Повторить")}
         </AtlasButton>}</p>}
     </AtlasSection>

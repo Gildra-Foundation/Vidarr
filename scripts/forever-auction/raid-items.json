@@ -13,12 +13,12 @@
       "unique": true,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 89,
-          "weaponDamageMax": 166,
-          "unroundedDps": 47.341118,
+          "randPropPoints": 21,
+          "weaponDamageMin": 97,
+          "weaponDamageMax": 181,
+          "unroundedDps": 51.638294,
           "stats": {
-            "2": 13,
+            "2": 5,
             "14": 18,
             "15": 18,
             "18": 7
@@ -29,12 +29,12 @@
                 6
               ],
               "stats": {
-                "14": 15,
-                "15": 15
+                "14": 42,
+                "15": 42
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "mobTypes": [
@@ -53,10 +53,10 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "3": 21,
+            "3": 10,
             "4": 26,
             "5": 26,
-            "17": 10,
+            "17": 21,
             "27": 148
           },
           "ilvl": 65
@@ -148,11 +148,12 @@
         "0": {
           "randPropPoints": 47,
           "stats": {
-            "2": 23,
+            "2": 19,
             "3": 18,
             "4": 29,
             "5": 29,
             "12": 3,
+            "17": 10,
             "27": 81
           },
           "ilvl": 65
@@ -172,10 +173,10 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "0": 14,
-            "1": 13,
+            "0": 13,
             "2": 14,
             "3": 13,
+            "18": 14,
             "21": 9,
             "27": 111
           },
@@ -235,8 +236,8 @@
             "3": 10,
             "4": 26,
             "5": 9,
-            "27": 323,
-            "31": 4
+            "19": 10,
+            "27": 323
           },
           "ilvl": 65
         }
@@ -253,17 +254,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 15,
-          "weaponDamageMin": 69,
-          "weaponDamageMax": 130,
-          "unroundedDps": 36.92607,
+          "randPropPoints": 16,
+          "weaponDamageMin": 76,
+          "weaponDamageMax": 141,
+          "unroundedDps": 40.27787,
           "stats": {
             "2": 6,
             "14": 14,
             "15": 14,
-            "17": 10
+            "17": 11
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -280,18 +281,18 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 53,
-          "weaponDamageMax": 98,
-          "unroundedDps": 31.560745,
+          "randPropPoints": 21,
+          "weaponDamageMin": 57,
+          "weaponDamageMax": 107,
+          "unroundedDps": 34.42553,
           "stats": {
-            "2": 10,
+            "2": 8,
             "3": 8,
-            "4": 94,
-            "5": 94,
+            "4": 98,
+            "5": 98,
             "12": 3
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -301,23 +302,23 @@
       "type": 13,
       "weaponType": 1,
       "handType": 4,
-      "weaponSpeed": 3.2,
+      "weaponSpeed": 3.3,
       "reqLvl": 60,
       "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 157,
-          "weaponDamageMax": 236,
-          "unroundedDps": 61.543453,
+          "randPropPoints": 49,
+          "weaponDamageMin": 177,
+          "weaponDamageMax": 266,
+          "unroundedDps": 67.12978,
           "stats": {
-            "1": 31,
-            "2": 22,
-            "3": 14,
-            "17": 14
+            "1": 32,
+            "2": 23,
+            "3": 15,
+            "17": 15
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -381,10 +382,11 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "3": 16,
+            "3": 11,
             "4": 28,
             "5": 28,
             "12": 5,
+            "17": 10,
             "27": 312
           },
           "ilvl": 65
@@ -407,7 +409,6 @@
             "0": 21,
             "2": 23,
             "18": 14,
-            "26": 15,
             "27": 599
           },
           "mobTypeStats": [
@@ -416,8 +417,8 @@
                 1
               ],
               "stats": {
-                "14": 30,
-                "15": 30
+                "14": 60,
+                "15": 60
               }
             }
           ],
@@ -443,10 +444,9 @@
           "stats": {
             "0": 18,
             "2": 19,
-            "21": 10,
+            "21": 13,
             "27": 507,
-            "33": 8,
-            "35": 9
+            "35": 10
           },
           "ilvl": 65
         }
@@ -465,8 +465,8 @@
           "randPropPoints": 27,
           "stats": {
             "1": 18,
-            "2": 16,
-            "17": 5,
+            "2": 10,
+            "17": 13,
             "27": 50
           },
           "ilvl": 65
@@ -480,18 +480,18 @@
       "type": 8,
       "armorType": 3,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
           "randPropPoints": 40,
           "stats": {
             "0": 26,
-            "1": 12,
             "2": 18,
-            "3": 8,
+            "3": 12,
             "4": 9,
             "5": 9,
+            "17": 8,
             "27": 268
           },
           "ilvl": 75
@@ -509,16 +509,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
             "2": 16,
+            "3": 16,
             "4": 13,
             "5": 13,
-            "13": 24,
             "17": 10,
-            "27": 56
+            "27": 59
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -533,16 +533,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "0": 16,
+            "0": 19,
             "1": 14,
-            "2": 18,
+            "2": 16,
             "3": 11,
             "17": 5,
-            "27": 148
+            "27": 154
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -558,18 +558,18 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 120,
-          "weaponDamageMax": 181,
-          "unroundedDps": 45.76308,
+          "randPropPoints": 49,
+          "weaponDamageMin": 131,
+          "weaponDamageMax": 198,
+          "unroundedDps": 49.917015,
           "stats": {
-            "2": 22,
-            "3": 31,
-            "4": 176,
-            "5": 58,
-            "13": 21
+            "2": 24,
+            "3": 32,
+            "4": 184,
+            "5": 61,
+            "18": 21
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -584,17 +584,18 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
             "2": 20,
+            "3": 10,
             "4": 21,
             "5": 21,
-            "13": 20,
+            "17": 15,
             "18": 14,
-            "27": 88,
+            "27": 92,
             "36": 12
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -608,14 +609,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
-            "1": 33,
-            "12": 6,
+            "1": 38,
             "17": 20,
-            "27": 197
+            "21": 11,
+            "27": 205
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -630,16 +631,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 20,
+            "2": 21,
             "3": 15,
             "4": 33,
             "5": 11,
-            "27": 312,
+            "27": 326,
             "31": 4
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -650,7 +651,7 @@
       "type": 10,
       "armorType": 4,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
@@ -677,17 +678,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 15,
-          "weaponDamageMin": 96,
-          "weaponDamageMax": 180,
-          "unroundedDps": 76.72129,
+          "randPropPoints": 16,
+          "weaponDamageMin": 107,
+          "weaponDamageMax": 201,
+          "unroundedDps": 85.693184,
           "stats": {
             "2": 4,
-            "4": 22,
-            "5": 7,
+            "4": 24,
+            "5": 8,
             "18": 7
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "spellSchool": 5
@@ -703,14 +704,14 @@
       "unique": true,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "2": 13,
             "3": 8,
-            "9": 21,
+            "9": 23,
             "22": 6
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -725,15 +726,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "2": 11,
+            "2": 8,
             "3": 9,
-            "8": 17,
-            "27": 44,
-            "31": 5
+            "8": 21,
+            "27": 46,
+            "31": 4
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -748,12 +749,12 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "1": 24,
+            "1": 26,
             "2": 16,
             "18": 14,
-            "27": 136
+            "27": 141
           },
           "areaStats": [
             {
@@ -763,7 +764,7 @@
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "areaTypes": [
@@ -781,16 +782,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
-            "2": 23,
+            "2": 12,
             "3": 23,
             "4": 27,
             "5": 27,
-            "18": 7,
-            "27": 416
+            "18": 21,
+            "27": 434
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -805,15 +806,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
-            "0": 27,
+            "0": 28,
             "3": 12,
             "9": 26,
             "18": 21,
-            "27": 646
+            "27": 674
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -827,14 +828,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "0": 13,
+            "0": 17,
             "2": 10,
             "18": 14,
-            "34": 10
+            "34": 7
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -845,15 +846,16 @@
       "type": 9,
       "armorType": 1,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
           "randPropPoints": 52,
           "stats": {
-            "2": 15,
+            "2": 10,
             "3": 18,
             "11": 54,
+            "17": 10,
             "27": 100
           },
           "ilvl": 75
@@ -872,17 +874,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 177,
-          "weaponDamageMax": 266,
-          "unroundedDps": 61.543453,
+          "randPropPoints": 49,
+          "weaponDamageMin": 193,
+          "weaponDamageMax": 290,
+          "unroundedDps": 67.12978,
           "stats": {
-            "1": 24,
-            "2": 16,
-            "3": 23,
+            "1": 25,
+            "2": 14,
+            "3": 24,
             "18": 14
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -897,17 +899,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "2": 14,
+            "2": 11,
             "3": 11,
-            "4": 18,
-            "5": 18,
-            "17": 5,
-            "24": 44,
-            "27": 2468
+            "4": 19,
+            "5": 19,
+            "17": 10,
+            "24": 48,
+            "27": 2645
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -925,12 +927,12 @@
           "randPropPoints": 47,
           "stats": {
             "2": 26,
+            "3": 12,
             "4": 29,
             "5": 10,
-            "13": 18,
             "18": 14,
             "27": 100,
-            "32": 12
+            "32": 18
           },
           "ilvl": 65
         }
@@ -950,9 +952,9 @@
           "randPropPoints": 47,
           "stats": {
             "2": 23,
-            "3": 24,
-            "4": 15,
-            "5": 15,
+            "3": 13,
+            "4": 28,
+            "5": 28,
             "18": 14,
             "27": 173,
             "32": 10
@@ -997,7 +999,7 @@
           "randPropPoints": 36,
           "stats": {
             "0": 21,
-            "2": 14,
+            "2": 12,
             "18": 14,
             "27": 260,
             "32": 10
@@ -1008,8 +1010,8 @@
                 4
               ],
               "stats": {
-                "14": 18,
-                "15": 18
+                "14": 33,
+                "15": 33
               }
             }
           ],
@@ -1034,7 +1036,7 @@
           "randPropPoints": 36,
           "stats": {
             "1": 24,
-            "2": 16,
+            "2": 12,
             "18": 14,
             "27": 286
           },
@@ -1044,8 +1046,8 @@
                 4
               ],
               "stats": {
-                "14": 18,
-                "15": 18
+                "14": 39,
+                "15": 39
               }
             }
           ],
@@ -1070,11 +1072,11 @@
           "randPropPoints": 47,
           "stats": {
             "0": 25,
-            "2": 27,
+            "2": 20,
             "22": 9,
             "23": 5,
-            "27": 646,
-            "28": 80
+            "24": 30,
+            "27": 646
           },
           "areaStats": [
             {
@@ -1104,7 +1106,8 @@
         "0": {
           "randPropPoints": 27,
           "stats": {
-            "0": 16,
+            "0": 11,
+            "3": 10,
             "4": 19,
             "5": 19,
             "21": 10
@@ -1120,16 +1123,16 @@
       "type": 6,
       "armorType": 3,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
           "randPropPoints": 30,
           "stats": {
-            "2": 11,
-            "3": 12,
-            "4": 16,
-            "5": 16,
+            "2": 8,
+            "3": 7,
+            "4": 23,
+            "5": 23,
             "18": 14,
             "27": 208
           },
@@ -1186,8 +1189,10 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "2": 18,
-            "3": 14,
+            "2": 13,
+            "3": 11,
+            "4": 16,
+            "5": 16,
             "17": 15,
             "27": 111,
             "31": 5
@@ -1256,10 +1261,9 @@
           "randPropPoints": 47,
           "stats": {
             "0": 10,
-            "2": 32,
+            "2": 37,
             "22": 11,
-            "27": 738,
-            "28": 200
+            "27": 738
           },
           "ilvl": 65
         }
@@ -1278,15 +1282,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 57,
-          "weaponDamageMax": 107,
-          "unroundedDps": 31.560745,
+          "randPropPoints": 21,
+          "weaponDamageMin": 62,
+          "weaponDamageMax": 116,
+          "unroundedDps": 34.42553,
           "stats": {
-            "2": 11,
-            "4": 94,
-            "5": 94,
-            "13": 10
+            "2": 6,
+            "4": 98,
+            "5": 98,
+            "17": 11
           },
           "mobTypeStats": [
             {
@@ -1294,11 +1298,11 @@
                 2
               ],
               "stats": {
-                "5": 18
+                "5": 26
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "mobTypes": [
@@ -1319,10 +1323,10 @@
           "randPropPoints": 27,
           "stats": {
             "2": 10,
-            "3": 10,
             "4": 15,
             "5": 15,
             "13": 12,
+            "17": 10,
             "27": 44
           },
           "ilvl": 65
@@ -1342,10 +1346,10 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
+            "0": 11,
             "1": 11,
             "2": 24,
-            "13": 16,
-            "22": 7,
+            "22": 11,
             "27": 148
           },
           "ilvl": 65
@@ -1366,9 +1370,10 @@
           "randPropPoints": 27,
           "stats": {
             "2": 10,
+            "3": 7,
             "4": 21,
             "5": 21,
-            "13": 10,
+            "13": 6,
             "27": 182,
             "35": 7
           },
@@ -1390,10 +1395,10 @@
           "randPropPoints": 36,
           "stats": {
             "0": 18,
-            "1": 13,
+            "1": 14,
             "2": 14,
             "27": 507,
-            "35": 11
+            "35": 10
           },
           "mobTypeStats": [
             {
@@ -1426,9 +1431,9 @@
         "0": {
           "randPropPoints": 27,
           "stats": {
-            "2": 18,
-            "14": 14,
-            "15": 14,
+            "2": 14,
+            "14": 28,
+            "15": 28,
             "18": 14,
             "27": 50
           },
@@ -1443,14 +1448,15 @@
       "type": 7,
       "armorType": 3,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
           "randPropPoints": 40,
           "stats": {
             "0": 23,
-            "2": 19,
+            "2": 10,
+            "3": 15,
             "10": 19,
             "18": 14,
             "27": 298
@@ -1474,8 +1480,9 @@
           "stats": {
             "0": 23,
             "1": 18,
-            "2": 23,
-            "18": 14,
+            "2": 15,
+            "17": 10,
+            "18": 21,
             "27": 197
           },
           "ilvl": 65
@@ -1588,8 +1595,10 @@
         "0": {
           "randPropPoints": 47,
           "stats": {
-            "3": 21,
-            "13": 21,
+            "3": 22,
+            "4": 29,
+            "5": 10,
+            "13": 16,
             "18": 28,
             "27": 81
           },
@@ -1610,7 +1619,8 @@
         "0": {
           "randPropPoints": 47,
           "stats": {
-            "2": 37,
+            "0": 24,
+            "2": 24,
             "21": 5,
             "22": 14,
             "27": 173
@@ -1632,10 +1642,12 @@
         "0": {
           "randPropPoints": 47,
           "stats": {
-            "2": 24,
+            "2": 16,
+            "3": 14,
             "4": 27,
             "5": 27,
-            "13": 21,
+            "13": 14,
+            "17": 16,
             "27": 416
           },
           "mobTypeStats": [
@@ -1668,7 +1680,8 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "2": 21,
+            "2": 16,
+            "3": 12,
             "4": 29,
             "5": 10,
             "13": 13,
@@ -1702,7 +1715,9 @@
           "randPropPoints": 27,
           "stats": {
             "2": 8,
-            "12": 7,
+            "4": 16,
+            "5": 16,
+            "12": 5,
             "17": 10,
             "27": 50
           },
@@ -1722,7 +1737,7 @@
         "0": {
           "randPropPoints": 27,
           "stats": {
-            "13": 9,
+            "3": 9,
             "14": 36,
             "15": 36,
             "18": 14
@@ -1737,15 +1752,15 @@
       "type": 8,
       "armorType": 2,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
           "randPropPoints": 40,
           "stats": {
             "0": 7,
-            "1": 15,
-            "2": 26,
+            "1": 26,
+            "2": 15,
             "22": 12,
             "27": 125
           },
@@ -1767,8 +1782,8 @@
           "randPropPoints": 47,
           "stats": {
             "0": 23,
-            "1": 12,
-            "2": 24,
+            "1": 10,
+            "2": 22,
             "3": 16,
             "27": 364
           },
@@ -1778,8 +1793,8 @@
                 2
               ],
               "stats": {
-                "14": 30,
-                "15": 30
+                "14": 45,
+                "15": 45
               }
             }
           ],
@@ -1826,11 +1841,11 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "2": 14,
-            "3": 26,
-            "4": 12,
-            "5": 12,
-            "18": 7,
+            "2": 13,
+            "3": 20,
+            "4": 18,
+            "5": 18,
+            "18": 14,
             "27": 123
           },
           "ilvl": 65
@@ -1851,7 +1866,8 @@
           "randPropPoints": 47,
           "stats": {
             "0": 24,
-            "2": 27,
+            "2": 21,
+            "17": 13,
             "18": 21,
             "27": 738
           },
@@ -1870,13 +1886,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 20,
+            "2": 14,
+            "3": 14,
             "4": 19,
             "5": 19,
-            "13": 14,
-            "27": 69
+            "13": 12,
+            "27": 72
           },
           "mobTypeStats": [
             {
@@ -1888,7 +1905,7 @@
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "mobTypes": [
@@ -1906,16 +1923,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
-            "2": 26,
-            "3": 20,
+            "2": 18,
+            "3": 27,
             "4": 37,
             "5": 12,
-            "13": 18,
-            "27": 197
+            "13": 20,
+            "27": 205
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -1929,15 +1946,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "1": 26,
-            "2": 15,
-            "3": 8,
+            "1": 27,
+            "2": 8,
+            "3": 15,
             "13": 8,
-            "27": 234
+            "27": 244
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -1952,15 +1969,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "2": 10,
+            "3": 9,
             "4": 29,
             "5": 10,
-            "13": 18,
-            "27": 182
+            "13": 15,
+            "27": 190
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -1976,15 +1994,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 15,
-          "weaponDamageMin": 53,
-          "weaponDamageMax": 100,
-          "unroundedDps": 42.607006,
+          "randPropPoints": 16,
+          "weaponDamageMin": 58,
+          "weaponDamageMax": 109,
+          "unroundedDps": 46.474464,
           "stats": {
             "2": 7,
             "14": 10,
             "15": 10,
-            "17": 10
+            "17": 11
           },
           "mobTypeStats": [
             {
@@ -1997,7 +2015,7 @@
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "mobTypes": [
@@ -2015,16 +2033,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 25,
-            "3": 14,
-            "4": 24,
-            "5": 8,
+            "2": 11,
+            "3": 26,
+            "4": 31,
+            "5": 10,
             "18": 14,
-            "27": 75
+            "27": 78
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -2039,13 +2057,13 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 24,
-            "3": 10,
-            "14": 32,
-            "15": 32,
-            "27": 286
+            "2": 11,
+            "3": 12,
+            "14": 50,
+            "15": 50,
+            "27": 298
           },
           "mobTypeStats": [
             {
@@ -2053,12 +2071,12 @@
                 2
               ],
               "stats": {
-                "14": 18,
-                "15": 18
+                "14": 36,
+                "15": 36
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "mobTypes": [
@@ -2076,17 +2094,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
-            "2": 31,
-            "3": 21,
-            "4": 14,
-            "5": 14,
+            "2": 32,
+            "3": 12,
+            "4": 25,
+            "5": 25,
             "22": 10,
             "23": 5,
-            "27": 646
+            "27": 674
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -2100,13 +2118,13 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
             "3": 15,
-            "4": 37,
-            "5": 12,
+            "4": 40,
+            "5": 13,
             "19": 20,
-            "27": 415
+            "27": 433
           },
           "areaStats": [
             {
@@ -2117,7 +2135,7 @@
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "areaTypes": [
@@ -2135,13 +2153,14 @@
       "unique": true,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "2": 18,
+            "0": 9,
+            "2": 15,
             "22": 6,
-            "24": 21
+            "24": 23
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -2151,7 +2170,7 @@
       "icon": "inv_jewelry_ring_31",
       "type": 11,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "unique": true,
       "scalingOptions": {
@@ -2159,9 +2178,10 @@
           "randPropPoints": 30,
           "stats": {
             "2": 10,
+            "3": 11,
             "4": 40,
             "5": 13,
-            "13": 19
+            "13": 14
           },
           "ilvl": 75
         }
@@ -2178,16 +2198,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
             "2": 17,
-            "3": 31,
+            "3": 32,
             "4": 26,
             "5": 26,
-            "13": 10,
-            "27": 88
+            "17": 10,
+            "27": 92
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -2202,16 +2222,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "0": 21,
+            "0": 17,
             "2": 13,
             "3": 13,
             "4": 18,
             "5": 18,
-            "27": 553
+            "21": 10,
+            "27": 578
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -2225,16 +2246,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "2": 10,
             "3": 10,
-            "4": 18,
-            "5": 18,
+            "4": 19,
+            "5": 19,
             "17": 11,
-            "27": 50
+            "27": 52
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -2249,16 +2270,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
             "2": 17,
-            "3": 20,
-            "4": 18,
-            "5": 18,
+            "3": 15,
+            "4": 25,
+            "5": 25,
             "12": 3,
-            "27": 234
+            "27": 244
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -2274,16 +2295,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 69,
-          "weaponDamageMax": 129,
-          "unroundedDps": 47.341118,
+          "randPropPoints": 21,
+          "weaponDamageMin": 75,
+          "weaponDamageMax": 141,
+          "unroundedDps": 51.638294,
           "stats": {
             "1": 6,
-            "2": 15,
-            "18": 7
+            "2": 11,
+            "18": 7,
+            "21": 11
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2297,15 +2319,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "3": 14,
-            "4": 57,
-            "5": 19,
-            "13": 14,
-            "27": 56
+            "3": 15,
+            "4": 59,
+            "5": 20,
+            "13": 15,
+            "27": 60
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2320,16 +2342,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "0": 21,
-            "2": 31,
+            "0": 22,
+            "2": 32,
             "21": 9,
-            "22": 10,
-            "27": 160,
+            "22": 11,
+            "27": 171,
             "35": 10
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2344,15 +2366,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "2": 22,
-            "3": 14,
-            "13": 10,
-            "17": 18,
-            "27": 136
+            "2": 18,
+            "3": 15,
+            "4": 14,
+            "5": 14,
+            "13": 11,
+            "17": 19,
+            "27": 144
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2367,15 +2391,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "1": 26,
-            "2": 24,
-            "3": 16,
-            "18": 14,
-            "27": 416
+            "1": 27,
+            "2": 21,
+            "3": 18,
+            "18": 21,
+            "27": 446
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2390,17 +2414,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "0": 22,
-            "1": 10,
-            "2": 15,
-            "3": 11,
-            "4": 12,
-            "5": 12,
-            "27": 461
+            "0": 23,
+            "2": 16,
+            "3": 12,
+            "4": 13,
+            "5": 13,
+            "21": 11,
+            "27": 495
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2415,16 +2439,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "2": 20,
-            "3": 27,
-            "4": 9,
-            "5": 9,
+            "2": 15,
+            "3": 28,
+            "4": 20,
+            "5": 20,
+            "13": 9,
             "18": 21,
-            "27": 81
+            "27": 87
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2439,15 +2464,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "1": 26,
-            "2": 20,
+            "1": 27,
+            "2": 21,
             "18": 14,
-            "27": 173,
-            "36": 17
+            "21": 11,
+            "27": 184,
+            "36": 15
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2462,16 +2488,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "2": 15,
-            "3": 24,
-            "4": 15,
-            "5": 5,
+            "2": 16,
+            "3": 21,
+            "4": 37,
+            "5": 12,
             "18": 14,
-            "27": 234
+            "27": 251
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2486,16 +2512,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "2": 22,
-            "3": 31,
-            "4": 22,
-            "5": 7,
-            "13": 17,
-            "27": 738
+            "2": 18,
+            "3": 32,
+            "4": 51,
+            "5": 17,
+            "13": 10,
+            "27": 792
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2510,16 +2536,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "0": 24,
-            "1": 10,
-            "2": 16,
-            "17": 10,
-            "22": 7,
-            "27": 553
+            "0": 25,
+            "1": 11,
+            "2": 17,
+            "21": 11,
+            "22": 8,
+            "27": 594
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2529,7 +2555,7 @@
       "type": 6,
       "armorType": 3,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
@@ -2537,7 +2563,8 @@
           "stats": {
             "1": 19,
             "2": 12,
-            "3": 16,
+            "3": 11,
+            "17": 10,
             "27": 208
           },
           "ilvl": 75
@@ -2555,12 +2582,13 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "0": 21,
-            "2": 21,
-            "17": 10,
-            "27": 461
+            "0": 22,
+            "2": 15,
+            "17": 11,
+            "18": 14,
+            "27": 495
           },
           "mobTypeStats": [
             {
@@ -2568,12 +2596,12 @@
                 1
               ],
               "stats": {
-                "14": 21,
-                "15": 21
+                "14": 27,
+                "15": 27
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "mobTypes": [
@@ -2590,14 +2618,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "2": 13,
-            "3": 10,
+            "4": 15,
+            "5": 15,
             "12": 3,
             "18": 14
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2612,17 +2641,16 @@
       "unique": true,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "0": 9,
             "1": 9,
             "2": 10,
-            "3": 12,
-            "4": 6,
-            "5": 6,
-            "12": 2
+            "3": 8,
+            "4": 14,
+            "5": 14
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -2638,17 +2666,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 15,
-          "weaponDamageMin": 107,
-          "weaponDamageMax": 199,
-          "unroundedDps": 76.72129,
+          "randPropPoints": 16,
+          "weaponDamageMin": 119,
+          "weaponDamageMax": 223,
+          "unroundedDps": 85.693184,
           "stats": {
             "2": 5,
             "3": 7,
-            "4": 13,
-            "5": 13
+            "4": 14,
+            "5": 14
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "spellSchool": 6
@@ -2666,13 +2694,13 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 89,
-          "weaponDamageMax": 166,
-          "unroundedDps": 47.341118,
+          "randPropPoints": 21,
+          "weaponDamageMin": 97,
+          "weaponDamageMax": 181,
+          "unroundedDps": 51.638294,
           "stats": {
-            "0": 11,
-            "2": 13
+            "0": 12,
+            "2": 7
           },
           "mobTypeStats": [
             {
@@ -2680,12 +2708,12 @@
                 4
               ],
               "stats": {
-                "14": 21,
-                "15": 21
+                "14": 42,
+                "15": 42
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "mobTypes": [
@@ -2705,10 +2733,11 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "2": 18,
+            "2": 12,
             "3": 12,
             "11": 26,
             "13": 12,
+            "17": 12,
             "27": 63
           },
           "ilvl": 65
@@ -2728,10 +2757,10 @@
         "0": {
           "randPropPoints": 47,
           "stats": {
-            "3": 26,
+            "3": 12,
             "4": 36,
             "5": 36,
-            "18": 14,
+            "18": 28,
             "27": 173
           },
           "ilvl": 65
@@ -2750,8 +2779,8 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "0": 14,
-            "2": 18,
+            "0": 18,
+            "2": 14,
             "3": 14,
             "18": 14,
             "27": 234
@@ -2777,8 +2806,8 @@
             "3": 17,
             "4": 23,
             "5": 23,
-            "13": 12,
-            "17": 10,
+            "13": 10,
+            "17": 12,
             "27": 338
           },
           "ilvl": 65
@@ -2821,10 +2850,10 @@
         "0": {
           "randPropPoints": 47,
           "stats": {
-            "2": 23,
+            "2": 18,
             "3": 18,
-            "4": 40,
-            "5": 13,
+            "4": 51,
+            "5": 17,
             "13": 19,
             "27": 100
           },
@@ -2848,13 +2877,26 @@
             "1": 18,
             "2": 16,
             "17": 10,
-            "25": 12,
             "27": 148,
             "35": 8
           },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                4
+              ],
+              "stats": {
+                "14": 36,
+                "15": 36
+              }
+            }
+          ],
           "ilvl": 65
         }
-      }
+      },
+      "mobTypes": [
+        4
+      ]
     },
     {
       "id": 278422,
@@ -2869,10 +2911,10 @@
         "0": {
           "randPropPoints": 47,
           "stats": {
-            "3": 15,
-            "4": 46,
-            "5": 15,
-            "13": 31,
+            "3": 21,
+            "4": 68,
+            "5": 23,
+            "13": 15,
             "18": 14,
             "27": 416
           },
@@ -2919,10 +2961,10 @@
           "randPropPoints": 36,
           "stats": {
             "2": 19,
-            "3": 14,
+            "3": 16,
             "4": 24,
             "5": 8,
-            "13": 16,
+            "18": 14,
             "27": 553
           },
           "ilvl": 65
@@ -2988,10 +3030,10 @@
           "randPropPoints": 36,
           "stats": {
             "2": 18,
-            "3": 14,
+            "3": 10,
             "4": 20,
             "5": 20,
-            "17": 10,
+            "17": 14,
             "27": 260
           },
           "ilvl": 65
@@ -3033,18 +3075,18 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 118,
-          "weaponDamageMax": 177,
-          "unroundedDps": 61.543453,
+          "randPropPoints": 49,
+          "weaponDamageMin": 128,
+          "weaponDamageMax": 193,
+          "unroundedDps": 67.12978,
           "stats": {
-            "0": 16,
+            "0": 17,
             "1": 10,
-            "2": 30,
-            "22": 10,
-            "36": 12
+            "2": 31,
+            "22": 11,
+            "36": 13
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -3058,16 +3100,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 16,
-            "3": 13,
-            "4": 7,
-            "5": 7,
+            "2": 6,
+            "3": 16,
+            "4": 15,
+            "5": 15,
             "12": 5,
-            "27": 56
+            "27": 59
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -3082,16 +3124,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 18,
+            "2": 19,
             "3": 14,
             "4": 37,
             "5": 12,
-            "27": 123,
+            "27": 128,
             "36": 10
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -3106,16 +3148,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 15,
-            "3": 21,
-            "4": 12,
-            "5": 12,
+            "2": 10,
+            "3": 22,
+            "4": 18,
+            "5": 18,
             "17": 15,
-            "27": 312
+            "27": 326
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -3130,17 +3172,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
             "0": 20,
-            "1": 12,
             "2": 22,
             "3": 18,
             "4": 14,
             "5": 14,
-            "27": 599
+            "21": 12,
+            "27": 626
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -3155,11 +3197,11 @@
       "unique": true,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "3": 8,
-            "14": 36,
-            "15": 36,
+            "3": 9,
+            "14": 38,
+            "15": 38,
             "18": 14
           },
           "areaStats": [
@@ -3171,7 +3213,7 @@
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "areaTypes": [
@@ -3188,16 +3230,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "2": 10,
+            "3": 10,
             "4": 26,
             "5": 9,
-            "13": 13,
-            "27": 44,
+            "13": 6,
+            "27": 46,
             "36": 10
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -3211,13 +3254,13 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "1": 16,
-            "2": 13,
+            "1": 17,
+            "2": 8,
             "14": 16,
             "15": 16,
-            "27": 86
+            "27": 90
           },
           "mobTypeStats": [
             {
@@ -3225,12 +3268,12 @@
                 8
               ],
               "stats": {
-                "14": 24,
-                "15": 24
+                "14": 39,
+                "15": 39
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "mobTypes": [
@@ -3248,16 +3291,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 18,
+            "2": 19,
+            "3": 9,
             "4": 24,
             "5": 8,
-            "13": 18,
+            "13": 14,
             "18": 14,
-            "27": 260
+            "27": 271
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -3272,15 +3316,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "0": 21,
+            "0": 17,
             "2": 15,
+            "17": 10,
             "22": 10,
-            "27": 507,
+            "27": 530,
             "36": 10
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -3295,16 +3340,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "2": 13,
-            "3": 18,
-            "4": 20,
-            "5": 20,
-            "17": 10,
-            "27": 75
+            "2": 11,
+            "3": 19,
+            "4": 21,
+            "5": 21,
+            "17": 14,
+            "27": 83
           },
-          "ilvl": 65
+          "ilvl": 72
         }
       }
     },
@@ -3319,16 +3364,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
             "2": 15,
+            "3": 22,
             "4": 24,
             "5": 8,
-            "13": 21,
             "18": 14,
-            "27": 148
+            "27": 154
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -3343,13 +3388,13 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "2": 12,
-            "3": 16,
+            "3": 17,
             "4": 18,
             "5": 6,
-            "27": 323
+            "27": 337
           },
           "areaStats": [
             {
@@ -3360,7 +3405,7 @@
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "areaTypes": [
@@ -3378,16 +3423,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
             "2": 15,
             "3": 12,
             "4": 29,
             "5": 10,
-            "13": 21,
-            "27": 56
+            "13": 22,
+            "27": 59
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -3402,16 +3447,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
             "2": 15,
             "3": 16,
             "4": 33,
             "5": 11,
-            "27": 286,
+            "27": 298,
             "31": 6
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -3426,15 +3471,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "0": 9,
-            "2": 18,
+            "2": 19,
             "22": 4,
             "26": 12,
-            "27": 323
+            "27": 346
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -3449,13 +3494,13 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "1": 30,
-            "2": 22,
-            "17": 10,
-            "27": 197,
-            "36": 12
+            "1": 31,
+            "2": 20,
+            "17": 13,
+            "27": 210,
+            "36": 10
           },
           "mobTypeStats": [
             {
@@ -3463,12 +3508,12 @@
                 8
               ],
               "stats": {
-                "14": 21,
-                "15": 21
+                "14": 39,
+                "15": 39
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "mobTypes": [
@@ -3486,14 +3531,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "2": 18,
-            "3": 23,
-            "4": 31,
-            "5": 10,
-            "13": 21,
-            "27": 338
+            "2": 19,
+            "3": 24,
+            "4": 35,
+            "5": 12,
+            "13": 15,
+            "18": 14,
+            "27": 362
           },
           "areaStats": [
             {
@@ -3504,7 +3550,7 @@
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "areaTypes": [
@@ -3521,15 +3567,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "2": 10,
-            "4": 20,
-            "5": 7,
+            "2": 13,
+            "4": 24,
+            "5": 8,
             "18": 14,
-            "36": 13
+            "36": 10
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -3544,14 +3590,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "11": 34,
-            "13": 18,
-            "17": 12,
-            "27": 69
+            "3": 19,
+            "11": 36,
+            "17": 13,
+            "27": 74
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -3566,16 +3612,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "2": 19,
-            "3": 25,
-            "4": 31,
-            "5": 10,
-            "27": 646,
+            "2": 15,
+            "3": 26,
+            "4": 40,
+            "5": 13,
+            "27": 693,
             "31": 8
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -3586,7 +3632,7 @@
       "type": 6,
       "armorType": 1,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
@@ -3615,14 +3661,13 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 48,
-          "weaponDamageMax": 90,
-          "unroundedDps": 31.560745,
+          "randPropPoints": 21,
+          "weaponDamageMin": 53,
+          "weaponDamageMax": 98,
+          "unroundedDps": 34.42553,
           "stats": {
-            "2": 10,
-            "4": 94,
-            "5": 94,
+            "4": 98,
+            "5": 98,
             "18": 14
           },
           "mobTypeStats": [
@@ -3631,11 +3676,11 @@
                 8
               ],
               "stats": {
-                "5": 12
+                "5": 26
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "mobTypes": [
@@ -3655,9 +3700,8 @@
         "0": {
           "randPropPoints": 27,
           "stats": {
+            "0": 10,
             "2": 18,
-            "14": 20,
-            "15": 20,
             "21": 9,
             "22": 6,
             "27": 86
@@ -3705,7 +3749,7 @@
             "1": 32,
             "2": 20,
             "3": 14,
-            "13": 13,
+            "17": 13,
             "27": 338
           },
           "ilvl": 65
@@ -3747,16 +3791,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 15,
-          "weaponDamageMin": 91,
-          "weaponDamageMax": 170,
-          "unroundedDps": 76.72129,
+          "randPropPoints": 16,
+          "weaponDamageMin": 101,
+          "weaponDamageMax": 189,
+          "unroundedDps": 85.693184,
           "stats": {
-            "2": 10,
-            "4": 22,
-            "5": 7
+            "2": 11,
+            "4": 24,
+            "5": 8
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "spellSchool": 4
@@ -3774,7 +3818,8 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "2": 24,
+            "2": 17,
+            "3": 14,
             "4": 31,
             "5": 10,
             "27": 69,
@@ -3797,10 +3842,10 @@
         "0": {
           "randPropPoints": 47,
           "stats": {
-            "2": 21,
-            "3": 31,
-            "4": 18,
-            "5": 18,
+            "2": 15,
+            "3": 21,
+            "4": 36,
+            "5": 36,
             "18": 14,
             "27": 197
           },
@@ -3821,7 +3866,8 @@
           "randPropPoints": 36,
           "stats": {
             "1": 24,
-            "12": 6,
+            "3": 13,
+            "17": 10,
             "18": 14,
             "27": 111
           },
@@ -3842,7 +3888,8 @@
         "0": {
           "randPropPoints": 47,
           "stats": {
-            "2": 21,
+            "2": 15,
+            "3": 12,
             "4": 40,
             "5": 13,
             "13": 22,
@@ -3890,8 +3937,9 @@
         "0": {
           "randPropPoints": 27,
           "stats": {
-            "0": 15,
+            "0": 12,
             "2": 10,
+            "17": 8,
             "18": 14
           },
           "ilvl": 65
@@ -3905,17 +3953,17 @@
       "type": 5,
       "armorType": 4,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
           "randPropPoints": 52,
           "stats": {
             "0": 26,
-            "1": 12,
             "2": 23,
             "3": 16,
             "9": 24,
+            "21": 12,
             "27": 846
           },
           "ilvl": 75
@@ -3938,7 +3986,7 @@
             "2": 20,
             "14": 58,
             "15": 58,
-            "18": 21,
+            "18": 7,
             "27": 338
           },
           "mobTypeStats": [
@@ -3947,8 +3995,8 @@
                 2
               ],
               "stats": {
-                "14": 21,
-                "15": 21
+                "14": 63,
+                "15": 63
               }
             }
           ],
@@ -3993,7 +4041,8 @@
         "0": {
           "randPropPoints": 36,
           "stats": {
-            "2": 16,
+            "2": 11,
+            "3": 10,
             "4": 35,
             "5": 12,
             "13": 24,
@@ -4016,10 +4065,10 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 62,
-          "weaponDamageMax": 117,
-          "unroundedDps": 47.341118,
+          "randPropPoints": 21,
+          "weaponDamageMin": 68,
+          "weaponDamageMax": 128,
+          "unroundedDps": 51.638294,
           "stats": {
             "2": 7,
             "14": 18,
@@ -4031,12 +4080,12 @@
                 1
               ],
               "stats": {
-                "14": 15,
-                "15": 15
+                "14": 24,
+                "15": 24
               }
             }
           ],
-          "ilvl": 65,
+          "ilvl": 70,
           "weaponSkills": [
             {
               "skill": 3,
@@ -4060,15 +4109,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
             "2": 17,
-            "3": 12,
-            "8": 26,
-            "27": 75,
-            "34": 15
+            "3": 22,
+            "8": 27,
+            "27": 78,
+            "34": 10
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4083,17 +4132,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
             "2": 23,
             "3": 21,
-            "4": 24,
-            "5": 8,
+            "4": 35,
+            "5": 12,
             "18": 14,
-            "27": 160,
-            "34": 15
+            "27": 167,
+            "34": 10
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4108,16 +4157,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
-            "0": 27,
+            "0": 28,
             "1": 19,
             "3": 17,
             "4": 19,
             "5": 19,
-            "27": 416
+            "27": 434
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4132,16 +4181,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
             "0": 18,
-            "2": 28,
+            "2": 29,
             "21": 15,
             "22": 8,
-            "27": 599,
+            "27": 626,
             "34": 10
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4155,16 +4204,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "2": 8,
             "3": 7,
-            "4": 35,
+            "4": 37,
             "5": 12,
-            "13": 14,
-            "27": 50
+            "13": 15,
+            "27": 52
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4179,16 +4228,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
-            "2": 22,
-            "3": 15,
+            "2": 15,
+            "3": 22,
             "4": 31,
             "5": 10,
-            "13": 29,
-            "27": 81
+            "13": 30,
+            "27": 85
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4202,15 +4251,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
             "0": 22,
-            "2": 27,
+            "2": 28,
+            "17": 13,
             "18": 14,
-            "27": 173,
-            "34": 17
+            "27": 179,
+            "34": 10
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4225,16 +4275,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 18,
+            "2": 19,
             "3": 14,
             "4": 20,
             "5": 20,
             "17": 10,
-            "27": 234
+            "27": 244
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4249,16 +4299,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "2": 18,
-            "3": 12,
+            "2": 12,
+            "3": 19,
             "4": 18,
             "5": 6,
             "18": 7,
-            "27": 182
+            "27": 190
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4272,14 +4322,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "0": 13,
-            "2": 14,
+            "0": 14,
+            "2": 15,
             "18": 14,
-            "27": 323
+            "27": 337
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4293,14 +4343,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "0": 12,
-            "2": 15,
+            "2": 16,
             "21": 10,
             "22": 5
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4315,14 +4365,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
-            "2": 23,
-            "3": 25,
-            "4": 18,
-            "5": 18,
+            "2": 13,
+            "3": 23,
+            "4": 30,
+            "5": 30,
             "12": 5,
-            "27": 100
+            "27": 105
           },
           "mobTypeStats": [
             {
@@ -4330,11 +4380,11 @@
                 6
               ],
               "stats": {
-                "5": 11
+                "5": 21
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "mobTypes": [
@@ -4352,7 +4402,7 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "2": 7,
             "3": 10,
@@ -4360,9 +4410,9 @@
             "5": 12,
             "13": 11,
             "17": 10,
-            "27": 86
+            "27": 90
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -4377,17 +4427,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "2": 18,
-            "3": 23,
-            "4": 26,
-            "5": 26,
-            "17": 10,
-            "27": 88,
+            "2": 19,
+            "3": 21,
+            "4": 27,
+            "5": 27,
+            "17": 16,
+            "27": 94,
             "33": 10
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -4402,13 +4452,13 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "0": 17,
-            "1": 14,
-            "2": 18,
-            "3": 8,
-            "27": 123
+            "0": 18,
+            "1": 19,
+            "2": 15,
+            "17": 5,
+            "27": 131
           },
           "mobTypeStats": [
             {
@@ -4416,12 +4466,12 @@
                 1
               ],
               "stats": {
-                "14": 15,
-                "15": 15
+                "14": 24,
+                "15": 24
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "mobTypes": [
@@ -4439,18 +4489,31 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "1": 14,
-            "2": 18,
-            "3": 14,
-            "13": 9,
-            "17": 10,
-            "27": 312
+            "1": 19,
+            "2": 15,
+            "3": 15,
+            "17": 11,
+            "27": 335
           },
-          "ilvl": 65
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                1
+              ],
+              "stats": {
+                "14": 30,
+                "15": 30
+              }
+            }
+          ],
+          "ilvl": 70
         }
-      }
+      },
+      "mobTypes": [
+        1
+      ]
     },
     {
       "id": 278411,
@@ -4463,17 +4526,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "0": 23,
-            "2": 21,
-            "3": 15,
+            "0": 24,
+            "2": 22,
+            "3": 16,
             "4": 13,
             "5": 13,
-            "17": 14,
-            "27": 646
+            "17": 15,
+            "27": 693
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -4487,15 +4550,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "0": 15,
+            "0": 16,
             "1": 7,
             "2": 12,
             "17": 10,
-            "27": 50
+            "27": 54
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -4510,16 +4573,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "2": 19,
-            "3": 27,
-            "4": 35,
-            "5": 12,
-            "13": 17,
-            "27": 599
+            "2": 20,
+            "3": 30,
+            "4": 40,
+            "5": 13,
+            "18": 14,
+            "27": 643
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -4530,14 +4593,14 @@
       "type": 6,
       "armorType": 2,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
           "randPropPoints": 30,
           "stats": {
-            "1": 13,
-            "2": 14,
+            "1": 15,
+            "2": 11,
             "17": 10,
             "27": 97
           },
@@ -4562,16 +4625,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "2": 23,
-            "3": 13,
-            "4": 26,
-            "5": 9,
+            "2": 24,
+            "3": 14,
+            "4": 31,
+            "5": 10,
             "18": 14,
-            "27": 63
+            "27": 67
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -4586,15 +4649,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 50,
           "stats": {
-            "3": 19,
-            "4": 62,
-            "5": 21,
-            "27": 173,
-            "31": 10
+            "3": 27,
+            "4": 66,
+            "5": 22,
+            "27": 188,
+            "31": 8
           },
-          "ilvl": 65
+          "ilvl": 72
         }
       }
     },
@@ -4609,15 +4672,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "0": 15,
-            "2": 25,
-            "17": 11,
-            "22": 7,
-            "27": 136
+            "0": 16,
+            "2": 26,
+            "17": 12,
+            "22": 8,
+            "27": 144
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -4632,16 +4695,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "2": 24,
-            "3": 14,
-            "4": 23,
-            "5": 23,
+            "2": 19,
+            "3": 15,
+            "4": 30,
+            "5": 30,
             "18": 21,
-            "27": 364
+            "27": 390
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -4658,16 +4721,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 72,
-          "weaponDamageMax": 135,
-          "unroundedDps": 47.341118,
+          "randPropPoints": 21,
+          "weaponDamageMin": 79,
+          "weaponDamageMax": 148,
+          "unroundedDps": 51.638294,
           "stats": {
-            "0": 8,
+            "0": 10,
             "1": 9,
             "2": 5
           },
-          "ilvl": 65,
+          "ilvl": 70,
           "weaponSkills": [
             {
               "skill": 5,
@@ -4689,15 +4752,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 20,
-          "weaponDamageMin": 37,
-          "weaponDamageMax": 70,
-          "unroundedDps": 31.560745,
+          "randPropPoints": 21,
+          "weaponDamageMin": 40,
+          "weaponDamageMax": 76,
+          "unroundedDps": 34.42553,
           "stats": {
             "2": 6,
-            "4": 94,
-            "5": 94,
-            "12": 5
+            "4": 98,
+            "5": 98,
+            "12": 3
           },
           "mobTypeStats": [
             {
@@ -4705,11 +4768,11 @@
                 4
               ],
               "stats": {
-                "5": 14
+                "5": 28
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "mobTypes": [
@@ -4727,16 +4790,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "2": 21,
-            "4": 20,
-            "5": 7,
-            "13": 17,
+            "2": 18,
+            "3": 11,
+            "4": 29,
+            "5": 10,
+            "13": 18,
             "18": 14,
-            "27": 69
+            "27": 74
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -4751,16 +4815,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "2": 25,
-            "3": 16,
-            "4": 28,
-            "5": 28,
+            "2": 21,
+            "3": 13,
+            "4": 29,
+            "5": 29,
             "12": 5,
-            "27": 160
+            "17": 18,
+            "27": 171
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -4775,16 +4840,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 49,
           "stats": {
-            "2": 32,
+            "2": 33,
             "3": 10,
-            "4": 28,
-            "5": 28,
+            "4": 30,
+            "5": 30,
             "22": 7,
-            "27": 599
+            "27": 643
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -4799,17 +4864,30 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "0": 18,
-            "1": 15,
-            "2": 15,
-            "26": 12,
-            "27": 553
+            "0": 19,
+            "1": 16,
+            "2": 16,
+            "27": 610
           },
-          "ilvl": 65
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                3
+              ],
+              "stats": {
+                "14": 39,
+                "15": 39
+              }
+            }
+          ],
+          "ilvl": 72
         }
-      }
+      },
+      "mobTypes": [
+        3
+      ]
     },
     {
       "id": 278395,
@@ -4822,12 +4900,12 @@
       "unique": true,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 29,
           "stats": {
-            "2": 15,
-            "4": 14,
-            "5": 14,
-            "17": 12
+            "2": 8,
+            "4": 15,
+            "5": 15,
+            "17": 13
           },
           "mobTypeStats": [
             {
@@ -4835,11 +4913,11 @@
                 2
               ],
               "stats": {
-                "5": 12
+                "5": 28
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 72
         }
       },
       "mobTypes": [
@@ -4858,14 +4936,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "2": 14,
+            "2": 15,
             "3": 13,
             "4": 33,
             "5": 11
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -4880,14 +4958,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 50,
           "stats": {
-            "0": 31,
-            "2": 25,
-            "22": 11,
-            "27": 197
+            "0": 33,
+            "1": 13,
+            "2": 21,
+            "22": 12,
+            "27": 215
           },
-          "ilvl": 65
+          "ilvl": 72
         }
       }
     },
@@ -4902,16 +4981,16 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "0": 18,
-            "2": 14,
-            "13": 8,
-            "17": 10,
-            "22": 9,
-            "27": 123
+            "0": 19,
+            "2": 15,
+            "17": 11,
+            "21": 8,
+            "22": 10,
+            "27": 134
           },
-          "ilvl": 65
+          "ilvl": 72
         }
       }
     },
@@ -4925,12 +5004,12 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 29,
           "stats": {
-            "1": 14,
-            "2": 13,
-            "3": 12,
-            "27": 182
+            "1": 15,
+            "2": 5,
+            "3": 13,
+            "27": 201
           },
           "mobTypeStats": [
             {
@@ -4938,12 +5017,12 @@
                 3
               ],
               "stats": {
-                "14": 15,
-                "15": 15
+                "14": 39,
+                "15": 39
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 72
         }
       },
       "mobTypes": [
@@ -4960,15 +5039,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 29,
           "stats": {
-            "0": 16,
-            "2": 13,
-            "13": 5,
+            "0": 17,
+            "2": 14,
             "17": 5,
-            "21": 5
+            "21": 11
           },
-          "ilvl": 65
+          "ilvl": 72
         }
       }
     },
@@ -4979,7 +5057,7 @@
       "type": 6,
       "armorType": 4,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
@@ -5008,18 +5086,18 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 172,
-          "weaponDamageMax": 258,
-          "unroundedDps": 61.543453,
+          "randPropPoints": 49,
+          "weaponDamageMin": 187,
+          "weaponDamageMax": 282,
+          "unroundedDps": 67.12978,
           "stats": {
-            "0": 21,
-            "2": 31,
-            "4": 17,
-            "5": 17,
+            "0": 22,
+            "2": 32,
+            "4": 20,
+            "5": 20,
             "18": 14
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -5077,17 +5155,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 132,
-          "weaponDamageMax": 199,
-          "unroundedDps": 61.543453,
+          "randPropPoints": 49,
+          "weaponDamageMin": 145,
+          "weaponDamageMax": 218,
+          "unroundedDps": 67.12978,
           "stats": {
-            "0": 15,
-            "1": 24,
-            "2": 18,
-            "3": 15
+            "0": 17,
+            "1": 25,
+            "2": 19,
+            "3": 16
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -5102,15 +5180,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
-            "2": 19,
-            "4": 53,
+            "3": 20,
+            "4": 55,
             "5": 18,
-            "27": 312,
+            "27": 344,
             "31": 4
           },
-          "ilvl": 65
+          "ilvl": 72
         }
       }
     },
@@ -5125,7 +5203,7 @@
       "limitCategory": 721,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 38,
           "stats": {
             "35": 20
           },
@@ -5135,12 +5213,12 @@
                 1
               ],
               "stats": {
-                "14": 81,
-                "15": 81
+                "14": 90,
+                "15": 90
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 72
         }
       },
       "mobTypes": [
@@ -5153,15 +5231,15 @@
       "type": 1,
       "armorType": 2,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
           "randPropPoints": 52,
           "stats": {
             "0": 28,
-            "1": 15,
-            "2": 20,
+            "1": 20,
+            "2": 15,
             "18": 21,
             "21": 10,
             "27": 180
@@ -5180,29 +5258,20 @@
       "phase": 1,
       "quality": 4,
       "expansion": 1,
-      "sources": [
-        {
-          "drop": {
-            "difficulty": 2,
-            "npcId": 10184,
-            "zoneId": 2159
-          }
-        }
-      ],
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "2": 9,
             "3": 11,
-            "4": 16,
-            "5": 16,
+            "4": 18,
+            "5": 18,
             "18": 7,
-            "27": 50,
+            "27": 52,
             "32": 6,
             "34": 6
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -5216,28 +5285,20 @@
       "quality": 4,
       "unique": true,
       "expansion": 1,
-      "sources": [
-        {
-          "drop": {
-            "difficulty": 2,
-            "npcId": 10184,
-            "zoneId": 2159
-          }
-        }
-      ],
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "22": 4,
-            "28": 50,
+            "21": 5,
+            "22": 6,
+            "28": 40,
             "32": 8,
             "33": 8,
             "34": 8,
             "35": 8,
             "36": 8
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -5253,12 +5314,12 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 15,
-          "weaponDamageMin": 77,
-          "weaponDamageMax": 144,
-          "unroundedDps": 42.607006,
+          "randPropPoints": 16,
+          "weaponDamageMin": 84,
+          "weaponDamageMax": 157,
+          "unroundedDps": 46.474464,
           "stats": {
-            "2": 8,
+            "2": 4,
             "14": 12,
             "15": 12,
             "18": 7
@@ -5269,12 +5330,12 @@
                 3
               ],
               "stats": {
-                "14": 12,
-                "15": 12
+                "14": 27,
+                "15": 27
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 70
         }
       },
       "mobTypes": [
@@ -5294,19 +5355,20 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
-          "weaponDamageMin": 120,
-          "weaponDamageMax": 181,
-          "unroundedDps": 45.76308,
+          "randPropPoints": 49,
+          "weaponDamageMin": 131,
+          "weaponDamageMax": 198,
+          "unroundedDps": 49.917015,
           "stats": {
-            "2": 27,
-            "3": 20,
-            "4": 94,
-            "5": 94,
+            "2": 22,
+            "3": 23,
+            "4": 98,
+            "5": 98,
             "12": 5,
-            "13": 17
+            "13": 18,
+            "18": 14
           },
-          "ilvl": 65
+          "ilvl": 70
         }
       }
     },
@@ -5321,16 +5383,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
             "2": 16,
-            "4": 42,
-            "5": 14,
-            "13": 15,
-            "27": 56,
+            "3": 10,
+            "4": 44,
+            "5": 15,
+            "13": 10,
+            "27": 59,
             "33": 10
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -5345,14 +5408,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
-            "0": 22,
+            "0": 23,
             "2": 10,
-            "13": 5,
-            "27": 323
+            "17": 5,
+            "27": 337
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -5366,16 +5429,15 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 27,
+          "randPropPoints": 28,
           "stats": {
             "0": 7,
-            "2": 20,
+            "2": 21,
+            "17": 10,
             "22": 4,
-            "27": 50,
-            "39": 15
+            "27": 52
           },
-          "ilvl": 65,
-          "hp5": 15
+          "ilvl": 68
         }
       }
     },
@@ -5389,15 +5451,17 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 36,
+          "randPropPoints": 37,
           "stats": {
-            "2": 17,
+            "2": 8,
             "3": 14,
+            "4": 18,
+            "5": 18,
             "12": 8,
-            "27": 123,
+            "27": 128,
             "36": 5
           },
-          "ilvl": 65
+          "ilvl": 68
         }
       }
     },
@@ -5411,13 +5475,14 @@
       "quality": 4,
       "scalingOptions": {
         "0": {
-          "randPropPoints": 47,
+          "randPropPoints": 48,
           "stats": {
-            "1": 25,
+            "1": 26,
             "2": 20,
             "3": 15,
-            "27": 364,
-            "33": 15
+            "17": 10,
+            "27": 380,
+            "33": 10
           },
           "mobTypeStats": [
             {
@@ -5430,7 +5495,7 @@
               }
             }
           ],
-          "ilvl": 65
+          "ilvl": 68
         }
       },
       "mobTypes": [
@@ -5443,7 +5508,7 @@
       "type": 6,
       "armorType": 1,
       "reqLvl": 60,
-      "phase": 2,
+      "phase": 1,
       "quality": 4,
       "scalingOptions": {
         "0": {
