@@ -232,13 +232,13 @@
             }
           },
           "proc": {
-            "ppm": 2
+            "ppm": 2.1
           }
         }
       ],
       "procRate": {
         "kind": 1,
-        "rate": 2,
+        "rate": 2.1,
         "status": 1
       }
     },
@@ -304,7 +304,7 @@
           "buffName": "Eskhandar's Rake (22639)",
           "effectDurationMs": 5000,
           "proc": {
-            "ppm": 2.1
+            "ppm": 2.05
           }
         }
       ],
@@ -313,7 +313,7 @@
       ],
       "procRate": {
         "kind": 1,
-        "rate": 2.1,
+        "rate": 2.05,
         "status": 3
       }
     },
@@ -805,7 +805,7 @@
       "procRate": {
         "kind": 1,
         "rate": 1.5,
-        "status": 3
+        "status": 1
       }
     },
     {
@@ -1339,13 +1339,13 @@
           "buffId": 1306933,
           "buffName": "Yjn'raathma, Sword of the Still Wind (1306933)",
           "proc": {
-            "ppm": 2.05
+            "ppm": 2
           }
         }
       ],
       "procRate": {
         "kind": 1,
-        "rate": 2.05,
+        "rate": 2,
         "status": 3
       }
     },
@@ -1472,7 +1472,7 @@
           "buffId": 1307696,
           "buffName": "Skyshatter (1307696)",
           "proc": {
-            "ppm": 3.1
+            "ppm": 2.9
           }
         }
       ],
@@ -1481,8 +1481,8 @@
       ],
       "procRate": {
         "kind": 1,
-        "rate": 3.1,
-        "status": 3
+        "rate": 2.9,
+        "status": 1
       }
     },
     {
@@ -1624,13 +1624,13 @@
           "buffId": 1305398,
           "buffName": "Shadow Bolt (1305398)",
           "proc": {
-            "ppm": 2
+            "ppm": 1.95
           }
         }
       ],
       "procRate": {
         "kind": 1,
-        "rate": 2,
+        "rate": 1.95,
         "status": 3
       }
     },
@@ -1783,7 +1783,12 @@
             "icdMs": 45000
           }
         }
-      ]
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 3.75,
+        "status": 3
+      }
     }
   ],
   "owned": [

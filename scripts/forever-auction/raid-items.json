@@ -292,9 +292,22 @@
             "5": 98,
             "12": 3
           },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                1
+              ],
+              "stats": {
+                "5": 19
+              }
+            }
+          ],
           "ilvl": 70
         }
-      }
+      },
+      "mobTypes": [
+        1
+      ]
     },
     {
       "id": 278669,
@@ -518,9 +531,22 @@
             "17": 10,
             "27": 59
           },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                1
+              ],
+              "stats": {
+                "5": 28
+              }
+            }
+          ],
           "ilvl": 68
         }
-      }
+      },
+      "mobTypes": [
+        1
+      ]
     },
     {
       "id": 278660,
@@ -884,9 +910,23 @@
             "3": 24,
             "18": 14
           },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                5
+              ],
+              "stats": {
+                "14": 42,
+                "15": 42
+              }
+            }
+          ],
           "ilvl": 70
         }
-      }
+      },
+      "mobTypes": [
+        5
+      ]
     },
     {
       "id": 278658,
@@ -5201,6 +5241,7 @@
       "phase": 1,
       "quality": 4,
       "limitCategory": 721,
+      "limitQuantity": 1,
       "scalingOptions": {
         "0": {
           "randPropPoints": 38,

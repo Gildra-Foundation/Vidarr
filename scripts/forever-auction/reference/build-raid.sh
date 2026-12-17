@@ -4,13 +4,13 @@ set -eu
 checkout=${1:?WoWSims Forever checkout}
 dest=${2:?new bundle directory}
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
-revision=46289988c07ec4f7b09694f5c16fa6eea0ba82f7
+revision=90ac6342980a6248278ad1833b285864d84d47f9
 test ! -e "$dest"
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
 git -C "$checkout" archive -o "$temp/source.tar" "$revision" proto sim assets buf.yaml go.mod go.sum LICENSE
 tar xf "$temp/source.tar" -C "$temp"
-printf '%s  %s\n' f0c3fbb56720ca66f144abb8e6e1a04f1dc887eb45e93a114b3b69268be92504 "$temp/assets/database/db.json" | sha256sum -c -
+printf '%s  %s\n' 852da362184e763ce91087a00427e7f1125b03a9f17255089694774cfd137b75 "$temp/assets/database/db.json" | sha256sum -c -
 (
 cd "$temp"
 git apply "$here/slot-bonus.patch"
@@ -30,8 +30,10 @@ main=cmd/gildra-probe/main.go
 cp "$here/score.go" "$main"
 build score
 bundle/score </dev/null
-sed '/sim.RegisterAll()/a\ core.InstallEffectControls()' "$here/score.go" > "$main"
+cp "$here/raid_control.go" sim/core/
+sed '/sim.RegisterAll()/a\ core.InstallEffectControls(); core.InstallRaidControls()' "$here/score.go" > "$main"
 build stripped
+rm sim/core/raid_control.go
 cp "$here/item_registry.go" "$main"
 build registry
 sed 's/^func main() {/func scoreStream() {/' "$here/score.go" > "$main"

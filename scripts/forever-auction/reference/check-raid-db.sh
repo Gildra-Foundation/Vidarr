@@ -6,9 +6,9 @@ cp "$here/raid_database_test.go" assets/database/
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$here/.." python3 - "$2" <<'PY'
 import json
 import sys
-from variants import raid_items, raid_effects, raid_base_items
+from variants import raid_items, raid_effects
 
-items = raid_items() + raid_effects()["owned"] if sys.argv[1] == "raid" else raid_base_items()
+items = raid_items() + raid_effects()["owned"] if sys.argv[1] == "raid" else json.loads(open("assets/database/raid-items.json").read())["items"]
 with open("assets/database/expected-raid.json", "w") as f:
     json.dump({"items": items}, f)
 PY
