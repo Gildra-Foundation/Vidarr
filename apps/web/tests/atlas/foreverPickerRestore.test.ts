@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { rememberGuideSearch, restoreSearch } from "../../components/wow/forever/foreverPickerRestore.ts";
+import { rememberSearch, restoreSearch } from "../../components/wow/forever/foreverPickerRestore.ts";
 import { allDungeons } from "../../components/wow/forever/instanceFacts.ts";
 
 const hall = "hall-of-thanes";
@@ -35,10 +35,14 @@ test("restore a queued guide job before its first checkpoint and require owner v
     setItem:(key:string,value:string)=>data.set(key,value),getItem:(key:string)=>data.get(key)??null,
   }});
   try {
-    rememberGuideSearch(hall,job.id,[5]);
+    rememberSearch(hall,job.id,[5]);
     const other = {...job,id:"b".repeat(32),locations:["uldaman"]};
     const queued = {id:job.id,state:"queued"};
     const read = async (id:string)=>id===job.id?queued:other;
+    rememberSearch("",job.id,[4]);
+    assert.deepEqual(await restoreSearch(job.id,null,read),{job:queued,slots:[4]});
+    assert.equal(await restoreSearch(other.id,null,async()=>null),undefined);
+    assert.deepEqual((await restoreSearch(job.id,null,async()=>job))?.slots,[5]);
     assert.deepEqual(await restoreSearch(other.id,hall,read),{job:queued,slots:[5]});
     assert.equal(await restoreSearch(other.id,hall,async id=>id===job.id?null:other),undefined);
     assert.equal(await restoreSearch(undefined,hall,async()=>assert.fail("no active owner")),undefined);

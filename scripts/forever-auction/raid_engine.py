@@ -8,8 +8,8 @@ from raid_data import REVISION, DIGEST
 
 BUNDLE = Path(__file__).with_name("raid-engine")
 DIGESTS = {
-    "score": "c501934a1544416ebcb34d2ea06c17f5aa10f33125d606a892a79b4ad51182cb",
-    "set-delta": "f5ede5bfafbdf6aa23af9376df3292c9d9c226d87cb592149f4fdb8cb04603fc",
+    "score": "acb48f3a96f47e8682d1b3f045299f8c4cd2e0d57a55e323ff9c2887b1e06422",
+    "set-delta": "211fcc5055184e194327f39a3afb284a7829ade90fcecb50ff0a07e16a12b860",
     "db.json": DIGEST,
 }
 
@@ -29,8 +29,8 @@ def required(body):
         return True
     effects = raid_effects()
     ids = {i["id"] for i in effects["items"] + effects["owned"]}
-    # The ordinary scorer predates the HP5 stat. Use the raid scorer for these imports.
-    ids.update(i["id"] for i in raid_items() if i["scalingOptions"]["0"].get("stats", {}).get("39"))
+    # The ordinary scorer predates HP5 and conditional raid bonuses. Use the raid scorer for these imports.
+    ids.update(i["id"] for i in raid_items() if i.get("mobTypes") or i["scalingOptions"]["0"].get("stats", {}).get("39"))
     player = body["profile"]["raid"]["parties"][0]["players"][0]
     return any(item.get("id") in ids for item in player["equipment"]["items"] + body.get("owned", []))
 
@@ -55,7 +55,7 @@ def combat_catalog(bundle, base):
 
 
 def missing_summons(before, after):
-    """No pet DPS without measured guardian swings or healing proc rates."""
+    """Report missing guardian swings or summons requiring healing casts in DPS rotations."""
     records = [{item.base for item in gear} for gear in (before, after)]
     missing = []
     if any({18202,18203,18204,18205} <= ids for ids in records):

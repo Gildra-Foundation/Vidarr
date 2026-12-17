@@ -23,14 +23,14 @@ class Variant:
 
 def raid_effects():
     raw = Path(__file__).with_name("raid-effects.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != "b528a4be8209f7dd6d2989fdd6052742861f50cf35d63ea3023d9d1d9193398a":
+    if hashlib.sha256(raw).hexdigest() != "7d8cbc32bb02d5e5f84281015db02d7c03501461cf84bc40e32fde6fffe528c5":
         raise ValueError("Unexpected Forever raid effects")
     return json.loads(raw)
 
 
 def raid_base_items():
     raw = Path(__file__).with_name("raid-items.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != "dc3526e0c59a460e63eec1ee0bf143e6acd8dbfb8b17fc098aa0a177f1050fd4":
+    if hashlib.sha256(raw).hexdigest() != "a7ed86a8b92bad969bbb030d6a7adc88140d63cd1791efd04dfe0f911604a5be":
         raise ValueError("Unexpected Forever raid supplement")
     return json.loads(raw)["items"]
 

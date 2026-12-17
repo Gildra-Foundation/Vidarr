@@ -14,9 +14,21 @@ trap 'rm -rf -- "$scratch"' EXIT
 git -C "$checkout" archive -o "$scratch/source.tar" "$revision" proto sim assets buf.yaml go.mod go.sum LICENSE
 tar xf "$scratch/source.tar" -C "$scratch"
 (cd "$scratch" && git apply "$here/slot-bonus.patch")
-# Bind the same reviewed raid records to both combat binaries.
-printf '%s  %s\n' dc3526e0c59a460e63eec1ee0bf143e6acd8dbfb8b17fc098aa0a177f1050fd4 "$here/../raid-items.json" | sha256sum -c -
-cp "$here/../raid-items.json" "$scratch/assets/database/raid-items.json"
+# Reproduce the pinned ordinary scorer. Imports with conditional bonuses use build-raid.sh.
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$here/.." python3 - "$scratch/assets/database/raid-items.json" <<'PYTHON'
+import json, sys
+from variants import raid_base_items
+items = raid_base_items()
+for row in items:
+    if row["id"] in (278614, 278659, 278668):
+        row.pop("mobTypes")
+        row["scalingOptions"]["0"].pop("mobTypeStats")
+    if row["id"] == 278487:
+        row.pop("limitQuantity")
+with open(sys.argv[1], "w") as file:
+    print(json.dumps({"items":items}, indent=2, ensure_ascii=False), file=file)
+PYTHON
+printf '%s  %s\n' dc3526e0c59a460e63eec1ee0bf143e6acd8dbfb8b17fc098aa0a177f1050fd4 "$scratch/assets/database/raid-items.json" | sha256sum -c -
 cp "$here/raid_items.go" "$scratch/assets/database/"
 sed -i '/^[[:space:]]*return db$/i\    appendRaidItems(db)' "$scratch/assets/database/loader.go"
 grep -q 'appendRaidItems(db)' "$scratch/assets/database/loader.go"

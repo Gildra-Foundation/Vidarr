@@ -2,7 +2,7 @@
 import { ForeverSkeleton } from "./shared/ForeverStates";
 import { DropSource } from "./DropSource";
 import { useSearchParams } from "next/navigation";
-import { rememberGuideSearch, restoreSearch } from "./foreverPickerRestore";
+import { rememberSearch, restoreSearch, validSlots } from "./foreverPickerRestore";
 import { admit, QueueFull } from "@/lib/wow/gear/admit";
 import { waitLabel } from "@/lib/wow/gearFarm/wait";
 import {activation,activationParameters,isUseItem,type UseId} from "@/lib/wow/gear/foreverUse";
@@ -337,6 +337,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
   const [error,setError]=useState(""), [reload,setReload]=useState({openCurrent:false});
   const stopWaiting=useRef<(()=>void)|null>(null);
   const [waiting,setWaiting]=useState(false);
+  const pendingSlots=useRef<string | undefined>(undefined);
   const mounted=useRef(false);
   useEffect(()=>{
     mounted.current=true;
@@ -375,6 +376,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
       setSource(!places.length ? "market" : previous?.source==="combined" ? "combined" : "loot");
       setLocations(places);
       setRandomProperties(!!previous?.randomProperties);
+      pendingSlots.current = restored?.slots ? undefined : previous?.id;
       setSelected(restored?.slots ?? (guide ? slots.map((_,i)=>i) : []));
       if(previous) {
         if(previous.mode) setMode(previous.enhanced ? "enhanced" : previous.mode);
@@ -399,6 +401,10 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
       try {
         const j=await api<Job>(endpoint+"?id="+pollId);
         if(!live) return;
+        if (pendingSlots.current === pollId && validSlots(j.slots)) {
+          pendingSlots.current = undefined;
+          setSelected(j.slots);
+        }
         setJob(j); setError("");
         const age=Date.now()-started;
         if(active(j))timer=setTimeout(read,age<3500?400:age<8000?800:1500);
@@ -447,7 +453,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
         stopWaiting.current=()=>finish(false);
       }));
       if(!j)return;
-      if(dungeon && body.locations.includes(dungeon)) rememberGuideSearch(dungeon,j.id,selected);
+      rememberSearch(dungeon && body.locations.includes(dungeon) ? dungeon : "",j.id,selected);
       setJob(j); setJobId(j.id);
     } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
   }
@@ -455,7 +461,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
     setBusy(true); setError("");
     try {
       const j=await api<Job>(endpoint,"POST",{resume:jobId});
-      if(dungeon && job?.locations?.includes(dungeon) && job.slots) rememberGuideSearch(dungeon,j.id,job.slots);
+      if(job?.slots) rememberSearch(dungeon && job.locations?.includes(dungeon) ? dungeon : "",j.id,job.slots);
       setJob(j); setJobId(j.id);
     } catch(e) {
       setError((e as Error).message==="Search unavailable or prices expired" ?
@@ -550,8 +556,8 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
             {slots.map((name,i)=><AtlasCheckbox key={name} className={styles.tile} id={"fa-slot-"+i}
               label={<><img alt="" width={32} height={32} src={"/images/wow/forever/icons/raid/inv_"+slotIcons[i]}/>
                 {ru?slotRu[i]:name.replace(/([a-z])([A-Z0-9])/g,"$1 $2")}</>}
-              checked={selected.includes(i)} onCheckedChange={on=>setSelected(old=>on?[...old,i]:old.filter(x=>x!==i))}/>)}
-            <AtlasButton type="button" variant="ghost" onClick={()=>setSelected(selected.length===slots.length?[]:slots.map((_,i)=>i))}>
+              checked={selected.includes(i)} onCheckedChange={on=>{pendingSlots.current=undefined; setSelected(old=>on?[...old,i]:old.filter(x=>x!==i));}}/>)}
+            <AtlasButton type="button" variant="ghost" onClick={()=>{pendingSlots.current=undefined; setSelected(selected.length===slots.length?[]:slots.map((_,i)=>i));}}>
               {selected.length===slots.length?t("Clear all slots","Снять все слоты"):t("Select all slots","Выбрать все слоты")}
             </AtlasButton>
           </div>
