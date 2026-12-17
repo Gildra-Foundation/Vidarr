@@ -2,7 +2,7 @@ export const foreverPickerCopy = {
   en: {
     missingSummons:{
       eskhandar:"DPS excludes the spirit summoned by the four-piece Eskhandar bonus.",
-      whelpling:"DPS excludes the whelpling summoned by Matron’s Call.",
+      whelpling:"Matron’s Call can summon a whelpling only when casting heals.",
     },
     regen:"DPS excludes health regeneration.",
     effects: {
@@ -82,7 +82,7 @@ export const foreverPickerCopy = {
   ru: {
     missingSummons:{
       eskhandar:"DPS без урона духа, которого призывают четыре вещи Эскхандара.",
-      whelpling:"DPS без урона дракончика от Matron’s Call.",
+      whelpling:"Matron’s Call может призвать дракончика только при применении лечащих заклинаний.",
     },
     regen:"Расчёт DPS не учитывает восстановление здоровья.",
     effects: {

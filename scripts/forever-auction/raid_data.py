@@ -3,8 +3,8 @@ import hashlib
 import json
 
 # WoWSims incorporates server hotfix 114977 in this database, including db.bin.
-REVISION = "46289988c07ec4f7b09694f5c16fa6eea0ba82f7"
-DIGEST = "f0c3fbb56720ca66f144abb8e6e1a04f1dc887eb45e93a114b3b69268be92504"
+REVISION = "90ac6342980a6248278ad1833b285864d84d47f9"
+DIGEST = "852da362184e763ce91087a00427e7f1125b03a9f17255089694774cfd137b75"
 URL = f"https://raw.githubusercontent.com/wowsims/forever/{REVISION}/assets/database/db.json"
 
 
