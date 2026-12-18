@@ -29,3 +29,15 @@ test("equipment resolves missing and obsolete media links by ID without losing o
   assert.deepEqual(requested, [235946, 235944, 256224]);
   assert.deepEqual(result.equipment.map(item => item.iconUrl), [icon, icon, undefined]);
 });
+
+test("profile calls have deadlines and a failed required endpoint stays unavailable", async (t) => {
+  const character = { name: "Test", region: "eu", realm: { slug: "test" } } as BattleNetCharacter;
+  const signals: Array<AbortSignal | null | undefined> = [];
+  t.mock.method(globalThis, "fetch", async (_input: string, init: RequestInit) => {
+    signals.push(init.signal);
+    throw new Error("offline");
+  });
+  await assert.rejects(getBattleNetCharacterDetails("offline", character, "en"), { code: "unavailable", status: 503 });
+  assert.equal(signals.length, 7);
+  assert.ok(signals.every(signal => signal instanceof AbortSignal));
+});
