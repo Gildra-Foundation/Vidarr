@@ -60,6 +60,12 @@ const rawStatRu: Record<string,string> = {
   NatureResistance:"Сопротивление силам природы",ShadowResistance:"Сопротивление тёмной магии",PhysicalDamage:"Физический урон",
   ArmorNoMods:"Броня без модификаторов",
 };
+const pickerFormats: Record<Lang, Intl.NumberFormat[]> = { en: [], ru: [] };
+function pickerNumber(lang: Lang, value: number, digits = 2) {
+  const formatter = pickerFormats[lang][digits] ??= new Intl.NumberFormat(lang, { maximumFractionDigits: digits });
+  return formatter.format(value);
+}
+
 function statName(field:string,lang:Lang) {
   const copy=foreverPickerCopy[lang];
   if(field==="MainHand") return copy.mainHand;
@@ -202,7 +208,7 @@ function UsePreview({id,ru,equipped}:{id:UseId;ru:boolean;equipped:boolean}) {
 function Recommendation({ emptyMessage, engineRevision, effectRevision, row, freeLead, value, lang, finished, records,checks,native,setEffect,observedRates={} }: { emptyMessage?:string;engineRevision?:string;effectRevision?:string; freeLead?:number|null;setEffect?:SetEffect;native?:NativeCheck;observedRates?:FrequencyBook;checks?:ReturnType<typeof useProgress>;records?:Job["records"]; row?:Winner|null; value?:boolean; lang:Lang; finished:boolean }) {
   const ru=lang==="ru";
   const copy=foreverPickerCopy[lang];
-  const fmt=(n:number,d=2)=>n.toLocaleString(lang,{maximumFractionDigits:d});
+  const fmt=(n:number,d=2)=>pickerNumber(lang,n,d);
   const gold=(n:number)=>fmt(n/10000,4)+copy.gold;
   const signed=(n:number)=>(n>0?"+":"")+formatDps(n,lang);
   const [minutes,setMinutes]=useState<Record<string,string>>({});
@@ -500,7 +506,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
   const historical=!!expires&&expiredJob===displayed;
   const quick=job?.state==="done" && job.domainExhausted ? job.quickComparison : undefined;
   const gap=quick && job?.bestDps ? job.bestDps.dps-quick.bestDps.dps : 0;
-  const number=(n:number,digits=2)=>n.toLocaleString(lang,{maximumFractionDigits:digits});
+  const number=(n:number,digits=2)=>pickerNumber(lang,n,digits);
   function accepted(row?:Winner|null) {
     if (!row?.changes.length || (row.copper>0 && (pending || historical))) return null;
     try {
@@ -715,9 +721,9 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
           <thead><tr><th>{t("Encounter","Бой")}</th><th>{t("Equipped","Сейчас")}</th><th>{t("Highest DPS","Максимум DPS")}</th>
             <th>{t("Best value","Выгода за золото")}</th></tr></thead>
           <tbody>{job.comparisons.map(row=><tr key={encounterName(row)}><th scope="row">{encounterName(row)}</th>
-            <td>{row.baselineDps.toLocaleString(lang,{maximumFractionDigits:2})}</td>
-            {[row.bestDps,row.bestValue].map((d,i)=><td key={i}>{d?<>{d.dps.toLocaleString(lang,{maximumFractionDigits:2})}
-              <small> ({d.gain>0?"+":""}{d.gain.toLocaleString(lang,{maximumFractionDigits:2})})</small></>:"—"}</td>)}</tr>)}</tbody>
+            <td>{number(row.baselineDps)}</td>
+            {[row.bestDps,row.bestValue].map((d,i)=><td key={i}>{d?<>{number(d.dps)}
+              <small> ({d.gain>0?"+":""}{number(d.gain)})</small></>:"—"}</td>)}</tr>)}</tbody>
         </table></div>}
       {!!measured.length && <details className={styles.weights}><summary>{t("Stat weights for this character","Веса характеристик этого персонажа")}</summary>
         <p>{t("DPS gained per point when adding 4 or 14 points to this character. ± shows one standard error across paired fights.",
