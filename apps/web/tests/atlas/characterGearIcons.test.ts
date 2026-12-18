@@ -61,3 +61,21 @@ test("concurrent item media reads share work within a token and retry failures",
   await read("a");
   assert.equal(calls, 3);
 });
+
+test("equipment media can start while statistics are still pending", async (t) => {
+  const character = { name: "Test", region: "eu", realm: { slug: "test" } } as BattleNetCharacter;
+  const stats = Promise.withResolvers<Response>();
+  const media = Promise.withResolvers<void>();
+  t.mock.method(globalThis, "fetch", async (input: string) => {
+    const path = new URL(input).pathname;
+    if (path.endsWith("/equipment")) return Response.json({ equipped_items: [{ item: { id: 700002 } }] });
+    if (path.endsWith("/statistics")) return stats.promise;
+    if (path.endsWith("/specializations")) return Response.json({ active_specialization: { id: 258 } });
+    if (path.startsWith("/data/wow/media/item/")) media.resolve();
+    return Response.json({ id: 1, active_spec: { name: "Shadow" } });
+  });
+  const result = getBattleNetCharacterDetails("overlap", character, "en");
+  await media.promise;
+  stats.resolve(Response.json({}));
+  assert.equal((await result).equipment.length, 1);
+});
