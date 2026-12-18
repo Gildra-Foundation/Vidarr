@@ -41,3 +41,23 @@ test("profile calls have deadlines and a failed required endpoint stays unavaila
   assert.equal(signals.length, 7);
   assert.ok(signals.every(signal => signal instanceof AbortSignal));
 });
+
+test("concurrent item media reads share work within a token and retry failures", async (t) => {
+  const character = { name: "Test", region: "eu", realm: { slug: "test" } } as BattleNetCharacter;
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async (input: string) => {
+    const path = new URL(input).pathname;
+    if (path.endsWith("/equipment")) return Response.json({ equipped_items: [{ item: { id: 700001 } }, { item: { id: 700001 } }] });
+    if (path.endsWith("/specializations")) return Response.json({ active_specialization: { id: 258 } });
+    if (path.startsWith("/data/wow/media/item/")) {
+      calls++;
+      return new Response(null, { status: 429 });
+    }
+    return Response.json({ id: 1, active_spec: { name: "Shadow" } });
+  });
+  const read = (token: string) => getBattleNetCharacterDetails(token, character, "ru");
+  await Promise.all([read("a"), read("a"), read("b")]);
+  assert.equal(calls, 2);
+  await read("a");
+  assert.equal(calls, 3);
+});
