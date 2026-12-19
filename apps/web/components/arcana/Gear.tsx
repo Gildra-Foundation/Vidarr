@@ -6,6 +6,7 @@ import type { Hero } from "@/lib/arcana/model";
 import { retailSlots, foreverWireSlots } from "@/lib/wow/gear/slots";
 import { EquipmentItem } from "./EquipmentItem";
 import { foreverIconUrl, type ForeverRecord, foreverRecordPath } from "@/lib/forever/database/contract";
+import { Skeleton } from "./Skeleton";
 import { Inventory, importedModel } from "./Inventory";
 
 export function useSnapshot(hero:Hero|undefined, ru:boolean) {
@@ -42,6 +43,7 @@ export function RetailGear({snapshot,ru,id}:{snapshot?:CharacterAuditSnapshot|nu
     }
     return {appearance:{...snapshot.appearance,presetId:"inventory-"+id,modelItems},partial};
   },[snapshot,id]);
+  if (snapshot===undefined) return <Skeleton ru={ru} variant="gear"/>;
   const equipment=snapshot?.gear??[];
   const itemView=(item:CharacterAuditSnapshot["gear"][number])=>
     <EquipmentItem key={item.slotType??item.slot} ru={ru} slot={item.slot} name={item.name} icon={item.iconUrl}
