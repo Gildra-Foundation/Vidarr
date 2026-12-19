@@ -1,4 +1,5 @@
 "use client";
+import { useArcana } from "@/lib/arcana/store";
 import { ForeverSkeleton } from "./shared/ForeverStates";
 import { DropSource } from "./DropSource";
 import { useSearchParams } from "next/navigation";
@@ -329,7 +330,11 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
   const primary=scenario==="profile"?undefined:{scenario,fightLengthSeconds:Number(seconds),targets:Number(targets)};
   const sameAsPrimary=(name:Scenario)=>primary?.scenario===name && primary.fightLengthSeconds===encounters[name].seconds && primary.targets===encounters[name].targets;
   const [options,setOptions]=useState<Options|null>(null);
-  const [demo,setDemo]=useState("warrior-fury"), [preferredHouse,setHouse]=useState(0), [budget,setBudget]=useState("10000");
+  const {account:{forever}} = useArcana();
+  const [choice,choose] = useState<string>();
+  const useMain = !!forever?.profile && (choice===undefined || choice==="main");
+  const demo = useMain ? "" : choice==="main" ? "" : choice??"warrior-fury";
+  const [preferredHouse,setHouse]=useState(0), [budget,setBudget]=useState("10000");
   const [inventory,setInventory]=useState("");
   const [confirmedBags,setConfirmedBags]=useState(false);
   const storage=useMemo(()=>foreverStorage(inventory),[inventory]);
@@ -338,7 +343,9 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
     setInventory("");
     setConfirmedBags(false);
   }
-  const [file,setFile]=useState<File|null>(null), [selected,setSelected]=useState<number[]>([]), [mode,setMode]=useState("quick");
+  const [upload,setFile]=useState<File|null>(null),
+ [selected,setSelected]=useState<number[]>([]), [mode,setMode]=useState("quick");
+  const file = useMemo(()=>useMain && forever ? new File([JSON.stringify(forever.profile)],"profile.json",{type:"application/json"}) : upload,[useMain,forever,upload]);
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState({openCurrent:false});
   const stopWaiting=useRef<(()=>void)|null>(null);
@@ -365,7 +372,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
       if(!live) return;
       const availableIds = new Set(o.locations?.filter(x=>x.count>0).map(x=>x.id));
       const guide = !reload.openCurrent && dungeon && o.locations?.some(x=>x.id===dungeon && x.kind==="dungeon" && x.count>0) ? dungeon : null;
-      const restored = await restoreSearch(o.latest,guide,async id=>{
+      const restored = useMain && !reload.openCurrent ? null : await restoreSearch(o.latest,guide,async id=>{
         if(!live) return null;
         try { return await api<Job>(endpoint+"?id="+encodeURIComponent(id)); }
         catch(e) {
@@ -377,6 +384,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
       if(!live) return;
       setOptions(o);
       const previous = restored?.job;
+      if (!previous && useMain) {setJob(null);setJobId("");}
       const places = previous?.locations?.filter(id=>availableIds.has(id)) ?? [];
       if(guide && !places.length) places.push(guide);
       setSource(!places.length ? "market" : previous?.source==="combined" ? "combined" : "loot");
@@ -393,7 +401,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
       }
     }).catch(e=>{if(live) setError(e.message)});
     return ()=>{live=false};
-  },[reload,dungeon]);
+  },[reload,dungeon,useMain,forever?.id]);
   const validHouses=options?.houses.filter(h=>!faction||h.faction===faction||h.faction===3)??[];
   const house=validHouses.some(h=>h.id===preferredHouse)?preferredHouse:
     (validHouses.find(h=>h.id===(faction===2?113:111))??validHouses[0])?.id??0;
@@ -581,13 +589,14 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
     <AtlasSection id="auction-search">
       <form className={styles.form} inert={!options} onSubmit={submit}>
         <AtlasField className={styles.wide} htmlFor="fa-profile" label={t("Character","Персонаж")}>
-          <AtlasSelect id="fa-profile" disabled={!options} value={demo} onChange={e=>{resetImport(null);setDemo(e.target.value);}}>
+          <AtlasSelect id="fa-profile" disabled={!options} value={useMain?"main":demo} onChange={e=>{resetImport(null);choose(e.target.value);}}>
             {!options && <option value={demo}>{t("Loading…","Загрузка…")}</option>}
+            {forever && <option value="main">{forever.name} · {forever.realm}</option>}
             <option value="">{t("Import my WoWSims JSON","Загрузить свой JSON WoWSims")}</option>
             {(options?.profiles??[]).map(x=><option key={x.id} value={x.id}>{t("Example","Пример")} · {names[x.id]?.[ru?1:0]??x.id}</option>)}
           </AtlasSelect>
         </AtlasField>
-        {!demo && <AtlasField className={styles.wide} htmlFor="fa-file" label={t("WoWSims JSON","Файл WoWSims")} hint={t("Include equipment, an explicit APL rotation and encounter settings.","Включите экипировку, ротацию с явным списком действий APL и настройки боя.")}>
+        {!demo && !useMain && <AtlasField className={styles.wide} htmlFor="fa-file" label={t("WoWSims JSON","Файл WoWSims")} hint={t("Include equipment, an explicit APL rotation and encounter settings.","Включите экипировку, ротацию с явным списком действий APL и настройки боя.")}>
           <input required id="fa-file" type="file" accept=".json,application/json" onChange={e=>resetImport(e.target.files?.[0]??null)} />
         </AtlasField>}
         {!demo && file && <details className={styles.compare}>
