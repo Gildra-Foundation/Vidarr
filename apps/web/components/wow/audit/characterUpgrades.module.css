@@ -110,3 +110,19 @@
 .skeletonTitle { width: 12rem; height: 28px; margin-bottom: var(--atlas-space-2); }
 @keyframes upgradesShimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .skeleton i, .skeleton b { animation: none; } }
+
+.finder > h3 { font: 400 var(--atlas-text-h2)/1.15 var(--atlas-font-title); }
+.finder .filter { border-radius: .8rem; min-height: 44px; }
+.finder .filter[aria-pressed=true] {
+  border-color: var(--fire); color: var(--atlas-accent-2);
+  background: linear-gradient(var(--fire), transparent), var(--atlas-surface-selected);
+}
+.finder .row {
+  margin-bottom: .5rem; padding-inline: .6rem; border-radius: .9rem;
+  background: var(--atlas-glass-fill); border: 1px solid var(--atlas-glass-edge);
+}
+.finder .row:is(:hover, :focus-within) { border-color: var(--atlas-accent); }
+.finder .row:has(input:checked) { background: var(--atlas-surface-selected); border-color: var(--atlas-accent-2); }
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-motion="reduced"])) .finder .row { transition: background-color .2s, border-color .2s; }
+}
