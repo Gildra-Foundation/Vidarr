@@ -1,4 +1,5 @@
 "use client";
+import { visualCopy } from "./visualCopy";
 import { useEffect, useState } from "react";
 import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { Hero } from "@/lib/arcana/model";
@@ -25,7 +26,7 @@ export function useSnapshot(hero:Hero|undefined, ru:boolean) {
 export function RetailGear({snapshot,ru,id}:{snapshot?:CharacterAuditSnapshot|null;ru:boolean;id:string}) {
   const href = (ru?"/ru":"")+"/wow/characters/"+id;
   return <>
-    <a href={href+"#upgrades"}>{ru?"Аудит и улучшения":"Equipment audit and upgrades"} →</a>
+    <a href={href+"#upgrades"}>{visualCopy[ru?"ru":"en"].audit} →</a>
     {snapshot && <div className={styles.grid}>{snapshot.gear.map((item,i)=>
       <EquipmentItem key={i} ru={ru} slot={item.slot} name={item.name} icon={item.iconUrl}
         level={item.itemLevel} details={item.details} href={item.href}/>
@@ -51,12 +52,12 @@ export function ForeverGear({hero,ru}:{hero:Hero;ru:boolean}) {
     return ()=>controller.abort();
   },[query]);
   return <>
-    <a href={(ru?"/ru":"")+"/wow/forever/auction"}>{ru?"Подобрать улучшения":"Find upgrades"} →</a>
+    <a href={(ru?"/ru":"")+"/wow/forever/auction"}>{visualCopy[ru?"ru":"en"].upgrades} →</a>
     <div className={styles.grid}>{foreverWireSlots.map((slot,i)=>{
       const id = Number(items?.[i]?.id);
       const record = names[id];
       return <EquipmentItem key={slot} slot={ru?slotRu[i]:slot} ru={ru}
-        name={ids.includes(id) ? record?.[ru?"ru":"en"] || record?.en || (ru?"Предмет ":"Item ")+id : ""}
+        name={ids.includes(id) ? record?.[ru?"ru":"en"] || record?.en || (visualCopy[ru?"ru":"en"].item)+id : ""}
         href={ids.includes(id)?foreverRecordPath("item",id,ru?"ru":"en"):undefined}
         icon={record?.localIcon ?? foreverIconUrl(record?.icon)}
         level={record?.level} required={record?.requiredLevel} quality={record?.quality} attributes={record?.attributes}/>;
