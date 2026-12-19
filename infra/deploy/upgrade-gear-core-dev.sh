@@ -19,7 +19,7 @@ sudo -n cmp -s "$root/db.json" "$db"
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 chmod 755 "$tmp"
-git archive "$rev" -- scripts/forever-auction packages/gear-core scripts/fixtures/forever-last-slots.json \
+git archive "$rev" -- scripts/forever-auction packages/gear-core scripts/fixtures \
   apps/web/data/wow/forever/picker-effects.json infra/deploy/activate-forever-market-dev.sh | tar -x -C "$tmp"
 src=$tmp/scripts/forever-auction
 "$tmp/packages/gear-core/build.sh" "$src" native
