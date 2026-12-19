@@ -50,7 +50,7 @@ export function RetailGear({snapshot,ru,id}:{snapshot?:CharacterAuditSnapshot|nu
       level={item.itemLevel} details={item.details} href={item.href}/>;
   return <>
     <a href={href+"#upgrades"}>{visualCopy[ru?"ru":"en"].audit} →</a>
-    {snapshot && <Inventory key={id} id={id} name={snapshot.character.name} ru={ru} appearance={model?.appearance} partial={model?.partial}
+    {snapshot && <Inventory key={id} id={id} name={snapshot.character.name} render={snapshot.media?.render} ru={ru} appearance={model?.appearance} partial={model?.partial}
       slots={retailSlots.map((slot,i)=>{
         const item=equipment.find(g=>g.slotType===slot);
         return item?itemView(item):<EquipmentItem key={slot} slot={ru?slotRu[i]:foreverWireSlots[i]} name="" ru={ru}/>;
