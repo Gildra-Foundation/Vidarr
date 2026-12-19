@@ -28,8 +28,8 @@ import { auctionGearResultMatchesIntent as intentMatchesSearch } from "@/lib/wow
 import { AtlasSegmented } from "@gildra/atlas-ui/AtlasSegmented";
 import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import { AlertTriangle, Search } from "lucide-react";
-import { MaterialButton } from "@/components/wow/shared/materialAtlas";
-import { CHARACTERS_KIT } from "@/lib/wow/charactersKit";
+import { AtlasValyroSelect } from "@gildra/atlas-ui/AtlasValyroSelect";
+import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
 import styles from "./auctionGearOptimizer.module.css";
 import tools from "./characterTools.module.css";
 import { auctionFormats, formatGold } from "./auctionFormat";
@@ -984,7 +984,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     }})}
     {discovered?.activeJob ? <div className={styles.recovery} data-auction-owned-recovery>
       <p role="status" className={tools.status}>{t("У вас есть незавершённый расчёт", "You have an unfinished calculation")}{discovered.formIntent ? ` · ${money(Number(discovered.formIntent.budgetGold) * 10000)}` : ""}</p>
-      <div className={tools.actions}>{discovered.formIntent && sameScope ? <MaterialButton kit={CHARACTERS_KIT} variant="primary" type="button" disabled={running || Boolean(cancellation)} onClick={() => void openOwnedCalculation()}>{t("Открыть расчёт", "Open calculation")}</MaterialButton> : null}
+      <div className={tools.actions}>{discovered.formIntent && sameScope ? <AtlasButton className={tools.findGear} variant="primary" type="button" disabled={running || Boolean(cancellation)} onClick={() => void openOwnedCalculation()}>{t("Открыть расчёт", "Open calculation")}</AtlasButton> : null}
       {!cancellation ? <button type="button" className={tools.quiet} disabled={running} onClick={() => void cancelOwnedCalculation()}>{t("Отменить и изменить параметры", "Cancel and change parameters")}</button> : null}</div>
     </div> : null}
     {ownerLookupFailed && !discovered?.activeJob ? <button type="button" className={tools.quiet} disabled={running || Boolean(cancellation)} onClick={() => void findOwnedCalculation()}>{t("Найти активный расчёт", "Find active calculation")}</button> : null}
@@ -1015,13 +1015,26 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           acceptedBudget.current = amount;
           invalidate({ budget: next });
         }} disabled={formLocked} required aria-invalid={!validBudget || undefined} aria-describedby={validBudget ? undefined : "auction-budget-error"} /></label>
-        <label className={tools.field}>{t("Бой", "Encounter")}<select value={scenario} onChange={event => { setScenario(event.target.value); const preset = parseAuctionGearEncounter({ scenario: event.target.value }); setFightLengthSeconds(preset.fightLengthSeconds); setTargets(preset.targets); invalidate({ scenario: event.target.value, fightLengthSeconds: preset.fightLengthSeconds, targets: preset.targets }); }} disabled={formLocked}>
-          <option value="single-target">{t("Одна цель", "Single target")}</option><option value="aoe">{t("Несколько целей", "Multiple targets")}</option><option value="execute">{t("Короткий бой", "Short fight")}</option>
-        </select></label>
+        <div className={tools.field}>
+          <label htmlFor="auction-encounter">{t("Бой", "Encounter")}</label>
+          <AtlasValyroSelect native id="auction-encounter" value={scenario} disabled={formLocked}
+            options={[
+              { value: "single-target", label: t("Одна цель", "Single target") },
+              { value: "aoe", label: t("Несколько целей", "Multiple targets") },
+              { value: "execute", label: t("Короткий бой", "Short fight") },
+            ]}
+            onValueChange={value => {
+              const { fightLengthSeconds, targets } = parseAuctionGearEncounter({ scenario: value });
+              setScenario(value);
+              setFightLengthSeconds(fightLengthSeconds);
+              setTargets(targets);
+              invalidate({ scenario: value, fightLengthSeconds, targets });
+            }} />
+        </div>
         <div className={tools.actions}>
           {running && !cancellation ? <button className={tools.quiet} type="button" onClick={() => void editParameters()}>{t("Изменить параметры", "Change parameters")}</button> : null}
           {!cancellation && running && (transport?.mode === "search" || !search) ? <button className={tools.quiet} type="button" onClick={cancel}>{transport?.mode === "assembly" ? t("Отменить сборку", "Cancel assembly") : t("Отменить поиск", "Cancel search")}</button> : null}
-          <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="submit" disabled={formLocked || !validBudget || !selectedSlots.length} icon={<Search aria-hidden="true" />}>{running ? t("Подбираем улучшения…", "Finding upgrades…") : buildMode === "quick" ? t("Найти вещи", "Find gear") : buildMode === "full" ? t("Запустить полный поиск", "Run full search") : t("Подобрать комплект", "Find a loadout")}</MaterialButton>
+          <AtlasButton className={tools.findGear} variant="primary" type="submit" disabled={formLocked || !validBudget || !selectedSlots.length} icon={<Search aria-hidden="true" />}>{running ? t("Подбираем улучшения…", "Finding upgrades…") : buildMode === "quick" ? t("Найти вещи", "Find gear") : buildMode === "full" ? t("Запустить полный поиск", "Run full search") : t("Подобрать комплект", "Find a loadout")}</AtlasButton>
         </div>
       </div>
       {running && <AuctionProgress label={stageLabel} counted={counted} locale={locale}

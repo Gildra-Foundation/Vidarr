@@ -4,9 +4,8 @@ import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import { waitLabel } from "@/lib/wow/gearFarm/wait";
 import Image from "next/image";
 import { AlertTriangle, LoaderCircle, MapPin, Search } from "lucide-react";
-import { MaterialButton } from "@/components/wow/shared/materialAtlas";
+import { AtlasButton } from "@gildra/atlas-ui/AtlasButton";
 import { AtlasValyroSelect } from "@gildra/atlas-ui/AtlasValyroSelect";
-import { CHARACTERS_KIT } from "@/lib/wow/charactersKit";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { FarmActivity, FarmTarget, GearFarmResult, GearFarmSettings } from "@/lib/wow/gearFarm/types";
 import { farmDungeonDifficulties, farmRaidDifficulties, farmMythicKeyBounds } from "@/lib/wow/gearFarm/settings";
@@ -301,7 +300,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
             writeFarmPreferences(preferenceKey,{...previous,selectedSlots:previous.selectedSlots ?? [...auctionGearSlots]});
           }}>{ru?"Последний подбор":"Last search"}</button>}
         {canCancel ? <button type="button" className={tools.quiet} disabled={current?.cancelling} onClick={() => void active.current?.cancel()}>{current?.cancelling ? c.cancelling : c.cancel}</button> : null}
-        <MaterialButton kit={CHARACTERS_KIT} fit="stack" variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length || invalidBudget || noSources} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</MaterialButton>
+        <AtlasButton className={tools.findGear} variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length || invalidBudget || noSources} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</AtlasButton>
       </div>
     </div>
     {running && <div className={tools.status}>

@@ -6,13 +6,41 @@
 .disclosure > summary { display: list-item; align-content: center; list-style-position: inside; min-height: var(--atlas-control-height); color: var(--atlas-accent-strong); font-size: var(--atlas-text-small); cursor: pointer; }
 .disclosure[open] > summary { margin-bottom: var(--atlas-space-2); }
 .advancedSettingsContent, .resultDetails { display: grid; gap: var(--atlas-space-3); min-width: 0; }
-.slotFieldset { min-width: 0; margin: var(--atlas-space-2) 0 0; padding: 0; border: 0; }
-.panel .buildModeControl:global(.ui-segmented-control) { display: block; width: 100%; height: auto; background: transparent; box-shadow: none; }
-.buildModeControl :global(.ui-segmented-control__viewport) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--atlas-space-2); padding: 0; overflow: visible; mask-image: none; }
-.buildModeControl :global(.ui-segmented-control__item) { min-width: 0; min-height: var(--atlas-control-height); padding: var(--atlas-space-2) var(--atlas-space-3); border: 1px solid var(--atlas-line); border-radius: var(--atlas-radius); background: var(--atlas-surface); color: var(--atlas-text); white-space: normal; line-height: var(--atlas-leading-snug); }
-.buildModeControl :global(.ui-segmented-control__item[aria-checked="true"]) { border-color: var(--atlas-accent); background: var(--atlas-accent-wash); color: var(--atlas-text-strong); box-shadow: inset 0 0 0 1px var(--atlas-accent); }
-.buildModeControl :global(.ui-segmented-control__thumb) { display: none; }
-.panel [data-auction-objective] .buildModeControl :global(.ui-segmented-control__viewport) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.slotFieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+/* Keep Valyro's measured sliding indicator even when labels wrap. */
+.panel .buildModeControl:global(.ui-segmented-control) {
+  display: block; width: 100%; height: auto; padding: 0;
+  background: var(--atlas-glass-fill); border: 1px solid var(--atlas-glass-edge); border-radius: 1rem;
+  box-shadow: var(--atlas-glass-inset);
+}
+.buildModeControl :global(.ui-segmented-control__viewport) {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem;
+  --_pad: .25rem;
+  padding: var(--_pad); overflow: visible; mask-image: none;
+}
+.panel [data-auction-objective] .buildModeControl :global(.ui-segmented-control__viewport) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.panel .buildModeControl :global(.ui-segmented-control__item) {
+  min-width: 0; min-height: 44px; padding: .45rem .25rem;
+  border-radius: .75rem; white-space: normal; line-height: 1.25;
+  font-size: var(--atlas-text-small); font-weight: 600; color: var(--atlas-text);
+}
+.buildModeControl :global(.ui-segmented-control__label) { overflow-wrap: anywhere; text-wrap: balance; }
+.panel .buildModeControl :global(.ui-segmented-control__item[aria-checked=true]) { color: var(--atlas-accent-2); }
+.panel .buildModeControl :global(.ui-segmented-control__thumb) {
+  border-radius: .75rem; box-shadow: inset 0 0 0 1px var(--fire), var(--atlas-glass-inset);
+  background: linear-gradient(var(--fire), transparent), var(--atlas-surface-selected);
+}
+@container auditPage (max-width: 540px) {
+  .panel [data-auction-build-modes] .buildModeControl :global(.ui-segmented-control__viewport) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel .buildModeControl :global(.ui-segmented-control__thumb) { transition: none; }
+}
+:global(html[data-motion=reduced]) .buildModeControl :global(.ui-segmented-control__thumb) { transition: none; }
 .slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--atlas-space-3); }
 .slots label, .include { display: flex; align-items: center; gap: var(--atlas-space-2); min-height: var(--atlas-control-height); min-width: 0; cursor: pointer; font-size: var(--atlas-text-small); }
 .slots label span, .include span { overflow-wrap: anywhere; }
@@ -90,12 +118,14 @@
 @media (max-width: 900px) { .suggestion { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
   .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .buildModeControl :global(.ui-segmented-control__viewport) { grid-template-columns: 1fr 1fr 1.4fr; gap: var(--atlas-space-1); }
-  .buildModeControl :global(.ui-segmented-control__item) { padding-inline: var(--atlas-space-1); font-size: var(--atlas-text-small); }
 }
 @media (max-width: 600px) {
   .suggestionMetrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lotHeader { grid-template-columns: minmax(0, 1fr); }
   .price { justify-items: start; }
   .alternatives, .replacements { padding-left: var(--atlas-space-3); }
+}
+
+@container auditPage (max-width: 340px) {
+  .panel .buildModeControl :global(.ui-segmented-control__item) { font-size: .75rem; padding-inline: .1rem; }
 }
