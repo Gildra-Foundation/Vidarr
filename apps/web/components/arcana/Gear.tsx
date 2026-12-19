@@ -99,7 +99,6 @@ export function ForeverGear({hero,ru}:{hero:Hero;ru:boolean}) {
     return {appearance:{modelId,presetId:"inventory-"+hero.id,modelItems},partial};
   },[names,equipped,modelId,hero.id,bow,ranged]);
   return <>
-    <a href={(ru?"/ru":"")+"/wow/forever/auction"}>{visualCopy[ru?"ru":"en"].upgrades} →</a>
     <Inventory key={hero.id} id={hero.id} name={hero.name} ru={ru} classic pending={!model} ranged={bow && equipped[14]?{active:ranged,toggle:()=>setRanged(!ranged)}:undefined} appearance={model?.appearance ?? {modelId,presetId:"pending",modelItems:[]}} partial={model?.partial} slots={foreverWireSlots.map((slot,i)=>{
       const id = Number(items?.[i]?.id);
       const record = names?.[id];
