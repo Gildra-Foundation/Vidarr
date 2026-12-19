@@ -1,3 +1,4 @@
+import { gearTraversal, rankGear } from "./auctionGearCore";
 import { auctionWeightEstimator, orderWeightedOffers, type AuctionWeightContext } from "./auctionGearWeights";
 import { auctionRingMirrorOrder } from "./auctionGearRingMirrors";
 import { ignoresItemContext } from "./gearItemModifiers";
@@ -518,7 +519,9 @@ export async function assembleAuctionGear(input: PlannerInput & {
       if (traversal.cursor[i]) remaining -= BigInt(traversal.cursor[i]) * suffixSize[i];
     return remaining;
   };
+  let nativeTraversal: ReturnType<typeof gearTraversal>;
   const advance = (from = traversal.cursor.length - 1) => {
+    if (nativeTraversal?.advance(traversal.cursor, from)) return;
     for (let index = from; index >= 0; index--) {
       if (++traversal.cursor[index] < radices[index]) {
         traversal.cursor.fill(0, index + 1);
@@ -580,8 +583,8 @@ export async function assembleAuctionGear(input: PlannerInput & {
   const ringMirrors = !directVerification && !yieldBeforeEnumeration && input.bareEquipmentProofs && reuseAppliedStats
     ? auctionRingMirrorOrder(groups, slots, checkpoint.baseline.engine, input.specId) : undefined;
   const groupIndex = new Map(flatGroups.map((group, index) => [group, index]));
-  const rankedBySlot = groups.map(slotGroups => slotGroups.map(group => groupIndex.get(group)!)
-    .sort((a, b) => checkpoint.pairScores[b] - checkpoint.pairScores[a] || a - b));
+  const rankedBySlot = groups.map(slotGroups => rankGear(slotGroups.map(group => groupIndex.get(group)!),
+    index => checkpoint.pairScores[index]));
   const groupCosts = cheapestSingles.map(option => option.costCopper);
   const compatibleSelection = (selection: AuctionGearOption[]) => {
     try { auctionPlanLoadout(input.loadout, selection, input.specId, slots); return true; } catch { return false; }
@@ -765,7 +768,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
   }
   // This bounded prefix changes evaluation order only. Every other pair and
   // effect remains in the exact full traversal; these limits never narrow it.
-  pairs.sort((a, b) => Number(b.repair) - Number(a.repair) || b.score - a.score || a.first - b.first || a.second - b.second);
+  rankGear(pairs, pair => pair.score, pair => Number(pair.repair));
   pairs.length = Math.min(pairs.length, 256);
   if (!yieldBeforeEnumeration && (checkpoint.nextPair > pairs.length || checkpoint.exhausted && checkpoint.nextPair !== pairs.length)) throw new Error("invalid_search_checkpoint");
   const seededPairs = new Set(pairs.map(pair => `${pair.first}:${pair.second}`));
@@ -939,6 +942,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
     // use it. Index all offers in cursor order, including same-group duplicates.
     const overlappingGroups = new Map<AuctionEffectGroup, Set<AuctionEffectGroup>>();
     if (!directVerification && !yieldBeforeEnumeration && !traversal.exhausted) {
+      nativeTraversal = gearTraversal(groups, input.budgetCopper, group => cheapestSingles[groupIndex.get(group)!]);
       const groupsByLot = new Map<number, AuctionEffectGroup[]>();
       for (const group of flatGroups) {
         const overlaps = new Set<AuctionEffectGroup>();
@@ -987,8 +991,11 @@ export async function assembleAuctionGear(input: PlannerInput & {
       const effectSelection: AuctionEffectGroup[] = [];
       let selection: AuctionGearOption[] = [];
       let costCopper = 0, invalidPrefix = -1;
-      // Reuse the receipt of the longest unchanged, affordable prefix.
-      for (let index = 0; index < groups.length; index++) {
+      const decision = nativeTraversal?.decision(traversal.cursor) ?? -2;
+      if (decision >= 0) invalidPrefix = decision;
+      else if (decision === -1) selection = chosenIndices.map(index => cheapestSingles[index]);
+      // Reuse the receipt of the longest unchanged, affordable prefix for joint lots.
+      else for (let index = 0; index < groups.length; index++) {
         const choice = traversal.cursor[index];
         if (choice) effectSelection.push(groups[index][choice - 1]);
         if (previousChoices[index] === choice) {

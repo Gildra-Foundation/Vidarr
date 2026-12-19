@@ -22,8 +22,8 @@ pub fn rank(data: &[f64], out: &mut [f64]) -> Result<usize> {
     Ok(n)
 }
 
-// data = budget, then for each slot: radix including "keep", price of each
-// alternative. Negative prices mark groups which may share a physical lot.
+// data = budget, then for each slot: radix including "keep", price and lot family of each
+// alternative. Equal nonzero families may share a physical lot.
 // args = the current mixed-radix position. No product of radices is needed.
 // Output rows are [decision, ...cursor]. -1 is an exact independent purchase,
 // -2 requests joint lot allocation. A nonnegative axis rejects that prefix.
@@ -40,30 +40,33 @@ pub fn walk(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     for i in 0..n {
         let width = index(*data.first().ok_or(())?)?;
         cursor[i] = index(args[i])?;
-        if cursor[i] >= width || width > data.len() {
+        if cursor[i] >= width || width > data.len().div_ceil(2) {
             return Err(());
         }
         widths[i] = width;
-        axes[i] = &data[1..width];
-        data = &data[width..];
+        let end = 2 * width - 1;
+        axes[i] = &data[1..end];
+        data = &data[end..];
     }
     if !data.is_empty() {
         return Err(());
     }
     let mut count = 0;
     for row in out.chunks_exact_mut(n + 1) {
-        let (mut remaining, mut shared, mut decision) = (budget, false, -1.);
+        let (mut remaining, mut decision) = (budget, -1.);
+        let mut selected = [0; 16];
         for i in 0..n {
             if cursor[i] == 0 {
                 continue;
             }
-            let price = axes[i][cursor[i] - 1];
-            if price < 0. && shared {
+            let offset = (cursor[i] - 1) * 2;
+            let family = integer(axes[i][offset + 1])?;
+            if family != 0 && selected[..i].contains(&family) {
                 decision = -2.;
                 break;
             }
-            shared |= price < 0.;
-            let price = integer(price.abs())?;
+            selected[i] = family;
+            let price = integer(axes[i][offset])?;
             if price > remaining {
                 decision = i as f64;
                 break;
@@ -93,7 +96,12 @@ pub fn walk(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
 #[test]
 fn shared_and_budget() {
     let mut out = [0.; 64];
-    let n = walk(&[10., 3., -8., 12., 3., -8., 3.], &[1., 0.], &mut out).unwrap();
+    let n = walk(
+        &[10., 3., 8., 7., 12., 0., 3., 8., 7., 3., 0.],
+        &[1., 0.],
+        &mut out,
+    )
+    .unwrap();
     assert_eq!(
         &out[..n],
         &[-1., 1., 0., -2., 1., 1., 1., 1., 2., 0., 2., 0.]
@@ -113,7 +121,9 @@ fn cursor_beyond_u64() {
     let mut data = vec![100.];
     for _ in 0..16 {
         data.push(33.);
-        data.extend([1.; 32])
+        for _ in 0..32 {
+            data.extend([1., 0.]);
+        }
     }
     let mut out = [0.; 34];
     let mut cursor = [32.; 16];

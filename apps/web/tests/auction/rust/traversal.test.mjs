@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { gearTraversal, rankGear } from "../../../lib/wow/auctionGearCore.ts";
+
+const enabled = Boolean(process.env.GILDRA_GEAR_WASM);
+test("Stable order retains pairs tied on both quantities", () => {
+  const values = [1,2,3,4,5].map(i => ({ i, score:i % 3, priority:Number(i === 3) }));
+  assert.deepEqual(rankGear(values, x=>x.score, x=>x.priority).map(x=>x.i), [3,2,5,1,4]);
+});
+test("Rust traversal matches every resumed cursor and first invalid prefix", { skip: !enabled }, () => {
+  let seq = 2197;
+  const rand = n => ((seq = (Math.imul(seq,1664525) + 1013904223) >>> 0) % n);
+  for (let trial = 0; trial < 120; trial++) {
+    const budget = trial === 0 ? Number.MAX_SAFE_INTEGER : rand(100);
+    const groups = Array.from({length: 1+rand(5)}, () => Array.from({length: 1+rand(4)}, () => {
+      const itemId = rand(12)+1;
+      return { options:[{auctionId:itemId, candidate:{itemId}, costCopper:trial===0 ? budget : rand(25)+1}] };
+    }));
+    const it = gearTraversal(groups, budget, group=>group.options[0]);
+    assert.ok(it);
+    const cursor = groups.map(()=>0);
+    for (;;) {
+      const seen = new Set();
+      let left = budget, decision = -1;
+      for (let j=0;j<cursor.length;j++) if(cursor[j]) {
+        const o = groups[j][cursor[j]-1].options[0];
+        if (seen.has(o.auctionId)) { decision=-2; break; }
+        seen.add(o.auctionId);
+        if (left<o.costCopper) {decision=j;break;}
+        left -= o.costCopper;
+      }
+      assert.equal(it.decision(cursor),decision);
+      const axis=rand(10)===0 ? rand(cursor.length) : decision>=0 ? decision : cursor.length-1;
+      const next = [...cursor];
+      const advanced=it.advance(next,axis);
+      cursor.fill(0,axis+1);
+      let i=axis;
+      while(i>=0 && ++cursor[i]>groups[i].length)cursor[i--]=0;
+      if(i<0){assert.equal(advanced,false);break;}
+      if(advanced)assert.deepEqual(next,cursor);
+    }
+  }
+});

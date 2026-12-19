@@ -1,3 +1,4 @@
+import { gearTraversal } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { auctionEffectGroupKey, auctionEffectGroups, cheapestAuctionEffectSelection, type AuctionEffectGroup } from "./auctionGearEffects";
 import { auctionNativeItemOptions, ignoresItemContext, validAuctionItemContext, verifiedAuctionDropCurve } from "./gearItemModifiers";
@@ -246,8 +247,9 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
     } else {
       const stride = strides[axis];
       state.visited = ((visited / stride + 1n) * stride).toString();
-      state.cursor.fill(0, axis + 1);
     }
+    if (nativeTraversal?.advance(state.cursor, axis)) return;
+    state.cursor.fill(0, axis + 1);
     for (let slot = axis; slot >= 0; slot--) {
       if (++state.cursor[slot] < radices[slot]) return;
       state.cursor[slot] = 0;
@@ -270,6 +272,7 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
     cheapest.set(group, group.options.reduce((a, b) =>
       b.costCopper < a.costCopper || b.costCopper === a.costCopper && b.id < a.id ? b : a));
   }
+  const nativeTraversal = consistentItems ? gearTraversal(choices, input.budgetCopper, group => cheapest.get(group)!) : undefined;
   async function procure(groups: AuctionEffectGroup[], signal: AbortSignal) {
     if (consistentItems) {
       const selected = groups.map(group => cheapest.get(group)!);
@@ -332,13 +335,17 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
       let advanceAxis = slots.length - 1;
       try {
         const groups = chosen.map(choice => choice.group);
-        const purchase = await procure(groups, limits.signal);
+        const decision = nativeTraversal?.decision(state.cursor) ?? -2;
+        const selectedOffers = decision === -1 ? groups.map(group => cheapest.get(group)!) : undefined;
+        const purchase = selectedOffers ? { options: selectedOffers,
+          costCopper: selectedOffers.reduce((sum, option) => sum + option.costCopper, 0) } :
+          decision >= 0 ? null : await procure(groups, limits.signal);
         const higherHandPrice = purchase && handFamilies.size && dominatedHandPrice(state.cursor, purchase.options, limits.signal);
         if (!purchase) {
           // Affordability and supply are monotone: any receipt that satisfies a
           // longer assignment would also satisfy its prefix within budget.
-          advanceAxis = chosen.at(-1)!.axis;
-          for (let length = 1; length < groups.length; length++) {
+          advanceAxis = decision >= 0 ? decision : chosen.at(-1)!.axis;
+          if (decision < 0) for (let length = 1; length < groups.length; length++) {
             if (!await procure(groups.slice(0, length), limits.signal)) {
               advanceAxis = chosen[length - 1].axis;
               break;

@@ -1,3 +1,4 @@
+import { rankGear } from "./auctionGearCore";
 import type { AuctionEquippedItem, AuctionGearOption, GearPlanSimulation } from "./auctionGearTypes";
 
 const ratings = ["crit_rating", "haste_rating", "mastery_rating", "versatility_rating"];
@@ -122,7 +123,7 @@ export function orderWeightedOffers(options: AuctionGearOption[], estimate: Retu
     positions.push(i);
     ranked.push({ option, score: objective === "value" && gain > 0 ? gain / option.costCopper : gain });
   });
-  ranked.sort((a,b) => b.score - a.score);
+  rankGear(ranked, entry => entry.score);
   const ordered = options.slice();
   positions.forEach((position,i) => { ordered[position] = ranked[i].option; });
   return ordered;
