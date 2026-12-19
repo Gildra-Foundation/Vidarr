@@ -14,6 +14,15 @@ from player_gear import PlayerGear
 from variants import MarketCatalog
 
 
+class MarketServer(ThreadingHTTPServer):
+    def service_actions(self):
+        # A stopped queue consumer cannot be restarted safely in-process:
+        # it may have left a live scoring child and an unfinished transaction.
+        # Exit the container and let Jobs.initialize recover interrupted jobs.
+        if not self.worker.is_alive():
+            raise RuntimeError("Forever auction queue consumer stopped")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):
         pass
@@ -31,7 +40,7 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path
         service = self.server
         if self.command=="GET" and path=="/health":
-            self.send_json(200,dict(ready=service.worker.is_alive(),revision=service.revision))
+            self.send_json(200,dict(ready=service.worker.is_alive(),revision=service.revision,gearCore=service.gear_core))
             return
         owner = self.headers.get("X-Search-Owner","")
         if not re.fullmatch("[0-9a-f]{64}",owner):
@@ -88,6 +97,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    from gear_core import library
+    native = library()
     from raid_engine import check_bundle, BUNDLE
     check_bundle(BUNDLE)
     from pair_release import effect_revision
@@ -96,14 +107,16 @@ def main():
     revision=Path(__file__).with_name("REVISION").read_text().strip()
     jobs=Jobs(state,revision)
     jobs.initialize()
-    server = ThreadingHTTPServer(("0.0.0.0",8192),Handler)
+    server = MarketServer(("0.0.0.0",8192),Handler)
+    server.gear_core = native.gear_version() if native else None
     server.revision=revision
     server.catalog=MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
     server.profiles=[dict(id=k,faction=PlayerGear(p,server.catalog).faction) for k,p in demos().items()]
     server.jobs, server.market = jobs,LiveMarket(state)
     server.worker=threading.Thread(target=supervise,args=(jobs,),daemon=True)
     server.worker.start()
-    server.serve_forever()
+    with server:
+        server.serve_forever()
 
 
 if __name__=="__main__":
