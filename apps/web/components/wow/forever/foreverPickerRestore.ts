@@ -18,10 +18,10 @@ export function validSlots(values: unknown): values is number[] {
 
 // Queued jobs have no search metadata until the first worker checkpoint.
 // Keep only a tab-local pointer and slot indices. The server verifies ownership on every read.
-export function rememberSearch(slug: string, id: string, slots: number[]) {
+export function rememberSearch(slug: string, id: string, slots: number[], heroKey?:string) {
   try {
     const value = JSON.stringify({ id, slots });
-    sessionStorage.setItem(storageKey("latest"), value);
+    sessionStorage.setItem(storageKey(heroKey ?? "latest"), value);
     if (slug) sessionStorage.setItem(storageKey(slug), value);
   }
   catch { /* The owner's latest search still works without browser storage. */ }
@@ -35,10 +35,11 @@ function reference(slug: string): Reference | undefined {
 }
 
 export async function restoreSearch<T extends Search>(
-  latest: string | undefined, guide: string | null, read: (id: string) => Promise<T | null>,
+  latest: string | undefined, guide: string | null, read: (id: string) => Promise<T | null>, heroKey?:string,
 ) {
+  const saved = reference(heroKey ?? guide ?? "latest");
+  if (heroKey) latest = saved?.id;
   if (!latest) return;
-  const saved = reference(guide ?? "latest");
   for (const id of new Set([latest, guide ? saved?.id : undefined])) {
     if (!id) continue;
     const job = await read(id);

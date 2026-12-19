@@ -1,5 +1,7 @@
 "use client";
-import { useArcana } from "@/lib/arcana/store";
+import type { Hero } from "@/lib/arcana/model";
+import { AtlasSegmented } from "@gildra/atlas-ui/AtlasSegmented";
+import { currentOwner, useArcana } from "@/lib/arcana/store";
 import { ForeverSkeleton } from "./shared/ForeverStates";
 import { DropSource } from "./DropSource";
 import { useSearchParams } from "next/navigation";
@@ -318,7 +320,7 @@ export function ForeverPicker({lang}:{lang:Lang}) {
   return <PickerForm key={dungeon} lang={lang} dungeon={dungeon} />;
 }
 
-function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
+export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;hero?:Hero}) {
   const copy=foreverPickerCopy[lang];
   const ru=lang==="ru";
   const t=useMemo(()=>(en:string,ruText:string)=>ru?ruText:en,[ru]);
@@ -330,10 +332,12 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
   const primary=scenario==="profile"?undefined:{scenario,fightLengthSeconds:Number(seconds),targets:Number(targets)};
   const sameAsPrimary=(name:Scenario)=>primary?.scenario===name && primary.fightLengthSeconds===encounters[name].seconds && primary.targets===encounters[name].targets;
   const [options,setOptions]=useState<Options|null>(null);
-  const {account:{forever}} = useArcana();
+  const {account} = useArcana();
+  const forever = hero ?? account.forever;
+  const heroKey = hero ? "arcana:"+currentOwner()+":"+hero.id : undefined;
   const [choice,choose] = useState<string>();
   const useMain = !!forever?.profile && (choice===undefined || choice==="main");
-  const demo = useMain ? "" : choice==="main" ? "" : choice??"warrior-fury";
+  const demo = hero || useMain ? "" : choice==="main" ? "" : choice??"warrior-fury";
   const [preferredHouse,setHouse]=useState(0), [budget,setBudget]=useState("10000");
   const [inventory,setInventory]=useState("");
   const [confirmedBags,setConfirmedBags]=useState(false);
@@ -358,6 +362,10 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
   },[]);
   const failure=pickerFailure(error,lang);
   const [source,setSource]=useState("market");
+  function changeSource(next:string) {
+    setSource(next);
+    if (next==="loot" && mode==="enhanced") setMode("full");
+  }
   const [randomProperties,setRandomProperties]=useState(false);
   const [locations,setLocations]=useState<string[]>([]);
   const available=useMemo(()=>options?.locations?.filter(x=>x.count>0)??[],[options]);
@@ -372,7 +380,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
       if(!live) return;
       const availableIds = new Set(o.locations?.filter(x=>x.count>0).map(x=>x.id));
       const guide = !reload.openCurrent && dungeon && o.locations?.some(x=>x.id===dungeon && x.kind==="dungeon" && x.count>0) ? dungeon : null;
-      const restored = useMain && !reload.openCurrent ? null : await restoreSearch(o.latest,guide,async id=>{
+      const restored = useMain && !heroKey && !reload.openCurrent ? null : await restoreSearch(o.latest,guide,async id=>{
         if(!live) return null;
         try { return await api<Job>(endpoint+"?id="+encodeURIComponent(id)); }
         catch(e) {
@@ -380,7 +388,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
           if(message==="Search not found" || message.includes("browser session")) return null;
           throw e;
         }
-      });
+      }, reload.openCurrent ? undefined : heroKey);
       if(!live) return;
       setOptions(o);
       const previous = restored?.job;
@@ -401,7 +409,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
       }
     }).catch(e=>{if(live) setError(e.message)});
     return ()=>{live=false};
-  },[reload,dungeon,useMain,forever?.id]);
+  },[reload,dungeon,useMain,forever?.id,heroKey]);
   const validHouses=options?.houses.filter(h=>!faction||h.faction===faction||h.faction===3)??[];
   const house=validHouses.some(h=>h.id===preferredHouse)?preferredHouse:
     (validHouses.find(h=>h.id===(faction===2?113:111))??validHouses[0])?.id??0;
@@ -467,7 +475,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
         stopWaiting.current=()=>finish(false);
       }));
       if(!j)return;
-      rememberSearch(dungeon && body.locations.includes(dungeon) ? dungeon : "",j.id,selected);
+      rememberSearch(dungeon && body.locations.includes(dungeon) ? dungeon : "",j.id,selected,heroKey);
       setJob(j); setJobId(j.id);
     } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
   }
@@ -475,7 +483,7 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
     setBusy(true); setError("");
     try {
       const j=await api<Job>(endpoint,"POST",{resume:jobId});
-      if(job?.slots) rememberSearch(dungeon && job.locations?.includes(dungeon) ? dungeon : "",j.id,job.slots);
+      if(job?.slots) rememberSearch(dungeon && job.locations?.includes(dungeon) ? dungeon : "",j.id,job.slots,heroKey);
       setJob(j); setJobId(j.id);
     } catch(e) {
       setError((e as Error).message==="Search unavailable or prices expired" ?
@@ -588,14 +596,14 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
   return <div className={styles.body}>
     <AtlasSection id="auction-search">
       <form className={styles.form} inert={!options} onSubmit={submit}>
-        <AtlasField className={styles.wide} htmlFor="fa-profile" label={t("Character","Персонаж")}>
+        {!hero && <AtlasField className={styles.wide} htmlFor="fa-profile" label={t("Character","Персонаж")}>
           <AtlasSelect id="fa-profile" disabled={!options} value={useMain?"main":demo} onChange={e=>{resetImport(null);choose(e.target.value);}}>
             {!options && <option value={demo}>{t("Loading…","Загрузка…")}</option>}
             {forever && <option value="main">{forever.name} · {forever.realm}</option>}
             <option value="">{t("Import my WoWSims JSON","Загрузить свой JSON WoWSims")}</option>
             {(options?.profiles??[]).map(x=><option key={x.id} value={x.id}>{t("Example","Пример")} · {names[x.id]?.[ru?1:0]??x.id}</option>)}
           </AtlasSelect>
-        </AtlasField>
+        </AtlasField>}
         {!demo && !useMain && <AtlasField className={styles.wide} htmlFor="fa-file" label={t("WoWSims JSON","Файл WoWSims")} hint={t("Include equipment, an explicit APL rotation and encounter settings.","Включите экипировку, ротацию с явным списком действий APL и настройки боя.")}>
           <input required id="fa-file" type="file" accept=".json,application/json" onChange={e=>resetImport(e.target.files?.[0]??null)} />
         </AtlasField>}
@@ -613,16 +621,19 @@ function PickerForm({lang,dungeon}:{lang:Lang;dungeon:string|null}) {
               label={storage.kind==="bank"?copy.bankConfirm:copy.bagConfirm}/>
           </>}
         </details>}
-        <AtlasField className={styles.wide} htmlFor="fa-source" label={t("Where to look","Где искать")}>
-          <AtlasSelect id="fa-source" value={source} onChange={e=>{
-            setSource(e.target.value);
-            if(e.target.value==="loot" && mode==="enhanced") setMode("full");
-          }}>
+        {hero ? <AtlasSegmented fullWidth className={styles.wide} value={source}
+          aria-label={t("Where to look","Где искать")} onValueChange={changeSource}
+          options={[
+            {value:"market",label:t("Auction","Аукцион")},
+            {value:"loot",label:t("Dungeons and raids","Подземелья и рейды")},
+            {value:"combined",label:t("Both","Вместе")},
+          ]} /> : <AtlasField className={styles.wide} htmlFor="fa-source" label={t("Where to look","Где искать")}>
+          <AtlasSelect id="fa-source" value={source} onChange={e=>changeSource(e.target.value)}>
             <option value="market">{t("Auction house","Аукцион")}</option>
             <option value="loot">{t("Dungeons and raids","Подземелья и рейды")}</option>
             <option value="combined">{t("Auction house and drops","Аукцион и добыча")}</option>
           </AtlasSelect>
-        </AtlasField>
+        </AtlasField>}
         {source!=="loot" && <>
         <AtlasField htmlFor="fa-market" label={t("EU · Normal","EU · Обычные миры")}>
           <AtlasSelect id="fa-market" value={house} onChange={e=>setHouse(Number(e.target.value))}>
