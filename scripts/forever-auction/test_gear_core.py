@@ -55,3 +55,46 @@ class KernelTests(unittest.TestCase):
                 actual = engine.quick(opts, weights, hands, limit, model)
                 expected = quick_baskets(player, book, opts, weights, budget, limit, hands, model)
                 self.assertEqual(expected, actual, (seed, bool(model)))
+
+    def test_exact_windows_against_unpruned_cartesian_product(self):
+        from itertools import product
+        from math import prod
+        for seed in range(8):
+            budget = [0, 7, 17, 100][seed%4]
+            player, book, opts = market(seed, budget, seed%2 == 0)
+            opts = {k:v[:4] for k,v in opts.items()}
+            native = gear_core.build(player, book, opts, budget)
+            self.assertIsNotNone(native)
+            spans = []
+            size = prod(map(len,opts.values()))
+            stride = size
+            for slot,items in opts.items():
+                stride //= len(items)
+                spans.append((slot,items,stride))
+            expected = []
+            for group in product(*opts.values()):
+                row = list(player.original)
+                for slot,v in zip(opts,group,strict=True):
+                    row[slot] = v
+                row = tuple(row)
+                expected.append(row if player.valid(row) and player.receipt(row,book,budget) is not None else None)
+            seen = set(x for x in expected[::13] if x)
+            cursor = 0
+            while cursor<size:
+                end, rows, bad, expensive = native.full(cursor, spans, seen, 12)
+                self.assertLessEqual(end,size)
+                self.assertEqual(rows,[x for x in expected[cursor:end] if x and x not in seen])
+                self.assertEqual(bad+expensive, expected[cursor:end].count(None))
+                cursor = end
+            self.assertEqual(cursor, size)
+
+    def test_huge_prefix_is_counted_without_float_rounding(self):
+        player,book,opts = market(7, 100)
+        bad = opts[14][1]
+        big = {14:[bad], **{slot:[gear_core.EMPTY]*137 for slot in range(12)}}
+        player.owned.clear()
+        book.drops.clear()
+        native = gear_core.build(player,book,big,0)
+        size = 137**12
+        spans = [(slot,items,137**(12-i)) for i,(slot,items) in enumerate(big.items())]
+        self.assertEqual(native.full(0,spans,set(),12),(size,[],0,size))

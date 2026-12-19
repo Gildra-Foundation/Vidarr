@@ -373,7 +373,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
 
         errors = stat_corners.weight_errors(details)
 
-    native = gear_core.build(player, book, options, budget) if domain_size > limit or not direct else None
+    native = gear_core.build(player, book, options, budget)
 
     def preview(domain, replay_quick=False):
         def propose(coefficients, calibration=None):
@@ -385,16 +385,19 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         reserved = ()
         if math.prod(map(len,domain.values()))<=limit:
             # On small searches, score every legal combination before any slot shortlist.
-            pool = []
-            for items in product(*domain.values()):
-                gear = list(player.original)
-                for slot,item in zip(domain,items,strict=True):
-                    gear[slot] = item
-                gear = tuple(gear)
-                if not in_scope(gear):
-                    continue
-                if player.valid(gear) and player.receipt(gear,book,budget) is not None:
-                    pool.append(gear)
+            if native and limit <= 256:
+                pool = native.small(domain)
+            else:
+                pool = []
+                for items in product(*domain.values()):
+                    gear = list(player.original)
+                    for slot,item in zip(domain,items,strict=True):
+                        gear[slot] = item
+                    gear = tuple(gear)
+                    if not in_scope(gear):
+                        continue
+                    if player.valid(gear) and player.receipt(gear,book,budget) is not None:
+                        pool.append(gear)
         else:
             reserved = stat_corners.boundary_swaps(player,book,budget,domain,model,limit)
             # Keep both beams. A local slope can miss a strong purchase after other swaps.
@@ -609,7 +612,12 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         while cursor<domain_size:
             window = []
             stop = min(cursor+256,domain_size)
-            while cursor<stop and len(window)<WINDOW:
+            if native:
+                cursor, window, invalid, expensive = native.full(cursor, spans, seen, WINDOW)
+                counts["incompatible"] += invalid
+                counts["unaffordable"] += expensive
+                status["visited"] += invalid + expensive
+            while not native and cursor<stop and len(window)<WINDOW:
                 gear = fixed.copy()
                 for slot,items,span in spans:
                     gear[slot] = items[(cursor//span)%len(items)]

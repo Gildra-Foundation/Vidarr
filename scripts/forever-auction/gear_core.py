@@ -154,3 +154,30 @@ class Market:
         if not result or len(result) % N:
             raise RuntimeError("Invalid preview length")
         return [self._gear(result[i:i+N]) for i in range(0, len(result), N)]
+
+    def small(self, domain):
+        # The entire direct-search domain is bounded by the preview limit.
+        data = self.data if domain is self.options else self._domains(domain)
+        args = array("d", [256]+[0]*len(domain))
+        start = 1+2*len(domain)
+        result = self._call(4, data, args, start+256*N)
+        return [self._gear(result[i:i+N]) for i in range(start,len(result),N)]
+
+    def full(self, cursor, spans, seen, limit):
+        args = array("d", [limit])
+        args.extend((cursor // stride) % len(items) for _, items, stride in spans)
+        if not hasattr(self, "_preview") or self._preview is not seen:
+            self._preview = seen
+            self._seen_ids = array("d", (self.ids[x] for g in seen for x in g))
+        args.extend(self._seen_ids)
+        start = 1+2*len(spans)
+        data = self._call(4, self.data, args, start+limit*N)
+        if len(data)<start or (len(data)-start)%N:
+            raise RuntimeError("Invalid exhaustive search window")
+        invalid = sum(int(data[1+2*i])*stride for i, (_, _, stride) in enumerate(spans))
+        expensive = sum(int(data[2+2*i])*stride for i, (_, _, stride) in enumerate(spans))
+        window = [self._gear(data[i:i+N]) for i in range(start,len(data),N)]
+        consumed = invalid+expensive+int(data[0])+len(window)
+        if not consumed:
+            raise RuntimeError("Search cursor did not advance")
+        return cursor+consumed, window, invalid, expensive

@@ -1,6 +1,6 @@
 //! Each Worn value has a dense ID in its Python tuple order. ID zero is empty.
 //! Both search modes use the same physical supply, inventory and budget rules.
-use super::{index, integer, Result};
+use super::{advance, index, integer, Result};
 use std::cmp::Ordering;
 use std::collections::HashSet;
 
@@ -501,6 +501,82 @@ pub fn run(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
     let m = Market::read(data)?;
     match op {
         3 => quick(&m, &Model::read(args, m.rows.len() / FIELDS)?, out),
+        4 => full(&m, args, out),
         _ => Err(()),
     }
+}
+
+// Preserve durable window boundaries including invalid leaves. Return counts
+// by prefix depth so the Python boundary can reconstruct arbitrary-size
+// ordinals without rounding a product of radices to a double or u64.
+fn full(m: &Market, args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let mut rd = Reader(args);
+    let limit = rd.id()?;
+    let n = m.domains.len();
+    if !(1..=256).contains(&limit) || out.len() < 1 + 2 * n + limit * SLOTS {
+        return Err(());
+    }
+    let mut fixed = m.original;
+    let mut widths = [1usize; SLOTS];
+    let mut cursor = [0usize; SLOTS];
+    let mut stride = [1usize; SLOTS];
+    for (i, &(s, items)) in m.domains.iter().enumerate() {
+        fixed[s] = 0;
+        widths[i] = items.len();
+        cursor[i] = rd.id()?;
+        if cursor[i] >= widths[i] {
+            return Err(());
+        }
+    }
+    for i in (0..n - 1).rev() {
+        stride[i] = (stride[i + 1] * widths[i + 1]).min(256)
+    }
+    let mut seen = HashSet::new();
+    while !rd.0.is_empty() {
+        seen.insert(rd.gear()?);
+    }
+    let mut pos = 1 + 2 * n;
+    out[..pos].fill(0.);
+    let (mut consumed, mut leaves) = (0, 0);
+    while consumed < 256 && leaves < limit {
+        let mut gear = fixed;
+        let mut axis = n - 1;
+        let mut rejection = None;
+        for (j, &(s, items)) in m.domains.iter().enumerate() {
+            gear[s] = index(items[cursor[j]])?;
+            if stride[j] > 1 && cursor[j + 1..n].iter().all(|&x| x == 0) {
+                if !m.valid(&gear) {
+                    rejection = Some(0)
+                } else if m.price(&gear).is_none() {
+                    rejection = Some(1)
+                }
+                if rejection.is_some() {
+                    axis = j;
+                    break;
+                }
+            }
+        }
+        if let Some(reason) = rejection {
+            out[1 + 2 * axis + reason] += 1.;
+        } else if seen.contains(&gear) {
+            out[0] += 1.;
+        } else {
+            leaves += 1;
+            if !m.valid(&gear) {
+                out[1 + 2 * axis] += 1.;
+            } else if m.price(&gear).is_none() {
+                out[2 + 2 * axis] += 1.;
+            } else {
+                for i in gear {
+                    out[pos] = i as f64;
+                    pos += 1;
+                }
+            }
+        }
+        consumed += stride[axis];
+        if !advance(&mut cursor[..n], &widths[..n], axis) {
+            break;
+        }
+    }
+    Ok(pos)
 }
