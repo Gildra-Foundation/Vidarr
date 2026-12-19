@@ -51,7 +51,9 @@ export function describeFarmSet(options: Option[], costCopper: number, baseline:
 // Keep inventory in the displayed route so its items stay visible. Equipping
 // an owned item adds no dungeon visit or auction trip.
 function visits(plan: FarmLoadout) {
-  return plan.route.filter(id=>id!=="inventory").length + Number(plan.costCopper>0);
+  let count = Number(plan.costCopper > 0);
+  for (const id of plan.route) if (id !== "inventory") count++;
+  return count;
 }
 
 export function rankFarmSet(a: FarmLoadout, b: FarmLoadout, objective: GearFarmSettings["objective"]) {
@@ -75,15 +77,27 @@ function preferOwned(leader: FarmFinalist, owned?: FarmFinalist) {
   return compareGearSimulationResults(owned.measurement,leader.measurement).uncertainty.significant ? leader : owned;
 }
 export function selectFarmPlans(input: FarmFinalist[], settings: GearFarmSettings) {
-  const valid = input.filter(({plan}) => plan.deltaDps > 0 && confirmedGain(plan.deltaPercent,plan.marginPercent));
-  const byDps = (a: FarmFinalist,b: FarmFinalist) => rankFarmSet(a.plan,b.plan,"dps");
-  const first = valid.sort((a,b) => rankFarmSet(a.plan,b.plan,settings.objective))[0];
-  if (!first) return {};
-  const owned = valid.filter(({plan})=>!plan.costCopper && plan.route.length===1 && plan.route[0]==="inventory").sort(byDps)[0];
-  const winner = settings.objective==="dps" ? first : preferOwned(first,owned);
-  const cheap = preferOwned([...valid].sort((a,b) => a.plan.costCopper-b.plan.costCopper || byDps(a,b))[0],owned);
-  const fast = [...valid].sort((a,b) => visits(a.plan)-visits(b.plan) || byDps(a,b))[0];
-  const dps = [...valid].sort(byDps)[0];
+  // Only the first row in each ordering is needed. A DPS tie includes
+  // cost and stops, so it also ties on efficiency. Keeping the earlier
+  // candidate on ties reproduces the previous stable sorts.
+  let first: FarmFinalist | undefined;
+  let owned: FarmFinalist | undefined;
+  let cheapest: FarmFinalist | undefined;
+  let fast: FarmFinalist | undefined;
+  let dps: FarmFinalist | undefined;
+  for (const row of input) {
+    const plan = row.plan;
+    if (!(plan.deltaDps > 0 && confirmedGain(plan.deltaPercent, plan.marginPercent))) continue;
+    if (!first || rankFarmSet(plan, first.plan, settings.objective) < 0) first = row;
+    if (!dps || rankFarmSet(plan, dps.plan, "dps") < 0) dps = row;
+    if (!cheapest || (plan.costCopper - cheapest.plan.costCopper || rankFarmSet(plan, cheapest.plan, "dps")) < 0) cheapest = row;
+    if (!fast || (visits(plan) - visits(fast.plan) || rankFarmSet(plan, fast.plan, "dps")) < 0) fast = row;
+    if (!plan.costCopper && plan.route.length === 1 && plan.route[0] === "inventory" &&
+        (!owned || rankFarmSet(plan, owned.plan, "dps") < 0)) owned = row;
+  }
+  if (!first || !cheapest || !fast || !dps) return {};
+  const winner = settings.objective === "dps" ? first : preferOwned(first, owned);
+  const cheap = preferOwned(cheapest, owned);
   return { winner, alternatives: {cheap:cheap.plan,fast:fast.plan,dps:dps.plan}, finalists:[...new Set([winner,dps,fast,cheap])] };
 }
 
@@ -99,12 +113,20 @@ export async function measureFarmSets(input: Run) {
     const {costCopper} = prepareFarmSet(input,[o]);
     plans.push({options:[o], measurement:o.measurement, plan:describeFarmSet([o],costCopper,baseline,o.measurement)});
   }
-  const proposals = new Map<string, Option[]>();
+  // Hold validated loadouts only for this batch. The simulation can use the
+  // same selection and price without rebuilding the equipment a second time.
+  type Proposal = { options: Option[] } & ReturnType<typeof prepareFarmSet>;
+  const proposals = new Map<string, Proposal>();
+  const prepareProposal = (options: Option[]): Proposal | undefined => {
+    try { return { options, ...prepareFarmSet(input, options) }; }
+    catch { return undefined; }
+  };
   // Reconstitute earlier finalists from today's options, never stored prices.
   // The simulation cache supplies the measurement, or we measure it again.
   for (const rows of scan.previous) {
-    try { prepareFarmSet(input,rows); } catch { continue; }
-    proposals.set(scan.key(rows),rows);
+    const proposal = prepareProposal(rows);
+    if (!proposal) continue;
+    proposals.set(scan.key(rows), proposal);
   }
   const carried = scan.resumed ? proposals.size : 0;
   const propose = (options: Option[]) => {
@@ -112,8 +134,8 @@ export async function measureFarmSets(input: Run) {
     if (settings.vault && options.length !== 1) return;
     const key = scan.key(options);
     if (proposals.has(key) || proposals.size >= cap) return;
-    try { prepareFarmSet(input, options); } catch { return; }
-    proposals.set(key, options);
+    const proposal = prepareProposal(options);
+    if (proposal) proposals.set(key, proposal);
   };
   const greedy = (pool: Option[], initial: Option[] = []) => {
     const picks = [...initial];
@@ -186,23 +208,23 @@ export async function measureFarmSets(input: Run) {
       for (const option of best) propose(best.filter(o=>o!==option));
     }
   }
-  if (!scan.resumed) for (const rows of proposals.values()) scan.seed(rows);
+  if (!scan.resumed) for (const {options} of proposals.values()) scan.seed(options);
   // Bound validation work even if long stretches violate a shared budget.
   // Leave the first unprocessed valid position for the next request.
   for (let examined=0; scan.more && examined<2048; examined++) {
     input.signal.throwIfAborted();
     const rows=scan.take();
     if (!rows) continue;
-    try { prepareFarmSet(input,rows); } catch { continue; }
+    const proposal = prepareProposal(rows);
+    if (!proposal) continue;
     if (proposals.size-carried>=cap) {scan.rewind();break;}
-    proposals.set(scan.key(rows),rows);
+    proposals.set(scan.key(rows), proposal);
   }
   const jobs = [...proposals.values()];
 
   let completed = 0;
-  const run = async (options: Option[]) => {
+  const run = async ({ options, prepared, costCopper }: Proposal) => {
     input.signal.throwIfAborted();
-    const { prepared, costCopper } = prepareFarmSet(input, options);
     const measurement = await input.simulate(prepared, input.signal);
     const plan = describeFarmSet(options, costCopper, baseline, measurement);
     input.progress({ phase: "sets", completed: ++completed, total: jobs.length });
@@ -211,7 +233,7 @@ export async function measureFarmSets(input: Run) {
   plans.push(...await boundedMap(jobs,2,input.signal,run));
   const ranked = selectFarmPlans(plans,settings);
   const contenders = [...new Set([...(ranked.finalists ?? []), ...plans.sort((a,b)=>b.plan.dps-a.plan.dps)])];
-  const checked = scan.checked + [...proposals.values()].filter(rows=>rows.length>1).length - carried;
+  const checked = scan.checked + jobs.filter(({options})=>options.length>1).length - carried;
   // Advance only after the caller has finished the entire job successfully.
   const save = (survivors:FarmFinalist[]) => {
     input.signal.throwIfAborted();

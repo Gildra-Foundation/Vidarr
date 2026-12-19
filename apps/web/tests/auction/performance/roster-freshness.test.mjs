@@ -52,3 +52,30 @@ test('already aborted calls reject before warm-cache read or fresh upstream requ
   }
   assert.equal(state.calls, 1, 'Cancellation must neither reuse ownership nor spend another request');
 });
+
+test('concurrent roster reads share one request only within the same account and language', async t => {
+  const state = transport(t);
+  const load = (token, locale = 'en', signal, options) => getBattleNetCharacters(token, locale, 'eu', signal, options);
+  const token = 'synthetic-joined';
+  const [a, b] = await Promise.all([
+    load(token), load(token), load('synthetic-other'), load(token, 'ru'),
+    load(token, 'en', new AbortController().signal), load(token, 'en', undefined, { cache: 'no-store' }),
+  ]);
+  assert.equal(state.calls, 5);
+  assert.notEqual(a, b);
+  a.pop();
+  assert.equal(b.length, 1);
+  assert.equal((await load(token)).length, 1);
+});
+
+test('failed shared lookups allow a fresh request on retry', async t => {
+  const state = transport(t);
+  state.status = 503;
+  const load = () => getBattleNetCharacters('synthetic-retry', 'en', 'eu');
+  const results = await Promise.allSettled([load(), load()]);
+  assert.ok(results.every(result => result.status === 'rejected' && result.reason.status === 503));
+  assert.equal(state.calls, 1);
+  state.status = 200;
+  assert.equal((await load()).length, 1);
+  assert.equal(state.calls, 2);
+});
