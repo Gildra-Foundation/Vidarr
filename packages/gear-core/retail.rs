@@ -1,0 +1,123 @@
+use super::{advance, index, integer, Result};
+
+// Flattened triples: partition, priority, score. Input order resolves all ties.
+pub fn rank(data: &[f64], out: &mut [f64]) -> Result<usize> {
+    let n = data.len() / 3;
+    if n * 3 != data.len() || n > out.len() || data.iter().any(|v| !v.is_finite()) {
+        return Err(());
+    }
+    let mut order: Vec<usize> = (0..n).collect();
+    order.sort_unstable_by(|&a, &b| {
+        let (i, j) = (a * 3, b * 3);
+        data[i]
+            .partial_cmp(&data[j])
+            .unwrap()
+            .then_with(|| data[j + 1].partial_cmp(&data[i + 1]).unwrap())
+            .then_with(|| data[j + 2].partial_cmp(&data[i + 2]).unwrap())
+            .then(a.cmp(&b))
+    });
+    for (dst, id) in out.iter_mut().zip(order) {
+        *dst = id as f64
+    }
+    Ok(n)
+}
+
+// data = budget, then for each slot: radix including "keep", price of each
+// alternative. Negative prices mark groups which may share a physical lot.
+// args = the current mixed-radix position. No product of radices is needed.
+// Output rows are [decision, ...cursor]. -1 is an exact independent purchase,
+// -2 requests joint lot allocation. A nonnegative axis rejects that prefix.
+pub fn walk(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let n = args.len();
+    if !(1..=16).contains(&n) || out.len() < (n + 1) {
+        return Err(());
+    }
+    let budget = integer(*data.first().ok_or(())?)?;
+    data = &data[1..];
+    let mut axes = [&[][..]; 16];
+    let mut widths = [0; 16];
+    let mut cursor = [0; 16];
+    for i in 0..n {
+        let width = index(*data.first().ok_or(())?)?;
+        cursor[i] = index(args[i])?;
+        if cursor[i] >= width || width > data.len() {
+            return Err(());
+        }
+        widths[i] = width;
+        axes[i] = &data[1..width];
+        data = &data[width..];
+    }
+    if !data.is_empty() {
+        return Err(());
+    }
+    let mut count = 0;
+    for row in out.chunks_exact_mut(n + 1) {
+        let (mut remaining, mut shared, mut decision) = (budget, false, -1.);
+        for i in 0..n {
+            if cursor[i] == 0 {
+                continue;
+            }
+            let price = axes[i][cursor[i] - 1];
+            if price < 0. && shared {
+                decision = -2.;
+                break;
+            }
+            shared |= price < 0.;
+            let price = integer(price.abs())?;
+            if price > remaining {
+                decision = i as f64;
+                break;
+            }
+            remaining -= price;
+        }
+        row[0] = decision;
+        for i in 0..n {
+            row[i + 1] = cursor[i] as f64;
+        }
+        count += row.len();
+        if !advance(
+            &mut cursor[..n],
+            &widths[..n],
+            if decision >= 0. {
+                decision as usize
+            } else {
+                n - 1
+            },
+        ) {
+            break;
+        }
+    }
+    Ok(count)
+}
+
+#[test]
+fn shared_and_budget() {
+    let mut out = [0.; 64];
+    let n = walk(&[10., 3., -8., 12., 3., -8., 3.], &[1., 0.], &mut out).unwrap();
+    assert_eq!(
+        &out[..n],
+        &[-1., 1., 0., -2., 1., 1., 1., 1., 2., 0., 2., 0.]
+    );
+    assert!(walk(&[10., 2., 12.], &[2.], &mut out).is_err());
+    assert!(walk(&[10., 3., 12.], &[0.], &mut out).is_err());
+}
+#[test]
+fn stable_order() {
+    let mut out = [0.; 4];
+    rank(&[1., 1., 0., 0., 0., 2., 0., 0., 2., 0., 1., 1.], &mut out).unwrap();
+    assert_eq!(out, [3., 1., 2., 0.]);
+    assert!(rank(&[0., 0., f64::NAN], &mut out).is_err());
+}
+#[test]
+fn cursor_beyond_u64() {
+    let mut data = vec![100.];
+    for _ in 0..16 {
+        data.push(33.);
+        data.extend([1.; 32])
+    }
+    let mut out = [0.; 34];
+    let mut cursor = [32.; 16];
+    cursor[15] = 31.;
+    assert_eq!(walk(&data, &cursor, &mut out), Ok(34));
+    assert_eq!(out[33], 32.);
+}

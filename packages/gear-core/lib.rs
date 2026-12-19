@@ -1,0 +1,82 @@
+//! Numeric selection kernel. No filesystem, RNG, network or combat calls.
+mod retail;
+type Result<T> = std::result::Result<T, ()>;
+const MAX_CELLS: usize = 16_777_216;
+fn integer(x: f64) -> Result<u64> {
+    let n = x as u64;
+    if n < (1 << 53) && n as f64 == x {
+        Ok(n)
+    } else {
+        Err(())
+    }
+}
+fn index(x: f64) -> Result<usize> {
+    integer(x)?.try_into().map_err(|_| ())
+}
+
+fn advance(cursor: &mut [usize], widths: &[usize], axis: usize) -> bool {
+    cursor[axis + 1..].fill(0);
+    for j in (0..=axis).rev() {
+        cursor[j] += 1;
+        if cursor[j] < widths[j] {
+            return true;
+        }
+        cursor[j] = 0;
+    }
+    false
+}
+fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    match op {
+        1 => retail::rank(data, out),
+        2 => retail::walk(data, args, out),
+        _ => Err(()),
+    }
+}
+#[no_mangle]
+pub extern "C" fn gear_version() -> u32 {
+    1
+}
+#[cfg(target_arch = "wasm32")]
+#[no_mangle]
+pub extern "C" fn gear_alloc(n: usize) -> *mut f64 {
+    if n == 0 || n > MAX_CELLS {
+        return std::ptr::null_mut();
+    }
+    Box::into_raw(vec![0.; n].into_boxed_slice()) as *mut f64
+}
+/// # Safety
+/// Release exactly one allocation returned by gear_alloc with its original length.
+#[cfg(target_arch = "wasm32")]
+#[no_mangle]
+pub unsafe extern "C" fn gear_free(p: *mut f64, n: usize) {
+    drop(unsafe { Box::from_raw(std::ptr::slice_from_raw_parts_mut(p, n)) });
+}
+/// # Safety
+/// The two input arrays must remain valid during this synchronous call. The output
+/// must be writable and disjoint. All lengths are counts of aligned doubles.
+#[no_mangle]
+pub unsafe extern "C" fn gear_run(
+    op: u32,
+    data: *const f64,
+    n: usize,
+    args: *const f64,
+    m: usize,
+    out: *mut f64,
+    k: usize,
+) -> isize {
+    if data.is_null() || args.is_null() || out.is_null() || n.max(m).max(k) > MAX_CELLS {
+        return -1;
+    }
+    let run = || unsafe {
+        execute(
+            op,
+            std::slice::from_raw_parts(data, n),
+            std::slice::from_raw_parts(args, m),
+            std::slice::from_raw_parts_mut(out, k),
+        )
+    };
+    match std::panic::catch_unwind(run) {
+        Ok(Ok(size)) if size <= k => size as isize,
+        _ => -1,
+    }
+}
