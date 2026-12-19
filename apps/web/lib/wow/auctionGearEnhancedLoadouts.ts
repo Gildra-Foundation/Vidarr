@@ -2,9 +2,9 @@ import { gearTraversal } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { auctionEffectGroupKey, auctionEffectGroups, cheapestAuctionEffectSelection, type AuctionEffectGroup } from "./auctionGearEffects";
 import { auctionNativeItemOptions, ignoresItemContext, validAuctionItemContext, verifiedAuctionDropCurve } from "./gearItemModifiers";
-import { auctionConflictingPurchaseSlot, auctionPlanCost, auctionPlanLoadout } from "./auctionGearPlanner";
+import { auctionConflictingPurchaseSlot, auctionPlanCost } from "./auctionGearPlanner";
 import { parseAuctionGearSlots } from "./auctionGearSelection";
-import { prepareGearLoadout } from "./gearSimulation";
+import { resolveGearLoadout } from "./gearSimulation";
 import type { GearLoadoutItem } from "./gearCompatibility";
 import type { AuctionGearOption } from "./auctionGearTypes";
 
@@ -355,12 +355,10 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
           advanceAxis = Math.max(mainAxis, offAxis);
         } else {
           const { options: selected, costCopper: spentCopper } = purchase;
-          const loadout = auctionPlanLoadout(input.loadout, selected, input.specId, slots);
-          // Match the exact simulator preparation, including unique-item swaps,
-          // native variants/customization and removal of a retained off-hand.
-          prepareGearLoadout({ selections: selected, equipment: input.equipment, loadout: input.loadout, specId: input.specId });
-          loadouts.push({ options: selected, loadout, spentCopper, remainingCopper: input.budgetCopper - spentCopper,
-            removedSlots: input.loadout.filter(item => !loadout.some(final => final.slotType === item.slotType)).map(item => item.slotType) });
+          const { loadout, removedSlots } = resolveGearLoadout({
+            selections: selected, equipment: input.equipment, loadout: input.loadout, specId: input.specId,
+          }, slots);
+          loadouts.push({ options: selected, loadout, spentCopper, remainingCopper: input.budgetCopper - spentCopper, removedSlots });
         }
       } catch (error) {
         if (!(error instanceof Error) || !incompatible.has(error.message)) throw error;
