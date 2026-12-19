@@ -73,7 +73,8 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
     if(file?.read()?.id===job.id) file?.save(null);
   }
   function cleanup() {
-    for (const [id, job] of jobs) if (job.expiresAt <= now()) {
+    const cutoff = now();
+    for (const [id, job] of jobs) if (job.expiresAt <= cutoff) {
       forget(job);
       job.controller.abort(new Error("plan_timed_out"));
       if (job.status === "running" || tankWait?.job === job) {
@@ -254,9 +255,14 @@ export function createGearFarmJobStore(options: { now?: () => number; retentionM
     },
     discover(owner: string, scope: GearFarmScope, clientRequestId?: string) {
       cleanup();
-      const matches = [...jobs.values()].filter(job => job.owner === owner && job.scope && sameFarmScope(job.scope, scope) &&
-        (!clientRequestId || job.clientRequestId === clientRequestId)).reverse();
-      const job = matches.find(farmJobActive) ?? matches[0];
+      // Map iteration is oldest first. Retain the newest active match,
+      // otherwise the newest completed/cancelled request for this scope.
+      let job: Job | undefined;
+      for (const entry of jobs.values()) {
+        if (entry.owner !== owner || !entry.scope || (clientRequestId && entry.clientRequestId !== clientRequestId)) continue;
+        if (!sameFarmScope(entry.scope, scope)) continue;
+        if (!job || !farmJobActive(job) || farmJobActive(entry)) job = entry;
+      }
       return job ? view(job) : saved(owner,scope,undefined,clientRequestId);
     },
     cancel(owner: string, id: string, scope?: GearFarmScope) {
