@@ -3,10 +3,11 @@
 .sources { min-width: 0; }
 .sources > [role="tablist"] { max-width: 100%; flex-wrap: nowrap; }
 .sources [role="tab"] { min-height: var(--atlas-control-height); justify-content: center; line-height: var(--atlas-leading-snug); }
+.finder .sources [role="tab"][aria-selected=true] { background: transparent; }
 .sources [role="tab"] > span:last-child { display: inline-flex; align-items: center; gap: var(--atlas-space-2); }
 .sources [role="tab"] svg { flex: none; width: 18px; height: 18px; }
 .overview { display: grid; gap: var(--atlas-space-2); min-width: 0; padding-top: var(--atlas-space-3); border-top: 1px solid var(--atlas-line); }
-.selection { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--atlas-space-2); }
+.selection { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .count { font-size: var(--atlas-text-small); color: var(--atlas-text-muted); font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) {
   .sources > [role="tablist"] { width: 100%; }
@@ -53,7 +54,7 @@
 }
 .choice, .row[data-replacement] { padding: var(--atlas-space-2) var(--atlas-space-3); min-height: 64px; }
 .choice { display: grid; grid-template-columns: 20px 44px minmax(0, 1fr) auto; grid-template-areas: "check icon identity level"; }
-.row[data-selected="true"] { background: color-mix(in srgb, var(--atlas-accent) 6%, transparent); box-shadow: inset 2px 0 var(--atlas-accent); }
+.row[data-selected="true"] { background: color-mix(in srgb, var(--atlas-accent) 6%, transparent); box-shadow: inset 2px 0 var(--atlas-accent-2); }
 .row:has(input:enabled):hover { background: var(--atlas-accent-wash); }
 .row:has(input:focus-visible) { outline: 2px solid var(--atlas-accent-strong); outline-offset: -2px; }
 .row input { grid-area: check; margin: 0; width: 19px; height: 19px; accent-color: var(--atlas-accent); flex: none; }
@@ -86,7 +87,6 @@
 }
 .fix svg { flex: none; width: 12px; height: 12px; }
 @media (max-width: 600px) {
-  .selection { justify-content: space-between; gap: 0; }
   .selection button { padding-inline: var(--atlas-space-1); }
   .count { font-size: var(--atlas-text-meta); }
   .filters, .choice, .slotLabel, .swap { gap: var(--atlas-space-2); }
@@ -110,3 +110,41 @@
 .skeletonTitle { width: 12rem; height: 28px; margin-bottom: var(--atlas-space-2); }
 @keyframes upgradesShimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .skeleton i, .skeleton b { animation: none; } }
+
+.finder > h3 { font: 400 var(--atlas-text-h2)/1.15 var(--atlas-font-title); }
+.finder .filter { border-radius: .8rem; min-height: 44px; }
+.finder .filter[aria-pressed=true] {
+  border-color: var(--fire); color: var(--atlas-accent-2);
+  background: linear-gradient(var(--fire), transparent), var(--atlas-surface-selected);
+}
+.finder .row {
+  margin-bottom: .5rem; padding-inline: .6rem; border-radius: .9rem;
+  background: var(--atlas-glass-fill); border: 1px solid var(--atlas-glass-edge);
+}
+.finder .row:is(:hover, :focus-within) { border-color: var(--atlas-accent); }
+.finder .row:has(input:checked) { background: var(--atlas-surface-selected); border-color: var(--atlas-accent-2); }
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-motion="reduced"])) .finder .row { transition: background-color .2s, border-color .2s; }
+}
+
+.finder .selection button { justify-content: center; border-radius: .8rem; }
+.finder .filter[aria-pressed=true] > span { color: inherit; }
+.finder .row input { accent-color: var(--atlas-accent-2); }
+@container auditPage (max-width: 600px) {
+  .finder .filters {
+    display: grid; width: 100%; gap: .35rem;
+    grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  }
+  .finder .filters .filter {
+    display: grid; grid-template-rows: 1fr auto; justify-items: center;
+    gap: .2rem; padding: .5rem .2rem; font-size: var(--atlas-text-small);
+    line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere;
+  }
+  .finder .filters .filter > span { font-weight: 600; }
+  .finder .selection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+  .finder .selection .filter { grid-column: 1 / -1; }
+  .finder .selection button:not(.filter) {
+    border: 1px solid var(--atlas-glass-edge); background: var(--atlas-glass-fill);
+    font-size: var(--atlas-text-small); min-height: 44px;
+  }
+}
