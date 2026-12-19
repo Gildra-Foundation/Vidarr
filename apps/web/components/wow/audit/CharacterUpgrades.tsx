@@ -3,8 +3,6 @@
 import { useState } from "react";
 import { AtlasTabs } from "@gildra/atlas-ui/AtlasTabs";
 import { Coins, Landmark } from "lucide-react";
-import { MaterialPlaque } from "@/components/wow/shared/materialAtlas";
-import { CHARACTERS_KIT } from "@/lib/wow/charactersKit";
 import type { CharacterAuditSnapshot } from "@/lib/wow/characterAudit";
 import type { GearSourceRequest } from "./CharacterEquipment";
 import { AuctionGearOptimizer } from "./AuctionGearOptimizer";
@@ -33,7 +31,7 @@ export function CharacterUpgrades({ snapshot, snapshotKey, localePrefix, plaqueC
     setHandled(request);
     setSource(request.source);
   }
-  return <MaterialPlaque kit={CHARACTERS_KIT} className={plaqueClassName}>
+  return <div className={plaqueClassName}>
     <div className={styles.finder}>
       <h3 className={tools.title}>{c.where}</h3>
       <AtlasTabs variant="segmented" className={styles.sources} label={c.where} value={source} onChange={id => {
@@ -46,5 +44,5 @@ export function CharacterUpgrades({ snapshot, snapshotKey, localePrefix, plaqueC
           content: <AuctionGearOptimizer request={request?.source === "auction" ? request : undefined} characterSlug={snapshot.slug} snapshotKey={snapshotKey} specializationSlug={snapshot.specialization.slug} localePrefix={localePrefix} snapshot={snapshot} /> },
       ]} />
     </div>
-  </MaterialPlaque>;
+  </div>;
 }

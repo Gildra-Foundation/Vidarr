@@ -232,3 +232,31 @@
 
 .find { display: flex; flex-wrap: wrap; gap: var(--atlas-space-2); margin-top: var(--atlas-space-3); padding-top: var(--atlas-space-2); border-top: 1px solid var(--atlas-line); }
 .find button { flex: 1 0 auto; justify-content: center; background: var(--atlas-accent-wash); }
+
+/* The account keeps both slot columns alongside the character at all widths. */
+.arcana { scroll-margin-top: calc(var(--atlas-header-height, 108px) + 1rem); }
+.arcana h2 { margin: 0 0 1.25rem; font: 400 var(--atlas-text-h2)/1.1 var(--atlas-font-title); }
+.arcana .stats, .arcana .item {
+  background: var(--atlas-glass-fill); border: 1px solid var(--atlas-glass-edge);
+  border-radius: .9rem; box-shadow: var(--atlas-glass-inset);
+}
+.arcana .stats dd { color: var(--atlas-accent-2); }
+.arcana .doll { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "left figure right"; }
+.arcana .column { gap: .5rem; }
+.arcana .item { min-height: 64px; }
+.arcana .item:is(:hover, :focus-visible, [aria-pressed=true]) {
+  border-color: var(--item-quality);
+  background: color-mix(in srgb, var(--item-quality) 10%, var(--atlas-bg));
+}
+.arcana .figure[data-figure] {
+  height: auto; min-height: 400px; border-radius: 1.5rem; border: 1px solid var(--atlas-glass-edge);
+  background: radial-gradient(ellipse at center, var(--fire), var(--atlas-bg) 85%),
+              url("/assets/wow/loading/transmog-wardrobe-20261106-portrait.webp") center / cover;
+}
+.arcana .figure[data-figure] .stage { display: block; }
+.arcana .figure > [data-flat] { inset: auto auto .6rem 50%; transform: translateX(-50%); }
+@container auditPage (max-width: 760px) {
+  .arcana .doll { grid-template-columns: 52px minmax(0, 1fr) 52px; gap: .4rem; }
+  .arcana .item { grid-template-columns: 44px; justify-content: center; padding: 3px; min-height: 52px; }
+  .arcana :is(.itemCopy, .itemMeta) { display: none; }
+}
