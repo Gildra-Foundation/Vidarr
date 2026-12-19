@@ -52,3 +52,29 @@
 @keyframes toolSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; } .progress > i { transition: none; } }
 @media (max-width: 600px) { .field, .fields > .actions, .head > .actions { flex-basis: 100%; } }
+
+/* Shared actions and native fields for both gear sources. */
+.tool:is([data-auction-gear], [data-gear-farm]) {
+  .field { gap: .45rem; }
+  .field :is(input, select), .field :global(.ui-select) {
+    border-radius: .8rem; color: var(--atlas-text-strong);
+    background-color: var(--atlas-surface-sunken); border-color: var(--atlas-glass-edge);
+  }
+  .field :is(input, select) { min-height: 46px; font-size: 1rem; }
+  .field select { padding-inline-end: 2rem; }
+  .field :is(input, select):focus-visible { outline: 2px solid var(--atlas-accent-2); }
+  .actions .findGear:global(.ui-button) {
+    min-height: 46px; max-width: 100%; padding: .7rem 1.25rem;
+    color: var(--atlas-accent-2); font-weight: 600; border: 1px solid var(--atlas-accent-2);
+    background: linear-gradient(var(--fire), transparent), var(--atlas-surface-selected);
+    box-shadow: var(--atlas-glass-inset); border-radius: .9rem;
+  }
+  .actions .findGear:enabled:hover { box-shadow: var(--atlas-glass-inset), 0 0 1rem var(--fire); }
+  .actions .findGear:disabled {
+    color: var(--atlas-text-muted); background: var(--atlas-glass-fill); opacity: 1;
+    border-color: var(--atlas-glass-edge);
+  }
+  @container auditPage (max-width: 600px) {
+    .fields > .actions, .actions .findGear { width: 100%; }
+  }
+}
