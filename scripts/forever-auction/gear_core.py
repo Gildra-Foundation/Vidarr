@@ -1,0 +1,156 @@
+"""In-process Rust selection over a job-local, immutable market index."""
+from array import array
+from collections import Counter
+import ctypes
+from functools import lru_cache
+import os
+from pathlib import Path
+import sys
+
+from player_gear import EMPTY, SLOTS
+
+N = len(SLOTS)
+DEFAULT = Path(__file__).with_name("libgear.so")
+
+
+@lru_cache(maxsize=2)
+def _load(path):
+    lib = ctypes.CDLL(path)
+    if lib.gear_version() != 1:
+        raise RuntimeError("Unexpected gear kernel ABI")
+    lib.gear_run.argtypes = [ctypes.c_uint32] + [ctypes.c_void_p, ctypes.c_size_t] * 3
+    lib.gear_run.restype = ctypes.c_ssize_t
+    return lib
+
+
+def library():
+    path = os.environ.get("GILDRA_GEAR_LIBRARY")
+    if path is None:
+        path = str(DEFAULT) if DEFAULT.is_file() else ""
+    return _load(path) if path else None
+
+
+class UnsupportedMarket(Exception):
+    """The original interpreter handles markets outside the compact format."""
+
+
+def build(player, book, options, budget):
+    lib = library()
+    if not lib or not options or budget >= 2**53-1:
+        return None
+    try:
+        return Market(lib, player, book, options, budget)
+    except UnsupportedMarket:
+        return None
+
+
+class Market:
+    def __init__(self, lib, player, book, options, budget):
+        self.lib = lib
+        self.player = player
+        self.options = options
+        self.items = sorted({EMPTY, *player.original, *(v for values in options.values() for v in values)})
+        self.ids = {item: i for i, item in enumerate(self.items)}
+        self.stats = None
+        counts = Counter()
+        for w, count in player.owned.items():
+            counts[w.variant] += count
+        variants = {}
+        products = {}
+        classes = {}
+        prices = array("d")
+        rows = array("d")
+        improvements = getattr(book, "improvements", None)
+
+        # A WoW equipment variant can occupy at most two slots. Buy out
+        # whole lots using the same quantity-aware quote as the final receipt.
+        def quote(variant, n):
+            value = book.quote(variant, n)
+            return min(value[0], budget+1) if value else -1
+
+        def product_group(w):
+            if not improvements or not w.enchant:
+                return 0
+            keys = tuple(sorted(improvements.choices(player, w).get(w.enchant, ())))
+            if not keys:
+                return 0
+            if keys not in classes:
+                if any(k in products for k in keys):
+                    # Overlapping, nonidentical sets require shared inventory allocation.
+                    raise UnsupportedMarket()
+                classes[keys] = len(classes)+1
+                products.update(dict.fromkeys(keys, classes[keys]))
+                units = []
+                for price, _, quantity in sorted(o for k in keys for o in improvements.prices[k]):
+                    units.extend([min(price, budget+1)] * min(quantity, N-len(units)))
+                    if len(units) == N:
+                        break
+                prices.extend(units + [-1]*(N-len(units)))
+            return classes[keys]
+
+        for w in self.items:
+            v = w.variant
+            if v not in variants:
+                variants[v] = len(variants), quote(v, 1), quote(v, 2)
+            variant, one, two = variants[v]
+            record = player.catalog.items.get(w.base, {})
+            info = record.get("scalingOptions", {}).get("0", {})
+            effect = any(record.get(k) for k in ("itemEffects", "setId", "procRate"))
+            rows.extend((w.base, bool(record.get("unique")), record.get("limitCategory") or 0,
+                         record.get("handType") == 4, player.owned[w], variant, counts[v],
+                         one, two, bool(w.enchant), product_group(w),
+                         info.get("ilvl", 0) if effect else -1, info.get("unroundedDps", 0)))
+        self.table = array("d", [budget, len(self.items), len(classes)])
+        self.table.extend(self.ids[w] for w in player.original)
+        self.table.extend(rows)
+        self.table.extend(prices)
+        self.data = self._domains(options)
+        if len(self.data) > 16_777_216:
+            raise UnsupportedMarket()
+
+    def _domains(self, options):
+        data = self.table[:]
+        data.append(len(options))
+        for slot, values in options.items():
+            data.extend((slot, len(values)))
+            data.extend(self.ids[v] for v in values)
+        return data
+
+    def _call(self, op, data, args, size):
+        out = array("d", [0.]) * size
+        n = self.lib.gear_run(op, *data.buffer_info(), *args.buffer_info(), *out.buffer_info())
+        if not 0 <= n <= size:
+            raise RuntimeError("Invalid gear kernel response")
+        return out[:n]
+
+    def _gear(self, values):
+        return tuple(self.items[int(i)] for i in values)
+
+    def quick(self, options, weights, weapon_weights, limit, model):
+        indices = model.indices if model else ()
+        args = array("d", (limit, sys.version_info >= (3, 12), len(indices),
+                           len(model.axes) if model else 0, len(model.curves) if model else 0))
+        args.extend(weapon_weights.get(i, 0) for i in range(14, 17))
+        if model:
+            args.extend(weights[i] for i in indices)
+            for _, lo, hi in model.axes:
+                args.extend((lo, hi))
+            args.extend(model.means)
+            args.append(model.interpolate({}))
+            for curve in model.curves:
+                args.extend((indices.index(curve.stat), model._local_slopes.get(curve.stat, 0), len(curve.knots)))
+                for knot in curve.knots:
+                    args.extend(knot)
+        else:
+            args.extend((0, 0))
+        if self.stats is None:
+            self.stats = [self.player.ranking_stats(w) for w in self.items]
+        for stats in self.stats:
+            args.append(sum(weights.get(i, 0)*v for i, v in stats.items()))
+            if indices:
+                args.extend(stats.get(i, 0) for i in indices)
+        data = self.data if options is self.options else self._domains(options)
+        result = self._call(3, data, args, limit*N)
+        if not result or len(result) % N:
+            raise RuntimeError("Invalid preview length")
+        return [self._gear(result[i:i+N]) for i in range(0, len(result), N)]

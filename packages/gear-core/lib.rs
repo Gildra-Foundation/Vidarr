@@ -1,4 +1,6 @@
 //! Numeric selection kernel. No filesystem, RNG, network or combat calls.
+#[cfg(not(target_arch = "wasm32"))]
+mod forever;
 mod retail;
 type Result<T> = std::result::Result<T, ()>;
 const MAX_CELLS: usize = 16_777_216;
@@ -29,6 +31,8 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
     match op {
         1 => retail::rank(data, out),
         2 => retail::walk(data, args, out),
+        #[cfg(not(target_arch = "wasm32"))]
+        3..=4 => forever::run(op, data, args, out),
         _ => Err(()),
     }
 }

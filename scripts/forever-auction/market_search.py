@@ -7,6 +7,7 @@ import gzip
 import hashlib
 from combat_batches import Battles, CombatPool, WINDOW, batch, survivors
 from encounters import apply
+import gear_core
 import stat_corners
 import stat_curves
 import swap_calibration
@@ -372,8 +373,12 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
 
         errors = stat_corners.weight_errors(details)
 
+    native = gear_core.build(player, book, options, budget) if domain_size > limit or not direct else None
+
     def preview(domain, replay_quick=False):
         def propose(coefficients, calibration=None):
+            if native:
+                return native.quick(domain, coefficients, weapon_weights, limit, calibration)
             return quick_baskets(player,book,domain,coefficients,budget,limit,weapon_weights,calibration)
         if not direct and model is None:
             return propose(weights)
