@@ -7,18 +7,18 @@ import { foreverRecordPath } from "@/lib/forever/database/contract";
 import styles from "./dashboard.module.css";
 
 export function useSnapshot(hero:Hero|undefined, ru:boolean) {
-  const [snapshot,setSnapshot] = useState<CharacterAuditSnapshot|null>();
+  const [result,setResult] = useState<{id:string;ru:boolean;snapshot:CharacterAuditSnapshot|null}>();
   const id = hero?.id;
   useEffect(()=>{
     if (!id) return;
     const controller = new AbortController();
     fetch("/api/wow/characters/"+id,{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({locale:ru?"ru":"en"}),signal:controller.signal})
-      .then(r=>r.json()).then(data=>{if (!controller.signal.aborted) setSnapshot(data.snapshot??null);})
-      .catch(()=>{if (!controller.signal.aborted) setSnapshot(null);});
+      .then(r=>r.json()).then(data=>{if (!controller.signal.aborted) setResult({id,ru,snapshot:data.snapshot??null});})
+      .catch(()=>{if (!controller.signal.aborted) setResult({id,ru,snapshot:null});});
     return ()=>controller.abort();
   },[id,ru]);
-  return snapshot;
+  return result && result.id===id && result.ru===ru ? result.snapshot : undefined;
 }
 
 export function RetailGear({snapshot,ru,id}:{snapshot?:CharacterAuditSnapshot|null;ru:boolean;id:string}) {
