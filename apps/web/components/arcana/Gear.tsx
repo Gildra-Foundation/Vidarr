@@ -34,7 +34,7 @@ export function RetailGear({snapshot,ru,id}:{snapshot?:CharacterAuditSnapshot|nu
   </>;
 }
 
-const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
+export const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
 type Equipped = ForeverRecord["name"] & Pick<ForeverRecord,"level"|"quality"|"localIcon"|"icon"|"attributes"|"requiredLevel">;
 type Player = { equipment?: {items?: {id?:number}[]} };
 export function ForeverGear({hero,ru}:{hero:Hero;ru:boolean}) {
