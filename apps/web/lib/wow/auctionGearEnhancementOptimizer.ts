@@ -1,4 +1,4 @@
-import { gearDomain, gearNumbers, symbols } from "./auctionGearCore";
+import { gearDomain, gearNumbers, gearReceiptRank, symbols } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { enhancementOrder, enhancementShortlist } from "./auctionEnhancementOrder";
 import { midnightGemPrices } from "./auctionMidnightGemPrices";
@@ -34,9 +34,7 @@ export type ValuePrecisionContenders<T> = { lower?: T; upper?: T };
 
 /** Order priced configurations with positive gains against the same baseline. */
 export function compareAuctionEnhancementValue(a: MeasuredConfiguration, b: MeasuredConfiguration, baselineDps: number) {
-  const aCost = a.configuration.totalCopper!, bCost = b.configuration.totalCopper!;
-  return aCost / (a.simulation.dps - baselineDps) - bCost / (b.simulation.dps - baselineDps) ||
-    b.simulation.dps - a.simulation.dps || aCost - bCost || a.configuration.key.localeCompare(b.configuration.key);
+  return gearReceiptRank(a,b,"value",baselineDps);
 }
 
 /** Cost / gain depends on the shared baseline. Nominate the best receipt at
@@ -46,10 +44,9 @@ export function trackValuePrecision<T>(best: ValuePrecisionContenders<T>, candid
   measured: (value: T) => MeasuredConfiguration, baseline: GearPlanSimulation) {
   const row = measured(candidate);
   for (const side of ["lower", "upper"] as const) {
-    const reference = baseline.dps + (side === "lower" ? -1.96 : 1.96) * baseline.dpsError;
-    if (row.simulation.dps <= reference || row.configuration.totalCopper === null) continue;
     const prior = best[side];
-    if (!prior || compareAuctionEnhancementValue(row, measured(prior), reference) < 0) best[side] = candidate;
+    if (gearReceiptRank(row,prior ? measured(prior) : undefined,side,baseline.dps,baseline.dpsError)<0)
+      best[side] = candidate;
   }
 }
 
@@ -788,13 +785,8 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
   let confirmed = checkpoint.confirmed;
   let bestValueConfirmed = checkpoint.bestValueConfirmed, bestDpsConfirmed = checkpoint.bestDpsConfirmed;
   let bestMeasuredDps = checkpoint.bestMeasuredDps, secondMeasuredDps = checkpoint.secondMeasuredDps, thirdMeasuredDps = checkpoint.thirdMeasuredDps;
-  const score = (f: typeof finalists[number], objective: "dps" | "value") => {
-    if (objective !== "value") return f.simulation.dps;
-    const gain = f.simulation.dps - baselineDps!;
-    return f.configuration.totalCopper === 0 ? gain > 0 ? Infinity : gain < 0 ? -Infinity : 0 : gain / f.configuration.totalCopper!;
-  };
-  const rankFor = (objective: "dps" | "value") => (a: typeof finalists[number], b: typeof finalists[number]) => score(b,objective)-score(a,objective) || b.simulation.dps-a.simulation.dps ||
-    a.configuration.totalCopper!-b.configuration.totalCopper! || a.configuration.key.localeCompare(b.configuration.key);
+  const rankFor = (objective: "dps" | "value") => (a: typeof finalists[number], b: typeof finalists[number]) =>
+    gearReceiptRank(a,b,objective === "value" ? "screen" : "dps",baselineDps);
   const rank = rankFor(input.objective ?? "dps"), rankValue = rankFor("value"), rankDps = rankFor("dps");
   for (const reason of checkpoint.reasons ?? []) if(!exact || reason!=="market_unverified")reasons.add(reason);
   const configurations: PricedEnhancementConfiguration[] = [];

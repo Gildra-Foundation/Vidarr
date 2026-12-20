@@ -48,3 +48,24 @@ test("Jewels, professions, progressive stock and exact budget resume at the same
   }
   assert.deepEqual([pages,calls,digest.digest("hex")],[241,1527,"6f20752d29d4c4d7d32659ceb74fc1885047867a8941a3ef3a6bf61af684a52f"]);
 });
+
+test("Confirmed improvement per gold keeps both confidence endpoints and exact tie rules",async()=>{
+  const {compareAuctionEnhancementValue,trackValuePrecision}=await import("../../../lib/wow/auctionGearEnhancementOptimizer.ts");
+  const baseline=score(1079.625);
+  const rows=Array.from({length:48},(_,i)=>({configuration:{key:String(99-i),totalCopper:[0,1,3,7,9,10,1e9][i%7]},simulation:score(1080+(i%6)/64)}));
+  const order=ref=>(a,b)=>{
+    const x=a.configuration.totalCopper,y=b.configuration.totalCopper;
+    return x/(a.simulation.dps-ref)-y/(b.simulation.dps-ref) || b.simulation.dps-a.simulation.dps ||
+      x-y || a.configuration.key.localeCompare(b.configuration.key);
+  };
+  const endpoints={};
+  for (const a of rows) {
+    for(const b of rows) assert.equal(compareAuctionEnhancementValue(a,b,baseline.dps),order(baseline.dps)(a,b));
+    trackValuePrecision(endpoints,a,row=>row,baseline);
+    const prefix=rows.slice(0,rows.indexOf(a)+1);
+    for(const [side,factor] of [["lower",-1.96],["upper",1.96]]){
+      const reference=baseline.dps+factor*baseline.dpsError;
+      assert.equal(endpoints[side],prefix.filter(x=>x.simulation.dps>reference).sort(order(reference))[0]);
+    }
+  }
+});

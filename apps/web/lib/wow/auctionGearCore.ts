@@ -190,3 +190,23 @@ export function gearDomain(radices: readonly number[]) {
     },
   };
 }
+
+type Receipt = { comparison?:{deltaDps:number}; simulation:{dps:number}; configuration:{key:string; totalCopper:number|null} };
+const ranking = {dps:0,stored:0,scenarioDps:0,screen:1,value:2,scenario:3,tie:4,confirmed:5,lower:6,upper:7} as const;
+
+/** The native score determines whether a key tiebreaker is needed. Stored
+ * intermediate leaders use binary order, public receipts use locale order. */
+export function gearReceiptRank(a:Receipt,b:Receipt|undefined,mode:keyof typeof ranking,base = 0,error = 0,
+  confirmed?:readonly [boolean,boolean]) {
+  const binary=mode==="stored" || mode==="confirmed";
+  const delta=mode==="scenarioDps" || mode==="scenario";
+  const values = Float64Array.of(ranking[mode],
+    delta ? a.comparison!.deltaDps : a.simulation.dps,a.configuration.totalCopper ?? -1,
+    delta ? b!.comparison!.deltaDps : b?.simulation.dps ?? 0,b?.configuration.totalCopper ?? -1,
+    base,error,confirmed ? Number(confirmed[0]) : a.comparison?.deltaDps ?? 0,
+    confirmed ? Number(confirmed[1]) : b?.comparison?.deltaDps ?? 0);
+  const score=gearNumbers(33,values,[],1)[0];
+  if(score || !b) return score;
+  const x=a.configuration.key,y=b.configuration.key;
+  return binary ? (x<y ? -1 : x>y ? 1 : 0) : x.localeCompare(y);
+}

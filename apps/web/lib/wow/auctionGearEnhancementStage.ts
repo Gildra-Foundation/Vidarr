@@ -1,3 +1,4 @@
+import { gearReceiptRank } from "./auctionGearCore";
 import { professionEligibility, type CharacterProfessions } from "./characterProfessions";
 import { createHash } from 'node:crypto';
 import { auctionEnhancementCatalogInfo, auctionEnhancementRecords, lookupInstalled, resolveExactEnhancements, type EnhancementRecord } from './auctionEnhancementCatalog';
@@ -56,11 +57,7 @@ const normalized = (record: EnhancementRecord): Enhancement => ({ ...record,
 export function auctionEnhancementScenarioFinalists(recommendations: AuctionEnhancedRecommendation[], objective: 'dps' | 'value') {
   const confirmed = recommendations.filter(row => row.comparison.deltaDps > 0 && row.comparison.uncertainty.significant);
   const rank = (mode: 'dps' | 'value') => (a: AuctionEnhancedRecommendation, b: AuctionEnhancedRecommendation) => {
-    if (mode === 'value' && a.comparison.deltaDps > 0 && b.comparison.deltaDps > 0) {
-      const difference = a.configuration.totalCopper! / a.comparison.deltaDps - b.configuration.totalCopper! / b.comparison.deltaDps;
-      if (difference) return difference;
-    }
-    return b.comparison.deltaDps - a.comparison.deltaDps || a.configuration.totalCopper! - b.configuration.totalCopper! || a.configuration.key.localeCompare(b.configuration.key);
+    return gearReceiptRank(a,b,mode==="value" ? "scenario" : "scenarioDps");
   };
   const requested = [...recommendations].sort(rank(objective))[0];
   const value = [...confirmed].sort(rank('value'))[0], dps = [...confirmed].sort(rank('dps'))[0];

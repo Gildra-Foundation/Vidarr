@@ -100,3 +100,60 @@ pub fn screen(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(n)
 }
+
+// Preserve the direction of each ratio: the cheap screening pass compares
+// gain/cost, while precise measurements use cost/gain. Their rounding can
+// differ at the last bit. Keys use the caller's existing collation on ties.
+pub fn rank_receipts(data: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[mode, a, x, b, y, base, error, flag_a, flag_b] = data else {
+        return Err(());
+    };
+    let answer = out.first_mut().ok_or(())?;
+    let nonzero = |v: f64| v != 0. && !v.is_nan();
+    let fallback = |diff: f64| {
+        if nonzero(diff) {
+            diff
+        } else if a != b {
+            b - a
+        } else {
+            x - y
+        }
+    };
+    let value = |gain: f64, cost: f64| {
+        if cost != 0. {
+            gain / cost
+        } else if gain > 0. {
+            f64::INFINITY
+        } else if gain < 0. {
+            f64::NEG_INFINITY
+        } else {
+            0.
+        }
+    };
+    *answer = match super::index(mode)? {
+        0 => fallback(0.),
+        1 => fallback(value(b - base, y) - value(a - base, x)),
+        2 => fallback(x / (a - base) - y / (b - base)),
+        3 => fallback(if a > 0. && b > 0. { x / a - y / b } else { 0. }),
+        4 => {
+            if flag_a != flag_b {
+                flag_b - flag_a
+            } else {
+                fallback(x - y)
+            }
+        }
+        5 => fallback(x / flag_a - y / flag_b),
+        6 | 7 => {
+            let reference = base + if mode == 6. { -1.96 } else { 1.96 } * error;
+            if a <= reference || x < 0. {
+                1.
+            } else if y < 0. {
+                -1.
+            } else {
+                fallback(x / (a - reference) - y / (b - reference))
+            }
+        }
+        _ => return Err(()),
+    };
+    Ok(1)
+}

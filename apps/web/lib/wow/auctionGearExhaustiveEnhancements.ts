@@ -1,3 +1,4 @@
+import { gearReceiptRank } from "./auctionGearCore";
 import "server-only";
 import { cappedJewelryLevel } from "./auctionRingRatings";
 import { observeAuctionEquipment, type EquipmentLeaders } from "./auctionGearPlanner";
@@ -30,12 +31,10 @@ type PrecisionPass = {
 };
 const confirmedGain = (row: Receipt) => row.comparison.deltaDps > 0 && row.comparison.uncertainty.significant;
 function rankMeasured(a: Receipt, b: Receipt) {
-  return b.simulation.dps - a.simulation.dps || a.configuration.totalCopper! - b.configuration.totalCopper! ||
-    a.configuration.key.localeCompare(b.configuration.key);
+  return gearReceiptRank(a,b,"dps");
 }
 function rankTied(a: Receipt, b: Receipt) {
-  return Number(confirmedGain(b)) - Number(confirmedGain(a)) ||
-    a.configuration.totalCopper! - b.configuration.totalCopper! || rankMeasured(a, b);
+  return gearReceiptRank(a,b,"tie",0,0,[confirmedGain(a),confirmedGain(b)]);
 }
 // With the global peak fixed, a confirmed value winner is either the cheapest
 // tied gain (highest DPS at that cost), or the best confirmed gain outside its
@@ -136,11 +135,8 @@ type Input = Omit<StageInput, "finalists" | "state"> & {
 const canonical = (value: unknown): unknown => Array.isArray(value) ? value.map(canonical) : value && typeof value === "object"
   ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)).map(([key, item]) => [key, canonical(item)])) : value;
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(canonical(value))).digest("hex");
-const betterDps = (candidate: Leader, previous?: Leader) => !previous || candidate.recommendation.simulation.dps > previous.recommendation.simulation.dps ||
-  candidate.recommendation.simulation.dps === previous.recommendation.simulation.dps &&
-  (candidate.recommendation.configuration.totalCopper! < previous.recommendation.configuration.totalCopper! ||
-    candidate.recommendation.configuration.totalCopper === previous.recommendation.configuration.totalCopper &&
-    candidate.recommendation.configuration.key < previous.recommendation.configuration.key);
+const betterDps = (candidate: Leader, previous?: Leader) => !previous ||
+  gearReceiptRank(candidate.recommendation,previous.recommendation,"stored")<0;
 type FinalistAliases = { engine: string; byOption: Map<string, string> };
 function finalistAliases(options: AuctionGearOption[], engine: string): FinalistAliases {
   const groups = new Map<string, AuctionGearOption[]>();
@@ -202,9 +198,8 @@ function consider(state: Ranking, candidate: Leader, retainPair: boolean, known?
   if (recommendation.comparison.deltaDps <= 0 || !recommendation.comparison.uncertainty.significant) return;
   if (valueBaseline) trackValuePrecision(state.valuePrecision ??= {}, candidate, row => row.recommendation, valueBaseline);
   if (betterDps(candidate, state.dps)) state.dps = candidate;
-  const score = recommendation.configuration.totalCopper / recommendation.comparison.deltaDps;
-  const prior = state.value ? state.value.recommendation.configuration.totalCopper! / state.value.recommendation.comparison.deltaDps : Infinity;
-  if (score < prior || score === prior && betterDps(candidate, state.value)) state.value = candidate;
+  const previous = state.value?.recommendation;
+  if (!previous || gearReceiptRank(recommendation,previous,"confirmed")<0) state.value = candidate;
 }
 function recommendations(state: AuctionGearExhaustiveEnhancementState, objective: Input["objective"]) {
   const candidates = [objective === "value" ? state.value : state.dps, state.measured, state.value, state.dps];
