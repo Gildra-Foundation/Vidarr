@@ -157,3 +157,107 @@ pub fn rank_receipts(data: &[f64], out: &mut [f64]) -> Result<usize> {
     };
     Ok(1)
 }
+
+// One transition per measurement. Row 0 is the candidate, then the three
+// observed DPS receipts, value, DPS, preferred, lower/upper endpoint and
+// the visible shortlist. The caller supplies stable locale key ordinals.
+pub fn leaders(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[base, error, objective, exact, endpoints, limit, se] = args else {
+        return Err(());
+    };
+    let limit = super::index(limit)?;
+    if !(1..=3).contains(&limit) || data.len() < 27 || data.len() % 3 != 0 || out.len() < 8 + limit
+    {
+        return Err(());
+    }
+    let score = |i: usize| data[i * 3];
+    let price = |i: usize| data[i * 3 + 1];
+    let key = |i: usize| data[i * 3 + 2];
+    let active = |i: usize| price(i) >= 0.;
+    let cmp = |a: usize, b: usize, mode: f64| {
+        let mut v = [0.];
+        // All internal callers have a fixed mode and an exact-sized output.
+        let _ = rank_receipts(
+            &[
+                mode,
+                score(a),
+                price(a),
+                score(b),
+                price(b),
+                base,
+                error,
+                0.,
+                0.,
+            ],
+            &mut v,
+        );
+        if v[0] == 0. {
+            key(a) - key(b)
+        } else {
+            v[0]
+        }
+    };
+    let order = |a: &usize, b: &usize, mode: f64| {
+        cmp(*a, *b, mode)
+            .partial_cmp(&0.)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    };
+    let insert = |rows: &mut Vec<usize>, top: bool| {
+        if let Some(old) = rows.iter_mut().find(|&&mut i| key(i) == key(0)) {
+            if if top {
+                cmp(0, *old, 0.) < 0.
+            } else {
+                price(0) < price(*old)
+            } {
+                *old = 0
+            }
+        } else {
+            rows.push(0)
+        }
+    };
+    let idx = |i: usize| if active(i) { i as f64 } else { -1. };
+    for i in 1..=8 {
+        out[i - 1] = idx(i)
+    }
+    if exact != 0. && (!active(3) || cmp(0, 3, 0.) <= 0.) {
+        let mut top: Vec<_> = (1..=3).filter(|&i| active(i)).collect();
+        insert(&mut top, true);
+        top.sort_by(|a, b| order(a, b, 0.));
+        out[..3].fill(-1.);
+        for (r, i) in out[..3].iter_mut().zip(top) {
+            *r = i as f64
+        }
+    }
+    if error >= 0. && score(0) - base > margin(error, se) {
+        for (i, mode) in [(4, 1.), (5, 0.)] {
+            if !active(i) || cmp(0, i, mode) < 0. {
+                out[i - 1] = 0.;
+            }
+        }
+        out[5] = if objective == 1. { out[3] } else { out[4] };
+        if endpoints != 0. {
+            for i in [7, 8] {
+                if cmp(0, i, (i - 1) as f64) < 0. {
+                    out[i - 1] = 0.;
+                }
+            }
+        }
+    }
+    let mut list: Vec<_> = (9..data.len() / 3).collect();
+    insert(&mut list, false);
+    list.sort_by(|a, b| order(a, b, objective));
+    list.truncate(limit);
+    if out[5] >= 0. {
+        let confirmed = out[5] as usize;
+        if !list.iter().any(|&i| key(i) == key(confirmed)) {
+            list.truncate(limit - 1);
+            list.push(confirmed);
+            list.sort_by(|a, b| order(a, b, objective));
+        }
+    }
+    let n = 8 + list.len();
+    for (r, i) in out[8..].iter_mut().zip(list) {
+        *r = i as f64
+    }
+    Ok(n)
+}

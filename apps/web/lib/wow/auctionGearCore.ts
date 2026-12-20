@@ -267,3 +267,21 @@ export function enchantPairTable(axes: {socket: number | null; retained: boolean
   }
   return data;
 }
+
+/** One native transition returns references to the original stored receipts.
+ * Only Node collation crosses the boundary, never the serialized loadouts. */
+export function gearReceiptLeaders<T extends Receipt & {simulation:{dpsError:number}}>(
+  candidate:T, prior:(T|undefined)[], finalists:T[], base:number, error:number, value:boolean,
+  exact:boolean, endpoints:boolean, limit:number) {
+  const receipts = [candidate,...prior,...finalists];
+  const keys = [...new Set(receipts.flatMap(r=>r ? [r.configuration.key] : []))].sort((a,b)=>a.localeCompare(b));
+  const rows = new Float64Array(3*receipts.length);
+  let p = 0;
+  for (const r of receipts) {
+    rows[p++] = r?.simulation.dps ?? 0;
+    rows[p++] = r?.configuration.totalCopper ?? -1;
+    rows[p++] = r ? keys.indexOf(r.configuration.key) : -1;
+  }
+  const ranks = gearNumbers(67,rows,[base,error,Number(value),Number(exact),Number(endpoints),limit,candidate.simulation.dpsError],8+limit);
+  return {leaders:Array.from(ranks.subarray(0,8),i=>receipts[i]),finalists:Array.from(ranks.subarray(8),i=>receipts[i]!)};
+}

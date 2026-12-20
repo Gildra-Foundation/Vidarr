@@ -1,5 +1,5 @@
 import { isCatalogChoice } from "./auctionEnhancementCatalog";
-import { enchantPairTable, gearDomain, gearNumbers, gearReceiptRank, symbols } from "./auctionGearCore";
+import { enchantPairTable, gearDomain, gearNumbers, gearReceiptRank, gearReceiptLeaders, symbols } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { enhancementOrder, enhancementShortlist } from "./auctionEnhancementOrder";
 import { midnightGemPrices } from "./auctionMidnightGemPrices";
@@ -663,9 +663,6 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
   let confirmed = checkpoint.confirmed;
   let bestValueConfirmed = checkpoint.bestValueConfirmed, bestDpsConfirmed = checkpoint.bestDpsConfirmed;
   let bestMeasuredDps = checkpoint.bestMeasuredDps, secondMeasuredDps = checkpoint.secondMeasuredDps, thirdMeasuredDps = checkpoint.thirdMeasuredDps;
-  const rankFor = (objective: "dps" | "value") => (a: typeof finalists[number], b: typeof finalists[number]) =>
-    gearReceiptRank(a,b,objective === "value" ? "screen" : "dps",baselineDps);
-  const rank = rankFor(input.objective ?? "dps"), rankValue = rankFor("value"), rankDps = rankFor("dps");
   for (const reason of checkpoint.reasons ?? []) if(!exact || reason!=="market_unverified")reasons.add(reason);
   const configurations: PricedEnhancementConfiguration[] = [];
   let simulations = 0, visited = 0;
@@ -1051,40 +1048,18 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
         checkpoint.seedSelections = seeds; checkpoint.nextSeed = 0;
       }
       if (finalists.some(f=>f.simulation.engine !== simulation.engine)) throw new Error("simulation_version_changed");
-      const existing = finalists.findIndex(f=>f.configuration.key===config.key);
-      if (existing < 0) finalists.push({configuration:config,simulation});
-      else if (config.totalCopper! < finalists[existing].configuration.totalCopper!) finalists[existing] = {configuration:config,simulation};
-      if (exact) {
-        const candidate = {configuration: config, simulation};
-        if (!thirdMeasuredDps || rankDps(candidate, thirdMeasuredDps) <= 0) {
-          const top = [bestMeasuredDps, secondMeasuredDps, thirdMeasuredDps]
-            .filter((row): row is typeof candidate => Boolean(row));
-          // Multiple scrolls can apply the same native enchant. Compare their
-          // receipts before replacing that finalist with a different purchase.
-          const previous = top.findIndex(row => row.configuration.key === config.key);
-          if (previous < 0) top.push(candidate);
-          else if (rankDps(candidate, top[previous]) < 0) top[previous] = candidate;
-          [bestMeasuredDps, secondMeasuredDps, thirdMeasuredDps] = top.sort(rankDps);
-        }
-      }
-      if (baseline) {
-        if (baseline.engine !== simulation.engine) throw new Error("simulation_version_changed");
-        const comparison = compareGearSimulationResults(baseline, simulation);
-        const candidate = {configuration:config,simulation};
-        if (comparison.deltaDps > 0 && comparison.uncertainty.significant) {
-          if (input.valuePrecision) trackValuePrecision(checkpoint.valuePrecision ??= {}, candidate, row => row, baseline);
-          if (!bestValueConfirmed || rankValue(candidate,bestValueConfirmed) < 0) bestValueConfirmed = candidate;
-          if (!bestDpsConfirmed || rankDps(candidate,bestDpsConfirmed) < 0) bestDpsConfirmed = candidate;
-          confirmed = input.objective === "value" ? bestValueConfirmed : bestDpsConfirmed;
-        }
-      }
+      if (baseline && baseline.engine !== simulation.engine) throw new Error("simulation_version_changed");
+      const next = gearReceiptLeaders<MeasuredConfiguration>({configuration:config,simulation},
+        [bestMeasuredDps,secondMeasuredDps,thirdMeasuredDps,bestValueConfirmed,bestDpsConfirmed,confirmed,
+          checkpoint.valuePrecision?.lower,checkpoint.valuePrecision?.upper],
+        finalists,baselineDps ?? 0,baseline?.dpsError ?? -1,input.objective === "value",exact,!!input.valuePrecision,bounds.finalists);
+      const [first,second,third,value,dps,preferred,lower,upper] = next.leaders;
+      bestMeasuredDps = first; secondMeasuredDps = second; thirdMeasuredDps = third;
+      bestValueConfirmed = value; bestDpsConfirmed = dps; confirmed = preferred;
+      if (lower) (checkpoint.valuePrecision ??= {}).lower = lower;
+      if (upper) (checkpoint.valuePrecision ??= {}).upper = upper;
       if (exact) input.onMeasured?.(config, simulation);
-      finalists.sort(rank);
-      finalists.length = Math.min(finalists.length,bounds.finalists);
-      if (confirmed && !finalists.some(f=>f.configuration.key === confirmed!.configuration.key)) {
-        if (finalists.length === bounds.finalists) finalists.pop();
-        finalists.push(confirmed); finalists.sort(rank);
-      }
+      finalists.splice(0,finalists.length,...next.finalists);
     }
     advance();
   }

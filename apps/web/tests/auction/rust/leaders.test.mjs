@@ -1,5 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
+import {gearReceiptLeaders} from "../../../lib/wow/auctionGearCore.ts";
 import {compareGearSimulationResults} from "../../../lib/wow/gearSimulation.ts";
 import {observeAuctionEquipment} from "../../../lib/wow/auctionGearPlanner.ts";
 
@@ -28,4 +29,48 @@ test("DPS and value retain separate confirmed winners, even on ties",()=>{
   assert.deepEqual(leaders.bestDpsConfirmed?.optionIds,["a"]);
   assert.deepEqual(leaders.bestValueConfirmed?.optionIds,["v"]);
   assert.deepEqual(leaders.bestConfirmed?.optionIds,["v"]);
+});
+
+test("Streaming receipts preserve both winners, both interval endpoints, paid aliases and the top three",()=>{
+  let n=0;
+  for (const value of [false,true]) for (const cap of [1,2,3]) for (const exact of [false,true]) {
+    const base=1000,error=2;
+    const cost=row=>row.configuration.totalCopper, score=row=>row.simulation.dps, key=row=>row.configuration.key;
+    const dps=(a,b)=>score(b)-score(a)||cost(a)-cost(b)||key(a).localeCompare(key(b));
+    const rate=row=>cost(row)?(score(row)-base)/cost(row):Math.sign(score(row)-base)*Infinity||0;
+    const per=(a,b)=>rate(b)-rate(a)||dps(a,b);
+    const order=value?per:dps;
+    const endpoint=(row,prev,ref)=>score(row)>ref && (!prev ||
+      (cost(row)/(score(row)-ref)-cost(prev)/(score(prev)-ref)||dps(row,prev))<0) ? row : prev;
+    let active=[],top=[],efficient,peak,confirmed,low,high;
+    for(let i=0;i<220;i++) {
+      const row={simulation:{dps:base+((i*37)%29-8),dpsError:i%4},
+        configuration:{key:String((i*37)%29).padStart(3,"0"),totalCopper:[0,1,1,2,3,7,2**45,9][i%8]}};
+      const prev=[top[0],top[1],top[2],efficient,peak,confirmed,low,high];
+      const result=gearReceiptLeaders(row,prev,active,base,error,value,exact,true,cap);
+      const add=(rows,cmp,limit)=>{
+        const j=rows.findIndex(x=>key(x)===key(row));
+        if(j<0)rows.push(row);
+        else if(cost(row)<cost(rows[j]))rows[j]=row;
+        return rows.sort(cmp).slice(0,limit);
+      };
+      active=add(active,order,cap);
+      if(exact)top=add(top,dps,3);
+      if(score(row)-base>1.96*Math.hypot(error,row.simulation.dpsError)) {
+        if(!peak||dps(row,peak)<0)peak=row;
+        if(!efficient||per(row,efficient)<0)efficient=row;
+        confirmed=value?efficient:peak;
+        low=endpoint(row,low,base-1.96*error);
+        high=endpoint(row,high,base+1.96*error);
+      }
+      if(confirmed&&!active.some(x=>key(x)===key(confirmed))) {
+        if(active.length===cap)active.pop();
+        active.push(confirmed);active.sort(order);
+      }
+      assert.deepEqual(result.leaders,[top[0],top[1],top[2],efficient,peak,confirmed,low,high]);
+      assert.deepEqual(result.finalists,active);
+      n++;
+    }
+  }
+  assert.equal(n,2640);
 });
