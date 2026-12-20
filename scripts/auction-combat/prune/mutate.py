@@ -1,0 +1,37 @@
+"""Run individual source mutations in isolated, temporary modules."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+SERVER = ROOT.parents[1]/"forever-auction"
+
+
+def check(directory, module, tests, edits):
+    source = (directory/f"{module}.py").read_text()
+    with tempfile.TemporaryDirectory() as work:
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (directory, ROOT, SERVER))))
+        for old, new in [("", ""), *edits]:
+            if old and source.count(old) != 1:
+                raise ValueError(f"stale mutation {old}")
+            Path(work, f"{module}.py").write_text(source.replace(old, new))
+            p = subprocess.run([sys.executable, "-B", "-m", "unittest", tests],
+                               cwd=work, env=env, capture_output=True, text=True)
+            if (not old and p.returncode) or (old and (not p.returncode or "FAIL:" not in p.stderr)):
+                raise ValueError((module, old, p.stderr[-500:]))
+        print(module, len(edits))
+
+
+if __name__ == "__main__":
+    check(ROOT, "equivalence", "test_equivalence", [
+        ("bool(small) and small == large[:len(small)]", "len(small) <= len(large)"),
+        ("samples != seen[key]", "False"),
+        ("variance/n/n", "variance/(n-1)/n"),
+        ('row["score"]["engine"], body', 'body'),
+        ('score["dpsError"]', '0'),
+    ])
+    check(ROOT, "pair", "test_pair", [
+        ('items[1] != {"id": 12034, "randomSuffix": 12725}', 'True'),
+    ])
