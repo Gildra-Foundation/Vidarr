@@ -86,3 +86,23 @@ test("Two-ring and neck proof is strict, overflow-safe and matches an exhaustive
   assert.equal(gearNumbers(60,table,[1,0,Number.MAX_SAFE_INTEGER,1,1,128,1],1)[0],0);
   assert.equal(gearNumbers(60,table,[0,0,9,0,0,NaN,NaN],1)[0],0);
 });
+
+test("Two spell-power scrolls use an exact progressive ladder before contributing copper savings",()=>{
+  const table = new Float64Array([
+    0,0,0,0,0,0,0, 0,3830,50,0,2,7,7,
+    1,2505,60,0,9,18,14, 1,3830,50,0,2,7,7,
+  ]);
+  assert.deepEqual(Array.from(gearNumbers(61,table,[0,1],4)),[2,0,0,0]);
+  table[12]=NaN;
+  assert.deepEqual(Array.from(gearNumbers(61,table,[0,1],4)),[0,0,0,0]);
+});
+
+test("An optional second unit above safe copper range cannot defeat an affordable scroll", async()=>{
+  const {enchantPairTable} = await import("../../../lib/wow/auctionGearCore.ts");
+  const option={socket:null,retained:false,enhancement:{simulationId:5,consumableItemId:55}};
+  const table=enchantPairTable([[option],[option]],(_,n)=>{
+    if (n===2) throw new Error("invalid_budget");
+    return Number.MAX_SAFE_INTEGER;
+  },()=>2);
+  assert.deepEqual(Array.from(gearNumbers(61,table,[0,1],1)),[0]);
+});

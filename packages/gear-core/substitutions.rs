@@ -133,7 +133,7 @@ pub fn conditional(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize>
 // Rows: axis, enchant, SKU, flags (8 for gem), unit, exact two-unit cost,
 // certified rating. A non-empty exchange list enables the pinned armor rules.
 // Output is a bit per ordered pair including ineligible rows, left-major.
-pub fn pairs(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+pub fn pairs<const SAVINGS: bool>(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     let &[a, b, ref rules @ ..] = args else {
         return Err(());
     };
@@ -208,7 +208,7 @@ pub fn pairs(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
             .fold(f64::INFINITY, f64::min);
         for &(i, price) in first.iter().chain(second) {
             if price > min {
-                out[i] = 1.
+                out[i] = if SAVINGS { price - min } else { 1. }
             }
         }
     };

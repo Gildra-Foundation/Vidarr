@@ -1,3 +1,4 @@
+import { enchantPairTable, gearNumbers } from "./auctionGearCore";
 import { weaponScrollPower90 } from "./auctionGearMechanicalCache";
 import type { Enhancement, EnhancementSlot } from "./auctionGearEnhancementOptimizer";
 import { midnightGemRating90 } from "./auctionMidnightGemRatings";
@@ -24,38 +25,13 @@ function cheaperWeaponScrolls(axes: Choice[][], slots: readonly EnhancementSlot[
     return first.socket === null && host.slotType === slot && !host.owned && !host.sockets.length && !host.installed;
   }));
   if (hands.includes(-1)) return;
-  const shared = new Set<number>(), unique = new Set<number>();
-  for (const [axis, choices] of axes.entries()) for (const { enhancement: e, retained } of choices) {
-    if (!e) continue;
-    if (!hands.includes(axis) && !retained) shared.add(e.consumableItemId);
-    if (e.kind === "enchant" && e.uniqueEquipped) unique.add(e.simulationId);
-  }
-  const offers = hands.map(axis => axes[axis].flatMap(choice => {
-    const e = choice.enhancement, power = weaponScrollPower90(e?.simulationId ?? 0);
-    if (power === undefined || choice.retained || e && (e.kind !== "enchant" || e.profession || e.category ||
-        unique.has(e.simulationId) || shared.has(e.consumableItemId))) return [];
-    return [{ choice, power, id: e?.consumableItemId ?? 0, one: e ? cost(e.consumableItemId, 1) : 0 }];
-  }));
-  const minimum = new Map<number, number>();
-  let hasSavings = false;
-  const pairs = new Map<Choice, Map<Choice, { power: number; price: number }>>();
-  for (const left of offers[0]) {
-    const byRight = new Map<Choice, { power: number; price: number }>();
-    for (const right of offers[1]) {
-      const price = left.id && left.id === right.id ? cost(left.id, 2) : left.one + right.one;
-      if (!Number.isSafeInteger(price)) continue;
-      const power = left.power + right.power;
-      byRight.set(right.choice, { power, price });
-      const previous = minimum.get(power);
-      if (previous !== undefined && price !== previous) hasSavings = true;
-      minimum.set(power, Math.min(price, previous ?? Infinity));
-    }
-    pairs.set(left.choice, byRight);
-  }
-  if (!hasSavings) return;
+  const width = axes[hands[1]].length;
+  const savings = gearNumbers(61,enchantPairTable(axes,cost,weaponScrollPower90),hands,axes[hands[0]].length*width);
+  if (!savings.some(Boolean)) return;
+  const [left,right] = hands.map(axis=>new Map(axes[axis].map((choice,i)=>[choice,i])));
   return { axis: Math.min(...hands), savings(selected: Choice[]) {
-    const pair = pairs.get(selected[hands[0]])?.get(selected[hands[1]]);
-    return pair ? pair.price - minimum.get(pair.power)! : 0;
+    const i = left.get(selected[hands[0]]), j = right.get(selected[hands[1]]);
+    return i === undefined || j === undefined ? 0 : savings[i*width+j];
   }};
 }
 

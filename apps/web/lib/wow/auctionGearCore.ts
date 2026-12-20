@@ -1,3 +1,4 @@
+import type { Enhancement } from "./auctionGearEnhancementOptimizer";
 import type { AuctionEffectGroup } from "./auctionGearEffects";
 import type { AuctionGearOption } from "./auctionGearTypes";
 
@@ -234,4 +235,35 @@ export function gearOffers(options:AuctionGearOption[],slots:readonly string[],s
   const picked=gearNumbers(53,input,[budget,specId,Number(enhanced)],options.length);
   if (picked[0]<0) throw new Error("invalid_auction_selection");
   return Array.from(picked,i=>options[i]);
+}
+
+/** Keep all original positions in the input so Rust can rule out using
+ * shared stock or a unique-equipped scroll as a cheaper witness. */
+export function enchantPairTable(axes: {socket: number | null; retained: boolean; enhancement: Enhancement | null}[][],
+  cost: (sku: number, quantity: number) => number | null, ratingOf?: (id:number)=>number | undefined) {
+  function secondUnit(sku: number) {
+    // An optional pair exceeding the supported budget is never a witness.
+    try { return cost(sku,2) ?? NaN; }
+    catch (error) {
+      if (error instanceof Error && error.message === "invalid_budget") return NaN;
+      throw error;
+    }
+  }
+  const data = new Float64Array(axes.reduce((size,axis)=>size+axis.length*7,0));
+  let p = 0;
+  for (const [index,axis] of axes.entries()) for (const choice of axis) {
+    const e = choice.enhancement;
+    const sku = e?.consumableItemId ?? 0;
+    const flags = Number(choice.retained) | (e?.uniqueEquipped ? 2 : 0) | (e?.profession || e?.category ? 4 : 0)
+      | (choice.socket !== null ? 8 : 0);
+    const rating = ratingOf && !flags ? ratingOf(e?.simulationId ?? 0) : undefined;
+    data[p++] = index;
+    data[p++] = e?.simulationId ?? 0;
+    data[p++] = sku;
+    data[p++] = flags;
+    data[p++] = sku && !flags ? cost(sku,1) ?? NaN : 0;
+    data[p++] = sku && rating !== undefined ? secondUnit(sku) : NaN;
+    data[p++] = rating ?? NaN;
+  }
+  return data;
 }

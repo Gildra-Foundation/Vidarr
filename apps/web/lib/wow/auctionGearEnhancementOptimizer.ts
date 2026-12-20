@@ -1,5 +1,5 @@
 import { isCatalogChoice } from "./auctionEnhancementCatalog";
-import { gearDomain, gearNumbers, gearReceiptRank, symbols } from "./auctionGearCore";
+import { enchantPairTable, gearDomain, gearNumbers, gearReceiptRank, symbols } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { enhancementOrder, enhancementShortlist } from "./auctionEnhancementOrder";
 import { midnightGemPrices } from "./auctionMidnightGemPrices";
@@ -165,34 +165,12 @@ const armorEnchantExchanges90 = {
   FEET: [[7958, 7962, 8014, 7992], [7958, 8018, 7988, 7992], [7988, 7962, 8014, 8018]],
 } as const;
 
-/** Keep all original positions in the input so Rust can rule out using
- * shared stock or a unique-equipped scroll as a cheaper witness. */
-function enchantPairTable(axes: Choice[][], cost: (sku: number, quantity: number) => number | null, rings: boolean) {
-  const data = new Float64Array(axes.reduce((size,axis)=>size+axis.length*7,0));
-  let p = 0;
-  for (const [index,axis] of axes.entries()) for (const choice of axis) {
-    const e = choice.enhancement;
-    const sku = e?.consumableItemId ?? 0;
-    const flags = Number(choice.retained) | (e?.uniqueEquipped ? 2 : 0) | (e?.profession || e?.category ? 4 : 0)
-      | (choice.socket !== null ? 8 : 0);
-    const rating = rings && !flags ? ringScrollRating90(e?.simulationId ?? 0) : undefined;
-    data[p++] = index;
-    data[p++] = e?.simulationId ?? 0;
-    data[p++] = sku;
-    data[p++] = flags;
-    data[p++] = sku && !flags ? cost(sku,1) ?? NaN : 0;
-    data[p++] = sku && rating !== undefined ? cost(sku,2) ?? NaN : NaN;
-    data[p++] = rating ?? NaN;
-  }
-  return data;
-}
-
 function costlierArmorPairs(axes: Choice[][], slots: readonly EnhancementSlot[], bare: ReadonlySet<string>,
   prices: ExactCommodityPrices) {
   const guards = new Map<Choice, {lowerAxis: number; lowerChoices: Set<Choice>}>();
   const head = axes.findIndex(a => a[0].socket === null && slots[a[0].slot].slotType === "HEAD");
   if (head < 0 || !bare.has("HEAD")) return guards;
-  const data = enchantPairTable(axes,sku=>prices[sku]?.ladder[0]?.[0] ?? null,false);
+  const data = enchantPairTable(axes,sku=>prices[sku]?.ladder[0]?.[0] ?? null);
   for (const [slot, exchanges] of Object.entries(armorEnchantExchanges90)) {
     if (!bare.has(slot)) continue;
     const other = axes.findIndex(a => a[0].socket === null && slots[a[0].slot].slotType === slot);
@@ -235,7 +213,7 @@ function costlierRingScrollPairs(axes: Choice[][], slots: readonly EnhancementSl
   const [first, second] = ringAxes;
   if (first < 0 || second <= first) return;
   const width = axes[second].length;
-  const mask = gearNumbers(57,enchantPairTable(axes,cost,true),ringAxes,axes[first].length*width);
+  const mask = gearNumbers(57,enchantPairTable(axes,cost,ringScrollRating90),ringAxes,axes[first].length*width);
   const guards = new Map<Choice, Set<Choice>>();
   for (let i=0;i<mask.length;i++) if (mask[i]) {
     const right = axes[second][i%width];
