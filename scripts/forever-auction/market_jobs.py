@@ -249,16 +249,23 @@ class Jobs:
                 (SELECT job FROM resume WHERE revision=? AND expiry>?)""",(self.revision,time.time()))
             db.execute("UPDATE jobs SET state='interrupted',input=NULL,reason='Worker restarted' WHERE state='running'")
 
-    def pin(self,job,snapshot,expiry,revision):
+    def pin(self,job,snapshot,expiry,revision,*,reset=None):
         raw = json.dumps(snapshot,separators=(",",":")).encode()
         encoded = gzip.compress(raw,compresslevel=1,mtime=0)
-        self.pin_packed(job,encoded,expiry,revision)
+        self.pin_packed(job,encoded,expiry,revision,reset=reset)
         return raw
 
-    def pin_packed(self,job,encoded,expiry,revision):
+    def pin_packed(self,job,encoded,expiry,revision,*,reset=None):
         digest = hashlib.sha256(encoded).hexdigest()
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
+            if reset is not None:
+                # The new prices and the cleared traversal must survive a
+                # crash together. Never resume old offsets on a new domain.
+                changed=db.execute("UPDATE jobs SET result=? WHERE id=? AND state='running'",
+                                   (json.dumps(reset,allow_nan=False),job))
+                if not changed.rowcount:
+                    raise InterruptedError()
             db.execute("INSERT OR IGNORE INTO snapshots VALUES(?,?,?)",(digest,expiry,encoded))
             db.execute("""INSERT OR REPLACE INTO resume SELECT id,input,?,?,? FROM jobs
                        WHERE id=? AND state='running'""",(digest,expiry,revision,job))
@@ -548,6 +555,13 @@ def combat_source(bundle,market,owner,jobs):
 
 
 def work(job,prepared=None,shelf=None):
+    if search_turn(job,prepared,shelf):
+        # Release the old price book before restoring the new one. Combat
+        # samples remain scoped to owner, engine, profile, gear and scenario.
+        search_turn(job,prepared,None)
+
+
+def search_turn(job,prepared,shelf):
     state = Path(os.environ["FOREVER_STATE"])
     revision = (HERE/"REVISION").read_text().strip()
     jobs = Jobs(state,revision)
@@ -612,10 +626,22 @@ def work(job,prepared=None,shelf=None):
             meta["effectRevision"] = rates
         del snap
         turn_start=time.monotonic()
-        def publish(result):
+        carry=previous.get("repriced") and "earlyCursor" not in previous
+        def receipt(result):
+            saved={**result,**meta}
             if previous.get("restarted"):
-                meta["restarted"]=1
-            jobs.checkpoint(job,{**result,**meta})
+                saved["restarted"]=1
+            if previous.get("repriced"):
+                saved["repriced"]=True
+            if carry:
+                for key in ("elapsedSeconds","simulationFights","cacheHits"):
+                    saved[key]=previous.get(key,0)+result.get(key,0)
+            return saved
+
+        def publish(result):
+            # A completed traversal still needs authoritative cost validation.
+            if result["stage"]!="done":
+                jobs.checkpoint(job,receipt(result))
             if (body["mode"]=="full" and result["stage"]=="simulate"
                     and int(result.get("cursor",0))>int(previous.get("cursor",0))
                     and int(result["cursor"])<int(result["domainSize"])
@@ -629,16 +655,35 @@ def work(job,prepared=None,shelf=None):
                 weight_cache=cache,set_bundle=bundle,direct_small=True,
                 primary=body.get("primary"),
                 comparisons=body.get("comparisons",[]),resume=previous if "earlyCursor" in previous else None)
-        checks = native_checks(body,catalog,book,result)
-        if checks:
-            publish(dict(result,**checks))
-        if source!="loot" and any((result.get(k) or {}).get("copper") for k in ("bestDps","bestValue")):
+        if source!="loot" and (not prices or prices!=LiveMarket(state).recent_digest(house,enhanced)):
             live=LiveMarket(state)
-            if not prices or prices!=live.recent_digest(house,enhanced):
-                current=live.snapshot(house,enhanced)
-                if not purchases_current(result,jobs.pinned(job),current):
+            current=live.snapshot(house,enhanced)
+            if live.houses()[house]["faction"]!=faction:
+                jobs.checkpoint(job,dict(stage="market"))
+                raise ValueError("Auction house changed. Run the search again.")
+            prices=live.price_digest
+            original=jobs.pinned(job)
+            # Even unchanged leaders can lose to a new or discounted lot.
+            # Compare both namespaces, including quantities and modifiers.
+            if any(original.get(k)!=current.get(k) for k in ("auctions","commodities")):
+                if previous.get("repriced"):
                     jobs.checkpoint(job,dict(stage="market"))
-                    raise ValueError("Auction offers changed. Run the search again.")
+                    if not purchases_current(result,original,current):
+                        raise ValueError("Auction offers changed again. Run the search again.")
+                    raise ValueError("Auction prices changed again. Run the search again.")
+                reset=dict(stage="market",repriced=True,elapsedSeconds=result["elapsedSeconds"],
+                           simulationFights=result["simulationFights"],cacheHits=result["cacheHits"])
+                current["faction"]=faction
+                del original
+                jobs.pin(job,current,expiry(current),revision,reset=reset)
+                return True
+            meta.update(marketUpdated=current.get("updated"),commodityUpdated=current.get("commodityUpdated"),
+                        expiresAt=expiry(current))
+            del original,current
+        checks=native_checks(body,catalog,book,result)
+        if time.time()>=meta["expiresAt"]:
+            raise TimeoutError("Auction prices expired")
+        jobs.checkpoint(job,receipt(dict(result,**checks)))
         jobs.finish(job,"done",prices=prices)
     except InterruptedError:
         pass

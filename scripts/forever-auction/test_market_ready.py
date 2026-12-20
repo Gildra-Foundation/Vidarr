@@ -156,3 +156,105 @@ class Standby(unittest.TestCase):
             hot.checked(key,path,True)
             self.assertIsNone(hot.due(now+8))
             self.assertEqual(hot.due(now+12),key)
+
+
+class Reprice(unittest.TestCase):
+    def scenario(self,new_rows,churn=False):
+        from contextlib import nullcontext
+        from pathlib import Path
+        import market_jobs as m
+        import test_market_search
+        from test_precalibration import Counter
+        fixture=test_market_search.Picker()
+        fixture.setUp()
+        state=TemporaryDirectory()
+        self.addCleanup(state.cleanup)
+        root=Path(state.name)
+        (root/"REVISION").write_text("v1")
+        jobs=m.Jobs(root,"v1")
+        jobs.initialize()
+        body=dict(house=111,source="market",budget=40000,mode="full",slots=[10,11],profile=fixture.p)
+        job=jobs.add("customer",body)
+        self.assertEqual(jobs.take(),job)
+        first=[(2,10000),(3,40000)]
+        def snapshot(rows):
+            return dict(updated=formatdate(usegmt=True),house=111,region="eu",ruleset=2,
+                        auctions=[dict(id=i+9,item={"id":i},quantity=1,buyout=c) for i,c in rows])
+        class Latest:
+            calls=0
+            def houses(self):
+                return {111:dict(faction=1)}
+            def recent_digest(self,*args):
+                return None
+            def snapshot(self,*args):
+                self.calls+=1
+                self.price_digest=str(self.calls)
+                return snapshot(first if self.calls==1 or (churn and self.calls>2) else new_rows)
+        provider=Latest()
+        engine=Counter()
+        spent=[]
+        def execute(*args,**kwargs):
+            kwargs.pop("set_bundle")
+            before=engine.done
+            result=real_run(*args,**kwargs)
+            spent.append(engine.done-before)
+            return result
+        real_run=m.run
+        with (patch.dict(os.environ,FOREVER_STATE=str(root)),patch.object(m,"HERE",root),
+              patch.object(m,"LiveMarket",return_value=provider),patch.object(m,"effect_revision",return_value=None),
+              patch.object(m,"combat_source",return_value=(None,m.WeightCache(jobs,"customer","v1"))),
+              patch.object(m,"CombatPool",return_value=nullcontext(engine)),patch.object(m,"run",side_effect=execute)):
+            m.work(job,(fixture.catalog,fixture.catalog))
+        return jobs.get(job,"customer"),spent
+
+    def test_repricing_reranks_both_and_measures_newly_affordable_pair(self):
+        result,spent=self.scenario([(2,10000),(3,20000)])
+        self.assertEqual(result["state"],"done",result.get("reason"))
+        self.assertTrue(result["repriced"])
+        self.assertEqual(result["bestValue"]["purchases"][0]["id"],12)
+        self.assertEqual(result["bestDps"]["copper"],30000)
+        self.assertGreater(spent[0],0)
+        # The newly affordable pair needs a new measurement, old singles do not.
+        self.assertGreater(spent[1],0)
+        self.assertLess(spent[1],spent[0])
+        self.assertEqual(result["simulationFights"],sum(spent))
+
+    def test_same_gear_new_price_reuses_every_measurement(self):
+        result,spent=self.scenario([(2,15000),(3,40000)])
+        self.assertEqual(result["state"],"done",result.get("reason"))
+        self.assertEqual(result["bestDps"]["copper"],40000)
+        self.assertEqual(result["bestValue"]["copper"],40000)
+        self.assertEqual(spent[1],0)
+
+    def test_sold_or_unaffordable_lot_cannot_win(self):
+        for rows in ([(2,10000)],[(2,10000),(3,40001)]):
+            result,spent=self.scenario(rows)
+            self.assertEqual(result["state"],"done",result.get("reason"))
+            for k in ("bestDps","bestValue"):
+                self.assertEqual(result[k]["copper"],10000)
+            self.assertEqual(spent[1],0)
+
+    def test_continuous_churn_is_bounded_and_does_not_publish_stale_winners(self):
+        result,spent=self.scenario([(2,10000)],churn=True)
+        self.assertEqual(result["state"],"error")
+        self.assertEqual(len(spent),2)
+        self.assertNotIn("bestDps",result)
+
+    def test_reprice_replaces_snapshot_and_cursor_atomically_and_honors_cancel(self):
+        from market_jobs import Jobs
+        with TemporaryDirectory() as state:
+            jobs=Jobs(state,"v1")
+            jobs.initialize()
+            job=jobs.add("alice",dict(source="market"))
+            self.assertEqual(jobs.take(),job)
+            jobs.checkpoint(job,dict(cursor="100",earlyCursor="2",stage="simulate"))
+            jobs.pin(job,dict(auctions=[1]),time.time()+300,"v1")
+            reset=dict(stage="market",repriced=True)
+            jobs.pin(job,dict(auctions=[2]),time.time()+300,"v1",reset=reset)
+            self.assertNotIn("cursor",jobs.get(job,"alice"))
+            jobs.stop(job,"alice")
+            with self.assertRaises(InterruptedError):
+                jobs.pin(job,dict(auctions=[3]),time.time()+300,"v1",reset=reset)
+            resumed=jobs.resume("alice",job)
+            self.assertTrue(jobs.get(resumed,"alice")["repriced"])
+            self.assertEqual(jobs.pinned(resumed)["auctions"],[2])
