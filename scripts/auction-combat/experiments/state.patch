@@ -1,0 +1,22 @@
+--- a/engine/util/rng.cpp
++++ b/engine/util/rng.cpp
+@@ -0,0 +1,2 @@
++#include "state_lanes.hpp"
++#include <cstdlib>
+@@ -100,14 +102,2 @@
+-  const uint64_t result = s[0] + s[3];
+-
+-  const uint64_t t = s[1] << 17;
+-
+-  s[2] ^= s[0];
+-  s[3] ^= s[1];
+-  s[1] ^= s[2];
+-  s[0] ^= s[3];
+-
+-  s[2] ^= t;
+-
+-  s[3] = rotl(s[3], 45);
+-
+-  return result;
++  static const bool enabled = !std::getenv( "GILDRA_SCALAR_CONTROL" );
++  return next_state( s.data(), enabled );
