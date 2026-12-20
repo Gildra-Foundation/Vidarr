@@ -53,6 +53,30 @@ class PairReleaseTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 effect_revision(self.root, require_raids=True)
 
+    def test_optional_auction_bundle_is_private_and_not_selected_for_loot(self):
+        from market_jobs import combat_source
+        from pair_release import PAIR,auction_executable
+        jobs=Jobs(self.root,"test-revision")
+        ordinary = self.root/"score"
+        path = self.root/"score-auction"
+        self.assertEqual(auction_executable(self.root),ordinary)
+        path.write_bytes(b"candidate")
+        path.chmod(0o755)
+        with self.assertRaises(ValueError):
+            auction_executable(self.root)
+        digest = hashlib.sha256(b"candidate").hexdigest()
+        with patch("pair_release.AUCTION_SHA",digest),patch("pair_release.RAID_PAIR",PAIR):
+            binary,market = combat_source(self.root,True,"owner",jobs)
+            self.assertEqual(binary,path)
+            binary,loot = combat_source(self.root,False,"owner",jobs)
+            self.assertEqual(binary,ordinary)
+            self.assertNotEqual(market.release,loot.release)
+            with patch("raid_engine.BUNDLE",self.root):
+                self.assertEqual(combat_source(self.root,True,"owner",jobs)[0],ordinary)
+            ordinary.write_bytes(b"different")
+            with self.assertRaises(ValueError):
+                auction_executable(self.root)
+
     def test_matched(self):
         self.assertEqual(effect_revision(self.root), REVISION)
 

@@ -26,7 +26,7 @@ from loot_sources import add_drops, selection
 from market_search import import_request, permitted_market, run, precalculate
 from precalibration import IdleCalibration
 from owned_items import BANK_FORMAT, inventory
-from pair_release import effect_revision
+from pair_release import auction_executable, effect_revision
 from player_gear import PlayerGear
 from reference_calibrate import CONTROLS
 from variants import MarketCatalog
@@ -447,6 +447,14 @@ def ordinary_catalog(catalog):
     return catalog
 
 
+def combat_source(bundle,market,owner,jobs):
+    binary = auction_executable(bundle) if market and bundle!=raid_engine.BUNDLE else bundle/"score"
+    scope = jobs.revision+bundle.name
+    if binary.name=="score-auction":
+        scope += ":auction-v1:"
+    return binary,WeightCache(jobs,owner,scope)
+
+
 def work(job,prepared=None):
     state = Path(os.environ["FOREVER_STATE"])
     revision = (HERE/"REVISION").read_text().strip()
@@ -516,9 +524,10 @@ def work(job,prepared=None):
                 raise InterruptedError()
             if time.time()>=expires:
                 raise TimeoutError("Auction prices expired")
-        with CombatPool(bundle/"score") as engine:
+        binary,cache = combat_source(bundle,source=="market",row["owner"],jobs)
+        with CombatPool(binary) as engine:
             result = run(engine,body["profile"],catalog,book,faction,body["budget"],body["slots"],body["mode"],publish=publish,
-                weight_cache=WeightCache(jobs,row["owner"],revision+bundle.name),set_bundle=bundle,direct_small=True,
+                weight_cache=cache,set_bundle=bundle,direct_small=True,
                 primary=body.get("primary"),
                 comparisons=body.get("comparisons",[]),resume=previous if "earlyCursor" in previous else None)
         checks = native_checks(body,catalog,book,result)
@@ -614,8 +623,8 @@ def warm_worker(data,prepared):
     jobs = Jobs(Path(os.environ["FOREVER_STATE"]),(HERE/"REVISION").read_text().strip())
     if not jobs.idle():
         return
-    cache = WeightCache(jobs,data["owner"],jobs.revision+bundle.name)
-    with CombatPool(bundle/"score") as engine:
+    binary,cache = combat_source(bundle,True,data["owner"],jobs)
+    with CombatPool(binary) as engine:
         fights = precalculate(engine,body["profile"],prepared[int(raid)],body["primary"],cache,body["weapons"])
         print(json.dumps(dict(event="auction_calibration",fights=fights)),flush=True)
 
