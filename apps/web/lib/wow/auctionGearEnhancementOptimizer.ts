@@ -631,42 +631,30 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     if (!resolved.enchantApplicable && slot.installed?.enchant) throw new Error("invalid_installed_enchant");
     const addAxis = (socket: number | null, options: readonly Enhancement[], installed: Enhancement | null) => {
       const kind = socket === null ? "enchant" : "gem";
-      const consumablesByEffect = new Map<number, Set<number>>();
       if (installed) validateEnhancement(installed, kind, true);
-      const choices: Choice[] = [{slot:slotIndex,socket,enhancement:installed,retained:Boolean(installed)}];
-      if (!slot.owned || slot.allowOwnedChanges) for (const e of [...options].sort((a,b)=>a.key.localeCompare(b.key))) {
-        validateEnhancement(e, kind);
-        if (e.profession && (character.professions?.[String(e.profession.id)] ?? -1) < e.profession.rank) continue;
-        if (installed?.simulationId === e.simulationId) continue;
-        const consumables = consumablesByEffect.get(e.simulationId);
-        if (consumables?.has(e.consumableItemId)) continue;
-        if (consumables) consumables.add(e.consumableItemId);
-        else consumablesByEffect.set(e.simulationId, new Set([e.consumableItemId]));
-        choices.push({slot:slotIndex,socket,enhancement:e,retained:false});
+      const original: Choice = {slot:slotIndex,socket,enhancement:installed,retained:Boolean(installed)};
+      if ((slot.owned && !slot.allowOwnedChanges) || !options.length) {
+        axes.push([original]);
+        return;
       }
-      const priceRank = (choice: Choice) => {
-        if (!choice.enhancement) return Infinity;
-        if (choice.retained) return 0;
-        const cost = commodityPrices.cost(choice.enhancement.consumableItemId,1);
-        if (cost === null) reasons.add("price_unknown_or_insufficient_quantity");
-        return cost ?? Infinity;
-      };
-      const ranked = new Map(choices.map(choice=>[choice,priceRank(choice)]));
-      choices.sort((a,b)=>Number(a.enhancement === null)-Number(b.enhancement === null) || ranked.get(a)!-ranked.get(b)!);
-      if (pricedAxes || preview) {
-        axes.push(choices.filter(choice => {
-          if (!choice.enhancement || choice.retained) return true;
-          const unitCost = ranked.get(choice)!;
-          if (!Number.isFinite(unitCost)) return false;
-          // Additional purchases can only increase the total. The full quantity ladder
-          // still applies to affordable choices when constructing an actual receipt.
-          if (pricedAxes !== true && unitCost > remainingCopper) {
-            hasUnaffordableChoice = true;
-            return false;
-          }
-          return true;
-        }));
-      } else axes.push(choices);
+      const ordered = [...options].sort((a,b)=>a.key.localeCompare(b.key));
+      const rows = new Float64Array(4*ordered.length);
+      let offset=0;
+      for (const e of ordered) {
+        validateEnhancement(e,kind);
+        rows[offset++]=e.simulationId;
+        rows[offset++]=e.consumableItemId;
+        rows[offset++]=e.profession?.rank ?? -1;
+        rows[offset++]=e.profession ? character.professions?.[String(e.profession.id)] ?? -1 : -1;
+      }
+      const eligible = gearNumbers(35,rows,[installed?.simulationId ?? 0],ordered.length);
+      const prices = eligible.map(i=>commodityPrices.cost(ordered[i].consumableItemId,1) ?? -1);
+      const mode = pricedAxes === true ? 1 : pricedAxes || preview ? 2 : 0;
+      const selection = gearNumbers(36,prices,[mode,remainingCopper,Number(!!installed)],prices.length+2);
+      if (selection[0]&1) reasons.add("price_unknown_or_insufficient_quantity");
+      if (selection[0]&2) hasUnaffordableChoice=true;
+      axes.push(Array.from(selection.subarray(1),index=>!index ? original :
+        {slot:slotIndex,socket,enhancement:ordered[eligible[index-1]],retained:false}));
     };
     if (resolved.enchantApplicable) addAxis(null, resolved.enchantChoices, slot.installed?.enchant ?? null);
     for (const [index, socket] of slot.sockets.entries()) {

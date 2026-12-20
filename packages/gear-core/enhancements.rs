@@ -212,3 +212,84 @@ pub fn seeds(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(written)
 }
+
+// Input is sorted with the host's locale for stable checkpoint indices.
+// Same effect, different SKU stays eligible (stock and price may differ).
+pub fn eligible(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[installed] = args else { return Err(()) };
+    if rows.len() % 4 != 0 || out.len() < rows.len() / 4 {
+        return Err(());
+    }
+    let mut seen = std::collections::HashSet::with_capacity(rows.len() / 4);
+    let mut count = 0;
+    for (i, row) in rows.chunks_exact(4).enumerate() {
+        if row[0] == installed
+            || row[3] < row[2]
+            || !seen.insert((integer(row[0])?, integer(row[1])?))
+        {
+            continue;
+        }
+        out[count] = i as f64;
+        count += 1;
+    }
+    Ok(count)
+}
+
+pub fn axis(prices: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[mode, remaining, installed] = args else {
+        return Err(());
+    };
+    if out.len() < prices.len() + 2 {
+        return Err(());
+    }
+    let mut flags = 0;
+    let mut accepted = Vec::with_capacity(prices.len() + 1);
+    // Installed choices lead, empty choices follow even unpriced alternatives.
+    if installed != 0. {
+        accepted.push((0, 0));
+    }
+    for (i, &price) in prices.iter().enumerate() {
+        let cost = if price == -1. {
+            flags |= 1;
+            if mode != 0. {
+                continue;
+            }
+            u64::MAX
+        } else {
+            if mode == 2. && price > remaining {
+                flags |= 2;
+                continue;
+            }
+            integer(price)?
+        };
+        accepted.push((cost, i + 1));
+    }
+    accepted.sort_unstable();
+    if installed == 0. {
+        accepted.push((0, 0));
+    }
+    out[0] = flags as f64;
+    for (dst, (_, i)) in out[1..].iter_mut().zip(&accepted) {
+        *dst = *i as f64
+    }
+    Ok(accepted.len() + 1)
+}
+
+#[test]
+fn exclude_before_pricing_and_keep_distinct_skus() {
+    let mut out = [0.; 10];
+    let entries = [
+        7., 1., 0., 0., 8., 1., 5., 4., 8., 1., 5., 5., 8., 1., 0., 5., 8., 2., 0., 5.,
+    ];
+    assert_eq!(eligible(&entries, &[7.], &mut out), Ok(2));
+    assert_eq!(&out[..2], &[2., 4.]);
+    let costs = [-1., 6., 5., 1., 5.];
+    for (mode, installed, result) in [
+        (0., 0., &[1., 4., 3., 5., 2., 1., 0.][..]),
+        (1., 1., &[1., 0., 4., 3., 5., 2.]),
+        (2., 0., &[3., 4., 3., 5., 0.]),
+    ] {
+        let n = axis(&costs, &[mode, 5., installed], &mut out).unwrap();
+        assert_eq!(&out[..n], result);
+    }
+}
