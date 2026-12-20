@@ -1489,6 +1489,7 @@ function createAuctionNativeTransport(metrics: ReturnType<typeof metricsFor>) {
     const mixed = batch && !first.ownedBatch && jobs.some(job => slotKey(job) !== firstSlots);
     const response = await fetch(worker() + "/v1/wow/rotation/simulations" + (batch ? "/batch" : ""), {
       method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json",
+        "X-Gildra-Auction-Search": "1",
         ...(!batch && first.calibrate
           ? { "X-Gildra-Auction-Weights": "1" } : {}) }, cache: "no-store",
       signal: AbortSignal.any([requestSignal, deadline]),
