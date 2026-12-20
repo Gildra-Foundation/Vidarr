@@ -72,7 +72,7 @@ impl<'a> Market<'a> {
         }
         let n = index(args[1])?;
         let w = index(args[5])?;
-        if n > data.len() / EQUIP || !matches!(w, 0 | 18 | 24) || args.len() < 10 + w {
+        if n > data.len() / EQUIP || !matches!(w, 0 | 18 | 24 | 28) || args.len() < 10 + w {
             return Err(());
         }
         let weights = &args[10..10 + w];

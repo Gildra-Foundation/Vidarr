@@ -31,11 +31,13 @@ def effective(amount, scale):
     raise ValueError("Outside calibrated DBC range")
 
 
-def design():
+def design(mirrored=False):
     for j in range(36):
         delta = tuple(round(lo+(hi-lo)*(((j*stride+offset)%36)+.5)/36)
                       for lo,hi,stride,offset in ((-75,75,7,9),(-150,240,13,1),(-320,320,1,0),
                                                   (-250,250,23,17),(-100,150,11,4)))
+        if mirrored:
+            delta = tuple(-x if i in (0,2,3) else x for i,x in enumerate(delta))
         yield delta, 50000+((17*j+3)%36)*10000
 
 
@@ -48,10 +50,12 @@ def probes():
 
 
 def response(origin, delta, slopes, residuals, method):
-    if method=="original":
+    if method in ("original","rust"):
         # Identical primary stat in the sentinel row plus the signed delta.
         row = [0,0,0,origin[0],*([0]*15),origin[0]+delta[0],*([0]*15)]
         config = [1e6,STEP,0,1,*delta[1:],*slopes,*residuals]
+        if method=="rust":
+            config.extend(origin[1:])
         return gear_core._numbers(14,row,config,1)[0]-1e6
     if method not in ("curve","linear","signed"):
         raise ValueError(method)
@@ -71,7 +75,7 @@ def response(origin, delta, slopes, residuals, method):
     return gain
 
 
-def measure(binary, profile, names, points, count, seed):
+def measure(binary, profile, names, points, count, seed, origin=None):
     with tempfile.TemporaryDirectory() as work:
         source = Path(work)/"control.simc"
         with source.open("w") as f:
@@ -81,21 +85,25 @@ def measure(binary, profile, names, points, count, seed):
                     if x:
                         print(f'profileset."p{i}"+=enchant_{name}={x}',file=f)
         metrics,_,_ = simc_samples.native_run(binary,source,count,False,True,work,seed=seed)
+        if origin is not None:
+            actor = json.loads((Path(work)/"result.json").read_bytes())["sim"]["players"][0]
+            stats = actor["collected_data"]["buffed_stats"]["stats"]
+            origin[1:] = [stats[k] for k in RATINGS]
         rev,scores,_ = metrics
         if rev!="18428cd" or len(scores)!=len(points)+1:
             raise ValueError("Different DBC or missing control")
         return [scores["base"]]+[scores[f"p{i}"] for i in range(len(points))]
 
 
-def collect(binary, directory, spec):
+def collect(binary, directory, spec, mirrored=False):
     text = (directory/f"MID2_{spec}.simc").read_text()
     if "\nlevel=90\n" not in text:
         raise ValueError("Need a level 90 MID2 profile")
     names = (SPECS[spec],*RATINGS)
     origin = [int(re.search(rf"^# gear_{name}=(\d+)$",text,re.M)[1]) for name in names]
-    calibration = measure(binary,text,names,list(probes()),100,3241701)
-    points,prices = zip(*design())
-    truth = measure(binary,text,names,points,750,8194347)
+    calibration = measure(binary,text,names,list(probes()),100,3241701,origin)
+    points,prices = zip(*design(mirrored))
+    truth = measure(binary,text,names,points,750,9168551 if mirrored else 8194347)
     return dict(origin=origin,probes=calibration,truth=truth,points=points,prices=prices)
 
 
@@ -105,6 +113,11 @@ def check(data):
     residuals = [x-scores[2*i+1]-scores[2*j+1]+base for x,(i,j) in zip(scores[10:],PAIRS,strict=True)]
     truth = data["truth"]
     observed = [x-truth[0][0] for x,se in truth[1:]]
+    for d in data["points"]:
+        actual = response(data["origin"],d,slopes,residuals,"rust")
+        expected = response(data["origin"],d,slopes,residuals,"signed")
+        if abs(actual-expected)>1e-7:
+            raise ValueError(f"Native response diverged by {actual-expected}")
     return {method:evaluate(observed,[response(data["origin"],d,slopes,residuals,method)
                                      for d in data["points"]],data["prices"])
             for method in ("original","linear","curve","signed")}
@@ -115,11 +128,12 @@ def main():
     parser.add_argument("binary",type=Path)
     parser.add_argument("profiles",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--mirrored",action="store_true",help="Reverse primary, haste and mastery deltas on an independent seed")
     args = parser.parse_args()
     gear_core.require_library()
     reports = {}
     for spec in SPECS:
-        data = collect(args.binary,args.profiles,spec)
+        data = collect(args.binary,args.profiles,spec,args.mirrored)
         with (args.output/(spec+".json")).open("x") as f:
             json.dump(data,f,allow_nan=False)
         metrics = check(data)

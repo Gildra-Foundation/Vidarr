@@ -15,6 +15,13 @@ class RetailTest(TestCase):
             self.assertLess(min(d[2] for d,_ in points),-260)
             self.assertGreater(max(d[2] for d,_ in points),260)
 
+    def test_second_grid_is_disjoint_and_keeps_costs(self):
+        first, second = list(design()), list(design(mirrored=True))
+        self.assertEqual([p for _,p in first],[p for _,p in second])
+        controls = {d for d,_ in second}
+        self.assertEqual(len(controls),36)
+        self.assertFalse(controls.intersection(set(probes()) | {d for d,_ in first}))
+
     def test_diminishing_return(self):
         self.assertAlmostEqual(effective(1320,44),1320)
         self.assertAlmostEqual(effective(1760,44),1716)
