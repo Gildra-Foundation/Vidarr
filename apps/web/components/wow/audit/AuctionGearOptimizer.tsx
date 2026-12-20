@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useAuctionCalibration } from "@/lib/wow/gear/useAuctionCalibration";
 import type { AuctionGearJob } from "@/lib/wow/auctionGearJobs";
 import type { AuctionGearAssemblyResult, AuctionGearSearchResult, AuctionPlanProgress } from "@/lib/wow/auctionGearTypes";
 import { parseAuctionGearSlots, type AuctionGearSlot } from "@/lib/wow/auctionGearSelection";
@@ -122,6 +123,8 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
   const supported = theme && ["melee", "ranged"].includes(theme.role);
   const running = transport?.status === "starting" || transport?.status === "queued" || transport?.status === "running";
   const formLocked = initializing || running || Boolean(cancellation || discovered?.activeJob || ownerLookupFailed);
+  useAuctionCalibration("/api/wow/auction-gear-plans", supported && !formLocked && !search && !assembly
+    ? JSON.stringify({ characterSlug, locale, scenario, fightLengthSeconds, targets }) : null);
   useEffect(() => {
     if (!formLocked && editFocusRequested.current) {
       editFocusRequested.current = false;
