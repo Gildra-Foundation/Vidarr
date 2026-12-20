@@ -39,3 +39,14 @@ test("A physical auction is billed once, with exact identity, stock and safe cop
   assert.throws(()=>auctionPlanCost([first,ring("b"),ring("c")]),/auction_quantity_exceeded/);
   assert.throws(()=>auctionPlanCost([first,ring("b",{auctionId:8,costCopper:Number.MAX_SAFE_INTEGER})]),/invalid_budget/);
 });
+
+test("Prepared enhancement tiers preserve stock, snapshot and deferred overflow",()=>{
+  const ladder=[[1,1],[9,2]];
+  const cache=createExactCommodityPriceCache({1:{ladder},2:{ladder:[[Number.MAX_SAFE_INTEGER,4]]}});
+  assert.equal(cache.cost(1,1),1);
+  ladder[0][0]=5;
+  assert.deepEqual([...cache.tiers(1,4)],[1,10,19,-1]);
+  assert.deepEqual([...cache.tiers(2,3)],[Number.MAX_SAFE_INTEGER,-4,-4]);
+  assert.deepEqual([...cache.tiers(3,2)],[-1,-1]);
+  assert.throws(()=>cache.tiers(1,181),/invalid_commodity_quantity/);
+});

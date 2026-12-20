@@ -136,3 +136,42 @@ pub fn minima(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> 
     }
     Ok(2 * args.len())
 }
+
+// One prefix per possible purchase count. The first quote has already checked
+// the whole ladder. Overflow in a higher, unused tier must not reject q=1.
+pub fn tiers(rows: &[f64], out: &mut [f64]) -> Result<usize> {
+    if rows.len() % 2 != 0 {
+        return Err(());
+    }
+    let mut last = 0;
+    let mut total = 0u64;
+    let mut n = 0;
+    out.fill(-1.);
+    for pair in rows.chunks_exact(2) {
+        let price = positive(pair[0])?;
+        let stock = positive(pair[1])?;
+        if price <= last {
+            return Err(());
+        }
+        last = price;
+        for _ in 0..stock.min((out.len() - n) as u64) {
+            total = total.saturating_add(price);
+            if total >= 1 << 53 {
+                out[n..].fill(-4.);
+                return Ok(out.len());
+            }
+            out[n] = total as f64;
+            n += 1;
+        }
+    }
+    Ok(out.len())
+}
+
+#[test]
+fn progressive_costs() {
+    let mut tiers_out = [0.; 5];
+    assert_eq!(tiers(&[1., 2., 4., 2.], &mut tiers_out), Ok(5));
+    assert_eq!(tiers_out, [1., 2., 6., 10., -1.]);
+    tiers(&[9007199254740991., 2.], &mut tiers_out).unwrap();
+    assert_eq!(tiers_out, [9007199254740991., -4., -4., -4., -4.]);
+}

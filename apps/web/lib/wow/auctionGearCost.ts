@@ -31,13 +31,17 @@ export function auctionGearCostBreakdown(options: AuctionGearOption[], requested
 }
 
 /** A procurement quote consumes original price levels; no median aggregation or inventory credit. */
-export function exactCommodityQuote(ladder: readonly (readonly [number, number])[], quantity: number) {
+function priceRows(ladder: readonly (readonly [number, number])[]) {
   const input = new Float64Array(ladder.length*2);
   let i = 0;
   for (const [price,stock] of ladder) {
     input[i++] = numericField(price);
     input[i++] = numericField(stock);
   }
+  return input;
+}
+export function exactCommodityQuote(ladder: readonly (readonly [number, number])[], quantity: number) {
+  const input = priceRows(ladder);
   const result = gearNumbers(8,input,[numericField(quantity)],input.length + 2);
   const total = result[0];
   if (total < -1) throw new Error(["", "", "invalid_commodity_quantity", "invalid_commodity_ladder", "invalid_budget"][-total]);
@@ -66,6 +70,14 @@ export function createExactCommodityPriceCache(prices: ExactCommodityPrices) {
     return value;
   };
   return {
+    tiers(itemId: number, count: number) {
+      // Keep exactly the snapshot used to sort the axis. At most one purchase
+      // per socket or enchant, even when the ladder contains millions of units.
+      if (!Number.isInteger(count) || count < 1 || count > 180) throw new Error("invalid_commodity_quantity");
+      const first = entry(itemId,1);
+      if (count === 1) return Float64Array.of(first.totalCopper ?? -1);
+      return gearNumbers(31,priceRows(items.get(itemId)!.ladder ?? []),[],count);
+    },
     cost(itemId: number, quantity: number) { return entry(itemId, quantity).totalCopper; },
     quote(itemId: number, quantity: number): Quote {
       const value = entry(itemId, quantity);
