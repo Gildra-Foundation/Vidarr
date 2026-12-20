@@ -81,7 +81,7 @@ def trial(args, profile, catalog, snapshot, cache):
     keys = ("bestDps", "bestValue", "baselineDps", "scored", "visited", "domainSize",
             "domainExhausted", "candidatesPerSlot", "cut32", "cut100")
     return dict(result=digest([result[k] for k in keys]), samples=digest(engine.records),
-                batches=len(engine.records), series=dict(engine.calls),
+                batches=len(engine.records), series={str(n):count for n,count in engine.calls.items()},
                 marketSeconds=round(ready-start, 4), totalSeconds=round(end-start, 4),
                 stages={k: round(v, 4) for k, v in engine.elapsed.items()},
                 allFights=sum(engine.fights.values()), byStage=engine.fights,
