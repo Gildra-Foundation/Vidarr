@@ -41,6 +41,17 @@ class Improvements:
             offers.sort()
         self.by_equipment = {}
 
+    @classmethod
+    def from_index(cls, products, catalog):
+        native = cls([], catalog)
+        native.indexed = True
+        for product,effect,prices in products:
+            native.effects[product] = effect
+            native.prices[product] = list(map(tuple,prices))
+            for kind in (effect["type"],*effect.get("extraTypes",())):
+                native.options[kind].append(product)
+        return native
+
     def choices(self,player,w):
         key = (player.class_name,frozenset(player.professions),w.base)
         if key not in self.by_equipment:
@@ -111,9 +122,12 @@ class Improvements:
 def market_book(snap, catalog, enhanced, *, encoded=None):
     import gear_core
     if gear_core.library():
-        book = gear_core.buyouts(encoded if encoded is not None else {"auctions": snap["auctions"]}, catalog)
-    else:
-        book = Buyouts(snap["auctions"], catalog.resolve)
+        if encoded is None:
+            encoded = {"auctions":snap["auctions"]}
+            if enhanced:
+                encoded["commodities"] = snap["commodities"]
+        return gear_core.buyouts(encoded,catalog,enhanced)
+    book = Buyouts(snap["auctions"], catalog.resolve)
     if enhanced:
         book.improvements = Improvements(snap["commodities"],catalog)
         book.counts["permanentProducts"] = len(book.improvements.effects)

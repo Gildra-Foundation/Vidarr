@@ -13,6 +13,7 @@ type Receipt = (u128, Vec<Id>);
 struct Catalog {
     items: HashMap<Id, (Vec<String>, Vec<Id>)>,
     suffixes: HashSet<Id>,
+    enhancements: Option<Enhancements>,
 }
 
 #[derive(Deserialize)]
@@ -22,8 +23,78 @@ struct Document<'a> {
 }
 
 #[derive(Deserialize)]
-struct Listings {
+struct Listings<'a> {
     auctions: Vec<Row>,
+    #[serde(borrow)]
+    commodities: Option<&'a RawValue>,
+}
+
+#[derive(Deserialize)]
+struct Enhancements {
+    products: HashMap<Id, (Id, Id, String)>,
+    enchants: HashMap<Id, Vec<Value>>,
+}
+
+#[derive(Deserialize)]
+struct Commodity {
+    item: Value,
+    #[serde(default)]
+    id: Value,
+    #[serde(default)]
+    quantity: Value,
+    #[serde(default)]
+    unit_price: Value,
+}
+
+type Product = (Id, Value, Vec<(u64, Id, u64)>);
+
+impl Enhancements {
+    /// Parse only the commodity section of the same pinned snapshot. Prices
+    /// here are per unit, unlike the all-or-nothing equipment stacks.
+    fn offers(&self, raw: Option<&RawValue>) -> Check<Vec<Product>> {
+        let rows: Vec<Commodity> = parse(raw.ok_or("Missing commodity market")?.get().as_bytes())?;
+        let mut products = vec![];
+        let mut seen = HashSet::new();
+        let mut indices = HashMap::new();
+        for row in rows {
+            let Some(item) = row.item.as_object().filter(|o| o.len() == 1) else {
+                continue;
+            };
+            let Some(product) = item.get("id").and_then(Value::as_u64) else {
+                continue;
+            };
+            let Some((effect, kind, _)) = self.products.get(&product) else {
+                continue;
+            };
+            let positive = |x: Value| {
+                x.as_u64()
+                    .filter(|n| *n > 0)
+                    .ok_or("Invalid enhancement price or quantity")
+            };
+            let id = positive(row.id)?;
+            let price = positive(row.unit_price)?;
+            let quantity = positive(row.quantity)?;
+            if !seen.insert(id) {
+                return Err("Invalid enhancement price or quantity");
+            }
+            let Some(record) = self
+                .enchants
+                .get(effect)
+                .and_then(|list| list.iter().find(|e| e["type"].as_u64() == Some(*kind)))
+            else {
+                continue;
+            };
+            let i = *indices.entry(product).or_insert_with(|| {
+                products.push((product, record.clone(), vec![]));
+                products.len() - 1
+            });
+            products[i].2.push((price, id, quantity));
+        }
+        for (_, _, offers) in &mut products {
+            offers.sort_unstable()
+        }
+        Ok(products)
+    }
 }
 
 #[derive(Deserialize)]
@@ -107,7 +178,7 @@ pub(crate) fn cheapest(lots: &[Lot]) -> (Receipt, Option<Receipt>) {
 
 pub fn index(config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
     let catalog: Catalog = parse(config)?;
-    let document: Listings = parse(data)?;
+    let document: Listings = serde_json::from_slice(data).map_err(|_| "Invalid snapshot")?;
     let mut seen = HashMap::<Id, usize>::with_capacity(document.auctions.len());
     let mut repeated: Option<Document> = None;
     let mut counts = HashMap::<&str, u64>::new();
@@ -169,7 +240,13 @@ pub fn index(config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
     // Native receipt index. Preserve 64-bit IDs, the extra carry bit of
     // two prices, and source order. Variable-sized lot blocks stay packed
     // until the host needs an actual shopping list.
-    let header = encode(&counts)?;
+    let header = if let Some(enhancements) = catalog.enhancements {
+        let products = enhancements.offers(document.commodities)?;
+        counts.insert("permanentProducts", products.len() as u64);
+        encode(&(counts, products))?
+    } else {
+        encode(&counts)?
+    };
     let mut bytes = b"LOT1".to_vec();
     bytes.extend_from_slice(&(header.len() as u32).to_le_bytes());
     bytes.extend(header);

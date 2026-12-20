@@ -110,12 +110,20 @@ def _index(catalog):
                          for k, v in catalog.items.items()}, suffixes=list(catalog.suffixes))
 
 
-def buyouts(snapshot, catalog):
-    config = getattr(catalog, "gear_index", None) or _index(catalog)
+def buyouts(snapshot, catalog, enhanced=False):
+    if enhanced:
+        from improvements import Improvements, PERMANENT
+        config = dict(_index(catalog), enhancements=dict(products=PERMANENT, enchants=catalog.enchants))
+    else:
+        config = getattr(catalog, "gear_index", None) or _index(catalog)
     raw = exchange(1, config, snapshot)
     cursor = 8 + _LENGTH.unpack_from(raw, 4)[0]
     book = Buyouts([])
-    book.counts.update(json.loads(raw[8:cursor]))
+    header = json.loads(raw[8:cursor])
+    if enhanced:
+        header, products = header
+        book.improvements = Improvements.from_index(products, catalog)
+    book.counts.update(header)
     book.indexed = {}
     book.packed = raw
     while cursor < len(raw):

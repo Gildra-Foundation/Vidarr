@@ -69,3 +69,20 @@ class MarketTests(unittest.TestCase):
                      [lot(3, True)], [lot(3, None)], [lot(1, quantity=0)], [lot(2,id=False)]):
             with self.assertRaises(ValueError):
                 market_book({"auctions":rows}, catalog(), False)
+
+    def test_consumable_index_and_duplicate_id_policy(self):
+        from improvements import Improvements
+        cat=catalog()
+        cat.enchants[8491]=[dict(effectId=8491,type=5,extraTypes=[7])]
+        rows=[dict(id=i,item={"id":252488},quantity=2,unit_price=price)
+              for i,price in ((2,9),(3,5),(1,5),(2**54,2**55))]
+        rows.append(dict(id=9,item={"id":252488,"bonus_lists":[]},quantity=1,unit_price=1))
+        expected=Improvements(rows,cat)
+        actual=market_book(dict(auctions=[],commodities=rows),cat,True).improvements
+        self.assertEqual(expected.effects,actual.effects)
+        self.assertEqual(expected.prices,actual.prices)
+        self.assertEqual(expected.options,actual.options)
+        self.assertTrue(getattr(actual,"indexed",False))
+        for bad in (rows[0],dict(rows[0],id=5,unit_price=0),dict(rows[0],id=6,quantity=True)):
+            with self.assertRaises(ValueError):
+                market_book(dict(auctions=[],commodities=[*rows,bad]),cat,True)
