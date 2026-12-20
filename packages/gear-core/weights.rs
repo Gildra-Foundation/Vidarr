@@ -108,3 +108,35 @@ pub fn order(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     crate::retail::rank(&ranks, out)
 }
+
+// Quick suggestions only. Preserve both sides of any price/stat tradeoff,
+// all unknown effects and any observation beating the proposed substitute.
+// Rows: constraint group, copper, measured DPS or missing, 13 independent axes.
+pub fn pareto(rows: &[f64], out: &mut [f64]) -> Result<usize> {
+    const WIDTH: usize = 16;
+    if rows.len() % WIDTH != 0 || out.len() < rows.len() / WIDTH {
+        return Err(());
+    }
+    let mut groups = std::collections::BTreeMap::<usize, Vec<(usize, &[f64])>>::new();
+    for (i, row) in rows.chunks_exact(WIDTH).enumerate() {
+        if row[3..].iter().any(|&v| integer(v).is_err()) || row[3..10].iter().all(|&v| v == 0.) {
+            continue;
+        }
+        groups.entry(index(row[0])?).or_default().push((i, row));
+    }
+    let mut n = 0;
+    for group in groups.values() {
+        for &(i, a) in group {
+            if group.iter().any(|&(_, b)| {
+                b[1] <= a[1]
+                    && (a[2].is_nan() || b[2] >= a[2])
+                    && b[3..].iter().zip(&a[3..]).all(|(x, y)| x >= y)
+                    && b[3..14].iter().zip(&a[3..14]).any(|(x, y)| x > y)
+            }) {
+                out[n] = i as f64;
+                n += 1;
+            }
+        }
+    }
+    Ok(n)
+}
