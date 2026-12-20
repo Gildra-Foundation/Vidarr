@@ -22,9 +22,27 @@ struct Document<'a> {
 }
 
 #[derive(Deserialize)]
+struct Listings {
+    auctions: Vec<Row>,
+}
+
+#[derive(Deserialize)]
+struct Payload {
+    id: Id,
+    #[serde(default = "empty")]
+    bonus_lists: Value,
+    #[serde(flatten)]
+    extra: HashMap<String, serde::de::IgnoredAny>,
+}
+
+fn empty() -> Value {
+    Value::Array(Vec::new())
+}
+
+#[derive(Deserialize)]
 struct Row {
     id: Id,
-    item: Value,
+    item: Payload,
     #[serde(default = "zero")]
     buyout: Value,
     #[serde(default)]
@@ -36,24 +54,19 @@ fn zero() -> Value {
 }
 
 impl Catalog {
-    fn resolve(&self, id: Id, item: &Value) -> Check<Id> {
+    fn resolve(&self, id: Id, item: &Payload) -> Check<Id> {
         let (scales, choices) = self.items.get(&id).ok_or("outsideCatalog")?;
         if scales.len() != 1 || scales[0] != "0" {
             return Err("unresolvedScaling");
         }
-        if item
-            .as_object()
-            .unwrap()
-            .keys()
-            .any(|k| k != "id" && k != "bonus_lists")
-        {
+        if !item.extra.is_empty() {
             return Err("unresolvedPayload");
         }
-        let bonuses = match item.get("bonus_lists") {
-            None => &[][..],
-            Some(Value::Array(values)) => values.as_slice(),
-            _ => return Err("unresolvedSuffix"),
-        };
+        let bonuses = item
+            .bonus_lists
+            .as_array()
+            .ok_or("unresolvedSuffix")?
+            .as_slice();
         match bonuses {
             [] if choices.is_empty() => Ok(0),
             [suffix] => suffix
@@ -94,30 +107,35 @@ fn cheapest(lots: &[Lot]) -> (Receipt, Option<Receipt>) {
 
 pub fn index(config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
     let catalog: Catalog = parse(config)?;
-    let document: Document =
-        serde_json::from_slice(data).map_err(|_| "Invalid auction snapshot")?;
-    let mut seen = HashMap::<Id, &RawValue>::with_capacity(document.auctions.len());
+    let document: Listings = parse(data)?;
+    let mut seen = HashMap::<Id, usize>::with_capacity(document.auctions.len());
+    let mut repeated: Option<Document> = None;
     let mut counts = HashMap::<&str, u64>::new();
     let mut positions = HashMap::new();
     let mut groups = Vec::<(Id, Id, Vec<Lot>)>::new();
-    for raw in document.auctions {
-        let row: Row = parse(raw.get().as_bytes())?;
+    for (pos, row) in document.auctions.into_iter().enumerate() {
         if row.id == 0 {
             return Err("Invalid auction ID");
         }
-        if let Some(previous) = seen.insert(row.id, raw) {
-            if previous.get() != raw.get()
-                && parse::<Value>(previous.get().as_bytes())?
-                    != parse::<Value>(raw.get().as_bytes())?
+        if let Some(previous) = seen.insert(row.id, pos) {
+            // Official snapshots normally have no collisions. Decode the full
+            // original objects only if an ID actually occurs more than once.
+            if repeated.is_none() {
+                repeated = Some(serde_json::from_slice(data).map_err(|_| "Invalid snapshot")?);
+            }
+            let rows = &repeated.as_ref().unwrap().auctions;
+            let (left, right) = (rows[previous].get(), rows[pos].get());
+            if left != right
+                && parse::<Value>(left.as_bytes())? != parse::<Value>(right.as_bytes())?
             {
                 return Err("Conflicting auction ID");
             }
             continue;
         }
-        let id = row.item["id"]
-            .as_u64()
-            .filter(|id| *id > 0)
-            .ok_or("Invalid item ID")?;
+        let id = row.item.id;
+        if id == 0 {
+            return Err("Invalid item ID");
+        }
         let suffix = match catalog.resolve(id, &row.item) {
             Ok(id) => id,
             Err(reason) => {
@@ -148,14 +166,36 @@ pub fn index(config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
             })
             .or_default() += 1;
     }
-    let rows = groups
-        .into_iter()
-        .map(|(id, suffix, lots)| {
-            let (one, two) = cheapest(&lots);
-            (id, suffix, lots, one, two)
-        })
-        .collect::<Vec<_>>();
-    encode(&(counts, rows))
+    // Native receipt index. Preserve 64-bit IDs, the extra carry bit of
+    // two prices, and source order. Variable-sized lot blocks stay packed
+    // until the host needs an actual shopping list.
+    let header = encode(&counts)?;
+    let mut bytes = b"LOT1".to_vec();
+    bytes.extend_from_slice(&(header.len() as u32).to_le_bytes());
+    bytes.extend(header);
+    for (base, suffix, lots) in groups {
+        let ((cost, one), two) = cheapest(&lots);
+        let (price, ids) = two.unwrap_or_default();
+        for field in [
+            base,
+            suffix,
+            cost as u64,
+            one[0],
+            price as u64,
+            (price >> 64) as u64,
+            ids.first().copied().unwrap_or(0),
+            ids.get(1).copied().unwrap_or(0),
+            lots.len() as u64,
+        ] {
+            bytes.extend_from_slice(&field.to_le_bytes());
+        }
+        for (id, price, qty) in lots {
+            for field in [id, price, qty] {
+                bytes.extend_from_slice(&field.to_le_bytes());
+            }
+        }
+    }
+    Ok(bytes)
 }
 
 #[test]

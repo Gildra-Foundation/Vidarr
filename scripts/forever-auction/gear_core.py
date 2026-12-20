@@ -7,6 +7,7 @@ from functools import lru_cache
 import os
 from pathlib import Path
 import sys
+from struct import Struct
 
 from auctions import Buyouts, Lot
 from variants import Variant
@@ -49,26 +50,56 @@ def exchange(op, config, data):
     if not ptr:
         raise RuntimeError("Failed gear operation")
     try:
-        answer = json.loads(ctypes.string_at(ptr, length.value))
+        raw = ctypes.string_at(ptr, length.value)
     finally:
         lib.gear_reply_free(ptr, length)
+    if op == 1 and raw.startswith(b"LOT1"):
+        return raw
+    answer = json.loads(raw)
     if isinstance(answer, dict) and "error" in answer:
         raise ValueError(answer["error"])
     return answer
 
 
+_LENGTH = Struct("<I")
+_GROUP = Struct("<9Q")
+_LOT = Struct("<3Q")
+
+
+class LotSpan:
+    """Immutable view of a variant's physical buyouts in the native reply."""
+    __slots__ = ("data", "offset", "count")
+
+    def __init__(self, data, offset, count):
+        self.data, self.offset, self.count = data, offset, count
+
+    def __len__(self):
+        return self.count
+
+    def __iter__(self):
+        for i in range(self.count):
+            yield Lot(*_LOT.unpack_from(self.data, self.offset + i*_LOT.size))
+
+
 def buyouts(snapshot, catalog):
     config = dict(items={k: [list(v.get("scalingOptions", {})), v.get("randomSuffixOptions", [])]
                          for k, v in catalog.items.items()}, suffixes=list(catalog.suffixes))
-    counts, records = exchange(1, config, snapshot)
+    raw = exchange(1, config, snapshot)
+    cursor = 8 + _LENGTH.unpack_from(raw, 4)[0]
     book = Buyouts([])
-    book.counts.update(counts)
+    book.counts.update(json.loads(raw[8:cursor]))
     book.indexed = {}
-    for base, suffix, raw, one, two in records:
+    while cursor < len(raw):
+        base, suffix, price, single, low, high, first, second, n = _GROUP.unpack_from(raw, cursor)
+        cursor += _GROUP.size
         v = Variant(base, suffix)
-        lots = tuple(Lot(*offer) for offer in raw)
+        lots = LotSpan(raw, cursor, n)
+        cursor += n * _LOT.size
+        if not n or cursor > len(raw):
+            raise RuntimeError("Invalid native auction index")
+        ids = (first, second) if second else (first,)
         book.by_item[v] = lots
-        book.indexed[v] = (lots, (one[0], tuple(one[1])), (two[0], tuple(two[1])) if two else None)
+        book.indexed[v] = lots, (price, (single,)), ((high << 64) | low, ids) if first else None
     return book
 
 

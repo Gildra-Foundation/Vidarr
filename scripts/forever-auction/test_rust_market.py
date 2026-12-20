@@ -50,6 +50,13 @@ class MarketTests(unittest.TestCase):
         book.quote.cache_clear()
         self.assertEqual(book.quote(Variant(1), 2), (0, ()))
 
+    def test_price_index_does_not_materialize_all_offers(self):
+        rows = [lot(2**63+i, 2**64-1, 1) for i in range(1, 3)]
+        with patch.object(gear_core, "Lot", side_effect=AssertionError("Eager lot conversion")):
+            book = market_book({"auctions":rows}, catalog(), False)
+            self.assertEqual(book.quote(Variant(1), 2), (2**65-2, (2**63+1, 2**63+2)))
+        self.assertEqual([x.copper for x in book.by_item[Variant(1)]], [2**64-1]*2)
+
     def test_rejections_stay_in_the_same_bucket(self):
         self.compare([lot(1, id=1, bonus_lists=[6]), lot(2, id=2, bonus_lists=[5]),
                       lot(3, id=2, bonus_lists=[6]), lot(4, id=2, bonus_lists=[7]),
