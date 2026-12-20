@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { activeCalibration } from "./characterCalibration";
+import { activeCalibration, confirmSavedHouse, foreverEndpoint } from "./characterCalibration";
 
 type Selection = string | null | undefined;
 export const CalibrationPicker = createContext<((selection: Selection) => void) | null>(null);
@@ -29,32 +29,42 @@ function usePreparation(endpoint: string, selection: Selection, scope: string) {
   useEffect(() => {
     if (!selection || typeof document === "undefined" || !globalThis.crypto?.randomUUID) return;
     let timer: ReturnType<typeof setTimeout>;
-    let pending: { token: string; abort: AbortController } | undefined;
+    let pending: { token: string; abort: AbortController; sent: boolean } | undefined;
     function stop() {
       clearTimeout(timer);
       if (!pending) return;
-      const { token, abort } = pending;
+      const { token, abort, sent } = pending;
       pending = undefined;
       abort.abort();
+      if (!sent) return;
       void fetch(endpoint, { method: "POST", cache: "no-store", keepalive: true,
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cancelCalibration: token }) }).catch(() => {});
     }
     function schedule() {
       stop();
       if (document.visibilityState !== "visible") return;
-      timer = setTimeout(() => {
-        const token = crypto.randomUUID().replaceAll("-", "");
-        const abort = new AbortController();
-        pending = { token, abort };
-        void fetch(endpoint, { method: "POST", cache: "no-store", signal: abort.signal,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...JSON.parse(selection!), precalibrate: token }) })
-          .then(async response => {
-            // Retail answers on completion. Forever acknowledges a continuing lease.
-            const data = await response.json();
-            if (pending?.token === token && !data.preparing) pending = undefined;
-          }).catch(() => {});
-      }, 950);
+      timer = setTimeout(() => { void start().catch(() => {}); }, 950);
+    }
+    async function start() {
+      if (!selection || document.visibilityState !== "visible") return;
+      const token = crypto.randomUUID().replaceAll("-", "");
+      const abort = new AbortController();
+      const request = { token, abort, sent: false };
+      pending = request;
+      const body = JSON.parse(selection);
+      if (scope && endpoint === foreverEndpoint && body.profile) {
+        const response = await fetch(endpoint, {cache:"no-store", signal:abort.signal});
+        if (!response.ok) return;
+        const house = confirmSavedHouse(body,await response.json());
+        if (!house || abort.signal.aborted) return;
+        body.house = house;
+      }
+      request.sent = true;
+      const response = await fetch(endpoint, { method: "POST", cache: "no-store", signal: abort.signal,
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, precalibrate: token }) });
+      // Retail answers on completion. Forever acknowledges a continuing lease.
+      const data = await response.json();
+      if (pending === request && !data.preparing) pending = undefined;
     }
     schedule();
     document.addEventListener("visibilitychange", schedule);
