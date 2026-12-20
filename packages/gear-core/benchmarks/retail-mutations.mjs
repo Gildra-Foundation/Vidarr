@@ -11,6 +11,10 @@ const root=fileURLToPath(new URL("../",import.meta.url));
 const web=join(root,"../../apps/web");
 const work=mkdtempSync(join(tmpdir(),"retail-gear-"));
 const cases=[
+  ["enhancements","v.total_cmp(&offsets[low])","v.total_cmp(&offsets[high])","rust/pruning-order"],
+  ["jewelry","new_left == left","new_left != left","rust/jewelry-permutations"],
+  ["retail","if x > y && y > 0.","if x >= y && y > 0.","rust/traversal"],
+  ["results","rows[i][6] as u8 & bit != 0","rows[i][6] as u8 & bit == 0","rust/display"],
   ["results","dps(peak) - dps(i) <= margin","dps(peak) - dps(i) <= 0.1 * margin","rust/public-results"],
   ["results","value.or(best)","best.or(value)","rust/public-results"],
   ["results","peak - rows[6] <= margin","peak - rows[6] > margin","rust/public-results"],
