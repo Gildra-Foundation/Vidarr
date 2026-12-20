@@ -84,7 +84,10 @@ func (h *WorkerHandler) health(w http.ResponseWriter, postgres bool) {
 			w.Header().Set("X-Gildra-Simulation-Concurrency", strconv.Itoa(capacity))
 		}
 	}
-	if _, ok := h.engine.(*SimCEngine); ok {
+	if e, ok := h.engine.(*SimCEngine); ok {
+		if e.auctionBinary != "" {
+			w.Header().Set("X-Gildra-Auction-Prepare", "1")
+		}
 		w.Header().Set("X-Gildra-Simulation-Mixed-Slots", "1")
 		w.Header().Set("X-Gildra-Simulation-Armor-Probe", "1")
 		w.Header().Set("X-Gildra-Simulation-Quick-Probe", "32")
@@ -145,6 +148,9 @@ func (h *WorkerHandler) simulate(w http.ResponseWriter, r *http.Request) {
 	}
 	engine := h.farmEngine(w, r)
 	if engine == nil {
+		return
+	}
+	if handleAuctionWarmup(w, r, engine, input) {
 		return
 	}
 	result, err := engine.Simulate(r.Context(), input)

@@ -41,6 +41,10 @@ func (e *SimCEngine) simulateMeasurement(ctx context.Context, input SimulationIn
 			}
 		}
 	}
+	return measurementResult(input, m, weights, tank), nil
+}
+
+func measurementResult(input SimulationInput, m batchMeasurement, weights *auctionStatWeights, tank *TankMetrics) SimulationResult {
 	baselineIncluded := false
 	return SimulationResult{
 		Tank: tank, AuctionWeights: weights, ID: uuid.NewString(), Status: "completed", Engine: m.Engine,
@@ -50,5 +54,5 @@ func (e *SimCEngine) simulateMeasurement(ctx context.Context, input SimulationIn
 		BaselineIncluded:        &baselineIncluded,
 		ModelNotice:             "SimulationCraft measured the character gear with its maintained default action priority list.",
 		Accuracy:                Accuracy{Mode: "simulationcraft-armory", RotationSource: "simulationcraft-default-apl"},
-	}, nil
+	}
 }

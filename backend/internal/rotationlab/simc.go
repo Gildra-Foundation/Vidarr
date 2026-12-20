@@ -47,6 +47,7 @@ func (DeterministicEngine) Simulate(_ context.Context, input SimulationInput) (S
 }
 
 type SimCEngine struct {
+	warmup        *auctionWarmup
 	roleEngine    *SimCEngine
 	auctionBinary string
 	binary        string
@@ -70,6 +71,7 @@ func (e *SimCEngine) ConfigureRoleEngine(binary string) error {
 		return err
 	}
 	engine.profileDir = ""
+	engine.warmup = e.warmup
 	engine.limit, engine.waiting, engine.queueWait = e.limit, e.waiting, e.queueWait
 	e.roleEngine = engine
 	return nil
@@ -113,6 +115,7 @@ func NewSimCEngine(binary, profile string, iterations int) (*SimCEngine, error) 
 		profileDir = filepath.Dir(profile)
 	}
 	return &SimCEngine{
+		warmup: &auctionWarmup{},
 		binary: binary, profile: profile, profileDir: profileDir, iterations: iterations, timeout: 45 * time.Second,
 		limit: make(chan struct{}, configuredSimCConcurrency()), waiting: make(chan struct{}, maxSimCWaiting), queueWait: defaultSimCQueueWait,
 		baseline: make(map[string]int),

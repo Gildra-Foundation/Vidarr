@@ -39,14 +39,12 @@ func (e *SimCEngine) acquire(ctx context.Context) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	select {
-	case e.limit <- struct{}{}:
+	if e.tryForeground() {
 		if err := ctx.Err(); err != nil {
 			e.release()
 			return err
 		}
 		return nil
-	default:
 	}
 	select {
 	case e.waiting <- struct{}{}:
@@ -76,3 +74,19 @@ func (e *SimCEngine) acquire(ctx context.Context) error {
 }
 
 func (e *SimCEngine) release() { <-e.limit }
+
+func (e *SimCEngine) tryForeground() bool {
+	if w := e.warmup; w != nil {
+		w.mu.Lock()
+		defer w.mu.Unlock()
+		if w.cancel != nil {
+			w.cancel()
+		}
+	}
+	select {
+	case e.limit <- struct{}{}:
+		return true
+	default:
+		return false
+	}
+}
