@@ -172,12 +172,16 @@ export function gearDomain(radices: readonly number[]) {
   const count = decimal([0]);
   return {
     count,
+    skipLowDigits(at: bigint, axis: number) {
+      // The optimizer uses the opposite axis order from the equipment walk.
+      return BigInt(decimal([6,axis,...Array.from(at.toString(),Number)]));
+    },
     ordinal(cursor: readonly number[]) { return decimal([2,0,...cursor]); },
     remaining(cursor: readonly number[],axis: number) { return BigInt(decimal([3,axis,...cursor])); },
-    position(text: string) {
+    position(text: string, lowFirst = false) {
       if (!/^(0|[1-9]\d*)$/.test(text) || text.length > count.length ||
           text.length === count.length && text >= count) throw new Error("invalid_search_checkpoint");
-      return Array.from(gearNumbers(27,shape,[1,...Array.from(text,Number)],shape.length));
+      return Array.from(gearNumbers(27,shape,[lowFirst ? 7 : 1,...Array.from(text,Number)],shape.length));
     },
     advance(cursor: number[],axis: number, preserveTerminalSuffix = false) {
       const row = gearNumbers(27,shape,[preserveTerminalSuffix ? 5 : 4,axis,...cursor],shape.length+1);

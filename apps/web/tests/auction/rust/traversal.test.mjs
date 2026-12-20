@@ -77,3 +77,14 @@ test("Pruned suffix excludes the current axis at every intermediate offset",asyn
       assert.equal(domain.remaining(cursor,axis),BigInt(width-at%width));
   }
 });
+
+test("Mixed-radix enhancement pruning lands exactly at the next suffix past 2^128",async()=>{
+  const {gearDomain} = await import("../../../lib/wow/auctionGearCore.ts");
+  const widths=Array(38).fill(17);
+  const d=gearDomain(widths);
+  for (const cursor of [0n,1n,16n,17n,2n**130n,BigInt(d.count)-1n])
+    for(let i=0;i<widths.length;i++){
+      const size=17n**BigInt(i);
+      assert.equal(d.skipLowDigits(cursor,i),(cursor/size+1n)*size);
+    }
+});

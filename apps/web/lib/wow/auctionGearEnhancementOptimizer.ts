@@ -1,4 +1,4 @@
-import { gearNumbers, symbols } from "./auctionGearCore";
+import { gearDomain, gearNumbers, symbols } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { enhancementOrder, enhancementShortlist } from "./auctionEnhancementOrder";
 import { midnightGemPrices } from "./auctionMidnightGemPrices";
@@ -815,8 +815,9 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
   if (hasUnaffordableChoice) reasons.add("over_budget");
   const completeRules = resolutions.every(r => r.verified && !r.coverageGaps?.length);
   if (!exact && !preview && !completeRules) return {checkpoint,complete:true,searchLimited:true,catalogComplete:false,visited,simulations,reasons:[...reasons],configurations,finalists:[]};
-  const strides: bigint[] = [];
-  const total = axes.reduce((n,a)=>{strides.push(n);return n*BigInt(a.length);},1n);
+  const widths = axes.map(axis=>axis.length);
+  const domain = gearDomain(widths);
+  const total = BigInt(domain.count);
   const position = () => BigInt(exact ? checkpoint.exactNextConfiguration! : checkpoint.nextConfiguration);
   const moveTo = (next: bigint) => { if(exact) checkpoint.exactNextConfiguration=next.toString(); else checkpoint.nextConfiguration=Number(next); };
   const countStep = () => { checkpoint.traversalSteps=Math.min(Number.MAX_SAFE_INTEGER,checkpoint.traversalSteps!+1);visited++; };
@@ -923,9 +924,10 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       slots:configurationSlots,...(ownedChanges.size ? {ownedChanges:[...ownedChanges.values()]} : {}),consumables,itemsCopper:input.itemsCopper,totalCopper,fullyEnhanced,status,sourceUpdatedAt:input.prices.sourceUpdatedAt};
     return { valid: true, config };
   };
-  const indicesAt = (at: bigint) => axes.map((axis, digit) => {
-    const index = Number(at % BigInt(axis.length)); at /= BigInt(axis.length); return order?.[digit][index] ?? index;
-  });
+  const indicesAt = (at: bigint) => {
+    const indices = domain.position(String(at),true);
+    return order ? indices.map((choice,digit)=>order[digit][choice]) : indices;
+  };
   const exchange = (indices: number[], {left, right, toLeft, toRight}: typeof swaps[number]) => {
     const x = toLeft.get(indices[right]), y = toRight.get(indices[left]);
     if (x === undefined || y === undefined || x === indices[left]) return;
@@ -1011,8 +1013,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       if (input.shouldYield?.()) break;
       const candidate = prepareReceipt(indicesAt(at), new Set());
       if (!candidate.valid) {
-        const stride = strides[candidate.pruneAxis];
-        at = (at / stride + 1n) * stride;
+        at = domain.skipLowDigits(at,candidate.pruneAxis);
       } else {
         if (candidate.config.status === "priced") input.onPricedScreenWitness(candidate.config);
         at++;
@@ -1051,8 +1052,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     const prepared = prepareReceipt(indices,reasons);
     if (!prepared.valid) {
       if (fromSeed) { advance(); continue; }
-      const stride = strides[prepared.pruneAxis];
-      const next = (position() / stride + 1n) * stride;
+      const next = domain.skipLowDigits(position(),prepared.pruneAxis);
       if (!exact && next > BigInt(Number.MAX_SAFE_INTEGER)) { reasons.add("configuration_limit"); checkpoint.traversalSteps = 4096; break; }
       if (prepared.ringPriceProof || prepared.armorPriceProof || prepared.jewelryTieProof) {
         const key = prepared.jewelryTieProof ? "jewelryTiePruning" : prepared.armorPriceProof ? "armorPricePruning" : "ringPricePruning";
@@ -1119,8 +1119,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
               if (batchSignal.aborted || input.shouldYield?.()) break;
               const candidate = prepareReceipt(indicesAt(next), new Set());
               if (!candidate.valid) {
-                const stride = strides[candidate.pruneAxis];
-                next = (next / stride + 1n) * stride;
+                next = domain.skipLowDigits(next,candidate.pruneAxis);
                 continue;
               }
               if (candidate.config.status === "priced" && !checkpoint.cache[candidate.config.key] && !candidates.has(candidate.config.key)) {

@@ -26,8 +26,14 @@ pub fn run(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     if op == 0 {
         return decimal(widths.iter().fold(BigUint::one(), |p, &w| p * w), out);
     }
-    if op == 1 {
-        if out.len() < n || args.is_empty() || args.len() > 10 * n + 1 {
+    if matches!(op, 1 | 6 | 7) {
+        let (axis, args) = if op == 6 {
+            let (&axis, digits) = args.split_first().ok_or(())?;
+            (index(axis)?, digits)
+        } else {
+            (0, args)
+        };
+        if (op != 6 && out.len() < n) || args.is_empty() || args.len() > 10 * n + 1 {
             return Err(());
         }
         let mut at = BigUint::zero();
@@ -38,7 +44,16 @@ pub fn run(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
             }
             at = at * 10u32 + d;
         }
-        for i in (0..n).rev() {
+        if op == 6 {
+            // Enhancement checkpoints store the fastest changing digit first.
+            if axis >= n {
+                return Err(());
+            }
+            let stride = widths[..axis].iter().fold(BigUint::one(), |s, &w| s * w);
+            return decimal((at / &stride + 1u32) * stride, out);
+        }
+        for digit in 0..n {
+            let i = if op == 7 { digit } else { n - 1 - digit };
             out[i] = (&at % widths[i]).to_usize().ok_or(())? as f64;
             at /= widths[i];
         }
