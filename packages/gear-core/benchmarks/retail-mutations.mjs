@@ -28,6 +28,13 @@ const cases=[
   ["results","1.96 *","1.95 *","rust/leaders"],
   ["results","price < old_price","price > old_price","rust/leaders"],
   ["allocation","subset.count_ones() as f64 >","subset.count_ones() as f64 >=","performance/effect-allocation"],
+  ["substitutions","if best[&key] < lower","if best[&key] <= lower","rust/substitutions"],
+  ["substitutions","if price > min","if price >= min","rust/substitutions"],
+  ["jewelry","price(a + b) < lower","price(a + b) <= lower","rust/substitutions"],
+  ["jewelry","gem[1] < lower + z","gem[1] <= lower + z","rust/substitutions"],
+  ["midnight","if third < total","if third <= total","rust/midnight"],
+  ["midnight","if count >= needed","if count > needed","rust/midnight"],
+  ["results","out[5] = if objective == 1.","out[5] = if objective != 1.","rust/leaders"],
 ];
 const env={...process.env,CARGO_TARGET_DIR:join(work,"target"),
   GILDRA_GEAR_WASM:join(work,"target/wasm32-unknown-unknown/release/gear.wasm")};
