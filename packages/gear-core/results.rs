@@ -550,3 +550,49 @@ pub fn publish(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(size)
 }
+
+// Scenario simulation budget is three. Each row is gain, price, locale
+// key and significance. Keep the requested leader even when unconfirmed.
+pub fn scenarios(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[value] = args else { return Err(()) };
+    if rows.len() % 4 != 0 || out.len() < 3 || rows.iter().any(|x| !x.is_finite()) {
+        return Err(());
+    }
+    let mut picks = [None; 3];
+    for (i, row) in rows.chunks_exact(4).enumerate() {
+        let confirmed = row[0] > 0. && row[3] != 0.;
+        for (slot, &mode) in [if value != 0. { 3. } else { 0. }, 3., 0.]
+            .iter()
+            .enumerate()
+        {
+            if slot != 0 && !confirmed {
+                continue;
+            }
+            if let Some(j) = picks[slot] {
+                let b = &rows[4 * j..4 * j + 4];
+                let mut score = [0.];
+                rank_receipts(
+                    &[mode, row[0], row[1], b[0], b[1], 0., 0., 0., 0.],
+                    &mut score,
+                )?;
+                if score[0] > 0. || (score[0] == 0. && row[2] >= b[2]) {
+                    continue;
+                }
+            }
+            picks[slot] = Some(i);
+        }
+    }
+    let mut count = 0;
+    for i in picks.into_iter().flatten() {
+        if let Some(old) = out[..count]
+            .iter()
+            .position(|&j| rows[j as usize * 4 + 2] == rows[i * 4 + 2])
+        {
+            out[old] = i as f64;
+        } else {
+            out[count] = i as f64;
+            count += 1;
+        }
+    }
+    Ok(count)
+}

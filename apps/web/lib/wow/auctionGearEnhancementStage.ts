@@ -1,4 +1,4 @@
-import { gearReceiptRank } from "./auctionGearCore";
+import { gearNumbers } from "./auctionGearCore";
 import { professionEligibility, type CharacterProfessions } from "./characterProfessions";
 import { createHash } from 'node:crypto';
 import { auctionEnhancementCatalogInfo, auctionEnhancementRecords, normalizedEnhancement, lookupInstalled, resolveExactEnhancements } from './auctionEnhancementCatalog';
@@ -52,13 +52,17 @@ const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(valu
  * both actually measured objectives. Extra equipment proposals are not extra
  * encounter simulations for every variant. */
 export function auctionEnhancementScenarioFinalists(recommendations: AuctionEnhancedRecommendation[], objective: 'dps' | 'value') {
-  const confirmed = recommendations.filter(row => row.comparison.deltaDps > 0 && row.comparison.uncertainty.significant);
-  const rank = (mode: 'dps' | 'value') => (a: AuctionEnhancedRecommendation, b: AuctionEnhancedRecommendation) => {
-    return gearReceiptRank(a,b,mode==="value" ? "scenario" : "scenarioDps");
-  };
-  const requested = [...recommendations].sort(rank(objective))[0];
-  const value = [...confirmed].sort(rank('value'))[0], dps = [...confirmed].sort(rank('dps'))[0];
-  return [...new Map([requested, value, dps].filter((row): row is AuctionEnhancedRecommendation => Boolean(row)).map(row => [row.configuration.key, row])).values()];
+  const keys = [...new Set(recommendations.map(row => row.configuration.key))].sort((a,b) => a.localeCompare(b));
+  const ordinals = new Map(keys.map((key,i) => [key,i]));
+  const rows = new Float64Array(4 * recommendations.length);
+  let p = 0;
+  for (const row of recommendations) {
+    rows[p++] = row.comparison.deltaDps;
+    rows[p++] = row.configuration.totalCopper ?? -1;
+    rows[p++] = ordinals.get(row.configuration.key)!;
+    rows[p++] = Number(row.comparison.uncertainty.significant);
+  }
+  return Array.from(gearNumbers(77,rows,[Number(objective === "value")],3),i => recommendations[i]);
 }
 
 export async function evaluateAuctionEnhancementStage(input: {
