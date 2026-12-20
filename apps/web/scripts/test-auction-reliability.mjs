@@ -35,7 +35,10 @@ for (const [name, args] of suites) {
     // the per-case watchdog when the full sequence needs more wall time.
     const restartSuite = name === "completion-durable-recovery" || name === "completion-persistence";
     const suiteFlags = restartSuite ? [...flags, "--test", "--test-timeout=120000"] : flags;
-    const child = spawn(process.execPath, [...suiteFlags, ...args], { cwd: web, timeout: restartSuite ? 300_000 : 120_000, stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(process.execPath, [...suiteFlags, ...args], {
+      cwd: web, timeout: restartSuite ? 300_000 : 120_000, stdio: ["ignore", "pipe", "pipe"],
+      env: { ...process.env, AUCTION_REGRESSION_OUTPUT_DIR: output },
+    });
     let stdout = "", stderr = "", error;
     child.stdout.on("data", chunk => { stdout += chunk; });child.stderr.on("data", chunk => { stderr += chunk; });
     child.on("error", failure => { error = String(failure); });
