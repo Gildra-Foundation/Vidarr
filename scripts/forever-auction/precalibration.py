@@ -19,7 +19,8 @@ def weight_key(request, revision, fields, seeds, steps, iterations):
 
 class Probes:
     """A completed window is atomic. Never turn partial observations into weights."""
-    def __init__(self, engine, cache, key, fields, seeds, steps, iterations, *, writing=False):
+    def __init__(self, engine, cache, key, fields, seeds, steps, iterations, *, writing=False, bases=None):
+        self.bases = bases
         self.engine = engine
         self.cache = cache if hasattr(cache,"get_fights") else None
         self.iterations = iterations
@@ -31,7 +32,16 @@ class Probes:
         self.saved = self.cache.get_fights(self.keys) if self.cache else {}
 
     def score(self, request):
-        return self.score_many([request])[0]
+        # Only unmodified controls use score(). Keep the original window
+        # numbering for cancellation, partial replay and the hand perturbations.
+        if self.bases is None:
+            return self.score_many([request])[0]
+        identity = json.dumps(request,sort_keys=True,separators=(",",":"),allow_nan=False)
+        if identity in self.bases:
+            self.saved[self.keys[self.index]] = self.bases[identity]
+        scores = self.score_many([request])[0]
+        self.bases[identity] = scores
+        return scores
 
     def score_many(self, requests):
         key = self.keys[self.index]

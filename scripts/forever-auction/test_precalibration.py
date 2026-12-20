@@ -46,9 +46,29 @@ class Calibration(unittest.TestCase):
         for k in ("bestDps","bestValue","weights","baselineDps","weightProfile"):
             self.assertEqual(reference[k],result[k])
 
+    def test_weapon_and_stat_controls_share_only_equal_seeded_baselines(self):
+        from market_search import probe_engine, WEAPON_FIELDS, weapon_perturb, slopes
+        _,player=combat_player(self.p,self.catalog,None,750,3241701)
+        engine=Counter()
+        bases={}
+        a=probe_engine(engine,None,"stats",FIELDS,bases=bases)
+        slopes(a,player.request)
+        b=probe_engine(engine,None,"hands",WEAPON_FIELDS,bases=bases)
+        actual=slopes(b,player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
+        expected=slopes(Counter(),player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
+        self.assertEqual(actual,expected)
+        self.assertEqual((b.executed,b.reused),(576,96))
+        other=copy.deepcopy(player.request)
+        other["encounter"]["duration"]+=1
+        c=probe_engine(engine,None,"different",WEAPON_FIELDS,bases=bases)
+        slopes(c,other,fields=WEAPON_FIELDS,add=weapon_perturb)
+        self.assertEqual((c.executed,c.reused),(672,0))
+
     def test_prepared_matches_cold_and_scope(self):
         cold = self.search(None)
-        self.assertEqual(8256,precalculate(Counter(),self.p,self.catalog,None,self.cache,True))
+        engine = Counter()
+        self.assertEqual(8160,precalculate(engine,self.p,self.catalog,None,self.cache,True))
+        self.assertEqual(engine.done,8160)
         self.assertEqual(0,precalculate(Counter(0),self.p,self.catalog,None,self.cache,True))
         warm = self.search(self.cache)
         self.assertEqual(warm["weightFights"],0)
