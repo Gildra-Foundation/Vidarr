@@ -2,7 +2,7 @@ import { gearNumbers, numericField } from "./auctionGearCore";
 import { readAuctionWeights } from "./auctionGearWeights";
 import { supportedAuctionModifiers } from "./gearItemModifiers";
 import { createHash } from "node:crypto";
-import { isTwoHandWeapon, supportsTitanGrip, validateGearLoadout, resolveEquipment, type GearLoadoutItem } from "./gearCompatibility";
+import { isTwoHandWeapon, supportsTitanGrip, validateGearLoadout, preparedEquipment, resolveEquipment, type GearLoadoutItem } from "./gearCompatibility";
 import type { GearCandidate, GearCandidateVariant } from "./gearCandidates";
 
 export type GearSimulationScenario = "single-target" | "aoe" | "execute";
@@ -183,4 +183,22 @@ export function resolveGearLoadout(input: GearLoadoutInput, selectedSlots?: read
     ...equipment, equipped_items: equippedItems(equipment).filter(item=>!replaced.has(item.slot?.type ?? "") || item.slot?.type === candidate.slotType),
   },loadout: final}, input.specId));
   return { changes, equipment, loadout: final, removedSlots: removesEquipped ? ["OFF_HAND"] : [] };
+}
+
+/** Eligible offers have one specialization. Validate their immutable SimC input
+ * once. Rust still checks every combined loadout, including raw unique items. */
+export function prepareAuctionEquipment<T extends GearLoadoutInput["selections"][number]>(
+    input: Omit<GearLoadoutInput,"selections">, eligible: T[], selected: readonly string[]) {
+  const rows = new Map(eligible.map((offer,i) => [offer,i+input.loadout.length]));
+  const resolve = preparedEquipment(input.loadout,eligible.map(o => candidateLoadoutItem(o.candidate)),
+    input.specId,selected,equippedItems(input.equipment));
+  const checked = new Set<T>();
+  return (purchases: T[]) => {
+    const result = resolve(purchases.map(o => rows.get(o)!));
+    for (const offer of purchases) if (!checked.has(offer)) {
+      buildGearChange({...offer, slotType:offer.candidate.slotType, equipment:{}},input.specId);
+      checked.add(offer);
+    }
+    return result;
+  };
 }

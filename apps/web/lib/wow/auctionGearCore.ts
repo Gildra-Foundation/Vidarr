@@ -48,7 +48,7 @@ export function symbols<T>() {
 
 function run(api: Kernel, op: number, input: Float64Array, cursor: readonly number[], capacity: number) {
   const size = input.length + cursor.length + capacity;
-  const retain = op === 2 && size <= maxTableCells;
+  const retain = (op === 2 || op === 24) && size <= maxTableCells;
   const existing = retain ? tables.get(input) : undefined;
   if (existing && existing.size !== size) throw new Error("gear_core_capacity");
   if (existing) tables.delete(input);

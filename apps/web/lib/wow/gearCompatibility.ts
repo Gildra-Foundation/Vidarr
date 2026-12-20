@@ -89,7 +89,7 @@ export type GearLoadoutItem = {
 const equipmentErrors = ["","duplicate_equipment_slot","unique_equipped_conflict",
   "offhand_weapon_not_supported","two_hand_offhand_conflict","equipment_slot_locked"];
 
-function equipmentInput(items: GearLoadoutItem[], specId: number, mode: 0 | 1 | 2, baseCount = 0, selected?: readonly string[]) {
+function encodeEquipment(items: GearLoadoutItem[], selected?: readonly string[]) {
   const rows = new Float64Array(items.length*8);
   let custom: string[] | undefined;
   let i = 0;
@@ -109,6 +109,11 @@ function equipmentInput(items: GearLoadoutItem[], specId: number, mode: 0 | 1 | 
     rows[i++] = item.limitQuantity ?? 1;
     rows[i++] = Number(!!selected && !selected.includes(item.slotType));
   }
+  return rows;
+}
+
+function equipmentInput(items: GearLoadoutItem[], specId: number, mode: 0 | 1 | 2, baseCount = 0, selected?: readonly string[]) {
+  const rows = encodeEquipment(items,selected);
   const reply = gearNumbers(22,rows,[mode,numericField(specId),baseCount,
     Number(!!selected && !selected.includes("OFF_HAND"))],3+items.length);
   if (reply[0]) throw new Error(equipmentErrors[reply[0]]);
@@ -128,4 +133,28 @@ export function resolveEquipment(base: GearLoadoutItem[], changes: GearLoadoutIt
   const items = base.concat(changes);
   const reply = equipmentInput(items,specId,1,base.length,selected);
   return {removeOffhand: !!reply[1], removesEquipped: !!reply[2], final: Array.from(reply.subarray(3),i => items[i])};
+}
+
+/** Index space belongs to this snapshot alone. The reserved 16 pick cells
+ * keep the combined input and output allocation constant across calls. */
+export function preparedEquipment(base: GearLoadoutItem[], choices: GearLoadoutItem[], specId: number, selected: readonly string[],
+    raw: {slot?: {type?: string};item?: {id?: number}}[]) {
+  const offset = 4+2*raw.length;
+  const data = new Float64Array(offset+8*(base.length+choices.length));
+  data.set([specId,base.length,Number(!selected.includes("OFF_HAND")),raw.length]);
+  raw.forEach((row,i) => {
+    data[4+2*i] = slots.indexOf(row.slot?.type ?? "");
+    data[5+2*i] = row.item?.id ?? NaN;
+  });
+  data.set(encodeEquipment(base.concat(choices),selected),offset);
+  return (picks: number[]) => {
+    const reply = gearNumbers(24,data,picks,3+base.length+32-picks.length);
+    if (reply[0]) throw new Error(equipmentErrors[reply[0]]);
+    const final: GearLoadoutItem[] = [];
+    for (let i=3;i<reply.length;i++) {
+      const index = reply[i];
+      final.push(index < base.length ? base[index] : {...choices[picks[index-base.length]-base.length]});
+    }
+    return {loadout:final,removedSlots:reply[2] ? ["OFF_HAND"] : []};
+  };
 }

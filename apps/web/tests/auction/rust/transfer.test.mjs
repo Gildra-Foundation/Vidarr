@@ -32,3 +32,24 @@ test("Two concurrent traversals upload prices once and isolate equal-shaped mark
     assert.equal(right.decision([300]),0);
   } finally { Float64Array.prototype.set=original; }
 });
+
+test("Prepared equipment checks raw unique conflicts, reuses the table and keeps results isolated",async()=>{
+  const {preparedEquipment} = await import("../../../lib/wow/gearCompatibility.ts");
+  const ring=(slotType,itemId)=>({slotType,itemId,uniqueEquipped:true,inventoryType:11,itemSubclassId:0});
+  const entries = [ring("FINGER_1",1),ring("FINGER_2",2)];
+  const slots = entries.map(o=>o.slotType);
+  const resolve = preparedEquipment([], entries, 72, slots,[{slot:{type:"FINGER_2"},item:{id:1}}]);
+  const original = Float64Array.prototype.set;
+  let uploads = 0;
+  try {
+    Float64Array.prototype.set = function (data, pos) {
+      if (data.length === 4+2+2*8) uploads++;
+      return original.call(this,data,pos);
+    };
+    assert.deepEqual(resolve([]).loadout,[]);
+    assert.throws(()=>resolve([0]),/unique_equipped_conflict/);
+    resolve([0,1]).loadout[0].itemId=999;
+    assert.deepEqual(resolve([0,1]).loadout,entries);
+    assert.equal(uploads,1);
+  } finally { Float64Array.prototype.set=original; }
+});

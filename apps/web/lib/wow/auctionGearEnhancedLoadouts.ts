@@ -4,7 +4,7 @@ import { auctionEffectGroupKey, auctionEffectGroups, cheapestAuctionEffectSelect
 import { auctionNativeItemOptions, ignoresItemContext, validAuctionItemContext, verifiedAuctionDropCurve } from "./gearItemModifiers";
 import { auctionConflictingPurchaseSlot, auctionPlanCost } from "./auctionGearPlanner";
 import { parseAuctionGearSlots } from "./auctionGearSelection";
-import { resolveGearLoadout } from "./gearSimulation";
+import { prepareAuctionEquipment } from "./gearSimulation";
 import type { GearLoadoutItem } from "./gearCompatibility";
 import type { AuctionGearOption } from "./auctionGearTypes";
 
@@ -208,6 +208,7 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
   const slotOrder = new Map<string, number>(slots.map((slot, index) => [slot, index]));
   const eligible = options.filter(option => slotOrder.has(option.candidate.slotType) && option.candidate.eligible &&
     option.candidate.compatibility.specId === input.specId && option.candidate.variants.some(variant => variant.key === option.variantKey));
+  const resolve = prepareAuctionEquipment(input,eligible,slots);
   const engine = input.engine && ignoresItemContext(input.engine) ? input.engine : undefined;
   const version = input.nativeLotGroups ?? 3;
   if (![1, 2, 3, 4, 5].includes(version)) throw new Error("invalid_search_checkpoint");
@@ -355,9 +356,7 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
           advanceAxis = Math.max(mainAxis, offAxis);
         } else {
           const { options: selected, costCopper: spentCopper } = purchase;
-          const { loadout, removedSlots } = resolveGearLoadout({
-            selections: selected, equipment: input.equipment, loadout: input.loadout, specId: input.specId,
-          }, slots);
+          const { loadout, removedSlots } = resolve(selected);
           loadouts.push({ options: selected, loadout, spentCopper, remainingCopper: input.budgetCopper - spentCopper, removedSlots });
         }
       } catch (error) {

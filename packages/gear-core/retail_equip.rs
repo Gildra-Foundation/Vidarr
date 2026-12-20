@@ -270,3 +270,57 @@ pub fn loadout(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     out[0] = invalid(&final_set, spec) as f64;
     Ok(3 + final_set.len())
 }
+
+// A traversal pins the immutable equipped items and every eligible change.
+// Calls transfer only indices. Keep raw armory entries separate: a character
+// snapshot can omit an equipped item from its normalized list.
+pub fn prepared(data: &[f64], picks: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[spec, base, lock_off, raw_count] = data.get(..4).ok_or(())? else {
+        return Err(());
+    };
+    let (base, raw_count) = (index(base)?, index(raw_count)?);
+    let mut data = &data[4..];
+    if raw_count > data.len() / 2 || picks.len() > 16 {
+        return Err(());
+    }
+    let raw = &data[..2 * raw_count];
+    data = &data[raw.len()..];
+    if data.len() % WIDTH != 0 || base > data.len() / WIDTH || out.len() < 3 + base + picks.len() {
+        return Err(());
+    }
+    let mut buffer = [0.; WIDTH * 32];
+    let needed = WIDTH * (base + picks.len());
+    let mut more;
+    let rows = if needed <= buffer.len() {
+        &mut buffer[..needed]
+    } else {
+        more = vec![0.; needed];
+        &mut more
+    };
+    rows[..base * WIDTH].copy_from_slice(&data[..base * WIDTH]);
+    for (j, &id) in picks.iter().enumerate() {
+        let id = index(id)?;
+        if id < base || id >= data.len() / WIDTH {
+            return Err(());
+        }
+        rows[(base + j) * WIDTH..(base + j + 1) * WIDTH]
+            .copy_from_slice(&data[id * WIDTH..(id + 1) * WIDTH]);
+    }
+    let n = loadout(rows, &[1., spec, base as f64, lock_off], out)?;
+    if out[0] != 0. {
+        return Ok(n);
+    }
+    let changes = &rows[base * WIDTH..];
+    for item in changes.chunks_exact(WIDTH).filter(|r| r[4] != 0.) {
+        for entry in raw.chunks_exact(2) {
+            if entry[1] == item[1]
+                && !(out[1] != 0. && num(entry[0]) == OFF)
+                && !changes.chunks_exact(WIDTH).any(|r| r[0] == entry[0])
+            {
+                out[0] = 2.;
+                return Ok(1);
+            }
+        }
+    }
+    Ok(n)
+}
