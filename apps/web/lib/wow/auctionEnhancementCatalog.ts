@@ -1,4 +1,5 @@
-import { professionEligibility, type CharacterProfessions } from "./characterProfessions";
+import { gearNumbers, numericField } from "./auctionGearCore";
+import type { CharacterProfessions } from "./characterProfessions";
 import snapshot from "../../data/wow/auction-enhancements/catalog.json" with { type: "json" };
 
 type Payload = Record<string, string>;
@@ -170,24 +171,15 @@ for (const record of auctionEnhancementRecords) {
 // Pinned 18428cd sc_scale_data.inc, spell scaling column 14 (-7).
 // Only scheduling uses these direct components. A spell, proc or socket
 // interaction can still change the winner, even for equal nominal ratings.
-const cappedBudgets = new Map([[60, 23.93562857], [70, 29.95500085], [80, 33.63146077]]);
 const gemEnchants = new Map(auctionEnhancementRecords.filter(row => row.kind === "gem")
   .map(row => [row.simulationId, num(gem.get(row.gemPropertiesId ?? -1)?.payload ?? {}, "Enchant_ID")]));
 export function directRatingHint(kind: Enhancement["kind"], id: number) {
   const e = enchant.get(kind === "gem" ? gemEnchants.get(id) ?? -1 : id)?.payload;
-  if (!e || num(e, "ScalingClass") !== -7 || num(e, "Condition_ID") !== 0) return;
-  const budget = cappedBudgets.get(num(e, "MaxLevel"));
-  if (!budget) return;
-  const result = [0, 0, 0, 0];
-  for (let i = 0; i < 3; i++) {
-    if (num(e, "Effect_" + i) !== 5) continue;
-    const axis = [32, 36, 49, 40].indexOf(num(e, "EffectArg_" + i));
-    if (axis < 0) continue;
-    const amount = Math.round(budget * Number(e["EffectScalingPoints_" + i]));
-    if (!Number.isSafeInteger(amount) || amount < 0) return;
-    result[axis] += amount;
-  }
-  return result.some(Boolean) ? result : undefined;
+  if (!e) return;
+  const row = [num(e,"ScalingClass"),num(e,"Condition_ID"),num(e,"MaxLevel")];
+  for (let i=0;i<3;i++) row.push(num(e,"Effect_"+i),num(e,"EffectArg_"+i),Number(e["EffectScalingPoints_"+i]));
+  const result = gearNumbers(39,new Float64Array(row),[],4);
+  return result.length ? Array.from(result) : undefined;
 }
 
 export const auctionEnhancementConsumableIds = [...new Set(auctionEnhancementRecords.map(r=>r.consumableItemId))];
@@ -236,25 +228,34 @@ export function armorEnchantGroup(target: Pick<EnhancementTarget, "itemClassId" 
   return rules ? JSON.stringify([rules.applicable, rules.choices.map(r => r.key)]) : undefined;
 }
 
+const itemRows = new Float64Array([
+  ...snapshot.nativeRules.flatMap(rule=>{
+    const row=enchant.get(rule.enchantId)?.payload ?? {};
+    return [rule.itemClassId,rule.inventoryMask,rule.subclassMask,num(row,"ItemLevelMin"),num(row,"ItemLevelMax")];
+  }),
+  ...catalogEnchants.flatMap(r=>[r.itemClassId!,r.inventoryMask!,r.subclassMask!,r.minItemLevel,r.maxItemLevel])
+]);
+const factionCode = (side?:string)=>side==="HORDE" ? 1 : side==="ALLIANCE" ? 2 : 0;
+const skillRows = new WeakMap<EnhancementRecord[],Float64Array>();
+function restrictionRows(entries:EnhancementRecord[]) {
+  let rows=skillRows.get(entries);
+  if (!rows) {
+    rows=new Float64Array(entries.flatMap(r=>[r.minItemLevel,r.maxItemLevel,r.requiredLevel,factionCode(r.requiredFaction),
+      Number(!!r.requiresNoOnUseEffect),r.profession?.id ?? 0,r.profession?.rank ?? 0]));
+    skillRows.set(entries,rows);
+  }
+  return rows;
+}
+
 function enchantsForItem(target: Pick<EnhancementTarget, "itemClassId" | "itemSubclassId" | "inventoryType" | "itemLevel">): ItemEnchantRules | null {
   const { itemClassId, itemSubclassId, inventoryType, itemLevel } = target;
   const key = [itemClassId, itemSubclassId, inventoryType, itemLevel].join("/");
   const cached = itemEnchantRules.get(key);
   if (cached !== undefined) return cached;
-  const inventoryBit = 2 ** inventoryType, subclassBit = 2 ** itemSubclassId;
-  const matches = (rule: { itemClassId?: number; inventoryMask?: number; subclassMask?: number }) =>
-    rule.itemClassId === itemClassId && (rule.inventoryMask === 0 || ((rule.inventoryMask ?? 0) & inventoryBit) !== 0)
-      && (rule.subclassMask === 0 || ((rule.subclassMask ?? 0) & subclassBit) !== 0);
-  let applicable = false;
-  for (const rule of snapshot.nativeRules) {
-    if (!matches(rule)) continue;
-    const payload = enchant.get(rule.enchantId)?.payload;
-    const min = num(payload ?? {}, "ItemLevelMin"), max = num(payload ?? {}, "ItemLevelMax");
-    if (!Number.isSafeInteger(min) || min < 0 || !Number.isSafeInteger(max) || max < 0 || (max > 0 && max < min)) return null;
-    if (itemLevel >= min && (max === 0 || itemLevel <= max)) applicable = true;
-  }
-  const choices = catalogEnchants.filter(r => matches(r) && itemLevel >= r.minItemLevel && (r.maxItemLevel === 0 || itemLevel <= r.maxItemLevel));
-  const result = { applicable, choices };
+  const selected = gearNumbers(37,itemRows,[itemClassId,itemSubclassId,inventoryType,itemLevel,snapshot.nativeRules.length],
+    catalogEnchants.length+1);
+  if (!selected.length) return null;
+  const result = { applicable: !!selected[0], choices:Array.from(selected.subarray(1),i=>catalogEnchants[i]) };
   if (itemEnchantRules.size >= 512) itemEnchantRules.delete(itemEnchantRules.keys().next().value!);
   itemEnchantRules.set(key, result);
   return result;
@@ -270,29 +271,27 @@ export function resolveExactEnhancements(target: EnhancementTarget, character: E
     || target.socketColors.length!==3 || target.socketColors.some(n=>n!==0&&n!==14)) return {verified:false,reason:"target_metadata_unknown"};
   const professions = character.professions && ("ranks" in character.professions ? character.professions :
     { complete: true, ranks: Object.fromEntries(character.professions.map(p => [p.id, p.rank])) });
-  const eligible = (record: EnhancementRecord) => record.profession
-    ? professionEligibility(professions, record.profession.id, record.profession.rank) : "eligible";
   if (snapshot.nativeRules.length !== snapshot.nativeRulesSource.rowCount) return {verified:false,reason:"enchant_applicability_unknown"};
   const rules = enchantsForItem(target);
   if (!rules) return {verified:false,reason:"enchant_applicability_unknown"};
   const enchantApplicable = rules.applicable;
   const coverageGaps: CoverageGap[] = [];
-  const factionKnown = character.faction === "HORDE" || character.faction === "ALLIANCE";
-  const usable = (r: EnhancementRecord) => {
-    if (!(character.level >= r.requiredLevel)) return false;
-    const skill = eligible(r);
-    if (skill === "insufficient" || (r.requiredFaction && factionKnown && r.requiredFaction !== character.faction)
-      || (r.requiresNoOnUseEffect && target.hasOnUseEffect === true)) return false;
-    const unknown: CoverageGap[] = [];
-    if (skill === "unknown") unknown.push("profession_unverified");
-    if (r.requiredFaction && !factionKnown) unknown.push("faction_unverified");
-    if (r.requiresNoOnUseEffect && target.hasOnUseEffect !== false) unknown.push("target_effects_unverified");
-    for (const gap of unknown) if (!coverageGaps.includes(gap)) coverageGaps.push(gap);
-    return unknown.length === 0;
+  const facts = [character.level,target.itemLevel,factionCode(character.faction),
+    target.hasOnUseEffect === true ? 1 : target.hasOnUseEffect === false ? 0 : -1,
+    Number(!!professions?.complete)];
+  if (professions) for (const [id,rank] of Object.entries(professions.ranks)) {
+    if (String(Number(id))===id) facts.push(Number(id),rank===null ? -2 : numericField(rank)>=0 ? rank : NaN);
+  }
+  const labels: CoverageGap[] = ["profession_unverified","faction_unverified","target_effects_unverified"];
+  const usable = (entries:EnhancementRecord[]) => {
+    const selection = gearNumbers(38,restrictionRows(entries),facts,entries.length+3);
+    for(const code of selection.subarray(0,3)) {
+      if(code && !coverageGaps.includes(labels[code-1])) coverageGaps.push(labels[code-1]);
+    }
+    return Array.from(selection.subarray(3),i=>entries[i]);
   };
-  const enchantChoices = rules.choices.filter(usable);
-  const availableGems = target.socketColors.includes(14) ? prismaticGems.filter(r => target.itemLevel >= r.minItemLevel &&
-    (r.maxItemLevel === 0 || target.itemLevel <= r.maxItemLevel) && usable(r)) : [];
+  const enchantChoices = usable(rules.choices);
+  const availableGems = target.socketColors.includes(14) ? usable(prismaticGems) : [];
   if (enchantApplicable && !enchantChoices.length) coverageGaps.push("no_supported_enchant");
   const gemChoices: Record<string,EnhancementRecord[]> = {};
   target.socketColors.forEach((color,i)=>{if(color===14) gemChoices[String(i)]=availableGems;});

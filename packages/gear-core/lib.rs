@@ -4,6 +4,7 @@ mod allocation;
 mod auction;
 #[cfg(not(target_arch = "wasm32"))]
 mod calibration;
+mod catalog;
 mod cursor;
 #[cfg(not(target_arch = "wasm32"))]
 mod curves;
@@ -76,6 +77,9 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         34 => enhancements::seeds(data, args, out),
         35 => enhancements::eligible(data, args, out),
         36 => enhancements::axis(data, args, out),
+        37 => catalog::item(data, args, out),
+        38 => catalog::character(data, args, out),
+        39 => catalog::direct(data, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
