@@ -694,7 +694,6 @@ export async function assembleAuctionGear(input: PlannerInput & {
   rankGear(pairs, pair => pair.score, pair => Number(pair.repair));
   pairs.length = Math.min(pairs.length, 256);
   if (!yieldBeforeEnumeration && (checkpoint.nextPair > pairs.length || checkpoint.exhausted && checkpoint.nextPair !== pairs.length)) throw new Error("invalid_search_checkpoint");
-  const seededPairs = new Set(pairs.map(pair => `${pair.first}:${pair.second}`));
   const window = input.simulationConcurrency === 2 && input.simulationBatchSize ? 2 * input.simulationBatchSize : 1;
   const controller = new AbortController();
   const signal = AbortSignal.any([input.signal, controller.signal]);
@@ -817,7 +816,6 @@ export async function assembleAuctionGear(input: PlannerInput & {
       assignments++;
       if (pending.size >= window || selections.length >= 256) await commitWindow();
     }
-    const seededSelections = new Set(seeds.map(seed => seed.join(":")));
     // A screen score never bounds an independent 750-iteration result. Keep a
     // whole-set preview, then measure the single purchases shown on item cards.
     // The precise cursor covers all other combinations, including repair pairs.
@@ -850,13 +848,14 @@ export async function assembleAuctionGear(input: PlannerInput & {
       if (pending.size >= window || selections.length >= 256) await commitWindow();
       if (assignments % 256 === 0) await yieldTraversal();
     }
+    if (!directVerification && !yieldBeforeEnumeration && traversal.nextSeed === seeds.length && traversal.nextPair === pairs.length &&
+        !traversal.exhausted && assignments < maxAssignments)
+      nativeTraversal.configure(dominatedGroups,[...seeds,...pairs.map(pair=>[pair.first,pair.second])],ringMirrors);
     while (!directVerification && !yieldBeforeEnumeration && traversal.nextSeed === seeds.length && traversal.nextPair === pairs.length && !traversal.exhausted && assignments < maxAssignments && !input.shouldYield?.()) {
       input.signal.throwIfAborted();
-      const dominatedAxis = dominatedGroups.size ? traversal.cursor.findIndex((choice, axis) =>
-        choice > 0 && dominatedGroups.has(groups[axis][choice - 1])) : -1;
-      const substitutionAxis = dominatedAxis >= 0 ? dominatedAxis :
-        ringMirrors?.skips(traversal.cursor) ? ringMirrors.axis : -1;
-      if (substitutionAxis >= 0) {
+      const decision = nativeTraversal.decision(traversal.cursor);
+      if (decision <= -4) {
+        const substitutionAxis = -4-decision;
         // A resume may already be partway through this suffix. Count only its
         // remaining cursor positions, regardless of warmup order or budget.
         proofPruned += remainingInBranch(substitutionAxis);
@@ -866,25 +865,16 @@ export async function assembleAuctionGear(input: PlannerInput & {
         if (assignments % 256 === 0) await yieldTraversal();
         continue;
       }
-      const chosenGroups = traversal.cursor.flatMap((choice, index) => choice ? [groups[index][choice - 1]] : []);
-      const chosenIndices = chosenGroups.map(group => groupIndex.get(group)!).sort((a, b) => a - b);
-      if (seededSelections.has(chosenIndices.join(":"))) {
+      if (decision === -3) {
         advance(); assignments++;
         if (assignments % 256 === 0) await yieldTraversal();
         continue;
       }
-      if (chosenGroups.length === 2) {
-        if (seededPairs.has(`${chosenIndices[0]}:${chosenIndices[1]}`)) {
-          advance(); assignments++;
-          if (assignments % 256 === 0) await yieldTraversal();
-          continue;
-        }
-      }
-      const decision = nativeTraversal.decision(traversal.cursor);
+      const chosenGroups = decision >= 0 ? [] : traversal.cursor.flatMap((choice, index) => choice ? [groups[index][choice - 1]] : []);
       let selection: AuctionGearOption[] = [], price = 0;
       let invalidPrefix = decision >= 0 ? decision : -1;
       if (decision === -1) {
-        selection = chosenIndices.map(index => cheapestSingles[index]);
+        selection = chosenGroups.map(group=>cheapestSingles[groupIndex.get(group)!]);
         price = nativeTraversal.cost(traversal.cursor);
       }
       if (decision === -2) {

@@ -49,7 +49,7 @@ export function symbols<T>() {
 
 function run(api: Kernel, op: number, input: Float64Array, cursor: readonly number[], capacity: number) {
   const size = input.length + cursor.length + capacity;
-  const retain = (op === 29 || op === 24 || op === 54 || op === 60 || op === 63 || op === 64 || op === 65 || op === 32 || op === 85 || op === 87 || op === 37) && size <= maxTableCells;
+  const retain = (op === 29 || op === 89 || op === 24 || op === 54 || op === 60 || op === 63 || op === 64 || op === 65 || op === 32 || op === 85 || op === 87 || op === 37) && size <= maxTableCells;
   const existing = retain ? tables.get(input) : undefined;
   if (existing && existing.size !== size) throw new Error("gear_core_capacity");
   if (existing) tables.delete(input);
@@ -136,6 +136,7 @@ export function gearTraversal(groups: AuctionEffectGroup[][], budget: number) {
       input[i++] = indices[j++];
     }
   }
+  let filtered: Float64Array | undefined;
   const width = groups.length + 2;
   let batch: Float64Array = new Float64Array(0), offset = 0;
   function matches(cursor: number[]) {
@@ -143,13 +144,37 @@ export function gearTraversal(groups: AuctionEffectGroup[][], budget: number) {
   }
   return {
     cheapest,
+    configure(blocked: ReadonlySet<AuctionEffectGroup>, seeds: readonly number[][],
+      mirrors?: {left:number;axis:number;leftRank:number[];rightRank:number[]}) {
+      if (!blocked.size && !seeds.length && !mirrors) return;
+      const keys = seeds.length ? run(api,88,Float64Array.from(seeds.flatMap(row=>[row.length,...row])),
+        [groups.length],seeds.length*(groups.length+1)) : [];
+      const ranks = mirrors ? [mirrors.left,mirrors.axis,
+        ...Array.from({length:groups[mirrors.left].length+1},(_,i)=>mirrors.leftRank[i] ?? 0),
+        ...Array.from({length:groups[mirrors.axis].length+1},(_,i)=>mirrors.rightRank[i] ?? 0)] : [-1,-1];
+      filtered = new Float64Array(input.length+ranks.length+keys.length);
+      filtered.set(input);
+      if (blocked.size) {
+        let cell = 1;
+        for (const axis of groups) {
+          cell++;
+          for (const group of axis) {
+            if (blocked.has(group)) filtered[cell+1] = -3;
+            cell += 2;
+          }
+        }
+      }
+      filtered.set(ranks,input.length);
+      filtered.set(keys,input.length+ranks.length);
+      batch = new Float64Array(0);
+    },
     cost(cursor: number[]) {
       if (!matches(cursor) || batch[offset] !== -1) throw new Error("gear_core_cursor");
       return batch[offset+width-1];
     },
     decision(cursor: number[]) {
       if (!matches(cursor)) {
-        batch = run(api, 29, input, cursor, 128 * width);
+        batch = run(api, filtered ? 89 : 29, filtered ?? input, cursor, 128 * width);
         offset = 0;
         if (!matches(cursor)) throw new Error("gear_core_cursor");
       }
@@ -158,7 +183,8 @@ export function gearTraversal(groups: AuctionEffectGroup[][], budget: number) {
     // The host may skip a different branch after an equipment conflict or
     // proof. Discard speculation and restart at the exact persisted cursor.
     advance(cursor: number[], axis: number) {
-      if (!matches(cursor) || axis !== (batch[offset] >= 0 ? batch[offset] : cursor.length - 1)) return false;
+      const decision = batch[offset];
+      if (!matches(cursor) || axis !== (decision <= -4 ? -4-decision : decision >= 0 ? decision : cursor.length - 1)) return false;
       offset += width;
       if (offset >= batch.length) return false;
       for (let j = 0; j < cursor.length; j++) cursor[j] = batch[offset + j + 1];

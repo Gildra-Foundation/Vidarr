@@ -88,3 +88,31 @@ test("Mixed-radix enhancement pruning lands exactly at the next suffix past 2^12
       assert.equal(d.skipLowDigits(cursor,i),(cursor/size+1n)*size);
     }
 });
+
+test("Warm starts and proofs run before pricing, even after jumping into the middle of a suffix",()=>{
+  const group=(id,price)=>({options:[{id:String(id),candidate:{itemId:id},auctionId:id,costCopper:price}]});
+  const groups=[[group(1,11),group(2,2)],[group(3,3),group(4,4)],[group(5,1),group(6,7)]];
+  const mirrors={left:0,axis:1,leftRank:[0,1,2],rightRank:[0,1,2]};
+  const seeds=[[0,3],[1,3,5],[],[3,4]];
+  const rejected=new Set([groups[2][1]]);
+  const it=gearTraversal(groups,8);
+  it.configure(rejected,seeds,mirrors);
+  for(let i=0;i<27;i++){
+    const [a,b,c]=[Math.trunc(i/9),Math.trunc(i/3)%3,i%3];
+    const cursor=[a,b,c];
+    const ids=cursor.flatMap((v,k)=>v?[2*k+v-1]:[]);
+    let decision=-1, spent=0;
+    if(c===2)decision=-6;
+    else if(a>b&&b>0)decision=-5;
+    else if(seeds.some(row=>row.join(",")===ids.join(",")))decision=-3;
+    else for(const [k,v] of cursor.entries()){
+      if(v)spent+=groups[k][v-1].options[0].costCopper;
+      if(spent>8){decision=k;break;}
+    }
+    assert.equal(it.decision(cursor),decision,JSON.stringify(cursor));
+    if(decision===-1)assert.equal(it.cost(cursor),spent);
+    const step=decision<=-4?-4-decision:decision>=0?decision:2;
+    const higher=3**(2-step), expected=i+higher-i%higher;
+    if(it.advance(cursor,step))assert.equal(cursor[0]*9+cursor[1]*3+cursor[2],expected);
+  }
+});

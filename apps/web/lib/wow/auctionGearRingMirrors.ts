@@ -84,7 +84,7 @@ export function auctionRingMirrorOrder(groups: AuctionEffectGroup[][], slots: st
   const empty=new Float64Array(0);
   const skip=(a?:number,b?:number)=>!!(a && b && gearNumbers(48,empty,[a,b],1)[0]);
   return {
-    axis:right,
+    left,axis:right,leftRank,rightRank,
     skips(cursor:number[]) { return skip(leftRank[cursor[left]],rightRank[cursor[right]]); },
     skipsReceipt(options:AuctionGearOption[]) {
       const a=options.find(o=>o.candidate.slotType===firstRingSlot);
