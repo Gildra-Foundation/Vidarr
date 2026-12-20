@@ -68,3 +68,18 @@ test("Prepared and oversized markets enforce identical unique-equipped and selec
     assert.equal(check([2,2]),false);
   }
 });
+
+test("Only groups with competing receipts upload tie-break strings", () => {
+  const item = (id,auctionId) => ({id,auctionId,candidate:{itemId:auctionId},costCopper:12});
+  const single=item("x".repeat(3000),1), first=item("a",2), last=item("b",3);
+  const original=Float64Array.prototype.set;
+  let longest=0;
+  try {
+    Float64Array.prototype.set=function(data,pos) {
+      longest=Math.max(longest,data.length);
+      return original.call(this,data,pos);
+    };
+    assert.deepEqual(gearTraversal([[{options:[single]},{options:[last,first]}]],50).cheapest,[single,first]);
+    assert.equal(longest,14);
+  } finally { Float64Array.prototype.set=original; }
+});

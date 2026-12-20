@@ -107,12 +107,14 @@ export function gearTraversal(groups: AuctionEffectGroup[][], budget: number) {
   let size = 0;
   for (const axis of groups) for (const group of axis) {
     widths.push(group.options.length);
-    for (const o of group.options) size += 4 + (o.id?.length ?? 0);
+    size += 4 * group.options.length;
+    if (group.options.length > 1) for (const o of group.options) size += o.id?.length ?? 0;
   }
   const rows = new Float64Array(size);
   let p = 0;
   for (const axis of groups) for (const group of axis) for (const o of group.options) {
-    const id = o.id ?? "";
+    // A single receipt cannot tie. Keep the full UTF-16 ordering for alternatives.
+    const id = group.options.length > 1 ? o.id ?? "" : "";
     rows[p++] = numericField(o.candidate.itemId);
     rows[p++] = numericField(o.auctionId);
     rows[p++] = numericField(o.costCopper);
