@@ -129,3 +129,97 @@ pub fn family(mut input: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(n)
 }
+
+// Family preflight has already checked that a lot has one version, price
+// and stock across the two hands and occurs only once per hand. For each
+// right-hand lot, the cheapest distinct left lot must be in the first two.
+// Also consider paying for the same stack once. This bound is only used
+// for strict comparisons; the joint allocator still emits every real receipt.
+pub fn hands(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[split] = args else { return Err(()) };
+    let (main, off) = data.split_at_checked(index(split)?).ok_or(())?;
+    if main.len() % 3 != 0 || off.len() % 3 != 0 || out.len() < 3 {
+        return Err(());
+    }
+    let mut multi = HashSet::new();
+    let mut low = [(u64::MAX, 0); 2];
+    let (mut second, mut pair) = (u64::MAX, u64::MAX);
+    for row in main.chunks_exact(3) {
+        let offer = (integer(row[1])?, integer(row[0])?);
+        if offer < low[0] {
+            low[1] = low[0];
+            low[0] = offer;
+        } else if offer < low[1] {
+            low[1] = offer
+        }
+        if row[2] >= 2. {
+            multi.insert(offer.1);
+        }
+    }
+    for row in off.chunks_exact(3) {
+        let (price, id) = (integer(row[1])?, integer(row[0])?);
+        second = second.min(price);
+        if row[2] >= 2. && multi.contains(&id) {
+            pair = pair.min(price)
+        }
+        pair = pair.min(price.saturating_add(low[usize::from(id == low[0].1)].0));
+    }
+    for (dst, cost) in out.iter_mut().zip([low[0].0, second, pair]) {
+        *dst = if cost < 1 << 53 { cost as f64 } else { -1. };
+    }
+    Ok(3)
+}
+
+pub fn hand_dominated(costs: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[x, y, both] = costs else { return Err(()) };
+    let &[a, b, id1, id2, price1, price2, single1, single2] = args else {
+        return Err(());
+    };
+    let dominated = if a > 0. && a == b {
+        let spent = if id1 == id2 { price1 } else { price1 + price2 };
+        both >= 0. && both < spent
+    } else {
+        (x >= 0. && x < single1) || (y >= 0. && y < single2)
+    };
+    *out.first_mut().ok_or(())? = u8::from(dominated) as f64;
+    Ok(1)
+}
+
+#[test]
+fn two_cheapest_match_exhaustive_distinct_or_shared_lots() {
+    for mask in 1..4096u32 {
+        let mut data = Vec::new();
+        let mut split = 0;
+        for side in 0..2 {
+            if side == 1 {
+                split = data.len()
+            }
+            for i in 0..5 {
+                if mask & (1 << (side * 5 + i)) != 0 {
+                    data.extend([
+                        1. + i as f64,
+                        ((mask * 37 + i * 11) % 23 + 1) as f64,
+                        if (mask >> 10) & (1 << (i % 2)) != 0 {
+                            2.
+                        } else {
+                            1.
+                        },
+                    ])
+                }
+            }
+        }
+        let mut out = [0.; 3];
+        hands(&data, &[split as f64], &mut out).unwrap();
+        let mut exact = f64::INFINITY;
+        for a in data[..split].chunks_exact(3) {
+            for b in data[split..].chunks_exact(3) {
+                if a[0] != b[0] {
+                    exact = exact.min(a[1] + b[1])
+                } else if a[2] >= 2. {
+                    exact = exact.min(a[1])
+                }
+            }
+        }
+        assert_eq!(out[2], if exact.is_finite() { exact } else { -1. });
+    }
+}

@@ -94,6 +94,8 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         48 => mirrors::skip(args, out),
         49 => caps::collisions(data, out),
         50 => caps::family(data, out),
+        51 => caps::hands(data, args, out),
+        52 => caps::hand_dominated(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]

@@ -227,27 +227,41 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
     return purchase;
   }
   const mainAxis = slotOrder.get("MAIN_HAND") ?? -1, offAxis = slotOrder.get("OFF_HAND") ?? -1;
-  const dearerSingles = new Set<AuctionEffectGroup>();
-  for (const pooled of new Set(handFamilies.values())) {
-    cheapest.set(pooled, pooled.options.reduce((a, b) => a.costCopper <= b.costCopper ? a : b));
-  }
-  for (const [group, pooled] of handFamilies) {
-    if (cheapest.get(pooled)!.costCopper < cheapest.get(group)!.costCopper) dearerSingles.add(group);
-  }
-  // No other slot can buy these lots. Compare the ordered pair jointly when
-  // both hands need the same item, including any discount from buying a stack.
-  // Every equally priced physical receipt keeps its original tie-break key.
-  async function costlierSharedItem(main: AuctionEffectGroup, off: AuctionEffectGroup, paid: AuctionGearOption[], signal: AbortSignal) {
-    const alternative = await procure([handFamilies.get(main) ?? main, handFamilies.get(off) ?? off], signal);
-    const hands = paid.filter(o => o.candidate.slotType === "MAIN_HAND" || o.candidate.slotType === "OFF_HAND");
-    return alternative !== null && alternative.costCopper < auctionPlanCost(hands);
-  }
-  function dominatedHandPrice(cursor: number[], paid: AuctionGearOption[], signal: AbortSignal) {
-    const main = choices[mainAxis][cursor[mainAxis] - 1], off = choices[offAxis][cursor[offAxis] - 1];
-    if (main && off && main.options[0].candidate.itemId === off.options[0].candidate.itemId) {
-      return (handFamilies.has(main) || handFamilies.has(off)) && costlierSharedItem(main, off, paid, signal);
+  // The immutable price snapshot and the verified families are local to
+  // this iterator. Armor prefixes can revisit the same pair many times.
+  const handPrices = new Map<AuctionEffectGroup | undefined, Map<AuctionEffectGroup | undefined, Float64Array>>();
+  let cachedPairs=0;
+  function dominatedHandPrice(cursor: number[], paid: AuctionGearOption[]) {
+    const main = choices[mainAxis][cursor[mainAxis]-1], off = choices[offAxis][cursor[offAxis]-1];
+    const mainFamily = handFamilies.get(main), offFamily = handFamilies.get(off);
+    if (!mainFamily && !offFamily) return false;
+    const left=mainFamily ?? main, right=offFamily ?? off;
+    let alternatives=handPrices.get(left);
+    if (!alternatives) handPrices.set(left,alternatives=new Map());
+    let costs=alternatives.get(right);
+    if (!costs) {
+      const inventory:number[]=[];
+      const append=(entry?:AuctionEffectGroup)=>{
+        for(const o of entry?.options ?? []) inventory.push(o.auctionId,o.costCopper,o.quantity);
+      };
+      append(left);
+      const split=inventory.length;
+      append(right);
+      costs=gearNumbers(51,new Float64Array(inventory),[split],3);
+      // Large hand inventories must never retain their Cartesian product.
+      if (cachedPairs===512) {
+        handPrices.clear();
+        handPrices.set(left,alternatives=new Map());
+        cachedPairs=0;
+      }
+      alternatives.set(right,costs);
+      cachedPairs++;
     }
-    return dearerSingles.has(main) || dearerSingles.has(off);
+    const a=paid.find(o=>o.candidate.slotType==="MAIN_HAND");
+    const b=paid.find(o=>o.candidate.slotType==="OFF_HAND");
+    return !!gearNumbers(52,costs,[a?.candidate.itemId ?? 0,b?.candidate.itemId ?? 0,
+      a?.auctionId ?? 0,b?.auctionId ?? 0,a?.costCopper ?? 0,b?.costCopper ?? 0,
+      mainFamily ? cheapest.get(main)!.costCopper : 0,offFamily ? cheapest.get(off)!.costCopper : 0],1)[0];
   }
   async function nextBatch(saved: AuctionGearEnhancedLoadoutState, limits: AuctionGearEnhancedLoadoutBatchOptions): Promise<AuctionGearEnhancedLoadoutBatch> {
     limits.signal.throwIfAborted();
@@ -267,7 +281,7 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
         const purchase = selectedOffers ? { options: selectedOffers,
           costCopper: nativeTraversal.cost(state.cursor) } :
           decision >= 0 ? null : await procure(groups, limits.signal);
-        const higherHandPrice = purchase && handFamilies.size && dominatedHandPrice(state.cursor, purchase.options, limits.signal);
+        const higherHandPrice = purchase && handFamilies.size && dominatedHandPrice(state.cursor, purchase.options);
         if (!purchase) {
           // Affordability and supply are monotone: any receipt that satisfies a
           // longer assignment would also satisfy its prefix within budget.
@@ -278,7 +292,7 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
               break;
             }
           }
-        } else if (higherHandPrice && await higherHandPrice) {
+        } else if (higherHandPrice) {
           advanceAxis = Math.max(mainAxis, offAxis);
         } else {
           const { options: selected, costCopper: spentCopper } = purchase;
