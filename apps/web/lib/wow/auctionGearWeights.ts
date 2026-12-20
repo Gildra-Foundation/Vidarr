@@ -63,9 +63,7 @@ export function auctionWeightEstimator(baseline: GearPlanSimulation, context?: A
   const config = [baseline.dps,step,auctionStatFields.indexOf(primary),0,0,0,0,0,
     ...[primary,...ratings].flatMap(key => slopes[key]),
     ...(weights.pairResiduals ? ratingPairs.map(({key}) => weights.pairResiduals![key]) : [])];
-  const estimate = (selection: WeightedOption | WeightedOption[], extraRatings?: readonly number[]) => {
-    const options = Array.isArray(selection) ? selection : [selection];
-    if (extraRatings !== undefined && extraRatings.length !== 4) return;
+  const encode = (options: WeightedOption[]) => {
     const stride = 3 + 2 * columns.size;
     const rows = new Float64Array(options.length * stride);
     let offset = 0;
@@ -81,11 +79,16 @@ export function auctionWeightEstimator(baseline: GearPlanSimulation, context?: A
       writeStats(rows,offset+3+columns.size,r?.stats);
       offset += stride;
     }
+    return rows;
+  };
+  const estimate = (selection: WeightedOption | WeightedOption[], extraRatings?: readonly number[]) => {
+    if (extraRatings !== undefined && extraRatings.length !== 4) return;
+    const rows = encode(Array.isArray(selection) ? selection : [selection]);
     config[3] = Number(extraRatings !== undefined);
     for (let i=0;i<4;i++) config[4+i] = extraRatings ? numericField(extraRatings[i]) : 0;
     return gearNumbers(14,rows,config,1)[0] as number | undefined;
   };
-  return Object.assign((selection: WeightedOption | WeightedOption[]) => estimate(selection), { withRatings: estimate });
+  return Object.assign((selection: WeightedOption | WeightedOption[]) => estimate(selection), { withRatings: estimate, encode, model: config.slice() });
 }
 
 export function orderWeightedOffers(options: AuctionGearOption[], estimate: ReturnType<typeof auctionWeightEstimator>,

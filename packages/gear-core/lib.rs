@@ -16,6 +16,7 @@ mod prices;
 mod results;
 mod retail;
 mod retail_equip;
+mod warmup;
 mod weights;
 type Result<T> = std::result::Result<T, ()>;
 const MAX_CELLS: usize = 16_777_216;
@@ -61,6 +62,7 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         22 => retail_equip::loadout(data, args, out),
         23 => retail_equip::restrictions(data, args, out),
         24 => retail_equip::prepared(data, args, out),
+        25..=26 => warmup::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]

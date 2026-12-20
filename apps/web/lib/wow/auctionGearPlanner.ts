@@ -6,7 +6,7 @@ import { quickAuctionStatChoices } from "./auctionGearStatChoices";
 import { createHash } from "node:crypto";
 import { assertFreshMarket, type AuctionSnapshot } from "./auctionMarket";
 import { candidateLoadoutItem, compareGearSimulationResults } from "./gearSimulation";
-import { firstPurchaseConflict, resolveEquipment, type GearLoadoutItem } from "./gearCompatibility";
+import { firstPurchaseConflict, resolveEquipment, encodeEquipment, type GearLoadoutItem } from "./gearCompatibility";
 import { auctionAppliedStatsKey, auctionDominatedArmorOptions, auctionEffectGroupKey, auctionEffectGroups, auctionSelectionEffectKey, cheapestAuctionEffectSelection, stableAuctionReceiptOrder, type AuctionEffectGroup } from "./auctionGearEffects";
 export { auctionSelectionEffectKey } from "./auctionGearEffects";
 import type {
@@ -566,182 +566,85 @@ export async function assembleAuctionGear(input: PlannerInput & {
   const ringMirrors = !directVerification && !yieldBeforeEnumeration && input.bareEquipmentProofs && reuseAppliedStats
     ? auctionRingMirrorOrder(groups, slots, checkpoint.baseline.engine, input.specId) : undefined;
   const groupIndex = new Map(flatGroups.map((group, index) => [group, index]));
-  const rankedBySlot = groups.map(slotGroups => rankGear(slotGroups.map(group => groupIndex.get(group)!),
-    index => checkpoint.pairScores[index]));
-  const groupCosts = cheapestSingles.map(option => option.costCopper);
   const compatibleSelection = (selection: AuctionGearOption[]) => {
     try { auctionPlanLoadout(input.loadout, selection, input.specId, slots); return true; } catch { return false; }
   };
   const estimateSet = !yieldBeforeEnumeration && checkpoint.baseline.auctionWeightsV1?.pairResiduals
     ? auctionWeightEstimator(checkpoint.baseline, input.weightContext) : undefined;
-  // Preserve measured single DPS and apply only the change from considering
-  // the replacements jointly. Effects outside the model keep their old rank.
-  const jointScore = (indices: number[]) => {
-    const options = indices.map(index => flatGroups[index].options[0]);
-    const joint = estimateSet?.(options);
-    if (joint === undefined) return;
-    return indices.reduce((score, index, i) =>
-      score + (checkpoint.pairScores[index] - estimateSet!(options[i])!), joint);
-  };
-  if (!yieldBeforeEnumeration && checkpoint.seedSelections === null) {
-    const seeds: number[][] = [];
-    const addSeed = async (indices: number[]) => {
-      if (indices.length < 3) return;
-      const sorted = indices.slice().sort((a, b) => a - b);
-      if (seeds.some(seed => seed.join(":") === sorted.join(":"))) return;
-      const purchase = await cheapestAuctionEffectSelection(sorted.map(index => flatGroups[index]), input.budgetCopper, input.signal);
-      if (purchase && compatibleSelection(purchase.options)) seeds.push(sorted);
-    };
-    // A bounded warmup supplies useful complete incumbents. These estimates
-    // only order candidates; every result still requires its own simulation.
-    let full = rankedBySlot.flatMap(indices => indices.length ? [indices[0]] : []);
-    while (full.length >= 3 && !input.shouldYield?.()) {
-      input.signal.throwIfAborted();
-      await addSeed(full);
-      if (seeds.length) break;
-      full = full.slice().sort((a, b) => checkpoint.pairScores[b] - checkpoint.pairScores[a] || a - b).slice(0, -1);
-    }
-    // Offer a deterministic high-level set even when noisy derivatives
-    // left the profile without weights. Never discard the remaining groups.
-    if (input.quickProbe && input.reuseAppliedStats && !input.shouldYield?.()) {
-      const levels = cheapestSingles.map(o => o.candidate.variants.find(v => v.key === o.variantKey)?.itemLevel ?? 0);
-      const ranked = rankedBySlot.map(slot => slot.slice().sort((a,b) =>
-        levels[b] - levels[a] || groupCosts[a] - groupCosts[b] || a - b));
-      const picked: number[] = [];
-      let remaining = input.budgetCopper;
-      for (const slot of ranked.sort((a,b) => (groupCosts[a[0]] ?? Infinity) - (groupCosts[b[0]] ?? Infinity))) {
-        const next = slot.find(i => groupCosts[i] <= remaining &&
-          compatibleSelection([...picked,i].map(j => cheapestSingles[j])));
-        if (next !== undefined) { picked.push(next); remaining -= groupCosts[next]; }
-      }
-      await addSeed(picked);
-    }
-    // Keep a contrasting whole set based solely on measured singles and
-    // canonical order. A noisy local derivative must not monopolize warmup.
-    if (checkpoint.baseline.auctionWeightsV1 && input.weightContext && !input.shouldYield?.()) {
-      const observed = flatGroups.map(group =>
-        checkpoint.simulationCache[auctionSelectionEffectKey([group.options[0]])]?.dps ?? checkpoint.baseline.dps);
-      await addSeed(rankedBySlot.flatMap(indices => indices.length ? [indices.reduce((a,b) =>
-        observed[b] > observed[a] || (observed[b] === observed[a] && b < a) ? b : a)] : []));
-    }
-    if (estimateSet && !input.shouldYield?.()) {
-      // A single bounded pass over the best two alternatives per slot.
-      // Retain unmodelled slots in the actual seed for native evaluation.
-      const eligible = rankedBySlot.map(slot => slot.slice(0, 2).filter(index =>
-        estimateSet(flatGroups[index].options[0]) !== undefined));
-      const joint = eligible.flatMap(slot => slot.length ? [slot[0]] : []);
-      if (joint.length >= 2) {
-        let position = 0;
-        for (const slot of eligible) {
-          if (!slot.length) continue;
-          if (slot.length > 1) {
-            const score = jointScore(joint);
-            joint[position] = slot[1];
-            const alternate = jointScore(joint);
-            if (score === undefined || alternate === undefined || alternate <= score) joint[position] = slot[0];
-          }
-          position++;
-        }
-        const untouched = rankedBySlot.flatMap((slot,i) => slot.length && !eligible[i].length ? [slot[0]] : []);
-        await addSeed([...joint, ...untouched]);
-      }
-    }
-    if (!input.shouldYield?.()) {
-      const positive = rankedBySlot.flatMap(indices => indices.length &&
-        checkpoint.pairScores[indices[0]] > checkpoint.baseline.dps ? [indices[0]] : []);
-      await addSeed(positive);
-      // A marginal upgrade in isolation can lower DPS once other slots change.
-      // Spend at most one more warmup on a cheaper subset, measured natively.
-      if (estimateSet && positive.length >= 4 && !input.shouldYield?.()) {
-        const gainPerCopper = (index: number) =>
-          (checkpoint.pairScores[index] - checkpoint.baseline.dps) / groupCosts[index];
-        const weakest = positive.reduce((a,b) => gainPerCopper(a) <= gainPerCopper(b) ? a : b);
-        await addSeed(positive.filter(index => index !== weakest));
-      }
-    }
-    const candidates = rankedBySlot.flatMap(indices => indices.slice(0, 2));
-    candidates.sort((a, b) => (checkpoint.pairScores[b] - checkpoint.baseline.dps) / groupCosts[b] -
-      (checkpoint.pairScores[a] - checkpoint.baseline.dps) / groupCosts[a] || a - b);
-    let affordable: number[] = [];
-    for (const index of candidates) {
-      if (input.shouldYield?.()) break;
-      input.signal.throwIfAborted();
-      if (checkpoint.pairScores[index] <= checkpoint.baseline.dps || affordable.some(previous =>
-        flatGroups[previous].options[0].candidate.slotType === flatGroups[index].options[0].candidate.slotType)) continue;
-      const trial = [...affordable, index];
-      const purchase = await cheapestAuctionEffectSelection(trial.map(value => flatGroups[value]), input.budgetCopper, input.signal);
-      if (purchase && compatibleSelection(purchase.options)) affordable = trial;
-    }
-    if (!input.shouldYield?.()) await addSeed(affordable);
-    // With weak or noisy derivatives the best alternate may depend on all
-    // other slots. Vary one slot at a time around the best legal seed.
-    // Leave room for pairs in broad searches, retain full traversal.
-    if (estimateSet && seeds.length && seeds.length<6 && !input.shouldYield?.()) {
-      const first=seeds[0];
-      const neighbors:number[][]=[];
-      for (const slot of rankedBySlot) {
-        const index=first.findIndex(i=>slot.includes(i));
-        if (index<0 || slot.length<2) continue;
-        const alternate=first.slice();
-        alternate[index]=slot[0]===first[index]?slot[1]:slot[0];
-        neighbors.push(alternate);
-      }
-      for(const row of neighbors.map(indices=>({indices,score:jointScore(indices)}))
-        .filter(row=>row.score!==undefined).sort((a,b)=>b.score!-a.score!)) {
-        if (seeds.length>=6 || input.shouldYield?.()) break;
-        input.signal.throwIfAborted();
-        await addSeed(row.indices);
-      }
-    }
-    // When all complete outfits fit into one batch, include multi-slot
-    // alternatives too. The full cursor still covers keeping worn items.
-    const filled=rankedBySlot.filter(slot=>slot.length);
-    if (estimateSet && filled.length>=3 && filled.reduce((n,slot)=>n*slot.length,1)<=8) {
-      let outfits:number[][]=[[]];
-      for(const slot of filled) outfits=outfits.flatMap(prefix=>slot.map(index=>[...prefix,index]));
-      for(const outfit of outfits) {
-        if(seeds.length>=8 || input.shouldYield?.()) break;
-        input.signal.throwIfAborted();
-        await addSeed(outfit);
-      }
-    }
-    checkpoint.seedSelections = seeds;
-    save();
-  }
-  const singleCompatible = new Map<number, boolean>();
-  const compatibleSingle = (index: number) => {
-    if (!singleCompatible.has(index)) {
-      try { auctionPlanLoadout(input.loadout, [flatGroups[index].options[0]], input.specId, slots); singleCompatible.set(index, true); }
-      catch { singleCompatible.set(index, false); }
-    }
-    return singleCompatible.get(index)!;
-  };
-  const pairs: Array<{ first: number; second: number; repair: boolean; score: number }> = [];
-  let pairWork = 0;
-  const priority = new Set<number>();
-  if (!yieldBeforeEnumeration) for (const ranked of rankedBySlot) {
-    for (const index of ranked.slice(0, 2)) priority.add(index);
-    for (const index of ranked) {
-      if (++pairWork % 256 === 0) { await new Promise<void>(resolve => setImmediate(resolve)); input.signal.throwIfAborted(); }
-      if (!compatibleSingle(index)) { priority.add(index); break; }
-    }
-  }
-  const priorityIndices = [...priority].sort((a, b) => a - b);
-  for (const [position, first] of priorityIndices.entries()) for (const second of priorityIndices.slice(position + 1)) {
-    if (++pairWork % 256 === 0) { await new Promise<void>(resolve => setImmediate(resolve)); input.signal.throwIfAborted(); }
-    const a = flatGroups[first].options[0], b = flatGroups[second].options[0];
-    if (a.candidate.slotType === b.candidate.slotType) continue;
-    try { auctionPlanLoadout(input.loadout, [a, b], input.specId, slots); } catch { continue; }
-    pairs.push({ first, second, repair: !compatibleSingle(first) || !compatibleSingle(second),
-      score: checkpoint.pairScores[first] / 2 + checkpoint.pairScores[second] / 2 });
-  }
+  const pairs: Array<{first:number;second:number;repair:boolean;score:number}> = [];
+  const compatibleSingle = (index: number) => compatibleSelection([flatGroups[index].options[0]]);
   if (!yieldBeforeEnumeration) {
-    if (estimateSet && !checkpoint.jointPairScores && !checkpoint.nextPair) {
-      checkpoint.jointPairScores = pairs.map(({first, second, score}) => {
-        const combined = jointScore([first, second]);
-        return combined === undefined ? score : (combined + checkpoint.baseline.dps) / 2;
-      });
+    const buildSeeds = checkpoint.seedSelections === null;
+    const levelSeed = !!(input.quickProbe && input.reuseAppliedStats);
+    const observedSeed = !!(checkpoint.baseline.auctionWeightsV1 && input.weightContext);
+    const jointPairs = !!(estimateSet && !checkpoint.jointPairScores && !checkpoint.nextPair);
+    const estimator = buildSeeds || jointPairs ? estimateSet : undefined;
+    const model = estimator?.model ?? [];
+    const config = [input.specId,input.loadout.length,Number(!slots.includes("OFF_HAND")),
+      checkpoint.baseline.dps,input.budgetCopper,model.length,Number(buildSeeds),
+      Number(levelSeed),Number(observedSeed),Number(jointPairs),...model];
+    const offers = flatGroups.map(group => group.options[0]);
+    const equipment = encodeEquipment(input.loadout.concat(offers.map(o=>candidateLoadoutItem(o.candidate))),slots);
+    const stats = estimator?.encode(offers);
+    const start = input.loadout.length*8;
+    const stride = 13 + (stats ? 35 : 0);
+    const table = new Float64Array(start + offers.length*stride);
+    table.set(equipment.subarray(0,start));
+    for (let i=0; i<offers.length; i++) {
+      if ((i+1)%256 === 0) { await new Promise<void>(resolve => setImmediate(resolve)); input.signal.throwIfAborted(); }
+      const offset = start+i*stride, offer = offers[i], cheapest = cheapestSingles[i];
+      table[offset] = slots.indexOf(offer.candidate.slotType);
+      table[offset+1] = checkpoint.pairScores[i];
+      if (buildSeeds && levelSeed) table[offset+2] = cheapest.candidate.variants.find(v=>v.key === cheapest.variantKey)?.itemLevel ?? 0;
+      if (buildSeeds && observedSeed) table[offset+3] =
+        checkpoint.simulationCache[auctionSelectionEffectKey([offer])]?.dps ?? checkpoint.baseline.dps;
+      table[offset+4] = cheapest.costCopper;
+      table.set(equipment.subarray(start+8*i,start+8*i+8),offset+5);
+      if (stats) table.set(stats.subarray(35*i,35*i+35),offset+13);
     }
+    const seeds: number[][] = [];
+    const purchase = async (indices: number[]) => {
+      const row = await cheapestAuctionEffectSelection(indices.map(i=>flatGroups[i]),input.budgetCopper,input.signal);
+      return row && compatibleSelection(row.options);
+    };
+    const addSeed = async (ids: number[]) => {
+      if (ids.length >= 3 && !seeds.some(seed=>seed.join(":")===ids.join(":")) && await purchase(ids)) seeds.push(ids);
+    };
+    // Tags match warmup.rs. Rust proposes outfits and equipment repairs.
+    // The host yields while allocating lots and honours the caller's deadline.
+    const consume = async (rows: Float64Array) => {
+      for (let offset=0; offset<rows.length;) {
+        const tag=rows[offset++], n=rows[offset++];
+        const ids=Array.from(rows.subarray(offset,offset+n));
+        offset+=n;
+        if (tag===10) {
+          pairs.push({first:ids[0],second:ids[1],repair:!!ids[2],score:ids[3]});
+          if (pairs.length%256===0) { await new Promise<void>(resolve=>setImmediate(resolve)); input.signal.throwIfAborted(); }
+          continue;
+        }
+        if (tag===1 && seeds.length || tag===8 && seeds.length>=6 || tag===9 && seeds.length>=8) continue;
+        if (input.shouldYield?.()) continue;
+        input.signal.throwIfAborted();
+        if (tag===7) {
+          const picked:number[] = [];
+          for (const index of ids) {
+            if (input.shouldYield?.()) break;
+            input.signal.throwIfAborted();
+            if (picked.some(i=>offers[i].candidate.slotType===offers[index].candidate.slotType)) continue;
+            if (await purchase([...picked,index])) picked.push(index);
+          }
+          if (!input.shouldYield?.()) await addSeed(picked.sort((a,b)=>a-b));
+        } else await addSeed(ids);
+      }
+    };
+    // At most three representatives per slot, 1,128 possible pairs.
+    await consume(gearNumbers(25,table,config,8192));
+    if (buildSeeds) {
+      if (estimator && !input.shouldYield?.()) await consume(gearNumbers(26,table,[...config,...(seeds[0] ?? [])],512));
+      checkpoint.seedSelections=seeds;
+      save();
+    }
+    if (jointPairs) checkpoint.jointPairScores = pairs.map(pair=>pair.score);
     const frozen = checkpoint.jointPairScores;
     if (frozen) {
       if (!Array.isArray(frozen) || frozen.length !== pairs.length || !frozen.every(Number.isFinite))

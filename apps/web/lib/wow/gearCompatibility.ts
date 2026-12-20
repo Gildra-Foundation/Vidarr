@@ -89,7 +89,7 @@ export type GearLoadoutItem = {
 const equipmentErrors = ["","duplicate_equipment_slot","unique_equipped_conflict",
   "offhand_weapon_not_supported","two_hand_offhand_conflict","equipment_slot_locked"];
 
-function encodeEquipment(items: GearLoadoutItem[], selected?: readonly string[]) {
+export function encodeEquipment(items: GearLoadoutItem[], selected?: readonly string[]) {
   const rows = new Float64Array(items.length*8);
   let custom: string[] | undefined;
   let i = 0;
