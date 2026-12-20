@@ -1226,3 +1226,25 @@ test('private combat reuse ignores new lot price but isolates different owners a
     assert.equal(state.requests.length,expected);
   }
 });
+
+test('pinned private scores span one hourly refresh without sliding expiry or growing capacity',()=>{
+  let t=0;
+  const engine='SimulationCraft 1210-01 · 18428cd';
+  const score={dps:800,dpsError:5,iterations:100,confidence:95,engine};
+  const cache=createAuctionGearMechanicalCache(()=>t,3);
+  const a=cache.scoped("a"),b=cache.scoped("b"),local=cache.scoped();
+  a.set("same",score);
+  local.set("same",score);
+  a.set("unknown",{...score,engine:engine+"-other"});
+  t=65*60000;
+  assert.equal(a.get("same",engine)?.dps,800);
+  assert.equal(b.get("same",engine),undefined);
+  assert.equal(local.get("same",engine),undefined);
+  assert.equal(a.get("unknown",engine+"-other"),undefined);
+  assert.equal(a.get("same",engine+"-other"),undefined);
+  t=90*60000;
+  assert.equal(a.get("same",engine),undefined);
+  for(const key of ["a","b","c","d"])a.set(key,score);
+  assert.equal(a.get("a",engine),undefined);
+  assert.equal(a.get("b",engine)?.dps,800);
+});
