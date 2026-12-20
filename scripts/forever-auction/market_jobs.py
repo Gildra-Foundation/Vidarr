@@ -23,7 +23,8 @@ from encounters import settings
 from improvements import market_book
 from live_market import LiveMarket, price_expiry
 from loot_sources import add_drops, selection
-from market_search import import_request, permitted_market, run
+from market_search import import_request, permitted_market, run, precalculate
+from precalibration import IdleCalibration
 from owned_items import BANK_FORMAT, inventory
 from pair_release import effect_revision
 from player_gear import PlayerGear
@@ -104,6 +105,7 @@ class Jobs:
     def __init__(self,state,revision=None):
         self.revision=revision
         self.wake = threading.Event()
+        self.calibration = IdleCalibration()
         self.path = Path(state)/"jobs.sqlite"
         # A single supervisor writes immutable samples, HTTP threads only read.
         self.recent_seconds = ()
@@ -369,6 +371,11 @@ class Jobs:
             db.execute("UPDATE jobs SET result=json_set(result,'$.nextTurn',1) WHERE id=?",(short[0],))
             return True
 
+    def idle(self):
+        with self.connect() as db:
+            return not db.execute("""SELECT 1 FROM jobs WHERE state IN ('queued','running')
+                UNION ALL SELECT 1 FROM drain WHERE revision=? LIMIT 1""",(self.revision,)).fetchone()
+
     def take(self):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -600,6 +607,40 @@ def report_search(state, seconds, total=None):
           file=sys.stderr, flush=True)
 
 
+def warm_worker(data,prepared):
+    body = data["body"]
+    raid = raid_engine.required(body)
+    bundle = raid_engine.BUNDLE if raid else HERE/"reference-engine"
+    jobs = Jobs(Path(os.environ["FOREVER_STATE"]),(HERE/"REVISION").read_text().strip())
+    if not jobs.idle():
+        return
+    cache = WeightCache(jobs,data["owner"],jobs.revision+bundle.name)
+    with CombatPool(bundle/"score") as engine:
+        fights = precalculate(engine,body["profile"],prepared[int(raid)],body["primary"],cache,body["weapons"])
+        print(json.dumps(dict(event="auction_calibration",fights=fights)),flush=True)
+
+
+def warm_standby(jobs,proc,lease):
+    # Reuse the disposable standby and its existing combat pool. Interrupt
+    # the whole private process group, including the two scoring children.
+    payload = (json.dumps(dict(owner=lease["owner"],body=lease["body"]),allow_nan=False)+"\n").encode()
+    try:
+        while jobs.calibration.allowed(lease) and jobs.idle():
+            try:
+                proc.communicate(payload,timeout=.1)
+                return
+            except subprocess.TimeoutExpired:
+                payload = None
+    finally:
+        jobs.calibration.finish(lease)
+        if proc.poll() is None:
+            try:
+                os.killpg(proc.pid,signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait()
+
+
 def supervise(jobs):
     cleanup_at = 0
     standby = None
@@ -614,6 +655,11 @@ def supervise(jobs):
             if standby is None:
                 standby=subprocess.Popen([sys.executable,__file__,"--standby"],stdin=subprocess.PIPE,
                                          start_new_session=True)
+            lease = jobs.calibration.take()
+            if lease:
+                warm_standby(jobs,standby,lease)
+                standby = None
+                continue
             jobs.wake.wait(1)
             continue
         jobs.started = last_progress = time.monotonic()
@@ -682,7 +728,13 @@ if __name__=="__main__":
         ordinary_catalog(base)
         with pin_catalog(base), pin_catalog(raid):
             job=sys.stdin.readline().strip()
-            if job:
+            if job.startswith("{"):
+                try:
+                    warm_worker(json.loads(job),(base,raid))
+                except Exception:
+                    # No profile, token or engine error text in service logs.
+                    print('{"event":"auction_calibration_failed"}',flush=True)
+            elif job:
                 work(job,(base,raid))
     else:
         work(sys.argv[1])

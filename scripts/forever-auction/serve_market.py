@@ -59,6 +59,23 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_json(413,dict(error="Maximum JSON size is 256 KiB"))
                     return
                 body=json.loads(self.rfile.read(size))
+                if isinstance(body,dict) and ("precalibrate" in body or "cancelCalibration" in body):
+                    cancel = "cancelCalibration" in body
+                    token = body.pop("cancelCalibration" if cancel else "precalibrate")
+                    if not isinstance(token,str) or not re.fullmatch("[0-9a-f]{32}",token):
+                        raise ValueError("Invalid calibration token")
+                    accepted = False
+                    if cancel:
+                        service.jobs.calibration.cancel(owner,token)
+                    elif service.jobs.idle() and body.get("source")=="market":
+                        # Only use the directory already read by /options. Never
+                        # trigger a market download from a speculative request.
+                        params = validate(body,service.catalog,getattr(service.market,"directory",{}))
+                        accepted = service.jobs.calibration.request(owner,token,params)
+                        if accepted:
+                            service.jobs.wake.set()
+                    self.send_json(202,dict(preparing=accepted))
+                    return
                 if isinstance(body,dict) and set(body)=={"savedId","label"}:
                     self.send_json(200,dict(saved=service.jobs.library(owner,body["savedId"],body["label"])))
                     return

@@ -81,3 +81,59 @@ class Calibration(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Incomplete paired probe"):
             precalculate(Broken(),self.p,self.catalog,None,self.cache,True)
         self.assertEqual(7584,precalculate(Counter(),self.p,self.catalog,None,self.cache,False))
+
+
+class Idle(unittest.TestCase):
+    def setUp(self):
+        state = TemporaryDirectory()
+        self.addCleanup(state.cleanup)
+        self.jobs = Jobs(state.name,"revision")
+        self.jobs.initialize()
+        self.idle = self.jobs.calibration
+        self.body = dict(source="market",budget=50,slots=[1,3,7],profile={"id":1},primary=None)
+
+    def test_loss_of_interest_and_deduplication(self):
+        self.assertTrue(self.idle.request("alice","a",self.body))
+        lease = self.idle.take()
+        self.assertFalse(self.idle.request("eve","a",self.body))
+        self.assertTrue(self.idle.request("alice","b",self.body))
+        self.idle.cancel("alice","a")
+        self.idle.cancel("eve","b")
+        self.assertTrue(self.idle.allowed(lease))
+        self.idle.cancel("alice","b")
+        self.assertFalse(self.idle.allowed(lease))
+        self.assertFalse(self.idle.request("eve","new",self.body))
+        self.assertIsNone(self.jobs.latest("alice"))
+
+    def test_bounds_and_drain(self):
+        for overrides in (dict(source="loot"),dict(slots=[1]),dict(budget=0),dict(owned=[{}])):
+            self.assertFalse(self.idle.request("a","t",dict(self.body,**overrides)))
+        with self.assertRaises(ValueError):
+            self.idle.request("a","t",dict(self.body,profile={"id":float("nan")}))
+        self.assertTrue(self.idle.request("a","t",self.body))
+        lease = self.idle.take()
+        lease["until"] = 0
+        self.assertFalse(self.idle.allowed(lease))
+        self.assertTrue(self.jobs.idle())
+        with self.jobs.connect() as db:
+            db.execute("INSERT INTO drain VALUES ('revision')")
+        self.assertFalse(self.jobs.idle())
+
+    def test_preempt_real_process_and_prioritize_active_job(self):
+        import subprocess
+        import sys
+        from threading import Timer
+        from market_jobs import warm_standby
+        self.assertTrue(self.idle.request("alice","a",self.body))
+        with subprocess.Popen([sys.executable,"-c","import time;time.sleep(10)"],
+                              stdin=subprocess.PIPE,start_new_session=True) as proc:
+            submit = Timer(.06,lambda:self.jobs.add("bob",dict(source="market",slots=[1])))
+            submit.start()
+            try:
+                warm_standby(self.jobs,proc,self.idle.take())
+            finally:
+                submit.join()
+            self.assertEqual(proc.returncode,-9)
+        self.assertIsNone(self.idle.take())
+        self.assertIsNotNone(self.jobs.take())
+        self.assertFalse(self.jobs.idle())

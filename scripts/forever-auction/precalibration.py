@@ -2,6 +2,8 @@
 import hashlib
 import json
 import math
+import threading
+import time
 
 from combat_batches import WINDOW, batch
 
@@ -49,3 +51,61 @@ class Probes:
         if self.writing and self.cache:
             self.cache.put_fights({key:[x for row in rows for x in row]})
         return rows
+
+
+class IdleCalibration:
+    """One best-effort lease. No extra consumer, persistence or visible search."""
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.current = None
+        self.next_start = 0
+
+    def request(self,owner,token,body):
+        if (body.get("source")!="market" or not body["budget"] or
+                body.get("owned") or body.get("slots") and len(body["slots"])<3):
+            return False
+        # The two reusable groups depend only on the equipped player and
+        # encounter. Auction-specific curves and interaction probes stay cold.
+        profile = dict(profile=body["profile"],primary=body["primary"],
+                       weapons=not body["slots"] or bool(set(body["slots"]) & {14,15,16}))
+        json.dumps(profile,allow_nan=False)
+        now = time.monotonic()
+        with self.lock:
+            lease = self.current
+            if lease and now<lease["until"]:
+                if lease["owner"]!=owner or lease["body"]!=profile:
+                    return False
+                if len(lease["tokens"])>=4:
+                    return False
+                lease["tokens"].add(token)
+                return True
+            if now<self.next_start:
+                return False
+            self.current = dict(owner=owner,tokens={token},body=profile,until=now+35)
+            return True
+
+    def cancel(self,owner,token):
+        with self.lock:
+            if self.current and self.current["owner"]==owner:
+                self.current["tokens"].discard(token)
+                if not self.current["tokens"]:
+                    self.current = None
+
+    def take(self):
+        with self.lock:
+            now = time.monotonic()
+            if self.current and self.current["until"]<=now:
+                self.current = None
+            if self.current:
+                # A global cap also protects against rotating guest sessions.
+                self.next_start = now+60
+            return self.current
+
+    def allowed(self,lease):
+        with self.lock:
+            return self.current is lease and time.monotonic()<lease["until"]
+
+    def finish(self,lease):
+        with self.lock:
+            if self.current is lease:
+                self.current = None
