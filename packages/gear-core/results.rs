@@ -428,3 +428,125 @@ pub fn market(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(7)
 }
+
+// Classify every refined receipt directly against the highest measured
+// mean. A chain of overlapping intervals cannot extend the tie group.
+// Row: DPS, standard error, copper, locale key ordinal, confirmed gain.
+pub fn publish(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    use std::cmp::Ordering;
+    let &[base, value, verify, full, ref refined @ ..] = args else {
+        return Err(());
+    };
+    let n = data.len() / 5;
+    if n == 0 || data.len() % 5 != 0 || refined.is_empty() || out.len() < 7 + refined.len() + n {
+        return Err(());
+    }
+    let mut ranked = refined
+        .iter()
+        .copied()
+        .map(super::index)
+        .collect::<Result<Vec<_>>>()?;
+    if ranked.iter().any(|&i| i >= n) || data.iter().any(|x| !x.is_finite()) {
+        return Err(());
+    }
+    let dps = |i: usize| data[5 * i];
+    let se = |i: usize| data[5 * i + 1];
+    let cost = |i: usize| data[5 * i + 2];
+    let key = |i: usize| data[5 * i + 3];
+    let confirmed = |i: usize| data[5 * i + 4] != 0.;
+    let score = |a: usize, b: usize| {
+        dps(b)
+            .total_cmp(&dps(a))
+            .then_with(|| cost(a).total_cmp(&cost(b)))
+    };
+    let measured = |a: usize, b: usize| score(a, b).then_with(|| key(a).total_cmp(&key(b)));
+    let efficient = |a: usize, b: usize| {
+        let price = |i| cost(i) / (dps(i) - base);
+        price(a)
+            .partial_cmp(&price(b))
+            .unwrap_or(Ordering::Equal)
+            .then_with(|| measured(a, b))
+    };
+    ranked.sort_by(|&a, &b| measured(a, b));
+    let peak = ranked[0];
+    let ties: Vec<_> = ranked
+        .iter()
+        .copied()
+        .filter(|&i| dps(peak) - dps(i) <= margin(se(peak), se(i)))
+        .collect();
+    let preferred = *ties
+        .iter()
+        .min_by(|&&a, &&b| {
+            confirmed(b)
+                .cmp(&confirmed(a))
+                .then_with(|| cost(a).total_cmp(&cost(b)))
+                .then_with(|| measured(a, b))
+        })
+        .ok_or(())?;
+    let mut premium = vec![false; n];
+    for &i in &ties {
+        premium[i] = cost(i) > cost(preferred)
+    }
+    let mut order: Vec<_> = (0..n).collect();
+    order.sort_by(|&a, &b| {
+        confirmed(b)
+            .cmp(&confirmed(a))
+            .then_with(|| premium[a].cmp(&premium[b]))
+            .then_with(|| {
+                if value != 0. && confirmed(a) && confirmed(b) {
+                    efficient(a, b)
+                } else {
+                    (b == preferred)
+                        .cmp(&(a == preferred))
+                        .then_with(|| score(a, b))
+                }
+            })
+    });
+    let gold = if verify != 0. {
+        ranked
+            .iter()
+            .copied()
+            .filter(|&i| confirmed(i) && !premium[i])
+            .min_by(|&a, &b| efficient(a, b))
+    } else {
+        None
+    };
+    let best = if confirmed(preferred) {
+        preferred
+    } else {
+        ranked
+            .iter()
+            .copied()
+            .find(|&i| confirmed(i))
+            .unwrap_or(preferred)
+    };
+    let radius = ranked
+        .get(1)
+        .map_or(0., |&i| margin(se(peak), se(i)).ceil());
+    out[..7].copy_from_slice(&[
+        peak as f64,
+        preferred as f64,
+        best as f64,
+        gold.map_or(-1., |i| i as f64),
+        (ties.len() == 1) as u8 as f64,
+        radius,
+        ties.len() as f64,
+    ]);
+    if full != 0. {
+        let visible = [
+            Some(best),
+            Some(order[0]),
+            Some(peak),
+            Some(preferred),
+            ranked.get(1).copied(),
+            ties.get(1).copied(),
+            gold,
+        ];
+        order.retain(|i| visible.contains(&Some(*i)));
+    }
+    let size = 7 + ties.len() + order.len();
+    for (cell, i) in out[7..].iter_mut().zip(ties.into_iter().chain(order)) {
+        *cell = i as f64
+    }
+    Ok(size)
+}

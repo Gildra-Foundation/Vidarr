@@ -33,9 +33,6 @@ const confirmedGain = (row: Receipt) => row.comparison.deltaDps > 0 && row.compa
 function rankMeasured(a: Receipt, b: Receipt) {
   return gearReceiptRank(a,b,"dps");
 }
-function rankTied(a: Receipt, b: Receipt) {
-  return gearReceiptRank(a,b,"tie",0,0,[confirmedGain(a),confirmedGain(b)]);
-}
 // With the global peak fixed, a confirmed value winner is either the cheapest
 // tied gain (highest DPS at that cost), or the best confirmed gain outside its
 // interval. Neither comparison needs the other receipts in memory.
@@ -449,51 +446,39 @@ export async function advanceAuctionGearExhaustiveEnhancements(input: Input): Pr
     if (complete && refined.length) {
       const baselineIndex = group.findIndex(leader => !leader.options.length && !leader.recommendation.configuration.ownedChanges?.length);
       const baseline = state.preciseBaseline ?? refined[baselineIndex]?.simulation ?? input.baseline;
-      const confirmed = confirmedGain;
       const candidates = new Map((allInputs ? [] : all).map(row => [row.configuration.key, baseline === input.baseline ? row :
         { ...row, comparison: compareGearSimulationResults(baseline, row.simulation) }]));
       for (const row of refined) {
         row.comparison = compareGearSimulationResults(baseline, row.simulation);
         candidates.set(row.configuration.key, row);
       }
-      const byDps = [...refined].sort(rankMeasured);
-      const leading = byDps[0];
-      // Compare every member directly to the highest refined mean. Overlapping
-      // intervals against an intermediate candidate cannot create a chain of ties.
-      const comparisons = byDps.slice(1).map(row => ({ row, ...compareGearSimulationResults(leading.simulation, row.simulation).uncertainty }));
-      const tied = [leading, ...comparisons.filter(row => !row.significant).map(entry => entry.row)];
-      const preferred = [...tied].sort(rankTied)[0];
-      if (comparisons.length) finalistRecheck = { keys: refined.map(row => row.configuration.key), leaderKey: leading.configuration.key,
-        indistinguishableKeys: tied.map(row => row.configuration.key), preferredKey: preferred.configuration.key,
-        significant: tied.length === 1, marginDps: comparisons[0].marginDps };
-      const dearerTies = new Set(tied.filter(row => row.configuration.totalCopper! > preferred.configuration.totalCopper!)
-        .map(row => row.configuration.key));
-      all = [...candidates.values()].sort((a, b) => {
-        const confirmation = Number(confirmed(b)) - Number(confirmed(a));
-        if (confirmation) return confirmation;
-        const premium = Number(dearerTies.has(a.configuration.key)) - Number(dearerTies.has(b.configuration.key));
-        if (premium) return premium;
-        if (input.objective === "value" && confirmed(a) && confirmed(b)) {
-          return compareAuctionEnhancementValue(a, b, baseline.dps);
-        }
-        const preference = Number(b === preferred) - Number(a === preferred);
-        return preference || b.simulation.dps - a.simulation.dps || a.configuration.totalCopper! - b.configuration.totalCopper!;
-      });
-      if (valueBaseline && baseline.iterations === 750) {
-        const byValue = refined.filter(row => confirmed(row) && !dearerTies.has(row.configuration.key)).sort((a, b) => compareAuctionEnhancementValue(a, b, baseline.dps));
-        verifiedValueKey = byValue[0]?.configuration.key;
+      const receipts = [...candidates.values()];
+      const positions = new Map(receipts.map((r,i)=>[r.configuration.key,i]));
+      const locale = new Map([...candidates.keys()].sort((a,b)=>a.localeCompare(b)).map((k,i)=>[k,i]));
+      const facts = new Float64Array(5*receipts.length);
+      let offset = 0;
+      for (const row of receipts) {
+        facts[offset++] = row.simulation.dps;
+        facts[offset++] = row.simulation.dpsError;
+        facts[offset++] = row.configuration.totalCopper!;
+        facts[offset++] = locale.get(row.configuration.key)!;
+        facts[offset++] = Number(confirmedGain(row));
+      }
+      const ranking = gearNumbers(76,facts,[baseline.dps,Number(input.objective === "value"),
+        Number(!!valueBaseline && baseline.iterations === 750),Number(allInputs),
+        ...refined.map(row=>positions.get(row.configuration.key)!)],7+refined.length+receipts.length);
+      const [leading,preferred,dps,value,significant,marginDps,tieCount] = ranking;
+      const keyOf = (index:number)=>receipts[index].configuration.key;
+      all = Array.from(ranking.subarray(7+tieCount),i=>receipts[i]);
+      if (value >= 0) verifiedValueKey = keyOf(value);
+      if (refined.length > 1) {
+        const visible = new Set(all.map(row=>row.configuration.key));
+        finalistRecheck = {keys:refined.map(row=>row.configuration.key).filter(k=>visible.has(k)),
+          leaderKey:keyOf(leading),preferredKey:keyOf(preferred),significant:!!significant,marginDps,
+          indistinguishableKeys:Array.from(ranking.subarray(7,7+tieCount),keyOf).filter(k=>visible.has(k))};
       }
       if (allInputs) {
-        // Keep the public report bounded even after measuring the whole market.
-        const dps = confirmed(preferred) ? preferred : byDps.find(confirmed) ?? preferred;
-        verifiedObjectives = { dps: dps.configuration.key, value: verifiedValueKey ?? dps.configuration.key };
-        const visible = new Set([dps.configuration.key, all[0]?.configuration.key, leading.configuration.key, preferred.configuration.key,
-          byDps[1]?.configuration.key, tied[1]?.configuration.key, verifiedValueKey]);
-        all = all.filter(row => visible.has(row.configuration.key));
-        if (finalistRecheck) {
-          finalistRecheck.keys = finalistRecheck.keys.filter(key => visible.has(key));
-          finalistRecheck.indistinguishableKeys = finalistRecheck.indistinguishableKeys?.filter(key => visible.has(key));
-        }
+        verifiedObjectives = {dps:keyOf(dps),value:verifiedValueKey ?? keyOf(dps)};
         // Receipts may span several refreshes with byte-identical price ladders.
         const sourceUpdatedAt = state.stage.quotes?.sourceUpdatedAt;
         if (sourceUpdatedAt) all = all.map(row => ({ ...row, configuration: { ...row.configuration, sourceUpdatedAt } }));
