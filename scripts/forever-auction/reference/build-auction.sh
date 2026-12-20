@@ -1,0 +1,28 @@
+#!/bin/sh
+# Called by build.sh --auction-control after building the pinned pair+eye scorer.
+set -eu
+here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+cd "$1"
+export CGO_ENABLED=0
+build() {
+  output=$1
+  shift
+  go build -trimpath -buildvcs=false -tags=with_db "$@" -o "bundle/$output" ./cmd/gildra-probe
+}
+
+# Keep the instrumentation in a disposable binary. The profile includes
+# only the bundled nine public class examples on separate training seeds.
+main=cmd/gildra-probe/main.go
+cp "$main" original-main.txt
+sed -i '/"os"/a\	"runtime/pprof"
+  /^func main() {/a\	f,err:=os.Create(os.Args[1]);if err!=nil{panic(err)};defer f.Close();if err:=pprof.StartCPUProfile(f);err!=nil{panic(err)};defer pprof.StopCPUProfile()' "$main"
+build probe
+mv original-main.txt "$main"
+python3 "$here/../../auction-combat/forever_samples.py" --training >training.jsonl
+bundle/probe "$PWD/bundle/auction.pprof" <training.jsonl >profiled.out
+bundle/score-pair <training.jsonl >original.out
+cmp profiled.out original.out
+rm bundle/probe
+build score-pgo -pgo="$PWD/bundle/auction.pprof"
+bundle/score-pgo <training.jsonl >optimized.out
+cmp original.out optimized.out
