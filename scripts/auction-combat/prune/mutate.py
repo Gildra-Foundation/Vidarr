@@ -35,3 +35,9 @@ if __name__ == "__main__":
     check(ROOT, "pair", "test_pair", [
         ('items[1] != {"id": 12034, "randomSuffix": 12725}', 'True'),
     ])
+    check(ROOT, "dependencies", "test_dependencies", [
+        ("queue.extend(graph[node])", "pass"),
+        ("not static or kind", "False or kind"),
+        ("i < 0 or i >=", "False or i >="),
+        ("other != series[0]", "False"),
+    ])
