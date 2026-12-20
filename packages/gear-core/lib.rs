@@ -15,6 +15,7 @@ mod forever;
 mod prices;
 mod results;
 mod retail;
+mod retail_equip;
 mod weights;
 type Result<T> = std::result::Result<T, ()>;
 const MAX_CELLS: usize = 16_777_216;
@@ -55,6 +56,8 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         17 => results::compare(data, out),
         18 => results::observe(data, args, out),
         19 => results::screen(data, args, out),
+        20 => retail_equip::admit(args, out),
+        21 => retail_equip::inventory(args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
