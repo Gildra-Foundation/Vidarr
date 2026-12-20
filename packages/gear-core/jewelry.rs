@@ -229,3 +229,128 @@ pub fn powers(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     integer(out[1])?;
     Ok(2)
 }
+
+// Compile direct translations between physical sockets. Equal simulator
+// effects alone do not prove interchangeable purchases. Every translation
+// must match the auction SKU too. Unavailable installations stay at -1.
+pub fn exchange_index(rows: &[f64], shape: &[f64], out: &mut [f64]) -> Result<usize> {
+    if shape.len() % 2 != 0 || shape.len() > 360 || rows.len() % 4 != 0 || out.len() < 2 {
+        return Err(());
+    }
+    let mut keys = vec![HashMap::new(); shape.len() / 2];
+    for row in rows.chunks_exact(4) {
+        let axis = index(row[0])?;
+        let map = keys.get_mut(axis).ok_or(())?;
+        let pos = index(row[1])?;
+        if pos >= index(shape[2 * axis + 1])? {
+            return Err(());
+        }
+        map.insert((integer(row[2])?, integer(row[3])?), pos);
+    }
+    let mut size = 2;
+    let mut pairs = 0;
+    let mut scroll = None;
+    let mut gems = false;
+    for (a, left) in keys.iter().enumerate() {
+        if left.len() < 2 {
+            continue;
+        }
+        for (b, right) in keys.iter().enumerate().skip(a + 1) {
+            if shape[2 * a] != shape[2 * b] || right.len() < 2 {
+                continue;
+            }
+            let matches = left
+                .iter()
+                .filter_map(|(k, &i)| right.get(k).map(|&j| (i, j)));
+            if matches.clone().take(2).count() < 2 {
+                continue;
+            }
+            let (x, y) = (index(shape[2 * a + 1])?, index(shape[2 * b + 1])?);
+            let block = out
+                .get_mut(size..)
+                .and_then(|v| v.get_mut(..4usize.checked_add(x)?.checked_add(y)?))
+                .ok_or(())?;
+            block[..4].copy_from_slice(&[a as f64, b as f64, x as f64, y as f64]);
+            block[4..].fill(-1.);
+            for (i, j) in matches {
+                block[4 + i] = j as f64;
+                block[4 + x + j] = i as f64;
+            }
+            if shape[2 * a] < 0. {
+                scroll.get_or_insert(pairs);
+            } else {
+                gems = true
+            }
+            size += block.len();
+            pairs += 1;
+        }
+    }
+    out[0] = pairs as f64;
+    out[1] = if gems {
+        scroll.map_or(-1., |i| i as f64)
+    } else {
+        -1.
+    };
+    Ok(size)
+}
+
+pub fn exchanges(table: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[pairs, scroll, ref blocks @ ..] = table else {
+        return Err(());
+    };
+    let &[joint, ref digits @ ..] = args else {
+        return Err(());
+    };
+    if digits.is_empty() || digits.len() > 180 {
+        return Err(());
+    }
+    let mut written = 0;
+    let mut combined = None;
+    // Keep the original order of all singles, then scroll + gem exchanges.
+    for pass in 0..2 {
+        if pass == 1 && combined.is_none() {
+            break;
+        }
+        let mut next = blocks;
+        for i in 0..index(pairs)? {
+            let &[a, b, x, y, ref rest @ ..] = next else {
+                return Err(());
+            };
+            let (a, b, x, y) = (index(a)?, index(b)?, index(x)?, index(y)?);
+            let (to_right, tail) = rest.split_at_checked(x).ok_or(())?;
+            let (to_left, tail) = tail.split_at_checked(y).ok_or(())?;
+            next = tail;
+            if pass == 1 && scroll == i as f64 {
+                continue;
+            }
+            let mut source = digits;
+            if pass == 1 {
+                let pos = combined.ok_or(())?;
+                source = &out[pos..pos + digits.len()];
+            }
+            let left = *source.get(a).ok_or(())?;
+            let right = *source.get(b).ok_or(())?;
+            let new_left = *to_left.get(index(right)?).ok_or(())?;
+            let new_right = *to_right.get(index(left)?).ok_or(())?;
+            if new_left < 0. || new_right < 0. || new_left == left {
+                continue;
+            }
+            if written + digits.len() > out.len() {
+                return Err(());
+            }
+            if pass == 0 {
+                out[written..written + digits.len()].copy_from_slice(digits);
+                if joint != 0. && scroll == i as f64 {
+                    combined = Some(written)
+                }
+            } else {
+                let pos = combined.ok_or(())?;
+                out.copy_within(pos..pos + digits.len(), written);
+            }
+            out[written + a] = new_left;
+            out[written + b] = new_right;
+            written += digits.len();
+        }
+    }
+    Ok(written)
+}

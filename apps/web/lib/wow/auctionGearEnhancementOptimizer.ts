@@ -509,29 +509,25 @@ function validateEnhancement(e: Enhancement, kind: Enhancement["kind"], retained
 /** Each translation refers to the same purchased SKU and native effect on
  * the other axis. Unavailable and installed options cannot be exchanged. */
 function jewelryReceiptSwaps(axes: Choice[][], slots: readonly EnhancementSlot[], rings?: ReadonlySet<string>, neck?: boolean) {
-  const jewelry = axes.flatMap((choices, axis) => {
-    const {slot, socket} = choices[0], position = slots[slot].slotType;
-    if (!rings?.has(position) && !(neck && position === "NECK" && socket !== null)) return [];
-    const byPurchase = new Map<string, number>();
-    for (const [index, choice] of choices.entries()) {
+  const shape: number[] = [], rows: number[] = [];
+  let capacity = 2;
+  for (const [axis,choices] of axes.entries()) {
+    const {slot,socket} = choices[0], position = slots[slot].slotType;
+    const eligible = rings?.has(position) || neck && position === "NECK" && socket !== null;
+    shape.push(socket ?? -1,eligible ? choices.length : 0);
+    if (!eligible) continue;
+    for (let a=0;a<axis;a++) if (shape[2*a+1] && shape[2*a] === (socket ?? -1))
+      capacity += 4+shape[2*a+1]+choices.length;
+    for (const [index,choice] of choices.entries()) {
       const e = choice.enhancement;
       if (!e || choice.retained) continue;
-      const rating = socket === null ? combinedRingRatings90(e.simulationId, 0) : combinedRingRatings90(0, e.simulationId);
-      if (rating) byPurchase.set(e.simulationId + ":" + e.consumableItemId, index);
+      const rating = socket === null ? combinedRingRatings90(e.simulationId,0) : combinedRingRatings90(0,e.simulationId);
+      if (rating) rows.push(axis,index,e.simulationId,e.consumableItemId);
     }
-    return byPurchase.size > 1 ? [{axis, socket, byPurchase}] : [];
-  });
-  return jewelry.flatMap((a, i) => jewelry.slice(i + 1).flatMap(b => {
-    if (a.socket !== b.socket) return [];
-    const toLeft = new Map<number, number>(), toRight = new Map<number, number>();
-    for (const [key, left] of a.byPurchase) {
-      const right = b.byPurchase.get(key);
-      if (right === undefined) continue;
-      toLeft.set(right, left);
-      toRight.set(left, right);
-    }
-    return toLeft.size > 1 ? [{left:a.axis, right:b.axis, toLeft, toRight}] : [];
-  }));
+  }
+  if (capacity === 2 || !rows.length) return;
+  const table = gearNumbers(86,Float64Array.from(rows),shape,capacity);
+  return table[0] ? table : undefined;
 }
 
 /** Exact configuration evaluation, no additive stat/DPS approximation. Run once per equipment finalist.
@@ -636,10 +632,8 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     (!input.checkpoint || input.checkpoint.pairedArmorPrices) ? costlierArmorPairs(axes, slots, input.bareArmorSlots90, input.prices.prices) : undefined;
   const preciseReceiptKey = exact && (!input.checkpoint || input.checkpoint.tiedJewelryReceipts)
     ? input.preciseReceiptKey : undefined;
-  const swaps = preciseReceiptKey ? jewelryReceiptSwaps(axes, slots, input.ratingRingSlots, input.ratingOwnedNeck) : [];
-  const scrollSwap = (!input.checkpoint || input.checkpoint.tiedJewelryReceipts === "ring_and_gem") &&
-    swaps.some(swap => axes[swap.left][0].socket !== null)
-    ? swaps.find(swap => axes[swap.left][0].socket === null) : undefined;
+  const swaps = preciseReceiptKey ? jewelryReceiptSwaps(axes,slots,input.ratingRingSlots,input.ratingOwnedNeck) : undefined;
+  const scrollSwap = !!swaps && swaps[1] >= 0 && (!input.checkpoint || input.checkpoint.tiedJewelryReceipts === "ring_and_gem");
   const mixedMidnightPrices = input.pruneMixedMidnightPrices === true && (!input.checkpoint || input.checkpoint.mixedMidnightPrices === true);
   const weaponGemPrices = input.pruneWeaponGemPrices === true && (!input.checkpoint || input.checkpoint.weaponGemPrices === true);
   const midnight = exact && pricedAxes && input.useMidnightGemPrices && input.preciseReceiptKey &&
@@ -663,7 +657,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     ...(midnight ? {midnightGemPrices:1} : {}),
     ...(midnight?.weaponAxis !== undefined ? {weaponGemPrices:1} : {}),
     ...(midnight && mixedMidnightPrices ? {mixedMidnightPrices:1} : {}),
-    ...(swaps.length ? { tiedJewelryReceipts: scrollSwap ? 2 : 1 } : {}),
+    ...(swaps ? { tiedJewelryReceipts: scrollSwap ? 2 : 1 } : {}),
     ...(bareOwnedRings ? { bareOwnedRingRatings: [...bareOwnedRings].sort() } : {}),
     ...(scrollPairs ? { pairedScrollPrices: 1 } : {}),
     ...(armorGuards?.size ? { pairedArmorPrices: [...input.bareArmorSlots90!].sort() } : {}),
@@ -685,7 +679,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     ...(midnight ? {midnightGemPrices:true} : {}),
     ...(midnight?.weaponAxis !== undefined ? {weaponGemPrices:true} : {}),
     ...(midnight && mixedMidnightPrices ? {mixedMidnightPrices:true} : {}),
-    ...(swaps.length ? {tiedJewelryReceipts:scrollSwap ? "ring_and_gem" : true} : {}),
+    ...(swaps ? {tiedJewelryReceipts:scrollSwap ? "ring_and_gem" : true} : {}),
     ...(bareOwnedRings ? {bareOwnedRingRatings:true} : {}),
     ...(scrollPairs ? {pairedScrollPrices:true} : {}),
     ...(armorGuards?.size ? {pairedArmorPrices:true} : {}),
@@ -867,21 +861,13 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     const indices = domain.position(String(at),true);
     return order ? indices.map((choice,digit)=>order[digit][choice]) : indices;
   };
-  const exchange = (indices: number[], {left, right, toLeft, toRight}: typeof swaps[number]) => {
-    const x = toLeft.get(indices[right]), y = toRight.get(indices[left]);
-    if (x === undefined || y === undefined || x === indices[left]) return;
-    const other = indices.slice();
-    other[left] = x;
-    other[right] = y;
-    return other;
-  };
   // A tie is resolved using the hash of the complete receipt. A winning
   // mirror of this receipt says nothing about another assignment of a lower
   // digit, so this proof skips exactly one configuration.
   // Local to a single traversal with fixed gear, prices and rank identity.
   // Lookahead and the cursor often revisit siblings from the same cohort.
   const tiedOrders = new Map<string, boolean>();
-  const prepareReceipt: typeof prepare = input.preciseReceiptKey && (swaps.length || tiedMidnight) ? (indices, reasons) => {
+  const prepareReceipt: typeof prepare = input.preciseReceiptKey && (swaps || tiedMidnight) ? (indices, reasons) => {
     const result = prepare(indices, reasons);
     if (!result.valid || result.config.status !== "priced") return result;
     const rankKey = input.preciseReceiptKey!;
@@ -893,19 +879,12 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       sourceKey ??= rankKey(result.config);
       return Boolean(sourceKey && rankKey(mirror.config) === sourceKey);
     };
-    let exchangedScrolls: number[] | undefined;
-    for (const swap of swaps) {
-      const other = exchange(indices, swap);
-      if (!other) continue;
-      if (wins(other)) return {valid:false, pruneAxis:0, jewelryTieProof:true};
-      if (swap === scrollSwap) exchangedScrolls = other;
-    }
-    // Neither individual exchange has to win. Compare the complete receipt
-    // produced by moving the two scrolls and a pair of purchased gems together.
-    if (exchangedScrolls) for (const swap of swaps) {
-      if (swap === scrollSwap) continue;
-      const other = exchange(exchangedScrolls, swap);
-      if (other && wins(other)) return {valid:false, pruneAxis:0, jewelryTieProof:true};
+    if (swaps) {
+      const alternatives = gearNumbers(87,swaps,[Number(scrollSwap),...indices],2*swaps[0]*indices.length);
+      for (let i=0;i<alternatives.length;i+=indices.length) {
+        if (wins(Array.from(alternatives.subarray(i,i+indices.length))))
+          return {valid:false, pruneAxis:0, jewelryTieProof:true};
+      }
     }
     if (tiedMidnight && input.useMidnightGemPrices!()) {
       const positionKey = indices.join(",");
