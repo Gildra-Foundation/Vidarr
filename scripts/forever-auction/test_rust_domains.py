@@ -1,0 +1,56 @@
+"""Rust and the independent slot-by-slot interpreter must expose the same choices."""
+from unittest import TestCase, skipUnless
+from unittest.mock import patch
+import gear_core
+from market_search import domains, ranking_fields, quick_baskets
+from player_gear import Worn, RULES
+from stat_corners import all_ranges
+from test_gear_core import market
+
+
+@skipUnless(gear_core.library(), "Build native gear library")
+class Domains(TestCase):
+    def compare(self, player, book, slots, budget, allowed=None):
+        expected = domains(player, book, slots, budget, allowed)
+        fields = ranking_fields(player, expected)
+        weights = {i: (i+2)/7 for _, i in fields}
+        ranges = all_ranges(player, expected, weights)
+        with patch.object(player, 'eligible_slots', side_effect=AssertionError("Python class rules")), \
+             patch.object(player, 'ranking_stats', side_effect=AssertionError("Python stats")), \
+             gear_core.prepare(player, book, slots, budget, allowed) as engine:
+            self.assertEqual(expected, engine.options)
+            self.assertEqual([i for _,i in fields], engine.fields)
+            self.assertEqual(ranges, engine.ranges(weights))
+            preview = engine.quick(engine.options, weights, {14:2.,15:.5}, 12, None)
+        self.assertEqual(quick_baskets(player,book,expected,weights,budget,12,{14:2.,15:.5}),preview)
+
+    def test_allowed_owned_enchants_and_caps(self):
+        for seed in range(10):
+            budget = [0,7,17,100][seed%4]
+            player,book,opts = market(seed,budget,seed%2 == 0)
+            allowed = {s:{w.variant for w in values[::2]} for s,values in opts.items()} if seed%3==0 else None
+            self.compare(player,book,list(reversed(opts)),budget,allowed)
+
+    def test_all_class_rules_both_hands_faction_and_professions(self):
+        for name, rules in RULES['classes'].items():
+            player,book,_ = market(18,100)
+            player.rules,player.class_name=rules,name
+            for i,item in player.catalog.items.items():
+                if item['type']==13:
+                    item.update(weaponType=(i//4)%10, handType=1+(i//4)%4)
+                if i%7==0: item.update(armorType=i%4+1)
+                if i%11==0: item.update(factionRestriction=2)
+                if i%13==0: item.update(reqLvl=61)
+                if i%17==0: item.update(requiredProfession=7)
+                if i%19==0: item.update(classAllowlist=[3,8])
+                if i%9==0: item.update(type=14,rangedWeaponType=(i//9)+1)
+            for dual in (False,True):
+                player.dual_wield = dual
+                self.compare(player,book,list(range(17)),100)
+
+    def test_suffix_half_rounding_and_enchant(self):
+        player,book,_ = market(7,100,True)
+        player.catalog.items[2]["scalingOptions"]["0"].update(randPropPoints=5)
+        player.catalog.suffixes[6] = dict(id=6, stats=[-1000, 1000, 5000])
+        book.drops[Worn(2,6).variant] = [{}]
+        self.compare(player,book,[4,6],100)

@@ -16,6 +16,8 @@ fn dispatch(op: u32, config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
     match op {
         #[cfg(not(target_arch = "wasm32"))]
         1 => crate::auction::index(config, data),
+        #[cfg(not(target_arch = "wasm32"))]
+        2..=5 => crate::forever::equipment::dispatch(op, config, data),
         _ => Err("Unknown gear operation"),
     }
 }

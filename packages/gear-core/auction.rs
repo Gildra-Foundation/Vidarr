@@ -78,7 +78,7 @@ impl Catalog {
     }
 }
 
-fn cheapest(lots: &[Lot]) -> (Receipt, Option<Receipt>) {
+pub(crate) fn cheapest(lots: &[Lot]) -> (Receipt, Option<Receipt>) {
     // At most two copies of one equipment variant can be worn. A valid
     // pair buys one entire stack or two independent lots, even with ties.
     let mut single = None;
@@ -209,4 +209,37 @@ fn same_price_is_decided_by_sorted_ids() {
         Some((3, vec![2]))
     );
     assert_eq!(cheapest(&[(8, 2, 1)]).1, None);
+}
+
+/// Walk the already resolved, immutable lots without decoding a second snapshot.
+pub(crate) fn prices(data: &[u8]) -> Check<HashMap<(Id, Id), [Option<Receipt>; 2]>> {
+    let mut result = HashMap::new();
+    if data.is_empty() {
+        return Ok(result);
+    }
+    if data.get(..4) != Some(b"LOT1") {
+        return Err("Invalid price index");
+    }
+    let size =
+        u32::from_le_bytes(data.get(4..8).ok_or("Missing counts")?.try_into().unwrap()) as usize;
+    let mut rest = data.get(8 + size..).ok_or("Truncated price index")?;
+    while !rest.is_empty() {
+        let (header, lots) = rest.split_at_checked(72).ok_or("Missing quote")?;
+        let mut words = header
+            .chunks_exact(8)
+            .map(|w| u64::from_le_bytes(w.try_into().unwrap()));
+        let [base, suffix, price, single, lo, hi, a, b, n] =
+            std::array::from_fn(|_| words.next().unwrap());
+        rest = lots
+            .get((n as usize).checked_mul(24).ok_or("Invalid lot count")?..)
+            .ok_or("Truncated lots")?;
+        let two = (a != 0).then(|| {
+            (
+                ((hi as u128) << 64) | lo as u128,
+                if b == 0 { vec![a] } else { vec![a, b] },
+            )
+        });
+        result.insert((base, suffix), [Some((price as u128, vec![single])), two]);
+    }
+    Ok(result)
 }

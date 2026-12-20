@@ -1,5 +1,6 @@
 """Simulate affordable Forever auction gear on an imported WoWSims character."""
 import argparse
+from contextlib import nullcontext
 from copy import deepcopy
 from functools import lru_cache
 from itertools import product, zip_longest
@@ -269,7 +270,18 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     slots = list(range(17)) if slots is None else list(slots)
     if not slots or len(set(slots))!=len(slots) or any(type(s) is not int or not 0<=s<17 for s in slots):
         raise ValueError("Select distinct equipment slots")
-    options = domains(player,book,slots,budget,allowed)
+    job = gear_core.prepare(player,book,slots,budget,allowed) if gear_core.library() else nullcontext()
+    with job as native:
+        options = native.options if native else domains(player,book,slots,budget,allowed)
+        return _search(scorer, document, request, player, book, budget, native, options, start, mode,
+                       iterations, limit, seed, publish, check_cancel, weight_cache, primary,
+                       comparisons, resume, set_bundle, direct_small)
+
+
+def _search(scorer, document, request, player, book, budget, native, options, start, mode,
+            iterations, limit, seed, publish, check_cancel, weight_cache, primary,
+            comparisons, resume, set_bundle, direct_small):
+    catalog = player.catalog
     fixed_slots = [(i, w) for i, w in enumerate(player.original) if i not in options]
     def in_scope(gear):
         return all(gear[i] == worn for i, worn in fixed_slots)
@@ -302,7 +314,9 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     status["profileKey"] = fingerprint(request["raid"])
     status["scenarioKey"] = fingerprint(request["encounter"])
-    fields = ranking_fields(player,options) if budget == 0 and domain_size > 72 else FIELDS
+    fields = FIELDS
+    if budget == 0 and domain_size > 72:
+        fields = [f for f in FIELDS if f[1] in native.fields] if native else ranking_fields(player,options)
     # The field mask is part of the private cache key. Include the
     # complete combat profile and measurement contract in its private cache identity.
     context = dict(request={k:v for k,v in player.request.items() if k!="simOptions"},engine=status["engineRevision"],
@@ -348,7 +362,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 weapon_weights[slot] = statistics.mean(row["dpsPerUnit"] for row in hand_rows if row["stat"]==hand)
             status["weaponWeights"] = hand_rows
             status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(WEAPON_FIELDS)*len(WEIGHT_STEPS))
-        spans = stat_corners.all_ranges(player,options,weights)
+        spans = native.ranges(weights) if native else stat_corners.all_ranges(player,options,weights)
         axes,curve_axes = stat_corners.designs(spans,weights)
         if axes:
             def corner_progress(done,total):
@@ -372,8 +386,6 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                                          for i,lo,hi in axes])
 
         errors = stat_corners.weight_errors(details)
-
-    native = gear_core.build(player, book, options, budget)
 
     def preview(domain, replay_quick=False):
         def propose(coefficients, calibration=None):

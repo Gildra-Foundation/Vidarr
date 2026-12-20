@@ -1,5 +1,7 @@
 //! Each Worn value has a dense ID in its Python tuple order. ID zero is empty.
 //! Both search modes use the same physical supply, inventory and budget rules.
+#[path = "equipment.rs"]
+pub mod equipment;
 use super::{advance, index, integer, Result};
 use std::cmp::Ordering;
 use std::collections::HashSet;
@@ -302,10 +304,13 @@ impl<'a> Model<'a> {
     // CPython 3.12+ uses compensated float summation. Preserve the old left
     // fold when comparing against older workers and archives.
     fn sum(&self, terms: impl Iterator<Item = f64>) -> f64 {
+        Self::total(self.compensated, terms)
+    }
+    fn total(compensated: bool, terms: impl Iterator<Item = f64>) -> f64 {
         let (mut hi, mut lo) = (0f64, 0f64);
         for x in terms {
             let t = hi + x;
-            if self.compensated {
+            if compensated {
                 lo += if hi.abs() >= x.abs() {
                     (hi - t) + x
                 } else {

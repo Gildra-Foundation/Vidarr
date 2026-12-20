@@ -1,6 +1,7 @@
 """In-process Rust selection over a job-local, immutable market index."""
 from array import array
 from collections import Counter
+from contextlib import contextmanager
 import ctypes
 import json
 from functools import lru_cache
@@ -11,7 +12,7 @@ from struct import Struct
 
 from auctions import Buyouts, Lot
 from variants import Variant
-from player_gear import EMPTY, SLOTS
+from player_gear import EMPTY, RULES, SLOTS, Worn
 
 N = len(SLOTS)
 DEFAULT = Path(__file__).with_name("libgear.so")
@@ -89,6 +90,7 @@ def buyouts(snapshot, catalog):
     book = Buyouts([])
     book.counts.update(json.loads(raw[8:cursor]))
     book.indexed = {}
+    book.packed = raw
     while cursor < len(raw):
         base, suffix, price, single, low, high, first, second, n = _GROUP.unpack_from(raw, cursor)
         cursor += _GROUP.size
@@ -118,6 +120,8 @@ def build(player, book, options, budget):
 
 
 class Market:
+    window_op = 4
+
     def __init__(self, lib, player, book, options, budget):
         self.lib = lib
         self.player = player
@@ -222,7 +226,8 @@ class Market:
     def _gear(self, values):
         return tuple(self.items[int(i)] for i in values)
 
-    def quick(self, options, weights, weapon_weights, limit, model):
+    @staticmethod
+    def _model(weights, weapon_weights, limit, model):
         indices = model.indices if model else ()
         args = array("d", (limit, sys.version_info >= (3, 12), len(indices),
                            len(model.axes) if model else 0, len(model.curves) if model else 0))
@@ -239,6 +244,10 @@ class Market:
                     args.extend(knot)
         else:
             args.extend((0, 0))
+        return args, indices
+
+    def quick(self, options, weights, weapon_weights, limit, model):
+        args, indices = self._model(weights, weapon_weights, limit, model)
         if self.stats is None:
             self.stats = [self.player.ranking_stats(w) for w in self.items]
         for stats in self.stats:
@@ -256,7 +265,7 @@ class Market:
         data = self.data if domain is self.options else self._domains(domain)
         args = array("d", [256]+[0]*len(domain))
         start = 1+2*len(domain)
-        result = self._call(4, data, args, start+256*N)
+        result = self._call(self.window_op, data, args, start+256*N)
         return [self._gear(result[i:i+N]) for i in range(start,len(result),N)]
 
     def full(self, cursor, spans, seen, limit):
@@ -267,7 +276,7 @@ class Market:
             self._seen_ids = array("d", (self.ids[x] for g in seen for x in g))
         args.extend(self._seen_ids)
         start = 1+2*len(spans)
-        data = self._call(4, self.data, args, start+limit*N)
+        data = self._call(self.window_op, self.data, args, start+limit*N)
         if len(data)<start or (len(data)-start)%N:
             raise RuntimeError("Invalid exhaustive search window")
         invalid = sum(int(data[1+2*i])*stride for i, (_, _, stride) in enumerate(spans))
@@ -277,3 +286,59 @@ class Market:
         if not consumed:
             raise RuntimeError("Search cursor did not advance")
         return cursor+consumed, window, invalid, expensive
+
+
+@contextmanager
+def prepare(player, book, slots, budget, allowed=None):
+    """Pin one native search table until this worker turn ends, even on cancellation."""
+    def worn(x):
+        return x.base, x.suffix, x.enchant
+
+    def key(x):
+        return x.base, x.suffix
+
+    packed = getattr(book, "packed", b"")
+    extras = [] if packed else [(key(v), [(l.id, l.copper, l.quantity) for l in lots])
+                                 for v, lots in book.by_item.items()]
+    improvements = getattr(book, "improvements", None)
+    config = dict(budget=budget, rules=player.rules, faction=player.faction, dual=player.dual_wield,
+                  professions=list(player.professions), enchanting=RULES["professions"]["Enchanting"],
+                  original=list(map(worn, player.original)), owned=[(worn(w),n) for w,n in player.owned.items()],
+                  items=player.catalog.items, suffixes=player.catalog.suffixes, enchants=player.catalog.enchants,
+                  drops=list(map(key, book.drops)), slots=list(slots), lots=extras,
+                  effects=improvements.effects if improvements else {}, prices=improvements.prices if improvements else {},
+                  allowed=None if allowed is None else {s:list(map(key, allowed[s])) for s in slots})
+    handle, items, domains, fields = exchange(2, config, packed)
+    try:
+        job = Prepared(handle, player, items, domains, fields)
+        del config, items, domains, extras
+        yield job
+    finally:
+        exchange(3, handle, None)
+
+
+class Prepared(Market):
+    window_op = 6
+
+    def __init__(self, handle, player, items, domains, fields):
+        self.lib = library()
+        self.player = player
+        self.handle = handle
+        self.items = [Worn(*v) for v in items]
+        self.ids = {item:i for i,item in enumerate(self.items)}
+        self.options = {int(slot):[self.items[i] for i in rows] for slot,rows in domains.items()}
+        self.fields = fields
+        self.data = array("d", [handle, 0])
+
+    def _domains(self, options):
+        return array("d", [self.handle, 1])
+
+    def ranges(self, weights):
+        return tuple((i, int(a) if a.is_integer() else a, int(b) if b.is_integer() else b)
+                     for i,a,b in exchange(5, self.handle, weights))
+
+    def quick(self, options, weights, weapon_weights, limit, model):
+        args, indices = self._model(weights, weapon_weights, limit, model)
+        result = exchange(4, self.handle, dict(args=args.tolist(), indices=indices, weights=weights,
+                                               own=options is not self.options))
+        return [self._gear(result[i:i+N]) for i in range(0, len(result), N)]
