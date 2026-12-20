@@ -4,6 +4,7 @@ mod allocation;
 mod auction;
 #[cfg(not(target_arch = "wasm32"))]
 mod calibration;
+mod caps;
 mod catalog;
 mod cursor;
 #[cfg(not(target_arch = "wasm32"))]
@@ -91,6 +92,8 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         46 => groups::dominated(data, args, out),
         47 => mirrors::pairs(data, args, out),
         48 => mirrors::skip(args, out),
+        49 => caps::collisions(data, out),
+        50 => caps::family(data, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]

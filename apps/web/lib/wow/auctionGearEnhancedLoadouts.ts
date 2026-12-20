@@ -1,4 +1,4 @@
-import { gearDomain, gearTraversal } from "./auctionGearCore";
+import { gearDomain, gearTraversal, gearNumbers, numericField, symbols } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { auctionEffectGroupKey, auctionEffectGroups, cheapestAuctionEffectSelection, type AuctionEffectGroup } from "./auctionGearEffects";
 import { auctionNativeItemOptions, ignoresItemContext, validAuctionItemContext, verifiedAuctionDropCurve } from "./gearItemModifiers";
@@ -119,76 +119,46 @@ function cappedEquipmentKey(option: AuctionGearOption, engine: string) {
 }
 
 function cheaperCappedLots(axes: AuctionEffectGroup[][], engine: string, handFamilies?: Map<AuctionEffectGroup, AuctionEffectGroup>) {
-  const slotsByItem = new Map<number, Set<string>>();
-  const lots = new Map<number, AuctionGearOption>();
-  for (const axis of axes) {
-    const seen = new Set<number>();
-    for (const group of axis) for (const o of group.options) {
-      const prior = lots.get(o.auctionId);
-      if (seen.has(o.auctionId) || prior && (prior.candidate.itemId !== o.candidate.itemId ||
-          prior.variantKey !== o.variantKey || prior.quantity !== o.quantity || prior.costCopper !== o.costCopper)) return axes;
-      seen.add(o.auctionId);
-      lots.set(o.auctionId, o);
-      const slots = slotsByItem.get(o.candidate.itemId) ?? new Set<string>();
-      slots.add(o.candidate.slotType);
-      slotsByItem.set(o.candidate.itemId, slots);
+  const flat = axes.flat();
+  const buckets=symbols<string>(), variants=symbols<string>(), slots=symbols<string>(), families=symbols<string>();
+  slots("MAIN_HAND"); slots("OFF_HAND");
+  const possible=Float64Array.from(flat,group=>{
+    const first=group.options[0], variant=first.candidate.variants.find(v=>v.key===first.variantKey);
+    return variant?.resolution?.nativeContentTuningV1
+      ? 1+buckets(JSON.stringify([first.candidate.slotType,first.candidate.itemId,variant.itemLevel,variant.bonusIds])) : 0;
+  });
+  const collisions=gearNumbers(49,possible,[],flat.length);
+  if (!collisions.length) return axes;
+  const keys=new Float64Array(flat.length);
+  for (const i of collisions) {
+    const group=flat[i], first=group.options[0], key=cappedEquipmentKey(first,engine);
+    if (key && group.options.every(o=>o===first ||
+        !o.customization && o.candidate===first.candidate && o.variantKey===first.variantKey ||
+        cappedEquipmentKey(o,engine)===key)) keys[i]=1+families(key);
+  }
+  const input:number[]=[];
+  let i=0;
+  for (const [axis,groups] of axes.entries()) for (const group of groups) {
+    input.push(axis,keys[i++],group.options.length);
+    for(const o of group.options) input.push(numericField(o.auctionId),numericField(o.candidate.itemId),
+      slots(o.candidate.slotType),variants(o.variantKey),numericField(o.quantity),numericField(o.costCopper));
+  }
+  const result=gearNumbers(50,new Float64Array(input),[],2*flat.length);
+  const removed=new Set<AuctionEffectGroup>(), pools=new Map<number,AuctionEffectGroup>();
+  for (let j=0;j<result.length;j+=2) {
+    const group=flat[result[j]], target=result[j+1];
+    if (target>=0) {
+      // Preserve physical lots so the joint allocator can still issue receipts.
+      for (const offer of group.options) flat[target].options.push(offer);
+      removed.add(group);
+    } else if (handFamilies) {
+      const pool=pools.get(target) ?? {options:[]};
+      for (const offer of group.options) pool.options.push(offer);
+      pools.set(target,pool);
+      handFamilies.set(group,pool);
     }
   }
-  return axes.map(groups => {
-    const families = new Map<string, { group: AuctionEffectGroup; price: number }[]>();
-    // Most variants have no competing offer with the same base item, level
-    // and bonus list. Build detailed finalist identities only for collisions.
-    const possible = new Map<string, AuctionEffectGroup[]>();
-    for (const group of groups) {
-      const first = group.options[0], variant = first.candidate.variants.find(v => v.key === first.variantKey);
-      if (!variant?.resolution?.nativeContentTuningV1) continue;
-      const bucket = JSON.stringify([first.candidate.itemId, variant.itemLevel, variant.bonusIds]);
-      const rows = possible.get(bucket) ?? [];
-      rows.push(group);
-      possible.set(bucket, rows);
-    }
-    for (const rows of possible.values()) {
-      if (rows.length < 2) continue;
-      for (const group of rows) {
-        const first = group.options[0], key = cappedEquipmentKey(first, engine);
-        if (!key || !group.options.every(o => o === first ||
-            !o.customization && o.candidate === first.candidate && o.variantKey === first.variantKey ||
-            cappedEquipmentKey(o, engine) === key)) continue;
-        const family = families.get(key) ?? [];
-        family.push({ group, price: group.options.reduce((p, o) => Math.min(p, o.costCopper), Infinity) });
-        families.set(key, family);
-      }
-    }
-    const substitutes = new Map<AuctionEffectGroup, AuctionEffectGroup>();
-    for (const family of families.values()) {
-      if (family.length < 2) continue;
-      family.sort((a, b) => a.price - b.price);
-      for (const { group, price } of family) {
-        const slotCount = slotsByItem.get(group.options[0].candidate.itemId)!.size;
-        // A multi-slot source stack could already supply the other hand for
-        // free. For single units, reserve enough cheaper stock for every slot
-        // that might consume it. Every equal-price group keeps its own hash.
-        if (slotCount > 1 && group.options.some(o => o.quantity !== 1)) continue;
-        const witness = family.find(w => w.price < price && !substitutes.has(w.group) &&
-          w.group.options.reduce((n, o) => n + (o.costCopper < price ? o.quantity : 0), 0) >= slotCount);
-        if (witness) substitutes.set(group, witness.group);
-      }
-    }
-    // Keep all physical lot IDs in their surviving group for standalone item
-    // results and joint procurement. A substituted lot can never be cheaper.
-    for (const [group, witness] of substitutes) for (const option of group.options) witness.options.push(option);
-    if (handFamilies) {
-      for (const family of families.values()) {
-        const surviving = family.filter(({ group }) => !substitutes.has(group));
-        if (surviving.length < 2) continue;
-        const itemSlots = slotsByItem.get(surviving[0].group.options[0].candidate.itemId)!;
-        if (itemSlots.size !== 2 || !itemSlots.has("MAIN_HAND") || !itemSlots.has("OFF_HAND")) continue;
-        const pooled = { options: surviving.flatMap(({ group }) => group.options) };
-        for (const { group } of surviving) handFamilies.set(group, pooled);
-      }
-    }
-    return groups.filter(group => !substitutes.has(group));
-  });
+  return axes.map(groups=>groups.filter(group=>!removed.has(group)));
 }
 
 /** Traverse mechanical equipment choices. Allocate purchasable lots jointly for
