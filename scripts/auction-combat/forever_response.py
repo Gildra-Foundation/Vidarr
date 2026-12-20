@@ -24,11 +24,13 @@ METHODS = ("original","warped","additive")
 SEED = 8194347
 
 
-def design(axes):
+def design(axes, mirrored=False):
     # Fixed independent prices for sensitivity to both objectives. No live quotes.
     for j in range(36):
         delta = {i: round(a+(b-a)*(((j*stride+offset)%36)+.5)/36)
                  for (i,a,b),stride,offset in zip(axes,(1,13,23),(0,7,17),strict=True)}
+        if mirrored:
+            delta = {i:lo+hi-delta[i] if i in (17,19) else delta[i] for i,lo,hi in axes}
         yield delta, 50000 + ((17*j+3)%36)*10000
 
 
@@ -63,15 +65,15 @@ def predict(model, delta, method):
     return separate + joint - sum(model._local_slopes[i]*coords.get(i,0) for i,_,_ in model.axes)
 
 
-def collect(pool, spec, axes):
+def collect(pool, spec, axes, mirrored=False):
     req = import_request(demos()[spec])
-    req["simOptions"] = dict(iterations=750,randomSeed=str(SEED),useLabeledRands=True)
+    req["simOptions"] = dict(iterations=750,randomSeed=str(9168551 if mirrored else SEED),useLabeledRands=True)
     progress = lambda *_: None
     base,_,_ = stat_corners.calibrate(pool,req,axes,spec,None,progress)
     curves,_,_,cost = stat_curves.calibrate(pool,req,axes,spec,None,progress)
     model = base.with_curves(curves)
     control = pool.score(req)
-    points = list(design(axes))
+    points = list(design(axes, mirrored))
     requests = []
     for delta,_ in points:
         q = req
@@ -90,11 +92,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--mirrored",action="store_true",help="Reflect hit and haste on a second seed")
     args = parser.parse_args()
     reports = {m:{} for m in METHODS}
     with CombatPool(args.binary) as pool:
         for spec, axes in CASES.items():
-            data = collect(pool,spec,axes)
+            data = collect(pool,spec,axes,args.mirrored)
             with (args.output/(spec+".json")).open("x") as f:
                 json.dump(data,f,allow_nan=False)
             raw = data["model"]

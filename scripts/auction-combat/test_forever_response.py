@@ -6,6 +6,9 @@ class ResponseTest(unittest.TestCase):
     def test_stratified_control(self):
         for axes in CASES.values():
             points = list(design(axes))
+            other = list(design(axes,True))
+            self.assertEqual(len(set(tuple(d.values()) for d,p in points+other)),72)
+            self.assertEqual([p for d,p in points],[p for d,p in other])
             self.assertEqual(len(set(tuple(d.values()) for d,p in points)), 36)
             self.assertTrue(all(p > 0 and all(a < d[i] < b for i,a,b in axes) for d,p in points))
             self.assertEqual(len(set(p for d,p in points)),36)
