@@ -303,9 +303,28 @@ export function gearReceiptLeaders<T extends Receipt & {simulation:{dpsError:num
   return {leaders:Array.from(ranks.subarray(0,8),i=>receipts[i]),finalists:Array.from(ranks.subarray(8),i=>receipts[i]!)};
 }
 
+type PublicOffers = readonly import("./auctionMarket").AuctionOffer[];
+const marketState = globalThis as typeof globalThis & { __gearRows?: WeakMap<PublicOffers, Float64Array> };
+const readyMarkets = marketState.__gearRows ??= new WeakMap<PublicOffers, Float64Array>();
+
+/** Only immutable public provider rows qualify. Private checkpoints use the cold path. */
+export function prepareGearMarket(offers: PublicOffers) {
+  if (readyMarkets.has(offers)) return;
+  const groups = gearMarketIndex(offers, Number.MAX_SAFE_INTEGER);
+  const rows = new Float64Array(3 * offers.length);
+  for (let i=0;i<offers.length;i++) {
+    rows[3*i] = offers[i].buyoutCopper;
+    rows[3*i+1] = offers[i].itemId;
+    rows[3*i+2] = groups[i+1];
+  }
+  readyMarkets.set(offers, rows);
+}
+
 /** One descriptor per physical offer. Invalid modifier shapes use an
  * unknown modifier so Rust can account for them without admitting them. */
-export function gearMarketIndex(offers:readonly import("./auctionMarket").AuctionOffer[], budget:number) {
+export function gearMarketIndex(offers: PublicOffers, budget:number) {
+  const ready = readyMarkets.get(offers);
+  if (ready) return gearNumbers(70,ready,[budget,offers.length,1],1+2*offers.length);
   let size = 5*offers.length;
   for (const {bonusIds,modifiers} of offers) {
     size += bonusIds.length + (Array.isArray(modifiers) && modifiers.length<=24 ? 2*modifiers.length : 2);
