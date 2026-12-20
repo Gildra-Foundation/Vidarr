@@ -1,4 +1,4 @@
-import {isCatalogChoice} from '../../../lib/wow/auctionEnhancementCatalog.ts';
+import {isCatalogChoice,normalizedEnhancement,auctionEnhancementRecords} from '../../../lib/wow/auctionEnhancementCatalog.ts';
 /** Hash compatibility and exact continuation tests; real pinned catalog, synthetic prices/DPS. */
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -60,4 +60,20 @@ test('failed native continuation leaves the caller checkpoint retryable at the s
  const h=fixture(),first=await before.optimizeAuctionGearEnhancements(h.input),saved=JSON.stringify(first.checkpoint);let failedKey;
  await assert.rejects(after.optimizeAuctionGearEnhancements({...h.input,checkpoint:first.checkpoint,simulate:async config=>{failedKey=config.key;throw Error('synthetic_native_failure');}}),/synthetic_native_failure/);
  assert.equal(JSON.stringify(first.checkpoint),saved);const retried=await after.optimizeAuctionGearEnhancements({...h.input,checkpoint:first.checkpoint});assert.equal(h.calls.at(-1).key,failedKey);assert.equal(retried.simulations,1);
+});
+
+test("Catalog encoding keeps every byte of legacy keys and never retains mutable lists or prices",()=>{
+  const choices=auctionEnhancementRecords.map(normalizedEnhancement);
+  const a=choices.slice(0,200), b=choices.slice(-200);
+  const installed=structuredClone(a[0]);
+  const fact={resolutions:[{verified:true,enchantChoices:a,gemChoices:{"2":b,"10":a,'quoted"socket':b},coverageGaps:undefined},
+    {verified:false,reason:"missing"}],prices:{1:{ladder:[[2,1]]}},axes:[a.slice(0,2)]};
+  function check(){
+    const expected=createHash("sha256").update(JSON.stringify(before.canonical(fact))).digest("hex");
+    assert.equal(after.hash(fact),expected);return expected;
+  }
+  let previous=check();
+  for(const mutate of [()=>a.reverse(),()=>b.push(installed),()=>installed.key+="?",()=>fact.prices[1].ladder[0][0]++,()=>a.pop()]){
+    mutate();const updated=check();assert.notEqual(updated,previous);previous=updated;
+  }
 });

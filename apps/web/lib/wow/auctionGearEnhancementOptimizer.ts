@@ -150,7 +150,62 @@ const canonical = (value: unknown): unknown => {
   };
   return visit(value);
 };
-const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(canonical(value))).digest("hex");
+const hash = (value: unknown) => {
+  const digest = createHash("sha256");
+  const input = canonical(value) as Record<string,unknown>;
+  const rows = input?.resolutions;
+  if (!Array.isArray(rows) || !rows.length || Array.from(rows).some(r=>!r || typeof r!=="object" || Array.isArray(r)))
+    return digest.update(JSON.stringify(input)).digest("hex");
+  // Stream the public catalog lists without copying them into a large
+  // temporary JSON string. Preserve the byte order of old checkpoints.
+  const writeObject = (obj: object, child: (key:string,v:unknown)=>boolean) => {
+    let separator = "{";
+    for (const [key,v] of Object.entries(obj)) {
+      if (v === undefined || typeof v === "function" || typeof v === "symbol") continue;
+      digest.update(separator + JSON.stringify(key) + ":");
+      separator = ",";
+      if (!child(key,v)) digest.update(JSON.stringify(v));
+    }
+    digest.update(separator === "{" ? "{}" : "}");
+  };
+  const writeList = (list: unknown) => {
+    if (!Array.isArray(list)) return false;
+    digest.update(catalogJSON(list));
+    return true;
+  };
+  writeObject(input,key=>{
+    if (key !== "resolutions") return false;
+    digest.update("[");
+    rows.forEach((row,i)=>{
+      if (i) digest.update(",");
+      writeObject(row,(name,v)=>{
+        if (name === "enchantChoices") return writeList(v);
+        if (name !== "gemChoices" || !v || typeof v !== "object" || Array.isArray(v)) return false;
+        writeObject(v,(_,list)=>writeList(list));
+        return true;
+      });
+    });
+    digest.update("]");
+    return true;
+  });
+  return digest.digest("hex");
+};
+
+// Store only exact sequences of generated deeply frozen catalog rows.
+// Prices, player records and mutable choice arrays never enter this cache.
+const catalogs: {rows:object[];json:string}[] = [];
+function catalogJSON(rows:object[]) {
+  if (rows.length<8 || rows.length>4096) return JSON.stringify(rows);
+  for (const entry of catalogs) {
+    if (rows.length===entry.rows.length && entry.rows.every((row,i)=>row===rows[i])) return entry.json;
+  }
+  const json=JSON.stringify(rows);
+  if (json.length<=262144 && Array.from(rows).every(row=>isCatalogChoice(row))) {
+    if (catalogs.length===8) catalogs.shift();
+    catalogs.push({rows:rows.slice(),json});
+  }
+  return json;
+}
 const positive = (value: number) => Number.isSafeInteger(value) && value > 0;
 
 type Choice = { slot: number; socket: number | null; enhancement: Enhancement | null; retained: boolean };
