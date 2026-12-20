@@ -46,3 +46,14 @@ Run mutate.py for Python negatives and verify_search.py with the matching
 private f-* capture followed by the normal forever_control arguments.
 Compare the original inputs and result digest as well as each logical
 call and every sample. The physical ledger is expected to change.
+
+Run market_grid.py with the pinned auction scorer, database, and enhanced
+EU111 snapshot. It keeps all frozen listings of both 12725 necklaces, the
+commodity book, original prices and the 4-gold limit. It empties the neck,
+then exhausts the three legal choices with the release Rust library and
+real WoWSims. Two searches per cell compare the gate off and on. Seeds
+3241701–3, one and three targets and 120 s were used on Fury, Fire and
+Shadow. All 18 cells matched logical order, per-fight values, errors,
+leaders and receipts. Fury spent 1500 instead of 2250 in every cell.
+Fire and Shadow stayed at 2250 each. These are deliberately narrow
+regression controls, not additional full-auction timings.
