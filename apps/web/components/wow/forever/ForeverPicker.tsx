@@ -1,4 +1,5 @@
 "use client";
+import { useAuctionCalibration } from "@/lib/wow/gear/useAuctionCalibration";
 import type { Hero } from "@/lib/arcana/model";
 import { AtlasSegmented } from "@gildra/atlas-ui/AtlasSegmented";
 import { currentOwner, useArcana } from "@/lib/arcana/store";
@@ -415,6 +416,15 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
     (validHouses.find(h=>h.id===(faction===2?113:111))??validHouses[0])?.id??0;
   // A restored completed job is already loaded. Only poll active or newly opened searches.
   const pollId = job?.id===jobId && !active(job) ? "" : jobId;
+  // Prepare saved characters and explicitly chosen demos only. Files and
+  // inventory remain in the browser until the player submits the search.
+  const prepareProfile = useMain && options?.signedIn ? forever?.profile : undefined;
+  const prepareDemo = demo && choice === demo ? demo : undefined;
+  const eligible = options && house && source==="market" && Number(budget)>0 && !busy && !pollId &&
+    (prepareProfile || prepareDemo);
+  useAuctionCalibration(endpoint, eligible ? JSON.stringify({
+    profile:prepareProfile, demo:prepareDemo, source, house, mode:"quick", budgetGold:Number(budget), encounter:primary,
+  }) : null);
   useEffect(()=>{
     if(!pollId) return;
     let live=true, timer:ReturnType<typeof setTimeout>;
