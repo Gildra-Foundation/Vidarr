@@ -67,3 +67,13 @@ test("Conflicting aliases require joint validation even with intervening groups"
   assert.equal(plain.decision([1]),-1);
   assert.equal(plain.cost([1]),11);
 });
+
+test("Pruned suffix excludes the current axis at every intermediate offset",async()=>{
+  const {gearDomain} = await import("../../../lib/wow/auctionGearCore.ts");
+  const domain=gearDomain([3,4,5]);
+  for(let at=0;at<60;at++) {
+    const cursor=domain.position(String(at));
+    for (const [axis,width] of [20,5,1].entries())
+      assert.equal(domain.remaining(cursor,axis),BigInt(width-at%width));
+  }
+});

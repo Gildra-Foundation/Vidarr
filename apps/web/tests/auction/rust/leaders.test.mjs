@@ -25,7 +25,7 @@ test("DPS and value retain separate confirmed winners, even on ties",()=>{
     observeAuctionEquipment(leaders,[row],score(dps,error),prior=>prior.optionIds.map(k=>offers.get(k)),"value");
   }
   assert.deepEqual(leaders.best.optionIds,["x"]);
-  assert.deepEqual(leaders.bestDpsConfirmed.optionIds,["a"]);
-  assert.deepEqual(leaders.bestValueConfirmed.optionIds,["v"]);
-  assert.deepEqual(leaders.bestConfirmed.optionIds,["v"]);
+  assert.deepEqual(leaders.bestDpsConfirmed?.optionIds,["a"]);
+  assert.deepEqual(leaders.bestValueConfirmed?.optionIds,["v"]);
+  assert.deepEqual(leaders.bestConfirmed?.optionIds,["v"]);
 });
