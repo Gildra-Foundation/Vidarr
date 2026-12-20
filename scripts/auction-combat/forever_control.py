@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import resource
 import sys
 import time
 
@@ -13,7 +14,7 @@ from combat_batches import CombatPool
 from gear_core import pin_catalog, require_library
 from improvements import market_book
 from market_jobs import demos
-from market_search import run
+from market_search import precalculate, run
 from variants import MarketCatalog
 
 
@@ -69,7 +70,13 @@ class PrivateCache:
         self.samples.update(samples)
 
 
-def trial(args, profile, catalog, snapshot, cache):
+def combat_cpu():
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return usage.ru_utime+usage.ru_stime
+
+
+def trial(args, profile, catalog, snapshot, cache, trace=None):
+    before = combat_cpu()
     start = time.perf_counter()
     book = market_book(snapshot, catalog, args.enhanced, encoded=args.encoded)
     ready = time.perf_counter()
@@ -78,9 +85,13 @@ def trial(args, profile, catalog, snapshot, cache):
                      budget=args.gold * 10_000, direct_small=True, mode=args.mode, weight_cache=cache,
                      slots=args.slots, publish=engine.update)
     end = time.perf_counter()
+    if trace is not None:
+        trace.extend(engine.records)
     keys = ("bestDps", "bestValue", "baselineDps", "scored", "visited", "domainSize",
             "domainExhausted", "candidatesPerSlot", "cut32", "cut100")
-    return dict(result=digest([result[k] for k in keys]), samples=digest(engine.records),
+    leaders = {key: {k: row[k] for k in ("dps","copper","gain","gainStandardError","gainPerGold")}
+               for key in ("bestDps","bestValue") if (row:=result.get(key))}
+    return dict(combatCpu=round(combat_cpu()-before,4),leaders=leaders,result=digest([result[k] for k in keys]), samples=digest(engine.records),
                 batches=len(engine.records), series={str(n):count for n,count in engine.calls.items()},
                 marketSeconds=round(ready-start, 4), totalSeconds=round(end-start, 4),
                 stages={k: round(v, 4) for k, v in engine.elapsed.items()},
@@ -99,6 +110,7 @@ def main():
     parser.add_argument("--mode", choices=("quick", "full"), default="quick")
     parser.add_argument("--enhanced", action="store_true")
     parser.add_argument("--expected", type=Path)
+    parser.add_argument("--once", choices=("cold","prepare"), help="One isolated cold run or real idle calibration and click")
     parser.add_argument("--empty-neck", action="store_true")
     args = parser.parse_args()
     require_library()
@@ -112,7 +124,33 @@ def main():
     report = {"inputs": digest([profile, snapshot, args.gold, args.slots, args.mode, args.enhanced])}
     cache = PrivateCache()
     with pin_catalog(catalog):
+        if args.once=="prepare":
+            if args.slots or not args.gold:
+                parser.error("Use a positive gold budget and all slots for the preparation control")
+            start = time.perf_counter()
+            with Meter(args.binary) as engine:
+                fights = precalculate(engine,profile,catalog,None,cache,True)
+            report["prepare"] = dict(seconds=round(time.perf_counter()-start,4), fights=fights)
+            other = []
+            report["click"] = trial(args, profile, catalog, snapshot, cache, other)
+            if args.expected:
+                reference = json.loads(args.expected.read_text())
+                if (report["inputs"]!=reference["inputs"] or
+                    report["click"]["result"]!=reference["cold"]["result"] or
+                    report["click"]["allFights"]+fights!=reference["cold"]["allFights"] or
+                    digest(other[:1]+engine.records+other[1:])!=reference["cold"]["samples"]):
+                    raise ValueError("Prepared and fresh searches diverge")
+            print(json.dumps(report, allow_nan=False))
+            return
         report["cold"] = trial(args, profile, catalog, snapshot, cache)
+        if args.once=="cold":
+            if args.expected:
+                reference = json.loads(args.expected.read_text())
+                if report["inputs"]!=reference["inputs"] or any(
+                        report["cold"][key]!=reference["cold"][key] for key in ("result","samples","allFights","series")):
+                    raise ValueError("Cold run diverged")
+            print(json.dumps(report, allow_nan=False))
+            return
         cache.samples.clear()
         report["warmWeights"] = trial(args, profile, catalog, snapshot, cache)
         report["warm"] = trial(args, profile, catalog, snapshot, cache)
