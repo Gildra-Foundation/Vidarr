@@ -949,6 +949,12 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       checkpoint.cache=Object.fromEntries([...recent,...pinned].map(key=>[key,checkpoint.cache[key]]));
     }
   };
+  // Reuse only static receipts within this exact page. Dynamic price proofs
+  // and rank callbacks can change after the first native lane completes.
+  // Never publish speculative reasons or advance the durable cursor here.
+  const ahead = parallel && !dynamicProofs && prepareReceipt === prepare
+    ? new Map<bigint, { indices: number[]; receipt: ReturnType<typeof prepare>; reasons: Set<string> }>()
+    : undefined;
   let prefetchedThrough: bigint | undefined;
   let simulationLimit = bounds.simulations;
   const measuredHere = new Set<string>();
@@ -961,13 +967,19 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     signal.throwIfAborted();
     if (input.shouldYield?.()) break;
     const fromSeed = hasSeed();
-    const indices = fromSeed ? checkpoint.seedSelections![checkpoint.nextSeed!] : indicesAt(position());
+    const at = position();
+    const cached = ahead?.get(at);
+    if (cached && ahead) {
+      ahead.delete(at);
+      for (const reason of cached.reasons) reasons.add(reason);
+    }
+    const indices: number[] = fromSeed ? checkpoint.seedSelections![checkpoint.nextSeed!] : cached?.indices ?? indicesAt(at);
     const advance = () => {
       if (fromSeed) checkpoint.nextSeed!++; else moveTo(position()+1n);
       countStep();
     };
     if (!exact && !Number.isSafeInteger(checkpoint.nextConfiguration + 1)) { reasons.add("configuration_limit"); checkpoint.traversalSteps = 4096; break; }
-    const prepared = prepareReceipt(indices,reasons);
+    const prepared: ReturnType<typeof prepare> = cached?.receipt ?? prepareReceipt(indices,reasons);
     if (!prepared.valid) {
       if (fromSeed) { advance(); continue; }
       const next = domain.skipLowDigits(position(),prepared.pruneAxis);
@@ -1035,7 +1047,10 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
             for (let scanned = 1; candidates.size < capacity && next < total && visited + scanned < bounds.configurations; scanned++) {
               if (scanned % 32 === 0) await new Promise<void>(resolve => setImmediate(resolve));
               if (batchSignal.aborted || input.shouldYield?.()) break;
-              const candidate = prepareReceipt(indicesAt(next), new Set());
+              const pendingReasons = new Set<string>();
+              const nextIndices = indicesAt(next);
+              const candidate = prepareReceipt(nextIndices, pendingReasons);
+              if (ahead && ahead.size < windowSize) ahead.set(next, {indices:nextIndices, receipt:candidate, reasons:pendingReasons});
               if (!candidate.valid) {
                 next = domain.skipLowDigits(next,candidate.pruneAxis);
                 continue;
