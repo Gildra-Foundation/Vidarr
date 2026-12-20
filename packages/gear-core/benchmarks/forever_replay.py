@@ -89,6 +89,8 @@ def main():
             keys = ("bestDps", "bestValue", "baselineDps", "simulationFights", "scored", "visited",
                     "cut32", "cut100", "domainSize", "domainExhausted", "candidatesPerSlot")
             actual = {k: result[k] for k in keys}
+            # Receipts use tuples in-process and arrays on the wire. Compare wire values.
+            actual = json.loads(json.dumps(actual, allow_nan=False))
             if args.record:
                 data["expected"] = actual
                 with gzip.open(args.trace, "xt") as stream:
