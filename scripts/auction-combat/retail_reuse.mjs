@@ -82,3 +82,20 @@ const warmed=await run("refresh",refreshed,next.sourceUpdatedAt);
 cache.clear();
 assert.deepEqual(await run("independent",refreshed,next.sourceUpdatedAt),warmed);
 assert.deepEqual(initial,warmed);
+if(process.argv.includes("--budget")){
+  // Filter anew on each market. The first two affordable finalists may
+  // differ from the original pair and must then be measured in full.
+  for(const [market,options,stamp] of [["initial",original,old],["updated",refreshed,next.sourceUpdatedAt]]){
+    const costs=[...new Set(options.map(row=>row.costCopper))].sort((a,b)=>a-b);
+    assert(costs.length>1);
+    const limit=costs[Math.floor((costs.length-1)/2)];
+    const affordable=options.filter(row=>row.costCopper<=limit);
+    assert(affordable.length>0 && affordable.length<options.length);
+    assert(affordable.every(row=>row.quantity>=1 && row.auctionId));
+    cache.clear();
+    await run(market+"-original-budget",options,stamp);
+    const reduced=await run(market+"-reduced",affordable,stamp);
+    cache.clear();
+    assert.deepEqual(await run(market+"-reduced-cold",affordable,stamp),reduced);
+  }
+}
