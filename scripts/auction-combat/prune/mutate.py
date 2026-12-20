@@ -41,3 +41,8 @@ if __name__ == "__main__":
         ("i < 0 or i >=", "False or i >="),
         ("other != series[0]", "False"),
     ])
+    check(ROOT, "rounds", "test_rounds", [
+        ("strict or card", "card"), ("strict or card", "strict"),
+        ("upper < peak and", "True and"), ("upper < rate*cost", "True"),
+        ("upper < peak and", "upper <= peak and"),
+    ])
