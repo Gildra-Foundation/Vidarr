@@ -18,3 +18,16 @@ test("Individual results use stable price and gain order, and the same confidenc
   }
   assert.deepEqual([...gearNumbers(80,Float64Array.of(1,3,NaN,0,90),base,8)],[]);
 });
+
+test("Only the two strongest individually measured and upgradeable options are proposed when no bare set wins",async()=>{
+  const { singleEnhancementProposals } = await import("../../../lib/wow/auctionGearPlanner.ts");
+  const offers = ["b","c","a","broken","pair","unknown"].map(id=>({id,variantKey:"v",candidate:{variants:[
+    {key:"other",resolution:{enhancements:{status:"verified"}}},
+    {key:"v",resolution:{enhancements:{status:id==="broken"?"unverified":"verified"}}},
+  ]}}));
+  const index = new Map(offers.map(o=>[o.id,o]));
+  const items = offers.map(({id},i)=>({optionId:id,evaluation:id==="pair"?"requires_combination":"not_upgrade",
+    comparison:id==="unknown"?null:{candidateDps:[900,950,900,1100,1200][i]}}));
+  assert.deepEqual(singleEnhancementProposals(items,index).map(o=>o.id),["c","a"]);
+  assert.deepEqual(singleEnhancementProposals(items.slice(3),index),[]);
+});

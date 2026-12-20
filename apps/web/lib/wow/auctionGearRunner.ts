@@ -42,7 +42,7 @@ import { currentGearSeason, lookupGearEntities, prefetchAuctionDetails } from ".
 import { catalogLoadoutItem, gearSlotCategoryPaths } from "./gearCandidates";
 import { ignoresItemContext } from "./gearItemModifiers";
 import { prepareGearLoadout, nativeGearSimulationMeasurement, type GearSimulationScenario } from "./gearSimulation";
-import { planAuctionGear, searchAuctionGearOptions, assembleAuctionGear, auctionEquipmentWinners, captureAuctionGearIncumbents, type AuctionEquippedItem, type AuctionGearOption, type AuctionPlanProgress, type GearPlanSimulation } from "./auctionGearPlanner";
+import { planAuctionGear, singleEnhancementProposals, searchAuctionGearOptions, assembleAuctionGear, auctionEquipmentWinners, captureAuctionGearIncumbents, type AuctionEquippedItem, type AuctionGearOption, type AuctionPlanProgress, type GearPlanSimulation } from "./auctionGearPlanner";
 import type { AuctionGearSearchResult, AuctionGearAssemblyResult } from "./auctionGearTypes";
 import { createAuctionGearSearch, deleteAuctionGearSearch, scheduleAuctionGearSearchSave, flushAuctionGearSearch, flushPendingAuctionGearSearch, type AuctionGearSearchEntry } from "./auctionGearSearchStore";
 import type { GearLoadoutItem } from "./gearCompatibility";
@@ -833,14 +833,8 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       // A bare item may lose DPS because replacement removes installed upgrades.
       // Keep two measured single-item proposals when no winning bare set exists.
       if (context.input.enhancementMode === undefined && !finalists.size) {
-        const measured = [...(entry.latestSearchResult?.items ?? [])].filter(item => item.comparison && item.evaluation !== "requires_combination"
-          && byId.get(item.optionId)?.candidate.variants.find(v=>v.key===byId.get(item.optionId)?.variantKey)?.resolution?.enhancements?.status === "verified")
-          .sort((a,b) => b.comparison!.candidateDps-a.comparison!.candidateDps || a.optionId.localeCompare(b.optionId));
-        for(const item of measured.slice(0,2)) {
-          const option=byId.get(item.optionId);
-          if(option?.candidate.variants.find(v=>v.key===option.variantKey)?.resolution?.enhancements?.status === "verified")
-            finalists.set(`candidate-${finalists.size+1}`,[option]);
-        }
+        for (const option of singleEnhancementProposals(entry.latestSearchResult?.items ?? [],byId))
+          finalists.set(`candidate-${finalists.size+1}`,[option]);
       }
       if (context.input.enhancementMode === "enhanced") {
         progress({ phase: "enhancements", completed: entry.exhaustiveEnhancementState?.equipmentChecked ?? 0, total: 0 });

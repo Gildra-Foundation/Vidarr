@@ -33,6 +33,18 @@ export function auctionPlanCost(options: AuctionGearOption[]) {
   return total;
 }
 
+/** Resolve verified variants once before asking for the two strongest bases. */
+export function singleEnhancementProposals(items: AuctionGearSearchItem[], byId: ReadonlyMap<string,AuctionGearOption>) {
+  const measured = items.flatMap(item=>{
+    if (!item.comparison || item.evaluation === "requires_combination") return [];
+    const option = byId.get(item.optionId);
+    if (!option || option.candidate.variants.find(v=>v.key === option.variantKey)?.resolution?.enhancements?.status !== "verified") return [];
+    return [{option,dps:item.comparison.candidateDps}];
+  }).sort((a,b)=>a.option.id.localeCompare(b.option.id));
+  const picks = gearNumbers(84,Float64Array.from(measured,row=>row.dps),[],2);
+  return Array.from(picks,i=>measured[i].option);
+}
+
 export function auctionPlanLoadout(base: GearLoadoutItem[], options: AuctionGearOption[], specId: number, selectedSlots?: readonly string[]) {
   return resolveEquipment(base, options.map(o => candidateLoadoutItem(o.candidate)), specId, selectedSlots).final;
 }

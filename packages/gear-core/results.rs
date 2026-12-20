@@ -752,3 +752,25 @@ pub fn singles(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(8 * n)
 }
+
+// Rows are in locale option-id order. A bare loss can still be a useful
+// base for a socket or enchant, so there is no positive-gain threshold.
+pub fn proposals(data: &[f64], out: &mut [f64]) -> Result<usize> {
+    if out.len() < 2 || data.iter().any(|d| !d.is_finite()) {
+        return Err(());
+    }
+    let mut best = None;
+    let mut next = None;
+    for (i, &dps) in data.iter().enumerate() {
+        if best.is_none_or(|j| dps > data[j]) {
+            next = best;
+            best = Some(i);
+        } else if next.is_none_or(|j| dps > data[j]) {
+            next = Some(i);
+        }
+    }
+    for (cell, i) in out.iter_mut().zip([best, next].into_iter().flatten()) {
+        *cell = i as f64;
+    }
+    Ok(data.len().min(2))
+}
