@@ -11,6 +11,14 @@ const root=fileURLToPath(new URL("../",import.meta.url));
 const web=join(root,"../../apps/web");
 const work=mkdtempSync(join(tmpdir(),"retail-gear-"));
 const cases=[
+  ["results","dps(peak) - dps(i) <= margin","dps(peak) - dps(i) <= 0.1 * margin","rust/public-results"],
+  ["results","value.or(best)","best.or(value)","rust/public-results"],
+  ["results","peak - rows[6] <= margin","peak - rows[6] > margin","rust/public-results"],
+  ["results","gain(b).total_cmp(&gain(a))","gain(a).total_cmp(&gain(b))","rust/single-reports"],
+  ["results","next.is_none_or(|j| dps > data[j])","next.is_none_or(|j| dps >= data[j])","rust/single-reports"],
+  ["results","let confirmed = row[0] > 0. && row[3] != 0.","let confirmed = row[0] > 0. || row[3] != 0.","rust/scenario-receipts"],
+  ["retail_equip","price(i) > left","price(i) >= left","rust/armor-seeds"],
+  ["prices","if total <= cap","if total < cap","rust/renewal"],
   ["enhancements","if total > limit","if total >= limit","rust/enhancements"],
   ["enhancements","count as f64 > cap","count as f64 >= cap","rust/enhancements"],
   ["enhancements","singles.into_iter().take(4)","singles.into_iter().take(3)","rust/enhancements"],

@@ -31,3 +31,8 @@ test("Only the two strongest individually measured and upgradeable options are p
   assert.deepEqual(singleEnhancementProposals(items,index).map(o=>o.id),["c","a"]);
   assert.deepEqual(singleEnhancementProposals(items.slice(3),index),[]);
 });
+
+test("A later equal runner-up never changes the stable nomination at the two-item boundary",()=>{
+  assert.deepEqual([...gearNumbers(84,Float64Array.of(950,900,900),[],2)],[0,1]);
+  assert.deepEqual([...gearNumbers(84,Float64Array.of(950,950,950),[],2)],[0,1]);
+});
