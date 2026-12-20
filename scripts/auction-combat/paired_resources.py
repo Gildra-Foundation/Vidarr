@@ -1,6 +1,7 @@
 """Measure engine child resource use in a fresh parent for each profile grid."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import resource
 import subprocess
@@ -14,7 +15,8 @@ def sample(binary, profiles):
     if profiles:
         if len(profiles)!=2:
             raise ValueError("Provide Fury and Fire")
-        seconds, result = retail(binary, dict(zip(("warrior-fury","mage-fire"),profiles)),True,True)
+        capture = os.environ.get("GILDRA_UNINSTRUMENTED")!="1"
+        seconds, result = retail(binary, dict(zip(("warrior-fury","mage-fire"),profiles)),True,capture)
     else:
         seconds, result = forever_samples.measure(binary,list(forever_cases()))
     signature = hashlib.sha256(json.dumps(result,sort_keys=True,allow_nan=False).encode()).hexdigest()
