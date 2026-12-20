@@ -1,3 +1,4 @@
+import {createAuctionGearMechanicalCache} from "../../../lib/wow/auctionGearMechanicalCache.ts";
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
@@ -9,7 +10,7 @@ const source = readFileSync(new URL('../../../lib/wow/auctionGearRunner.ts', imp
 const code = stripTypeScriptTypes(source.slice(source.indexOf('function createAuctionSimulator(')));
 function bridge(fetch) {
   const create = new vm.Script(code + '\n;createAuctionSimulator').runInNewContext({
-    fetch, AbortSignal, process, metricsFor: () => ({}), auctionGearProfileFingerprint: () => 'fixture',
+    auctionGearMechanicalCache:createAuctionGearMechanicalCache(), fetch, AbortSignal, process, metricsFor: () => ({}), auctionGearProfileFingerprint: () => 'fixture',
   });
   return create({ armory: { equipment: { equipped_items: [] } }, engine: () => 'SimulationCraft capacity-test' });
 }

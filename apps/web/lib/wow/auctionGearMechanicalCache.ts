@@ -542,6 +542,7 @@ export function auctionGearMechanicalKey(profileFingerprint: string, request: {
 }
 
 export function createAuctionGearMechanicalCache(now = Date.now, capacity = maximum, lifetime = ttlMs) {
+  let anonymous = 0;
   const entries = new Map<string, { expiresAt: number; simulation: GearPlanSimulation }>();
   return {
     get(key: string, verifiedEngine: string) {
@@ -559,6 +560,15 @@ export function createAuctionGearMechanicalCache(now = Date.now, capacity = maxi
       const id = `${simulation.engine}:${key}`;
       entries.delete(id); entries.set(id, { expiresAt: now() + lifetime, simulation: { ...simulation } });
       while (entries.size > capacity) entries.delete(entries.keys().next().value!);
+    },
+    // Keep a single bounded LRU. A context without verified ownership
+    // (including a restored checkpoint) may only reuse its own measurements.
+    scoped(owner?: string) {
+      const prefix = owner ? "owner:" + createHash("sha256").update(owner).digest("hex") + ":" : "local:" + (++anonymous) + ":";
+      return {
+        get: (key: string, engine: string) => this.get(prefix + key, engine),
+        set: (key: string, result: GearPlanSimulation) => this.set(prefix + key, result),
+      };
     },
     clear() { entries.clear(); },
   };

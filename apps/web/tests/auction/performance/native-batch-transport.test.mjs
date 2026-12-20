@@ -25,7 +25,7 @@ function option(itemId, slotType = 'WRIST') {
     variants: [{ key: 'base', bonusIds: [] }] }, variantKey: 'base' };
 }
 
-function fixture({ clock = Date, signals = AbortSignal, cache = createAuctionGearMechanicalCache(), freshMetadata = true, ownedBatch = false, armorProbe = false, workerEngine = engine, metadataEngine = workerEngine, profile = {},
+function fixture({ owner, clock = Date, signals = AbortSignal, cache = createAuctionGearMechanicalCache(), freshMetadata = true, ownedBatch = false, armorProbe = false, workerEngine = engine, metadataEngine = workerEngine, profile = {},
   equipment = {equipped_items:[{item:{id:10},slot:{type:'HEAD'}}]} } = {}) {
   const state = { capacity: '2', batch: '25', ownedBatch, mixedSlots:false, requests: [], active: 0, peak: 0 };
   const fetch = async (url, request) => {
@@ -54,7 +54,7 @@ function fixture({ clock = Date, signals = AbortSignal, cache = createAuctionGea
     assertFreshMarket, equivalentBootEnchants, projectUnreadArmor, ignoresItemContext, auctionAppliedStatsKey, auctionGearMechanicalKey, purchasedJewelryScoreChanges, auctionGearMechanicalCache: cache, applyOwnedAuctionGearChanges,
     auctionGearProfileFingerprint, metricsFor: () => diagnostics });
   const armory = { profile, specializations: {}, activeTalentLoadout: 'fixture', equipment };
-  const run = create({ armory, freshMetadata, specSlug: 'fury-warrior', specId: 72, scenario: 'single-target', loadout: [], market: { sourceUpdatedAt: new Date().toISOString() },
+  const run = create({ owner, armory, freshMetadata, specSlug: 'fury-warrior', specId: 72, scenario: 'single-target', loadout: [], market: { sourceUpdatedAt: new Date().toISOString() },
     encounter: {fightLengthSeconds: 120, targets: 1}, engine: () => metadataEngine });
   async function finishFrom(start) {
     for (let i = start; i < state.requests.length; i++) { state.requests[i].finish(); await tick(); }
@@ -1210,4 +1210,19 @@ test('a changed enhancement leader requests fresh weights with the purchased gea
   assert.equal(request.ids[0], 42);
   request.finish();
   await pending;
+});
+
+test('private combat reuse ignores new lot price but isolates different owners and anonymous searches', async () => {
+  const cache=createAuctionGearMechanicalCache();
+  for(const [owner,expected] of [['one',1],['one',0],['two',1],[undefined,1],[undefined,1],['one',0]]){
+    const {state,run,finishFrom}=fixture({cache,owner});
+    const pending=run([{...option(111),costCopper:expected?1000:10,auctionId:expected?2:3}],signal());
+    await tick();
+    assert.equal(state.requests.length,expected);
+    await finishFrom(0);
+    const first=await pending;
+    const second=await run([option(111)],signal());
+    assert.equal(second.dps,first.dps);
+    assert.equal(state.requests.length,expected);
+  }
 });
