@@ -1,4 +1,4 @@
-import { rankGear } from "./auctionGearCore";
+import { gearNumbers, numericField } from "./auctionGearCore";
 import type { AuctionEquippedItem, AuctionGearOption, GearPlanSimulation } from "./auctionGearTypes";
 
 const ratings = ["crit_rating", "haste_rating", "mastery_rating", "versatility_rating"];
@@ -40,8 +40,19 @@ export function readAuctionWeights(raw: unknown): AuctionWeights | undefined {
 
 type WeightedOption = Pick<AuctionGearOption, "candidate" | "variantKey" | "customization">;
 export type AuctionWeightContext = { spec: string; equipped: ReadonlyMap<string, AuctionEquippedItem> };
-const slots = new Set(["HEAD","NECK","SHOULDER","CHEST","WRIST","HANDS","WAIST","LEGS","FEET","BACK","FINGER_1","FINGER_2"]);
-const known = new Set([...ratings, ...Object.values(primaryKeys).flat(), "armor", "stamina", "speed_rating", "leech_rating", "avoidance_rating"]);
+const slots = ["HEAD","NECK","SHOULDER","CHEST","WRIST","HANDS","WAIST","LEGS","FEET","BACK","FINGER_1","FINGER_2"];
+export const auctionStatFields = ["strength","agility","intellect","stragi","strint","agiint","stragiint",
+  ...ratings, "armor", "stamina", "speed_rating", "leech_rating", "avoidance_rating"];
+const columns = new Map(auctionStatFields.map((key,i) => [key,i]));
+
+function writeStats(row: Float64Array, offset: number, stats?: Record<string,number>) {
+  if (!stats) return;
+  for (const [key,x] of Object.entries(stats)) {
+    const field = columns.get(key);
+    if (field === undefined) { row[offset] = NaN; return; }
+    row[offset + field] = numericField(x);
+  }
+}
 
 // An ordering hint only. Never put a prediction into the native cache, a
 // proof of dominance, the cost calculation, or a reported DPS comparison.
@@ -49,63 +60,30 @@ export function auctionWeightEstimator(baseline: GearPlanSimulation, context?: A
   const weights = readAuctionWeights(baseline.auctionWeightsV1);
   if (!context || !weights || weights.spec !== context.spec || baseline.iterations !== 100) return;
   const { primary, slopes, step } = weights;
-  const equipped = context.equipped;
-  const axes = [primary, ...ratings];
-  function vector(stats: Record<string, number>) {
-    if (Object.entries(stats).some(([k,v]) => !known.has(k) || !Number.isSafeInteger(v) || v < 0)) return;
-    const active = primaryKeys[primary].filter(key => stats[key] > 0);
-    if (active.length > 1) return;
-    const values = [active.length ? stats[active[0]] : 0, ...ratings.map(key => stats[key] ?? 0)];
-    return values.some(v => v > 0) ? values : undefined;
-  }
-  function changes(option: WeightedOption, evaluatingSockets: boolean) {
-    const c = option.candidate;
-    const worn = equipped.get(c.slotType);
-    const r = c.variants.find(v => v.key === option.variantKey)?.resolution;
-    if (!slots.has(c.slotType) || !worn?.stats || worn.effects?.length || option.customization ||
-        c.constraints.setId || c.constraints.setName || !r?.stats || !r.nativeNoItemEffects || r.engine !== baseline.engine ||
-        r.effects?.length || r.weapon || r.enhancements?.status !== "verified" || (!evaluatingSockets && r.enhancements.socketCount)) return;
-    const before = vector(worn.stats), after = vector(r.stats);
-    if (!before || !after) return;
-    return after.map((value, i) => value - before[i]);
-  }
-  const residuals = weights.pairResiduals;
+  const config = [baseline.dps,step,auctionStatFields.indexOf(primary),0,0,0,0,0,
+    ...[primary,...ratings].flatMap(key => slopes[key]),
+    ...(weights.pairResiduals ? ratingPairs.map(({key}) => weights.pairResiduals![key]) : [])];
   const estimate = (selection: WeightedOption | WeightedOption[], extraRatings?: readonly number[]) => {
     const options = Array.isArray(selection) ? selection : [selection];
-    const seen = new Set<string>();
-    const net = axes.map(() => 0);
+    if (extraRatings !== undefined && extraRatings.length !== 4) return;
+    const stride = 3 + 2 * columns.size;
+    const rows = new Float64Array(options.length * stride);
+    let offset = 0;
     for (const option of options) {
-      const diff = changes(option, extraRatings !== undefined);
-      if (!diff || seen.has(option.candidate.slotType)) return;
-      seen.add(option.candidate.slotType);
-      diff.forEach((amount, i) => { net[i] += amount; });
+      const c = option.candidate, worn = context.equipped.get(c.slotType);
+      const r = c.variants.find(v => v.key === option.variantKey)?.resolution;
+      rows[offset] = slots.indexOf(c.slotType);
+      rows[offset+1] = Number(Boolean(worn?.effects?.length || option.customization ||
+        c.constraints.setId || c.constraints.setName || !r?.nativeNoItemEffects || r.engine !== baseline.engine ||
+        r.effects?.length || r.weapon || r.enhancements?.status !== "verified"));
+      rows[offset+2] = Number(Boolean(r?.enhancements?.socketCount));
+      writeStats(rows,offset+3,worn?.stats);
+      writeStats(rows,offset+3+columns.size,r?.stats);
+      offset += stride;
     }
-    if (extraRatings) {
-      if (extraRatings.length !== ratings.length || !extraRatings.every(Number.isSafeInteger)) return;
-      extraRatings.forEach((value, i) => { net[i + 1] += value; });
-    }
-    // Net all replacements first. Losing and regaining the same rating
-    // should cancel even when the two directional slopes differ.
-    let delta = 0;
-    for (const [i,key] of axes.entries()) {
-      const change = Math.max(-step, Math.min(step, net[i]));
-      delta += change * slopes[key][change < 0 ? 0 : 1];
-    }
-    if (residuals) {
-      // Interpolate the measured diagonal only for simultaneous gains.
-      // Do not reuse a positive pair for losses or count the same points
-      // repeatedly when three or four ratings increase together.
-      const gains = net.map(n => Math.max(0, Math.min(1, n / step)));
-      const total = gains.slice(1).reduce((a,b) => a + b, 0);
-      for (const { left, right, key } of ratingPairs) {
-        const common = Math.min(gains[left], gains[right]);
-        if (!common) continue;
-        const others = total - Math.max(gains[left], gains[right]);
-        delta += residuals[key] * common * common / Math.max(common, others);
-      }
-    }
-    const score = baseline.dps + delta;
-    return Number.isFinite(score) && score > 0 ? score : undefined;
+    config[3] = Number(extraRatings !== undefined);
+    for (let i=0;i<4;i++) config[4+i] = extraRatings ? numericField(extraRatings[i]) : 0;
+    return gearNumbers(14,rows,config,1)[0] as number | undefined;
   };
   return Object.assign((selection: WeightedOption | WeightedOption[]) => estimate(selection), { withRatings: estimate });
 }
@@ -114,17 +92,16 @@ export function orderWeightedOffers(options: AuctionGearOption[], estimate: Retu
   baseline: number, objective?: "dps" | "value") {
   if (!estimate) return options;
   // Unknown effects keep their discovery positions, even when interleaved.
-  const ranked: { option: AuctionGearOption; score: number }[] = [];
-  const positions: number[] = [];
+  const rows: number[] = [], positions: number[] = [];
   options.forEach((option, i) => {
     const dps = estimate(option);
     if (dps === undefined) return;
-    const gain = dps - baseline;
     positions.push(i);
-    ranked.push({ option, score: objective === "value" && gain > 0 ? gain / option.costCopper : gain });
+    rows.push(dps,option.costCopper);
   });
-  rankGear(ranked, entry => entry.score);
+  if (positions.length < 2) return options.slice();
+  const indices = gearNumbers(15,new Float64Array(rows),[baseline, Number(objective === "value")],positions.length);
   const ordered = options.slice();
-  positions.forEach((position,i) => { ordered[position] = ranked[i].option; });
+  positions.forEach((position,i) => { ordered[position] = options[positions[indices[i]]]; });
   return ordered;
 }

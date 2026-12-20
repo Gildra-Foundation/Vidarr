@@ -14,6 +14,7 @@ mod fights;
 mod forever;
 mod prices;
 mod retail;
+mod weights;
 type Result<T> = std::result::Result<T, ()>;
 const MAX_CELLS: usize = 16_777_216;
 fn integer(x: f64) -> Result<u64> {
@@ -47,6 +48,8 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         9 => prices::bill(data, out),
         10..=12 => allocation::run(op, data, args, out),
         13 => allocation::independent(data, args, out),
+        14 => weights::estimate(data, args, out),
+        15 => weights::order(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
