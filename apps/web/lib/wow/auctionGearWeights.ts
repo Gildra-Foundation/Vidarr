@@ -81,14 +81,19 @@ export function auctionWeightEstimator(baseline: GearPlanSimulation, context?: A
     }
     return rows;
   };
-  const estimate = (selection: WeightedOption | WeightedOption[], extraRatings?: readonly number[]) => {
+  const predict = (rows:Float64Array,extraRatings?:readonly number[])=>{
     if (extraRatings !== undefined && extraRatings.length !== 4) return;
-    const rows = encode(Array.isArray(selection) ? selection : [selection]);
     config[3] = Number(extraRatings !== undefined);
     for (let i=0;i<4;i++) config[4+i] = extraRatings ? numericField(extraRatings[i]) : 0;
     return gearNumbers(14,rows,config,1)[0] as number | undefined;
   };
-  return Object.assign((selection: WeightedOption | WeightedOption[]) => estimate(selection), { withRatings: estimate, encode, model: config.slice() });
+  const estimate = (selection: WeightedOption | WeightedOption[], extraRatings?: readonly number[]) =>
+    predict(encode(Array.isArray(selection) ? selection : [selection]),extraRatings);
+  const forRatings = (selection:WeightedOption[])=>{
+    const fixed = encode(selection);
+    return (ratings: number[])=>predict(fixed,ratings);
+  };
+  return Object.assign((selection: WeightedOption | WeightedOption[]) => estimate(selection), { withRatings: estimate, forRatings, encode, model: config.slice() });
 }
 
 export function orderWeightedOffers(options: AuctionGearOption[], estimate: ReturnType<typeof auctionWeightEstimator>,

@@ -362,7 +362,7 @@ export async function evaluateAuctionEnhancementStage(input: {
     const estimate = input.weightContext && calibration.engine === input.engine && cappedRatings
       ? auctionWeightEstimator(calibration, input.weightContext) : undefined;
     const args={slots,
-      estimateRatings: estimate ? (ratings: number[]) => estimate.withRatings(leader ? [] : finalist.options, ratings) : undefined,
+      estimateRatings: estimate?.forRatings(leader ? [] : finalist.options),
       catalog:{version:info.revision,complete:false,resolve:(slot:EnhancementSlot)=>resolutions.get(slot.slotType)!},
       character:input.professions ? {professions:Object.fromEntries(Object.entries(input.professions.ranks).map(([id, rank]) => [id, rank ?? 0]))} : {},
       prices:{prices,sourceUpdatedAt:input.state.quotes.sourceUpdatedAt},itemsCopper:auctionPlanCost(selection.options),

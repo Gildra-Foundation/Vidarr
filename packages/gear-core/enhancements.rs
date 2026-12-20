@@ -293,3 +293,85 @@ fn exclude_before_pricing_and_keep_distinct_skus() {
         assert_eq!(&out[..n], result);
     }
 }
+
+// An axis changes the aggregate of the previously selected (slower) digits.
+// Compute all net vectors as one batch before invoking the calibrated model.
+pub fn deltas(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    if args.len() != 9 || rows.len() % 7 != 0 || out.len() < rows.len() {
+        return Err(());
+    }
+    let mut n = 0;
+    for row in rows.chunks_exact(7) {
+        let price = row[1] - row[2];
+        if price <= 0. || price > args[0] {
+            continue;
+        }
+        out[n..n + 3].copy_from_slice(&[row[0], price, args[0] - price]);
+        for j in 0..4 {
+            out[n + 3 + j] = args[1 + j] + row[3 + j] - args[5 + j];
+        }
+        n += 7;
+    }
+    Ok(n)
+}
+
+// Full search is a permutation: append all unknown and non-improving
+// effects in the order in which the catalog presented them.
+pub fn order(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[base, value, width, ref estimates @ ..] = args else {
+        return Err(());
+    };
+    let width = index(width)?;
+    if rows.len() != 7 * estimates.len() || width > out.len().saturating_sub(5) || width == 0 {
+        return Err(());
+    }
+    let mut ranked = Vec::new();
+    let mut chosen = vec![false; width];
+    for (&dps, row) in estimates.iter().zip(rows.chunks_exact(7)) {
+        if !dps.is_finite() || dps <= base {
+            continue;
+        }
+        let i = index(row[0])?;
+        if i >= width || chosen[i] {
+            return Err(());
+        }
+        chosen[i] = true;
+        let gain = dps - base;
+        let score = if value == 0. { gain } else { gain / row[1] };
+        ranked.push((score, row[1], i, row));
+    }
+    if ranked.is_empty() {
+        return Ok(0);
+    }
+    ranked.sort_unstable_by(|a, b| {
+        b.0.total_cmp(&a.0)
+            .then(a.1.total_cmp(&b.1))
+            .then(a.2.cmp(&b.2))
+    });
+    out[..5].copy_from_slice(&ranked[0].3[2..]);
+    let remaining = (0..width).filter(|&i| !chosen[i]);
+    for (dst, i) in out[5..]
+        .iter_mut()
+        .zip(ranked.iter().map(|r| r.2).chain(remaining))
+    {
+        *dst = i as f64;
+    }
+    Ok(5 + width)
+}
+
+pub fn shortlist(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    if out.len() < rows.len() || args.len() > 6 {
+        return Err(());
+    }
+    let mut n = 0;
+    let mut unknown = false;
+    for (i, &kind) in rows.iter().enumerate() {
+        let special = kind == 2. && !unknown;
+        unknown |= special;
+        if i < 2 || kind == 0. || special || args.contains(&(i as f64)) {
+            out[n] = i as f64;
+            n += 1;
+        }
+    }
+    Ok(n)
+}

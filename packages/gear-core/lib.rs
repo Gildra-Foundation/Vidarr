@@ -80,6 +80,9 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         37 => catalog::item(data, args, out),
         38 => catalog::character(data, args, out),
         39 => catalog::direct(data, out),
+        40 => enhancements::deltas(data, args, out),
+        41 => enhancements::order(data, args, out),
+        42 => enhancements::shortlist(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
