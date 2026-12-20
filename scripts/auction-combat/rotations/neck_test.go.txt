@@ -1,0 +1,32 @@
+package main
+
+import (
+	"github.com/wowsims/forever/sim"
+	"github.com/wowsims/forever/sim/core"
+	"testing"
+)
+
+func TestPassiveNeck(t *testing.T) {
+	core.InstallPairRates()
+	sim.RegisterAll()
+	makeItem := func(id int32) core.Item { return core.NewItem(core.ItemSpec{ID: id, RandomSuffix: 12725}) }
+	a, b := makeItem(12025), makeItem(12034)
+	if !passivePair(a, b) {
+		t.Fatal("reference pair")
+	}
+	for _, change := range []func(*core.Item){
+		func(x *core.Item) { x.Stats[0]++ },
+		func(x *core.Item) { x.RandPropPoints++ },
+		func(x *core.Item) { x.Enchant.EffectID = 2543 },
+		func(x *core.Item) { x.RandomSuffix.ID++ },
+		func(x *core.Item) { x.SetID = 1 },
+		func(x *core.Item) { x.Type = 1 },
+		func(x *core.Item) { x.PseudoStats = []float64{1} },
+	} {
+		c := b
+		change(&c)
+		if passivePair(a, c) {
+			t.Fatal("mutated equipment")
+		}
+	}
+}
