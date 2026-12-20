@@ -1,4 +1,4 @@
-import { gearNumbers, numericField } from "./auctionGearCore";
+import { gearNumbers, numericField, maxTableCells } from "./auctionGearCore";
 /** Catalog imports contain both DB2 numeric inventory IDs and Battle.net enum codes. */
 export function normalizeInventoryType(value: unknown): number {
   const codes: Record<string, number> = {
@@ -147,7 +147,7 @@ export function preparedEquipment(base: GearLoadoutItem[], choices: GearLoadoutI
     data[5+2*i] = row.item?.id ?? NaN;
   });
   data.set(encodeEquipment(base.concat(choices),selected),offset);
-  return (picks: number[]) => {
+  const resolve = (picks: number[]) => {
     const reply = gearNumbers(24,data,picks,3+base.length+32-picks.length);
     if (reply[0]) throw new Error(equipmentErrors[reply[0]]);
     const final: GearLoadoutItem[] = [];
@@ -156,5 +156,20 @@ export function preparedEquipment(base: GearLoadoutItem[], choices: GearLoadoutI
       final.push(index < base.length ? base[index] : {...choices[picks[index-base.length]-base.length]});
     }
     return {loadout:final,removedSlots:reply[2] ? ["OFF_HAND"] : []};
+  };
+  return Object.assign(resolve, {
+    compatible: (picks: number[]) => gearNumbers(54,data,picks,3+base.length+32-picks.length)[0] === 0,
+  });
+}
+
+/** An oversized snapshot would be re-uploaded in full on each visit.
+ * In that case send just the equipped items and proposed replacements. */
+export function equipmentChecks(base: GearLoadoutItem[], choices: GearLoadoutItem[], specId: number, selected: readonly string[]) {
+  if (4+8*(base.length+choices.length)+3+base.length+32 <= maxTableCells) {
+    return preparedEquipment(base,choices,specId,selected,[]).compatible;
+  }
+  return (picks: number[]) => {
+    const rows = encodeEquipment(base.concat(picks.map(i=>choices[i-base.length])),selected);
+    return gearNumbers(22,rows,[1,specId,base.length,Number(!selected.includes("OFF_HAND"))],3+base.length+picks.length)[0] === 0;
   };
 }

@@ -6,7 +6,7 @@ import { quickAuctionStatChoices } from "./auctionGearStatChoices";
 import { createHash } from "node:crypto";
 import { assertFreshMarket, type AuctionSnapshot } from "./auctionMarket";
 import { candidateLoadoutItem, compareGearSimulationResults } from "./gearSimulation";
-import { firstPurchaseConflict, resolveEquipment, encodeEquipment, type GearLoadoutItem } from "./gearCompatibility";
+import { firstPurchaseConflict, resolveEquipment, equipmentChecks, encodeEquipment, type GearLoadoutItem } from "./gearCompatibility";
 import { auctionAppliedStatsKey, auctionDominatedArmorOptions, auctionEffectGroupKey, auctionEffectGroups, auctionSelectionEffectKey, cheapestAuctionEffectSelection, receiptOrder, type AuctionEffectGroup } from "./auctionGearEffects";
 export { auctionSelectionEffectKey } from "./auctionGearEffects";
 import type {
@@ -126,14 +126,32 @@ function prepare(input: PlannerInput) {
   // follows discovery priority, which has no relationship to physical lot IDs.
   const priorityOptions = [...options];
   options.sort((a, b) => a.id.localeCompare(b.id));
+  const choices = options.map(o=>candidateLoadoutItem(o.candidate));
   const inputKey = createHash("sha256").update(JSON.stringify({ searchId: input.searchId, budget: input.budgetCopper,
     ...(input.objective === "value" ? { objective: "value" } : {}),
     slots, loadout: input.loadout, specId: input.specId,
-    options: options.map(o => [o.id, o.auctionId, o.quantity, o.costCopper, auctionSelectionEffectKey([o]), candidateLoadoutItem(o.candidate)]),
+    options: options.map((o,i) => [o.id, o.auctionId, o.quantity, o.costCopper, auctionSelectionEffectKey([o]), choices[i]]),
   })).digest("hex");
   const max = input.maxNewSimulations ?? 48, maxAssignments = input.maxAssignments ?? 100_000;
   if (!Number.isSafeInteger(max) || max < 1 || !Number.isSafeInteger(maxAssignments) || maxAssignments < 1) throw new Error("invalid_search_limit");
-  return { options, priorityOptions, slots, inputKey, max, maxAssignments };
+  let checks: ReturnType<typeof equipmentChecks> | undefined;
+  let indices: Map<AuctionGearOption,number> | undefined;
+  const singles = new Map<AuctionGearOption,boolean>();
+  function compatibleSelection(selection: AuctionGearOption[]) {
+    const single = selection.length === 1 ? selection[0] : undefined;
+    if (single && singles.has(single)) return singles.get(single)!;
+    checks ??= equipmentChecks(input.loadout,choices,input.specId,slots);
+    indices ??= new Map(options.map((option,i)=>[option,input.loadout.length+i]));
+    const picks = selection.map(option => {
+      const index = indices!.get(option);
+      if (index === undefined) throw new Error("invalid_auction_selection");
+      return index;
+    });
+    const ok = checks(picks);
+    if (single) singles.set(single,ok);
+    return ok;
+  }
+  return { options, priorityOptions, slots, inputKey, max, maxAssignments, compatibleSelection };
 }
 
 function cloneCache(cache: AuctionGearSimulationCache = {}, engine?: string) {
@@ -216,7 +234,7 @@ export async function searchAuctionGearOptions(input: PlannerInput & {
   checkpoint?: AuctionGearSearchCheckpoint;
   onCheckpoint?: (checkpoint: AuctionGearSearchCheckpoint) => void;
 }): Promise<{ result: AuctionGearSearchResult; checkpoint: AuctionGearSearchCheckpoint }> {
-  const { options, priorityOptions, slots, inputKey, max, maxAssignments } = prepare(input);
+  const { options, priorityOptions, slots, inputKey, max, maxAssignments, compatibleSelection } = prepare(input);
   let checkpoint: AuctionGearSearchCheckpoint, calls = 0;
   if (input.checkpoint) {
     requireCheckpoint(inputKey, input.checkpoint, input.checkpoint.version === 1 ? 1 : 2);
@@ -277,8 +295,7 @@ export async function searchAuctionGearOptions(input: PlannerInput & {
     input.signal.throwIfAborted();
     const option = evaluationOptions[checkpoint.nextOption], raw = auctionSelectionEffectKey([option]);
     const key = schedulingKeys.get(raw) ?? raw;
-    let compatible = true;
-    try { auctionPlanLoadout(input.loadout, [option], input.specId, slots); } catch { compatible = false; }
+    const compatible = compatibleSelection([option]);
     let simulated = false;
     if (compatible && checkpoint.simulationCache[key]) input.onCacheHit?.();
     if (compatible && !checkpoint.simulationCache[key]) {
@@ -313,7 +330,7 @@ export async function searchAuctionGearOptions(input: PlannerInput & {
             const next = evaluationOptions[index], rawNext = auctionSelectionEffectKey([next]);
             const nextKey = schedulingKeys.get(rawNext) ?? rawNext;
             if (batch.has(nextKey) || checkpoint.simulationCache[nextKey]) continue;
-            try { auctionPlanLoadout(input.loadout, [next], input.specId, slots); } catch { continue; }
+            if (!compatibleSelection([next])) continue;
             submit(next, nextKey);
           }
           const measured = await Promise.all(batch.values());
@@ -352,8 +369,7 @@ export async function searchAuctionGearOptions(input: PlannerInput & {
     ? offeredPrecise : undefined;
   const { auctionWeightsV1: _weights, ...displayBaseline } = precise?.baseline ?? checkpoint.baseline;
   const items = options.map<AuctionGearSearchItem>(option => {
-    let compatible = true;
-    try { auctionPlanLoadout(input.loadout, [option], input.specId, slots); } catch { compatible = false; }
+    const compatible = compatibleSelection([option]);
     const simulation = !compatible ? undefined : precise ? precise.byOption.get(option.id) : checkpoint.simulationCache[auctionSelectionEffectKey([option])];
     const comparison = simulation ? compareGearSimulationResults(displayBaseline, simulation) : null;
     return { ...auctionGearPurchase(option), optionId: option.id, comparison,
@@ -381,7 +397,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
   checkpoint?: AuctionGearAssemblyCheckpoint;
   onCheckpoint?: (checkpoint: AuctionGearAssemblyCheckpoint) => void;
 }): Promise<{ result: AuctionGearAssemblyResult; checkpoint: AuctionGearAssemblyCheckpoint; preciseSingles?: PreciseSingles }> {
-  const { options, slots, inputKey, max, maxAssignments } = prepare(input);
+  const { options, slots, inputKey, max, maxAssignments, compatibleSelection } = prepare(input);
   // Existing cursors index their original groups. Only new pinned-engine searches
   // can assign one ordinal to lots that the worker parses identically.
   // Exact continuations replay a screened quick cursor from the start.
@@ -526,7 +542,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
     for (const option of cheapestSingles) {
       const simulation = checkpoint.simulationCache[auctionSelectionEffectKey([option])];
       if (!simulation) continue;
-      try { auctionPlanLoadout(input.loadout, [option], input.specId, slots); } catch { continue; }
+      if (!compatibleSelection([option])) continue;
       consider([option], simulation);
     }
     const byEffect = new Map(flatGroups.flatMap(group => group.options.map(option => [auctionEffectGroupKey(option), group] as const)));
@@ -537,7 +553,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
       if (selection.some(group => !group) || new Set(selection.map(group => group!.options[0].candidate.slotType)).size !== selection.length) continue;
       const purchase = await cheapestAuctionEffectSelection(selection as AuctionEffectGroup[], input.budgetCopper, input.signal);
       if (!purchase) continue;
-      try { auctionPlanLoadout(input.loadout, purchase.options, input.specId, slots); } catch { continue; }
+      if (!compatibleSelection(purchase.options)) continue;
       checkpoint.simulationCache[auctionSelectionEffectKey(purchase.options)] = simulation;
       consider(purchase.options, simulation);
     }
@@ -549,9 +565,6 @@ export async function assembleAuctionGear(input: PlannerInput & {
   const ringMirrors = !directVerification && !yieldBeforeEnumeration && input.bareEquipmentProofs && reuseAppliedStats
     ? auctionRingMirrorOrder(groups, slots, checkpoint.baseline.engine, input.specId) : undefined;
   const groupIndex = new Map(flatGroups.map((group, index) => [group, index]));
-  const compatibleSelection = (selection: AuctionGearOption[]) => {
-    try { auctionPlanLoadout(input.loadout, selection, input.specId, slots); return true; } catch { return false; }
-  };
   const estimateSet = !yieldBeforeEnumeration && checkpoint.baseline.auctionWeightsV1?.pairResiduals
     ? auctionWeightEstimator(checkpoint.baseline, input.weightContext) : undefined;
   const pairs: Array<{first:number;second:number;repair:boolean;score:number}> = [];

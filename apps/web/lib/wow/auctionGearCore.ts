@@ -27,7 +27,7 @@ function kernel() {
 // The key is private to one traversal. A new snapshot, even at the same price,
 // cannot pick up another job's table. No player or job objects are retained.
 const tables = new Map<Float64Array, { ptr: number; size: number }>();
-const maxTableCells = 131_072; // at most 4 MiB reserved across four jobs
+export const maxTableCells = 131_072; // at most 4 MiB reserved across four jobs
 // Only synchronous calls can borrow scratch space. It holds no live views or
 // references to an input after return. Re-entrant/large calls use a private buffer.
 let scratch = 0;
@@ -48,7 +48,7 @@ export function symbols<T>() {
 
 function run(api: Kernel, op: number, input: Float64Array, cursor: readonly number[], capacity: number) {
   const size = input.length + cursor.length + capacity;
-  const retain = (op === 29 || op === 24 || op === 32 || op === 37) && size <= maxTableCells;
+  const retain = (op === 29 || op === 24 || op === 54 || op === 32 || op === 37) && size <= maxTableCells;
   const existing = retain ? tables.get(input) : undefined;
   if (existing && existing.size !== size) throw new Error("gear_core_capacity");
   if (existing) tables.delete(input);

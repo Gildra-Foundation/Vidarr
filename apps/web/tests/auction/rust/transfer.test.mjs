@@ -47,9 +47,24 @@ test("Prepared equipment checks raw unique conflicts, reuses the table and keeps
       return original.call(this,data,pos);
     };
     assert.deepEqual(resolve([]).loadout,[]);
+    assert.equal(resolve.compatible([0]),false);
+    assert.equal(resolve.compatible([0,1]),true);
+    assert.equal(resolve.compatible([0,0]),false);
     assert.throws(()=>resolve([0]),/unique_equipped_conflict/);
     resolve([0,1]).loadout[0].itemId=999;
     assert.deepEqual(resolve([0,1]).loadout,entries);
     assert.equal(uploads,1);
   } finally { Float64Array.prototype.set=original; }
+});
+
+test("Prepared and oversized markets enforce identical unique-equipped and selection rules", async () => {
+  const {equipmentChecks} = await import("../../../lib/wow/gearCompatibility.ts");
+  const ring = (slotType,itemId) => ({slotType,itemId,uniqueEquipped:true,inventoryType:11,itemSubclassId:0});
+  for (const n of [0,20_000]) {
+    const choices = [ring("FINGER_1",1),ring("FINGER_2",2),...Array(n).fill(ring("FINGER_2",3))];
+    const check = equipmentChecks([ring("FINGER_2",1)], choices, 72, ["FINGER_1","FINGER_2"]);
+    assert.equal(check([1]),false);
+    assert.equal(check([1,2]),true);
+    assert.equal(check([2,2]),false);
+  }
 });
