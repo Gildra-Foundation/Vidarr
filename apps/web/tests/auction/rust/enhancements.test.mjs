@@ -1,0 +1,50 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { optimizeAuctionGearEnhancements } from "../../../lib/wow/auctionGearEnhancementOptimizer.ts";
+
+const score = dps => ({dps,dpsError:0.125,confidence:95,iterations:750,engine:"SimulationCraft fixture"});
+const gem = (n,extra={}) => ({key:"g"+n,kind:"gem",consumableItemId:n,simulationId:n,...extra});
+const unique = gem(2,{uniqueEquipped:true});
+const gems = [gem(1),unique,gem(3,{category:{id:"pair",limit:2}}),gem(4,{category:{id:"pair",limit:1}})];
+const enchant = {...gem(5),kind:"enchant",profession:{id:110,rank:5}};
+
+// Reference digest captured before replacing the suffix walk. Each page, including
+// proof counters and the two independent winners, must survive serialization.
+test("Jewels, professions, progressive stock and exact budget resume at the same digit",async()=>{
+  const digest = createHash("sha256");
+  let pages=0, calls=0;
+  for (const budget of [50,52,54,60,74,100]) for (const skilled of [false,true]) {
+    const now = 1765000000000;
+    const input={
+      now, exhaustive:true,simulationIdentity:"equipment",character:{professions:{110:skilled ? 5 : 4}},
+      itemsCopper:50,budgetCopper:budget,baseline:score(1000),objective:skilled?"value":"dps",
+      slots:[0,1].map(i=>({slotType:"X"+i,variantKey:"v"+i,metadataKey:"m",owned:!i,allowOwnedChanges:true,
+        sockets:[{key:"a"},{key:"b"}],...(!i?{ownedItemId:801,installed:{gems:[unique,null]}}:{})})),
+      catalog:{version:"synthetic",complete:true,resolve:s=>({verified:true,enchantApplicable:s.owned,
+        enchantChoices:[enchant],gemChoices:{a:gems,b:gems}})},
+      prices:{sourceUpdatedAt:new Date(now-1).toISOString(),prices:{
+        1:{ladder:[[2,1],[4,2]]},2:{ladder:[[4,2]]},3:{ladder:[[1,2]]},4:{ladder:[[3,3]]},5:{ladder:[[6,2]]}}},
+      signal:new AbortController().signal,limits:{configurations:17,simulations:7},
+      simulate:async c=>{
+        calls++;
+        assert.ok(c.totalCopper<=budget);
+        const ids=c.slots.flatMap(s=>s.gemIds);
+        assert.ok(ids.filter(x=>x===2).length<=1);
+        assert.ok(ids.filter(x=>x>=3).length<=(ids.includes(4)?1:2));
+        const count=ids.filter(x=>x===1).length;
+        assert.ok(count<=3);
+        if(count) assert.equal(c.consumables.find(x=>x.itemId===1).quotedCopper,2+4*(count-1));
+        assert.equal(c.totalCopper,50+c.consumables.reduce((v,r)=>v+r.quotedCopper,0));
+        return score(1000+ids.reduce((v,x)=>v+x,0)+c.slots[0].enchantId);
+      }
+    };
+    let page;
+    do {
+      page=await optimizeAuctionGearEnhancements({...input,checkpoint:page&&structuredClone(page.checkpoint)});
+      assert.ok(++pages<5000);
+      digest.update(JSON.stringify(page));
+    }while(!page.complete);
+  }
+  assert.deepEqual([pages,calls,digest.digest("hex")],[241,1527,"6f20752d29d4c4d7d32659ceb74fc1885047867a8941a3ef3a6bf61af684a52f"]);
+});
