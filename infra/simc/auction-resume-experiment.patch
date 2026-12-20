@@ -34,7 +34,7 @@
 +    }
 +  }
 +  std::fclose( f );
-+  if ( auction_index != 32 && auction_index != 100 ) throw std::runtime_error( "wrong prefix" );
++  if ( auction_index != 16 && auction_index != 32 && auction_index != 100 ) throw std::runtime_error( "wrong prefix" );
 +  auction_seed = next;
 +}
 +static void trial_save( sim_t& sim )
