@@ -1,0 +1,67 @@
+--- a/sim/core/apl_action.go
++++ b/sim/core/apl_action.go
+@@ -9,0 +10 @@
++	branches  []auctionBranch
+@@ -23,0 +25 @@
++	action.compileBranches()
+@@ -29,0 +32,3 @@
++	if len(action.branches) != 0 {
++		return action.evaluateBranches(sim) && action.impl.IsReady(sim)
++	}
+@@ -308,0 +314,50 @@
++}
++
++// Only structural boolean operators become branches. Leaf predicates, including
++// variable reads and class hooks, execute in their original short-circuit order.
++type auctionBranch struct {
++	value   APLValue
++	yes, no int
++}
++
++func (action *APLAction) emitBranch(expr APLValue, yes, no int) int {
++	switch node := expr.(type) {
++	case *APLValueNot:
++		return action.emitBranch(node.val, no, yes)
++	case *APLValueAnd:
++		for i := len(node.vals) - 1; i >= 0; i-- {
++			yes = action.emitBranch(node.vals[i], yes, no)
++		}
++		return yes
++	case *APLValueOr:
++		for i := len(node.vals) - 1; i >= 0; i-- {
++			no = action.emitBranch(node.vals[i], yes, no)
++		}
++		return no
++	default:
++		action.branches = append(action.branches, auctionBranch{expr, yes, no})
++		return len(action.branches) - 1
++	}
++}
++
++func (action *APLAction) compileBranches() {
++	action.branches = nil
++	switch action.condition.(type) {
++	case *APLValueAnd, *APLValueOr, *APLValueNot:
++		if i := action.emitBranch(action.condition, -1, -2); i != len(action.branches)-1 {
++			action.branches = nil
++		}
++	}
++}
++
++func (action *APLAction) evaluateBranches(sim *Simulation) bool {
++	i := len(action.branches) - 1
++	for i >= 0 {
++		op := &action.branches[i]
++		if op.value.GetBool(sim) {
++			i = op.yes
++		} else {
++			i = op.no
++		}
++	}
++	return i == -1
+--- a/sim/core/apl_action_group_reference.go
++++ b/sim/core/apl_action_group_reference.go
+@@ -130,0 +131 @@
++		groupAction.compileBranches()
+@@ -144,0 +146 @@
++			groupAction.compileBranches()

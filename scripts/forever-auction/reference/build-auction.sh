@@ -37,3 +37,15 @@ for candidate in score-auction score-auction-pgo; do
   "bundle/$candidate" <training.jsonl >optimized.out
   cmp original.out optimized.out
 done
+
+# Apply only to the separate auction executable. Pin the measured public demo
+# profile for reproducibility. Regenerating a CPU profile is sampling-dependent.
+git apply --unidiff-zero "$here/auction-apl.patch"
+cp "$here/auction-apl_test.go.txt" sim/core/auction_apl_test.go
+go test -tags=with_db ./sim/core -run '^TestAuctionShortCircuit$'
+build score-branch
+build score-branch-pgo -pgo="$here/auction.pprof"
+for candidate in score-branch score-branch-pgo; do
+  "bundle/$candidate" <training.jsonl >optimized.out
+  cmp original.out optimized.out
+done
