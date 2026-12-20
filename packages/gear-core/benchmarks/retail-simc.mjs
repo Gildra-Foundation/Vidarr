@@ -1,0 +1,91 @@
+/** Single-worker control. Feed only a private, already prepared market.
+ * Traces contain request digests and precise scores. Never commit them. */
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {existsSync,readFileSync,writeFileSync} from "node:fs";
+import {resolve} from "node:path";
+import {pathToFileURL} from "node:url";
+const [root,fixture,file,mode="full",repeats="1"]=process.argv.slice(2);
+const worker=process.env.GEAR_TEST_WORKER;
+if(worker){
+  assert.match(worker,/^http:\/\/127\.0\.0\.1:[0-9]+$/);
+  assert(!existsSync(file),"Use a new private trace");
+}
+const load=name=>import(pathToFileURL(resolve(root,"apps/web/lib/wow/"+name+".ts")));
+const {assembleAuctionGear}=await load("auctionGearPlanner");
+const {prepareGearLoadout,nativeGearSimulationMeasurement}=await load("gearSimulation");
+const input=JSON.parse(readFileSync(fixture,"utf8"));
+const empty=process.env.GEAR_TEST_VACANT==="1";
+if(empty){
+  assert.equal(input.selectedSlots.length,1);
+  const slot=input.selectedSlots[0];
+  const before=input.loadout.length;
+  input.loadout=input.loadout.filter(o=>o.slotType!==slot);
+  input.equipment.equipped_items=input.equipment.equipped_items.filter(o=>o.slot.type!==slot);
+  assert.equal(input.loadout.length,before-1);
+}
+const epoch=Date.parse(input.market.sourceUpdatedAt)+30000;
+assert(Number.isFinite(epoch));
+Date.now=()=>epoch;
+const digest=value=>createHash("sha256").update(JSON.stringify(value)).digest("hex");
+const saved=worker?undefined:JSON.parse(readFileSync(file,"utf8"));
+const signal=new AbortController().signal;
+async function trial(){
+  const records=[];
+  let transport=0,hash=0,fights=0;
+  // Both live and replay use the same serial worker. A quick screen submits
+  // a whole window concurrently, so preserve submission order on both paths.
+  let pending=Promise.resolve();
+  const measure=precision=>selections=>{
+    const current=pending.then(()=>run(precision,selections));
+    pending=current;
+    return current;
+  };
+  const run=async(precision,selections)=>{
+    const gear=prepareGearLoadout({selections,equipment:input.equipment,loadout:input.loadout,specId:input.specId});
+    const body={spec:input.spec,...input.encounter,actionListMode:"native",talentLoadout:input.activeTalentLoadout,
+      armory:{profile:input.profile,specializations:input.specializations,equipment:gear.equipment},
+      ...(gear.changes.length?{gearChanges:gear.changes}:{}),precision};
+    const t=performance.now();
+    const key=digest(body);
+    hash+=performance.now()-t;
+    let score;
+    if(worker){
+      const start=performance.now();
+      const response=await fetch(worker+"/v1/wow/rotation/simulations",{method:"POST",
+        headers:{"content-type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(210000)});
+      const dto=await response.json();
+      if(!response.ok) throw Error("worker HTTP "+response.status+" at "+records.length+" "+String(dto.code??dto.error?.code??"").slice(0,64));
+      score=nativeGearSimulationMeasurement(dto);
+      transport+=performance.now()-start;
+    }else{
+      const answer=saved.records[records.length];
+      assert.equal(answer?.key,key,"SimC request "+records.length);
+      score=answer.score;
+    }
+    fights+=score.iterations;
+    records.push({key,score});
+    if(worker && records.length%10===0) console.error("measured",records.length,fights);
+    return score;
+  };
+  const t=performance.now();
+  let step,turns=0;
+  do{
+    step=await assembleAuctionGear({...input,searchId:"private-recording",signal,objective:"dps",maxNewSimulations:32,
+      checkpoint:step?.checkpoint,simulate:measure("auction-candidate"),
+      ...(mode==="full"?{recheckEquipment:measure("auction-finalist")}:{quickProbe:measure("auction-quick-32")})});
+    assert(++turns<1000);
+  }while(mode==="full" ? !step.result.exhaustiveComplete : !step.checkpoint.exhausted);
+  const elapsed=performance.now()-t;
+  const r=step.result;
+  const winners=digest([r.bestDpsConfirmed,r.bestValueConfirmed,r.bestConfirmed,r.purchases,r.spentCopper,r.comparison]);
+  if(worker)writeFileSync(file,JSON.stringify({records,winners}),{flag:"wx",mode:0o600});
+  else{assert.equal(records.length,saved.records.length);assert.equal(winners,saved.winners)}
+  return {offers:input.options.length,empty,mode,turns,calls:records.length,fights,winners,
+    confirmed:[!!r.bestDpsConfirmed,!!r.bestValueConfirmed],elapsed,transport,hash,search:elapsed-transport-hash};
+}
+const rows=[];
+for(let i=worker?0:-2;i<(worker?1:Number(repeats));i++){const row=await trial();if(i>=0)rows.push(row)}
+const report={...rows[0],trials:rows.length};
+for(const key of ["elapsed","transport","hash","search"]) report[key]=+rows.map(row=>row[key]).sort((a,b)=>a-b)[Math.floor(rows.length/2)].toFixed(3);
+console.log(JSON.stringify(report));
