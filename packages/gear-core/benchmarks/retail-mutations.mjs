@@ -11,6 +11,14 @@ const root=fileURLToPath(new URL("../",import.meta.url));
 const web=join(root,"../../apps/web");
 const work=mkdtempSync(join(tmpdir(),"retail-gear-"));
 const cases=[
+  ["enhancements","if total > limit","if total >= limit","rust/enhancements"],
+  ["enhancements","count as f64 > cap","count as f64 >= cap","rust/enhancements"],
+  ["enhancements","singles.into_iter().take(4)","singles.into_iter().take(3)","rust/enhancements"],
+  ["enhancements","row[1] - row[2]","row[1] + row[2]","rust/order"],
+  ["enhancements","gain / row[1]","gain * row[1]","rust/order"],
+  ["catalog","level >= required","level > required","rust/catalog"],
+  ["catalog","33.63146077","43.63146077","rust/catalog"],
+  ["results","x / (a - base) - y / (b - base)","y / (b - base) - x / (a - base)","rust/enhancements"],
   ["retail","if price > remaining","if price >= remaining","rust/traversal"],
   ["prices","if used >= stock","if used > stock","rust/prices"],
   ["retail_equip","spec == 72 && matches!(sub, 1","spec == 72 && matches!(sub, 0","rust/specs"],
