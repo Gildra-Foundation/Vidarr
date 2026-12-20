@@ -77,3 +77,18 @@ class Fights(TestCase):
                         self.assertIsNone(actual)
                     else:
                         self.assertEqual((dps,bool(saves),avg,avg-base,value,error),actual)
+
+    def test_set_control_matches_reference(self):
+        from unittest.mock import patch
+        from collections import Counter
+        from set_effects import summarize
+        from test_set_effects import control
+        rng=Random(501)
+        def series():
+            return [rng.random()*400 for _ in range(750)]
+        data=(dict(gained=control(3,series()),lost=control(520,series())),series(),series(),
+              Counter({520:2}),Counter({3:2}))
+        with patch.object(gear_core,"library",return_value=None):
+            reference=summarize(*data)
+        with patch("statistics.mean",side_effect=AssertionError("Python set estimator")):
+            self.assertEqual(reference,summarize(*data))

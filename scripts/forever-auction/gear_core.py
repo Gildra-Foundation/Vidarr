@@ -570,3 +570,14 @@ def admit(player, rows, equipped=False):
         if not valid:
             raise ValueError("Baseline violates weapon or unique-equipped restrictions")
     return [Worn(*v) for v in accepted if v]
+
+
+def set_effects(baseline,winner,before,after):
+    values = array("d",baseline)
+    for row in (winner,before,after):
+        values.extend(row)
+    return _numbers(7,values,[6],3)
+
+
+def scenario(values,base):
+    return _numbers(7,values,[7,base],2)

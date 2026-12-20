@@ -135,6 +135,12 @@ pub fn run(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
             out,
         ),
         ([5., args @ ..], out) => decide(args, data, out),
+        ([6.], out) => contribution(data, out),
+        ([7., base], [dps, gain]) => {
+            *dps = mean(data)?;
+            *gain = *dps - base;
+            Ok(2)
+        }
         _ => Err(()),
     }
 }
@@ -249,4 +255,70 @@ fn decide(args: &[f64], data: &[f64], out: &mut [f64]) -> Result<usize> {
         error,
     ]);
     Ok(6)
+}
+
+fn contribution(data: &[f64], out: &mut [f64]) -> Result<usize> {
+    if data.len() < 8 || data.len() % 4 != 0 || out.len() != 3 {
+        return Err(());
+    }
+    let n = data.len() / 4;
+    let (active, control) = data.split_at(2 * n);
+    let mut without = Vec::with_capacity(n);
+    let mut effects = Vec::with_capacity(n);
+    for j in 0..n {
+        let off = control[n + j] - control[j];
+        without.push(off);
+        effects.push((active[n + j] - active[j]) - off);
+    }
+    let (gain, sd) = moments(&effects, true)?;
+    out.copy_from_slice(&[gain, sd / (n as f64).sqrt(), mean(&without)?]);
+    Ok(3)
+}
+
+pub fn sets(op: u32, config: &[u8], data: &[u8]) -> crate::exchange::Check<Vec<u8>> {
+    use crate::exchange::{encode, parse};
+    use serde_json::Value;
+    if op == 21 {
+        let items: Vec<Value> = parse(data)?;
+        let mut counts = Vec::<(Value, u64)>::new();
+        for item in items {
+            let key = if item["setId"].as_u64().unwrap_or(0) > 0 {
+                &item["setId"]
+            } else {
+                &item["setName"]
+            };
+            if key.is_null() || key == "" {
+                continue;
+            }
+            if let Some((_, n)) = counts.iter_mut().find(|(k, _)| k == key) {
+                *n += 1
+            } else {
+                counts.push((key.clone(), 1))
+            }
+        }
+        return encode(&counts);
+    }
+    let rules: Value = parse(config)?;
+    let (before, after): (Vec<(Value, u64)>, Vec<(Value, u64)>) = parse(data)?;
+    let pieces = |rows: &[(Value, u64)], key: &Value| {
+        rows.iter().find(|(k, _)| k == key).map_or(0, |(_, n)| *n)
+    };
+    for (key, _) in before.iter().chain(&after) {
+        let (a, b) = (pieces(&before, key), pieces(&after, key));
+        let crosses = |n| a.min(b) < n && n <= a.max(b);
+        let id = key
+            .as_str()
+            .map(str::to_string)
+            .unwrap_or_else(|| key.to_string());
+        if (key == 261 && crosses(4))
+            || rules[&id]["unsupportedCounts"]
+                .as_array()
+                .is_some_and(|thresholds| {
+                    thresholds.iter().any(|n| n.as_u64().is_some_and(crosses))
+                })
+        {
+            return encode(&true);
+        }
+    }
+    encode(&false)
 }

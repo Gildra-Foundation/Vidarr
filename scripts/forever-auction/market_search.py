@@ -749,8 +749,12 @@ def _search(scorer, document, request, player, book, budget, native, options, st
         base = mean(scores[0])
         row = dict(**preset,baselineDps=base)
         for label,values in zip(labels,scores[1:],strict=True):
-            damage = mean(values)
-            row[label] = dict(dps=damage,gain=damage-base)
+            if native:
+                damage,gain = gear_core.scenario(values,base)
+            else:
+                damage = mean(values)
+                gain = damage-base
+            row[label] = dict(dps=damage,gain=gain)
         status["comparisons"].append(row)
     if set_bundle is not None:
         from set_effects import compare_winners
