@@ -13,6 +13,9 @@ class ShadowTests(unittest.TestCase):
         for paired in (True, False):
             self.assertEqual(leaders(self.base, rows, [500, 5, 400], paired), (2, 1))
             self.assertEqual(screen(self.base, rows, [500, 5, 400], 32, paired), [0, 1, 2])
+            separated = [[170.] * 750, [122.] * 750, [101.] * 750]
+            self.assertEqual(leaders(self.base, separated, [500, 5, 400], paired), (0, 1))
+            self.assertEqual(screen(self.base, separated, [500, 5, 400], 32, paired), [0, 1])
             self.assertEqual(leaders(self.base, [self.base], [1], paired), (None, None))
 
     def test_unseen_suffix_can_win(self):
