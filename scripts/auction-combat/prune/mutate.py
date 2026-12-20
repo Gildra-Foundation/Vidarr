@@ -48,6 +48,12 @@ if __name__ == "__main__":
         ("upper < peak and", "True and"), ("upper < rate*cost", "True"),
         ("upper < peak and", "upper <= peak and"),
     ])
+    check(ROOT, "branches", "test_branches", [
+        ("x.state is None or ", ""), ("x.cost <= 0", "x.cost < 0"),
+        ("not x.display and ", ""), ("or not x.available", ""),
+        ("rows[j].cost < x.cost", "rows[j].cost <= x.cost"),
+        ("x.scores != rows[j].scores", "False"),
+    ])
     check(SERVER, "neck_equivalence", "test_neck_equivalence", [
         ("checksum(Path(binary)) == SCORER", "True"),
         ('"itemSwap" in actor', "False"), ('"database" in actor', "False"),
