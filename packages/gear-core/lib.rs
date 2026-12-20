@@ -13,6 +13,7 @@ mod fights;
 #[cfg(not(target_arch = "wasm32"))]
 mod forever;
 mod prices;
+mod results;
 mod retail;
 mod weights;
 type Result<T> = std::result::Result<T, ()>;
@@ -51,6 +52,9 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         14 => weights::estimate(data, args, out),
         15 => weights::order(data, args, out),
         16 => weights::pareto(data, out),
+        17 => results::compare(data, out),
+        18 => results::observe(data, args, out),
+        19 => results::screen(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]

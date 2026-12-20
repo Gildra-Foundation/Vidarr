@@ -181,22 +181,26 @@ type EquipmentOptions = (best: EquipmentLeaders["best"]) => AuctionGearOption[];
 
 export function observeAuctionEquipment(leaders: EquipmentLeaders, selection: AuctionGearOption[], simulation: GearPlanSimulation,
   optionsFor: EquipmentOptions, objective?: "value" | "dps") {
-  const cost = auctionPlanCost(selection), key = selectionKey(selection);
-  const preferred = (best: typeof leaders.best | null) => !best || simulation.dps > best.simulation.dps ||
-    simulation.dps === best.simulation.dps && (cost < auctionPlanCost(optionsFor(best)) ||
-      cost === auctionPlanCost(optionsFor(best)) && key < best.optionIds.slice().sort().join("|"));
+  const cost = auctionPlanCost(selection);
+  const prior = new Float64Array(9);
+  let key: string | undefined;
+  [leaders.best,leaders.bestDpsConfirmed,leaders.bestValueConfirmed].forEach((old,i) => {
+    if (!old) return;
+    const tied = old.simulation.dps === simulation.dps;
+    prior[3*i] = old.simulation.dps;
+    if (tied || i === 2) prior[3*i+1] = auctionPlanCost(optionsFor(old));
+    if (tied && cost === prior[3*i+1]) {
+      key ??= selectionKey(selection);
+      prior[3*i+2] = Number(key < old.optionIds.slice().sort().join("|"));
+    }
+  });
+  const [peak,confirmed,dps,value] = gearNumbers(18,prior,[leaders.baseline.dps,leaders.baseline.dpsError,
+    simulation.dps,simulation.dpsError,cost],4);
   const best = { optionIds: selection.map(option => option.id), simulation };
-  if (preferred(leaders.best)) leaders.best = best;
-  const comparison = compareGearSimulationResults(leaders.baseline, simulation);
-  if (comparison.deltaDps > 0 && comparison.uncertainty.significant) {
-    const previous = leaders.bestValueConfirmed ?? null;
-    // Both scores use the same measured whole-set gain and exact lot cost.
-    const value = cost / (simulation.dps - leaders.baseline.dps);
-    const priorValue = previous ? auctionPlanCost(optionsFor(previous)) / (previous.simulation.dps - leaders.baseline.dps) : Infinity;
-    if (value < priorValue || value === priorValue && preferred(previous)) leaders.bestValueConfirmed = best;
-    if (preferred(leaders.bestDpsConfirmed ?? null)) leaders.bestDpsConfirmed = best;
-    leaders.bestConfirmed = objective === "value" ? leaders.bestValueConfirmed! : leaders.bestDpsConfirmed!;
-  }
+  if (peak) leaders.best = best;
+  if (value) leaders.bestValueConfirmed = best;
+  if (dps) leaders.bestDpsConfirmed = best;
+  if (confirmed) leaders.bestConfirmed = objective === "value" ? leaders.bestValueConfirmed! : leaders.bestDpsConfirmed!;
 }
 
 export function auctionEquipmentWinners(leaders: EquipmentLeaders, optionsFor: EquipmentOptions,
@@ -812,23 +816,15 @@ export async function assembleAuctionGear(input: PlannerInput & {
     }));
     // A noisy first pass competes on both objectives. Only ordinary
     // measurements may become published leaders or seed a full continuation.
-    const radius = (score: GearPlanSimulation) => 3 * Math.max(score.dpsError, 0.1 * score.dps / Math.sqrt(score.iterations));
-    const baseline = checkpoint.baseline, baselineLower = baseline.dps - radius(baseline), baselineUpper = baseline.dps + radius(baseline);
-    const peak = checkpoint.bestDpsConfirmed?.simulation ?? baseline, value = checkpoint.bestValueConfirmed;
-    let dpsFloor = Math.max(baselineLower, peak.dps - radius(peak));
-    let valueFloor = value ? Math.max(0, value.simulation.dps - radius(value.simulation) - baselineUpper) / auctionPlanCost(optionsFor(value)) : 0;
-    for (const { score, price } of probes) {
-      const lower = score.dps - radius(score);
-      dpsFloor = Math.max(dpsFloor, lower);
-      valueFloor = Math.max(valueFloor, (lower - baselineUpper) / price);
-    }
-    let discarded = 0;
-    for (const { selection, score, price } of probes) {
-      const upper = score.dps + radius(score);
-      if (upper >= dpsFloor || (upper - baselineLower) / price >= valueFloor) measureSelection(selection);
-      else discarded++;
-    }
-    return discarded;
+    const fields = (m: GearPlanSimulation) => [m.dps,m.dpsError,m.iterations];
+    const value = checkpoint.bestValueConfirmed;
+    const config = [...fields(checkpoint.baseline),...fields(checkpoint.bestDpsConfirmed?.simulation ?? checkpoint.baseline)];
+    if (value) config.push(...fields(value.simulation),auctionPlanCost(optionsFor(value)));
+    const rows = new Float64Array(probes.length*4);
+    probes.forEach(({score,price},i) => rows.set([...fields(score),price],4*i));
+    const survivors = gearNumbers(19,rows,config,probes.length);
+    for (const index of survivors) measureSelection(probes[index].selection);
+    return probes.length - survivors.length;
   };
   const commitWindow = async () => {
     const discarded = quickQueue.length ? await screenQuickWindow() : 0;

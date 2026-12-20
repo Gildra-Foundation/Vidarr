@@ -1,3 +1,4 @@
+import { gearNumbers, numericField } from "./auctionGearCore";
 import { readAuctionWeights } from "./auctionGearWeights";
 import { supportedAuctionModifiers } from "./gearItemModifiers";
 import { createHash } from "node:crypto";
@@ -147,20 +148,14 @@ export function compareGearSimulationResults(
   baseline: { dps: number; dpsError: number; confidence: number },
   candidate: { dps: number; dpsError: number; confidence: number },
 ) {
-  if (![baseline.dps, baseline.dpsError, candidate.dps, candidate.dpsError].every(Number.isFinite) || baseline.dps <= 0 || candidate.dps <= 0) {
-    throw new Error("invalid_simulation_result");
-  }
-  const deltaDps = candidate.dps - baseline.dps;
-  const deltaPercent = deltaDps / baseline.dps * 100;
-  const marginDps = 1.96 * Math.hypot(Math.max(0, baseline.dpsError), Math.max(0, candidate.dpsError));
-  return {
-    baselineDps: baseline.dps,
-    candidateDps: candidate.dps,
-    deltaDps,
-    deltaPercent,
-    confidence: Math.min(baseline.confidence || 95, candidate.confidence || 95),
-    uncertainty: { marginDps: Math.ceil(marginDps), marginPercent: marginDps / baseline.dps * 100, significant: Math.abs(deltaDps) > marginDps },
-  };
+  const values = gearNumbers(17,new Float64Array([
+    numericField(baseline.dps), numericField(baseline.dpsError), baseline.confidence || 95,
+    numericField(candidate.dps), numericField(candidate.dpsError), candidate.confidence || 95,
+  ]),[],6);
+  if (!values.length) throw new Error("invalid_simulation_result");
+  const [deltaDps,deltaPercent,confidence,marginDps,marginPercent,significant] = values;
+  return { baselineDps: baseline.dps, candidateDps: candidate.dps, deltaDps, deltaPercent, confidence,
+    uncertainty: {marginDps, marginPercent, significant: Boolean(significant)} };
 }
 
 export function candidateLoadoutItem(candidate: GearCandidate): GearLoadoutItem {
