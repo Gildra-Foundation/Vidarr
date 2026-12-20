@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Upgrade only selection/queue code on an existing, verified Forever DEV release.
+# Upgrade selection/queue code and optionally install the reviewed DEV auction scorer.
 set -euo pipefail
 root=/opt/wowarcana-dev/forever-auction
 container=wowarcana-dev-forever-market-1
@@ -19,7 +19,10 @@ git diff --exit-code --quiet "$old" "$rev" -- scripts/forever-auction \
   ':!scripts/forever-auction/owned_items.py' ':!scripts/forever-auction/player_gear.py' \
   ':!scripts/forever-auction/reference_calibrate.py' ':!scripts/forever-auction/set_effects.py' \
   ':!scripts/forever-auction/stat_corners.py' ':!scripts/forever-auction/stat_curves.py' \
-  ':!scripts/forever-auction/benchmark_worker.py'
+  ':!scripts/forever-auction/benchmark_worker.py' ':!scripts/forever-auction/precalibration.py' \
+  ':!scripts/forever-auction/pair_release.py' ':!scripts/forever-auction/reference/auction-*' \
+  ':!scripts/forever-auction/reference/auction.pprof' ':!scripts/forever-auction/reference/score-only.patch' \
+  ':!scripts/forever-auction/reference/build.sh' ':!scripts/forever-auction/reference/build-auction.sh'
 sudo -n cmp -s "$root/db.json" "$db"
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
@@ -33,6 +36,17 @@ for dir in engine reference-engine raid-engine; do
     sudo -n cp -a "$root/releases/$old/$dir" "$src/"
     sudo -n chown -R "$(id -u):$(id -g)" "$src/$dir"
 done
+# Stage only an explicitly selected and digest-checked scorer. Keep the
+# known-good reference scorer, paired comparator and raid bundle untouched.
+if [[ -n ${3:-} ]]; then
+    install -m 0755 "$(realpath "$3")" "$src/reference-engine/score-auction"
+fi
+(cd "$src" && python3 -B -c '
+from pathlib import Path
+from pair_release import auction_executable, effect_revision
+bundle=Path("reference-engine")
+effect_revision(bundle,require_raids=True)
+print("DEV market scorer",auction_executable(bundle).name)')
 docker run --rm --cpus=2 --memory=1300m --network none --read-only --user 65534:65534 \
   --cap-drop=ALL --security-opt no-new-privileges --tmpfs /tmp:rw,size=80m,mode=1777 \
   -e GILDRA_GEAR_REQUIRED=1 -e PYTHONDONTWRITEBYTECODE=1 -e GOMAXPROCS=2 -v "$tmp:/repo:ro" -w /repo/scripts/forever-auction \
