@@ -13,46 +13,58 @@ import time
 
 def measure(binary, profile, n, capture, lean):
     with tempfile.TemporaryDirectory() as work:
-        report = Path(work)/"result.json"
-        trace = Path(work)/"samples"
-        env = dict(os.environ, GILDRA_SIMC_BATCH_SINGLE_INIT="1")
-        if capture:
-            env["GILDRA_SIMC_CAPTURE"] = str(trace)
-        args = [str(binary.resolve()), str(profile.resolve()), "threads=1", "profileset_work_threads=0",
-                "profileset_init_threads=1", f"iterations={n}", "fixed_time=1", "vary_combat_length=0",
-                "desired_targets=1", "max_time=120", "deterministic=1", "calculate_scale_factors=0",
-                "report_details=0", "fight_style=Patchwerk", f"json={report},version=2,full_states=0"]
-        if lean:
-            args += ["buff_uptime_timeline=0", "buff_stack_uptime_timeline=0"]
-        start = time.perf_counter()
-        subprocess.run(args, cwd=work, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True, timeout=220)
-        elapsed = time.perf_counter()-start
-        result = json.loads(report.read_bytes())
-        sim = result["sim"]
-        stats = sim["statistics"]
-        dps = sim["players"][0]["collected_data"]["dps"]
-        if sim["options"]["iterations"] != n or sim["options"]["confidence"] != 0.95 or dps["count"] != n-1:
-            raise ValueError("Invalid sample count or confidence")
-        scores = {"base": (dps["mean"], dps["mean_std_dev"])}
-        for row in sim.get("profilesets", {}).get("results", []):
-            if row["iterations"] != n or row["name"] in scores:
-                raise ValueError("Invalid batch")
-            scores[row["name"]] = (row["mean"], row["mean_stddev"])
-        for mean, error in scores.values():
-            if not (math.isfinite(mean) and math.isfinite(error) and mean > 0 and error >= 0):
-                raise ValueError("Incomplete statistics")
-        measurements = [result["git_revision"], scores, stats["total_events_processed"]]
-        samples = {}
-        if capture:
-            for line in trace.read_text().splitlines():
-                name, index, seed, count, value = line.split()
-                rows = samples.setdefault(name, [])
-                if int(index) != len(rows) or int(count) != len(rows):
-                    raise ValueError("Missing or repeated sample")
-                rows.append((int(seed), float.fromhex(value)))
-            if samples.keys() != scores.keys() or any(len(group) != n for group in samples.values()):
-                raise ValueError("Incomplete trace")
-        return measurements, samples, [elapsed, stats["elapsed_cpu_seconds"], stats["init_time_seconds"]]
+        return native_run(binary, profile, n, capture, lean, work)
+
+
+def native_run(binary, profile, n, capture, lean, work, *, experiment=None, skip=0, seed=None):
+    report = Path(work)/"result.json"
+    trace = Path(work)/"samples"
+    trace.unlink(missing_ok=True)
+    env = dict(os.environ, GILDRA_SIMC_BATCH_SINGLE_INIT="1")
+    for mode in ("SAVE","LOAD","CAPTURE"):
+        env.pop("GILDRA_SIMC_"+mode,None)
+    if experiment:
+        env["GILDRA_SIMC_"+experiment]="1"
+    if capture:
+        env["GILDRA_SIMC_CAPTURE"] = str(trace)
+    args = [str(binary.resolve()), str(profile.resolve()), "threads=1", "profileset_work_threads=0",
+            "profileset_init_threads=1", f"iterations={n}", "fixed_time=1", "vary_combat_length=0",
+            "desired_targets=1", "max_time=120", "deterministic=1", "calculate_scale_factors=0",
+            "report_details=0", "fight_style=Patchwerk", f"json={report},version=2,full_states=0"]
+    if seed:
+        args.append(f"seed={seed}")
+    if lean:
+        args += ["buff_uptime_timeline=0", "buff_stack_uptime_timeline=0"]
+    start = time.perf_counter()
+    subprocess.run(args, cwd=work, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True, timeout=220)
+    elapsed = time.perf_counter()-start
+    result = json.loads(report.read_bytes())
+    sim = result["sim"]
+    stats = sim["statistics"]
+    dps = sim["players"][0]["collected_data"]["dps"]
+    if sim["options"]["iterations"] != n or sim["options"]["confidence"] != 0.95 or dps["count"] != n-1:
+        raise ValueError("Invalid sample count or confidence")
+    scores = {"base": (dps["mean"], dps["mean_std_dev"])}
+    for row in sim.get("profilesets", {}).get("results", []):
+        if row["iterations"] != n or row["name"] in scores:
+            raise ValueError("Invalid batch")
+        scores[row["name"]] = (row["mean"], row["mean_stddev"])
+    for mean, error in scores.values():
+        if not (math.isfinite(mean) and math.isfinite(error) and mean > 0 and error >= 0):
+            raise ValueError("Incomplete statistics")
+    measurements = [result["git_revision"], scores, stats["total_events_processed"]]
+    samples = {}
+    if capture:
+        for line in trace.read_text().splitlines():
+            name, index, seed, count, value = line.split()
+            rows = samples.setdefault(name, [])
+            expected = 0 if not rows else skip+len(rows)
+            if int(index) != expected or int(count) != expected:
+                raise ValueError("Missing or repeated sample")
+            rows.append((int(seed), float.fromhex(value)))
+        if samples.keys() != scores.keys() or any(len(group) != n-skip for group in samples.values()):
+            raise ValueError("Incomplete trace")
+    return measurements, samples, [elapsed, stats["elapsed_cpu_seconds"], stats["init_time_seconds"]]
 
 
 def main():
