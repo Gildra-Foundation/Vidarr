@@ -30,9 +30,20 @@ Date.now=()=>epoch;
 const digest=value=>createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const saved=worker?undefined:JSON.parse(readFileSync(file,"utf8"));
 const signal=new AbortController().signal;
+const weights=process.env.GEAR_TEST_WEIGHTS;
+const owner=digest("private-retail-calibration-control");
+const headers={"content-type":"application/json","x-gildra-auction-search":"1"};
+if(weights)assert(worker && ["cold","warm"].includes(weights));
+async function prepare(){
+  const {warmNativeBaseline}=await load("auctionGearWarmup");
+  const t=performance.now();
+  assert(await warmNativeBaseline(worker,owner,input.spec,input.encounter,input,signal),"Worker could not prepare the baseline");
+  return performance.now()-t;
+}
 async function trial(){
   const records=[];
-  let transport=0,hash=0,fights=0;
+  let transport=0,hash=0,fights=0,reused=0,probes=0;
+  const preparationMs=weights==="warm"?await prepare():0;
   // Both live and replay use the same serial worker. A quick screen submits
   // a whole window concurrently, so preserve submission order on both paths.
   let pending=Promise.resolve();
@@ -52,11 +63,20 @@ async function trial(){
     let score;
     if(worker){
       const start=performance.now();
+      const calibrate=weights && !gear.changes.length && precision==="auction-candidate";
       const response=await fetch(worker+"/v1/wow/rotation/simulations",{method:"POST",
-        headers:{"content-type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(210000)});
+        headers:calibrate?{...headers,"x-gildra-auction-weights":"1","x-gildra-auction-owner":owner}:headers,
+        body:JSON.stringify(body),signal:AbortSignal.timeout(210000)});
       const dto=await response.json();
       if(!response.ok) throw Error("worker HTTP "+response.status+" at "+records.length+" "+String(dto.code??dto.error?.code??"").slice(0,64));
       score=nativeGearSimulationMeasurement(dto);
+      if(calibrate){
+        assert(score.auctionWeightsV1 && !probes,"missing or duplicate baseline calibration");
+        probes=input.encounter.targets>1 || input.encounter.fightLengthSeconds>120 ? 17*32 : 16*100;
+        const hit=response.headers.get("x-gildra-auction-reused")==="1";
+        assert.equal(hit,weights==="warm");
+        if(hit)reused=probes+score.iterations;
+      }
       transport+=performance.now()-start;
     }else{
       const answer=saved.records[records.length];
@@ -77,11 +97,13 @@ async function trial(){
     assert(++turns<1000);
   }while(mode==="full" ? !step.result.exhaustiveComplete : !step.checkpoint.exhausted);
   const elapsed=performance.now()-t;
+  if(weights)assert(probes>0,"planner did not request the baseline");
   const r=step.result;
   const winners=digest([r.bestDpsConfirmed,r.bestValueConfirmed,r.bestConfirmed,r.purchases,r.spentCopper,r.comparison]);
   if(worker)writeFileSync(file,JSON.stringify({records,winners}),{flag:"wx",mode:0o600});
   else{assert.equal(records.length,saved.records.length);assert.equal(winners,saved.winners)}
   return {offers:input.options.length,empty,mode,turns,calls:records.length,fights,winners,
+    ...(weights?{probes,reused,preparationMs,afterClick:fights+probes-reused}:{}),
     confirmed:[!!r.bestDpsConfirmed,!!r.bestValueConfirmed],elapsed,transport,hash,search:elapsed-transport-hash};
 }
 const rows=[];
