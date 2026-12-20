@@ -1,0 +1,10 @@
+--- a/engine/sim/event_manager.cpp
++++ b/engine/sim/event_manager.cpp
+@@ -320,0 +321,4 @@
++    // Every queued event is allocated and unrecycled. Its original queue
++    // time remains valid even when reschedule_time changes.
++    const auto slice = ( e->time.total_millis() >> wheel_shift ) & wheel_mask;
++    timing_wheel[ slice ] = nullptr;
+@@ -326,2 +329,0 @@
+-  // Clear Timing Wheel
+-  timing_wheel.assign( timing_wheel.size(), nullptr );
