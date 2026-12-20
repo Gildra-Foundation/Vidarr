@@ -34,3 +34,13 @@ test("Rust assigns one descriptor per exact variant and counts unsupported offer
   ]);
   assert.deepEqual(Array.from(gearNumbers(70,data,[100,5],11)),[4,1,1,0,-1,2,5,7]);
 });
+
+test("Variant keys remain byte-identical to persisted keys without mutating provider arrays",async()=>{
+  const {createHash}=await import("node:crypto");
+  for (const bonusIds of [[],[8],[3,2]]) for (const modifiers of [[],[{type:9,value:88}],[{type:28,value:7},{type:9,value:88}]]) {
+    const offer={itemId:2671,contextId:31,bonusIds,modifiers}, before=structuredClone(offer);
+    const value=JSON.stringify([2671,31,[...bonusIds].sort((a,b)=>a-b),[...modifiers].sort((a,b)=>a.type-b.type)]);
+    assert.equal(auctionVariantKey(offer),"auction:"+createHash("sha256").update(value).digest("hex").slice(0,32));
+    assert.deepEqual(offer,before);
+  }
+});
