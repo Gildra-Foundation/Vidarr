@@ -103,7 +103,17 @@ fn quote_one_stack_or_distinct_lots() {
     assert!(quotes(&[1., 4., 0.], &[15.], &mut out).is_err());
 }
 
+type Supply = (u64, u64, u64, u64);
+#[derive(Default)]
+struct Payment {
+    items: Vec<(usize, usize)>,
+    spare: std::collections::HashMap<usize, usize>,
+    lines: Vec<Supply>,
+}
+
 struct Market<'a> {
+    shared: bool,
+    offers: &'a [Vec<Supply>],
     budget: u64,
     rows: &'a [f64],
     prices: &'a [f64],
@@ -137,6 +147,8 @@ impl<'a> Market<'a> {
         }
         Ok(Self {
             budget,
+            shared: false,
+            offers: &[],
             rows,
             prices,
             original,
@@ -172,58 +184,130 @@ impl<'a> Market<'a> {
     // Reserve exact owned copies first. A spare enchanted copy can be overwritten
     // for an upgrade, but can never count as a free unenchanted item.
     fn price(&self, g: &Gear) -> Option<u64> {
+        self.settle(g, None)
+    }
+
+    fn settle(&self, g: &Gear, mut receipt: Option<&mut Payment>) -> Option<u64> {
         let mut total = 0;
-        let mut products = [0; SLOTS];
-        let mut product_count = 0;
+        let mut goods = [(0usize, 0usize); SLOTS];
+        let mut classes = 0;
         for (j, &i) in g.iter().enumerate() {
             if i == 0 {
                 continue;
             }
             let x = self.row(i);
+            let variant = x[VARIANT] as usize;
             if g[..j].iter().any(|&v| self.row(v)[VARIANT] == x[VARIANT]) {
                 continue;
             }
-            let (mut surplus, mut bare, mut upgrades) = (x[STOCK] as usize, 0usize, 0usize);
+            let mut spare = x[STOCK] as usize;
+            let (mut bare, mut upgrades) = (0, 0usize);
             for (k, &v) in g.iter().enumerate().skip(j) {
-                let r = self.row(v);
-                if r[VARIANT] != x[VARIANT] {
+                let row = self.row(v);
+                if row[VARIANT] != x[VARIANT] {
                     continue;
                 }
-                if g[..k].iter().filter(|&&w| w == v).count() < r[OWNED] as usize {
-                    surplus = surplus.checked_sub(1)?;
-                } else if r[ENCHANT] == 0. {
+                if g[..k].iter().filter(|&&w| w == v).count() < row[OWNED] as usize {
+                    spare = spare.checked_sub(1)?;
+                } else if row[ENCHANT] == 0. {
                     bare += 1
                 } else {
-                    let group = r[PRODUCT] as usize;
-                    if group == 0 {
-                        return None;
-                    }
-                    let used = products[..product_count]
-                        .iter()
-                        .filter(|&&v| v == group)
-                        .count();
-                    let unit = *self.prices.get((group - 1) * SLOTS + used)?;
+                    upgrades += 1
+                }
+            }
+            if let Some(bill) = receipt.as_deref_mut() {
+                if spare > 0 {
+                    bill.spare.insert(variant, spare);
+                }
+            }
+            let need = bare + upgrades.saturating_sub(spare);
+            if need > 0 {
+                if need > 2 {
+                    return None;
+                }
+                let price = x[if need == 1 { ONE } else { TWO }];
+                if price < 0. {
+                    return None;
+                }
+                total += price as u64;
+                if total > self.budget {
+                    return None;
+                }
+                if let Some(bill) = receipt.as_deref_mut() {
+                    bill.items.push((variant, need));
+                }
+            }
+        }
+        // Group purchases by the first occurrence of each exact equipped
+        // instance. Distinct scroll groups can draw on the same physical supply.
+        for (j, &i) in g.iter().enumerate() {
+            if i == 0 || g[..j].contains(&i) {
+                continue;
+            }
+            let row = self.row(i);
+            if row[ENCHANT] == 0. {
+                continue;
+            }
+            let count = g[j..]
+                .iter()
+                .filter(|&&x| x == i)
+                .count()
+                .saturating_sub(row[OWNED] as usize);
+            if count == 0 {
+                continue;
+            }
+            let group = (row[PRODUCT] as usize).checked_sub(1)?;
+            let pos = goods[..classes]
+                .iter()
+                .position(|&(v, _)| v == group)
+                .unwrap_or_else(|| {
+                    goods[classes] = (group, 0);
+                    classes += 1;
+                    classes - 1
+                });
+            goods[pos].1 += count;
+        }
+        if classes == 0 {
+            return Some(total);
+        }
+        if !self.shared && receipt.is_none() {
+            for &(group, count) in &goods[..classes] {
+                for &unit in self.prices.get(group * SLOTS..group * SLOTS + count)? {
                     if unit < 0. {
                         return None;
                     }
                     total += unit as u64;
-                    products[product_count] = group;
-                    product_count += 1;
-                    upgrades += 1;
                 }
             }
-            let need = bare + upgrades.saturating_sub(surplus);
-            if need > 0 {
-                if need > 2 || x[if need == 1 { ONE } else { TWO }] < 0. {
+        } else {
+            let mut used = std::collections::HashMap::new();
+            for &(group, mut count) in &goods[..classes] {
+                for &(price, id, qty, product) in self.offers.get(group)? {
+                    let taken = used.entry(id).or_insert(0u64);
+                    let n = (count as u64).min(qty.checked_sub(*taken)?);
+                    if n == 0 {
+                        continue;
+                    }
+                    let line = n.checked_mul(price)?;
+                    total = total.checked_add(line)?;
+                    if total > self.budget {
+                        return None;
+                    }
+                    *taken += n;
+                    if let Some(bill) = receipt.as_deref_mut() {
+                        bill.lines.push((id, product, n, line));
+                    }
+                    count -= n as usize;
+                    if count == 0 {
+                        break;
+                    }
+                }
+                if count > 0 {
                     return None;
                 }
-                total += x[if need == 1 { ONE } else { TWO }] as u64;
-            }
-            if total > self.budget {
-                return None;
             }
         }
-        Some(total)
+        (total <= self.budget).then_some(total)
     }
 }
 
@@ -603,7 +687,8 @@ fn full(m: &Market, args: &[f64], out: &mut [f64]) -> Result<usize> {
             if stride[j] > 1 && cursor[j + 1..n].iter().all(|&x| x == 0) {
                 if !m.valid(&gear) {
                     rejection = Some(0)
-                } else if m.price(&gear).is_none() {
+                } else if !m.shared && m.price(&gear).is_none() {
+                    // With overlapping supplies a later slot can change purchase order.
                     rejection = Some(1)
                 }
                 if rejection.is_some() {

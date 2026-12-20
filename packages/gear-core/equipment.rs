@@ -351,13 +351,16 @@ struct Prepared {
     all: BTreeMap<usize, Vec<f64>>,
     own: BTreeMap<usize, Vec<f64>>,
     quotes: Vec<[Option<Quote>; 2]>,
-    products: Vec<Vec<(u64, u64, u64, u64)>>,
+    products: Vec<Vec<Supply>>,
+    shared: bool,
 }
 impl Prepared {
     fn market(&self, own: bool) -> Market<'_> {
         let domains = if own { &self.own } else { &self.all };
         Market {
             budget: self.budget,
+            shared: self.shared,
+            offers: &self.products,
             original: self.original,
             rows: &self.rows,
             prices: &self.prices,
@@ -402,6 +405,7 @@ impl Prepared {
             own: BTreeMap::new(),
             quotes: vec![],
             products: vec![],
+            shared: false,
         };
         for (&s, choices) in &domains {
             let original = input.original[s];
@@ -461,7 +465,7 @@ impl Prepared {
                     let mut offers = vec![];
                     for &key in products.iter() {
                         if !supplies.insert(key) {
-                            return Err("Overlapping product classes");
+                            out.shared = true;
                         }
                         offers.extend(input.prices[&key].iter().map(|&(p, id, q)| (p, id, q, key)));
                     }
@@ -662,6 +666,7 @@ pub fn dispatch(op: u32, config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
             encode(&out[..n].iter().map(|v| *v as usize).collect::<Vec<_>>())
         }
         5 => encode(&job.ranges(parse(data)?)),
+        6 => job.receipts(parse(data)?),
         _ => Err("Unknown market operation"),
     }
 }
@@ -669,4 +674,72 @@ pub fn window(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     let [id, own] = data else { return Err(()) };
     let job = lookup(integer(*id)?).map_err(|_| ())?;
     full(&job.market(*own != 0.), args, out)
+}
+
+impl Prepared {
+    fn receipts(&self, gears: Vec<Gear>) -> Check<Vec<u8>> {
+        let market = self.market(false);
+        let mut rows = Vec::with_capacity(gears.len());
+        for g in gears {
+            let in_scope = g.iter().enumerate().all(|(s, &i)| {
+                i == self.original[s]
+                    || self
+                        .all
+                        .get(&s)
+                        .is_some_and(|ids| ids.binary_search_by(|x| (*x as usize).cmp(&i)).is_ok())
+            });
+            if !in_scope || !market.valid(&g) {
+                rows.push((false, None));
+                continue;
+            }
+            let mut bill = Payment::default();
+            let Some(price) = market.settle(&g, Some(&mut bill)) else {
+                rows.push((true, None));
+                continue;
+            };
+            let mut ids = Vec::new();
+            for (variant, n) in bill.items {
+                ids.extend(
+                    &self.quotes[variant][n - 1]
+                        .as_ref()
+                        .ok_or("Missing physical quote")?
+                        .1,
+                );
+            }
+            ids.extend(bill.lines.iter().map(|line| line.0));
+            ids.sort_unstable();
+            let mut changes = Vec::new();
+            for (s, &id) in g.iter().enumerate() {
+                if id == self.original[s] {
+                    continue;
+                }
+                if id == 0 {
+                    changes.push((s, "remove"));
+                    continue;
+                }
+                let row = market.row(id);
+                let variant = row[VARIANT] as usize;
+                // The original instance is retained first. Credit any other
+                // exact copies, then reuse surplus bases only for paid enchants.
+                let pending = (s..SLOTS).filter(|&j| g[j] == id).count();
+                let unchanged = (0..s)
+                    .filter(|&j| g[j] == id && self.original[j] == id)
+                    .count();
+                let spare = bill.spare.entry(variant).or_default();
+                let source = if pending + unchanged <= row[OWNED] as usize {
+                    "owned"
+                } else if row[ENCHANT] != 0. && *spare > 0 {
+                    *spare -= 1;
+                    "owned"
+                } else if row[ONE] == 0. {
+                    "loot"
+                } else {
+                    "market"
+                };
+                changes.push((s, source));
+            }
+            rows.push((true, Some((price, ids, bill.lines, changes))));
+        }
+        encode(&rows)
+    }
 }

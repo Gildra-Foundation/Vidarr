@@ -369,3 +369,41 @@ class Prepared(Market):
         result = exchange(4, self.handle, dict(args=args.tolist(), indices=indices, weights=weights,
                                                own=options is not self.options))
         return [self._gear(result[i:i+N]) for i in range(0, len(result), N)]
+
+    def receipts(self, gears):
+        rows = [list(map(self.ids.__getitem__, gear)) for gear in gears]
+        return [Invoice(*row) for row in exchange(6, self.handle, rows)]
+
+
+class Invoice:
+    """Format the kernel's already allocated shopping list for the website."""
+    __slots__ = ("valid", "price", "ids", "lines", "sources")
+
+    def __init__(self, valid, data):
+        self.valid = valid
+        if data is None:
+            self.price, self.ids, self.lines, self.sources = None, (), (), ()
+        else:
+            self.price, ids, self.lines, self.sources = data
+            self.ids = tuple(ids)
+
+    def __iter__(self):
+        return iter((self.price, self.ids))
+
+    def changes(self, player, gear, book):
+        def name(x):
+            return player.catalog.name(x.variant) if x.base else None
+        rows = []
+        for s, source in self.sources:
+            w, old = gear[s], player.original[s]
+            row = dict(slot=SLOTS[s], item=w.proto(), name=name(w), oldItem=old.proto(),
+                       oldName=name(old), acquisition=source)
+            if source == "loot":
+                row["sources"] = book.drops[w.variant]
+            rows.append(row)
+        return rows
+
+    def enhancements(self):
+        from improvements import PERMANENT
+        return [dict(id=ident, name=PERMANENT[product][2], quantity=n, copper=copper, enhancement=True)
+                for ident, product, n, copper in self.lines]

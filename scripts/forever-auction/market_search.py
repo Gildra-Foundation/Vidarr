@@ -462,13 +462,13 @@ def _search(scorer, document, request, player, book, budget, native, options, st
         # Otherwise a noisy outlier can hide an already confirmed improvement.
         if not math.isfinite(gain) or not math.isfinite(error) or gain <= 1.96*error:
             return
-        changes = changes_for(player,g,book)
+        changes = receipt.changes(player,g,book) if native else changes_for(player,g,book)
         wanted = set(ids)
         purchased = [dict(id=lot.id,name=catalog.name(v),copper=lot.copper,quantity=lot.quantity)
                      for v in sorted({x.variant for x in g if x.base})
                      for lot in book.by_item.get(v,()) if lot.id in wanted]
         if hasattr(book,"improvements"):
-            purchased.extend(book.improvements.payment(player,g,book,budget,details=True))
+            purchased.extend(receipt.enhancements() if native else book.improvements.payment(player,g,book,budget,details=True))
             for change in changes:
                 w = Worn.from_item(change["item"])
                 if w.enchant:
@@ -496,6 +496,15 @@ def _search(scorer, document, request, player, book, budget, native, options, st
 
     def eligible(gears, totals):
         candidates = []
+        if native:
+            for g,invoice in zip(gears,native.receipts(gears),strict=True):
+                if not invoice.valid:
+                    totals["incompatible"] += 1
+                elif invoice.price is None:
+                    totals["unaffordable"] += 1
+                elif g!=player.original:
+                    candidates.append((g,invoice))
+            return candidates
         for g in gears:
             if not in_scope(g) or not player.valid(g):
                 totals["incompatible"] += 1
