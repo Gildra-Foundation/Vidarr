@@ -191,28 +191,53 @@ impl<'a> Market<'a> {
         let mut total = 0;
         let mut goods = [(0usize, 0usize); SLOTS];
         let mut classes = 0;
-        for (j, &i) in g.iter().enumerate() {
-            if i == 0 {
-                continue;
+        // A bucket only narrows the possible matches. Compare full variant
+        // IDs before consuming a slot, including on hash collisions.
+        let mut buckets = [0u32; 64];
+        let mut remaining = 0u32;
+        let mut scrolls = [0usize; SLOTS];
+        for (slot, &i) in g.iter().enumerate() {
+            if i != 0 {
+                buckets[self.row(i)[VARIANT] as usize % 64] |= 1 << slot;
+                remaining |= 1 << slot;
             }
-            let x = self.row(i);
+        }
+        while remaining != 0 {
+            let j = remaining.trailing_zeros() as usize;
+            let x = self.row(g[j]);
             let variant = x[VARIANT] as usize;
-            if g[..j].iter().any(|&v| self.row(v)[VARIANT] == x[VARIANT]) {
-                continue;
-            }
+            let mut candidates = remaining & buckets[variant % 64];
             let mut spare = x[STOCK] as usize;
             let (mut bare, mut upgrades) = (0, 0usize);
-            for (k, &v) in g.iter().enumerate().skip(j) {
-                let row = self.row(v);
-                if row[VARIANT] != x[VARIANT] {
+            while candidates != 0 {
+                let k = candidates.trailing_zeros() as usize;
+                candidates &= candidates - 1;
+                let i = g[k];
+                let row = self.row(i);
+                if k != j && row[VARIANT] != x[VARIANT] {
                     continue;
                 }
-                if g[..k].iter().filter(|&&w| w == v).count() < row[OWNED] as usize {
-                    spare = spare.checked_sub(1)?;
-                } else if row[ENCHANT] == 0. {
-                    bare += 1
+                remaining &= !(1 << k);
+                // Fold identical copies once. Only copies still needed after
+                // reserving exact owned gear require a new scroll.
+                let mut count = 1;
+                let mut rest = candidates;
+                while rest != 0 {
+                    let pos = rest.trailing_zeros() as usize;
+                    rest &= rest - 1;
+                    if g[pos] == i {
+                        count += 1;
+                        candidates &= !(1 << pos);
+                        remaining &= !(1 << pos);
+                    }
+                }
+                let owned = count.min(row[OWNED] as usize);
+                spare = spare.checked_sub(owned)?;
+                if row[ENCHANT] == 0. {
+                    bare += count - owned;
                 } else {
-                    upgrades += 1
+                    upgrades += count - owned;
+                    scrolls[k] = count - owned;
                 }
             }
             if let Some(bill) = receipt.as_deref_mut() {
@@ -240,22 +265,11 @@ impl<'a> Market<'a> {
         }
         // Group purchases by the first occurrence of each exact equipped
         // instance. Distinct scroll groups can draw on the same physical supply.
-        for (j, &i) in g.iter().enumerate() {
-            if i == 0 || g[..j].contains(&i) {
-                continue;
-            }
-            let row = self.row(i);
-            if row[ENCHANT] == 0. {
-                continue;
-            }
-            let count = g[j..]
-                .iter()
-                .filter(|&&x| x == i)
-                .count()
-                .saturating_sub(row[OWNED] as usize);
+        for (j, count) in scrolls.into_iter().enumerate() {
             if count == 0 {
                 continue;
             }
+            let row = self.row(g[j]);
             let group = (row[PRODUCT] as usize).checked_sub(1)?;
             let pos = goods[..classes]
                 .iter()
@@ -738,3 +752,7 @@ fn traverse(
     }
     Ok(pos)
 }
+
+#[cfg(test)]
+#[path = "settlement_tests.rs"]
+mod settlement_tests;
