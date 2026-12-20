@@ -774,3 +774,93 @@ pub fn proposals(data: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(data.len().min(2))
 }
+
+// A purchase card and the paid comparison use different admissible pools.
+// Resolve both on the server so that refreshing a tab cannot re-rank a
+// measured or verified winner. Columns are gain, item cost, total (-1 if
+// unknown), equipment, confirmed, fully enhanced, verified bits, preferred
+// DPS, preferred value and index of a cheaper unresolved tie.
+pub fn display(data: &[f64], out: &mut [f64]) -> Result<usize> {
+    const WIDTH: usize = 10;
+    if data.len() % WIDTH != 0 || out.len() < 4 {
+        return Err(());
+    }
+    let rows: Vec<_> = data.chunks_exact(WIDTH).collect();
+    let all: Vec<_> = (0..rows.len()).collect();
+    let paid: Vec<_> = all
+        .iter()
+        .copied()
+        .filter(|&i| {
+            let r = rows[i];
+            r[4] != 0. && super::integer(r[2]).is_ok() && r[0].is_finite() && r[0] > 0.
+        })
+        .collect();
+    let pool = if rows.iter().any(|r| r[6] != 0.) {
+        &all
+    } else {
+        &paid
+    };
+    let select = |pool: &[usize], value: bool| -> Option<usize> {
+        let bit = if value { 2 } else { 1 };
+        if let Some(&i) = pool.iter().find(|&&i| rows[i][6] as u8 & bit != 0) {
+            return Some(i);
+        }
+        let significant = |i: usize| rows[i][4] != 0.;
+        let any = pool.iter().copied().any(significant);
+        if value {
+            if let Some(&i) = pool
+                .iter()
+                .find(|&&i| rows[i][8] != 0. && significant(i) && rows[i][2] >= 0.)
+            {
+                return Some(i);
+            }
+        } else if let Some(&i) = pool.iter().find(|&&i| rows[i][7] != 0. && rows[i][2] >= 0.) {
+            if significant(i) || !any {
+                return Some(i);
+            }
+        }
+        let mut candidates: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|&i| {
+                significant(i)
+                    && rows[i][2] >= 0.
+                    && !super::index(rows[i][9]).is_ok_and(|j| pool.contains(&j) && significant(j))
+            })
+            .collect();
+        if candidates.is_empty() {
+            let gear = value && pool.iter().any(|&i| significant(i) && rows[i][3] != 0.);
+            candidates.extend(
+                pool.iter()
+                    .copied()
+                    .filter(|&i| (!any || significant(i)) && (!gear || rows[i][3] != 0.)),
+            );
+        }
+        let cost = |r: &[f64]| if r[3] != 0. { r[1] } else { r[2] };
+        candidates.sort_by(|&i, &j| {
+            let (a, b) = (rows[i], rows[j]);
+            if value && cost(a) >= 0. && cost(b) >= 0. && a[0] > 0. && b[0] > 0. {
+                let p = cost(a) / a[0];
+                let q = cost(b) / b[0];
+                if p != q {
+                    return p.total_cmp(&q);
+                }
+            }
+            b[0].total_cmp(&a[0])
+                .then_with(|| b[5].total_cmp(&a[5]))
+                .then_with(|| a[1].total_cmp(&b[1]))
+        });
+        candidates.first().copied()
+    };
+    let one = |list: &[usize], value| select(list, value).map_or(-1., |i| i as f64);
+    out[0] = one(&all, false);
+    out[1] = one(&all, true);
+    out[2..4].fill(-1.);
+    if let (Some(d), Some(v)) = (select(pool, false), select(pool, true)) {
+        if rows[d][4] != 0. && rows[v][4] != 0. && rows[d][0] > rows[v][0] {
+            out[2] = d as f64;
+            out[3] = v as f64;
+        }
+    }
+    Ok(4)
+}

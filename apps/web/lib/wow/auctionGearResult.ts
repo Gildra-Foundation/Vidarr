@@ -1,3 +1,4 @@
+import { gearNumbers } from "./auctionGearCore";
 import type { AuctionEnhancedRecommendation } from "./auctionGearEnhancementStage";
 import type { AuctionGearAssemblyResult, AuctionGearComparison, AuctionGearObjective, AuctionGearPurchase } from "./auctionGearTypes";
 import { auctionGearEncounterMatches, type AuctionGearEncounter } from "./auctionGearScenarios";
@@ -99,48 +100,53 @@ export function auctionGearResults(assembly: AuctionGearAssemblyResult): Auction
       for (const row of tied) if (row.totalCopper! > preferred.totalCopper!) row.unresolvedCheaperKey = preferred.key;
     }
   }
-  if (assembly.marketFinalized) return results.filter(row => row.enhancement?.simulation.iterations === 750 &&
-    row.significant && row.totalCopper !== null && assembly.discoveryComplete === true);
-  return results;
+  const visible = assembly.marketFinalized ? results.filter(row => row.enhancement?.simulation.iterations === 750 &&
+    row.significant && row.totalCopper !== null && assembly.discoveryComplete === true) : results;
+  if (assembly.displayRanks) views.set(visible,assembly.displayRanks);
+  return visible;
 }
 
-/** Choose among computed results only; this does not compute a second optimum. */
-export function recommendedAuctionGearResult(results: AuctionGearResult[], objective: AuctionGearObjective): AuctionGearResult | undefined {
-  const verified = results.find(row => row.verifiedFor?.includes(objective));
-  if (verified) return verified;
-  if (objective === "value") {
-    const value = results.find(row => row.preferredValueFinalist && row.significant && row.totalCopper !== null);
-    if (value) return value;
+type DisplayRanks = NonNullable<AuctionGearAssemblyResult["displayRanks"]>;
+const views = new WeakMap<readonly AuctionGearResult[],DisplayRanks>();
+
+/** Rank only the public rows, after deduplicating equipment and exact receipts.
+ * Existing persisted jobs get a fresh projection at the response boundary. */
+function displayRanks(results: readonly AuctionGearResult[]): DisplayRanks {
+  const view = views.get(results);
+  if (view) return view;
+  const ids = new Map(results.map((row,i)=>[row.key,i]));
+  const facts = new Float64Array(10*results.length);
+  let p = 0;
+  for (const row of results) {
+    facts[p++] = row.comparison.deltaDps;
+    facts[p++] = row.itemsCopper;
+    facts[p++] = row.totalCopper ?? -1;
+    facts[p++] = Number(row.kind === "items");
+    facts[p++] = Number(!!row.significant);
+    facts[p++] = Number(!!row.fullyEnhanced);
+    facts[p++] = Number(!!row.verifiedFor?.includes("dps")) + 2*Number(!!row.verifiedFor?.includes("value"));
+    facts[p++] = Number(!!row.preferredFinalist);
+    facts[p++] = Number(!!row.preferredValueFinalist);
+    facts[p++] = row.unresolvedCheaperKey ? ids.get(row.unresolvedCheaperKey) ?? -1 : -1;
   }
-  const preferred = results.find(row => row.preferredFinalist && row.totalCopper !== null);
-  if (objective === "dps" && preferred && (preferred.significant || !results.some(row => row.significant))) return preferred;
-  const confirmedKeys = new Set(results.filter(row => row.significant).map(row => row.key));
-  const priced = results.filter(result => result.significant && result.totalCopper !== null &&
-    !(result.unresolvedCheaperKey && confirmedKeys.has(result.unresolvedCheaperKey)));
-  const equipment = results.filter(result => result.significant && result.kind === "items");
-  // A quick equipment-only result has known item prices but no enhancement
-  // quote. Compare its item cost/gain without inventing a fully enhanced total.
-  const candidates = priced.length ? priced : objective === "value" && equipment.length ? equipment : results.filter(result => result.significant);
-  return [...(candidates.length ? candidates : results)].sort((a, b) => {
-    const aCost = a.kind === "items" ? a.itemsCopper : a.totalCopper;
-    const bCost = b.kind === "items" ? b.itemsCopper : b.totalCopper;
-    if (objective === "value" && aCost !== null && bCost !== null && a.comparison.deltaDps > 0 && b.comparison.deltaDps > 0) {
-      const difference = aCost / a.comparison.deltaDps - bCost / b.comparison.deltaDps;
-      if (difference) return difference;
-    }
-    return b.comparison.deltaDps - a.comparison.deltaDps || Number(b.fullyEnhanced) - Number(a.fullyEnhanced) || a.itemsCopper - b.itemsCopper;
-  })[0];
+  const [dps,value,paidDps,paidValue] = gearNumbers(90,facts,[],4);
+  return [dps,value,paidDps,paidValue];
 }
 
-/** Two independently ranked, priced, significant choices from this calculation.
- * Unknown totals and extra physical copies never create a second buying promise. */
+export function withAuctionGearDisplay<T extends AuctionGearAssemblyResult>(assembly: T): T {
+  const results = auctionGearResults({...assembly,displayRanks:undefined});
+  return {...assembly,displayRanks:displayRanks(results)};
+}
+
+export function recommendedAuctionGearResult(results: AuctionGearResult[], objective: AuctionGearObjective): AuctionGearResult | undefined {
+  return results[displayRanks(results)[objective === "dps" ? 0 : 1]];
+}
+
+/** Different physical copies of one loadout are a single shopping suggestion. */
 export function auctionGearLoadoutComparison(results: readonly AuctionGearResult[]): { value: AuctionGearResult; dps: AuctionGearResult } | null {
-  const priced = results.filter(result => result.significant && result.totalCopper !== null &&
-    Number.isSafeInteger(result.totalCopper) && result.totalCopper >= 0 &&
-    Number.isFinite(result.comparison.deltaDps) && result.comparison.deltaDps > 0);
-  const pool = results.some(row => row.verifiedFor?.length) ? [...results] : priced;
-  const value = recommendedAuctionGearResult(pool, "value"), dps = recommendedAuctionGearResult(pool, "dps");
-  if (!value?.significant || !dps?.significant || value.key === dps.key || dps.comparison.deltaDps <= value.comparison.deltaDps) return null;
+  const [,,d,v] = displayRanks(results);
+  const value = results[v], dps = results[d];
+  if (!value || !dps || value.key === dps.key) return null;
   const loadout = (result: AuctionGearResult) => JSON.stringify([
     result.purchases.map(item => [item.slotType, item.itemId, item.variantKey]).sort(),
     result.enhancement?.configuration.slots.map(slot => [slot.slotType, slot.variantKey, slot.enchantId, slot.gemIds]).sort() ?? [],
