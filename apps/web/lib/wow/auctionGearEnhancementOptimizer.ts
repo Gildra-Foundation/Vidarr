@@ -761,6 +761,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
   const table: number[] = [];
   const pricesAt = new Map<number,number>();
   const category = symbols<string>();
+  const guarded = Boolean(pairGuards?.size || scrollPairs || armorGuards?.size || conditional?.size);
   const rowOffsets = axes.map(axis=>axis.map(({enhancement:e,retained,slot})=>{
     let tier = 0;
     if (e && !retained) {
@@ -776,31 +777,45 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       e?.category ? 1 + category(e.category.id) : 0,e?.category?.limit ?? 0,e?.profession?.rank ?? -1,
       e?.profession ? character.professions?.[String(e.profession.id)] ?? -1 : -1,
       Number(retained),Number(slots[slot].owned && !slots[slot].allowOwnedChanges),tier);
+    if (guarded) table.push(0);
     return offset;
   }));
+  // Immutable physical row offsets let the price walk apply proofs in
+  // descending digit order before reporting an invalid lower suffix.
+  if (guarded) {
+    const offsets = new Map<Choice,number>();
+    axes.forEach((axis,i)=>axis.forEach((choice,j)=>offsets.set(choice,rowOffsets[i][j])));
+    for (const [choice,p] of offsets) {
+      const first = table.length;
+      const add = (low: number, kind: number, witnesses: Iterable<Choice>) => {
+        const ids = Array.from(witnesses,c=>offsets.get(c)!).sort((a,b)=>a-b);
+        if (!ids.length) return;
+        if (table.length === first) { table[p+11] = first; table.push(0); }
+        table[first]++;
+        table.push(low,kind,ids.length,...ids);
+      };
+      const pair = pairGuards?.get(choice);
+      if (pair) add(pair.enchantAxis,1,pair.enchants);
+      const scrolls = scrollPairs?.guards.get(choice);
+      if (scrolls) add(scrollPairs!.first,1,scrolls);
+      const armor = armorGuards?.get(choice);
+      if (armor) add(armor.lowerAxis,2,armor.lowerChoices);
+      const gems = conditional?.get(choice);
+      if (gems) add(gems.axis,0,axes[gems.axis].filter(c=>gems.enchants.has(c.enhancement?.simulationId ?? 0)));
+    }
+  }
   const catalogRows = new Float64Array(table);
   const argumentsForReceipt = [input.itemsCopper,input.budgetCopper,Number(completeRules)];
-  const hasGuards = pairGuards?.size || scrollPairs || armorGuards?.size || conditional?.size ||
-    midnight || ringNeckGuards?.size || pairedPrice;
+  const dynamicProofs = midnight || ringNeckGuards?.size || pairedPrice;
   const prepare = (indices: number[], configurationReasons: Set<string>):
     { valid: false; pruneAxis: number; ringPriceProof?: true; armorPriceProof?: true; jewelryTieProof?: true } | { valid: true; config: PricedEnhancementConfiguration } => {
-    const selected = axes.map((axis,index)=>axis[indices[index]]);
     for (let i=0;i<axes.length;i++) argumentsForReceipt[i+3] = rowOffsets[i][indices[i]];
-    const decision = gearNumbers(32,catalogRows,argumentsForReceipt,3+3*axes.length);
-    // A replacement proof takes precedence only when the old walk would
-    // have reached its axis before encountering an invalid suffix.
-    const last = decision[0] < 0 ? decision[1] : 0;
-    if (hasGuards) for (let axis = selected.length - 1; axis >= last; axis--) {
-      // The gem and its enchant are both fixed above this stride. Every
-      // assignment below the enchant has the same strictly cheaper substitute.
-      const pair = pairGuards?.get(selected[axis]);
-      if (pair?.enchants.has(selected[pair.enchantAxis])) return { valid: false, pruneAxis: pair.enchantAxis, ringPriceProof: true };
-      if (axis === scrollPairs?.second && scrollPairs.guards.get(selected[axis])?.has(selected[scrollPairs.first]))
-        return { valid: false, pruneAxis: scrollPairs.first, ringPriceProof: true };
-      const armor = armorGuards?.get(selected[axis]);
-      if (armor?.lowerChoices.has(selected[armor.lowerAxis])) return { valid: false, pruneAxis: armor.lowerAxis, armorPriceProof: true };
-      const skip = conditional?.get(selected[axis]);
-      if (skip && skip.enchants.has(selected[skip.axis].enhancement?.simulationId ?? 0)) return { valid: false, pruneAxis: skip.axis };
+    const decision = gearNumbers(guarded ? 85 : 32,catalogRows,argumentsForReceipt,3+3*axes.length);
+    // Dynamic proofs at a higher digit have priority. Static guards at
+    // the same digit were always checked first in saved traversals.
+    const last = decision[0] === -6 ? decision[3]+1 : decision[0] < 0 ? decision[1] : 0;
+    const selected = dynamicProofs || decision[0] >= 0 ? axes.map((axis,i)=>axis[indices[i]]) : [];
+    if (dynamicProofs) for (let axis = selected.length - 1; axis >= last; axis--) {
       // Every lower digit can vary without changing the purchases in this proof.
       if (axis === midnight?.axis && input.useMidnightGemPrices!()) {
         const cut = midnight.cutAxis(selected);
@@ -809,6 +824,8 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       if (ringNeckGuards?.get(axis)?.(selected) || axis === pairedPrice?.axis && pairedPrice.skips(selected))
         return { valid: false, pruneAxis: axis, ringPriceProof: true };
     }
+    if (decision[0] === -6) return { valid:false, pruneAxis:decision[1],
+      ...(decision[2] === 1 ? {ringPriceProof:true} : decision[2] === 2 ? {armorPriceProof:true} : {}) };
     if (decision[0] === -4) throw new Error("invalid_budget");
     if (decision[0] === -5) throw new Error("invalid_enhancement_catalog");
     if (decision[0] < 0) {

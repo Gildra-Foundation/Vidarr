@@ -10,6 +10,49 @@ struct Bill {
 }
 
 pub fn prepare(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    prepare_rows::<false>(data, args, out)
+}
+
+pub fn guarded(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    prepare_rows::<true>(data, args, out)
+}
+
+// Row offsets identify physical alternatives even if two products carry
+// the same enchantment. Check only proofs attached to this higher digit.
+// Return the first matching proof in its original precedence order.
+fn replacement(
+    data: &[f64],
+    offsets: &[f64],
+    high: usize,
+    start: f64,
+) -> Result<Option<(usize, f64)>> {
+    if start == 0. {
+        return Ok(None);
+    }
+    let (count, mut rules) = data
+        .get(index(start)?..)
+        .and_then(|s| s.split_first())
+        .ok_or(())?;
+    for _ in 0..index(*count)? {
+        let &[cut, kind, width, ref rest @ ..] = rules else {
+            return Err(());
+        };
+        let low = index(cut)?;
+        if low >= high || index(kind)? > 2 {
+            return Err(());
+        }
+        let (choices, tail) = rest.split_at_checked(index(width)?).ok_or(())?;
+        if choices
+            .binary_search_by(|v| v.total_cmp(&offsets[low]))
+            .is_ok()
+        {
+            return Ok(Some((low, kind)));
+        }
+        rules = tail;
+    }
+    Ok(None)
+}
+fn prepare_rows<const GUARDED: bool>(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     let &[items, budget, complete, ref offsets @ ..] = args else {
         return Err(());
     };
@@ -30,6 +73,13 @@ pub fn prepare(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
         else {
             return Err(());
         };
+        if GUARDED {
+            let rule = *data.get(pos + 11).ok_or(())?;
+            if let Some((low, kind)) = replacement(data, offsets, axis, rule)? {
+                out[..4].copy_from_slice(&[-6., low as f64, kind, axis as f64]);
+                return Ok(4);
+            }
+        }
         let mut flags = 0;
         if effect == 0. {
             filled &= optional == 1.;

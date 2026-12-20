@@ -129,6 +129,7 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         82 => prices::renewed(data, args, out),
         83 => prices::requested(data, args, out),
         84 => results::proposals(data, out),
+        85 => enhancements::guarded(data, args, out),
         58 => jewelry::hosts(data, args, out),
         59 => jewelry::combine(data, args, out),
         60 => jewelry::cheaper(data, args, out),
