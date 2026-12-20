@@ -12,13 +12,13 @@ type Kernel = {
 let loaded: Kernel | undefined;
 function kernel() {
   const path = process.env.GILDRA_GEAR_WASM;
-  if (!path) return;
+  if (!path) throw new Error("gear_core_required");
   if (loaded) return loaded;
   // Only the Node server owns the module. Never trace a player-supplied path.
   const bytes = process.getBuiltinModule("node:fs").readFileSync(path);
   const instance = new WebAssembly.Instance(new WebAssembly.Module(new Uint8Array(bytes)));
   const api = instance.exports as unknown as Kernel;
-  if (api.gear_version() !== 1) throw new Error("gear_core_version");
+  if (api.gear_version() !== 2) throw new Error("gear_core_version");
   loaded = api;
   return api;
 }
@@ -28,6 +28,24 @@ function kernel() {
 // cannot pick up another job's table. No player or job objects are retained.
 const tables = new Map<Float64Array, { ptr: number; size: number }>();
 const maxTableCells = 131_072; // at most 4 MiB reserved across four jobs
+// Only synchronous calls can borrow scratch space. It holds no live views or
+// references to an input after return. Re-entrant/large calls use a private buffer.
+let scratch = 0;
+const scratchCells = 4096;
+export function gearNumbers(op: number, input: Float64Array, args: readonly number[], capacity: number) {
+  return run(kernel(), op, input, args, capacity);
+}
+
+export const numericField = (value: number) => typeof value === "number" ? value : NaN;
+export function symbols<T>() {
+  const values = new Map<T, number>();
+  return (key: T) => {
+    let code = values.get(key);
+    if (code === undefined) { code = values.size; values.set(key,code); }
+    return code;
+  };
+}
+
 function run(api: Kernel, op: number, input: Float64Array, cursor: readonly number[], capacity: number) {
   const size = input.length + cursor.length + capacity;
   const retain = op === 2 && size <= maxTableCells;
@@ -39,7 +57,9 @@ function run(api: Kernel, op: number, input: Float64Array, cursor: readonly numb
     tables.delete(key);
     api.gear_free(oldest.ptr, oldest.size);
   }
-  const ptr = existing?.ptr ?? api.gear_alloc(size);
+  const borrow = !retain && size <= scratchCells;
+  const ptr = borrow ? scratch || api.gear_alloc(scratchCells) : existing?.ptr ?? api.gear_alloc(size);
+  if (borrow) scratch = 0;
   if (!ptr) throw new Error("gear_core_capacity");
   let stored = false;
   try {
@@ -57,14 +77,16 @@ function run(api: Kernel, op: number, input: Float64Array, cursor: readonly numb
       stored = true;
     }
     return result;
-  } finally { if (!stored) api.gear_free(ptr, existing?.size ?? size); }
+  } finally {
+    if (borrow && !scratch) scratch = ptr;
+    else if (!stored) api.gear_free(ptr, borrow ? scratchCells : existing?.size ?? size);
+  }
 }
 
 /** Order equal scores by discovery order, including repair pairs in canonical order. */
 export function rankGear<T>(entries: T[], score: (entry: T) => number, priority?: (entry: T) => number) {
   if (entries.length < 2) return entries;
   const api = kernel();
-  if (!api) return entries.sort((a,b) => (priority ? priority(b) - priority(a) : 0) || score(b) - score(a));
   const input = new Float64Array(entries.length * 3);
   entries.forEach((value,i) => {
     input[i*3+1] = priority?.(value) ?? 0;
@@ -81,7 +103,7 @@ export function rankGear<T>(entries: T[], score: (entry: T) => number, priority?
 export function gearTraversal(groups: AuctionEffectGroup[][], budget: number,
     cheapest: (g: AuctionEffectGroup) => AuctionGearOption) {
   const api = kernel();
-  if (!api || !groups.length || groups.length > 16) return;
+  if (!groups.length || groups.length > 16) return;
   const lots = new Map<number, number>();
   const input = new Float64Array(1 + groups.reduce((n,axis) => n + 1 + 2 * axis.length, 0));
   let i = 0;

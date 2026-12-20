@@ -1,4 +1,4 @@
-import { gearTraversal, rankGear } from "./auctionGearCore";
+import { gearTraversal, rankGear, gearNumbers, numericField, symbols } from "./auctionGearCore";
 import { auctionWeightEstimator, orderWeightedOffers, type AuctionWeightContext } from "./auctionGearWeights";
 import { auctionRingMirrorOrder } from "./auctionGearRingMirrors";
 import { ignoresItemContext } from "./gearItemModifiers";
@@ -17,22 +17,19 @@ import type {
 export type * from "./auctionGearTypes";
 
 export function auctionPlanCost(options: AuctionGearOption[]) {
-  const lots = new Map<number, { cost: number; quantity: number; used: number; itemId: number; variantKey: string }>();
-  const slots = new Set<string>();
-  for (const option of options) {
-    if (slots.has(option.candidate.slotType) || !Number.isSafeInteger(option.auctionId) || option.auctionId <= 0 ||
-        !Number.isSafeInteger(option.costCopper) || option.costCopper <= 0 || !Number.isSafeInteger(option.quantity) || option.quantity <= 0) throw new Error("invalid_auction_selection");
-    slots.add(option.candidate.slotType);
-    const current = lots.get(option.auctionId);
-    if (current && (current.cost !== option.costCopper || current.quantity !== option.quantity ||
-      current.itemId !== option.candidate.itemId || current.variantKey !== option.variantKey)) throw new Error("invalid_auction_selection");
-    const entry = current ?? { cost: option.costCopper, quantity: option.quantity, used: 0,
-      itemId: option.candidate.itemId, variantKey: option.variantKey };
-    if (++entry.used > entry.quantity) throw new Error("auction_quantity_exceeded");
-    lots.set(option.auctionId, entry);
+  const slots = symbols<string>(), variants = symbols<string>();
+  const input = new Float64Array(6 * options.length);
+  let i = 0;
+  for (const o of options) {
+    input[i++] = numericField(o.auctionId);
+    input[i++] = numericField(o.costCopper);
+    input[i++] = numericField(o.quantity);
+    input[i++] = numericField(o.candidate.itemId);
+    input[i++] = variants(o.variantKey);
+    input[i++] = slots(o.candidate.slotType);
   }
-  const total = [...lots.values()].reduce((sum, entry) => sum + entry.cost, 0);
-  if (!Number.isSafeInteger(total)) throw new Error("invalid_budget");
+  const total = gearNumbers(9,input,[],1)[0];
+  if (total < 0) throw new Error(["", "invalid_auction_selection", "auction_quantity_exceeded", "invalid_budget"][-total]);
   return total;
 }
 

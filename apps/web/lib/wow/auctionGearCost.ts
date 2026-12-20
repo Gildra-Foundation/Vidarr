@@ -1,3 +1,4 @@
+import { gearNumbers, numericField } from "./auctionGearCore";
 import { auctionPlanCost } from "./auctionGearPlanner";
 import type { AuctionGearOption } from "./auctionGearTypes";
 
@@ -5,16 +6,7 @@ export type EnhancementRequest = { itemId: number; quantity: number; kind: "gem"
 export type ExactCommodityPrices = Record<string, { ladder: readonly (readonly [number, number])[] }>;
 /** Exact unit-price ladders only. Display ladders with aggregated median tails are not quotes. */
 export function exactCommodityCost(ladder: readonly (readonly [number, number])[], quantity: number): number | null {
-  if (!Number.isSafeInteger(quantity) || quantity <= 0) throw new Error("invalid_commodity_quantity");
-  let remaining = quantity, cost = 0, previous = 0;
-  for (const [price, available] of ladder) {
-    if (!Number.isSafeInteger(price) || price <= 0 || price <= previous || !Number.isSafeInteger(available) || available <= 0) throw new Error("invalid_commodity_ladder");
-    previous = price;
-    const used = Math.min(remaining, available);
-    cost += used * price; remaining -= used;
-    if (!Number.isSafeInteger(cost)) throw new Error("invalid_budget");
-  }
-  return remaining ? null : cost;
+  return exactCommodityQuote(ladder,quantity).totalCopper;
 }
 /** Existing installed enhancements stay with owned equipment; replacement consumables must be bought.
  * No ownership credit is inferred from equipped items. Compatibility is currently unavailable in
@@ -40,22 +32,25 @@ export function auctionGearCostBreakdown(options: AuctionGearOption[], requested
 
 /** A procurement quote consumes original price levels; no median aggregation or inventory credit. */
 export function exactCommodityQuote(ladder: readonly (readonly [number, number])[], quantity: number) {
-  const totalCopper = exactCommodityCost(ladder, quantity);
-  let remaining = quantity;
-  const levels: { unitCopper: number; quantity: number }[] = [];
-  for (const [unitCopper, available] of ladder) {
-    const used = Math.min(remaining, available);
-    if (used) levels.push({unitCopper,quantity:used});
-    remaining -= used;
+  const input = new Float64Array(ladder.length*2);
+  let i = 0;
+  for (const [price,stock] of ladder) {
+    input[i++] = numericField(price);
+    input[i++] = numericField(stock);
   }
-  return { totalCopper, levels, missingQuantity: remaining };
+  const result = gearNumbers(8,input,[numericField(quantity)],input.length + 2);
+  const total = result[0];
+  if (total < -1) throw new Error(["", "", "invalid_commodity_quantity", "invalid_commodity_ladder", "invalid_budget"][-total]);
+  const levels: { unitCopper: number; quantity: number }[] = [];
+  for (let j = 2; j < result.length; j += 2) levels.push({unitCopper: result[j], quantity: result[j+1]});
+  return { totalCopper: total < 0 ? null : total, levels, missingQuantity: result[1] };
 }
 
 /** One evaluation owns one price snapshot. Capture each used ladder once; never
  * reuse a cache across a refreshed/mutated snapshot or expose its cached levels. */
 export function createExactCommodityPriceCache(prices: ExactCommodityPrices) {
   type Quote = ReturnType<typeof exactCommodityQuote>;
-  const items = new Map<number, { ladder: readonly (readonly [number, number])[] | undefined; quantities: Map<number, { totalCopper: number | null; quote?: Quote }> }>();
+  const items = new Map<number, { ladder: readonly (readonly [number, number])[] | undefined; quantities: Map<number, Quote> }>();
   const entry = (itemId: number, quantity: number) => {
     if (!Number.isSafeInteger(quantity) || quantity <= 0) throw new Error("invalid_commodity_quantity");
     let item = items.get(itemId);
@@ -65,7 +60,7 @@ export function createExactCommodityPriceCache(prices: ExactCommodityPrices) {
     }
     let value = item.quantities.get(quantity);
     if (!value) {
-      value = { totalCopper: item.ladder ? exactCommodityCost(item.ladder, quantity) : null };
+      value = exactCommodityQuote(item.ladder ?? [],quantity);
       item.quantities.set(quantity, value);
     }
     return value;
@@ -74,19 +69,8 @@ export function createExactCommodityPriceCache(prices: ExactCommodityPrices) {
     cost(itemId: number, quantity: number) { return entry(itemId, quantity).totalCopper; },
     quote(itemId: number, quantity: number): Quote {
       const value = entry(itemId, quantity);
-      if (!value.quote) {
-        let remaining = quantity;
-        const levels: Quote["levels"] = [];
-        for (const [unitCopper, available] of items.get(itemId)!.ladder ?? []) {
-          const used = Math.min(remaining, available);
-          if (used) levels.push({ unitCopper, quantity: used });
-          remaining -= used;
-          if (!remaining) break;
-        }
-        value.quote = { totalCopper: value.totalCopper, levels, missingQuantity: remaining };
-      }
-      return { totalCopper: value.quote.totalCopper, levels: value.quote.levels.map(level => ({ unitCopper: level.unitCopper, quantity: level.quantity })),
-        missingQuantity: value.quote.missingQuantity };
+      return { totalCopper: value.totalCopper, levels: value.levels.map(level => ({...level})),
+        missingQuantity: value.missingQuantity };
     },
   };
 }
