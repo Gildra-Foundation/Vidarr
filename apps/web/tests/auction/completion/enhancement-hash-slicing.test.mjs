@@ -1,3 +1,4 @@
+import {isCatalogChoice} from '../../../lib/wow/auctionEnhancementCatalog.ts';
 /** Hash compatibility and exact continuation tests; real pinned catalog, synthetic prices/DPS. */
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -14,7 +15,7 @@ const source=await readFile(new URL('../../../lib/wow/auctionGearEnhancementOpti
 const oldCanonical='const canonical = (value) => Array.isArray(value) ? value.map(canonical) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([key,v])=>[key,canonical(v)])) : value;\n';
 const start=source.indexOf('const canonical ='),end=source.indexOf('const hash =',start);assert(start>=0&&end>start);
 import * as gearBridge from '../../../lib/wow/auctionGearCore.ts';
-const globals={...gearBridge,createHash,assertFreshMarket,compareGearSimulationResults,createExactCommodityPriceCache,exactCommodityQuote,structuredClone,setImmediate,clearImmediate};
+const globals={...gearBridge,isCatalogChoice,createHash,assertFreshMarket,compareGearSimulationResults,createExactCommodityPriceCache,exactCommodityQuote,structuredClone,setImmediate,clearImmediate};
 const strip=code=>stripTypeScriptTypes(code,{mode:'transform'}).replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'');
 const compile=(legacy=false)=>new vm.Script(strip(legacy?source.slice(0,start)+oldCanonical+source.slice(end):source)+'\n;({canonical,hash,optimizeAuctionGearEnhancements})').runInNewContext({...globals});
 const before=compile(true),after=compile();

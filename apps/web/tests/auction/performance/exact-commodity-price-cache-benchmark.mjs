@@ -1,3 +1,4 @@
+import {isCatalogChoice} from '../../../lib/wow/auctionEnhancementCatalog.ts';
 /** Offline optimizer replay benchmark. Synthetic prices/DPS, real optimizer traversal. */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -13,7 +14,7 @@ const source=await readFile(new URL('../../../lib/wow/auctionGearEnhancementOpti
 const stripped=stripTypeScriptTypes(source,{mode:'transform'}).replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'');
 const digest=value=>createHash('sha256').update(typeof value==='string'?value:JSON.stringify(value)).digest('hex');
 const compile=factory=>new vm.Script(stripped+'\n;({optimizeAuctionGearEnhancements,hash})').runInNewContext({
- ...gearBridge,createHash,assertFreshMarket,compareGearSimulationResults,createExactCommodityPriceCache:factory,structuredClone,setImmediate,clearImmediate});
+ ...gearBridge,isCatalogChoice,createHash,assertFreshMarket,compareGearSimulationResults,createExactCommodityPriceCache:factory,structuredClone,setImmediate,clearImmediate});
 const measurement={dps:1100,dpsError:1,confidence:95,iterations:750,engine:'SimulationCraft synthetic-price-cache'};
 const gems=Array.from({length:6},(_,i)=>({key:`gem-${i}`,kind:'gem',consumableItemId:100+i,simulationId:200+i}));
 const slots=Array.from({length:2},(_,i)=>({slotType:`FINGER_${i+1}`,variantKey:`synthetic-${i}`,metadataKey:'verified-synthetic',owned:false,

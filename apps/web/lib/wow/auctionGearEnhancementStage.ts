@@ -1,7 +1,7 @@
 import { gearReceiptRank } from "./auctionGearCore";
 import { professionEligibility, type CharacterProfessions } from "./characterProfessions";
 import { createHash } from 'node:crypto';
-import { auctionEnhancementCatalogInfo, auctionEnhancementRecords, lookupInstalled, resolveExactEnhancements, type EnhancementRecord } from './auctionEnhancementCatalog';
+import { auctionEnhancementCatalogInfo, auctionEnhancementRecords, normalizedEnhancement, lookupInstalled, resolveExactEnhancements } from './auctionEnhancementCatalog';
 import { optimizeAuctionGearEnhancements, type Enhancement, type EnhancementSlot, type EnhancementResolution, type EnhancementCheckpoint, type PricedEnhancementConfiguration, type OwnedAuctionGearChange } from './auctionGearEnhancementOptimizer';
 import { exactCommodityPrices } from './auctionBrowserData';
 import { auctionPlanCost, auctionGearPurchase } from './auctionGearPlanner';
@@ -48,9 +48,6 @@ export type AuctionEnhancementStageResult = { complete: boolean; status: 'pendin
 const obj = (value: unknown): Record<string, unknown> => value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
 const rows = (value: unknown): unknown[] => Array.isArray(value) ? value : [];
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-const normalized = (record: EnhancementRecord): Enhancement => ({ ...record,
-  ...(record.category ? { category: { id: String(record.category.id), limit: record.category.limit } } : { category: undefined }) });
-
 /** Keep scenario work within its existing three-candidate bound while retaining
  * both actually measured objectives. Extra equipment proposals are not extra
  * encounter simulations for every variant. */
@@ -218,7 +215,7 @@ export async function evaluateAuctionEnhancementStage(input: {
           !(bareWeapon && isWorldsoulCradle(e.simulationId)) &&
           !(bareShoulder && neutralShoulderIllusion(e.simulationId, input.engine)) &&
           !(bareWrist && neutralWristHearthEnchant(e.simulationId, input.engine)) &&
-          !(inertFuryLeech && !option.customization && pureArmorLeechEnchant(slot.slotType, target.inventoryType, e.simulationId))).map(normalized),gemChoices:Object.fromEntries(Object.entries(resolved.gemChoices).map(([key,choices])=>[key,choices.map(normalized)]))});
+          !(inertFuryLeech && !option.customization && pureArmorLeechEnchant(slot.slotType, target.inventoryType, e.simulationId))).map(normalizedEnhancement),gemChoices:Object.fromEntries(Object.entries(resolved.gemChoices).map(([key,choices])=>[key,choices.map(normalizedEnhancement)]))});
     }
     if (unsupported) continue;
     // Retained equipment is not bought again, but its enhancements consume uniqueness limits.
@@ -231,7 +228,7 @@ export async function evaluateAuctionEnhancementStage(input: {
         if(!id){gems.push(null);continue;}
         const found=lookupInstalled('gem',id);
         if(!found.verified){reasons.add(found.reason);unsupported=true;break;}
-        gems.push(normalized(found.enhancement));
+        gems.push(normalizedEnhancement(found.enhancement));
       }
       if(unsupported)break;
       const permanent=rows(item.enchantments).filter(e=>Number(obj(obj(e).enchantment_slot).id ?? 0)===0);
@@ -247,7 +244,7 @@ export async function evaluateAuctionEnhancementStage(input: {
       } else if (permanent.length) {
         const found = lookupInstalled('enchant', installedId);
         if (!found.verified) { reasons.add(found.reason); unsupported=true; break; }
-        enchant = normalized(found.enhancement);
+        enchant = normalizedEnhancement(found.enhancement);
       }
       const slot:EnhancementSlot={slotType,variantKey:`owned:${hash(item)}`,metadataKey:input.profileFingerprint,owned:true,
         sockets:gems.map((_,index)=>({key:String(index),type:'retained'})),installed:{gems,...(enchant?{enchant}:{})}};
@@ -305,8 +302,8 @@ export async function evaluateAuctionEnhancementStage(input: {
               !(bareGloves && neutralProfessionGloveEnchant(e.simulationId, input.engine)) &&
               !(bareShoulder && neutralShoulderIllusion(e.simulationId, input.engine)) &&
               !(bareWrist && neutralWristHearthEnchant(e.simulationId, input.engine)) &&
-              !(bareLeechHost && pureArmorLeechEnchant(slotType, target.inventoryType, e.simulationId))).map(normalized),
-            gemChoices:Object.fromEntries(Object.entries(resolved.gemChoices).map(([key,choices])=>[key,choices.map(normalized)]))};
+              !(bareLeechHost && pureArmorLeechEnchant(slotType, target.inventoryType, e.simulationId))).map(normalizedEnhancement),
+            gemChoices:Object.fromEntries(Object.entries(resolved.gemChoices).map(([key,choices])=>[key,choices.map(normalizedEnhancement)]))};
         } else {
           // Preserve unknown instances and their installed unique limits while
           // allowing independently verified slots to contribute upgrades.

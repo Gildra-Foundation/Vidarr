@@ -69,3 +69,21 @@ test("Confirmed improvement per gold keeps both confidence endpoints and exact t
     }
   }
 });
+
+test("Only pinned catalog choices reuse canonical objects, including every nested field",async()=>{
+  const {auctionEnhancementRecords,normalizedEnhancement,isCatalogChoice}=await import("../../../lib/wow/auctionEnhancementCatalog.ts");
+  const canonical=x=>Array.isArray(x)?x.map(canonical):x && typeof x==="object"?
+    Object.fromEntries(Object.entries(x).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,canonical(v)])):x;
+  for (const row of auctionEnhancementRecords) {
+    const current=normalizedEnhancement(row);
+    assert.equal(isCatalogChoice(current),true);
+    assert.equal(current,normalizedEnhancement(row));
+    assert.equal(JSON.stringify(current),JSON.stringify(canonical({...row,category:row.category && {...row.category,id:String(row.category.id)}})));
+    for(const object of [row,current,current.sourceRowIds,current.category,current.profession].filter(Boolean))
+      assert.ok(Object.isFrozen(object));
+  }
+  const mutable=structuredClone(auctionEnhancementRecords[0]);
+  assert.equal(isCatalogChoice(normalizedEnhancement(mutable)),false);
+  mutable.key="new";
+  assert.equal(normalizedEnhancement(mutable).key,"new");
+});

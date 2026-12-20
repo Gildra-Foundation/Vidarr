@@ -142,6 +142,31 @@ function buildRecords(): EnhancementRecord[] {
 }
 
 export const auctionEnhancementRecords: readonly EnhancementRecord[] = buildRecords();
+
+// Only generated rows have a fixed schema and lifetime. Keep their normalized
+// representation in canonical key order across retries. A retained enchant
+// created on demand, a player record, or a quote never enters this index.
+type CatalogChoice = Omit<EnhancementRecord,"category"> & {category?:{id:string;limit:number}};
+const choices = new WeakMap<EnhancementRecord,CatalogChoice>();
+const canonicalChoices = new WeakSet<object>();
+export const isCatalogChoice = (value: object) => canonicalChoices.has(value);
+const normalize = (record: EnhancementRecord) => ({...record,category:record.category
+  ? {id:String(record.category.id),limit:record.category.limit} : undefined});
+export function normalizedEnhancement(record: EnhancementRecord): CatalogChoice {
+  return choices.get(record) ?? normalize(record);
+}
+for (const record of auctionEnhancementRecords) {
+  Object.freeze(record.sourceRowIds);
+  if (record.profession) Object.freeze(record.profession);
+  if (record.category) Object.freeze(record.category);
+  Object.freeze(record);
+  const fields = normalize(record);
+  if (fields.category) Object.freeze(fields.category);
+  const choice = Object.freeze(Object.fromEntries(Object.entries(fields)
+    .sort(([a],[b])=>a.localeCompare(b)))) as CatalogChoice;
+  choices.set(record,choice);
+  canonicalChoices.add(choice);
+}
 // Pinned 18428cd sc_scale_data.inc, spell scaling column 14 (-7).
 // Only scheduling uses these direct components. A spell, proc or socket
 // interaction can still change the winner, even for equal nominal ratings.

@@ -1,3 +1,4 @@
+import { isCatalogChoice } from "./auctionEnhancementCatalog";
 import { gearDomain, gearNumbers, gearReceiptRank, symbols } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { enhancementOrder, enhancementShortlist } from "./auctionEnhancementOrder";
@@ -133,6 +134,7 @@ const canonical = (value: unknown): unknown => {
   const objects = new WeakMap<object, unknown>(), orders = new Map<string, string[]>();
   const visit = (current: unknown): unknown => {
     if (!current || typeof current !== "object") return current;
+    if (isCatalogChoice(current)) return current;
     const previous = objects.get(current);
     if (previous !== undefined) return previous;
     if (Array.isArray(current)) {
