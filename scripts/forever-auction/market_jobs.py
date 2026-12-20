@@ -157,13 +157,16 @@ class Jobs:
             db.execute("UPDATE jobs SET state='interrupted',input=NULL,reason='Worker restarted' WHERE state='running'")
 
     def pin(self,job,snapshot,expiry,revision):
-        encoded = gzip.compress(json.dumps(snapshot,separators=(",",":")).encode(),compresslevel=1,mtime=0)
+        raw = json.dumps(snapshot,separators=(",",":")).encode()
+        encoded = gzip.compress(raw,compresslevel=1,mtime=0)
         digest = hashlib.sha256(encoded).hexdigest()
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             db.execute("INSERT OR IGNORE INTO snapshots VALUES(?,?,?)",(digest,expiry,encoded))
             db.execute("""INSERT OR REPLACE INTO resume SELECT id,input,?,?,? FROM jobs
                        WHERE id=? AND state='running'""",(digest,expiry,revision,job))
+
+        return raw
 
     def resume(self,owner,job):
         with self.connect() as db:
@@ -187,13 +190,17 @@ class Jobs:
         return new
 
     def pinned(self,job):
+        raw = self.pinned_bytes(job)
+        return json.loads(raw) if raw is not None else None
+
+    def pinned_bytes(self, job):
         with self.connect() as db:
             row = db.execute("""SELECT s.data,r.expiry,r.revision FROM resume r JOIN snapshots s ON s.digest=r.digest
                              WHERE r.job=?""",(job,)).fetchone()
         if row:
             if row["expiry"]<=time.time() or row["revision"]!=self.revision:
                 raise TimeoutError("Search version changed or auction prices expired")
-            return json.loads(gzip.decompress(row["data"]))
+            return gzip.decompress(row["data"])
 
     def check_queue(self,db,owner,*,replay=False):
         if db.execute("SELECT id FROM jobs WHERE owner=? AND state IN ('queued','running')",(owner,)).fetchone():
@@ -438,11 +445,12 @@ def work(job,prepared=None):
         house = body["house"]
         enhanced = body.get("enhanced",False)
         prices=None
-        snap = jobs.pinned(job)
+        encoded = jobs.pinned_bytes(job)
+        snap = json.loads(encoded) if encoded is not None else None
         source = body.get("source","market")
         if not snap and source=="loot":
             snap = dict(auctions=[],faction=3,searchExpiry=time.time()+86400)
-            jobs.pin(job,snap,expiry(snap),revision)
+            encoded = jobs.pin(job,snap,expiry(snap),revision)
         if not snap:
             if previous.get("marketUpdated"):
                 raise TimeoutError("Original auction snapshot expired")
@@ -456,7 +464,7 @@ def work(job,prepared=None):
             snap = market.snapshot(house,enhanced)
             prices=market.price_digest
             snap["faction"] = faction
-            jobs.pin(job,snap,expiry(snap),revision)
+            encoded = jobs.pin(job,snap,expiry(snap),revision)
         faction = snap["faction"]
         expires = expiry(snap)
         catalog = prepared[0] if prepared else MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
@@ -469,7 +477,8 @@ def work(job,prepared=None):
             effects = raid_engine.raid_effects()
             for item in effects["items"] + effects["owned"]:
                 catalog.items.pop(item["id"], None)
-        book = market_book(snap,catalog,enhanced)
+        book = market_book(snap,catalog,enhanced,encoded=encoded)
+        del encoded
         if source!="market":
             add_drops(book,body["locations"],PlayerGear(body["profile"],catalog).faction,
                       random_properties=body.get("randomProperties",False))

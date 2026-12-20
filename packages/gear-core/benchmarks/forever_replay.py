@@ -52,6 +52,7 @@ def main():
     parser.add_argument("trace", type=Path)
     parser.add_argument("--record", type=Path, help="WoWSims score executable")
     parser.add_argument("--repeat", type=int, default=5)
+    parser.add_argument("--pinned", action="store_true", help="Pass the bytes already saved in the queue")
     parser.add_argument("--case", choices=["all", "neck", "paid"], default="all")
     args = parser.parse_args()
     if args.repeat < 1:
@@ -62,6 +63,7 @@ def main():
     profile = demos()["warrior-fury"]
     with gzip.open(args.snapshot) as stream:
         snapshot = json.load(stream)
+    options = dict(encoded=json.dumps(snapshot,separators=(",",":")).encode()) if args.pinned else {}
     params = dict(house_faction=1, budget=100_000_000, direct_small=True)
     if args.case != "all":
         profile["raid"]["parties"][0]["players"][0]["equipment"]["items"][1] = {}
@@ -80,7 +82,7 @@ def main():
         for i in range(1 if args.record else 1 + args.repeat):
             scorer = Fights(engine, data["batches"])
             start = time.perf_counter()
-            book = market_book(snapshot, catalog, False)
+            book = market_book(snapshot, catalog, False, **options)
             ready = time.perf_counter()
             result = run(scorer, profile, catalog, book, **params)
             end = time.perf_counter()
