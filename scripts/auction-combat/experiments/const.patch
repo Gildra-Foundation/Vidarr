@@ -1,0 +1,118 @@
+--- a/sim/core/apl_values_operators.go
++++ b/sim/core/apl_values_operators.go
+@@ -337,0 +338,10 @@
++		if value.op < proto.APLValueCompare_OpEq || value.op > proto.APLValueCompare_OpGe {
++			return false
++		}
++		left := value.lhs.GetInt(sim)
++		var right int32
++		if c, ok := value.rhs.(*APLValueConst); ok {
++			right = c.GetInt(sim)
++		} else {
++			right = value.rhs.GetInt(sim)
++		}
+@@ -340 +350 @@
+-			return value.lhs.GetInt(sim) == value.rhs.GetInt(sim)
++			return left == right
+@@ -342 +352 @@
+-			return value.lhs.GetInt(sim) != value.rhs.GetInt(sim)
++			return left != right
+@@ -344 +354 @@
+-			return value.lhs.GetInt(sim) < value.rhs.GetInt(sim)
++			return left < right
+@@ -346 +356 @@
+-			return value.lhs.GetInt(sim) <= value.rhs.GetInt(sim)
++			return left <= right
+@@ -348 +358 @@
+-			return value.lhs.GetInt(sim) > value.rhs.GetInt(sim)
++			return left > right
+@@ -350 +360 @@
+-			return value.lhs.GetInt(sim) >= value.rhs.GetInt(sim)
++			return left >= right
+@@ -352,0 +363,10 @@
++		if value.op < proto.APLValueCompare_OpEq || value.op > proto.APLValueCompare_OpGe {
++			return false
++		}
++		left := value.lhs.GetFloat(sim)
++		var right float64
++		if c, ok := value.rhs.(*APLValueConst); ok {
++			right = c.GetFloat(sim)
++		} else {
++			right = value.rhs.GetFloat(sim)
++		}
+@@ -355 +375 @@
+-			return value.lhs.GetFloat(sim) == value.rhs.GetFloat(sim)
++			return left == right
+@@ -357 +377 @@
+-			return value.lhs.GetFloat(sim) != value.rhs.GetFloat(sim)
++			return left != right
+@@ -359 +379 @@
+-			return value.lhs.GetFloat(sim) < value.rhs.GetFloat(sim)
++			return left < right
+@@ -361 +381 @@
+-			return value.lhs.GetFloat(sim) <= value.rhs.GetFloat(sim)
++			return left <= right
+@@ -363 +383 @@
+-			return value.lhs.GetFloat(sim) > value.rhs.GetFloat(sim)
++			return left > right
+@@ -365 +385 @@
+-			return value.lhs.GetFloat(sim) >= value.rhs.GetFloat(sim)
++			return left >= right
+@@ -367,0 +388,10 @@
++		if value.op < proto.APLValueCompare_OpEq || value.op > proto.APLValueCompare_OpGe {
++			return false
++		}
++		left := value.lhs.GetDuration(sim)
++		var right time.Duration
++		if c, ok := value.rhs.(*APLValueConst); ok {
++			right = c.GetDuration(sim)
++		} else {
++			right = value.rhs.GetDuration(sim)
++		}
+@@ -370 +400 @@
+-			return value.lhs.GetDuration(sim) == value.rhs.GetDuration(sim)
++			return left == right
+@@ -372 +402 @@
+-			return value.lhs.GetDuration(sim) != value.rhs.GetDuration(sim)
++			return left != right
+@@ -374 +404 @@
+-			return value.lhs.GetDuration(sim) < value.rhs.GetDuration(sim)
++			return left < right
+@@ -376 +406 @@
+-			return value.lhs.GetDuration(sim) <= value.rhs.GetDuration(sim)
++			return left <= right
+@@ -378 +408 @@
+-			return value.lhs.GetDuration(sim) > value.rhs.GetDuration(sim)
++			return left > right
+@@ -380 +410 @@
+-			return value.lhs.GetDuration(sim) >= value.rhs.GetDuration(sim)
++			return left >= right
+@@ -382,0 +413,10 @@
++		if value.op < proto.APLValueCompare_OpEq || value.op > proto.APLValueCompare_OpGe {
++			return false
++		}
++		left := value.lhs.GetString(sim)
++		var right string
++		if c, ok := value.rhs.(*APLValueConst); ok {
++			right = c.GetString(sim)
++		} else {
++			right = value.rhs.GetString(sim)
++		}
+@@ -385 +425 @@
+-			return value.lhs.GetString(sim) == value.rhs.GetString(sim)
++			return left == right
+@@ -387 +427 @@
+-			return value.lhs.GetString(sim) != value.rhs.GetString(sim)
++			return left != right
+@@ -389 +429 @@
+-			return value.lhs.GetString(sim) < value.rhs.GetString(sim)
++			return left < right
+@@ -391 +431 @@
+-			return value.lhs.GetString(sim) <= value.rhs.GetString(sim)
++			return left <= right
+@@ -393 +433 @@
+-			return value.lhs.GetString(sim) > value.rhs.GetString(sim)
++			return left > right
+@@ -395 +435 @@
+-			return value.lhs.GetString(sim) >= value.rhs.GetString(sim)
++			return left >= right
