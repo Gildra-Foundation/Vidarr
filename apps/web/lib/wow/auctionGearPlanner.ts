@@ -375,15 +375,32 @@ export async function searchAuctionGearOptions(input: PlannerInput & {
     !checkpoint.simulationCache[auctionSelectionEffectKey([option])] || offeredPrecise.byOption.has(option.id))
     ? offeredPrecise : undefined;
   const { auctionWeightsV1: _weights, ...displayBaseline } = precise?.baseline ?? checkpoint.baseline;
-  const items = options.map<AuctionGearSearchItem>(option => {
+  const facts = new Float64Array(5*options.length);
+  for (const [i,option] of options.entries()) {
     const compatible = compatibleSelection([option]);
     const simulation = !compatible ? undefined : precise ? precise.byOption.get(option.id) : checkpoint.simulationCache[auctionSelectionEffectKey([option])];
-    const comparison = simulation ? compareGearSimulationResults(displayBaseline, simulation) : null;
-    return { ...auctionGearPurchase(option), optionId: option.id, comparison,
-      evaluation: !compatible ? "requires_combination" : !comparison && (precise || !processed.has(option.id)) ? "pending" :
-        comparison && comparison.deltaDps > 0 && comparison.uncertainty.significant ? "upgrade" :
-          comparison && comparison.deltaDps <= 0 && comparison.uncertainty.significant ? "not_upgrade" : "inconclusive" };
-  }).sort((a, b) => a.lotCostCopper - b.lotCostCopper || (b.comparison?.deltaDps ?? -Infinity) - (a.comparison?.deltaDps ?? -Infinity) || a.optionId.localeCompare(b.optionId));
+    facts[5*i] = option.costCopper;
+    facts[5*i+1] = !compatible ? 0 : simulation ? 3 : precise || !processed.has(option.id) ? 1 : 2;
+    if (simulation) {
+      facts[5*i+2] = numericField(simulation.dps);
+      facts[5*i+3] = numericField(simulation.dpsError);
+      facts[5*i+4] = simulation.confidence || 95;
+    }
+  }
+  const ranked = gearNumbers(80,facts,[numericField(displayBaseline.dps),numericField(displayBaseline.dpsError),
+    displayBaseline.confidence || 95],8*options.length);
+  if (ranked.length !== 8*options.length) throw new Error("invalid_simulation_result");
+  const evaluations = ["requires_combination","pending","inconclusive","upgrade","not_upgrade"] as const;
+  const items: AuctionGearSearchItem[] = [];
+  for (let p=0;p<ranked.length;p+=8) {
+    const i = ranked[p], option = options[i];
+    const comparison = facts[5*i+1] === 3 ? {
+      baselineDps: displayBaseline.dps, candidateDps: facts[5*i+2],
+      deltaDps: ranked[p+2], deltaPercent: ranked[p+3], confidence: ranked[p+4],
+      uncertainty: {marginDps: ranked[p+5], marginPercent: ranked[p+6], significant: !!ranked[p+7]},
+    } : null;
+    items.push({ ...auctionGearPurchase(option), optionId: option.id, comparison, evaluation: evaluations[ranked[p+1]] });
+  }
   input.signal.throwIfAborted();
   assertFreshMarket(input.market);
   return { checkpoint, result: { kind: "search", objective: input.objective ?? "dps", searchId: input.searchId, selectedSlots: slots,

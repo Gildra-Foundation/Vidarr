@@ -702,3 +702,53 @@ pub fn rechecks(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(size)
 }
+
+// Input is in canonical option-id order. Stable price/gain ties preserve
+// this order without passing strings through the WebAssembly boundary.
+// Source: requires combination / pending / unmeasured / measured.
+// Result: requires combination / pending / inconclusive / upgrade / loss.
+pub fn singles(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[base, error, confidence] = args else {
+        return Err(());
+    };
+    let n = rows.len() / 5;
+    if rows.len() % 5 != 0 || out.len() < 8 * n {
+        return Err(());
+    }
+    let mut order: Vec<_> = (0..n).collect();
+    let gain = |i: usize| {
+        if rows[i * 5 + 1] == 3. {
+            rows[i * 5 + 2] - base
+        } else {
+            f64::NEG_INFINITY
+        }
+    };
+    order.sort_by(|&a, &b| {
+        rows[a * 5]
+            .total_cmp(&rows[b * 5])
+            .then_with(|| gain(b).total_cmp(&gain(a)))
+    });
+    for (dst, i) in out.chunks_exact_mut(8).zip(order) {
+        let row = &rows[i * 5..];
+        dst.fill(0.);
+        dst[0] = i as f64;
+        dst[1] = row[1];
+        if row[1] == 3. {
+            if compare(
+                &[base, error, confidence, row[2], row[3], row[4]],
+                &mut dst[2..],
+            )? == 0
+            {
+                return Ok(0);
+            }
+            dst[1] = if dst[7] == 0. {
+                2.
+            } else if dst[2] > 0. {
+                3.
+            } else {
+                4.
+            };
+        }
+    }
+    Ok(8 * n)
+}
