@@ -37,3 +37,24 @@ def paired_loss(baseline, prefix, *, display=False):
 def must_measure(engine,baseline,prefix,display):
     # Retail needs unpaired precision, peak, single cards and uncertainty.
     return engine!="forever" or not paired_loss(baseline,prefix,display=display)
+
+
+def below_both(baseline,prefix,cost,peak,value,*,display=False):
+    """Conservative cap on an *accepted* gain, including a positive prefix.
+
+    All comparisons are strict. Keep every potential tie and every row
+    with required standalone output. Prices are already settled in copper.
+    """
+    if display or len(baseline)!=750 or not 747<=len(prefix)<750:
+        return False
+    if type(cost) is not int or not 0<=cost<=2**53-1:
+        return False
+    if cost and (value is None or not math.isfinite(value) or value<=0):
+        return False
+    if not all(math.isfinite(x) and 0<=x<=1e100 for x in (*baseline,*prefix,peak)):
+        return False
+    base=statistics.mean(baseline)
+    delta=statistics.mean(x-y for x,y in zip(prefix,baseline))
+    factor={747:9,748:4,749:2.1}[len(prefix)]
+    cap=factor*(max(0.,delta)+1e-8*(1+base))
+    return base+cap<peak and (not cost or cap*10000/cost<value)
