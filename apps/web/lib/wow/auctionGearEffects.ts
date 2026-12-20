@@ -143,49 +143,53 @@ export function auctionAppliedStatsKey(options: AuctionGearOption[], engine: str
 /** For prefix-free IDs, inserting the same purchases preserves the order of
  * the sorted, pipe-separated receipt used by the public tie-breaker. */
 export function stableAuctionReceiptOrder(options: AuctionGearOption[]) {
-  const ids = options.map(option => option.id).sort();
-  return ids.every((id, index) => !id.includes("|") && (!index || !id.startsWith(ids[index - 1])));
+  return !!receiptOrder(options)[0];
+}
+
+export function receiptOrder(options: AuctionGearOption[]) {
+  const size=options.reduce((n,o)=>n+1+o.id.length,0);
+  const rows=new Float64Array(size);
+  let p=0;
+  for (const {id} of options) {
+    rows[p++]=id.length;
+    for (let j=0;j<id.length;j++) rows[p++]=id.charCodeAt(j);
+  }
+  return gearNumbers(44,rows,[],options.length+1);
 }
 
 /** For every marked offer any legal completion can buy the cheaper equivalent
  * in the same slot. A shared lot or item identity could invalidate that receipt. */
 export function auctionDominatedArmorOptions(options: AuctionGearOption[], loadout: GearLoadoutItem[],
-  specId: number, engine: string, bareEquipmentProofs = false, replacements?: Map<string, string>): Set<string> {
-  const itemSlots = new Map<number, string>(), lotSlots = new Map<number, string>();
-  const recordSlot = (map: Map<number, string>, id: number, slot: string) => {
-    const seen = map.get(id);
-    map.set(id, seen === undefined || seen === slot ? slot : "multiple");
-  };
-  for (const item of loadout) recordSlot(itemSlots, item.itemId, item.slotType);
-  for (const { candidate, auctionId } of options) {
-    recordSlot(itemSlots, candidate.itemId, candidate.slotType);
-    recordSlot(lotSlots, auctionId, candidate.slotType);
+  specId: number, engine: string, bareEquipmentProofs = false, replacements?: Map<string,string>,
+  order = receiptOrder(options)): Set<string> {
+  const slots=symbols<string>(), items=symbols<number>(), lots=symbols<number>(), effects=symbols<string>();
+  const worn=[specId];
+  for (const item of loadout) worn.push(slots(item.slotType),items(item.itemId));
+  const rows=new Float64Array(options.length*5);
+  let p=0;
+  for (const {candidate,auctionId} of options) {
+    rows[p++]=slots(candidate.slotType);
+    rows[p++]=items(candidate.itemId);
+    rows[p++]=lots(auctionId);
+    rows[p++]=numericField(candidate.compatibility?.specId);
+    rows[p++]=Number(!!candidate.eligible);
   }
-  const stableTies = stableAuctionReceiptOrder(options);
-  const keyed: Array<[AuctionGearOption, string]> = [], cheapest = new Map<string, AuctionGearOption>();
-  for (const option of options) {
-    const { candidate, auctionId } = option;
-    if (!candidate.eligible || candidate.compatibility.specId !== specId ||
-        lotSlots.get(auctionId) !== candidate.slotType || itemSlots.get(candidate.itemId) !== candidate.slotType) continue;
+  const eligible = gearNumbers(45,rows,worn,options.length);
+  const keyed:number[]=[];
+  for (const i of eligible) {
+    const option=options[i], candidate=option.candidate;
     const keys = new Set([auctionAppliedStatsKey([option], engine)]);
     if (bareEquipmentProofs && (candidate.slotType === "WAIST" ||
         candidate.variants.some(v => v.key === option.variantKey && v.resolution?.nativeSuffixProgramV1)))
       keys.add(auctionAppliedStatsKey([option], engine, true));
-    for (const key of keys) {
-      if (!key) continue;
-      keyed.push([option, key]);
-      const best = cheapest.get(key);
-      if (!best || option.costCopper < best.costCopper || option.costCopper === best.costCopper && option.id < best.id)
-        cheapest.set(key, option);
-    }
+    for (const key of keys) if(key) keyed.push(i,effects(key),option.costCopper,order[1+i]);
   }
-  const dominated = new Set<string>();
-  for (const [option, key] of keyed) {
-    const best = cheapest.get(key)!;
-    if (option.costCopper > best.costCopper || stableTies && option.id !== best.id) {
-      dominated.add(option.id);
-      replacements?.set(option.id, best.id);
-    }
+  const pairs=gearNumbers(46,new Float64Array(keyed),[order[0]],keyed.length/2);
+  const dominated=new Set<string>();
+  for (let i=0;i<pairs.length;i+=2) {
+    const id=options[pairs[i]].id;
+    dominated.add(id);
+    replacements?.set(id,options[pairs[i+1]].id);
   }
   return dominated;
 }
@@ -351,16 +355,25 @@ export function auctionEffectGroupKey(option: AuctionGearOption, engine?: string
 /** Equal simulation effects are grouped only when their equip constraints also agree. */
 export function auctionEffectGroups(options: AuctionGearOption[], slots: readonly string[],
   groupKey = auctionEffectGroupKey): AuctionEffectGroup[][] {
-  return slots.map(slot => {
-    const groups = new Map<string, AuctionEffectGroup>();
-    for (const option of options.filter(option => option.candidate.slotType === slot)) {
-      const key = groupKey(option);
-      const group = groups.get(key) ?? { options: [] };
-      group.options.push(option);
-      groups.set(key, group);
-    }
-    return [...groups.values()];
+  const slot = symbols<string>(), effect = symbols<string>();
+  const requested=new Set(slots);
+  const axes=Array.from(requested,slot);
+  const rows=new Float64Array(2*options.length);
+  let p=0;
+  for (const option of options) {
+    const name=option.candidate.slotType;
+    rows[p++]=slot(name);
+    rows[p++]=requested.has(name) ? effect(groupKey(option)) : 0;
+  }
+  const assignment=gearNumbers(43,rows,axes,rows.length);
+  const groups=axes.map(()=>[] as AuctionEffectGroup[]);
+  options.forEach((option,i)=>{
+    const axis=assignment[i*2], group=assignment[i*2+1];
+    if(axis>=0) (groups[axis][group] ??= {options:[]}).options.push(option);
   });
+  if (requested.size!==slots.length)
+    return slots.map(name=>groups[slot(name)].map(group=>({options:group.options.slice()})));
+  return groups;
 }
 
 type Purchase = { options: AuctionGearOption[]; costCopper: number };

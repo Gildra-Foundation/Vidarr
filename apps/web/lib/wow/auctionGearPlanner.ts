@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { assertFreshMarket, type AuctionSnapshot } from "./auctionMarket";
 import { candidateLoadoutItem, compareGearSimulationResults } from "./gearSimulation";
 import { firstPurchaseConflict, resolveEquipment, encodeEquipment, type GearLoadoutItem } from "./gearCompatibility";
-import { auctionAppliedStatsKey, auctionDominatedArmorOptions, auctionEffectGroupKey, auctionEffectGroups, auctionSelectionEffectKey, cheapestAuctionEffectSelection, stableAuctionReceiptOrder, type AuctionEffectGroup } from "./auctionGearEffects";
+import { auctionAppliedStatsKey, auctionDominatedArmorOptions, auctionEffectGroupKey, auctionEffectGroups, auctionSelectionEffectKey, cheapestAuctionEffectSelection, receiptOrder, type AuctionEffectGroup } from "./auctionGearEffects";
 export { auctionSelectionEffectKey } from "./auctionGearEffects";
 import type {
   AuctionGearAssemblyCheckpoint, AuctionGearAssemblyResult, AuctionGearOption, AuctionGearPlan,
@@ -400,7 +400,8 @@ export async function assembleAuctionGear(input: PlannerInput & {
   if (grouping !== undefined && ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].includes(grouping)) throw new Error("invalid_search_checkpoint");
   const groupEngine = grouping && engine && ignoresItemContext(engine) ? engine : undefined;
   const jewelry = (grouping ?? 0) >= 9 ? "jewelry-suffix" : grouping === 8 ? "socket-curve" : grouping === 7;
-  const stable = (grouping ?? 0) >= 12 && stableAuctionReceiptOrder(options);
+  const receiptRanks = (grouping ?? 0) >= 12 ? receiptOrder(options) : undefined;
+  const stable = !!receiptRanks?.[0];
   const armor = stable ? ((grouping ?? 0) >= 13 ? "curves-and-missives" : "equivalent-curves") : (grouping ?? 0) >= 11;
   const groups = auctionEffectGroups(options, slots, option =>
     auctionEffectGroupKey(option, groupEngine, (grouping ?? 0) >= 6 ? "missive" : (grouping ?? 0) >= 2,
@@ -462,7 +463,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
   const preciseSingleCards = !!input.recheckEquipment && checkpoint.preciseSingleCards === true;
   const singleReplacements = preciseSingleCards ? new Map<string, string>() : undefined;
   const dominated = reuseAppliedStats
-    ? auctionDominatedArmorOptions(options, input.loadout, input.specId, checkpoint.baseline.engine, input.bareEquipmentProofs, singleReplacements) : new Set<string>();
+    ? auctionDominatedArmorOptions(options, input.loadout, input.specId, checkpoint.baseline.engine, input.bareEquipmentProofs, singleReplacements, receiptRanks) : new Set<string>();
   const dominatedGroups = new Set(flatGroups.filter(group => group.options.every(option => dominated.has(option.id))));
   const save = () => input.onCheckpoint?.(checkpoint);
   // The durable cursor describes only assignments whose measurements have been
