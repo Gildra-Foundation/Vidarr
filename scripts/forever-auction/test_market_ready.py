@@ -42,9 +42,17 @@ class Prices(unittest.TestCase):
         self.age(True)
         self.data["111/commodities"]=[dict(id=7)]
         new=self.market.snapshot(111,True)
+        self.assertEqual(new["updated"],original["updated"])
         self.assertEqual(new["auctions"],original["auctions"])
         self.assertEqual(new["commodities"],self.data["111/commodities"])
         self.assertNotEqual(self.market.price_digest,digest)
+        self.age(True)
+        self.data={"111":[dict(id=13)]}
+        self.stamp=formatdate(usegmt=True)
+        changed=self.market.snapshot(111,True)
+        self.assertEqual(changed["updated"],self.stamp)
+        self.assertEqual(changed["commodityUpdated"],original["commodityUpdated"])
+        self.assertEqual(changed["commodities"],new["commodities"])
 
     def test_same_document_keeps_digest_even_if_server_ignores_validator(self):
         self.market.snapshot(111)
