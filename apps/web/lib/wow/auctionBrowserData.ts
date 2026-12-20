@@ -1,4 +1,5 @@
 import "server-only";
+import { checkInterval, readPublicMarket, savePublicMarket, watchMarket } from "./auctionMarketCache";
 import { auctionItemIcon, parseAuctionItemDetails, type AuctionItemDetails } from "./auctionItemDetails";
 import { resolveExactAuctionTooltip } from "./auctionExactTooltip";
 import { auctionVariantKey } from "./auctionItemVariant";
@@ -6,7 +7,7 @@ import { auctionPage, parseAuctionListings, serviceAuctionRealm, validAuctionRea
 import { auctionCategory, inAuctionCategory, type AuctionCategory } from "./auctionMarketCategories";
 import { compactLadder, reagentRanks, summarizeAuctions, type AuctionItemSummary } from "./auctionMarketSummary";
 
-// All caches are process-local, bounded, and share in-flight requests. No user token is used.
+// Bounded process caches share in-flight requests. Only public prices get a disk backup.
 type Cached = { value?: unknown; expires: number; pending?: Promise<unknown>; error?: Error };
 const globals = globalThis as typeof globalThis & { __auctionBrowser?: Map<string, Cached> };
 const cache = globals.__auctionBrowser ??= new Map<string, Cached>();
@@ -45,7 +46,7 @@ async function readJSON(response: Response, limit = 2 * 1024 * 1024): Promise<un
   }
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
-async function token(): Promise<string> {
+export async function auctionApplicationToken(): Promise<string> {
   return memo("oauth", 50 * 60_000, async () => {
     const id = process.env.BATTLENET_CLIENT_ID, secret = process.env.BATTLENET_CLIENT_SECRET;
     if (!id || !secret) throw new Error("not_configured");
@@ -61,7 +62,7 @@ async function token(): Promise<string> {
 async function blizzard(region: AuctionRegion, path: string, namespace = "dynamic", params = new URLSearchParams(), timeout = 10000, modifiedSince?: string) {
   params.set("namespace", `${namespace}-${region}`);
   return fetch(`https://${region}.api.blizzard.com${path}?${params}`, {
-    headers: { Authorization: `Bearer ${await token()}`, ...(modifiedSince ? { "If-Modified-Since": modifiedSince } : {}) }, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(timeout),
+    headers: { Authorization: `Bearer ${await auctionApplicationToken()}`, ...(modifiedSince ? { "If-Modified-Since": modifiedSince } : {}) }, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(timeout),
   });
 }
 export async function auctionRealms(region: AuctionRegion, lang: "ru" | "en") {
@@ -101,12 +102,14 @@ async function snapshot(query: AuctionQuery, connectedId: number | null, refresh
       cache.delete(victim);
     }
   }
-  return memo(key, 5 * 60_000, async () => {
+  return memo(key, checkInterval, async () => {
     if (marketRequests >= 2) throw new Error("market_busy");
     marketRequests++;
     try {
       const path = connectedId === null ? "/data/wow/auctions/commodities" : `/data/wow/connected-realm/${connectedId}/auctions`;
-      const previous = existing?.value as Snapshot | undefined;
+      const restored = (existing?.value as Snapshot | undefined) ??
+        (connectedId === null ? await readPublicMarket<Snapshot>(key) : undefined);
+      const previous = restored && Array.isArray(restored.rows) ? restored : undefined;
       const validator = previous?.sourceUpdatedAt ? new Date(previous.sourceUpdatedAt).toUTCString() : undefined;
       const response = await blizzard(query.region, path, "dynamic", new URLSearchParams(), 30000, validator);
       if (response.status === 304 && previous && validator) {
@@ -116,7 +119,9 @@ async function snapshot(query: AuctionQuery, connectedId: number | null, refresh
       }
       const rawDate = response.headers.get("last-modified"), timestamp = Date.parse(rawDate ?? "");
       const sourceUpdatedAt = Number.isFinite(timestamp) && timestamp <= Date.now() + 5 * 60_000 ? new Date(timestamp).toISOString() : null;
-      return { rows: parseAuctionListings(await readJSON(response, 64 * 1024 * 1024), query.market), sourceUpdatedAt, fetchedAt: new Date().toISOString() };
+      const value = { rows: parseAuctionListings(await readJSON(response, 64 * 1024 * 1024), query.market), sourceUpdatedAt, fetchedAt: new Date().toISOString() };
+      if (connectedId === null) await savePublicMarket(key,value);
+      return value;
     } finally { marketRequests--; }
   });
 }
@@ -329,12 +334,19 @@ function awaitCommoditySnapshot<T>(pending: Promise<T>, signal?: AbortSignal): P
     if (signal.aborted) aborted();
   });
 }
+export async function prepareRegionalPrices(region: AuctionRegion, refresh = false, background = false) {
+  const market = await snapshot({ region, lang: "en", realm: "", market: "commodities", q: "", sort: "price", page: 1 }, null, refresh);
+  summaryOf(market);
+  if (!background) watchMarket("commodities:"+region, () => prepareRegionalPrices(region,true,true), Date.parse(market.fetchedAt));
+  return market;
+}
+
 export async function exactCommodityPrices(region: AuctionRegion, itemIds: readonly number[], options: { refresh?: boolean; signal?: AbortSignal } = {}) {
   options.signal?.throwIfAborted();
   // Both consumers supply trusted IDs from a shopping list or the verified catalog.
   // Project every requested ladder from the same regional snapshot.
   if (itemIds.some(id => !Number.isSafeInteger(id) || id <= 0)) throw new Error("invalid_commodity_items");
-  const market = await awaitCommoditySnapshot(snapshot({ region, lang: "en", realm: "", market: "commodities", q: "", sort: "price", page: 1 }, null, options.refresh), options.signal);
+  const market = await awaitCommoditySnapshot(prepareRegionalPrices(region,options.refresh), options.signal);
   options.signal?.throwIfAborted();
   const summary = summaryOf(market);
   const prices: Record<string, { ladder: [number, number][] }> = {};

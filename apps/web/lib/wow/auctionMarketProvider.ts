@@ -2,7 +2,12 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { assertFreshMarket, parseAuctionOffers, type AuctionSnapshot } from "./auctionMarket";
 import type { BattleNetCharacter } from "./battleNetCharacters";
+import { checkInterval, readPublicMarket, savePublicMarket, watchMarket } from "./auctionMarketCache";
+import { auctionApplicationToken } from "./auctionBrowserData";
+import { prepareGearMarket } from "./auctionGearCore";
+
 type Entry = {
+  mustRefresh?: boolean;
   value?: AuctionSnapshot;
   checkedAt: number;
   pending?: Promise<AuctionSnapshot>;
@@ -71,60 +76,91 @@ export async function getCharacterAuctionMarket(character: BattleNetCharacter, a
   const match = connected.pathname.match(/^\/data\/wow\/connected-realm\/(\d+)$/);
   if (connected.origin !== root || !match) throw new Error("connected_realm_unresolved");
   const connectedRealmId = Number(match[1]);
-  const key = `${character.region}:${connectedRealmId}`;
-  const existing = markets.get(key);
-  if (existing?.pending) return awaitMarket(existing.pending, options.signal);
-  if (!options.refresh && existing?.value && Date.now() - existing.checkedAt < 5 * 60_000) {
-    assertFreshMarket(existing.value);
-    return existing.value;
+  if (!Number.isSafeInteger(connectedRealmId) || connectedRealmId <= 0) throw new Error("connected_realm_unresolved");
+  const region = character.region;
+  const snapshot = await awaitMarket(publicMarket(region, connectedRealmId, accessToken, options.refresh), options.signal);
+  observeRealm(region, connectedRealmId, Date.parse(snapshot.fetchedAt));
+  return snapshot;
+}
+
+function observeRealm(region: string, id: number, checked: number) {
+  watchMarket(`gear:${region}:${id}`, async () => publicMarket(region,id,await auctionApplicationToken(),true), checked);
+}
+
+function prepare(value: AuctionSnapshot) {
+  if (!value.byAuctionId) {
+    if (process.env.GILDRA_GEAR_WASM) prepareGearMarket(value.offers);
+    Object.defineProperty(value,"byAuctionId",{ value: new Map(value.offers.map(row => [row.auctionId,row])) });
   }
-  if (!existing && [...markets.values()].filter(e => e.pending).length >= 4) throw new Error("market_busy");
-  const entry: Entry = existing ?? {
-    checkedAt: 0
-  };
+  return value;
+}
+
+function snapshotId(key: string, value: Pick<AuctionSnapshot,"sourceUpdatedAt" | "offers">) {
+  return createHash("sha256").update(JSON.stringify([key,value.sourceUpdatedAt,value.offers])).digest("hex");
+}
+
+async function publicMarket(region: string, connectedRealmId: number, accessToken: string, refresh = false) {
+  const key = `${region}:${connectedRealmId}`, diskKey = "gear:"+key;
+  const existing = markets.get(key);
+  if (existing?.pending) {
+    if (refresh) existing.mustRefresh = true;
+    return existing.pending;
+  }
+  if (!refresh && existing?.value && Date.now()-existing.checkedAt < checkInterval) {
+    try {
+      assertFreshMarket(existing.value);
+      return existing.value;
+    } catch { /* Revalidate when the source expires before our next poll. */ }
+  }
+  if (!existing && markets.size >= 4) {
+    const victim = [...markets].find(([,e]) => !e.pending);
+    if (!victim) throw new Error("market_busy");
+    markets.delete(victim[0]);
+  }
+  const entry: Entry = existing ?? { checkedAt: 0 };
+  entry.mustRefresh = refresh;
   const pending = (async () => {
-    const response = await fetch(`${root}/data/wow/connected-realm/${connectedRealmId}/auctions?namespace=${namespace}`, {
-      headers: {
-        ...headers,
-        ...(entry.value ? {
-          "If-Modified-Since": entry.value.sourceUpdatedAt
-        } : {})
-      },
-      cache: "no-store",
-      signal: AbortSignal.timeout(30000)
-    });
-    if (response.status === 304 && entry.value) {
-      assertFreshMarket(entry.value);
-      entry.checkedAt = Date.now();
-      return entry.value;
+    if (!entry.value) {
+      const saved = await readPublicMarket<AuctionSnapshot>(diskKey);
+      if (saved && saved.region === region && saved.connectedRealmId === connectedRealmId &&
+          Array.isArray(saved.offers) && saved.id === snapshotId(key,saved)) {
+        entry.value = prepare(saved);
+        entry.checkedAt = Date.parse(saved.fetchedAt);
+        if (!entry.mustRefresh && Date.now()-entry.checkedAt < checkInterval) return entry.value;
+      }
     }
-    const payload = await readJSON(response);
-    const sourceUpdatedAt = response.headers.get("last-modified") ?? "";
-    assertFreshMarket({
-      sourceUpdatedAt
+    const prior = entry.value;
+    const response = await fetch(`https://${region}.api.blizzard.com/data/wow/connected-realm/${connectedRealmId}/auctions?namespace=dynamic-${region}`, {
+      headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/json",
+        ...(prior ? {"If-Modified-Since": prior.sourceUpdatedAt} : {}) },
+      cache: "no-store", redirect: "error", signal: AbortSignal.timeout(30000)
     });
-    const offers = parseAuctionOffers(payload);
-    const value: AuctionSnapshot = {
-      id: createHash("sha256").update(JSON.stringify([key, sourceUpdatedAt, offers])).digest("hex"),
-      region: character.region,
-      connectedRealmId,
-      sourceUpdatedAt,
-      fetchedAt: new Date().toISOString(),
-      offers
-    };
+    let value: AuctionSnapshot;
+    if (response.status === 304 && prior) {
+      assertFreshMarket(prior);
+      value = { ...prior, fetchedAt: new Date().toISOString() };
+      Object.defineProperty(value,"byAuctionId",{value:prior.byAuctionId});
+    } else {
+      const payload = await readJSON(response);
+      const sourceUpdatedAt = response.headers.get("last-modified") ?? "";
+      assertFreshMarket({ sourceUpdatedAt });
+      const offers = parseAuctionOffers(payload);
+      const id = snapshotId(key,{sourceUpdatedAt,offers});
+      if (prior?.id === id) {
+        value = { ...prior, fetchedAt: new Date().toISOString() };
+        Object.defineProperty(value,"byAuctionId",{value:prior.byAuctionId});
+      } else {
+        value = prepare({id,region,connectedRealmId,sourceUpdatedAt,fetchedAt:new Date().toISOString(),offers});
+        await savePublicMarket(diskKey,value);
+      }
+    }
     entry.value = value;
-    entry.checkedAt = Date.now();
+    entry.checkedAt = Date.parse(value.fetchedAt);
     return value;
   })();
   entry.pending = pending;
+  markets.set(key,entry);
   const settled = () => { if (entry.pending === pending) delete entry.pending; };
-  // Cleanup belongs to the request, not a waiter that may cancel sooner.
   void pending.then(settled, settled);
-  markets.set(key, entry);
-  while (markets.size > 4) {
-    const evict = [...markets].find(([id, e]) => id !== key && !e.pending)?.[0];
-    if (!evict) break;
-    markets.delete(evict);
-  }
-  return awaitMarket(pending, options.signal);
+  return pending;
 }

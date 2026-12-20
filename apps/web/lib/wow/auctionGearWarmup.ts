@@ -1,4 +1,6 @@
 import "server-only";
+import { getCharacterAuctionMarket } from "./auctionMarketProvider";
+import { auctionApplicationToken, prepareRegionalPrices } from "./auctionBrowserData";
 import { getBattleNetCharacterBySlug } from "./battleNetCharacters";
 import { getBattleNetSimulationSnapshot } from "./battleNetCharacterDetails";
 import { talentSpecThemes } from "@/lib/talentSpecThemes";
@@ -57,6 +59,12 @@ export async function prepareAuctionWeights(user: { id: string; token: string },
     if (!health.ok || health.headers.get("x-gildra-auction-prepare") !== "1" || busy()) return false;
     const character = await getBattleNetCharacterBySlug(user.token, locale, characterSlug, s);
     if (!character) return false;
+    // The public loaders coalesce with a search that overtakes calibration.
+    // Keep the large downloads sequential, independent of the combat lease.
+    void auctionApplicationToken()
+      .then(auth => getCharacterAuctionMarket(character, auth, { signal: s }))
+      .then(() => !s.aborted && !busy() ? prepareRegionalPrices(character.region) : undefined)
+      .catch(() => {});
     const armory = await getBattleNetSimulationSnapshot(user.token, character, s, { professions: true });
     const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
     if (!theme || !["melee", "ranged"].includes(theme.role) || busy()) return false;

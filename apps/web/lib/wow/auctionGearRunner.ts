@@ -460,7 +460,7 @@ export async function verifyAuctionGearSearch(entry: AuctionGearSearchEntry, tok
   signal.throwIfAborted();
   if (auctionGearProfileFingerprint(current) !== context.profileFingerprint) throw new Error("character_snapshot_changed");
   if (market.region !== context.market.region || market.connectedRealmId !== context.market.connectedRealmId) throw new Error("auction_market_changed");
-  const offers = new Map(market.offers.map(offer => [offer.auctionId, offer]));
+  const offers = market.byAuctionId ?? new Map(market.offers.map(offer => [offer.auctionId, offer]));
   const previous = new Map(context.options.map(option => [option.auctionId, option]));
   const changes = { removedLots: 0, repricedLots: 0, quantityChangedLots: 0, variantsChangedLots: 0 };
   for (const [id, option] of previous) {

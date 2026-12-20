@@ -14,6 +14,7 @@ export type AuctionOffer = {
   }>;
 };
 export type AuctionSnapshot = {
+  readonly byAuctionId?: ReadonlyMap<number, AuctionOffer>;
   id: string;
   region: string;
   connectedRealmId: number;
