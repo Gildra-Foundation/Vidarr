@@ -720,12 +720,6 @@ pub fn dispatch(op: u32, config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
         _ => Err("Unknown market operation"),
     }
 }
-pub fn window(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
-    let [id, own] = data else { return Err(()) };
-    let job = lookup(integer(*id)?).map_err(|_| ())?;
-    full(&job.market(*own != 0.), args, out)
-}
-
 impl Prepared {
     fn receipts(&self, gears: Vec<Gear>) -> Check<Vec<u8>> {
         let market = self.market(false);

@@ -46,8 +46,6 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         #[cfg(not(target_arch = "wasm32"))]
         5 => forever::quotes(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
-        6 => forever::equipment::window(data, args, out),
-        #[cfg(not(target_arch = "wasm32"))]
         7 => fights::run(data, args, out),
         _ => Err(()),
     }
