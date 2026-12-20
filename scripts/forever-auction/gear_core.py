@@ -406,14 +406,14 @@ class Prepared(Market):
 
 class Invoice:
     """Format the kernel's already allocated shopping list for the website."""
-    __slots__ = ("valid", "price", "ids", "lines", "sources")
+    __slots__ = ("valid", "price", "ids", "lines", "sources", "equipment_ids")
 
     def __init__(self, valid, data):
         self.valid = valid
         if data is None:
-            self.price, self.ids, self.lines, self.sources = None, (), (), ()
+            self.price, self.ids, self.lines, self.sources, self.equipment_ids = None, (), (), (), ()
         else:
-            self.price, ids, self.lines, self.sources = data
+            self.price, ids, self.lines, self.sources, self.equipment_ids = data
             self.ids = tuple(ids)
 
     def __iter__(self):

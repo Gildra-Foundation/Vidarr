@@ -2,6 +2,7 @@
 import argparse
 from array import array
 from contextlib import nullcontext
+from collections import Counter
 from copy import deepcopy
 from functools import lru_cache
 from itertools import product, zip_longest
@@ -519,12 +520,16 @@ def _search(scorer, document, request, player, book, budget, native, options, st
             if not math.isfinite(gain) or not math.isfinite(error) or gain <= 1.96*error:
                 return
         changes = receipt.changes(player,g,book) if native else changes_for(player,g,book)
-        wanted = set(ids)
+        # Consumable and equipment listing IDs can collide across auction namespaces.
+        lines = []
+        if hasattr(book,"improvements"):
+            lines = receipt.enhancements() if native else book.improvements.payment(player,g,book,budget,details=True)
+        wanted = set(receipt.equipment_ids) if native else set(Counter(ids)-Counter(x["id"] for x in lines))
         purchased = [dict(id=lot.id,name=catalog.name(v),copper=lot.copper,quantity=lot.quantity)
                      for v in sorted({x.variant for x in g if x.base})
                      for lot in book.by_item.get(v,()) if lot.id in wanted]
         if hasattr(book,"improvements"):
-            purchased.extend(receipt.enhancements() if native else book.improvements.payment(player,g,book,budget,details=True))
+            purchased.extend(lines)
             for change in changes:
                 w = Worn.from_item(change["item"])
                 if w.enchant:

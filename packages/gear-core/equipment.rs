@@ -725,6 +725,7 @@ impl Prepared {
                         .1,
                 );
             }
+            let equipment_ids = ids.clone();
             ids.extend(bill.lines.iter().map(|line| line.0));
             ids.sort_unstable();
             let mut changes = Vec::new();
@@ -757,7 +758,7 @@ impl Prepared {
                 };
                 changes.push((s, source));
             }
-            rows.push((true, Some((price, ids, bill.lines, changes))));
+            rows.push((true, Some((price, ids, bill.lines, changes, equipment_ids))));
         }
         encode(&rows)
     }

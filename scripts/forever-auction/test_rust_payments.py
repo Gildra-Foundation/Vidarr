@@ -52,3 +52,21 @@ class PaymentTests(TestCase):
         source.by_equipment.clear()
         source.prices[product]=[(3,600,1)]
         self.compare(player,book,100,[4,6])
+
+    def test_consumable_id_never_selects_an_equipment_listing(self):
+        from test_retail_features import Combat,Parity
+        from improvements import market_book
+        from market_search import run
+        case=Parity()
+        case.setUp()
+        case.items[4]={"id":1}
+        case.catalog.items[1]["type"]=5
+        case.catalog.enchants[8491]=[dict(name="Forceful",effectId=8491,type=5)]
+        snap=dict(auctions=[dict(id=101,item={"id":1},quantity=1,buyout=200)],
+                  commodities=[dict(id=101,item={"id":252488},unit_price=15,quantity=1)])
+        book=market_book(snap,case.catalog,True)
+        result=run(Combat(),case.p,case.catalog,book,1,15,[4],"full",direct_small=True)
+        for key in ("bestDps","bestValue"):
+            winner=result[key]
+            self.assertEqual(sum(x["copper"] for x in winner["purchases"]),winner["copper"])
+            self.assertEqual([x.get("enhancement") for x in winner["purchases"]],[True])
