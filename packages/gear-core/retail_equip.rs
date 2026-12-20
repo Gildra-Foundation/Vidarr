@@ -411,3 +411,65 @@ pub fn restrictions(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
     }
     Ok(count)
 }
+
+// Generate two legal market-finalization proposals without trimming the
+// exhaustive pool. The shared loadout validator handles unique categories
+// and locked slots after every tentative addition.
+pub fn armor_seeds(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[spec, base, budget, lock_off] = args else {
+        return Err(());
+    };
+    let split = index(base)?.checked_mul(WIDTH).ok_or(())?;
+    if split > data.len() || (data.len() - split) % (WIDTH + 3) != 0 || out.len() < 20 {
+        return Err(());
+    }
+    let n = (data.len() - split) / (WIDTH + 3);
+    let (gear, meta) = data.split_at(split + WIDTH * n);
+    let option = |i: usize| &gear[split + i * WIDTH..split + (i + 1) * WIDTH];
+    let price = |i: usize| meta[3 * i];
+    let gain = |i: usize| meta[3 * i + 1] - meta[3 * i + 2];
+    let mut pool: Vec<_> = (0..n)
+        .filter(|&i| matches!(num(option(i)[0]), 0 | 2..=8 | 13) && gain(i) > 0. && price(i) > 0.)
+        .collect();
+    let mut trial = Vec::with_capacity(split + WIDTH * 9);
+    let mut checked = vec![0.; split / WIDTH + 12];
+    let mut size = 0;
+    for economy in [false, true] {
+        let score = |i| {
+            if economy {
+                gain(i) / price(i).sqrt()
+            } else {
+                gain(i)
+            }
+        };
+        pool.sort_by(|&a, &b| {
+            score(b)
+                .total_cmp(&score(a))
+                .then_with(|| price(a).total_cmp(&price(b)))
+        });
+        trial.clear();
+        trial.extend_from_slice(&gear[..split]);
+        let mut used = 0u32;
+        let mut left = budget;
+        let start = size;
+        size += 1;
+        for &i in &pool {
+            let bit = 1 << num(option(i)[0]);
+            if used & bit != 0 || price(i) > left {
+                continue;
+            }
+            trial.extend_from_slice(option(i));
+            loadout(&trial, &[1., spec, base, lock_off], &mut checked)?;
+            if checked[0] != 0. {
+                trial.truncate(trial.len() - WIDTH);
+                continue;
+            }
+            left -= price(i);
+            used |= bit;
+            out[size] = i as f64;
+            size += 1;
+        }
+        out[start] = (size - start - 1) as f64;
+    }
+    Ok(size)
+}

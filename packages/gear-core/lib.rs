@@ -125,6 +125,7 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         78 => results::stream_report(data, args, out),
         79 => results::rechecks(data, args, out),
         80 => results::singles(data, args, out),
+        81 => retail_equip::armor_seeds(data, args, out),
         58 => jewelry::hosts(data, args, out),
         59 => jewelry::combine(data, args, out),
         60 => jewelry::cheaper(data, args, out),
