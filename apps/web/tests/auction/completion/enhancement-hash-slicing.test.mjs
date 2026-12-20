@@ -13,7 +13,8 @@ const source=await readFile(new URL('../../../lib/wow/auctionGearEnhancementOpti
 // Former canonical hash from30280ff234453a8d8f61ec9c75b14302deff7693. No Git history is required by tests.
 const oldCanonical='const canonical = (value) => Array.isArray(value) ? value.map(canonical) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([key,v])=>[key,canonical(v)])) : value;\n';
 const start=source.indexOf('const canonical ='),end=source.indexOf('const hash =',start);assert(start>=0&&end>start);
-const globals={createHash,assertFreshMarket,compareGearSimulationResults,createExactCommodityPriceCache,exactCommodityQuote,structuredClone,setImmediate,clearImmediate};
+import * as gearBridge from '../../../lib/wow/auctionGearCore.ts';
+const globals={...gearBridge,createHash,assertFreshMarket,compareGearSimulationResults,createExactCommodityPriceCache,exactCommodityQuote,structuredClone,setImmediate,clearImmediate};
 const strip=code=>stripTypeScriptTypes(code,{mode:'transform'}).replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'');
 const compile=(legacy=false)=>new vm.Script(strip(legacy?source.slice(0,start)+oldCanonical+source.slice(end):source)+'\n;({canonical,hash,optimizeAuctionGearEnhancements})').runInNewContext({...globals});
 const before=compile(true),after=compile();

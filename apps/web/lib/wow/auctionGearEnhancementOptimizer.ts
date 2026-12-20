@@ -1,3 +1,4 @@
+import { gearNumbers, symbols } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { enhancementOrder, enhancementShortlist } from "./auctionEnhancementOrder";
 import { midnightGemPrices } from "./auctionMidnightGemPrices";
@@ -832,17 +833,41 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     const ordered = edits.map(({enchantId, gemIds, slotType, variantKey}) => ({enchantId, gemIds, slotType, variantKey}));
     return receiptHeader.copy().update(JSON.stringify(ordered)).update("}").digest("hex");
   };
+  // Prepare the immutable catalog once. Different effects may purchase the
+  // same consumable and share its whole price ladder across slots.
+  const table: number[] = [];
+  const pricesAt = new Map<number,number>();
+  const category = symbols<string>();
+  const rowOffsets = axes.map(axis=>axis.map(({enhancement:e,retained,slot})=>{
+    let tier = 0;
+    if (e && !retained) {
+      const known = pricesAt.get(e.consumableItemId);
+      if (known === undefined) {
+        tier = table.length;
+        pricesAt.set(e.consumableItemId,tier);
+        table.push(...commodityPrices.tiers(e.consumableItemId,axes.length));
+      } else tier = known;
+    }
+    const offset = table.length;
+    table.push(e?.simulationId ?? 0,Number(e?.kind === "gem"),e?.consumableItemId ?? 0,Number(!!e?.uniqueEquipped),
+      e?.category ? 1 + category(e.category.id) : 0,e?.category?.limit ?? 0,e?.profession?.rank ?? -1,
+      e?.profession ? character.professions?.[String(e.profession.id)] ?? -1 : -1,
+      Number(retained),Number(slots[slot].owned && !slots[slot].allowOwnedChanges),tier);
+    return offset;
+  }));
+  const catalogRows = new Float64Array(table);
+  const argumentsForReceipt = [input.itemsCopper,input.budgetCopper,Number(completeRules)];
+  const hasGuards = pairGuards?.size || scrollPairs || armorGuards?.size || conditional?.size ||
+    midnight || ringNeckGuards?.size || pairedPrice;
   const prepare = (indices: number[], configurationReasons: Set<string>):
     { valid: false; pruneAxis: number; ringPriceProof?: true; armorPriceProof?: true; jewelryTieProof?: true } | { valid: true; config: PricedEnhancementConfiguration } => {
     const selected = axes.map((axis,index)=>axis[indices[index]]);
-    const categories = new Map<string,{count:number;limit:number}>();
-    const identities = new Map<string,{count:number;unique:boolean}>();
-    let valid = true, pruneAxis = 0;
-    let partialCost = input.itemsCopper;
-    const purchases = new Map<number, { quantity: number; cost: number }>();
-    // Higher radix digits form a fixed suffix. If that suffix alone is impossible,
-    // skip ALL assignments of lower digits instead of spending the bounded budget on them.
-    for (let axis = selected.length - 1; axis >= 0; axis--) {
+    for (let i=0;i<axes.length;i++) argumentsForReceipt[i+3] = rowOffsets[i][indices[i]];
+    const decision = gearNumbers(32,catalogRows,argumentsForReceipt,3+3*axes.length);
+    // A replacement proof takes precedence only when the old walk would
+    // have reached its axis before encountering an invalid suffix.
+    const last = decision[0] < 0 ? decision[1] : 0;
+    if (hasGuards) for (let axis = selected.length - 1; axis >= last; axis--) {
       // The gem and its enchant are both fixed above this stride. Every
       // assignment below the enchant has the same strictly cheaper substitute.
       const pair = pairGuards?.get(selected[axis]);
@@ -860,39 +885,16 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       }
       if (ringNeckGuards?.get(axis)?.(selected) || axis === pairedPrice?.axis && pairedPrice.skips(selected))
         return { valid: false, pruneAxis: axis, ringPriceProof: true };
-      const {enhancement:e, retained} = selected[axis];
-      if (e) {
-        const key = `${e.kind}:${e.simulationId}`;
-        const identity = identities.get(key) ?? {count:0,unique:false};
-        identity.count++; identity.unique ||= e.uniqueEquipped === true; identities.set(key,identity);
-        if (identity.unique && identity.count > 1) valid = false;
-      }
-      if (e?.profession && (character.professions?.[String(e.profession.id)] ?? -1) < e.profession.rank) { valid = false; configurationReasons.add("profession_unverified_or_insufficient"); }
-      if (e?.category) {
-        const previous = categories.get(e.category.id) ?? {count:0,limit:e.category.limit};
-        previous.count++; previous.limit = Math.min(previous.limit,e.category.limit); categories.set(e.category.id,previous);
-        if (previous.count > previous.limit) valid = false;
-      }
-      if (e && !retained) {
-        const previous = purchases.get(e.consumableItemId);
-        const quantity = (previous?.quantity ?? 0) + 1;
-        const cost = commodityPrices.cost(e.consumableItemId, quantity);
-        if (cost === null) {
-          configurationReasons.add("price_unknown_or_insufficient_quantity");
-          valid = false;
-        } else {
-          // Replace only this consumable's total at its new quantity tier.
-          partialCost = (partialCost - (previous?.cost ?? 0)) + cost;
-          if (!Number.isSafeInteger(partialCost)) throw new Error("invalid_budget");
-          purchases.set(e.consumableItemId, { quantity, cost });
-        }
-      }
-      if (partialCost > input.budgetCopper) { valid = false; configurationReasons.add("over_budget"); }
-      if (!valid) { pruneAxis = axis; break; }
     }
-    if (!valid) return { valid: false, pruneAxis };
+    if (decision[0] === -4) throw new Error("invalid_budget");
+    if (decision[0] === -5) throw new Error("invalid_enhancement_catalog");
+    if (decision[0] < 0) {
+      if (decision[2]&1) configurationReasons.add("profession_unverified_or_insufficient");
+      if (decision[2]&2) configurationReasons.add("price_unknown_or_insufficient_quantity");
+      if (decision[2]&4) configurationReasons.add("over_budget");
+      return {valid:false,pruneAxis:last};
+    }
     const configurationSlots = slots.map(slot=>({slotType:slot.slotType,variantKey:slot.variantKey,enchantId:0,gemIds:slot.sockets.map(()=>0)}));
-    const kinds = new Map<number, Enhancement["kind"]>();
     const ownedChanges = new Map<string, OwnedAuctionGearChange>();
     for (const choice of selected) {
       const e = choice.enhancement;
@@ -906,19 +908,17 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
           else change.gems.push({index:choice.socket,itemId:e.simulationId});
           ownedChanges.set(slot.slotType,change);
         }
-        if (kinds.has(e.consumableItemId) && kinds.get(e.consumableItemId) !== e.kind) throw new Error("invalid_enhancement_catalog");
-        kinds.set(e.consumableItemId,e.kind);
       }
     }
-    const fullyEnhanced = completeRules && selected.every(c=>c.enhancement !== null || (slots[c.slot].owned && !slots[c.slot].allowOwnedChanges));
-    const consumables = [...purchases].sort(([a],[b])=>a-b).map(([itemId,{quantity}])=>{
+    const fullyEnhanced = !!decision[2], totalCopper = decision[1];
+    const consumables: PricedEnhancementConfiguration["consumables"] = [];
+    for(let i=3;i<decision.length;i+=3) {
+      const itemId=decision[i], quantity=decision[i+2];
       const quote = commodityPrices.quote(itemId,quantity);
-      return {itemId,kind:kinds.get(itemId)!,quantity,quotedCopper:quote.totalCopper,levels:quote.levels,missingQuantity:quote.missingQuantity};
-    });
-    const known = consumables.every(c=>c.quotedCopper !== null);
-    const totalCopper = known ? input.itemsCopper + consumables.reduce((sum,c)=>sum+c.quotedCopper!,0) : null;
-    if (totalCopper !== null && !Number.isSafeInteger(totalCopper)) throw new Error("invalid_budget");
-    const status = !marketVerified ? "market_unverified" : !known ? "price_unknown" : totalCopper! > input.budgetCopper ? "over_budget" : "priced";
+      consumables.push({itemId,kind:decision[i+1] ? "gem" : "enchant",quantity,
+        quotedCopper:quote.totalCopper,levels:quote.levels,missingQuantity:quote.missingQuantity});
+    }
+    const status = !marketVerified ? "market_unverified" : totalCopper > input.budgetCopper ? "over_budget" : "priced";
     const config: PricedEnhancementConfiguration = {key:receiptKey(configurationSlots),
       slots:configurationSlots,...(ownedChanges.size ? {ownedChanges:[...ownedChanges.values()]} : {}),consumables,itemsCopper:input.itemsCopper,totalCopper,fullyEnhanced,status,sourceUpdatedAt:input.prices.sourceUpdatedAt};
     return { valid: true, config };
