@@ -1,4 +1,4 @@
-import { gearReceiptRank } from "./auctionGearCore";
+import { gearNumbers, gearReceiptRank } from "./auctionGearCore";
 import "server-only";
 import { cappedJewelryLevel } from "./auctionRingRatings";
 import { observeAuctionEquipment, type EquipmentLeaders } from "./auctionGearPlanner";
@@ -40,31 +40,26 @@ function rankTied(a: Receipt, b: Receipt) {
 // tied gain (highest DPS at that cost), or the best confirmed gain outside its
 // interval. Neither comparison needs the other receipts in memory.
 function observePrecision(pass: PrecisionPass, row: Receipt, ordinal: string, sameClass: (a: Receipt, b: Receipt) => boolean) {
-  if (pass.phase === "peak") {
-    const previous = pass.peak;
-    if (!previous || rankMeasured(row, previous) < 0) {
-      if (previous && !sameClass(previous, row)) pass.second = previous;
-      pass.peak = row;
-      if (previous && (previous.simulation.dps !== row.simulation.dps ||
-          previous.simulation.dpsError !== row.simulation.dpsError || !sameClass(previous, row))) {
-        // The membership test changed. Only receipts up to this equipment
-        // ordinal can have been classified against a different leader.
-        pass.replayThrough = ordinal;
-        delete pass.preferred;
-        delete pass.outsideValue;
-        delete pass.tiedAlternative;
-      }
-    } else if ((!pass.second || rankMeasured(row, pass.second) < 0) && !sameClass(previous, row)) {
-      pass.second = row;
-    }
+  const keys = ["peak","second","confirmedDps","preferred","tiedAlternative","outsideValue"] as const;
+  const receipts = [row,...keys.map(k=>pass[k])];
+  const rows = new Float64Array(5*receipts.length);
+  let p = 0;
+  for (const prior of receipts) {
+    rows[p++] = prior?.simulation.dps ?? 0;
+    rows[p++] = prior?.simulation.dpsError ?? 0;
+    rows[p++] = prior?.configuration.totalCopper ?? -1;
+    rows[p++] = Number(!!prior && confirmedGain(prior));
+    rows[p++] = prior && prior.simulation.dps === row.simulation.dps &&
+      prior.configuration.totalCopper === row.configuration.totalCopper
+      ? row.configuration.key.localeCompare(prior.configuration.key) : 0;
   }
-  const peak = pass.peak!;
-  const confirmed = confirmedGain(row);
-  if (confirmed && (!pass.confirmedDps || rankMeasured(row, pass.confirmedDps) < 0)) pass.confirmedDps = row;
-  if (!compareGearSimulationResults(peak.simulation, row.simulation).uncertainty.significant) {
-    if (!pass.preferred || rankTied(row, pass.preferred) < 0) pass.preferred = row;
-    if (!sameClass(peak, row) && (!pass.tiedAlternative || rankTied(row, pass.tiedAlternative) < 0)) pass.tiedAlternative = row;
-  } else if (confirmed && (!pass.outsideValue || compareAuctionEnhancementValue(row, pass.outsideValue, row.comparison.baselineDps) < 0)) pass.outsideValue = row;
+  const decision = gearNumbers(68,rows,[row.comparison.baselineDps,Number(pass.phase === "peak"),
+    Number(!!pass.peak && sameClass(pass.peak,row))],7);
+  for (const [i,key] of keys.entries()) {
+    if (decision[i] < 0) delete pass[key];
+    else pass[key] = receipts[decision[i]];
+  }
+  if (decision[6]) pass.replayThrough = ordinal;
 }
 type Ranking = { valuePrecision?: ValuePrecisionContenders<Leader>; measured?: Leader; value?: Leader; dps?: Leader; runnerUp?: Leader; nextMeasured?: Leader };
 type OrdinalRange = [first: string, last: string];
@@ -511,7 +506,15 @@ export async function advanceAuctionGearExhaustiveEnhancements(input: Input): Pr
     input.onState(state);
     if (staleQuotes(state.stage.quotes)) throw new Error("market_stale");
   }
-  const identity = (row: Receipt) => input.finalistKey!(row.optionIds.map(id => byId.get(id)!), row.configuration);
+  const identities = new WeakMap<Receipt,string>();
+  const identity = (row: Receipt) => {
+    let value = identities.get(row);
+    if (value === undefined) {
+      value = input.finalistKey!(row.optionIds.map(id => byId.get(id)!),row.configuration);
+      identities.set(row,value);
+    }
+    return value;
+  };
   const sameClass = (a: Receipt, b: Receipt) => identity(a) === identity(b);
   const completePrecision = async () => {
     state.precisionPass!.phase = "done";

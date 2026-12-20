@@ -261,3 +261,87 @@ pub fn leaders(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(n)
 }
+
+// One precise receipt, then peak, distinct second, confirmed DPS, preferred
+// tied receipt, distinct tied alternative and best gain outside the interval.
+// A changed peak invalidates only the classification of the observed prefix.
+pub fn precision(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[base, discover, same] = args else {
+        return Err(());
+    };
+    if data.len() != 35 || out.len() < 7 {
+        return Err(());
+    }
+    let candidate = &data[..5];
+    let row = |i: usize| &data[5 * i..5 * i + 5];
+    let better = |i: usize, mode: f64| -> Result<bool> {
+        if out_of_rank(i, data) {
+            return Ok(true);
+        }
+        let previous = row(i);
+        let mut rank = [0.];
+        rank_receipts(
+            &[
+                mode,
+                candidate[0],
+                candidate[2],
+                previous[0],
+                previous[2],
+                base,
+                0.,
+                candidate[3],
+                previous[3],
+            ],
+            &mut rank,
+        )?;
+        Ok(rank[0] < 0. || (rank[0] == 0. && previous[4] < 0.))
+    };
+    let mut ids = [1, 2, 3, 4, 5, 6];
+    let mut reset = false;
+    if discover != 0. {
+        if better(1, 0.)? {
+            if !out_of_rank(1, data) {
+                if same == 0. {
+                    ids[1] = 1;
+                }
+                reset = same == 0. || candidate[..2] != row(1)[..2];
+            }
+            ids[0] = 0;
+        } else if same == 0. && better(2, 0.)? {
+            ids[1] = 0;
+        }
+    }
+    let peak = row(ids[0]);
+    if peak[0] <= 0. || candidate[0] <= 0. {
+        return Err(());
+    }
+    let confirmed = candidate[3] != 0.;
+    if confirmed && better(3, 0.)? {
+        ids[2] = 0;
+    }
+    if reset {
+        ids[3..].fill(7);
+    }
+    if (candidate[0] - peak[0]).abs() <= margin(candidate[1], peak[1]) {
+        if reset || better(4, 4.)? {
+            ids[3] = 0;
+        }
+        if ids[0] != 0 && same == 0. && (reset || better(5, 4.)?) {
+            ids[4] = 0;
+        }
+    } else if confirmed && (reset || better(6, 2.)?) {
+        ids[5] = 0;
+    }
+    for (r, i) in out[..6].iter_mut().zip(ids) {
+        *r = if i == 7 || out_of_rank(i, data) {
+            -1.
+        } else {
+            i as f64
+        };
+    }
+    out[6] = reset as u8 as f64;
+    Ok(7)
+}
+fn out_of_rank(index: usize, data: &[f64]) -> bool {
+    data[5 * index + 2] < 0.
+}

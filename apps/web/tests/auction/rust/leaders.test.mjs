@@ -74,3 +74,22 @@ test("Streaming receipts preserve both winners, both interval endpoints, paid al
   }
   assert.equal(n,2640);
 });
+
+test("A new precision peak invalidates only the affected prefix and retains a distinct runner-up", async()=>{
+  const {gearNumbers}=await import("../../../lib/wow/auctionGearCore.ts");
+  // Candidate, prior peak, second, confirmed, preferred, tied, outside.
+  const table=new Float64Array([
+    115,1,7,1,-1, 110,1,3,1,0, 109,2,4,1,0, 110,1,3,1,0,
+    110,1,3,1,0, 109,2,4,1,0, 102,1,2,1,0,
+  ]);
+  const run=(peak,same)=>Array.from(gearNumbers(68,table,[100,peak,same],7));
+  assert.deepEqual(run(1,0),[0,1,0,0,-1,-1,1]);
+  assert.deepEqual(run(1,1),[0,2,0,0,-1,-1,1]);
+  assert.deepEqual(run(0,0),[1,2,0,4,5,0,0]);
+  table[0]=110;table[2]=2;
+  assert.deepEqual(run(1,1),[0,2,0,0,5,6,0]);
+  table[1]=2;
+  assert.deepEqual(run(1,1),[0,2,0,0,-1,-1,1]);
+  table[0]=109;table[1]=1;
+  assert.deepEqual(run(1,0),[1,0,3,0,0,6,0]);
+});
