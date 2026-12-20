@@ -1,5 +1,8 @@
 """Simulate affordable Forever auction gear on an imported WoWSims character."""
 import argparse
+from array import array
+from contextlib import nullcontext
+from collections import Counter
 from copy import deepcopy
 from functools import lru_cache
 from itertools import product, zip_longest
@@ -7,6 +10,7 @@ import gzip
 import hashlib
 from combat_batches import Battles, CombatPool, WINDOW, batch, survivors
 from encounters import apply
+import gear_core
 import stat_corners
 import stat_curves
 import swap_calibration
@@ -18,9 +22,10 @@ import time
 
 from auctions import Buyouts, COPPER_PER_GOLD
 from player_gear import EMPTY, PlayerGear, SLOTS, Worn
-from reference_calibrate import FIELDS, perturb
+from reference_calibrate import FIELDS, fork_player, perturb
 from loot_sources import changes_for
 from inventory import WOWSIMS
+from precalibration import Probes, weight_key
 import raid_engine
 from variants import MarketCatalog
 
@@ -80,9 +85,9 @@ WEAPON_FIELDS = tuple((name,i) for i,name in enumerate(SLOTS[14:17]))
 
 
 def weapon_perturb(request,index,step):
-    trial = deepcopy(request)
-    player = trial["raid"]["parties"][0]["players"][0]
-    pseudo = player.setdefault("bonusStats",{}).setdefault("pseudoStats",[])
+    trial, player = fork_player(request)
+    bonus = player["bonusStats"] = player.get("bonusStats", {}).copy()
+    pseudo = bonus["pseudoStats"] = list(bonus.get("pseudoStats", ()))
     # The upstream engine reads indexed pseudo stats for hand DPS, skill and six schools.
     pseudo.extend([0]*(40-len(pseudo)))
     pseudo[index] += step
@@ -97,8 +102,9 @@ def ranking_fields(player, options):
     return [field for field in FIELDS if field[1] in indices]
 
 
-def slopes(scorer, request, progress=None, fields=FIELDS, add=perturb):
+def slopes(scorer, request, progress=None, fields=FIELDS, add=perturb, *, with_errors=False):
     """Measure each raw stat at each step on both seed ranges of this exact player."""
+    raw = array("d") if gear_core.library() else None
     samples = {}
     ranges = {}
     done = 0
@@ -106,19 +112,29 @@ def slopes(scorer, request, progress=None, fields=FIELDS, add=perturb):
     for seed in WEIGHT_SEEDS:
         probe = dict(request,simOptions=dict(request["simOptions"],iterations=WEIGHT_ITERATIONS,randomSeed=str(seed)))
         base = scorer.score(probe)
+        if raw is not None:
+            raw.extend(base)
         probes = [(index,step) for _,index in fields for step in WEIGHT_STEPS]
         for start in range(0,len(probes),WINDOW):
             group = probes[start:start+WINDOW]
             trials = batch(scorer,[add(probe,index,step) for index,step in group])
             for (index,step),trial in zip(group,trials,strict=True):
-                paired = [(b-a)/step for a,b in zip(base,trial,strict=True)]
-                key = index,step
-                samples.setdefault(key,[]).extend(paired)
-                ranges.setdefault(key,[]).append(dict(seed=seed,dpsPerUnit=statistics.mean(paired),
-                    standardError=statistics.stdev(paired)/math.sqrt(len(paired))))
+                if raw is not None:
+                    if len(base)!=WEIGHT_ITERATIONS or len(trial)!=len(base):
+                        raise ValueError("Incomplete paired probe")
+                    raw.extend(trial)
+                else:
+                    paired = [(b-a)/step for a,b in zip(base,trial,strict=True)]
+                    key = index,step
+                    samples.setdefault(key,[]).extend(paired)
+                    ranges.setdefault(key,[]).append(dict(seed=seed,dpsPerUnit=statistics.mean(paired),
+                        standardError=statistics.stdev(paired)/math.sqrt(len(paired))))
                 done += 1
                 if progress:
                     progress(done,total)
+    if raw is not None:
+        result = gear_core.slopes(raw, fields, WEIGHT_STEPS, WEIGHT_SEEDS, WEIGHT_ITERATIONS, add is weapon_perturb)
+        return result if with_errors else result[:2]
     weights = {}
     details = []
     for name,index in fields:
@@ -251,6 +267,39 @@ def free_finalists(rows, scores, budget, domain_size, fights=100):
     return sorted(rows, key=lambda row: -statistics.mean(scores[row[0]][:fights]))[:limit]
 
 
+def combat_player(document,catalog,primary,iterations,seed):
+    request = import_request(document)
+    request["encounter"] = apply(request["encounter"],primary)
+    request["simOptions"] = dict(iterations=iterations,randomSeed=str(seed),useLabeledRands=True)
+    return request,PlayerGear(request,catalog)
+
+
+def calibration_key(player,fields):
+    return weight_key(player.request,getattr(player.catalog,"engine_revision",WOWSIMS),fields,
+                      WEIGHT_SEEDS,WEIGHT_STEPS,WEIGHT_ITERATIONS)
+
+
+def probe_engine(scorer,cache,key,fields,*,writing=False):
+    return Probes(scorer,cache,key,fields,WEIGHT_SEEDS,WEIGHT_STEPS,WEIGHT_ITERATIONS,writing=writing)
+
+
+def precalculate(scorer,document,catalog,primary,cache,weapons):
+    """No lots, inferred price ranges, ranking or user-visible job."""
+    _,player = combat_player(document,catalog,primary,750,3241701)
+    digest = calibration_key(player,FIELDS)
+    groups = [(digest,FIELDS,perturb)]
+    if weapons:
+        groups.append((digest+":weapon-dps-v1",WEAPON_FIELDS,weapon_perturb))
+    executed = 0
+    for key,fields,add in groups:
+        if cache.get_weights(key) is None:
+            measured = probe_engine(scorer,cache,key,fields,writing=True)
+            _,details = slopes(measured,player.request,fields=fields,add=add)
+            cache.put_weights(key,details)
+            executed += measured.executed
+    return executed
+
+
 def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick",iterations=750,
         limit=72,seed=3241701,allowed=None,publish=None,check_cancel=None,weight_cache=None,
         primary=None,comparisons=(),resume=None,set_bundle=None,direct_small=False):
@@ -259,20 +308,28 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     if type(iterations) is not int or iterations<2 or type(limit) is not int or limit<1:
         raise ValueError("Invalid simulation settings")
     start = time.monotonic()
-    request = import_request(document)
-    request["encounter"] = apply(request["encounter"],primary)
-    request["simOptions"] = dict(iterations=iterations,randomSeed=str(seed),useLabeledRands=True)
-    player = PlayerGear(request,catalog)
+    request,player = combat_player(document,catalog,primary,iterations,seed)
     player.owned.update(Worn.from_item(x) for x in getattr(book,"inventory",()))
     permitted_market(player.faction,house_faction)
     slots = list(range(17)) if slots is None else list(slots)
     if not slots or len(set(slots))!=len(slots) or any(type(s) is not int or not 0<=s<17 for s in slots):
         raise ValueError("Select distinct equipment slots")
-    options = domains(player,book,slots,budget,allowed)
+    job = gear_core.prepare(player,book,slots,budget,allowed) if gear_core.library() else nullcontext()
+    with job as native:
+        options = native.options if native else domains(player,book,slots,budget,allowed)
+        return _search(scorer, document, request, player, book, budget, native, options, start, mode,
+                       iterations, limit, seed, publish, check_cancel, weight_cache, primary,
+                       comparisons, resume, set_bundle, direct_small)
+
+
+def _search(scorer, document, request, player, book, budget, native, options, start, mode,
+            iterations, limit, seed, publish, check_cancel, weight_cache, primary,
+            comparisons, resume, set_bundle, direct_small):
+    catalog = player.catalog
     fixed_slots = [(i, w) for i, w in enumerate(player.original) if i not in options]
     def in_scope(gear):
         return all(gear[i] == worn for i, worn in fixed_slots)
-    domain_size = math.prod(len(v) for v in options.values())
+    domain_size = native.size if native else math.prod(len(v) for v in options.values())
     counts = dict(scored=0,unaffordable=0,incompatible=0,cut32=0,cut100=0,batches=0,cacheHits=0,simulationFights=0)
     status = dict(mode=mode,engine="WoWSims Forever",slots=list(options),marketCounts=dict(book.counts),
                   candidatesPerSlot={SLOTS[s]:len(v) for s,v in options.items()},
@@ -291,9 +348,10 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         if publish and (not resume or stage in ("simulate","compare","sets","done")):
             publish(status)
     event("profile")
-    battles = Battles(scorer,player,weight_cache,counts)
+    battles = Battles(scorer,player,weight_cache,counts,native)
     baseline = battles.measure([player.original],iterations)[0]
-    base_dps = statistics.mean(baseline)
+    mean = gear_core.mean if native else statistics.mean
+    base_dps = mean(baseline)
     status["baselineDps"] = base_dps
     status["bestDps"] = dict(changes=[],lots=[],purchases=[],copper=0,dps=base_dps,gain=0,gainPerGold=None,gainStandardError=0)
     status["engineRevision"] = getattr(catalog, "engine_revision", WOWSIMS)
@@ -301,13 +359,10 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     status["profileKey"] = fingerprint(request["raid"])
     status["scenarioKey"] = fingerprint(request["encounter"])
-    fields = ranking_fields(player,options) if budget == 0 and domain_size > 72 else FIELDS
-    # The field mask is part of the private cache key. Include the
-    # complete combat profile and measurement contract in its private cache identity.
-    context = dict(request={k:v for k,v in player.request.items() if k!="simOptions"},engine=status["engineRevision"],
-                   fields=fields,seeds=WEIGHT_SEEDS,steps=WEIGHT_STEPS,iterations=WEIGHT_ITERATIONS,
-                   protocol=1)
-    digest = hashlib.sha256(json.dumps(context,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    fields = FIELDS
+    if budget == 0 and domain_size > 72:
+        fields = [f for f in FIELDS if f[1] in native.fields] if native else ranking_fields(player,options)
+    digest = calibration_key(player,fields)
     model = None
     status.update(cornerFights=0,cornerProfile=None,curveProfile=None,curveFights=0,previewScreened=0)
     # When every combination fits, no model is needed to choose the shortlist.
@@ -321,10 +376,19 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             event("weights")
         details = weight_cache.get_weights(digest) if weight_cache else None
         status["weightsReused"] = details is not None
+        status["weightFightsReplayed"] = 0
         if details is None:
-            weights,details = slopes(scorer,player.request,weight_progress,fields) if fields else ({},[])
+            measured = probe_engine(scorer,weight_cache,digest,fields)
+            if native:
+                weights,details,errors = (slopes(measured,player.request,weight_progress,fields,with_errors=True)
+                                         if fields else ({},[],{}))
+            else:
+                weights,details = slopes(measured,player.request,weight_progress,fields) if fields else ({},[])
+            status.update(weightFights=measured.executed,weightFightsReplayed=measured.reused)
             if weight_cache:
                 weight_cache.put_weights(digest,details)
+        elif native:
+            weights,errors = gear_core.read_weights(details,fields,WEIGHT_STEPS)
         else:
             indices = dict(FIELDS)
             weights = {}
@@ -332,7 +396,6 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 index = indices[row["stat"]]
                 weights[index] = weights.get(index,0)+row["dpsPerUnit"]/len(WEIGHT_STEPS)
         status["weights"] = details
-        status["weightFights"] = 0 if status["weightsReused"] or not fields else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(fields)*len(WEIGHT_STEPS))
         weapon_weights = {}
         if any(slot in options for slot in (14,15,16)):
             key = digest+":weapon-dps-v1"
@@ -340,15 +403,23 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
             status["weaponWeightsReused"] = hand_rows is not None
             if hand_rows is None:
                 event("weaponWeights")
-                _,hand_rows = slopes(scorer,player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
+                hands = probe_engine(scorer,weight_cache,key,WEAPON_FIELDS)
+                hand_weights,hand_rows = slopes(hands,player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
+                status["weightFightsReplayed"] += hands.reused
                 if weight_cache:
                     weight_cache.put_weights(key,hand_rows)
-            for hand,slot in zip(SLOTS[14:17],(14,15,16),strict=True):
-                weapon_weights[slot] = statistics.mean(row["dpsPerUnit"] for row in hand_rows if row["stat"]==hand)
+            elif native:
+                hand_weights,_ = gear_core.read_weights(hand_rows,WEAPON_FIELDS,WEIGHT_STEPS,True)
+            if native:
+                weapon_weights = {14+i:v for i,v in hand_weights.items()}
+            else:
+                for hand,slot in zip(SLOTS[14:17],(14,15,16),strict=True):
+                    weapon_weights[slot] = statistics.mean(row["dpsPerUnit"] for row in hand_rows if row["stat"]==hand)
             status["weaponWeights"] = hand_rows
-            status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(WEAPON_FIELDS)*len(WEIGHT_STEPS))
-        spans = stat_corners.all_ranges(player,options,weights)
-        axes,curve_axes = stat_corners.designs(spans,weights)
+            status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else hands.executed
+        spans = native.ranges(weights) if native else stat_corners.all_ranges(player,options,weights)
+        axes,curve_axes = (gear_core.designs(spans,weights,stat_curves.RATINGS,stat_curves.MAX_AXES)
+                           if native else stat_corners.designs(spans,weights))
         if axes:
             def corner_progress(done,total):
                 completed = 0 if status["weightsReused"] else len(fields)*len(WEIGHT_STEPS)*len(WEIGHT_SEEDS)
@@ -360,36 +431,58 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 corner_progress(len(model.means)+done,len(model.means)+total)
             curves,curve_key,curve_reused,cost = stat_curves.calibrate(
                 scorer,player.request,curve_axes,digest,weight_cache,curve_progress)
-            model = model.with_curves(curves)
+            if native:
+                fitted,labels = native.fit(model,curves,weights,errors,weapon_weights,limit,stat_curves.RATINGS)
+                model = stat_corners.Corners(axes,model.means,tuple(c for c,(active,_) in zip(curves,labels,strict=True) if active))
+            else:
+                model = model.with_curves(curves)
+                fitted = model.adjusted(weights)
+                labels = [(c.material(),c.boundaries()) for c in curves]
             status.update(curveProfile=curve_key,curvesReused=curve_reused,curveFights=cost,
-                          statCurves=[dict(c.record(),stat=stat_corners.NAMES[c.stat],applied=c.material(),
-                                           observedBreakpoints=c.boundaries()) for c in curves])
-            fitted = model.adjusted(weights)
+                          statCurves=[dict(c.record(),stat=stat_corners.NAMES[c.stat],applied=active,
+                                           observedBreakpoints=knots) for c,(active,knots) in zip(curves,labels,strict=True)])
             status.update(cornerProfile=key,cornersReused=reused,
                           cornerFights=0 if reused else len(model.means)*stat_corners.CORNER_FIGHTS,
                           cornerWeights=[dict(stat=stat_corners.NAMES[i],low=lo,high=hi,dpsPerUnit=fitted[i])
                                          for i,lo,hi in axes])
 
-        errors = stat_corners.weight_errors(details)
+        if not native:
+            errors = stat_corners.weight_errors(details)
 
     def preview(domain, replay_quick=False):
         def propose(coefficients, calibration=None):
+            if native:
+                return native.quick(domain, coefficients, weapon_weights, limit, calibration)
             return quick_baskets(player,book,domain,coefficients,budget,limit,weapon_weights,calibration)
         if not direct and model is None:
             return propose(weights)
         reserved = ()
-        if math.prod(map(len,domain.values()))<=limit:
+        size = (native.size if domain is options else native.own_size) if native else math.prod(map(len,domain.values()))
+        small = size<=limit
+        if small:
             # On small searches, score every legal combination before any slot shortlist.
-            pool = []
-            for items in product(*domain.values()):
-                gear = list(player.original)
-                for slot,item in zip(domain,items,strict=True):
-                    gear[slot] = item
-                gear = tuple(gear)
-                if not in_scope(gear):
-                    continue
-                if player.valid(gear) and player.receipt(gear,book,budget) is not None:
-                    pool.append(gear)
+            if native:
+                pool = native.small(domain)
+            else:
+                pool = []
+                for items in product(*domain.values()):
+                    gear = list(player.original)
+                    for slot,item in zip(domain,items,strict=True):
+                        gear[slot] = item
+                    gear = tuple(gear)
+                    if not in_scope(gear):
+                        continue
+                    if player.valid(gear) and player.receipt(gear,book,budget) is not None:
+                        pool.append(gear)
+        elif native:
+            pool,probes = native.preview(domain,(mode=="quick" or replay_quick) and iterations>100)
+            if probes:
+                scores = []
+                for start in range(0,len(probes),WINDOW):
+                    event("simulate" if replay_quick else "weights")
+                    measured = battles.measure(probes[start:start+WINDOW],iterations if replay_quick else 32)
+                    scores.extend(row[:32] for row in measured)
+                pool = native.refine(pool,probes,baseline,scores)
         else:
             reserved = stat_corners.boundary_swaps(player,book,budget,domain,model,limit)
             # Keep both beams. A local slope can miss a strong purchase after other swaps.
@@ -403,17 +496,23 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                                                full_iterations=iterations if replay_quick else None)
         if direct:
             return pool
-        selected,screened = stat_corners.screen(player,book,budget,pool,weights,model,base_dps,limit,reserved,errors=errors)
+        if native:
+            selected,screened = native.screen(domain,pool,base_dps,reserve=not small)
+        else:
+            selected,screened = stat_corners.screen(player,book,budget,pool,weights,model,base_dps,limit,reserved,errors=errors)
         if not replay_quick:
             status["previewScreened"] += screened
         return selected
 
     early = preview(options)
     if hasattr(book,"improvements"):
-        own = {s:[w for w in items if w.base==player.original[s].base and w.suffix==player.original[s].suffix]
-               for s,items in options.items()}
-        upgrades = preview(own)
-        early = list(dict.fromkeys(g for pair in zip_longest(early,upgrades) for g in pair if g is not None))
+        if native:
+            early = native.merge(early,preview(native.own))
+        else:
+            own = {s:[w for w in items if w.base==player.original[s].base and w.suffix==player.original[s].suffix]
+                   for s,items in options.items()}
+            upgrades = preview(own)
+            early = list(dict.fromkeys(g for pair in zip_longest(early,upgrades) for g in pair if g is not None))
     if not all(map(in_scope, early)):
         raise ValueError("Preview changed a locked slot")
     status["previewCount"] = len(early)
@@ -426,29 +525,45 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     initial = status["bestDps"]
     def consider(g,receipt,samples,leaders):
         cost,ids = receipt
-        dps = statistics.mean(samples)
-        gain = dps-base_dps
-        value = gain*COPPER_PER_GOLD/cost if cost>0 and gain>0 else None
-        current = leaders["bestDps"]
-        efficient = leaders["bestValue"]
-        wins = (-dps,cost,g)<(-current["dps"],current["copper"],restore(current))
-        saves = value is not None and (not efficient or
-            (-value,-dps,cost,g)<(-efficient["gainPerGold"],-efficient["dps"],efficient["copper"],restore(efficient)))
-        if not wins and not saves:
-            return
-        paired = [b-a for a,b in zip(baseline,samples,strict=True)]
-        error = statistics.stdev(paired)/math.sqrt(iterations)
-        # Match the web acceptance criterion before replacing either leader.
-        # Otherwise a noisy outlier can hide an already confirmed improvement.
-        if not math.isfinite(gain) or not math.isfinite(error) or gain <= 1.96*error:
-            return
-        changes = changes_for(player,g,book)
-        wanted = set(ids)
+        if native:
+            def encoded(items):
+                return [native.ids[w] for w in items]
+            def score(info):
+                return info["dps"],info["copper"],encoded(restore(info))
+            efficient = leaders["bestValue"]
+            answer = gear_core.decide(baseline,samples,base_dps,cost,encoded(g),score(leaders["bestDps"]),
+                                      (efficient["gainPerGold"],*score(efficient)) if efficient else None)
+            if answer is None:
+                return
+            wins,saves,dps,gain,value,error = answer
+        else:
+            dps = statistics.mean(samples)
+            gain = dps-base_dps
+            value = gain*COPPER_PER_GOLD/cost if cost>0 and gain>0 else None
+            current = leaders["bestDps"]
+            efficient = leaders["bestValue"]
+            wins = (-dps,cost,g)<(-current["dps"],current["copper"],restore(current))
+            saves = value is not None and (not efficient or
+                (-value,-dps,cost,g)<(-efficient["gainPerGold"],-efficient["dps"],efficient["copper"],restore(efficient)))
+            if not wins and not saves:
+                return
+            paired = [b-a for a,b in zip(baseline,samples,strict=True)]
+            error = statistics.stdev(paired)/math.sqrt(iterations)
+            # Match the web acceptance criterion before replacing either leader.
+            # Otherwise a noisy outlier can hide an already confirmed improvement.
+            if not math.isfinite(gain) or not math.isfinite(error) or gain <= 1.96*error:
+                return
+        changes = receipt.changes(player,g,book) if native else changes_for(player,g,book)
+        # Consumable and equipment listing IDs can collide across auction namespaces.
+        lines = []
+        if hasattr(book,"improvements"):
+            lines = receipt.enhancements() if native else book.improvements.payment(player,g,book,budget,details=True)
+        wanted = set(receipt.equipment_ids) if native else set(Counter(ids)-Counter(x["id"] for x in lines))
         purchased = [dict(id=lot.id,name=catalog.name(v),copper=lot.copper,quantity=lot.quantity)
                      for v in sorted({x.variant for x in g if x.base})
                      for lot in book.by_item.get(v,()) if lot.id in wanted]
         if hasattr(book,"improvements"):
-            purchased.extend(book.improvements.payment(player,g,book,budget,details=True))
+            purchased.extend(lines)
             for change in changes:
                 w = Worn.from_item(change["item"])
                 if w.enchant:
@@ -476,6 +591,15 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
 
     def eligible(gears, totals):
         candidates = []
+        if native:
+            for g,invoice in zip(gears,native.receipts(gears),strict=True):
+                if not invoice.valid:
+                    totals["incompatible"] += 1
+                elif invoice.price is None:
+                    totals["unaffordable"] += 1
+                elif g!=player.original:
+                    candidates.append((g,invoice))
+            return candidates
         for g in gears:
             if not in_scope(g) or not player.valid(g):
                 totals["incompatible"] += 1
@@ -497,8 +621,9 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                     break
                 screened=candidates
                 samples = measure(candidates,n)
-                kept = survivors(candidates,samples,baseline)
-                if n == 32:
+                kept = (gear_core.screen(candidates,samples,baseline,budget,domain_size) if native
+                        else survivors(candidates,samples,baseline))
+                if not native and n == 32:
                     short = dict(zip((g for g,_ in screened), samples, strict=True))
                     kept = free_finalists(kept, short, budget, domain_size, n)
                 status["pendingCut"+str(n)] = len(candidates)-len(kept)
@@ -509,9 +634,12 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                 # The screening round only orders work. Publish complete, paired
                 # fights for the front-runners while the rest are still running.
                 if screen_rounds:
-                    scores={g:statistics.mean(row) for (g,_),row in zip(screened,samples,strict=True)}
-                    candidates.sort(key=lambda pair:-scores[pair[0]])
-                    finalists=free_finalists(candidates,dict(zip((g for g,_ in screened),samples,strict=True)),budget,domain_size)
+                    scores=dict(zip((g for g,_ in screened),samples,strict=True))
+                    if native:
+                        finalists=gear_core.finalists(candidates,scores,budget,domain_size,True)
+                    else:
+                        candidates.sort(key=lambda pair:-statistics.mean(scores[pair[0]]))
+                        finalists=free_finalists(candidates,scores,budget,domain_size)
                     status["shortlistSkipped"]=len(candidates)-len(finalists)
                     candidates=finalists
                 leaders={k:status[k] for k in ("bestDps","bestValue")}
@@ -582,10 +710,15 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
                     for n in (32,100):
                         if len(rows)<2:
                             break
-                        rows = survivors(rows,[scores[g][:n] for g,_ in rows],baseline)
-                        if n == 32:
-                            rows = free_finalists(rows, scores, budget, domain_size, n)
-                    rows = free_finalists(rows,scores,budget,domain_size)
+                        samples = [scores[g][:n] for g,_ in rows]
+                        if native:
+                            rows = gear_core.screen(rows,samples,baseline,budget,domain_size)
+                        else:
+                            rows = survivors(rows,samples,baseline)
+                            if n == 32:
+                                rows = free_finalists(rows, scores, budget, domain_size, n)
+                    rows = (gear_core.finalists(rows,scores,budget,domain_size,False) if native
+                            else free_finalists(rows,scores,budget,domain_size))
                 comparison = dict(bestDps=initial,bestValue=None,scored=len(rows)+int(player.original in quick_gears))
                 for gear,receipt in rows:
                     consider(gear,receipt,scores[gear],comparison)
@@ -593,18 +726,24 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         seen = set(early)
         # A prefix can only need more physical copies as slots are filled.
         # Leave every unassigned slot empty and credit the entire owned stock.
-        spans = []
-        span = domain_size
-        fixed = list(player.original)
-        for slot,items in options.items():
-            fixed[slot] = EMPTY
-            span //= len(items)
-            spans.append((slot,items,span))
+        if not native:
+            spans = []
+            span = domain_size
+            fixed = list(player.original)
+            for slot,items in options.items():
+                fixed[slot] = EMPTY
+                span //= len(items)
+                spans.append((slot,items,span))
         cursor = int(status["cursor"])
         while cursor<domain_size:
             window = []
             stop = min(cursor+256,domain_size)
-            while cursor<stop and len(window)<WINDOW:
+            if native:
+                cursor, window, invalid, expensive = native.resume(cursor, seen, WINDOW)
+                counts["incompatible"] += invalid
+                counts["unaffordable"] += expensive
+                status["visited"] += invalid + expensive
+            while not native and cursor<stop and len(window)<WINDOW:
                 gear = fixed.copy()
                 for slot,items,span in spans:
                     gear[slot] = items[(cursor//span)%len(items)]
@@ -637,11 +776,15 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
         labels = [k for k in ("bestDps","bestValue") if status[k]]
         gears = [player.original]+[restore(status[k]) for k in labels]
         scores = battles.measure(gears,iterations,encounter)
-        base = statistics.mean(scores[0])
+        base = mean(scores[0])
         row = dict(**preset,baselineDps=base)
         for label,values in zip(labels,scores[1:],strict=True):
-            damage = statistics.mean(values)
-            row[label] = dict(dps=damage,gain=damage-base)
+            if native:
+                damage,gain = gear_core.scenario(values,base)
+            else:
+                damage = mean(values)
+                gain = damage-base
+            row[label] = dict(dps=damage,gain=gain)
         status["comparisons"].append(row)
     if set_bundle is not None:
         from set_effects import compare_winners

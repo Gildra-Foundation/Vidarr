@@ -1,7 +1,8 @@
+import { gearNumbers, numericField } from "./auctionGearCore";
 import { readAuctionWeights } from "./auctionGearWeights";
 import { supportedAuctionModifiers } from "./gearItemModifiers";
 import { createHash } from "node:crypto";
-import { isTwoHandWeapon, supportsTitanGrip, validateGearLoadout, type GearLoadoutItem } from "./gearCompatibility";
+import { isTwoHandWeapon, supportsTitanGrip, validateGearLoadout, preparedEquipment, resolveEquipment, type GearLoadoutItem } from "./gearCompatibility";
 import type { GearCandidate, GearCandidateVariant } from "./gearCandidates";
 
 export type GearSimulationScenario = "single-target" | "aoe" | "execute";
@@ -74,14 +75,22 @@ export function selectGearVariant(candidate: GearCandidate, key: string): GearCa
   return variant;
 }
 
-export function prepareGearChange(input: {
+type GearChangeInput = {
   slotType: string;
   candidate: GearCandidate;
   variantKey: string;
   customization?: GearCustomization;
   equipment: Record<string, unknown>;
   loadout?: GearLoadoutItem[];
-}): SimcGearChange {
+};
+
+export function prepareGearChange(input: GearChangeInput): SimcGearChange {
+  return buildGearChange(input);
+}
+
+// Only the loadout builder can supply a spec for an already checked final set.
+// A standalone change still has to prove that it fits the rest of the gear.
+function buildGearChange(input: GearChangeInput, checkedSpec?: number): SimcGearChange {
   const slotType = input.slotType.toUpperCase();
   const simcSlot = simcSlotByBattleNet[slotType];
   if (!simcSlot || !input.candidate.eligible || input.candidate.slotType !== slotType) throw new Error("candidate_slot_mismatch");
@@ -95,11 +104,13 @@ export function prepareGearChange(input: {
   if (slotType === "MAIN_HAND" && isTwoHandWeapon(input.candidate.inventoryType) && !supportsTitanGrip(input.candidate.compatibility.specId, input.candidate.itemSubclassId) && equipped.some((item) => item.slot?.type === "OFF_HAND" && item.item?.id)) {
     throw new Error("two_hand_requires_offhand_removal");
   }
-  if (input.loadout) validateGearLoadout([
-    ...input.loadout.filter((item) => item.slotType !== slotType),
-    candidateLoadoutItem(input.candidate),
-  ], input.candidate.compatibility.specId);
-  else if (input.candidate.constraints.limitCategoryId) throw new Error("equipment_constraints_unverified");
+  if (checkedSpec === undefined || checkedSpec !== input.candidate.compatibility.specId) {
+    if (input.loadout) validateGearLoadout([
+      ...input.loadout.filter((item) => item.slotType !== slotType),
+      candidateLoadoutItem(input.candidate),
+    ], input.candidate.compatibility.specId);
+    else if (input.candidate.constraints.limitCategoryId) throw new Error("equipment_constraints_unverified");
+  }
   const enchantId = input.customization?.enchantId;
   const gemIds = input.customization?.gemIds ?? [];
   const exactSockets = variant.resolution?.enhancements?.status === "verified" ? variant.resolution.enhancements.socketColors : undefined;
@@ -137,41 +148,57 @@ export function compareGearSimulationResults(
   baseline: { dps: number; dpsError: number; confidence: number },
   candidate: { dps: number; dpsError: number; confidence: number },
 ) {
-  if (![baseline.dps, baseline.dpsError, candidate.dps, candidate.dpsError].every(Number.isFinite) || baseline.dps <= 0 || candidate.dps <= 0) {
-    throw new Error("invalid_simulation_result");
-  }
-  const deltaDps = candidate.dps - baseline.dps;
-  const deltaPercent = deltaDps / baseline.dps * 100;
-  const marginDps = 1.96 * Math.hypot(Math.max(0, baseline.dpsError), Math.max(0, candidate.dpsError));
-  return {
-    baselineDps: baseline.dps,
-    candidateDps: candidate.dps,
-    deltaDps,
-    deltaPercent,
-    confidence: Math.min(baseline.confidence || 95, candidate.confidence || 95),
-    uncertainty: { marginDps: Math.ceil(marginDps), marginPercent: marginDps / baseline.dps * 100, significant: Math.abs(deltaDps) > marginDps },
-  };
+  const values = gearNumbers(17,new Float64Array([
+    numericField(baseline.dps), numericField(baseline.dpsError), baseline.confidence || 95,
+    numericField(candidate.dps), numericField(candidate.dpsError), candidate.confidence || 95,
+  ]),[],6);
+  if (!values.length) throw new Error("invalid_simulation_result");
+  const [deltaDps,deltaPercent,confidence,marginDps,marginPercent,significant] = values;
+  return { baselineDps: baseline.dps, candidateDps: candidate.dps, deltaDps, deltaPercent, confidence,
+    uncertainty: {marginDps, marginPercent, significant: Boolean(significant)} };
 }
 
 export function candidateLoadoutItem(candidate: GearCandidate): GearLoadoutItem {
   return { slotType: candidate.slotType, itemId: candidate.itemId, inventoryType: candidate.inventoryType,
     itemSubclassId: candidate.itemSubclassId, ...candidate.constraints };
 }
-export function prepareGearLoadout(input: {
+type GearLoadoutInput = {
   selections: Array<{candidate: GearCandidate; variantKey: string; customization?: GearCustomization}>;
   equipment: Record<string, unknown>; loadout: GearLoadoutItem[]; specId: number;
-}) {
+};
+
+export function prepareGearLoadout(input: GearLoadoutInput) {
+  const { changes, equipment, removedSlots } = resolveGearLoadout(input);
+  return { changes, equipment, removedSlots };
+}
+
+export function resolveGearLoadout(input: GearLoadoutInput, selectedSlots?: readonly string[]) {
   const replaced = new Set(input.selections.map((s)=>s.candidate.slotType));
-  if (replaced.size !== input.selections.length) throw new Error("duplicate_equipment_slot");
-  const main = input.selections.find((s)=>s.candidate.slotType === "MAIN_HAND")?.candidate;
-  const removeOffhand = Boolean(main && isTwoHandWeapon(main.inventoryType) && !supportsTitanGrip(input.specId, main.itemSubclassId));
-  if (removeOffhand && replaced.has("OFF_HAND")) throw new Error("two_hand_offhand_conflict");
-  const final = [...input.loadout.filter((item)=>!replaced.has(item.slotType) && !(removeOffhand && item.slotType === "OFF_HAND")), ...input.selections.map(s=>candidateLoadoutItem(s.candidate))];
-  validateGearLoadout(final, input.specId);
+  const { final, removeOffhand, removesEquipped } = resolveEquipment(input.loadout,
+    input.selections.map(s => candidateLoadoutItem(s.candidate)), input.specId, selectedSlots);
   const equipment = removeOffhand ? {...input.equipment, equipped_items: equippedItems(input.equipment).filter((item)=>item.slot?.type !== "OFF_HAND")} : input.equipment;
-  // Validate each replacement against the final state, allowing simultaneous swaps of unique categories.
-  const changes = input.selections.map(({candidate,variantKey,customization})=>prepareGearChange({slotType:candidate.slotType,candidate,variantKey,customization,equipment: {
+  // Check raw equipped items, variants, gems and enchants for every replacement.
+  // Slot uniqueness, limits and weapon compatibility were checked together above.
+  const changes = input.selections.map(({candidate,variantKey,customization})=>buildGearChange({slotType:candidate.slotType,candidate,variantKey,customization,equipment: {
     ...equipment, equipped_items: equippedItems(equipment).filter(item=>!replaced.has(item.slot?.type ?? "") || item.slot?.type === candidate.slotType),
-  },loadout: final.filter(item=>item.slotType!==candidate.slotType)}));
-  return { changes, equipment, removedSlots: removeOffhand && input.loadout.some(i=>i.slotType==="OFF_HAND") ? ["OFF_HAND"] : [] };
+  },loadout: final}, input.specId));
+  return { changes, equipment, loadout: final, removedSlots: removesEquipped ? ["OFF_HAND"] : [] };
+}
+
+/** Eligible offers have one specialization. Validate their immutable SimC input
+ * once. Rust still checks every combined loadout, including raw unique items. */
+export function prepareAuctionEquipment<T extends GearLoadoutInput["selections"][number]>(
+    input: Omit<GearLoadoutInput,"selections">, eligible: T[], selected: readonly string[]) {
+  const rows = new Map(eligible.map((offer,i) => [offer,i+input.loadout.length]));
+  const resolve = preparedEquipment(input.loadout,eligible.map(o => candidateLoadoutItem(o.candidate)),
+    input.specId,selected,equippedItems(input.equipment));
+  const checked = new Set<T>();
+  return (purchases: T[]) => {
+    const result = resolve(purchases.map(o => rows.get(o)!));
+    for (const offer of purchases) if (!checked.has(offer)) {
+      buildGearChange({...offer, slotType:offer.candidate.slotType, equipment:{}},input.specId);
+      checked.add(offer);
+    }
+    return result;
+  };
 }

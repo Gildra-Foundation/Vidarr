@@ -1,3 +1,4 @@
+import { gearNumbers, gearRatingTotals } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import type { OwnedAuctionGearChange } from "./auctionGearEnhancementOptimizer";
 import type { AuctionGearOption, GearPlanSimulation } from "./auctionGearTypes";
@@ -275,8 +276,7 @@ function effectiveRingEnchants(edits: readonly OwnedAuctionGearChange[], rings: 
 function explicitOwnedJewelry(owned: readonly OwnedAuctionGearChange[], hosts: ReadonlyMap<string, number>,
   purchased: readonly SimcGearChange[], removed: readonly string[] | undefined, bareRings?: ReadonlySet<string>, physicalFinalist = false) {
   if (new Set(owned.map(edit => edit.slotType)).size !== owned.length) return;
-  const ratings = [0, 0, 0, 0];
-  const slots: string[] = [], descriptions: number[] = [];
+  const slots: string[] = [], rows: number[] = [];
   const edits = owned.map(edit => {
     const ring = edit.slotType === "FINGER_1" || edit.slotType === "FINGER_2";
     const knownEnchant = ring ? Boolean(edit.enchantId) || edit.enchantId === undefined && bareRings?.has(edit.slotType)
@@ -288,9 +288,9 @@ function explicitOwnedJewelry(owned: readonly OwnedAuctionGearChange[], hosts: R
     const midnight = physicalFinalist ? midnightGemRating90(id) : undefined;
     const contribution = combinedRingRatings90(edit.enchantId ?? 0, midnight ? 0 : id);
     if (!contribution) return edit;
-    for (const [index, amount] of contribution.entries()) ratings[index] += amount + (midnight?.ratings[index] ?? 0);
+    rows.push(...contribution,0);
     slots.push(edit.slotType);
-    if (midnight) descriptions.push(midnight.descriptionId);
+    if (midnight) rows.push(...midnight.ratings,midnight.descriptionId);
     // Zeroes are placeholders only in the hash. Keep the physical hosts,
     // socket position and every unrelated edit in the comparison.
     return { ...edit, enchantId: ring ? 0 : undefined, gems: [{ ...edit.gems[0], itemId: 0 }] };
@@ -298,8 +298,9 @@ function explicitOwnedJewelry(owned: readonly OwnedAuctionGearChange[], hosts: R
   // Legacy gems have no description. Midnight observers count colors across
   // sockets. Include the normalized hosts so a retained or empty socket can
   // never substitute for an explicitly replaced gem on another item.
-  return slots.length ? { edits, ratings, gemColors: descriptions.length
-    ? { slots: slots.sort(), descriptions: descriptions.sort((a, b) => a - b) } : undefined } : undefined;
+  if (!slots.length) return;
+  const {ratings,descriptions} = gearRatingTotals(rows);
+  return { edits, ratings, gemColors: descriptions.length ? {slots:slots.sort(),descriptions} : undefined };
 }
 
 // These permanent neck enchants only add a rating computed from the player.
@@ -348,7 +349,7 @@ export function auctionGearMechanicalKey(profileFingerprint: string, request: {
   // a scaling handler, including through automatic enchants in this pinned DBC.
   const certifiedJewelry: { index: number; slot: string; ratings: number[] }[] = [];
   const weaponScrolls: { index: number; power: number }[] = [];
-  let purchasedScrollTotal = 0;
+  const ringScrolls: number[] = [];
   const gear = native?.changes.map((change, i) => {
     const option = native.options?.[i];
     const variant = option?.candidate.variants.find(row => row.key === option.variantKey);
@@ -432,7 +433,7 @@ export function auctionGearMechanicalKey(profileFingerprint: string, request: {
       const power = weaponScrollPower90(change.enchantId ?? 0);
       if (power !== undefined) weaponScrolls.push({ index: i, power });
     }
-    if (scroll !== undefined) purchasedScrollTotal += scroll;
+    if (scroll !== undefined) ringScrolls.push(scroll);
     const directNeck = change.slot === "neck" && change.enchantId && directNeckEnchants.has(change.enchantId) &&
       option?.customization?.enchantId === change.enchantId && !option.customization.gemIds?.length;
     // A verified direct scroll adds a player rating independently of the
@@ -485,10 +486,10 @@ export function auctionGearMechanicalKey(profileFingerprint: string, request: {
     const slots = certifiedJewelry.map(piece => piece.slot);
     if (new Set(slots).size === slots.length) {
       const firstSlot = jewelry ? undefined : slots.sort()[0];
-      const sum = jewelry?.ratings ?? [0, 0, 0, 0];
-      for (const { ratings } of certifiedJewelry) {
-        for (const [axis, amount] of ratings.entries()) sum[axis] += amount;
-      }
+      const rows = jewelry ? [...jewelry.ratings,0] : [];
+      for (const {ratings} of certifiedJewelry) rows.push(...ratings,0);
+      const sum = gearRatingTotals(rows).ratings;
+      if (jewelry) jewelry.ratings = sum;
       if (sum.some(Boolean)) {
         for (const { index, slot } of certifiedJewelry) {
           gear[index] = { ...gear[index], gemIds: undefined, enchantId: undefined,
@@ -529,8 +530,9 @@ export function auctionGearMechanicalKey(profileFingerprint: string, request: {
   }
   // Replace only the two scroll IDs in a physical measurement. Preserve both
   // full weapon inputs and keep the individual scrolls in the ranking key.
-  const purchasedWeaponSpellPower90 = weaponScrolls.length === 2
-    ? (weaponScrolls[0].power + weaponScrolls[1].power) || undefined : undefined;
+  const [purchasedScrollTotal,power] = ringScrolls.length || weaponScrolls.length === 2
+    ? gearNumbers(75,Float64Array.of(...ringScrolls,...weaponScrolls.map(s=>s.power)),[ringScrolls.length],2) : [0,0];
+  const purchasedWeaponSpellPower90 = power || undefined;
   const normalizedGear = purchasedWeaponSpellPower90 && native ? gear?.map((row, index) =>
     weaponScrolls.some(scroll => scroll.index === index) ? { ...native.changes[index], enchantId: undefined, gemIds: undefined } : row) : gear;
   const changes = (normalizedGear ?? request.gearChanges ?? []).map(canonical)

@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { hash } from "node:crypto";
 import type { AuctionOffer } from "./auctionMarket";
 import type { GearCandidateVariant, GearEnhancementMetadata } from "./gearCandidates";
 import type { GearPlannerWeapon } from "./gearPlannerPresentation";
@@ -9,7 +9,11 @@ export type AuctionModifier = {
 export { supportedAuctionModifiers } from "./gearItemModifiers";
 import { supportedAuctionModifiers, verifiedAuctionDropCurve } from "./gearItemModifiers";
 export function auctionVariantKey(offer: Pick<AuctionOffer, "itemId" | "contextId" | "bonusIds" | "modifiers">) {
-  return "auction:" + createHash("sha256").update(JSON.stringify([offer.itemId, offer.contextId, [...offer.bonusIds].sort((a, b) => a - b), [...offer.modifiers].sort((a, b) => a.type - b.type)])).digest("hex").slice(0, 32);
+  const {itemId,contextId,bonusIds,modifiers} = offer;
+  const key = JSON.stringify([itemId,contextId,
+    bonusIds.length > 1 ? [...bonusIds].sort((a,b)=>a-b) : bonusIds,
+    modifiers.length > 1 ? [...modifiers].sort((a,b)=>a.type-b.type) : modifiers]);
+  return "auction:" + hash("sha256",key,"hex").slice(0,32);
 }
 export function auctionVariantChange(offer: AuctionOffer, slot: string) {
   if (!supportedAuctionModifiers(offer.modifiers)) throw new Error("unsupported_item_modifiers");

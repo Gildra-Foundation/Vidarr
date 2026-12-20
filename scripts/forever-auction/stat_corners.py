@@ -7,6 +7,7 @@ from itertools import product
 import json
 import math
 import statistics
+import gear_core
 
 from combat_batches import batch
 from reference_calibrate import FIELDS, perturb
@@ -176,7 +177,8 @@ def calibrate(scorer, request, axes, profile, cache, progress):
         means = []
         for start in range(0,len(trials),2):
             progress(start,len(points))
-            means.extend(statistics.mean(scores) for scores in batch(scorer,trials[start:start+2]))
+            average = gear_core.mean if gear_core.library() else statistics.mean
+            means.extend(average(scores) for scores in batch(scorer,trials[start:start+2]))
         if len(means)!=len(points) or not all(map(math.isfinite,means)):
             raise ValueError("Incomplete stat calibration")
         if cache:

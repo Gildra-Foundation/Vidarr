@@ -1,4 +1,5 @@
 import "server-only";
+import { withAuctionGearDisplay } from "./auctionGearResult";
 import { getAuctionGearSearch } from "./auctionGearSearchStore";
 import { getActiveAuctionGearJob } from "./auctionGearJobs";
 
@@ -15,8 +16,8 @@ export function recoverAuctionGearSearch(owner: string, searchId: string, charac
       ...(context.input.targets !== undefined ? { targets: context.input.targets } : {}),
       ...(context.input.compareScenarios ? { compareScenarios: context.input.compareScenarios } : {}), objective: context.input.objective ?? "dps", coverage: context.coverage, ...entry.latestSearchResult,
       ...(context.input.enhancementMode !== undefined ? { enhancementMode: context.input.enhancementMode } : {}) },
-    assembly: entry.latestAssemblyResult ? { ...entry.latestAssemblyResult,
-      ...(context.input.enhancementMode !== undefined ? { enhancementMode: context.input.enhancementMode } : {}) } : null,
+    assembly: entry.latestAssemblyResult ? withAuctionGearDisplay({ ...entry.latestAssemblyResult,
+      ...(context.input.enhancementMode !== undefined ? { enhancementMode: context.input.enhancementMode } : {}) }) : null,
     excludedOptionIds: [...(entry.excludedOptionIds ?? [])],
     excludedVariantKeys: [...(entry.excludedVariantKeys ?? [])],
     activeJob: getActiveAuctionGearJob(owner, searchId),

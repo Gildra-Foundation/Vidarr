@@ -1,5 +1,6 @@
 import {snapshotLoadout} from "./snapshotLoadout";
 import "server-only";
+import { createHash } from "node:crypto";
 import { finalizeMarket } from "./auctionGearMarketFinal";
 import { createAuctionGearDiagnostics, logAuctionGearDiagnostics } from "./auctionGearDiagnostics";
 const runDiagnostics = new WeakMap<object, ReturnType<typeof createAuctionGearDiagnostics>>();
@@ -42,7 +43,7 @@ import { currentGearSeason, lookupGearEntities, prefetchAuctionDetails } from ".
 import { catalogLoadoutItem, gearSlotCategoryPaths } from "./gearCandidates";
 import { ignoresItemContext } from "./gearItemModifiers";
 import { prepareGearLoadout, nativeGearSimulationMeasurement, type GearSimulationScenario } from "./gearSimulation";
-import { planAuctionGear, searchAuctionGearOptions, assembleAuctionGear, auctionEquipmentWinners, captureAuctionGearIncumbents, type AuctionEquippedItem, type AuctionGearOption, type AuctionPlanProgress, type GearPlanSimulation } from "./auctionGearPlanner";
+import { planAuctionGear, singleEnhancementProposals, searchAuctionGearOptions, assembleAuctionGear, auctionEquipmentWinners, captureAuctionGearIncumbents, type AuctionEquippedItem, type AuctionGearOption, type AuctionPlanProgress, type GearPlanSimulation } from "./auctionGearPlanner";
 import type { AuctionGearSearchResult, AuctionGearAssemblyResult } from "./auctionGearTypes";
 import { createAuctionGearSearch, deleteAuctionGearSearch, scheduleAuctionGearSearchSave, flushAuctionGearSearch, flushPendingAuctionGearSearch, type AuctionGearSearchEntry } from "./auctionGearSearchStore";
 import type { GearLoadoutItem } from "./gearCompatibility";
@@ -156,7 +157,8 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
   const encounter = { fightLengthSeconds, targets };
   const retainedMarket = { ...market, offers: [] };
   const simulate = createAuctionSimulator({ armory, loadout, specId: theme.specId, specSlug: theme.slug,
-    scenario: input.scenario, encounter, market: retainedMarket, engine: () => discovery.engine });
+    scenario: input.scenario, encounter, market: retainedMarket, engine: () => discovery.engine,
+    owner: token ? createHash("sha256").update(`battle-net:${token}`).digest("hex") : undefined });
   schedulePlannerItemIcons([...currentBySlot.values()], character.region, token, signal);
   check();
   const coverage = auctionGearDiscoveryCoverage(discovery);
@@ -458,7 +460,7 @@ export async function verifyAuctionGearSearch(entry: AuctionGearSearchEntry, tok
   signal.throwIfAborted();
   if (auctionGearProfileFingerprint(current) !== context.profileFingerprint) throw new Error("character_snapshot_changed");
   if (market.region !== context.market.region || market.connectedRealmId !== context.market.connectedRealmId) throw new Error("auction_market_changed");
-  const offers = new Map(market.offers.map(offer => [offer.auctionId, offer]));
+  const offers = market.byAuctionId ?? new Map(market.offers.map(offer => [offer.auctionId, offer]));
   const previous = new Map(context.options.map(option => [option.auctionId, option]));
   const changes = { removedLots: 0, repricedLots: 0, quantityChangedLots: 0, variantsChangedLots: 0 };
   for (const [id, option] of previous) {
@@ -833,14 +835,8 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       // A bare item may lose DPS because replacement removes installed upgrades.
       // Keep two measured single-item proposals when no winning bare set exists.
       if (context.input.enhancementMode === undefined && !finalists.size) {
-        const measured = [...(entry.latestSearchResult?.items ?? [])].filter(item => item.comparison && item.evaluation !== "requires_combination"
-          && byId.get(item.optionId)?.candidate.variants.find(v=>v.key===byId.get(item.optionId)?.variantKey)?.resolution?.enhancements?.status === "verified")
-          .sort((a,b) => b.comparison!.candidateDps-a.comparison!.candidateDps || a.optionId.localeCompare(b.optionId));
-        for(const item of measured.slice(0,2)) {
-          const option=byId.get(item.optionId);
-          if(option?.candidate.variants.find(v=>v.key===option.variantKey)?.resolution?.enhancements?.status === "verified")
-            finalists.set(`candidate-${finalists.size+1}`,[option]);
-        }
+        for (const option of singleEnhancementProposals(entry.latestSearchResult?.items ?? [],byId))
+          finalists.set(`candidate-${finalists.size+1}`,[option]);
       }
       if (context.input.enhancementMode === "enhanced") {
         progress({ phase: "enhancements", completed: entry.exhaustiveEnhancementState?.equipmentChecked ?? 0, total: 0 });
@@ -1132,10 +1128,10 @@ export function restoreAuctionGearContext(data: ReturnType<typeof snapshotAuctio
     options: auctionGearDiscoveryOptions(discovery), discoveryContext, simulate, engineVerificationRequired: true };
 }
 
-function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, encounter, market, engine, freshMetadata = true }: {
+function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, encounter, market, engine, owner, freshMetadata = true }: {
   armory: BattleNetSimulationSnapshot; loadout: GearLoadoutItem[]; specId: number; specSlug: string;
   scenario: GearSimulationScenario; encounter: { fightLengthSeconds: number; targets: number };
-  market: Pick<AuctionSnapshot, "sourceUpdatedAt">; engine: () => string; freshMetadata?: boolean;
+  market: Pick<AuctionSnapshot, "sourceUpdatedAt">; engine: () => string; owner?: string; freshMetadata?: boolean;
 }) {
   // Discovery in a fresh context obtains current native metadata over HTTP.
   // Restored metadata is historical: one real native result must validate it.
@@ -1199,7 +1195,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
   if (secondRing) installedRingEnchants.set("FINGER_2", secondRing.enchantId);
   const fingerprint = auctionGearProfileFingerprint(armory);
   const metrics = metricsFor(armory);
-  const transport = createAuctionNativeTransport(metrics);
+  const transport = createAuctionNativeTransport(metrics, owner);
   const pending = new Set<{ engine: string; cacheKey: string; equivalentKey?: string; armorKey?: string; signal: AbortSignal; result: Promise<GearPlanSimulation> }>();
   const prepareScore = (selections: AuctionGearOption[], ownedChanges?: readonly OwnedAuctionGearChange[], mode?: "finalist" | "certified-candidate" | "quick-probe", physicalScore = false, furyLeechEngine?: string) => {
     const prepared = prepareGearLoadout({ selections, equipment: armory.equipment, loadout, specId });
@@ -1422,7 +1418,7 @@ function selectNativeBatchPeers(first: AuctionNativeJob, compatible: AuctionNati
   return peers.concat(others.flat()).slice(0, room);
 }
 
-function createAuctionNativeTransport(metrics: ReturnType<typeof metricsFor>) {
+function createAuctionNativeTransport(metrics: ReturnType<typeof metricsFor>, owner?: string) {
   const worker = () => (process.env.ROTATION_WORKER_URL ?? "http://127.0.0.1:58082").replace(/\/$/, "");
   const pending: AuctionNativeJob[] = [];
   const subscribers = new Map<AbortSignal, { jobs: Set<AuctionNativeJob>; abort: () => void }>();
@@ -1495,8 +1491,9 @@ function createAuctionNativeTransport(metrics: ReturnType<typeof metricsFor>) {
     const mixed = batch && !first.ownedBatch && jobs.some(job => slotKey(job) !== firstSlots);
     const response = await fetch(worker() + "/v1/wow/rotation/simulations" + (batch ? "/batch" : ""), {
       method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json",
+        "X-Gildra-Auction-Search": "1",
         ...(!batch && first.calibrate
-          ? { "X-Gildra-Auction-Weights": "1" } : {}) }, cache: "no-store",
+          ? { "X-Gildra-Auction-Weights": "1", ...(owner ? { "X-Gildra-Auction-Owner": owner } : {}) } : {}) }, cache: "no-store",
       signal: AbortSignal.any([requestSignal, deadline]),
       body: JSON.stringify(batch ? { ...(mixed ? { mixedSlots: true } : {}), base: first.ownedBatch?.base ?? first.base, candidates: jobs.map(job => ({
         gearChanges: job.changes, ...(job.ownedBatch ? {ownedChanges: job.ownedBatch.changes} : {}) })) }

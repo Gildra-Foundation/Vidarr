@@ -31,6 +31,7 @@ def base_item(payload):
 
 class Buyouts:
     def __init__(self, rows, resolve=base_item):
+        self.indexed = None
         self.by_item = defaultdict(list)
         self.drops = {}
         self.counts = Counter()
@@ -69,6 +70,13 @@ class Buyouts:
             raise ValueError("Expected a positive copy count")
         if item in self.drops:
             return 0, ()
+        if self.indexed is not None and count <= 2:
+            entry = self.indexed.get(item)
+            lots = self.by_item.get(item)
+            if not lots:
+                return None
+            if entry and lots is entry[0]:
+                return entry[count]
         best = [None] * (count + 1)
         best[0] = (0, ())
         for lot in self.by_item.get(item, ()):

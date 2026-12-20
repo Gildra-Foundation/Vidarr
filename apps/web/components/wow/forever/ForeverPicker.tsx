@@ -1,4 +1,6 @@
 "use client";
+import { defaultHouse, foreverCalibration, foreverEndpoint as endpoint, foreverFaction } from "@/lib/wow/gear/characterCalibration";
+import { useAuctionCalibration } from "@/lib/wow/gear/useAuctionCalibration";
 import type { Hero } from "@/lib/arcana/model";
 import { AtlasSegmented } from "@gildra/atlas-ui/AtlasSegmented";
 import { currentOwner, useArcana } from "@/lib/arcana/store";
@@ -39,8 +41,6 @@ import {dropBossName} from "./dropBossNames";
 import { foreverEmpty } from "@/lib/wow/gear/foreverOutcome";
 import { foreverPickerCopy, pickerFailure } from "./foreverPickerCopy";
 import styles from "./foreverPicker.module.css";
-
-const endpoint = "/api/wow/forever/auction";
 
 const names: Record<string, [string,string]> = {
   "druid-balance":["Balance druid","Друид, баланс"], "hunter-marksmanship":["Marksmanship hunter","Охотник, стрельба"],
@@ -373,7 +373,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
     raid, places:available.filter(x=>(x.kind==="raid")===raid),
   })),[available]);
   const hasRolls=source!=="market"&&available.some(x=>locations.includes(x.id)&&x.randomCount);
-  const faction=options?.profiles.find(x=>x.id===demo)?.faction;
+  const faction=useMain ? foreverFaction(forever?.profile) : options?.profiles.find(x=>x.id===demo)?.faction;
   useEffect(()=>{
     let live=true;
     api<Options>(endpoint).then(async o=>{
@@ -412,9 +412,18 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
   },[reload,dungeon,useMain,forever?.id,heroKey]);
   const validHouses=options?.houses.filter(h=>!faction||h.faction===faction||h.faction===3)??[];
   const house=validHouses.some(h=>h.id===preferredHouse)?preferredHouse:
-    (validHouses.find(h=>h.id===(faction===2?113:111))??validHouses[0])?.id??0;
+    (validHouses.find(h=>h.id===defaultHouse(faction))??validHouses[0])?.id??0;
   // A restored completed job is already loaded. Only poll active or newly opened searches.
   const pollId = job?.id===jobId && !active(job) ? "" : jobId;
+  // Prepare saved characters and explicitly chosen demos only. Files and
+  // inventory remain in the browser until the player submits the search.
+  const prepareProfile = useMain && options?.signedIn ? forever?.profile : undefined;
+  const prepareDemo = demo && choice === demo ? demo : undefined;
+  const eligible = options && house && source==="market" && Number(budget)>0 && !busy && !pollId &&
+    (prepareProfile || prepareDemo);
+  useAuctionCalibration(endpoint, !options && !error ? undefined : eligible ? foreverCalibration({
+    profile:prepareProfile, demo:prepareDemo, house, budgetGold:Number(budget), encounter:primary,
+  }) : null);
   useEffect(()=>{
     if(!pollId) return;
     let live=true, timer:ReturnType<typeof setTimeout>;

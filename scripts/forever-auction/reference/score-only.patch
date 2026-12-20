@@ -1,0 +1,69 @@
+--- a/sim/core/sim.go
++++ b/sim/core/sim.go
+@@ -23,0 +24 @@
++	auctionSamples bool
+@@ -115 +116 @@
+-	return runSim(rsr, progress, false, signals, nil)
++	return runSim(rsr, progress, false, signals, nil, false)
+@@ -120 +121 @@
+-	return runSim(rsr, nil, false, signals, executed)
++	return runSim(rsr, nil, false, signals, executed, false)
+@@ -123 +124,7 @@
+-func runSim(rsr *proto.RaidSimRequest, progress chan *proto.ProgressMetrics, skipPresim bool, signals simsignals.Signals, executed APLActionHook) (result *proto.RaidSimResult) {
++// RunAuctionSim returns every raid DPS observation in engine order. Presims
++// still consume the full metrics and never inherit the auction flag.
++func RunAuctionSim(rsr *proto.RaidSimRequest) *proto.RaidSimResult {
++	return runSim(rsr, nil, false, simsignals.CreateSignals(), nil, true)
++}
++
++func runSim(rsr *proto.RaidSimRequest, progress chan *proto.ProgressMetrics, skipPresim bool, signals simsignals.Signals, executed APLActionHook, auctionSamples bool) (result *proto.RaidSimResult) {
+@@ -182,0 +190 @@
++	sim.auctionSamples = auctionSamples && sim.Options.SaveAllValues
+@@ -359,0 +368,6 @@
++	}
++	if sim.auctionSamples {
++		return &proto.RaidSimResult{
++			RaidMetrics:    &proto.RaidMetrics{Dps: sim.Raid.dpsMetrics.ToProto()},
++			IterationsDone: sim.Options.Iterations,
++		}
+--- a/sim/core/presim.go
++++ b/sim/core/presim.go
+@@ -98 +98 @@
+-		presimResult := runSim(presimRequest, nil, true, sim.Signals, nil)
++		presimResult := runSim(presimRequest, nil, true, sim.Signals, nil, false)
+--- a/sim/core/unit.go
++++ b/sim/core/unit.go
+@@ -1064,0 +1065,17 @@
++	if sim.auctionSamples {
++		// Preserve the spell, metric split, and target order of addSpellMetrics.
++		// Combat, aura expiry, and pet accounting have their original lifecycle.
++		for _, spell := range unit.Spellbook {
++			if spell.Flags.Matches(SpellFlagNoMetrics) || len(spell.Unit.AttackTables) == 0 {
++				continue
++			}
++			if len(spell.splitSpellMetrics) == 1 {
++				spell.addAuctionDamage(spell.SpellMetrics)
++			} else {
++				for _, metrics := range spell.splitSpellMetrics {
++					spell.addAuctionDamage(metrics)
++				}
++			}
++		}
++		return
++	}
+@@ -1066,0 +1084,8 @@
++	}
++}
++
++func (spell *Spell) addAuctionDamage(metrics []SpellMetrics) {
++	for i := range metrics {
++		if spell.Unit.IsOpponent(spell.Unit.AttackTables[i].Defender) {
++			spell.Unit.Metrics.dps.Total += metrics[i].TotalDamage
++		}
+--- a/sim/core/metrics_aggregator.go
++++ b/sim/core/metrics_aggregator.go
+@@ -604,0 +605,4 @@
++	if sim.auctionSamples {
++		// The party reads dps.Total. Only raid.dpsMetrics stores the final series.
++		return
++	}

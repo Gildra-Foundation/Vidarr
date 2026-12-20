@@ -1,3 +1,4 @@
+import { gearNumbers } from "./auctionGearCore";
 import type { Enhancement, EnhancementSlot } from "./auctionGearEnhancementOptimizer";
 import { directRatingHint } from "./auctionEnhancementCatalog";
 import { midnightGemRating90 } from "./auctionMidnightGemRatings";
@@ -31,30 +32,27 @@ export function enhancementOrder(axes: readonly Choice[][], slots: readonly Enha
     const before = ratings(socket === null ? host.installed?.enchant : host.installed?.gems[socket], host.slotType);
     const base = estimate(net);
     if (!before || base === undefined) return indices;
-    const ranked = axis.flatMap(({ enhancement: e, retained }, index) => {
-      if (!e || retained) return [];
-      const delta = ratings(e, host.slotType);
-      if (!delta) return [];
-      const id = e.consumableItemId, count = demand.get(id) ?? 0;
-      const total = cost(id, count + 1);
-      if (total === null) return [];
-      const price = total - (count ? cost(id, count)! : 0);
-      if (price <= 0 || price > available) return [];
-      const next = net.map((n, i) => n + delta[i] - before[i]);
-      const prediction = estimate(next);
-      if (prediction === undefined || prediction <= base) return [];
-      const score = (prediction - base) / (value ? price : 1);
-      return [{ index, id, next, price, score }];
+    const rows: number[] = [];
+    axis.forEach(({enhancement:e,retained},index)=>{
+      if (!e || retained) return;
+      const delta = ratings(e,host.slotType);
+      if (!delta) return;
+      const id=e.consumableItemId, count=demand.get(id) ?? 0;
+      const total=cost(id,count+1);
+      if (total!==null) rows.push(index,total,count ? cost(id,count)! : 0,...delta);
     });
+    const deltas = gearNumbers(40,new Float64Array(rows),[available,...net,...before],rows.length);
+    if (!deltas.length) return indices;
+    const predictions = [base,Number(value),axis.length];
+    for(let i=0;i<deltas.length;i+=7)
+      predictions.push(estimate(Array.from(deltas.subarray(i+3,i+7))) ?? NaN);
+    const ranked = gearNumbers(41,deltas,predictions,5+axis.length);
     if (!ranked.length) return indices;
-    ranked.sort((a, b) => b.score - a.score || a.price - b.price || a.index - b.index);
-    const best = ranked[0];
-    net = best.next;
-    available -= best.price;
-    demand.set(best.id, (demand.get(best.id) ?? 0) + 1);
-    // Leave unmodelled effects in the exploration pool, including procs.
-    const selected = new Set(ranked.map(r => r.index));
-    const result = [...selected, ...indices.filter(i => !selected.has(i))];
+    available=ranked[0];
+    net=Array.from(ranked.subarray(1,5));
+    const result=Array.from(ranked.subarray(5));
+    const item=axis[result[0]].enhancement!.consumableItemId;
+    demand.set(item,(demand.get(item) ?? 0)+1);
     if (result.some((v, i) => v !== i)) changed = true;
     return result;
   });
@@ -70,10 +68,9 @@ export function enhancementShortlist<T extends Choice>(axes: T[][], slots: reado
   const value = estimate && enhancementOrder(axes, slots, estimate, cost, remaining, true);
   return axes.map((axis, digit) => {
     // Axes already contain affordable purchases in ascending price order.
-    const keep = new Set([0, 1, ...(peak?.[digit] ?? [0, 1, 2]).slice(0, 3),
-      ...(value?.[digit] ?? [0, 1, 2]).slice(0, 3)]);
-    const special = axis.findIndex(c => c.enhancement && !c.retained &&
-      !ratings(c.enhancement, slots[c.slot].slotType));
-    return axis.filter((c, i) => !c.enhancement || c.retained || i === special || keep.has(i));
+    const kinds=Float64Array.from(axis,c=>!c.enhancement || c.retained ? 0 :
+      ratings(c.enhancement,slots[c.slot].slotType) ? 1 : 2);
+    const candidates=[...(peak?.[digit] ?? [0,1,2]).slice(0,3),...(value?.[digit] ?? [0,1,2]).slice(0,3)];
+    return Array.from(gearNumbers(42,kinds,candidates,axis.length),index=>axis[index]);
   });
 }

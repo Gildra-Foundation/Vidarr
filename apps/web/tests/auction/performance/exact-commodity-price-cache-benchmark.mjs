@@ -1,9 +1,11 @@
+import {isCatalogChoice} from '../../../lib/wow/auctionEnhancementCatalog.ts';
 /** Offline optimizer replay benchmark. Synthetic prices/DPS, real optimizer traversal. */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {stripTypeScriptTypes} from 'node:module';
 import vm from 'node:vm';
+import * as gearBridge from '../../../lib/wow/auctionGearCore.ts';
 import {createExactCommodityPriceCache,exactCommodityQuote} from '../../../lib/wow/auctionGearCost.ts';
 import {assertFreshMarket} from '../../../lib/wow/auctionMarket.ts';
 import {compareGearSimulationResults} from '../../../lib/wow/gearSimulation.ts';
@@ -12,7 +14,7 @@ const source=await readFile(new URL('../../../lib/wow/auctionGearEnhancementOpti
 const stripped=stripTypeScriptTypes(source,{mode:'transform'}).replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'');
 const digest=value=>createHash('sha256').update(typeof value==='string'?value:JSON.stringify(value)).digest('hex');
 const compile=factory=>new vm.Script(stripped+'\n;({optimizeAuctionGearEnhancements,hash})').runInNewContext({
- createHash,assertFreshMarket,compareGearSimulationResults,createExactCommodityPriceCache:factory,structuredClone,setImmediate,clearImmediate});
+ ...gearBridge,isCatalogChoice,createHash,assertFreshMarket,compareGearSimulationResults,createExactCommodityPriceCache:factory,structuredClone,setImmediate,clearImmediate});
 const measurement={dps:1100,dpsError:1,confidence:95,iterations:750,engine:'SimulationCraft synthetic-price-cache'};
 const gems=Array.from({length:6},(_,i)=>({key:`gem-${i}`,kind:'gem',consumableItemId:100+i,simulationId:200+i}));
 const slots=Array.from({length:2},(_,i)=>({slotType:`FINGER_${i+1}`,variantKey:`synthetic-${i}`,metadataKey:'verified-synthetic',owned:false,
@@ -26,13 +28,13 @@ for(let cursor=0;cursor<7**4;cursor++) {
  simulationCache[hash({identity,catalog:catalog.version,slots:configurationSlots,metadata:slots.map(s=>s.metadataKey)})]=measurement;
 }
 const repeats=Number(process.env.AUCTION_PRICE_CACHE_REPEATS??5);
-const out=new URL('../../../../../work/gear-planner/exact-price-cache/',import.meta.url);
+const out=new URL(process.env.AUCTION_PRICE_CACHE_OUTPUT_DIR ?? '../../../../../work/gear-planner/exact-price-cache/',import.meta.url);
 const fixtures=[];
 for(const ladderLevels of [2,30,300]) {
  const prices=Object.fromEntries(gems.map((gem,i)=>[gem.consumableItemId,{ladder:Array.from({length:ladderLevels},(_,level)=>[10+level+i,level===0?1:10])}]));
  const rows=[];
  for(let repeat=0;repeat<repeats;repeat++)for(const version of repeat%2?['cached','uncached']:['uncached','cached']) {
-  const metrics={costRequests:0,quoteRequests:0,fullLadderCostEvaluations:0,capturedLadders:0};
+  const metrics={tierTables:0,costRequests:0,quoteRequests:0,fullLadderCostEvaluations:0,capturedLadders:0};
   const factory=prices=>{
    const cache=version==='cached'?createExactCommodityPriceCache(prices):undefined,seen=new Set(),items=new Set();
    const count=(itemId,quantity,kind)=>{
@@ -43,6 +45,10 @@ for(const ladderLevels of [2,30,300]) {
     seen.add(key);items.add(itemId);
    };
    return {
+    tiers:(itemId,count)=>{
+      metrics.tierTables++;
+      return (cache??createExactCommodityPriceCache(prices)).tiers(itemId,count);
+    },
     cost:(itemId,quantity)=>{count(itemId,quantity,'cost');return cache?cache.cost(itemId,quantity):prices[itemId]?exactCommodityQuote(prices[itemId].ladder,quantity).totalCopper:null;},
     quote:(itemId,quantity)=>{count(itemId,quantity,'quote');return cache?cache.quote(itemId,quantity):prices[itemId]?exactCommodityQuote(prices[itemId].ladder,quantity):{totalCopper:null,levels:[],missingQuantity:quantity};},
    };

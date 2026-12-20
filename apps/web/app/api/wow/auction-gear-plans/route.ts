@@ -186,6 +186,13 @@ async function postPlan(request: Request) {
       error: "invalid_plan_request"
     }, 400);
   }
+  if ("precalibrate" in body || "cancelCalibration" in body) {
+    try {
+      const { prepareAuctionWeights } = await import("@/lib/wow/auctionGearWarmup");
+      const ready = await prepareAuctionWeights(user, body, request.signal, () => !!getOwnerActiveAuctionGearJob(user.id).activeJob);
+      return reply({ ready });
+    } catch { return reply({ error: "invalid_plan_request" }, 400); }
+  }
   const action = body.action ?? "search";
   if (action !== "search" && action !== "resume" && action !== "assemble") return reply({ error: "invalid_plan_request" }, 400);
   if (body.runMode !== undefined && body.runMode !== "full") return reply({ error: "invalid_plan_request" }, 400);

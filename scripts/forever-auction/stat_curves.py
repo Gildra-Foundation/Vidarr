@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import statistics
+import gear_core
 
 from combat_batches import batch
 from reference_calibrate import FIELDS, perturb
@@ -155,10 +156,6 @@ def calibrate(scorer,request,axes,profile,cache,progress):
         return curves,key,True,0
 
     points = {i:{} for i,_,_ in axes}
-    initial = [(None,0)]
-    for i,lo,hi in axes:
-        offsets = {lo,hi,lo//2,hi//2}
-        initial.extend((i,x) for x in sorted(offsets) if x)
     used = cost = 0
     def sample(group,n=ITERATIONS,only=None):
         nonlocal used,cost
@@ -185,35 +182,52 @@ def calibrate(scorer,request,axes,profile,cache,progress):
             used += len(part)
             cost += n*len(trials)
 
-    if len(initial)>MAX_POINTS:
-        raise ValueError("Too many curve probes")
-    sample(initial)
-    def fitted():
-        return tuple(_measure(i,data,data[0]) for i,data in points.items())
-    curves = fitted()
-    for _ in range(2):
-        choices = sorted((u for curve in curves for u in _refine(curve)),reverse=True)
-        # Reserve a second pass and keep every axis affordable to confirm.
-        extra = []
-        for _,_,_,i,x in choices:
-            if len(extra)>=min(6,MAX_POINTS-used):
+    if gear_core.library():
+        turn = -1
+        while True:
+            config = dict(axes=axes, ratings=RATINGS, max_points=MAX_POINTS, confirm_points=CONFIRM_POINTS,
+                          round=turn, used=used)
+            tasks,confirm,results = gear_core.exchange(10,config,[(i,list(rows.items())) for i,rows in points.items()])
+            if not tasks:
+                curves = tuple(Curve(r["stat"],tuple(map(tuple,r["knots"])),tuple(r["segments"]),tuple(r["errors"])) for r in results)
                 break
-            selected = sum(axis==i for axis,_ in extra)
-            if selected<min(2,CONFIRM_POINTS-len(points[i])) and (i,x) not in extra:
-                extra.append((i,x))
-        if not extra:
-            break
-        sample(extra)
+            probes = [(i,int(x) if x.is_integer() else x) for i,x in tasks]
+            sample(probes, CONFIRM_ITERATIONS if confirm is not None else ITERATIONS, confirm)
+            turn = 3 if confirm is not None else turn+1
+    else:
+        initial = [(None,0)]
+        for i,lo,hi in axes:
+            offsets = {lo,hi,lo//2,hi//2}
+            initial.extend((i,x) for x in sorted(offsets) if x)
+        if len(initial)>MAX_POINTS:
+            raise ValueError("Too many curve probes")
+        sample(initial)
+        def fitted():
+            return tuple(_measure(i,data,data[0]) for i,data in points.items())
         curves = fitted()
-    # If a high-variance rating hits a plateau, confirm the entire response on
-    # longer paired streams. Replace the pilot instead of counting its prefix twice.
-    uncertain = [c for c in curves if c.stat in RATINGS and len(c.knots)<=CONFIRM_POINTS
-                 and "plateau" in c.segments and max(c.errors)>0
-                 and max(c.errors)*16 > max(abs(y) for _,y in c.knots)]
-    if uncertain:
-        c = max(uncertain,key=lambda t:max(t.errors))
-        sample([(None,0)]+[(c.stat,x) for x,_ in c.knots if x],CONFIRM_ITERATIONS,c.stat)
-        curves = fitted()
+        for _ in range(2):
+            choices = sorted((u for curve in curves for u in _refine(curve)),reverse=True)
+            # Reserve a second pass and keep every axis affordable to confirm.
+            extra = []
+            for _,_,_,i,x in choices:
+                if len(extra)>=min(6,MAX_POINTS-used):
+                    break
+                selected = sum(axis==i for axis,_ in extra)
+                if selected<min(2,CONFIRM_POINTS-len(points[i])) and (i,x) not in extra:
+                    extra.append((i,x))
+            if not extra:
+                break
+            sample(extra)
+            curves = fitted()
+        # If a high-variance rating hits a plateau, confirm the entire response on
+        # longer paired streams. Replace the pilot instead of counting its prefix twice.
+        uncertain = [c for c in curves if c.stat in RATINGS and len(c.knots)<=CONFIRM_POINTS
+                     and "plateau" in c.segments and max(c.errors)>0
+                     and max(c.errors)*16 > max(abs(y) for _,y in c.knots)]
+        if uncertain:
+            c = max(uncertain,key=lambda t:max(t.errors))
+            sample([(None,0)]+[(c.stat,x) for x,_ in c.knots if x],CONFIRM_ITERATIONS,c.stat)
+            curves = fitted()
     progress(used,used)
     if cache:
         cache.put_weights(key,[c.record() for c in curves])

@@ -17,6 +17,16 @@ RUN git init \
     && git apply /tmp/gear-metadata.patch /tmp/batch-initialization.patch /tmp/auction-armor-reads.patch \
     && make -C engine release -j4 SC_NO_NETWORKING=1
 
+# Restrict spell indexing and the profile-guided layout to a separate
+# executable. Both the DBC and the scheduler match the market engine.
+FROM simc-build AS auction-build
+RUN apt-get update && apt-get install -y --no-install-recommends bolt-19 && rm -rf /var/lib/apt/lists/*
+COPY infra/simc/auction-family.patch infra/simc/role-spells.patch infra/simc/layout-auction.sh /tmp/
+RUN git apply /tmp/role-spells.patch \
+    && git apply --unidiff-zero /tmp/auction-family.patch \
+    && make -C engine release -j4 SC_NO_NETWORKING=1 OPTS=-Wl,--emit-relocs \
+    && sh /tmp/layout-auction.sh
+
 # The market uses proofs tied to its exact DBC. Role simulations use the
 # season's newer DBC in a separate executable and never share item caches.
 FROM simc-toolchain AS role-build
@@ -56,6 +66,7 @@ RUN apt-get update \
 COPY --from=simc-build /src/simc/engine/simc /opt/simc/simc
 COPY --from=simc-build /src/simc/COPYING /opt/simc/COPYING
 COPY --from=simc-build /src/simc/profiles/MID2 /opt/gildra/profiles/MID2
+COPY --from=auction-build /src/simc/engine/simc /opt/simc/auction/simc
 COPY --from=role-build /src/simc/engine/simc /opt/simc/roles/simc
 COPY --from=role-build /src/simc/COPYING /opt/simc/roles/COPYING
 COPY --from=worker-build /out/rotation-sim-worker /usr/local/bin/rotation-sim-worker

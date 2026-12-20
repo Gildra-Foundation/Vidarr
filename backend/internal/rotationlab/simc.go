@@ -47,18 +47,20 @@ func (DeterministicEngine) Simulate(_ context.Context, input SimulationInput) (S
 }
 
 type SimCEngine struct {
-	roleEngine *SimCEngine
-	binary     string
-	profile    string
-	profileDir string
-	iterations int
-	timeout    time.Duration
-	limit      chan struct{}
-	waiting    chan struct{}
-	queueWait  time.Duration
-	variants   gearVariantCache
-	cacheMu    sync.RWMutex
-	baseline   map[string]int
+	warmup        *auctionWarmup
+	roleEngine    *SimCEngine
+	auctionBinary string
+	binary        string
+	profile       string
+	profileDir    string
+	iterations    int
+	timeout       time.Duration
+	limit         chan struct{}
+	waiting       chan struct{}
+	queueWait     time.Duration
+	variants      gearVariantCache
+	cacheMu       sync.RWMutex
+	baseline      map[string]int
 }
 
 // ConfigureRoleEngine runs once at worker startup. Admission must be shared
@@ -69,9 +71,31 @@ func (e *SimCEngine) ConfigureRoleEngine(binary string) error {
 		return err
 	}
 	engine.profileDir = ""
+	engine.warmup = e.warmup
 	engine.limit, engine.waiting, engine.queueWait = e.limit, e.waiting, e.queueWait
 	e.roleEngine = engine
 	return nil
+}
+
+// ConfigureAuctionBinary never changes the reference editor, item database,
+// farms or role simulator. A missing optional build retains the ordinary path.
+func (e *SimCEngine) ConfigureAuctionBinary(path string) error {
+	if path == "" {
+		return nil
+	}
+	info, err := os.Stat(path)
+	if err != nil || !info.Mode().IsRegular() || info.Mode()&0111 == 0 {
+		return fmt.Errorf("invalid auction SimC executable: %s", path)
+	}
+	e.auctionBinary = path
+	return nil
+}
+
+func (e *SimCEngine) combatCommand(input SimulationInput, args []string) (string, []string) {
+	if e.auctionBinary != "" && input.marketCombat && isAuctionMeasurement(input) && input.tankProfile == "" && !input.withoutSeasonSet {
+		return e.auctionBinary, append(args, "buff_uptime_timeline=0", "buff_stack_uptime_timeline=0")
+	}
+	return e.binary, args
 }
 
 func NewSimCEngine(binary, profile string, iterations int) (*SimCEngine, error) {
@@ -91,6 +115,7 @@ func NewSimCEngine(binary, profile string, iterations int) (*SimCEngine, error) 
 		profileDir = filepath.Dir(profile)
 	}
 	return &SimCEngine{
+		warmup: &auctionWarmup{},
 		binary: binary, profile: profile, profileDir: profileDir, iterations: iterations, timeout: 45 * time.Second,
 		limit: make(chan struct{}, configuredSimCConcurrency()), waiting: make(chan struct{}, maxSimCWaiting), queueWait: defaultSimCQueueWait,
 		baseline: make(map[string]int),
@@ -240,7 +265,8 @@ func (e *SimCEngine) runReportWithArmorReads(ctx context.Context, input Simulati
 			}
 		}
 	}
-	command := exec.CommandContext(runCtx, e.binary, args...)
+	binary, args := e.combatCommand(input, args)
+	command := exec.CommandContext(runCtx, binary, args...)
 	command.Dir = filepath.Dir(profilePath)
 	if len(candidates) > 1 {
 		// The pinned native build validates each profileset on its simulation instance.

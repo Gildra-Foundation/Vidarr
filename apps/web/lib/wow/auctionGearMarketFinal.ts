@@ -1,37 +1,29 @@
 import type { AuctionGearContext } from "./auctionGearRunner";
 import type { AuctionGearOption, GearPlanSimulation } from "./auctionGearTypes";
-import { auctionPlanLoadout } from "./auctionGearPlanner";
+import { gearNumbers } from "./auctionGearCore";
+import { encodeEquipment } from "./gearCompatibility";
+import { candidateLoadoutItem } from "./gearSimulation";
 import { evaluateAuctionEnhancementStage, type AuctionEnhancementStageResult } from "./auctionGearEnhancementStage";
 import { refineEnhancementLeaders, refreshEnhancementLeaders } from "./auctionEnhancementLeaders";
 
 // Only generate additional seeds. All eligible slots remain in the planner's
 // original pool. A level increase alone is never a recommendation.
 export function marketArmorSeeds(context: AuctionGearContext, options: AuctionGearOption[]) {
-  const armor = new Set(["HEAD","SHOULDER","BACK","CHEST","WRIST","HANDS","WAIST","LEGS","FEET"]);
-  const pool = options.flatMap(option => {
-    const slot = option.candidate.slotType;
-    const level = context.currentBySlot.get(slot)?.itemLevel;
-    if (!armor.has(slot) || level === undefined) return [];
-    const variant = option.candidate.variants.find(v => v.key === option.variantKey);
-    const gain = (variant?.itemLevel ?? 0) - level;
-    return gain > 0 && option.costCopper > 0 ? [{option, gain, slot}] : [];
-  });
-  return [false,true].map(economy => {
-    const score = (row: typeof pool[number]) => economy ? row.gain / Math.sqrt(row.option.costCopper) : row.gain;
-    const chosen: AuctionGearOption[] = [];
-    const used = new Set<string>();
-    let remaining = context.input.budgetCopper;
-    for (const {option,slot} of pool.sort((a,b) => score(b)-score(a) ||
-      a.option.costCopper-b.option.costCopper || a.option.id.localeCompare(b.option.id))) {
-      if (used.has(slot) || option.costCopper > remaining) continue;
-      try { auctionPlanLoadout(context.loadout,[...chosen,option],context.specId,context.input.selectedSlots); }
-      catch { continue; }
-      chosen.push(option);
-      used.add(slot);
-      remaining -= option.costCopper;
-    }
-    return chosen;
-  });
+  const ordered = options.slice().sort((a,b)=>a.id.localeCompare(b.id));
+  const {selectedSlots,budgetCopper} = context.input;
+  const items = context.loadout.concat(ordered.map(o=>candidateLoadoutItem(o.candidate)));
+  const facts = new Float64Array(8*items.length + 3*ordered.length);
+  facts.set(encodeEquipment(items,selectedSlots));
+  let p = 8*items.length;
+  for (const {candidate,variantKey,costCopper} of ordered) {
+    facts[p++] = costCopper;
+    facts[p++] = candidate.variants.find(v=>v.key === variantKey)?.itemLevel ?? 0;
+    facts[p++] = context.currentBySlot.get(candidate.slotType)?.itemLevel ?? NaN;
+  }
+  const picked = gearNumbers(81,facts,[context.specId,context.loadout.length,budgetCopper,
+    Number(!!selectedSlots && !selectedSlots.includes("OFF_HAND"))],20);
+  const mid = 1+picked[0];
+  return [picked.subarray(1,mid),picked.subarray(mid+1)].map(set=>Array.from(set,i=>ordered[i]));
 }
 
 export async function finalizeMarket(context: AuctionGearContext, options: AuctionGearOption[],

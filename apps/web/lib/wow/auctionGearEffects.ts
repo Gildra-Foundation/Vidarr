@@ -1,3 +1,4 @@
+import { gearNumbers, numericField, symbols } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { auctionMeasurementContract, candidateLoadoutItem } from "./gearSimulation";
 import type { GearLoadoutItem } from "./gearCompatibility";
@@ -142,49 +143,53 @@ export function auctionAppliedStatsKey(options: AuctionGearOption[], engine: str
 /** For prefix-free IDs, inserting the same purchases preserves the order of
  * the sorted, pipe-separated receipt used by the public tie-breaker. */
 export function stableAuctionReceiptOrder(options: AuctionGearOption[]) {
-  const ids = options.map(option => option.id).sort();
-  return ids.every((id, index) => !id.includes("|") && (!index || !id.startsWith(ids[index - 1])));
+  return !!receiptOrder(options)[0];
+}
+
+export function receiptOrder(options: AuctionGearOption[]) {
+  const size=options.reduce((n,o)=>n+1+o.id.length,0);
+  const rows=new Float64Array(size);
+  let p=0;
+  for (const {id} of options) {
+    rows[p++]=id.length;
+    for (let j=0;j<id.length;j++) rows[p++]=id.charCodeAt(j);
+  }
+  return gearNumbers(44,rows,[],options.length+1);
 }
 
 /** For every marked offer any legal completion can buy the cheaper equivalent
  * in the same slot. A shared lot or item identity could invalidate that receipt. */
 export function auctionDominatedArmorOptions(options: AuctionGearOption[], loadout: GearLoadoutItem[],
-  specId: number, engine: string, bareEquipmentProofs = false, replacements?: Map<string, string>): Set<string> {
-  const itemSlots = new Map<number, string>(), lotSlots = new Map<number, string>();
-  const recordSlot = (map: Map<number, string>, id: number, slot: string) => {
-    const seen = map.get(id);
-    map.set(id, seen === undefined || seen === slot ? slot : "multiple");
-  };
-  for (const item of loadout) recordSlot(itemSlots, item.itemId, item.slotType);
-  for (const { candidate, auctionId } of options) {
-    recordSlot(itemSlots, candidate.itemId, candidate.slotType);
-    recordSlot(lotSlots, auctionId, candidate.slotType);
+  specId: number, engine: string, bareEquipmentProofs = false, replacements?: Map<string,string>,
+  order = receiptOrder(options)): Set<string> {
+  const slots=symbols<string>(), items=symbols<number>(), lots=symbols<number>(), effects=symbols<string>();
+  const worn=[specId];
+  for (const item of loadout) worn.push(slots(item.slotType),items(item.itemId));
+  const rows=new Float64Array(options.length*5);
+  let p=0;
+  for (const {candidate,auctionId} of options) {
+    rows[p++]=slots(candidate.slotType);
+    rows[p++]=items(candidate.itemId);
+    rows[p++]=lots(auctionId);
+    rows[p++]=numericField(candidate.compatibility?.specId);
+    rows[p++]=Number(!!candidate.eligible);
   }
-  const stableTies = stableAuctionReceiptOrder(options);
-  const keyed: Array<[AuctionGearOption, string]> = [], cheapest = new Map<string, AuctionGearOption>();
-  for (const option of options) {
-    const { candidate, auctionId } = option;
-    if (!candidate.eligible || candidate.compatibility.specId !== specId ||
-        lotSlots.get(auctionId) !== candidate.slotType || itemSlots.get(candidate.itemId) !== candidate.slotType) continue;
+  const eligible = gearNumbers(45,rows,worn,options.length);
+  const keyed:number[]=[];
+  for (const i of eligible) {
+    const option=options[i], candidate=option.candidate;
     const keys = new Set([auctionAppliedStatsKey([option], engine)]);
     if (bareEquipmentProofs && (candidate.slotType === "WAIST" ||
         candidate.variants.some(v => v.key === option.variantKey && v.resolution?.nativeSuffixProgramV1)))
       keys.add(auctionAppliedStatsKey([option], engine, true));
-    for (const key of keys) {
-      if (!key) continue;
-      keyed.push([option, key]);
-      const best = cheapest.get(key);
-      if (!best || option.costCopper < best.costCopper || option.costCopper === best.costCopper && option.id < best.id)
-        cheapest.set(key, option);
-    }
+    for (const key of keys) if(key) keyed.push(i,effects(key),option.costCopper,order[1+i]);
   }
-  const dominated = new Set<string>();
-  for (const [option, key] of keyed) {
-    const best = cheapest.get(key)!;
-    if (option.costCopper > best.costCopper || stableTies && option.id !== best.id) {
-      dominated.add(option.id);
-      replacements?.set(option.id, best.id);
-    }
+  const pairs=gearNumbers(46,new Float64Array(keyed),[order[0]],keyed.length/2);
+  const dominated=new Set<string>();
+  for (let i=0;i<pairs.length;i+=2) {
+    const id=options[pairs[i]].id;
+    dominated.add(id);
+    replacements?.set(id,options[pairs[i+1]].id);
   }
   return dominated;
 }
@@ -350,117 +355,95 @@ export function auctionEffectGroupKey(option: AuctionGearOption, engine?: string
 /** Equal simulation effects are grouped only when their equip constraints also agree. */
 export function auctionEffectGroups(options: AuctionGearOption[], slots: readonly string[],
   groupKey = auctionEffectGroupKey): AuctionEffectGroup[][] {
-  return slots.map(slot => {
-    const groups = new Map<string, AuctionEffectGroup>();
-    for (const option of options.filter(option => option.candidate.slotType === slot)) {
-      const key = groupKey(option);
-      const group = groups.get(key) ?? { options: [] };
-      group.options.push(option);
-      groups.set(key, group);
-    }
-    return [...groups.values()];
+  const slot = symbols<string>(), effect = symbols<string>();
+  const requested=new Set(slots);
+  const axes=Array.from(requested,slot);
+  const rows=new Float64Array(2*options.length);
+  let p=0;
+  for (const option of options) {
+    const name=option.candidate.slotType;
+    rows[p++]=slot(name);
+    rows[p++]=requested.has(name) ? effect(groupKey(option)) : 0;
+  }
+  const assignment=gearNumbers(43,rows,axes,rows.length);
+  const groups=axes.map(()=>[] as AuctionEffectGroup[]);
+  options.forEach((option,i)=>{
+    const axis=assignment[i*2], group=assignment[i*2+1];
+    if(axis>=0) (groups[axis][group] ??= {options:[]}).options.push(option);
   });
+  if (requested.size!==slots.length)
+    return slots.map(name=>groups[slot(name)].map(group=>({options:group.options.slice()})));
+  return groups;
 }
 
 type Purchase = { options: AuctionGearOption[]; costCopper: number };
-const selectionKey = (options: AuctionGearOption[]) => options.map(option => option.id).sort().join("|");
-const preferred = (a: Purchase, b?: Purchase) => !b || a.costCopper < b.costCopper ||
-  a.costCopper === b.costCopper && selectionKey(a.options) < selectionKey(b.options);
-const bitCount = (value: number) => { let count = 0; for (; value; value &= value - 1) count++; return count; };
 
-/**
- * Allocate actual lots to one effect per slot. An auction can cover several slots
- * up to its quantity and is paid once. Connected components avoid multiplying
- * independent slots; within a component, exact subset DP retains non-greedy lots.
- */
+/** Marshal the original order and UTF-16 IDs. Rust owns the live DP until it
+ * returns an exact allocation or the caller cancels at a cooperative yield. */
 export async function cheapestAuctionEffectSelection(groups: AuctionEffectGroup[], budgetCopper: number,
   signal: AbortSignal): Promise<Purchase | null> {
   signal.throwIfAborted();
   if (groups.length > 16) throw new Error("invalid_equipment_slots");
-  type Lot = { mask: number; costCopper: number; quantity: number;
-    itemId: number; variantKey: string; options: Map<number, AuctionGearOption> };
-  const lots = new Map<number, Lot>();
-  for (let index = 0; index < groups.length; index++) for (const option of groups[index].options) {
-    const lot = lots.get(option.auctionId) ?? { mask: 0, costCopper: option.costCopper, quantity: option.quantity,
-      itemId: option.candidate.itemId, variantKey: option.variantKey, options: new Map() };
-    if (lot.costCopper !== option.costCopper || lot.quantity !== option.quantity ||
-        lot.itemId !== option.candidate.itemId || lot.variantKey !== option.variantKey) throw new Error("invalid_auction_selection");
-    lot.mask |= 1 << index;
-    const previous = lot.options.get(index);
-    if (!previous || option.id < previous.id) lot.options.set(index, option);
-    lots.set(option.auctionId, lot);
-  }
-  const parents = groups.map((_, index) => index);
-  const root = (index: number): number => parents[index] === index ? index : (parents[index] = root(parents[index]));
-  const firstIndex = (mask: number) => 31 - Math.clz32(mask & -mask);
-  for (const lot of lots.values()) {
-    const first = firstIndex(lot.mask);
-    for (let remaining = lot.mask & (lot.mask - 1); remaining; remaining &= remaining - 1)
-      parents[root(firstIndex(remaining))] = root(first);
-  }
-  const components = new Map<number, { mask: number; lots: Lot[] }>();
-  for (let index = 0; index < groups.length; index++) {
-    const key = root(index), component = components.get(key) ?? { mask: 0, lots: [] };
-    component.mask |= 1 << index;
-    components.set(key, component);
-  }
-  // A lot cannot cross components after union. Preserve its original order so
-  // subset DP, tie decisions and validation remain identical for shared lots.
-  for (const lot of lots.values()) components.get(root(firstIndex(lot.mask)))!.lots.push(lot);
-  const result: Purchase = { options: [], costCopper: 0 };
-  let work = 0;
-  for (const { mask: component, lots: componentLots } of components.values()) {
+  const variants = symbols<string>();
+  const options: AuctionGearOption[] = [];
+  const lengths = groups.map(group => group.options.length);
+  const count = lengths.reduce((n,x) => n+x,0);
+  const pick = (reply: Float64Array) => {
+    const picked = Array.from(reply.subarray(2), j => options[j]);
+    picked.sort((a,b) => a.candidate.slotType.localeCompare(b.candidate.slotType));
     signal.throwIfAborted();
-    if (!(component & (component - 1))) {
-      // One independent slot needs only its cheapest feasible lot. Still visit
-      // every lot: unsafe costs and cooperative cancellation must not disappear
-      // merely because a cheaper option has already been found.
-      const index = firstIndex(component);
-      let best: Purchase | undefined;
-      for (const lot of componentLots) {
-        if (++work % 256 === 0) { await new Promise<void>(resolve => setImmediate(resolve)); signal.throwIfAborted(); }
-        if (1 > lot.quantity) continue;
-        const costCopper = 0 + lot.costCopper;
-        if (!Number.isSafeInteger(costCopper)) throw new Error("invalid_budget");
-        if (costCopper > budgetCopper - result.costCopper) continue;
-        const option = lot.options.get(index)!;
-        if (!best || costCopper < best.costCopper || costCopper === best.costCopper && option.id < best.options[0].id)
-          best = { options: [option], costCopper };
-      }
-      if (!best) return null;
-      result.options.push(...best.options);
-      result.costCopper += best.costCopper;
-      continue;
+    return {options: picked, costCopper: reply[1]};
+  };
+  if (count >= 128) {
+    const prices = new Float64Array(count*3);
+    let p = 0;
+    for (const group of groups) for (const o of group.options) {
+      options.push(o);
+      prices[p++] = numericField(o.auctionId);
+      prices[p++] = numericField(o.costCopper);
+      prices[p++] = numericField(o.quantity);
     }
-    let states = new Map<number, Purchase>([[0, { options: [], costCopper: 0 }]]);
-    for (const lot of componentLots) {
-      const next = new Map(states);
-      for (const [covered, purchase] of states) {
-        const available = lot.mask & component & ~covered;
-        for (let subset = available; subset; subset = (subset - 1) & available) {
-          if (++work % 256 === 0) { await new Promise<void>(resolve => setImmediate(resolve)); signal.throwIfAborted(); }
-          if (bitCount(subset) > lot.quantity) continue;
-          const costCopper = purchase.costCopper + lot.costCopper;
-          if (!Number.isSafeInteger(costCopper)) {
-            // Two valid lot prices can overflow only on an unaffordable branch
-            // under the planner's safe-integer budget. Other receipts remain legal.
-            if (Number.isSafeInteger(lot.costCopper) && Number.isSafeInteger(budgetCopper) && costCopper > budgetCopper) continue;
-            throw new Error("invalid_budget");
-          }
-          if (costCopper > budgetCopper - result.costCopper) continue;
-          const options = [...purchase.options, ...[...lot.options].filter(([index]) => subset & (1 << index)).map(([, option]) => option)];
-          const candidate = { options, costCopper }, key = covered | subset;
-          if (preferred(candidate, next.get(key))) next.set(key, candidate);
-        }
+    const result = gearNumbers(13,prices,[budgetCopper,...lengths],groups.length+2);
+    if (result[0]) {
+      for (let j = 256; j <= count; j += 256) {
+        await new Promise<void>(resolve => setImmediate(resolve));
+        signal.throwIfAborted();
       }
-      states = next;
+      return result[0] < 0 ? null : pick(result);
     }
-    const best = states.get(component);
-    if (!best) return null;
-    result.options.push(...best.options);
-    result.costCopper += best.costCopper;
+    options.length = 0;
   }
-  result.options.sort((a, b) => a.candidate.slotType.localeCompare(b.candidate.slotType));
-  signal.throwIfAborted();
-  return result;
+  let size = 0;
+  for (const group of groups) for (const o of group.options) size += 7 + o.id.length;
+  const rows = new Float64Array(size);
+  let i = 0;
+  for (let slot = 0; slot < groups.length; slot++) for (const o of groups[slot].options) {
+    options.push(o);
+    rows[i++] = slot;
+    rows[i++] = numericField(o.auctionId);
+    rows[i++] = numericField(o.costCopper);
+    rows[i++] = numericField(o.quantity);
+    rows[i++] = numericField(o.candidate.itemId);
+    rows[i++] = variants(o.variantKey);
+    rows[i++] = o.id.length;
+    for (let j = 0; j < o.id.length; j++) rows[i++] = o.id.charCodeAt(j);
+  }
+  const empty = new Float64Array(0);
+  let reply = gearNumbers(10,rows,[groups.length,budgetCopper,options.length],groups.length+2);
+  while (reply[0] === 0) {
+    const token = reply[1];
+    try {
+      await new Promise<void>(resolve => setImmediate(resolve));
+      signal.throwIfAborted();
+    } catch (error) {
+      gearNumbers(12,empty,[token],2);
+      throw error;
+    }
+    reply = gearNumbers(11,empty,[token],groups.length+2);
+  }
+  if (reply[0] === -1) return null;
+  if (reply[0] === -2) throw new Error("invalid_auction_selection");
+  if (reply[0] === -3) throw new Error("invalid_budget");
+  if (reply[0] !== 1 || reply.length !== groups.length+2) throw new Error("gear_core_allocation");
+  return pick(reply);
 }

@@ -5,6 +5,11 @@ checkout=${1:?expected WoWSims Forever Git checkout}
 dest=${2:?expected new reference bundle directory}
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revisions"]["wowSims"])' "$here/../coverage.json")
+auction=false
+if [ "${3:-}" = --auction-control ]; then
+  auction=true
+  set -- "$1" "$2" --pair-eye-control
+fi
 case "${3:-}" in ""|--use-values|--set-control|--stat-control|--mob-control|--mob-interaction|--item-registry|--health-control|--utility-control|--skill-control|--effect-control|--attack-control|--incoming-control|--mana-control|--defense-control|--pair-control|--pair-eye-control|--pair-batch-control|--rod-control|--pair-rod-control) ;; *) echo "Unexpected build option" >&2; exit 1 ;; esac
 test ! -e "$dest"
 mkdir -p "$(dirname "$dest")"
@@ -159,6 +164,13 @@ if [ "${3:-}" = --pair-eye-control ] || [ "${3:-}" = --pair-batch-control ] || [
     shared.NewSpellDataDamageProc(shared.SpellDataProc{TriggerSpellID: 18656, BuffSpellID: 18656, IsWeaponProc: true}, []shared.ItemVariant{{ItemID: 14576, ItemName: "Ebon Hilt of Marduk"}})' "$scratch/$file"
   sed -i '/^[[:space:]]*sim.RegisterAll()$/i core.InstallPairRates()' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair ./cmd/gildra-probe)
+  if [ "$auction" = true ]; then
+    sh "$here/build-auction.sh" "$scratch"
+    cp "$scratch/LICENSE" "$scratch/bundle/LICENSE"
+    printf '%s\n' "$revision" > "$scratch/bundle/WOWSIMS-REVISION"
+    mv "$scratch/bundle" "$dest"
+    exit 0
+  fi
   sed -i '/^[[:space:]]*sim.RegisterAll()$/a core.InstallEffectControls()' "$scratch/cmd/gildra-probe/main.go"
   (cd "$scratch" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags=with_db -o bundle/score-pair-effect ./cmd/gildra-probe)
   if [ "$3" = --pair-batch-control ] || [ "$3" = --pair-eye-control ]; then

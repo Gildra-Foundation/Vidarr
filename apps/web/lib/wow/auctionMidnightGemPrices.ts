@@ -1,19 +1,10 @@
+import { enchantPairTable, gearNumbers } from "./auctionGearCore";
 import { weaponScrollPower90 } from "./auctionGearMechanicalCache";
 import type { Enhancement, EnhancementSlot } from "./auctionGearEnhancementOptimizer";
 import { midnightGemRating90 } from "./auctionMidnightGemRatings";
 import { combinedRingRatings90, isDirectRingEnchant } from "./auctionRingRatings";
 
 type Choice = { slot: number; socket: number | null; enhancement: Enhancement | null; retained: boolean };
-type Offer = { id: number; signature: number; modern: boolean; one: number; two: number; three: number };
-
-const otherGemOrders = [[0,2,1], [1,0,2], [1,2,0], [2,0,1], [2,1,0]] as const;
-const descriptionDigit = new Map([[14262, 1], [14278, 4], [14276, 16], [14277, 64]]);
-function price(a: Offer, b: Offer, c: Offer) {
-  if (a.id === b.id) return a.id === c.id ? a.three : a.two + c.one;
-  if (a.id === c.id) return a.two + b.one;
-  if (b.id === c.id) return b.two + a.one;
-  return a.one + b.one + c.one;
-}
 
 // Holding the two purchased weapons fixed, find the cheapest reachable pair of
 // scrolls for each integer spell-power total. Exclude commodities that other
@@ -24,38 +15,13 @@ function cheaperWeaponScrolls(axes: Choice[][], slots: readonly EnhancementSlot[
     return first.socket === null && host.slotType === slot && !host.owned && !host.sockets.length && !host.installed;
   }));
   if (hands.includes(-1)) return;
-  const shared = new Set<number>(), unique = new Set<number>();
-  for (const [axis, choices] of axes.entries()) for (const { enhancement: e, retained } of choices) {
-    if (!e) continue;
-    if (!hands.includes(axis) && !retained) shared.add(e.consumableItemId);
-    if (e.kind === "enchant" && e.uniqueEquipped) unique.add(e.simulationId);
-  }
-  const offers = hands.map(axis => axes[axis].flatMap(choice => {
-    const e = choice.enhancement, power = weaponScrollPower90(e?.simulationId ?? 0);
-    if (power === undefined || choice.retained || e && (e.kind !== "enchant" || e.profession || e.category ||
-        unique.has(e.simulationId) || shared.has(e.consumableItemId))) return [];
-    return [{ choice, power, id: e?.consumableItemId ?? 0, one: e ? cost(e.consumableItemId, 1) : 0 }];
-  }));
-  const minimum = new Map<number, number>();
-  let hasSavings = false;
-  const pairs = new Map<Choice, Map<Choice, { power: number; price: number }>>();
-  for (const left of offers[0]) {
-    const byRight = new Map<Choice, { power: number; price: number }>();
-    for (const right of offers[1]) {
-      const price = left.id && left.id === right.id ? cost(left.id, 2) : left.one + right.one;
-      if (!Number.isSafeInteger(price)) continue;
-      const power = left.power + right.power;
-      byRight.set(right.choice, { power, price });
-      const previous = minimum.get(power);
-      if (previous !== undefined && price !== previous) hasSavings = true;
-      minimum.set(power, Math.min(price, previous ?? Infinity));
-    }
-    pairs.set(left.choice, byRight);
-  }
-  if (!hasSavings) return;
+  const width = axes[hands[1]].length;
+  const savings = gearNumbers(61,enchantPairTable(axes,cost,weaponScrollPower90),hands,axes[hands[0]].length*width);
+  if (!savings.some(Boolean)) return;
+  const [left,right] = hands.map(axis=>new Map(axes[axis].map((choice,i)=>[choice,i])));
   return { axis: Math.min(...hands), savings(selected: Choice[]) {
-    const pair = pairs.get(selected[hands[0]])?.get(selected[hands[1]]);
-    return pair ? pair.price - minimum.get(pair.power)! : 0;
+    const i = left.get(selected[hands[0]]), j = right.get(selected[hands[1]]);
+    return i === undefined || j === undefined ? 0 : savings[i*width+j];
   }};
 }
 
@@ -99,135 +65,75 @@ export function midnightGemPrices(axes: Choice[][], slots: readonly EnhancementS
       throw error;
     }
   }
-  const offers = sockets.map(axis => {
-    const choices = new Map<Choice, Offer>();
-    for (const choice of axes[axis]) {
+  // Preserve the host order and original catalog indices. The native index
+  // owns the rating coordinates, duplicate keys and physical witness prices.
+  const rows: number[] = [], sizes: number[] = [];
+  for (const axis of sockets) {
+    const start = rows.length;
+    for (const [pos,choice] of axes[axis].entries()) {
       const e = choice.enhancement;
       if (!e || choice.retained || e.kind !== "gem" || e.simulationId !== e.consumableItemId ||
           e.profession || e.category || unavailable.has(e.simulationId)) continue;
       const gem = midnightGemRating90(e.simulationId);
-      if (gem && hasOtherProof(choice)) continue;
-      const ratings = gem?.ratings ?? (mixed ? combinedRingRatings90(0, e.simulationId) : undefined);
-      const digit = gem ? descriptionDigit.get(gem.descriptionId) : 0;
-      if (!ratings || digit === undefined || ratings.length !== 4 || ratings.some(v => !Number.isInteger(v) || v < 0 || v > 85)) continue;
-      // Base 256 packs each integer independently. Three descriptions are four
-      // base-4 counts. Neither the stats nor the count byte can carry on addition.
-      const signature = ratings.reduce((v, stat) => v * 256 + stat, 0) * 256 + digit;
-      const one = cost(e.simulationId, 1);
-      if (one !== null) choices.set(choice, { id: e.simulationId, signature, modern: !!gem, one,
-        two: gem ? multiUnitCost(e.simulationId, 2) : Infinity, three: gem ? multiUnitCost(e.simulationId, 3) : Infinity });
+      const ratings = gem?.ratings ?? (mixed ? combinedRingRatings90(0,e.simulationId) : undefined);
+      if (ratings?.length !== 4) continue;
+      const one = cost(e.simulationId,1);
+      if (one === null) continue;
+      rows.push(pos,e.simulationId,gem?.descriptionId ?? 0,...ratings,one,
+        gem ? multiUnitCost(e.simulationId,2) : Infinity,gem ? multiUnitCost(e.simulationId,3) : Infinity,
+        Number(hasOtherProof(choice)));
     }
-    return choices;
-  });
-  if (offers.some(list => !list.size || list.size > (mixed ? 104 : 64) || new Set([...list.values()].map(o => o.id)).size !== list.size)) return;
-  const [left, right, necklaces] = offers;
-  // With two Midnight gems the old finalist key retains both physical IDs
-  // and their positions. For a fixed target that fixes the remaining gem's
-  // rating. Use only one reachable witness per legacy rating and slot: two
-  // legacy SKUs with the same rating can have the same old finalist key.
-  const witnesses = offers.map(choices => {
-    const modern: Offer[] = [], cheapestLegacy = new Map<number, Offer>();
-    for (const [choice, offer] of choices) {
-      if (offer.modern) modern.push(offer);
-      else if (!hasOtherProof(choice) && offer.one < (cheapestLegacy.get(offer.signature)?.one ?? Infinity))
-        cheapestLegacy.set(offer.signature, offer);
-    }
-    return modern.concat([...cheapestLegacy.values()]);
-  });
-  // Index the two rings on the first eligible triple. For a new target sum,
-  // look up just the matching ring pairs for each possible necklace gem.
-  let pairs: Map<number, [Offer, Offer][]> | undefined;
-  const thresholds = new Map<number, number>();
-  function thirdPrice(target: number) {
-    const cached = thresholds.get(target);
-    if (cached !== undefined) return cached;
-    if (!pairs) {
-      pairs = new Map();
-      for (const a of witnesses[0]) for (const b of witnesses[1]) {
-        const key = a.signature + b.signature;
-        const rows = pairs.get(key);
-        if (rows) rows.push([a,b]); else pairs.set(key, [[a,b]]);
-      }
-    }
-    let first = Infinity, second = Infinity, third = Infinity;
-    for (const c of witnesses[2]) {
-      const rows = pairs.get(target - c.signature);
-      if (!rows) continue;
-      for (const [a,b] of rows) {
-        const p = price(a,b,c);
-        if (p >= third || !Number.isSafeInteger(p)) continue;
-        if (p <= first) { third = second; second = first; first = p; }
-        else if (p <= second) { third = second; second = p; }
-        else third = p;
-      }
-    }
-    // The three cheapest witnesses can never be removed by this rule.
-    // A previous equal-price receipt proof may retain a different physical
-    // hash only for the same original finalist key.
-    if (thresholds.size >= 4096) thresholds.clear();
-    thresholds.set(target, third);
-    return third;
+    sizes.push((rows.length-start)/11);
   }
-  const socketOffers = sockets.map((axis, i) => {
-    const byId = new Map<number, number>();
-    for (const [index, choice] of axes[axis].entries()) {
-      const offer = offers[i].get(choice);
-      if (offer?.modern) byId.set(offer.id, index);
-    }
-    return byId;
+  const data = gearNumbers(62,new Float64Array(rows),[...sizes,Number(mixed)],3+8*rows.length/11);
+  if (!data.length) return;
+  let p = 3;
+  const offers = sockets.map((axis,i)=>{
+    const byChoice = new Map<Choice,number>();
+    for (let j=0;j<data[i];j++,p+=8) byChoice.set(axes[axis][data[p]],j);
+    return byChoice;
   });
-  const weapons = includeWeaponSavings ? cheaperWeaponScrolls(axes, slots, multiUnitCost) : undefined;
+  const weapons = includeWeaponSavings ? cheaperWeaponScrolls(axes,slots,multiUnitCost) : undefined;
+  const thresholds = new Map<number,number>();
+  let pairs: Float64Array | undefined;
   return {
     axis, weaponAxis: weapons?.axis,
-    // These orders buy the same gems in exactly the same quantities. Check the live choices
-    // for each destination, since a retained or restricted gem is not a witness.
     tiedGemOrders(indices: number[], needed: 2 | 3 = 3) {
       if (neckEnchant >= 0 && axes[neckEnchant][indices[neckEnchant]].enhancement) return;
-      const ids = sockets.map((axis, i) => {
-        const offer = offers[i].get(axes[axis][indices[axis]]);
-        return offer?.modern ? offer.id : 0;
-      });
-      const distinct = new Set(ids).size;
-      if (ids.includes(0) || distinct < needed) return;
+      const a = offers[0].get(axes[sockets[0]][indices[sockets[0]]]);
+      const b = offers[1].get(axes[sockets[1]][indices[sockets[1]]]);
+      const c = offers[2].get(axes[sockets[2]][indices[sockets[2]]]);
+      if (a === undefined || b === undefined || c === undefined) return;
+      const matches = gearNumbers(65,data,[a,b,c,needed,0,0,0,0,0],15);
+      if (!matches.length) return;
       const orders: number[][] = [];
-      const seen = distinct === 2 ? new Set([ids.join(",")]) : undefined;
-      for (const [first, second, third] of otherGemOrders) {
-        if (seen) {
-          const key = [ids[first], ids[second], ids[third]].join(",");
-          if (seen.has(key)) continue;
-          seen.add(key);
-        }
-        const a = socketOffers[0].get(ids[first]), b = socketOffers[1].get(ids[second]);
-        const c = socketOffers[2].get(ids[third]);
-        if (a === undefined || b === undefined || c === undefined) continue;
+      for (let i=0;i<matches.length;i+=3) {
         const other = indices.slice();
-        other[sockets[0]] = a;
-        other[sockets[1]] = b;
-        other[sockets[2]] = c;
+        for (let j=0;j<3;j++) other[sockets[j]] = matches[i+j];
         orders.push(other);
       }
-      return orders.length >= needed ? orders : undefined;
+      return orders;
     },
     cutAxis(selected: Choice[]) {
       if (neckEnchant >= 0 && selected[neckEnchant].enhancement) return;
-      const a = left.get(selected[sockets[0]]), b = right.get(selected[sockets[1]]), c = necklaces.get(selected[sockets[2]]);
-      if (!a || !b || !c) return;
-      const modernCount = Number(a.modern) + Number(b.modern) + Number(c.modern);
-      if (modernCount < 2) return;
-      // Mixed purchases need both ring enchants to remain direct or absent.
-      // Include these digits in the fixed suffix when advancing the cursor.
-      if (modernCount === 2 && ringEnchants.some(axis => {
-        const enchant = selected[axis].enhancement;
-        return enchant && !isDirectRingEnchant(enchant.simulationId);
-      })) return;
-      const total = price(a,b,c);
-      if (!Number.isSafeInteger(total)) return;
-      const third = thirdPrice(a.signature + b.signature + c.signature);
-      const gemAxis = modernCount === 2 ? mixedAxis : axis;
-      if (total > third) return gemAxis;
-      // The three witnesses keep three distinct original gem ranking keys
-      // even when all use the same cheaper equivalent pair of weapon scrolls.
-      if (weapons && third - total < weapons.savings(selected)) return Math.min(gemAxis, weapons.axis);
+      const a = offers[0].get(selected[sockets[0]]), b = offers[1].get(selected[sockets[1]]), c = offers[2].get(selected[sockets[2]]);
+      if (a === undefined || b === undefined || c === undefined) return;
+      const direct = ringEnchants.every(axis=>{
+        const e = selected[axis].enhancement;
+        return !e || isDirectRingEnchant(e.simulationId);
+      });
+      const source = gearNumbers(63,data,[a,b,c,Number(direct),axis,mixedAxis,0,0,0],15);
+      if (!source.length) return;
+      // Defer building the two-ring index until a certified triple is reached.
+      pairs ??= gearNumbers(66,data,[],data.length+3*data[0]*data[1]);
+      const [target,total,stride] = source;
+      const known = thresholds.get(target);
+      const [skip,third] = gearNumbers(64,pairs,[target,total,stride,weapons?.axis ?? -1,weapons?.savings(selected) ?? 0,known ?? NaN],2);
+      if (known === undefined) {
+        if (thresholds.size >= 4096) thresholds.clear();
+        thresholds.set(target,third);
+      }
+      return skip < 0 ? undefined : skip;
     },
   };
 }

@@ -38,6 +38,9 @@ func run() error {
 	if err != nil {
 		return err
 	}
+	if err := engine.ConfigureAuctionBinary(strings.TrimSpace(os.Getenv("SIMC_AUCTION_BINARY"))); err != nil {
+		return err
+	}
 	if path := strings.TrimSpace(os.Getenv("SIMC_ROLE_BINARY")); path != "" {
 		if err := engine.ConfigureRoleEngine(path); err != nil {
 			return err

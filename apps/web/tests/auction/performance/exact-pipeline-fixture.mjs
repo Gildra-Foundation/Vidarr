@@ -1,3 +1,4 @@
+import { gearNumbers, gearReceiptRank } from '../../../lib/wow/auctionGearCore.ts';
 import assert from 'node:assert/strict';
 import { readFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -39,7 +40,7 @@ const stockedConsumables = new Set([
   22459, 22460, 34142, 34143, 115803, 115804, 115805, 115806, 115807, 115808,
   115809, 115811, 115812, 115813, 115814, 115815, 127760, 127761, 127762, 127763,
 ]);
-const globals = { randomUUID, createHash, process, Map, Set, WeakMap, Date, Object, JSON, Number, Math, Error, AbortController, AbortSignal,
+const globals = { gearNumbers, gearReceiptRank, randomUUID, createHash, process, Map, Set, WeakMap, Date, Object, JSON, Number, Math, Error, AbortController, AbortSignal,
   DOMException, structuredClone, setTimeout, clearTimeout, setImmediate, clearImmediate, queueMicrotask, performance };
 
 /** Actual full-task wrapper, Runner, discovery, planners, exact stage, Jobs and

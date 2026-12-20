@@ -47,3 +47,18 @@ def effect_revision(bundle, *, require_raids=False):
             any(checksum(bundle/name) != digest for name, digest in builds[revision].items())):
         raise ValueError("Invalid DEV effect build")
     return revision
+
+
+# Go 1.27.3, linux/amd64, auction-apl.patch and the pinned public demo profile.
+AUCTION_SHA = "bc8850701519de6f50188158803ebe60c1e697db4f95f5cff57d0ff357daeba4"
+
+
+def auction_executable(bundle):
+    """The existing pair stays installed for loot, set controls and rollback."""
+    path = bundle/"score-auction"
+    if not path.exists():
+        return bundle/"score"
+    if (path.is_symlink() or not path.is_file() or not path.stat().st_mode & 0o111 or
+            checksum(path)!=AUCTION_SHA or checksum(bundle/"score")!=RAID_PAIR["score"]):
+        raise ValueError("Invalid auction combat build")
+    return path

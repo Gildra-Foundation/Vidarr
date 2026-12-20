@@ -1,3 +1,4 @@
+import { gearNumbers, gearReceiptRank } from '../../../lib/wow/auctionGearCore.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile, mkdtemp, rm } from 'node:fs/promises';
@@ -27,7 +28,7 @@ function fixture() {
   const h={price:10,stale:false,partial:false,stageCalls:[],screenCalls:[],slice:0,abortAfterQuotes:false};
   const quote=async()=>({prices:h.prices ?? {'1':{ladder:[[h.price,100]]}},sourceUpdatedAt:h.stale?'2000-01-01T00:00:00Z':new Date().toISOString(),fetchedAt:new Date().toISOString()});
   const advance=vm.runInNewContext(code+';advanceAuctionGearExhaustiveEnhancements',{
-    createHash,cappedJewelryLevel,bareJewelrySuffixIdentity,auctionMissiveComparison,observeAuctionEquipment,createAuctionGearEnhancedLoadoutIterator,enhancedFinalistOptionKey,compareAuctionEnhancementValue,trackValuePrecision,assertFreshMarket,structuredClone,compareGearSimulationResults,
+    gearNumbers,gearReceiptRank,createHash,cappedJewelryLevel,bareJewelrySuffixIdentity,auctionMissiveComparison,observeAuctionEquipment,createAuctionGearEnhancedLoadoutIterator,enhancedFinalistOptionKey,compareAuctionEnhancementValue,trackValuePrecision,assertFreshMarket,structuredClone,compareGearSimulationResults,
     auctionGearSlots:['HEAD'],auctionEnhancementCatalogInfo:{revision:'synthetic-state-v1'},exactCommodityPrices:quote,
     evaluateAuctionEnhancementStage:async input=>{
       const options=input.finalists[0].options,key=options.map(o=>o.id).join()||'baseline';
@@ -400,7 +401,7 @@ test('two enhanced finalist lanes preserve a successful sibling across retry',as
 });
 
 test('equal tuning caps reserve a finalist position for a distinct setup and retain slot-specific gems', () => {
-  const { consider, finalistAliases } = vm.runInNewContext(code + ';({consider, finalistAliases})', { enhancedFinalistOptionKey });
+  const { consider, finalistAliases } = vm.runInNewContext(code + ';({consider, finalistAliases})', { gearNumbers, gearReceiptRank, enhancedFinalistOptionKey });
   const engine = 'SimulationCraft fixture · 18428cd';
   function candidate(id, tuning, gem, dps, cap = 90) {
     const option = fixture().input.options[0];

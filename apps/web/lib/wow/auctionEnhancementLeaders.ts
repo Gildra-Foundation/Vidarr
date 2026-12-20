@@ -1,3 +1,4 @@
+import { gearNumbers, numericField } from "./auctionGearCore";
 import type { AuctionGearContext } from "./auctionGearRunner";
 import type { AuctionGearOption } from "./auctionGearTypes";
 import { auctionEnhancementScenarioFinalists, type AuctionEnhancementStageResult as Stage,
@@ -14,6 +15,11 @@ import { compareGearSimulationResults } from "./gearSimulation";
 export type AuctionEnhancementLeaders = {
   market: string; profile: string; validUntil: number; stage: Stage;
 };
+
+function renewedPrice(items: number, budget: number, consumables: Row["configuration"]["consumables"]) {
+  const amounts = Float64Array.from(consumables,c=>numericField(c.quotedCopper ?? NaN));
+  return gearNumbers(82,amounts,[numericField(items),numericField(budget)],1)[0];
+}
 
 type Objective = "dps" | "value";
 function winners(rows: Row[], objective: Objective) {
@@ -61,15 +67,14 @@ export async function refreshEnhancementLeaders(saved: AuctionEnhancementLeaders
     if (!Number.isFinite(validUntil) || validUntil <= Date.now()) return;
     rows = rows.flatMap(row => {
       const configuration = structuredClone(row.configuration);
-      let total = configuration.itemsCopper;
       for (const item of configuration.consumables) {
         const receipt = exactCommodityQuote(fresh.prices[item.itemId]?.ladder ?? [], item.quantity);
         if (receipt.totalCopper === null || receipt.missingQuantity) return [];
         item.quotedCopper = receipt.totalCopper;
         item.levels = receipt.levels;
-        total += receipt.totalCopper;
       }
-      if (!Number.isSafeInteger(total) || total > context.input.budgetCopper) return [];
+      const total = renewedPrice(configuration.itemsCopper,context.input.budgetCopper,configuration.consumables);
+      if (total < 0) return [];
       configuration.totalCopper = total;
       configuration.sourceUpdatedAt = fresh.sourceUpdatedAt;
       return [{...row,configuration}];
@@ -101,8 +106,9 @@ export async function refineEnhancementLeaders(saved: AuctionEnhancementLeaders,
       const consumables = full.consumables.filter(item => control.consumables.some(c =>
         c.itemId === item.itemId && c.quantity === item.quantity && c.kind === item.kind));
       if (consumables.length !== control.consumables.length || consumables.some(c => c.quotedCopper === null)) continue;
-      const configuration = control === full ? full : {...control, consumables, sourceUpdatedAt:full.sourceUpdatedAt,
-        totalCopper:full.itemsCopper + consumables.reduce((n,c) => n + c.quotedCopper!, 0)};
+      const total = control === full ? full.totalCopper : renewedPrice(full.itemsCopper,context.input.budgetCopper,consumables);
+      if (total === null || total < 0) continue;
+      const configuration = control === full ? full : {...control, consumables, sourceUpdatedAt:full.sourceUpdatedAt,totalCopper:total};
       jobs.push(async jobSignal => {
         const measured = await context.simulate(customizedAuctionGearOptions(selected,configuration),jobSignal,
           ownedAuctionGearChanges(configuration),"finalist");

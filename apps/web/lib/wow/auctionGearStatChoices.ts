@@ -1,12 +1,13 @@
+import { gearNumbers, numericField, symbols } from "./auctionGearCore";
+import { auctionStatFields } from "./auctionGearWeights";
 import { armorEnchantGroup } from "./auctionEnhancementCatalog";
 import type { AuctionGearOption } from "./auctionGearTypes";
 
 // Single-position armor only. Paired slots can compete for the same physical lot.
 const armorSlots = new Set(["HEAD", "SHOULDER", "CHEST", "WRIST", "HANDS", "WAIST", "LEGS", "FEET", "BACK"]);
-const primary = new Set(["strength", "intellect", "agility", "strint", "stragi", "agiint", "stragiint"]);
-const ratings = new Set(["crit_rating", "haste_rating", "mastery_rating", "versatility_rating"]);
+const fields = auctionStatFields.slice(0,13);
 
-function statChoice(option: AuctionGearOption, enhanced: boolean, measuredDps?: (option: AuctionGearOption) => number | undefined) {
+function statChoice(option: AuctionGearOption, enhanced: boolean) {
   const { candidate } = option, restrictions = candidate.constraints;
   if (!armorSlots.has(candidate.slotType) || candidate.itemClassId !== 4 || option.customization ||
       restrictions.uniqueEquipped || restrictions.limitCategoryId || restrictions.setId || restrictions.setName || restrictions.crafted) return;
@@ -18,38 +19,30 @@ function statChoice(option: AuctionGearOption, enhanced: boolean, measuredDps?: 
     itemSubclassId: candidate.itemSubclassId, inventoryType: candidate.inventoryType, itemLevel: variant.itemLevel });
   if (enhanced && !scrolls) return;
   const stats = Object.entries(r.stats).filter(([, amount]) => amount !== 0);
-  if (!stats.length || stats.some(([, value]) => !Number.isSafeInteger(value) || value < 0)) return;
-  // Require at least as much stamina and armor too. Keep hybrid
-  // primaries distinct so a class-specific conversion cannot reverse the order.
-  const comparable = (key: string) => primary.has(key) || ratings.has(key) || key === "stamina" || key === "armor";
-  const fixed = stats.filter(([key]) => !comparable(key)).sort(([a], [b]) => a.localeCompare(b));
-  const axes = stats.filter(([key]) => comparable(key));
-  if (!axes.some(([key]) => primary.has(key))) return;
-  return { option, dps: measuredDps?.(option), axes: Object.fromEntries(axes), group: JSON.stringify([candidate.slotType, candidate.itemSubclassId,
+  const fixed = stats.filter(([key]) => !fields.includes(key)).sort(([a],[b]) => a.localeCompare(b));
+  if (fixed.some(([,v]) => !Number.isSafeInteger(v) || v < 0)) return;
+  return { stats: r.stats, group: JSON.stringify([candidate.slotType, candidate.itemSubclassId,
     candidate.inventoryType, r.engine, fixed, scrolls, enhanced && r.effectsVerified === true]) };
 }
 
 /** A bounded proposal for equipment or equipment with enhancements. Keep every price/stat trade-off and every
  * unverified item. The full native traversal always receives the original pool. */
 export function quickAuctionStatChoices(options: AuctionGearOption[], measuredDps?: (option: AuctionGearOption) => number | undefined, enhanced = false) {
-  const groups = new Map<string, NonNullable<ReturnType<typeof statChoice>>[]>();
+  const group = symbols<string>();
+  const rows = new Float64Array(options.length * (fields.length+3));
+  const ids: string[] = [];
+  let i = 0;
   for (const option of options) {
-    const row = statChoice(option, enhanced, measuredDps);
+    const row = statChoice(option, enhanced);
     if (!row) continue;
-    const group = groups.get(row.group) ?? [];
-    group.push(row);
-    groups.set(row.group, group);
+    ids.push(option.id);
+    rows[i++] = group(row.group);
+    rows[i++] = numericField(option.costCopper);
+    rows[i++] = measuredDps?.(option) ?? NaN;
+    for (const key of fields) rows[i++] = Object.hasOwn(row.stats,key) ? numericField(row.stats[key]) : 0;
   }
-  const deferred = new Set<string>();
-  for (const group of groups.values()) {
-    for (const weaker of group) {
-      if (group.some(stronger => stronger.option.costCopper <= weaker.option.costCopper &&
-          (weaker.dps === undefined || stronger.dps !== undefined && stronger.dps >= weaker.dps) &&
-          Object.entries(weaker.axes).every(([key, value]) => (stronger.axes[key] ?? 0) >= value) &&
-          Object.entries(stronger.axes).some(([key, value]) => (primary.has(key) || ratings.has(key)) && value > (weaker.axes[key] ?? 0)))) {
-        deferred.add(weaker.option.id);
-      }
-    }
-  }
+  if (ids.length < 2) return options;
+  const rejected = gearNumbers(16,rows.subarray(0,i),[],ids.length);
+  const deferred = new Set(Array.from(rejected,index => ids[index]));
   return deferred.size ? options.filter(option => !deferred.has(option.id)) : options;
 }

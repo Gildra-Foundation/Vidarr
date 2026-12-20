@@ -4,6 +4,7 @@ from copy import deepcopy
 import json
 import math
 import statistics
+import gear_core
 import subprocess
 
 from inventory import WOWSIMS
@@ -12,6 +13,9 @@ from native_sets import RULES
 
 
 def membership(catalog, gear):
+    if gear_core.library():
+        items = [catalog.items[w.base] for w in gear if w.base]
+        return Counter(dict(gear_core.exchange(21,None,items)))
     counts = Counter()
     for worn in gear:
         if worn.base:
@@ -67,18 +71,24 @@ def summarize(control, baseline, winner, counts_before, counts_after):
     after = side("gained",winner,counts_after,counts_before)
     if not seen:
         return None
-    without = [b-a for a,b in zip(before,after,strict=True)]
-    effects = [(b-a)-off for a,b,off in zip(baseline,winner,without,strict=True)]
-    gain = statistics.mean(effects)
-    error = statistics.stdev(effects)/math.sqrt(n)
-    if not all(map(math.isfinite,(gain,error,statistics.mean(without)))):
-        raise ValueError("Non-finite set contribution")
+    if gear_core.library():
+        gain,error,without_gain = gear_core.set_effects(baseline,winner,before,after)
+    else:
+        without = [b-a for a,b in zip(before,after,strict=True)]
+        effects = [(b-a)-off for a,b,off in zip(baseline,winner,without,strict=True)]
+        gain = statistics.mean(effects)
+        error = statistics.stdev(effects)/math.sqrt(n)
+        if not all(map(math.isfinite,(gain,error,statistics.mean(without)))):
+            raise ValueError("Non-finite set contribution")
+        without_gain = statistics.mean(without)
     return dict(gained=control["gained"]["bonuses"],lost=control["lost"]["bonuses"],
-                gain=gain,standardError=error,withoutGain=statistics.mean(without),iterations=n,
+                gain=gain,standardError=error,withoutGain=without_gain,iterations=n,
                 controlFights=n*sum(bool(control[k]["bonuses"]) for k in ("lost","gained")))
 
 
 def missing_threshold(before,after):
+    if gear_core.library():
+        return gear_core.exchange(22,RULES,(list(before.items()),list(after.items())))
     # A mixed change may contain both implemented and unimplemented bonuses.
     # The comparator only returns implemented ones, so check both directions.
     for key in before.keys() | after.keys():
@@ -112,7 +122,8 @@ def compare_winners(bundle, player, leaders, baseline, restore, battles, checkpo
                     cache[gear] = None
                     continue
                 actual, = battles.measure([gear],len(baseline))
-                if not math.isclose(statistics.mean(actual),winner["dps"],abs_tol=1e-8,rel_tol=0):
+                average = gear_core.mean if gear_core.library() else statistics.mean
+                if not math.isclose(average(actual),winner["dps"],abs_tol=1e-8,rel_tol=0):
                     raise ValueError("Changed winner during set replay")
                 cache[gear] = summarize(control,baseline,actual,original,changed)
             except InterruptedError:

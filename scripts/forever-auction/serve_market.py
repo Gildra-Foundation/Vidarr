@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import threading
+import time
 from urllib.error import URLError
 
 from live_market import LiveMarket
@@ -12,6 +13,15 @@ from loot_sources import choices
 from market_jobs import Jobs, MAX_BODY, demos, supervise, validate
 from player_gear import PlayerGear
 from variants import MarketCatalog
+
+
+class MarketServer(ThreadingHTTPServer):
+    def service_actions(self):
+        # A stopped queue consumer cannot be restarted safely in-process:
+        # it may have left a live scoring child and an unfinished transaction.
+        # Exit the container and let Jobs.initialize recover interrupted jobs.
+        if not self.worker.is_alive():
+            raise RuntimeError("Forever auction queue consumer stopped")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -31,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path
         service = self.server
         if self.command=="GET" and path=="/health":
-            self.send_json(200,dict(ready=service.worker.is_alive(),revision=service.revision))
+            self.send_json(200,dict(ready=service.worker.is_alive(),revision=service.revision,gearCore=service.gear_core))
             return
         owner = self.headers.get("X-Search-Owner","")
         if not re.fullmatch("[0-9a-f]{64}",owner):
@@ -50,6 +60,24 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_json(413,dict(error="Maximum JSON size is 256 KiB"))
                     return
                 body=json.loads(self.rfile.read(size))
+                if isinstance(body,dict) and ("precalibrate" in body or "cancelCalibration" in body):
+                    cancel = "cancelCalibration" in body
+                    token = body.pop("cancelCalibration" if cancel else "precalibrate")
+                    if not isinstance(token,str) or not re.fullmatch("[0-9a-f]{32}",token):
+                        raise ValueError("Invalid calibration token")
+                    accepted = False
+                    if cancel:
+                        service.jobs.calibration.cancel(owner,token)
+                    elif service.jobs.idle() and body.get("source")=="market":
+                        # Only an accepted profile and a known public house
+                        # can schedule a later background price check.
+                        params = validate(body,service.catalog,getattr(service.market,"directory",{}))
+                        accepted = service.jobs.calibration.request(owner,token,params)
+                        if accepted:
+                            service.jobs.hot.visit(params,time.monotonic())
+                            service.jobs.wake.set()
+                    self.send_json(202,dict(preparing=accepted))
+                    return
                 if isinstance(body,dict) and set(body)=={"savedId","label"}:
                     self.send_json(200,dict(saved=service.jobs.library(owner,body["savedId"],body["label"])))
                     return
@@ -61,6 +89,7 @@ class Handler(BaseHTTPRequestHandler):
                     if params["source"]!="loot":
                         params.update(houseUntil=service.market.directory_expires,houseFaction=houses[params["house"]]["faction"])
                     job=service.jobs.add(owner,params)
+                    service.jobs.hot.visit(params,time.monotonic())
                 self.send_json(202,service.jobs.get(job,owner))
                 return
             elif self.command in ("GET","DELETE") and re.fullmatch("/jobs/[0-9a-f]{32}",path):
@@ -88,22 +117,27 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    from gear_core import require_library
+    native = require_library()
     from raid_engine import check_bundle, BUNDLE
     check_bundle(BUNDLE)
-    from pair_release import effect_revision
+    from pair_release import auction_executable, effect_revision
     effect_revision(Path(__file__).with_name("reference-engine"), require_raids=True)
+    auction_executable(Path(__file__).with_name("reference-engine"))
     state=Path(os.environ["FOREVER_STATE"])
     revision=Path(__file__).with_name("REVISION").read_text().strip()
     jobs=Jobs(state,revision)
     jobs.initialize()
-    server = ThreadingHTTPServer(("0.0.0.0",8192),Handler)
+    server = MarketServer(("0.0.0.0",8192),Handler)
+    server.gear_core = native.gear_version()
     server.revision=revision
     server.catalog=MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
     server.profiles=[dict(id=k,faction=PlayerGear(p,server.catalog).faction) for k,p in demos().items()]
     server.jobs, server.market = jobs,LiveMarket(state)
     server.worker=threading.Thread(target=supervise,args=(jobs,),daemon=True)
     server.worker.start()
-    server.serve_forever()
+    with server:
+        server.serve_forever()
 
 
 if __name__=="__main__":

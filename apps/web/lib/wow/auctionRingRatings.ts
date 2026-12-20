@@ -1,3 +1,4 @@
+import { gearNumbers } from "./auctionGearCore";
 import type { OwnedAuctionGearChange } from "./auctionGearEnhancementOptimizer";
 
 // Pinned 18428cd DBC. verify-gem-pairs and verify-rating-suffixes prove
@@ -54,38 +55,51 @@ for (const [axis, ranks] of enchantRanks90.entries()) {
   for (const [rank, id] of ranks.entries()) enchants.set(id, { axis, amount: enchantAmounts90[rank] });
 }
 
-// One coordinate per rating. At most 58 points can appear in a two-scroll
-// sum, so no addition can carry into a neighboring base-128 coordinate.
-const scrollRatings90 = new Map<number, number>([[0, 0]]);
-for (const [group, ids] of legacyRingEnchantGroups90.entries()) {
-  const value = (1 + Math.floor(group / 4)) * 128 ** (group % 4);
-  for (const id of ids) scrollRatings90.set(id, value);
-}
 const warWithinRingAmounts90 = [9, 11, 13, 15, 18, 21] as const;
-for (let axis = 0; axis < 4; axis++) {
-  for (const [rank, amount] of warWithinRingAmounts90.entries())
-    scrollRatings90.set(7329 + axis * 6 + rank, amount * 128 ** axis);
+let scrolls: Map<number,number> | undefined;
+function scrollTable() {
+  const ids: number[] = [], rows: number[] = [];
+  for (const [group,keys] of legacyRingEnchantGroups90.entries()) for (const id of keys) {
+    ids.push(id); rows.push(group,-1);
+  }
+  for (let axis = 0; axis < 4; axis++) for (const [rank,amount] of warWithinRingAmounts90.entries()) {
+    ids.push(7329+axis*6+rank); rows.push(axis,amount);
+  }
+  for (const [id,rating] of enchants) {
+    ids.push(id); rows.push(rating.axis,rating.amount);
+  }
+  const packed = gearNumbers(74,new Float64Array(rows),[],ids.length);
+  const table = new Map<number,number>([[0,0]]);
+  ids.forEach((id,i)=>table.set(id,packed[i]));
+  return table;
 }
-for (const [id, rating] of enchants) scrollRatings90.set(id, rating.amount * 128 ** rating.axis);
-
-export const ringScrollRating90 = (id: number) => scrollRatings90.get(id);
+export const ringScrollRating90 = (id: number) => (scrolls ??= scrollTable()).get(id);
 
 export function purchasedRingScrollRating90(id: number, itemLevel: number, emptyPlainSockets: boolean) {
-  if (legacyRingEnchantRepresentatives.has(id) && itemLevel >= 10 && itemLevel <= 120) return scrollRatings90.get(id);
-  if (id >= 7329 && id <= 7352 && itemLevel >= 70 && itemLevel <= 170 && emptyPlainSockets) return scrollRatings90.get(id);
+  if (legacyRingEnchantRepresentatives.has(id) && itemLevel >= 10 && itemLevel <= 120) return ringScrollRating90(id);
+  if (id >= 7329 && id <= 7352 && itemLevel >= 70 && itemLevel <= 170 && emptyPlainSockets) return ringScrollRating90(id);
 }
 
 export const isEyesOfTheEagle = (id: number | undefined) => id === 7966 || id === 7967;
 export const isDirectRingEnchant = (id: number) => enchants.has(id);
 export const ringGemRepresentative90 = (id: number) => gems.get(id)?.representative;
 
+const enchantRows = new Map([0,...enchants.keys()].map((id,i)=>[id,i]));
+const gemRows = new Map([0,...gems.keys()].map((id,i)=>[id,i]));
+let combinations: Float64Array | undefined;
 export function combinedRingRatings90(enchantId: number, gemId: number) {
-  const enchant = enchants.get(enchantId), gem = gems.get(gemId);
-  if ((enchantId && !enchant) || (gemId && !gem)) return;
-  const ratings = [0, 0, 0, 0];
-  if (enchant) ratings[enchant.axis] += enchant.amount;
-  if (gem) ratings[gem.axis] += gem.amount;
-  return ratings;
+  const enchant = enchantRows.get(enchantId), gem = gemRows.get(gemId);
+  if (enchant === undefined || gem === undefined) return;
+  if (!combinations) {
+    const rows = new Float64Array(2*(enchantRows.size+gemRows.size));
+    let p = 2; // The first row on each axis represents an empty position.
+    for (const rating of enchants.values()) {rows[p++]=rating.axis;rows[p++]=rating.amount;}
+    p+=2;
+    for (const rating of gems.values()) {rows[p++]=rating.axis;rows[p++]=rating.amount;}
+    combinations = gearNumbers(72,rows,[enchantRows.size],4*enchantRows.size*gemRows.size);
+  }
+  const start = 4*(enchant*gemRows.size+gem);
+  return Array.from(combinations.subarray(start,start+4));
 }
 
 /** These gems add identical rating on the same prismatic host. The fixed

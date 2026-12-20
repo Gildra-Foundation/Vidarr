@@ -1,4 +1,5 @@
 import "server-only";
+import { withAuctionGearDisplay } from "./auctionGearResult";
 import { createAuctionGearDiagnostics, logAuctionGearDiagnostics } from "./auctionGearDiagnostics";
 import { randomUUID } from "node:crypto";
 import type { AuctionPlanProgress } from "./auctionGearPlanner";
@@ -255,7 +256,8 @@ function publicData(j: Job, includeRevision = true): AuctionGearJob {
     ...(includeRevision ? { revision: jobRevision(j) } : {}),
     status: j.status,
     progress: j.progress,
-    result: j.result,
+    result: includeRevision && j.result?.kind === "assembly" && j.result.comparison && j.result.purchases
+      ? withAuctionGearDisplay(j.result) : j.result,
     error: j.error,
     ...(j.scope ? { scope: { ...j.scope } } : {}),
     ...(j.searchId ? { searchId: j.searchId } : {}),

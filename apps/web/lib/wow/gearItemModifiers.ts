@@ -1,13 +1,25 @@
+import { gearNumbers, numericField } from "./auctionGearCore";
 export type AuctionModifier = {
   type: number;
   value: number;
 };
-// Official SimC add-on core.lua item exporter: 9 drop_level, 28 content_tuning,
-// 29/30 crafted_stats, 64 redirected_base_stats. Reagent identities 38..51 do
-// not independently change stats; their applied effects are in the bonus list.
+function encode(modifiers: readonly AuctionModifier[]) {
+  const values = new Float64Array(2*modifiers.length);
+  for (let i=0;i<modifiers.length;i++) {
+    values[2*i] = numericField(modifiers[i]?.type);
+    values[2*i+1] = numericField(modifiers[i]?.value);
+  }
+  return values;
+}
+
 export function supportedAuctionModifiers(modifiers: AuctionModifier[]) {
-  if (!Array.isArray(modifiers) || modifiers.some(m => !m || typeof m !== "object")) return false;
-  if (modifiers.length > 24 || new Set(modifiers.map(m => m.type)).size !== modifiers.length) return false;
+  if (!Array.isArray(modifiers) || modifiers.length > 24) return false;
+  if (!modifiers.length) return true;
+  if (typeof window === "undefined") return Boolean(gearNumbers(30,encode(modifiers),[0],1)[0]);
+  // Browser-only validation of a pasted SimC export. The server independently
+  // checks all item modifiers in Rust, including exports accepted by the UI.
+  if (modifiers.some(m => !m || typeof m !== "object")) return false;
+  if (new Set(modifiers.map(m => m.type)).size !== modifiers.length) return false;
   return modifiers.every(m => Number.isSafeInteger(m.type) && Number.isSafeInteger(m.value) && m.value >= 0 && m.value <= 10_000_000 && (m.type === 9 ? m.value >= 1 && m.value <= 90 : m.type === 28 || m.type === 64 ? m.value > 0 : m.type === 29 || m.type === 30 ? [32, 36, 40, 49].includes(m.value) : m.type >= 38 && m.type <= 51));
 }
 
@@ -29,39 +41,32 @@ export function auctionMissiveComparison(item: { bonusIds?: number[]; modifiers?
   slot: string, engine: string, physicalArmor = false) {
   const bonuses = item.bonusIds;
   const jewelry = jewelrySlots.has(slot);
-  if ((!jewelry && !physicalArmor) || !Array.isArray(bonuses) || !bonuses.some(id => id >= 8790 && id <= 8795) ||
-      !ignoresItemContext(engine) || !validAuctionItemContext(item.contextId) || !supportedAuctionModifiers(item.modifiers ?? [])) return;
-  if (bonuses.length > 20 || bonuses.some(id => !Number.isInteger(id) || id <= 0 || id > 1_000_000) ||
-      new Set(bonuses).size !== bonuses.length) return;
-  // The armor proof keeps every physical bonus ID; only the already consumed
-  // crafting placeholders are irrelevant to that measurement.
-  const rankMarkers = jewelry ? bonuses.map(id => id === 10395 ? 10394 : id === 10833 ? 10832 : id) : bonuses;
-  if (new Set(rankMarkers).size !== rankMarkers.length) return;
-  return {
-    bonusIds: rankMarkers,
-    modifiers: item.modifiers?.filter(m => m.type !== 29 && m.type !== 30),
-  };
+  const mods = item.modifiers ?? [];
+  if ((!jewelry && !physicalArmor) || !Array.isArray(bonuses) || bonuses.length>20 ||
+      !ignoresItemContext(engine) || !validAuctionItemContext(item.contextId) || !Array.isArray(mods) || mods.length>24) return;
+  const result = gearNumbers(30,encode(mods),[3,Number(jewelry),...bonuses.map(numericField)],1+bonuses.length+mods.length);
+  if (!result.length) return;
+  const first = 1+result[0];
+  return {bonusIds:Array.from(result.subarray(1,first)),
+    modifiers:item.modifiers ? Array.from(result.subarray(first),i=>mods[i]) : undefined};
 }
 
 export function verifiedAuctionDropCurve(modifiers: readonly AuctionModifier[], proof?: readonly number[]) {
-  return Array.isArray(proof) && proof.length === 3 && Number.isSafeInteger(proof[2]) && proof[2] > 0 && proof[2] <= 2147483647 &&
-    modifiers.some(m => m.type === 9 && m.value === proof[0]) &&
-    (modifiers.find(m => m.type === 28)?.value ?? 0) === proof[1] ? proof[2] : undefined;
+  if (!Array.isArray(proof) || proof.length !== 3) return;
+  return gearNumbers(30,encode(modifiers),[1,...proof.map(numericField)],1)[0] as number | undefined;
 }
 
-/** Keep the worker's exact options when the pinned parser or modifier validation is unavailable. */
+/** Uncertified options keep the worker's original modifier list and context. */
 export function auctionNativeItemOptions(item: {contextId?: number; modifiers?: AuctionModifier[]}, engine: string, omitUnusedScaling = false, tuning?: readonly number[], curve?: readonly number[]) {
-  const { contextId, modifiers } = item;
-  if (!validAuctionItemContext(contextId) || !ignoresItemContext(engine) || !supportedAuctionModifiers(modifiers ?? [])) return { contextId, modifiers };
-  // Both content_tuning branches in the pinned apply_item_bonus use only
-  // max_level_squish. Leave the drop level and every other modifier intact.
-  const curveLevel = verifiedAuctionDropCurve(modifiers ?? [], curve);
-  const cap = curveLevel === undefined && !omitUnusedScaling && tuning?.length === 2 && Number.isSafeInteger(tuning[1]) &&
-    tuning[1] >= 0 && tuning[1] <= 2147483647 && modifiers?.some(m => m.type === 28 && m.value === tuning[0])
-    ? tuning[1] : undefined;
-  const native = modifiers?.filter(modifier => (modifier.type < 38 || modifier.type > 51) &&
-    !((omitUnusedScaling || curveLevel !== undefined) && (modifier.type === 9 || modifier.type === 28)) &&
-    !(cap !== undefined && modifier.type === 28));
-  return { contextId: undefined, modifiers: native?.length ? native : undefined,
-    ...(cap !== undefined ? { contentTuningCap: cap } : {}), ...(curveLevel !== undefined ? { dropCurveLevel: curveLevel } : {}) };
+  const {contextId,modifiers} = item;
+  const mods = modifiers ?? [];
+  if (!validAuctionItemContext(contextId) || !ignoresItemContext(engine) ||
+      !Array.isArray(mods) || mods.length>24) return {contextId,modifiers};
+  const result = gearNumbers(30,encode(mods),[2,Number(omitUnusedScaling),
+    ...(tuning?.length===2 ? tuning.map(numericField) : [NaN,NaN]),
+    ...(Array.isArray(curve) && curve.length===3 ? curve.map(numericField) : [NaN,NaN,NaN])],2+mods.length);
+  if (!result.length) return {contextId,modifiers};
+  return { contextId:undefined,
+    modifiers:result.length>2 ? Array.from(result.subarray(2),i=>mods[i]) : undefined,
+    ...(result[0]>=0 ? {contentTuningCap:result[0]} : {}), ...(result[1]>=0 ? {dropCurveLevel:result[1]} : {}) };
 }

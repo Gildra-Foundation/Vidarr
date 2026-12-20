@@ -3,6 +3,7 @@ import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { stripTypeScriptTypes } from 'node:module';
 import vm from 'node:vm';
+import { checkInterval, readPublicMarket, savePublicMarket, watchMarket } from '../../../lib/wow/auctionMarketCache.ts';
 import { parseAuctionListings } from '../../../lib/wow/auctionBrowser.ts';
 import { summarizeAuctions } from '../../../lib/wow/auctionMarketSummary.ts';
 
@@ -12,6 +13,7 @@ async function heldSnapshotAdapter() {
   const source=await readFile(new URL('../../../lib/wow/auctionBrowserData.ts',import.meta.url),'utf8');
   const code=stripTypeScriptTypes(source,{mode:'strip'}).replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'');
   const adapter=new vm.Script(code+'\n;({exactCommodityPrices})').runInNewContext({
+    checkInterval,readPublicMarket,savePublicMarket,watchMarket,
     parseAuctionListings,summarizeAuctions,Map,Set,WeakMap,Date,Number,JSON,Buffer,URL,URLSearchParams,AbortSignal,
     process:{env:{BATTLENET_CLIENT_ID:'synthetic',BATTLENET_CLIENT_SECRET:'synthetic'}},
     fetch:async url=>{
@@ -57,6 +59,7 @@ test('server-confirmed identical prices reuse all quantity tiers; changed data r
   const date=new Date(Date.now()-3_600_000).toUTCString(), newer=new Date().toUTCString();
   let calls=0, summaries=0;
   const adapter=new vm.Script(code+'\n;({exactCommodityPrices})').runInNewContext({
+    checkInterval,readPublicMarket,savePublicMarket,watchMarket,
     parseAuctionListings,summarizeAuctions:rows=>{summaries++;return summarizeAuctions(rows);},
     Map,Set,WeakMap,Date,Number,JSON,Buffer,URL,URLSearchParams,AbortSignal,
     process:{env:{BATTLENET_CLIENT_ID:'synthetic',BATTLENET_CLIENT_SECRET:'synthetic'}},

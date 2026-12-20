@@ -71,6 +71,9 @@ def inventory(data,player):
         raise ValueError("Invalid bag export")
     if type(skipped) is not int or not 0<=skipped<=5000:
         raise ValueError("Invalid skipped count")
+    import gear_core
+    native = gear_core.library()
+    inputs = []
     items = []
     for row in rows:
         if manual or personal:
@@ -87,6 +90,12 @@ def inventory(data,player):
                 continue
             bonuses=row.get("bonusIds",[])
             enchant=row.get("enchantId",0)
+        if native:
+            if row["id"]<=0:
+                skipped+=1
+                continue
+            inputs.append((row["id"],bonuses,enchant,None if manual or personal else SLOTS.index(row["slot"])))
+            continue
         variant,_ = player.catalog.resolve(dict(id=row["id"],bonus_lists=bonuses))
         if not variant:
             skipped+=1
@@ -100,4 +109,8 @@ def inventory(data,player):
             skipped+=1
             continue
         items.append(worn.proto())
+    if native:
+        accepted = gear_core.admit(player,inputs)
+        items = [w.proto() for w in accepted]
+        skipped += len(inputs)-len(items)
     return items,skipped

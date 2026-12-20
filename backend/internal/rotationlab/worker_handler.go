@@ -84,7 +84,10 @@ func (h *WorkerHandler) health(w http.ResponseWriter, postgres bool) {
 			w.Header().Set("X-Gildra-Simulation-Concurrency", strconv.Itoa(capacity))
 		}
 	}
-	if _, ok := h.engine.(*SimCEngine); ok {
+	if e, ok := h.engine.(*SimCEngine); ok {
+		if e.auctionBinary != "" {
+			w.Header().Set("X-Gildra-Auction-Prepare", "1")
+		}
 		w.Header().Set("X-Gildra-Simulation-Mixed-Slots", "1")
 		w.Header().Set("X-Gildra-Simulation-Armor-Probe", "1")
 		w.Header().Set("X-Gildra-Simulation-Quick-Probe", "32")
@@ -115,6 +118,7 @@ func (h *WorkerHandler) simulate(w http.ResponseWriter, r *http.Request) {
 		writeProblem(w, http.StatusBadRequest, "invalid_simulation", err.Error())
 		return
 	}
+	input.marketCombat = r.Header.Get("X-Gildra-Auction-Search") == "1"
 	input.auctionWeights = r.Header.Get("X-Gildra-Auction-Weights") == "1"
 	if mode := r.Header.Get("X-Gildra-Tank-Profile"); mode != "" {
 		if tankActions(mode) == "" || supportedSpecs[input.Spec].Role != "tank" || !isAuctionMeasurement(input) || input.auctionWeights || input.Targets != 1 || r.Header.Get("X-Gildra-Set-Control") != "" {
@@ -146,6 +150,9 @@ func (h *WorkerHandler) simulate(w http.ResponseWriter, r *http.Request) {
 	if engine == nil {
 		return
 	}
+	if handleAuctionWarmup(w, r, engine, input) {
+		return
+	}
 	result, err := engine.Simulate(r.Context(), input)
 	if err != nil {
 		writeWorkerSimulationError(w, err)
@@ -175,6 +182,7 @@ func (h *WorkerHandler) simulateBatch(w http.ResponseWriter, r *http.Request) {
 		writeProblem(w, http.StatusBadRequest, "invalid_request", "invalid simulation batch")
 		return
 	}
+	input.Base.marketCombat = r.Header.Get("X-Gildra-Auction-Search") == "1"
 	results, err := engine.SimulateBatch(r.Context(), input)
 	if err != nil {
 		writeWorkerSimulationError(w, err)

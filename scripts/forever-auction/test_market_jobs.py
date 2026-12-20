@@ -6,6 +6,23 @@ from market_jobs import Jobs
 
 
 class Persistence(unittest.TestCase):
+    def test_native_index_reuses_pinned_bytes_after_resume(self):
+        import json
+        import time
+        with TemporaryDirectory() as path:
+            jobs = Jobs(path, "v1")
+            jobs.initialize()
+            job = jobs.add("owner", dict(source="market", slots=[1]))
+            self.assertEqual(jobs.take(), job)
+            snap = dict(auctions=[{"id": 29}], faction=1)
+            raw = jobs.pin(job, snap, time.time()+60, "v1")
+            self.assertEqual(raw, jobs.pinned_bytes(job))
+            self.assertEqual(json.loads(raw), snap)
+            self.assertEqual(jobs.pinned(job), snap)
+            self.assertIsNone(jobs.pinned_bytes("absent"))
+            with self.assertRaises(TimeoutError):
+                Jobs(path, "v2").pinned_bytes(job)
+
     def test_missing_market_rows_are_not_zero_prices(self):
         from live_market import LiveMarket
         from email.utils import formatdate
@@ -155,7 +172,7 @@ class Persistence(unittest.TestCase):
             self.assertEqual(restored.take(),third)
 
     def test_prices_expire_relative_to_publication(self):
-        self.assertEqual(price_expiry("Thu, 01 Jan 1970 01:00:00 GMT"),7*3600)
+        self.assertEqual(price_expiry("Thu, 01 Jan 1970 01:00:00 GMT"),3*3600)
 
 
 class Saved(unittest.TestCase):

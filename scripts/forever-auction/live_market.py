@@ -9,22 +9,35 @@ from pathlib import Path
 import tempfile
 import threading
 import time
+import zlib
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 
 REGION = "eu"
 RULESET = 2
 FACTIONS = {"Alliance Auction House":1,"Horde Auction House":2,"Blackwater Auction House":3}
-MAX_PRICE_AGE = 6*3600
+MAX_PRICE_AGE = 2*3600
+CHECK_INTERVAL = 180
 
 
 def price_expiry(timestamp):
-    return parsedate_to_datetime(timestamp).timestamp()+MAX_PRICE_AGE
+    stamp = parsedate_to_datetime(timestamp).timestamp()
+    if stamp > time.time()+300:
+        raise ValueError("Invalid auction timestamp")
+    return stamp+MAX_PRICE_AGE
 
 
 def fetch(url, headers, data=None):
     req = Request(url,headers=headers,data=data)
-    with urlopen(req,timeout=35) as response:
+    try:
+        response = urlopen(req,timeout=35)
+    except HTTPError as error:
+        if error.code != 304:
+            raise
+        error.close()
+        return None,error.headers
+    with response:
         return json.load(response),response.headers
 
 
@@ -35,7 +48,7 @@ class LiveMarket:
         self.token = ""
         self.token_expires = self.directory_expires = 0
 
-    def get(self,path):
+    def get(self,path,since=None):
         if time.time() >= self.token_expires:
             key = os.environ["BATTLENET_CLIENT_ID"] + ":" + os.environ["BATTLENET_CLIENT_SECRET"]
             auth = base64.b64encode(key.encode()).decode()
@@ -43,8 +56,11 @@ class LiveMarket:
                              b"grant_type=client_credentials")
             self.token = result["access_token"]
             self.token_expires = time.time() + max(0,result["expires_in"]-90)
+        headers = {"Authorization":"Bearer "+self.token}
+        if since:
+            headers["If-Modified-Since"] = since
         return fetch(f"https://{REGION}.api.blizzard.com/data/wow/ruleset/{RULESET}/auctions/{path}"
-                     f"?namespace=dynamic-forever-{REGION}&locale=en_US",{"Authorization":"Bearer "+self.token})
+                     f"?namespace=dynamic-forever-{REGION}&locale=en_US",headers)
 
     def houses(self):
         with self.lock:
@@ -64,45 +80,76 @@ class LiveMarket:
     def recent_digest(self,house,enhanced):
         try:
             with self.snapshot_path(house,enhanced).open("rb") as f:
-                if 0<=time.time()-os.fstat(f.fileno()).st_mtime<180:
+                if 0<=time.time()-os.fstat(f.fileno()).st_mtime<CHECK_INTERVAL:
                     return hashlib.file_digest(f,"sha256").hexdigest()
         except OSError:
+            return None
+
+    def _restore(self,path,house,enhanced):
+        try:
+            with path.open("rb") as f:
+                stat=os.fstat(f.fileno())
+                packed=f.read()
+            saved=json.loads(gzip.decompress(packed))
+            if (not isinstance(saved,dict) or saved.get("house")!=house or saved.get("region")!=REGION
+                    or saved.get("ruleset")!=RULESET or ("commodities" in saved)!=enhanced
+                    or ("commodityUpdated" in saved)!=enhanced):
+                return None
+            for field,key in [("auctions","updated")]+([("commodities","commodityUpdated")] if enhanced else []):
+                if not isinstance(saved.get(field),list) or not isinstance(saved.get(key),str):
+                    return None
+                price_expiry(saved[key])
+            return saved,stat,hashlib.sha256(packed).hexdigest()
+        except (OSError, EOFError, zlib.error, ValueError, TypeError, KeyError, OverflowError):
             return None
 
     def snapshot(self,house,enhanced=False):
         if house not in self.houses():
             raise ValueError("Unknown EU Normal auction house")
         path=self.snapshot_path(house,enhanced)
-        if path.is_file() and time.time()-path.stat().st_mtime<180:
-            packed=path.read_bytes()
-            self.price_digest=hashlib.sha256(packed).hexdigest()
-            saved=json.loads(gzip.decompress(packed))
-            del packed
-            if min(price_expiry(saved[k]) for k in ("updated","commodityUpdated") if k in saved)>time.time():
-                return saved
-        doc,headers = self.get(str(house))
-        updated = headers.get("Last-Modified")
-        if doc.get("id")!=house or not updated or price_expiry(updated)<=time.time():
-            raise ValueError("Blizzard has no recent price snapshot for this house")
-        if not isinstance(doc.get("auctions"), list):
-            raise ValueError("Auction listings unavailable. Choose another auction house.")
-        snapshot = dict(updated=updated,house=house,region=REGION,ruleset=RULESET,auctions=doc["auctions"])
-        if enhanced:
-            products,metadata = self.get(f"{house}/commodities")
-            stamp = metadata.get("Last-Modified")
+        restored=self._restore(path,house,enhanced)
+        previous,stat,digest=restored or ({},None,None)
+        if stat and 0<=time.time()-stat.st_mtime<CHECK_INTERVAL and all(
+                price_expiry(previous[k])>time.time() for k in ("updated","commodityUpdated") if k in previous):
+            self.price_digest=digest
+            return previous
+
+        snapshot=dict(house=house,region=REGION,ruleset=RULESET)
+        changed=False
+        for field,key,endpoint in [("auctions","updated",str(house))]+(
+                [("commodities","commodityUpdated",f"{house}/commodities")] if enhanced else []):
+            since=previous.get(key)
+            doc,headers=self.get(endpoint,since) if since else self.get(endpoint)
+            if doc is None and since:
+                stamp,rows=since,previous[field]
+            else:
+                if not isinstance(doc,dict) or (field=="auctions" and doc.get("id")!=house):
+                    raise ValueError("Invalid auction house response")
+                stamp,rows=headers.get("Last-Modified"),doc.get("auctions")
+                if not isinstance(rows,list):
+                    raise ValueError("Auction listings unavailable. Choose another auction house."
+                                     if field=="auctions" else "Enhancement prices unavailable. Try without enhancements.")
+                changed |= stamp!=since or rows!=previous.get(field)
             if not stamp or price_expiry(stamp)<=time.time():
-                raise ValueError("No recent prices for permanent enhancements")
-            if not isinstance(products.get("auctions"), list):
-                raise ValueError("Enhancement prices unavailable. Try without enhancements.")
-            snapshot.update(commodities=products["auctions"],commodityUpdated=stamp)
+                raise ValueError("Blizzard has no recent price snapshot for this house")
+            snapshot[key],snapshot[field]=stamp,rows
+
+        # Do not rotate the exact-result key when Blizzard returns the same
+        # document (some endpoints ignore If-Modified-Since).
+        if not changed:
+            with path.open("rb") as f:
+                if os.path.samestat(stat,os.fstat(f.fileno())):
+                    os.utime(f.fileno(),None)
+            self.price_digest=digest
+            return previous
+
+        packed=gzip.compress(json.dumps(snapshot,separators=(",",":")).encode(),compresslevel=1,mtime=0)
         with tempfile.NamedTemporaryFile(dir=self.state,delete=False) as tmp:
             try:
-                with gzip.GzipFile(fileobj=tmp,mode="wb",compresslevel=1) as out:
-                    out.write(json.dumps(snapshot,separators=(",",":")).encode())
+                tmp.write(packed)
                 tmp.flush()
-                tmp.seek(0)
-                self.price_digest=hashlib.file_digest(tmp,"sha256").hexdigest()
                 os.replace(tmp.name,path)
             finally:
                 Path(tmp.name).unlink(missing_ok=True)
+        self.price_digest=hashlib.sha256(packed).hexdigest()
         return snapshot

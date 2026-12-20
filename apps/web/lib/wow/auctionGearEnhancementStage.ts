@@ -1,6 +1,7 @@
+import { gearNumbers } from "./auctionGearCore";
 import { professionEligibility, type CharacterProfessions } from "./characterProfessions";
 import { createHash } from 'node:crypto';
-import { auctionEnhancementCatalogInfo, auctionEnhancementRecords, lookupInstalled, resolveExactEnhancements, type EnhancementRecord } from './auctionEnhancementCatalog';
+import { auctionEnhancementCatalogInfo, auctionEnhancementRecords, normalizedEnhancement, lookupInstalled, resolveExactEnhancements } from './auctionEnhancementCatalog';
 import { optimizeAuctionGearEnhancements, type Enhancement, type EnhancementSlot, type EnhancementResolution, type EnhancementCheckpoint, type PricedEnhancementConfiguration, type OwnedAuctionGearChange } from './auctionGearEnhancementOptimizer';
 import { exactCommodityPrices } from './auctionBrowserData';
 import { auctionPlanCost, auctionGearPurchase } from './auctionGearPlanner';
@@ -47,24 +48,21 @@ export type AuctionEnhancementStageResult = { complete: boolean; status: 'pendin
 const obj = (value: unknown): Record<string, unknown> => value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
 const rows = (value: unknown): unknown[] => Array.isArray(value) ? value : [];
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-const normalized = (record: EnhancementRecord): Enhancement => ({ ...record,
-  ...(record.category ? { category: { id: String(record.category.id), limit: record.category.limit } } : { category: undefined }) });
-
 /** Keep scenario work within its existing three-candidate bound while retaining
  * both actually measured objectives. Extra equipment proposals are not extra
  * encounter simulations for every variant. */
 export function auctionEnhancementScenarioFinalists(recommendations: AuctionEnhancedRecommendation[], objective: 'dps' | 'value') {
-  const confirmed = recommendations.filter(row => row.comparison.deltaDps > 0 && row.comparison.uncertainty.significant);
-  const rank = (mode: 'dps' | 'value') => (a: AuctionEnhancedRecommendation, b: AuctionEnhancedRecommendation) => {
-    if (mode === 'value' && a.comparison.deltaDps > 0 && b.comparison.deltaDps > 0) {
-      const difference = a.configuration.totalCopper! / a.comparison.deltaDps - b.configuration.totalCopper! / b.comparison.deltaDps;
-      if (difference) return difference;
-    }
-    return b.comparison.deltaDps - a.comparison.deltaDps || a.configuration.totalCopper! - b.configuration.totalCopper! || a.configuration.key.localeCompare(b.configuration.key);
-  };
-  const requested = [...recommendations].sort(rank(objective))[0];
-  const value = [...confirmed].sort(rank('value'))[0], dps = [...confirmed].sort(rank('dps'))[0];
-  return [...new Map([requested, value, dps].filter((row): row is AuctionEnhancedRecommendation => Boolean(row)).map(row => [row.configuration.key, row])).values()];
+  const keys = [...new Set(recommendations.map(row => row.configuration.key))].sort((a,b) => a.localeCompare(b));
+  const ordinals = new Map(keys.map((key,i) => [key,i]));
+  const rows = new Float64Array(4 * recommendations.length);
+  let p = 0;
+  for (const row of recommendations) {
+    rows[p++] = row.comparison.deltaDps;
+    rows[p++] = row.configuration.totalCopper ?? -1;
+    rows[p++] = ordinals.get(row.configuration.key)!;
+    rows[p++] = Number(row.comparison.uncertainty.significant);
+  }
+  return Array.from(gearNumbers(77,rows,[Number(objective === "value")],3),i => recommendations[i]);
 }
 
 export async function evaluateAuctionEnhancementStage(input: {
@@ -221,7 +219,7 @@ export async function evaluateAuctionEnhancementStage(input: {
           !(bareWeapon && isWorldsoulCradle(e.simulationId)) &&
           !(bareShoulder && neutralShoulderIllusion(e.simulationId, input.engine)) &&
           !(bareWrist && neutralWristHearthEnchant(e.simulationId, input.engine)) &&
-          !(inertFuryLeech && !option.customization && pureArmorLeechEnchant(slot.slotType, target.inventoryType, e.simulationId))).map(normalized),gemChoices:Object.fromEntries(Object.entries(resolved.gemChoices).map(([key,choices])=>[key,choices.map(normalized)]))});
+          !(inertFuryLeech && !option.customization && pureArmorLeechEnchant(slot.slotType, target.inventoryType, e.simulationId))).map(normalizedEnhancement),gemChoices:Object.fromEntries(Object.entries(resolved.gemChoices).map(([key,choices])=>[key,choices.map(normalizedEnhancement)]))});
     }
     if (unsupported) continue;
     // Retained equipment is not bought again, but its enhancements consume uniqueness limits.
@@ -234,7 +232,7 @@ export async function evaluateAuctionEnhancementStage(input: {
         if(!id){gems.push(null);continue;}
         const found=lookupInstalled('gem',id);
         if(!found.verified){reasons.add(found.reason);unsupported=true;break;}
-        gems.push(normalized(found.enhancement));
+        gems.push(normalizedEnhancement(found.enhancement));
       }
       if(unsupported)break;
       const permanent=rows(item.enchantments).filter(e=>Number(obj(obj(e).enchantment_slot).id ?? 0)===0);
@@ -250,7 +248,7 @@ export async function evaluateAuctionEnhancementStage(input: {
       } else if (permanent.length) {
         const found = lookupInstalled('enchant', installedId);
         if (!found.verified) { reasons.add(found.reason); unsupported=true; break; }
-        enchant = normalized(found.enhancement);
+        enchant = normalizedEnhancement(found.enhancement);
       }
       const slot:EnhancementSlot={slotType,variantKey:`owned:${hash(item)}`,metadataKey:input.profileFingerprint,owned:true,
         sockets:gems.map((_,index)=>({key:String(index),type:'retained'})),installed:{gems,...(enchant?{enchant}:{})}};
@@ -308,8 +306,8 @@ export async function evaluateAuctionEnhancementStage(input: {
               !(bareGloves && neutralProfessionGloveEnchant(e.simulationId, input.engine)) &&
               !(bareShoulder && neutralShoulderIllusion(e.simulationId, input.engine)) &&
               !(bareWrist && neutralWristHearthEnchant(e.simulationId, input.engine)) &&
-              !(bareLeechHost && pureArmorLeechEnchant(slotType, target.inventoryType, e.simulationId))).map(normalized),
-            gemChoices:Object.fromEntries(Object.entries(resolved.gemChoices).map(([key,choices])=>[key,choices.map(normalized)]))};
+              !(bareLeechHost && pureArmorLeechEnchant(slotType, target.inventoryType, e.simulationId))).map(normalizedEnhancement),
+            gemChoices:Object.fromEntries(Object.entries(resolved.gemChoices).map(([key,choices])=>[key,choices.map(normalizedEnhancement)]))};
         } else {
           // Preserve unknown instances and their installed unique limits while
           // allowing independently verified slots to contribute upgrades.
@@ -368,7 +366,7 @@ export async function evaluateAuctionEnhancementStage(input: {
     const estimate = input.weightContext && calibration.engine === input.engine && cappedRatings
       ? auctionWeightEstimator(calibration, input.weightContext) : undefined;
     const args={slots,
-      estimateRatings: estimate ? (ratings: number[]) => estimate.withRatings(leader ? [] : finalist.options, ratings) : undefined,
+      estimateRatings: estimate?.forRatings(leader ? [] : finalist.options),
       catalog:{version:info.revision,complete:false,resolve:(slot:EnhancementSlot)=>resolutions.get(slot.slotType)!},
       character:input.professions ? {professions:Object.fromEntries(Object.entries(input.professions.ranks).map(([id, rank]) => [id, rank ?? 0]))} : {},
       prices:{prices,sourceUpdatedAt:input.state.quotes.sourceUpdatedAt},itemsCopper:auctionPlanCost(selection.options),

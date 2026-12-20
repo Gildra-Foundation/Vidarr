@@ -44,23 +44,33 @@ class Reference:
         return scores
 
 
+def fork_player(request):
+    """Fork the path to the player. Simulators only read unaffected subtrees."""
+    raid = request["raid"]
+    parties = raid["parties"].copy()
+    players = parties[0]["players"].copy()
+    player = players[0] = players[0].copy()
+    parties[0] = dict(parties[0], players=players)
+    return dict(request, raid=dict(raid, parties=parties)), player
+
+
 def perturb(request, index, step, slot=None):
     if type(index) is not int or not 0 <= index < len(FIELDS):
         raise ValueError("Unknown raw game stat")
     if type(step) not in (int,float) or not step or not math.isfinite(step):
         raise ValueError("Expected a finite nonzero stat increment")
-    trial = deepcopy(request)
-    player = trial["raid"]["parties"][0]["players"][0]
+    trial, player = fork_player(request)
     if slot is None:
-        bonus = player.setdefault("bonusStats", {})
-        stats = bonus.setdefault("stats", [])
+        bonus = player["bonusStats"] = player.get("bonusStats", {}).copy()
+        stats = bonus["stats"] = list(bonus.get("stats", ()))
         stats.extend([0] * (len(FIELDS)-len(stats)))
         stats[index] += step
     else:
-        items = player["equipment"]["items"]
+        items = player["equipment"]["items"].copy()
+        player["equipment"] = dict(player["equipment"], items=items)
         if type(slot) is not int or not 0 <= slot < len(items):
             raise ValueError("Unknown equipment slot")
-        item = items[slot]
+        item = items[slot] = items[slot].copy()
         if not item.get("id") or "gildraProbeAmount" in item or "gildraProbeStat" in item:
             raise ValueError("Select an occupied slot without an existing probe")
         item.update(gildraProbeStat=index, gildraProbeAmount=step)

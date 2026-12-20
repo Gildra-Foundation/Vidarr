@@ -84,6 +84,11 @@ class PlayerGear:
         items.extend({} for _ in range(len(SLOTS)-len(items)))
         self.original = tuple(Worn.from_item(x) for x in items)
         self.owned = Counter(x for x in self.original if x.base)
+        import gear_core
+        if gear_core.library():
+            rows = [(w.base,[w.suffix] if w.suffix else [],w.enchant,s) for s,w in enumerate(self.original)]
+            gear_core.admit(self,rows,equipped=True)
+            return
         for slot,x in enumerate(self.original):
             if not x.base:
                 continue
