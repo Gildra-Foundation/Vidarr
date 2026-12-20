@@ -14,6 +14,11 @@ git diff --exit-code --quiet "$old" "$rev" -- scripts/forever-auction \
   apps/web/data/wow/forever/picker-effects.json infra/deploy/compose.forever-auction-dev.yml \
   ':!scripts/forever-auction/gear_core.py' ':!scripts/forever-auction/market_search.py' \
   ':!scripts/forever-auction/serve_market.py' ':!scripts/forever-auction/test_*.py' \
+  ':!scripts/forever-auction/auctions.py' ':!scripts/forever-auction/improvements.py' \
+  ':!scripts/forever-auction/combat_batches.py' ':!scripts/forever-auction/market_jobs.py' \
+  ':!scripts/forever-auction/owned_items.py' ':!scripts/forever-auction/player_gear.py' \
+  ':!scripts/forever-auction/reference_calibrate.py' ':!scripts/forever-auction/set_effects.py' \
+  ':!scripts/forever-auction/stat_corners.py' ':!scripts/forever-auction/stat_curves.py' \
   ':!scripts/forever-auction/benchmark_worker.py'
 sudo -n cmp -s "$root/db.json" "$db"
 tmp=$(mktemp -d)
@@ -30,7 +35,7 @@ for dir in engine reference-engine raid-engine; do
 done
 docker run --rm --cpus=2 --memory=1300m --network none --read-only --user 65534:65534 \
   --cap-drop=ALL --security-opt no-new-privileges --tmpfs /tmp:rw,size=80m,mode=1777 \
-  -e PYTHONDONTWRITEBYTECODE=1 -e GOMAXPROCS=2 -v "$tmp:/repo:ro" -w /repo/scripts/forever-auction \
+  -e GILDRA_GEAR_REQUIRED=1 -e PYTHONDONTWRITEBYTECODE=1 -e GOMAXPROCS=2 -v "$tmp:/repo:ro" -w /repo/scripts/forever-auction \
   --entrypoint python "$image" -m unittest discover -s . -q
 # Serialize against other deploys. Run release logic (including git) as the caller.
 sudo -n flock -n "$root/deploy.lock" sudo -n -u "$(id -un)" bash -euo pipefail -s -- \
