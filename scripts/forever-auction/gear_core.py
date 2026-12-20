@@ -410,7 +410,7 @@ class Invoice:
 
 
 def _numbers(op, values, args, size):
-    data = array("d", values)
+    data = values if isinstance(values, array) and values.typecode == "d" else array("d", values)
     config = array("d", args)
     out = array("d", [0.]) * size
     if not data:
@@ -427,3 +427,38 @@ def moments(values):
 
 def mean(values):
     return _numbers(7, values, [0], 1)[0]
+
+
+def _round(phase, rows, samples, budget, domain_size, base=()):
+    if not rows:
+        return rows
+    n = len(samples[0])
+    if len(samples) != len(rows) or any(len(v)!=n for v in samples):
+        raise ValueError("Incomplete simulation round")
+    values = array("d", base)
+    for row in samples:
+        values.extend(row)
+    args = [phase,n,budget,min(domain_size,73),*(price for _,(price,_) in rows)]
+    return [rows[int(i)] for i in _numbers(7,values,args,len(rows))]
+
+
+def screen(rows, samples, baseline, budget, domain_size):
+    return _round(2, rows, samples, budget, domain_size, baseline[:len(samples[0])])
+
+
+def finalists(rows, scores, budget, domain_size, order):
+    return _round(3 if order else 4, rows, [scores[g][:100] for g,_ in rows], budget, domain_size)
+
+
+def decide(baseline, samples, base_dps, cost, gear, current, efficient):
+    if len(baseline)!=len(samples):
+        raise ValueError("Incomplete paired combat")
+    args = [5,base_dps,cost,*gear,current[0],current[1],*current[2]]
+    if efficient:
+        args.extend((*efficient[:3],*efficient[3]))
+    values = array("d",baseline)
+    values.extend(samples)
+    reply = _numbers(7,values,args,6)
+    if reply:
+        wins,saves,dps,gain,value,error = reply
+        return bool(wins),bool(saves),dps,gain,value if cost else None,error

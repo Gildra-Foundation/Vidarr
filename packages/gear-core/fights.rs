@@ -126,6 +126,15 @@ pub fn run(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
             (*avg, *sd) = moments(data, true)?;
             Ok(2)
         }
+        ([phase @ (2. | 3. | 4.), n, budget, size, costs @ ..], out) => rank(
+            *phase,
+            crate::index(*n)?,
+            *budget == 0. && *size > 72.,
+            costs,
+            data,
+            out,
+        ),
+        ([5., args @ ..], out) => decide(args, data, out),
         _ => Err(()),
     }
 }
@@ -136,4 +145,108 @@ fn scale_and_ties() {
     assert_eq!(mean(&[1., f64::from_bits(1f64.to_bits() + 1)]), Ok(1.));
     assert_eq!(mean(&[1e200, 1., -1e200]), Ok(1. / 3.));
     assert!(moments(&[f64::NAN], false).is_err());
+}
+
+fn difference(a: &[f64], b: &[f64]) -> Result<(f64, f64)> {
+    if a.len() != b.len() {
+        return Err(());
+    }
+    moments(
+        &a.iter().zip(b).map(|(x, y)| x - y).collect::<Vec<_>>(),
+        true,
+    )
+}
+
+// Short rounds use matched seeds. Only a wide zero-budget domain has
+// a single objective; positive paid efficiency stays in contention otherwise.
+fn rank(
+    phase: f64,
+    n: usize,
+    free: bool,
+    costs: &[f64],
+    data: &[f64],
+    out: &mut [f64],
+) -> Result<usize> {
+    let screening = phase == 2.;
+    if !(2..=1 << 20).contains(&n)
+        || data.len() != n * (costs.len() + usize::from(screening))
+        || out.len() < costs.len()
+    {
+        return Err(());
+    }
+    let (base, rows) = data.split_at(if screening { n } else { 0 });
+    let mut best = 0f64;
+    let mut value = 0f64;
+    let mut scores = Vec::with_capacity(costs.len());
+    for (i, (x, &price)) in rows.chunks_exact(n).zip(costs).enumerate() {
+        let dps = mean(x)?;
+        let mut upper = 0.;
+        if screening {
+            let (gain, sd) = difference(x, base)?;
+            let radius = 3. * sd.max(dps.abs() * 0.1) / (n as f64).sqrt();
+            let lower = gain - radius;
+            upper = gain + radius;
+            best = best.max(lower);
+            if price > 0. {
+                value = value.max(lower / price)
+            }
+        }
+        scores.push((i, dps, price, upper));
+    }
+    if screening {
+        scores.retain(|&(_, _, cost, high)| high >= best || (cost > 0. && high >= value * cost))
+    }
+    let cap = if free && screening && n == 32 {
+        24
+    } else if free && !screening {
+        8
+    } else {
+        usize::MAX
+    };
+    if phase == 3. || scores.len() > cap {
+        scores.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+        scores.truncate(cap);
+    }
+    for (cell, row) in out.iter_mut().zip(&scores) {
+        *cell = row.0 as f64;
+    }
+    Ok(scores.len())
+}
+
+fn decide(args: &[f64], data: &[f64], out: &mut [f64]) -> Result<usize> {
+    if !matches!(args.len(), 38 | 58)
+        || out.len() != 6
+        || data.len() % 2 != 0
+        || !args.iter().all(|v| v.is_finite())
+    {
+        return Err(());
+    }
+    let (baseline, samples) = data.split_at(data.len() / 2);
+    let (base, cost, g) = (args[0], args[1], &args[2..19]);
+    let dps = mean(samples)?;
+    let gain = dps - base;
+    if gain <= 0. || !gain.is_finite() {
+        return Ok(0);
+    }
+    let value = if cost > 0. { gain * 10000. / cost } else { 0. };
+    let wins = (-dps, cost, g) < (-args[19], args[20], &args[21..38]);
+    let saves = cost > 0.
+        && (args.len() == 38
+            || (-value, -dps, cost, g) < (-args[38], -args[39], args[40], &args[41..58]));
+    if !wins && !saves {
+        return Ok(0);
+    }
+    let error = difference(samples, baseline)?.1 / (samples.len() as f64).sqrt();
+    if gain <= 1.96 * error {
+        return Ok(0);
+    }
+    out.copy_from_slice(&[
+        wins as u8 as f64,
+        saves as u8 as f64,
+        dps,
+        gain,
+        value,
+        error,
+    ]);
+    Ok(6)
 }

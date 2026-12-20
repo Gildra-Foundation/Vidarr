@@ -447,22 +447,34 @@ def _search(scorer, document, request, player, book, budget, native, options, st
     initial = status["bestDps"]
     def consider(g,receipt,samples,leaders):
         cost,ids = receipt
-        dps = statistics.mean(samples)
-        gain = dps-base_dps
-        value = gain*COPPER_PER_GOLD/cost if cost>0 and gain>0 else None
-        current = leaders["bestDps"]
-        efficient = leaders["bestValue"]
-        wins = (-dps,cost,g)<(-current["dps"],current["copper"],restore(current))
-        saves = value is not None and (not efficient or
-            (-value,-dps,cost,g)<(-efficient["gainPerGold"],-efficient["dps"],efficient["copper"],restore(efficient)))
-        if not wins and not saves:
-            return
-        paired = [b-a for a,b in zip(baseline,samples,strict=True)]
-        error = statistics.stdev(paired)/math.sqrt(iterations)
-        # Match the web acceptance criterion before replacing either leader.
-        # Otherwise a noisy outlier can hide an already confirmed improvement.
-        if not math.isfinite(gain) or not math.isfinite(error) or gain <= 1.96*error:
-            return
+        if native:
+            def encoded(items):
+                return [native.ids[w] for w in items]
+            def score(info):
+                return info["dps"],info["copper"],encoded(restore(info))
+            efficient = leaders["bestValue"]
+            answer = gear_core.decide(baseline,samples,base_dps,cost,encoded(g),score(leaders["bestDps"]),
+                                      (efficient["gainPerGold"],*score(efficient)) if efficient else None)
+            if answer is None:
+                return
+            wins,saves,dps,gain,value,error = answer
+        else:
+            dps = statistics.mean(samples)
+            gain = dps-base_dps
+            value = gain*COPPER_PER_GOLD/cost if cost>0 and gain>0 else None
+            current = leaders["bestDps"]
+            efficient = leaders["bestValue"]
+            wins = (-dps,cost,g)<(-current["dps"],current["copper"],restore(current))
+            saves = value is not None and (not efficient or
+                (-value,-dps,cost,g)<(-efficient["gainPerGold"],-efficient["dps"],efficient["copper"],restore(efficient)))
+            if not wins and not saves:
+                return
+            paired = [b-a for a,b in zip(baseline,samples,strict=True)]
+            error = statistics.stdev(paired)/math.sqrt(iterations)
+            # Match the web acceptance criterion before replacing either leader.
+            # Otherwise a noisy outlier can hide an already confirmed improvement.
+            if not math.isfinite(gain) or not math.isfinite(error) or gain <= 1.96*error:
+                return
         changes = receipt.changes(player,g,book) if native else changes_for(player,g,book)
         wanted = set(ids)
         purchased = [dict(id=lot.id,name=catalog.name(v),copper=lot.copper,quantity=lot.quantity)
@@ -527,8 +539,9 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                     break
                 screened=candidates
                 samples = measure(candidates,n)
-                kept = survivors(candidates,samples,baseline)
-                if n == 32:
+                kept = (gear_core.screen(candidates,samples,baseline,budget,domain_size) if native
+                        else survivors(candidates,samples,baseline))
+                if not native and n == 32:
                     short = dict(zip((g for g,_ in screened), samples, strict=True))
                     kept = free_finalists(kept, short, budget, domain_size, n)
                 status["pendingCut"+str(n)] = len(candidates)-len(kept)
@@ -539,9 +552,12 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                 # The screening round only orders work. Publish complete, paired
                 # fights for the front-runners while the rest are still running.
                 if screen_rounds:
-                    scores={g:statistics.mean(row) for (g,_),row in zip(screened,samples,strict=True)}
-                    candidates.sort(key=lambda pair:-scores[pair[0]])
-                    finalists=free_finalists(candidates,dict(zip((g for g,_ in screened),samples,strict=True)),budget,domain_size)
+                    scores=dict(zip((g for g,_ in screened),samples,strict=True))
+                    if native:
+                        finalists=gear_core.finalists(candidates,scores,budget,domain_size,True)
+                    else:
+                        candidates.sort(key=lambda pair:-statistics.mean(scores[pair[0]]))
+                        finalists=free_finalists(candidates,scores,budget,domain_size)
                     status["shortlistSkipped"]=len(candidates)-len(finalists)
                     candidates=finalists
                 leaders={k:status[k] for k in ("bestDps","bestValue")}
@@ -612,10 +628,15 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                     for n in (32,100):
                         if len(rows)<2:
                             break
-                        rows = survivors(rows,[scores[g][:n] for g,_ in rows],baseline)
-                        if n == 32:
-                            rows = free_finalists(rows, scores, budget, domain_size, n)
-                    rows = free_finalists(rows,scores,budget,domain_size)
+                        samples = [scores[g][:n] for g,_ in rows]
+                        if native:
+                            rows = gear_core.screen(rows,samples,baseline,budget,domain_size)
+                        else:
+                            rows = survivors(rows,samples,baseline)
+                            if n == 32:
+                                rows = free_finalists(rows, scores, budget, domain_size, n)
+                    rows = (gear_core.finalists(rows,scores,budget,domain_size,False) if native
+                            else free_finalists(rows,scores,budget,domain_size))
                 comparison = dict(bestDps=initial,bestValue=None,scored=len(rows)+int(player.original in quick_gears))
                 for gear,receipt in rows:
                     consider(gear,receipt,scores[gear],comparison)
