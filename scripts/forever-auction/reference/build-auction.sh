@@ -26,3 +26,14 @@ rm bundle/probe
 build score-pgo -pgo="$PWD/bundle/auction.pprof"
 bundle/score-pgo <training.jsonl >optimized.out
 cmp original.out optimized.out
+
+# Preserve the existing binary for ordinary raid results and effect controls.
+git apply --unidiff-zero "$here/score-only.patch"
+sed -i 's/core.RunRaidSim(req)/core.RunAuctionSim(req)/' "$main"
+grep -q 'core.RunAuctionSim(req)' "$main"
+build score-auction
+build score-auction-pgo -pgo="$PWD/bundle/auction.pprof"
+for candidate in score-auction score-auction-pgo; do
+  "bundle/$candidate" <training.jsonl >optimized.out
+  cmp original.out optimized.out
+done
