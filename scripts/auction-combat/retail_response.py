@@ -50,11 +50,13 @@ def probes():
 
 
 def response(origin, delta, slopes, residuals, method):
-    if method in ("original","rust"):
+    if method in ("original","rust","rust_curve"):
         # Identical primary stat in the sentinel row plus the signed delta.
         row = [0,0,0,origin[0],*([0]*15),origin[0]+delta[0],*([0]*15)]
         config = [1e6,STEP,0,1,*delta[1:],*slopes,*residuals]
-        if method=="rust":
+        if method=="rust_curve":
+            config[18:] = [0]*len(residuals)
+        if method!="original":
             config.extend(origin[1:])
         return gear_core._numbers(14,row,config,1)[0]-1e6
     if method not in ("curve","linear","signed"):
@@ -114,10 +116,11 @@ def check(data):
     truth = data["truth"]
     observed = [x-truth[0][0] for x,se in truth[1:]]
     for d in data["points"]:
-        actual = response(data["origin"],d,slopes,residuals,"rust")
-        expected = response(data["origin"],d,slopes,residuals,"signed")
-        if abs(actual-expected)>1e-7:
-            raise ValueError(f"Native response diverged by {actual-expected}")
+        for native,model in (("rust","signed"),("rust_curve","curve")):
+            actual = response(data["origin"],d,slopes,residuals,native)
+            expected = response(data["origin"],d,slopes,residuals,model)
+            if abs(actual-expected)>1e-7:
+                raise ValueError(f"Native {model} response diverged by {actual-expected}")
     return {method:evaluate(observed,[response(data["origin"],d,slopes,residuals,method)
                                      for d in data["points"]],data["prices"])
             for method in ("original","linear","curve","signed")}
@@ -140,7 +143,10 @@ def main():
         print(json.dumps({spec:metrics}),flush=True)
         for method,row in metrics.items():
             reports.setdefault(method,{})[spec] = row
-    print(json.dumps({m:passes(reports["original"],reports[m]) for m in ("linear","curve","signed")}))
+    reports["selected"] = {spec:reports["curve" if spec=="Warrior_Fury" else "signed"][spec] for spec in SPECS}
+    print(json.dumps({m:passes(reports["original"],reports[m]) for m in ("linear","curve","signed","selected")}))
+    if not passes(reports["original"],reports["selected"]):
+        raise SystemExit("Selected estimator regressed")
 
 
 if __name__=="__main__":
