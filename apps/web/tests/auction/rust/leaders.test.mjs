@@ -93,3 +93,21 @@ test("A new precision peak invalidates only the affected prefix and retains a di
   table[0]=109;table[1]=1;
   assert.deepEqual(run(1,0),[1,0,3,0,0,6,0]);
 });
+
+test("Auction-wide ranking checks aliases lazily and keeps stable DPS, price and endpoint winners",async()=>{
+  const {gearNumbers}=await import("../../../lib/wow/auctionGearCore.ts");
+  // dps, price, gain, binary key rank and locale comparison against this receipt.
+  const table=new Float64Array([
+    115,10,15,2,-1, 120,20,20,0,1, 115,11,15,1,1, 112,5,12,3,-1,
+    120,20,20,0,1, 112,5,12,3,-1, 112,5,12,3,-1, 112,5,12,3,-1,
+  ]);
+  const run=(duplicate,gain=1,retain=1)=>Array.from(gearNumbers(69,table,[retain,duplicate,gain,100,2],7));
+  assert.deepEqual(run(-2),[]);
+  assert.deepEqual(run(2),[1,0,3,4,5,6,7]);
+  assert.deepEqual(run(1),[1,2,3,4,5,6,7]);
+  assert.deepEqual(run(-1),[1,0,2,4,5,6,7]);
+  table[0]=121;table[1]=1;table[2]=21;
+  assert.deepEqual(run(-1,0),[0,1,2,4,5,6,7]);
+  assert.deepEqual(run(-1),[0,1,2,0,0,0,0]);
+  assert.deepEqual(run(-2,1,0),[0,2,3,0,0,0,0]);
+});

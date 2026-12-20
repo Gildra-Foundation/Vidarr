@@ -5,7 +5,7 @@ import { observeAuctionEquipment, type EquipmentLeaders } from "./auctionGearPla
 import { createHash } from "node:crypto";
 import { createAuctionGearEnhancedLoadoutIterator, enhancedFinalistOptionKey, type AuctionGearEnhancedLoadoutState } from "./auctionGearEnhancedLoadouts";
 import { evaluateAuctionEnhancementStage, type AuctionEnhancedRecommendation, type AuctionEnhancementStageResult, type AuctionEnhancementStageState } from "./auctionGearEnhancementStage";
-import { compareAuctionEnhancementValue, trackValuePrecision, type ValuePrecisionContenders } from "./auctionGearEnhancementOptimizer";
+import { compareAuctionEnhancementValue, type ValuePrecisionContenders } from "./auctionGearEnhancementOptimizer";
 import { auctionSocketedRingCurve, bareJewelrySuffixIdentity } from "./auctionGearEffects";
 import { hasLevel90NeckGemRatings } from "./auctionGearMechanicalCache";
 import { auctionEnhancementCatalogInfo } from "./auctionEnhancementCatalog";
@@ -130,8 +130,6 @@ type Input = Omit<StageInput, "finalists" | "state"> & {
 const canonical = (value: unknown): unknown => Array.isArray(value) ? value.map(canonical) : value && typeof value === "object"
   ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)).map(([key, item]) => [key, canonical(item)])) : value;
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(canonical(value))).digest("hex");
-const betterDps = (candidate: Leader, previous?: Leader) => !previous ||
-  gearReceiptRank(candidate.recommendation,previous.recommendation,"stored")<0;
 type FinalistAliases = { engine: string; byOption: Map<string, string> };
 function finalistAliases(options: AuctionGearOption[], engine: string): FinalistAliases {
   const groups = new Map<string, AuctionGearOption[]>();
@@ -181,20 +179,38 @@ function validRecheck(result: GearPlanSimulation, original: GearPlanSimulation) 
 function consider(state: Ranking, candidate: Leader, retainPair: boolean, known?: FinalistAliases, valueBaseline?: GearPlanSimulation) {
   const recommendation = candidate.recommendation;
   if (recommendation.configuration.status !== "priced" || recommendation.configuration.totalCopper === null) return;
-  if (retainPair && (!state.nextMeasured || betterDps(candidate, state.nextMeasured))) {
-    const top = [state.measured, state.runnerUp, state.nextMeasured].filter((leader): leader is Leader => Boolean(leader));
-    const duplicate = top.findIndex(leader => sameLoadout(candidate, leader, known));
-    if (duplicate < 0 || betterDps(candidate, top[duplicate])) {
-      if (duplicate >= 0) top.splice(duplicate, 1);
-      top.push(candidate);
-      [state.measured, state.runnerUp, state.nextMeasured] = top.sort((a, b) => betterDps(a, b) ? -1 : betterDps(b, a) ? 1 : 0);
-    }
-  } else if (!retainPair && betterDps(candidate, state.measured)) state.measured = candidate;
-  if (recommendation.comparison.deltaDps <= 0 || !recommendation.comparison.uncertainty.significant) return;
-  if (valueBaseline) trackValuePrecision(state.valuePrecision ??= {}, candidate, row => row.recommendation, valueBaseline);
-  if (betterDps(candidate, state.dps)) state.dps = candidate;
-  const previous = state.value?.recommendation;
-  if (!previous || gearReceiptRank(recommendation,previous,"confirmed")<0) state.value = candidate;
+  const choices = [candidate,state.measured,state.runnerUp,state.nextMeasured,state.dps,state.value,
+    state.valuePrecision?.lower,state.valuePrecision?.upper];
+  const table = new Float64Array(5*choices.length);
+  const key = recommendation.configuration.key;
+  let p = 0;
+  for (const prior of choices) {
+    const row = prior?.recommendation, old = row?.configuration.key;
+    table[p++] = row?.simulation.dps ?? 0;
+    table[p++] = row?.configuration.totalCopper ?? -1;
+    table[p++] = row?.comparison.deltaDps ?? 0;
+    table[p++] = old === undefined || old === key ? 0 : old < key ? -1 : 1;
+    table[p++] = old !== undefined && row?.simulation.dps === recommendation.simulation.dps &&
+      row.configuration.totalCopper === recommendation.configuration.totalCopper ? key.localeCompare(old) : 0;
+  }
+  const rank = (alias:number)=>gearNumbers(69,table,[Number(retainPair),alias,
+    Number(recommendation.comparison.deltaDps>0 && recommendation.comparison.uncertainty.significant),
+    valueBaseline?.dps ?? 0,valueBaseline?.dpsError ?? -1],7);
+  let positions = rank(-2);
+  if (!positions.length) {
+    // Defer materializing canonical loadout identities until a receipt
+    // can displace an existing simulation finalist.
+    const alias = choices.findIndex((row,i)=>i>0 && i<=3 && !!row && sameLoadout(candidate,row,known));
+    positions = rank(alias);
+  }
+  const [first,second,third,dps,value,lower,upper] = Array.from(positions,i=>choices[i]);
+  if (first) state.measured = first;
+  if (second) state.runnerUp = second;
+  if (third) state.nextMeasured = third;
+  if (dps) state.dps = dps;
+  if (value) state.value = value;
+  if (lower) (state.valuePrecision ??= {}).lower = lower;
+  if (upper) (state.valuePrecision ??= {}).upper = upper;
 }
 function recommendations(state: AuctionGearExhaustiveEnhancementState, objective: Input["objective"]) {
   const candidates = [objective === "value" ? state.value : state.dps, state.measured, state.value, state.dps];

@@ -401,7 +401,7 @@ test('two enhanced finalist lanes preserve a successful sibling across retry',as
 });
 
 test('equal tuning caps reserve a finalist position for a distinct setup and retain slot-specific gems', () => {
-  const { consider, finalistAliases } = vm.runInNewContext(code + ';({consider, finalistAliases})', { gearReceiptRank, enhancedFinalistOptionKey });
+  const { consider, finalistAliases } = vm.runInNewContext(code + ';({consider, finalistAliases})', { gearNumbers, gearReceiptRank, enhancedFinalistOptionKey });
   const engine = 'SimulationCraft fixture · 18428cd';
   function candidate(id, tuning, gem, dps, cap = 90) {
     const option = fixture().input.options[0];

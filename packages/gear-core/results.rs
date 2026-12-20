@@ -345,3 +345,86 @@ pub fn precision(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
 fn out_of_rank(index: usize, data: &[f64]) -> bool {
     data[5 * index + 2] < 0.
 }
+
+// Auction-wide screening. Ask the adapter for an alias only when a new
+// receipt could actually enter the three distinct finalists. Empty output
+// requests the identity comparison for this candidate.
+pub fn market(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[retain, duplicate, confirmed, base, error] = args else {
+        return Err(());
+    };
+    if data.len() != 40 || out.len() < 7 {
+        return Err(());
+    }
+    let row = |i: usize| &data[5 * i..5 * i + 5];
+    let exists = |i| row(i)[1] >= 0.;
+    let wins = |i: usize, mode: f64| -> Result<bool> {
+        let old = row(i);
+        if !exists(i) && mode < 6. {
+            return Ok(true);
+        }
+        let mut v = [0.];
+        rank_receipts(
+            &[
+                mode, data[0], data[1], old[0], old[1], base, error, data[2], old[2],
+            ],
+            &mut v,
+        )?;
+        Ok(v[0] < 0.
+            || (v[0] == 0.
+                && if mode >= 6. {
+                    old[4] < 0.
+                } else {
+                    data[3] < old[3]
+                }))
+    };
+    for i in 1..=7 {
+        out[i - 1] = if exists(i) { i as f64 } else { -1. };
+    }
+    if retain != 0. && wins(3, 0.)? {
+        if duplicate == -2. && exists(1) {
+            return Ok(0);
+        }
+        if duplicate < 0. || (matches!(duplicate, 1. | 2. | 3.) && wins(duplicate as usize, 0.)?) {
+            let mut j = 0;
+            let mut inserted = false;
+            out[..3].fill(-1.);
+            for i in 1..=3 {
+                if !exists(i) || i as f64 == duplicate {
+                    continue;
+                }
+                if !inserted && wins(i, 0.)? {
+                    out[j] = 0.;
+                    inserted = true;
+                    j += 1;
+                }
+                if j == 3 {
+                    break;
+                }
+                out[j] = i as f64;
+                j += 1;
+            }
+            if !inserted && j < 3 {
+                out[j] = 0.;
+            }
+        }
+    } else if retain == 0. && wins(1, 0.)? {
+        out[0] = 0.;
+    }
+    if confirmed != 0. {
+        if wins(4, 0.)? {
+            out[3] = 0.;
+        }
+        if wins(5, 5.)? {
+            out[4] = 0.;
+        }
+        if error >= 0. {
+            for i in [6, 7] {
+                if wins(i, i as f64)? {
+                    out[i - 1] = 0.;
+                }
+            }
+        }
+    }
+    Ok(7)
+}
