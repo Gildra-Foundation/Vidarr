@@ -87,3 +87,24 @@ test("Only pinned catalog choices reuse canonical objects, including every neste
   mutable.key="new";
   assert.equal(normalizedEnhancement(mutable).key,"new");
 });
+
+test("Fast enhancement seeds preserve standalone cheap choices and cover late slots",async()=>{
+  const now=1765000000000;
+  const digest=createHash("sha256");
+  for (const width of [1,2,5,11,12,16,20]) for (const preview of [true,false]){
+    const choices=Array.from({length:6},(_,i)=>gem(101+i));
+    const input={now,preview,exhaustive:false,simulationIdentity:"equipment",character:{},
+      itemsCopper:0,budgetCopper:500,baseline:score(1000),objective:"value",
+      slots:Array.from({length:width},(_,i)=>({slotType:"X"+i,variantKey:"v"+i,metadataKey:"m",owned:false,
+        sockets:[{key:"a"}]})),
+      catalog:{version:"synthetic",complete:true,resolve:()=>({verified:true,enchantApplicable:false,
+        enchantChoices:[],gemChoices:{a:choices}})},
+      prices:{sourceUpdatedAt:new Date(now-1).toISOString(),prices:Object.fromEntries(choices.map((e,i)=>
+        [e.consumableItemId,{ladder:[[2+i,20]]}]))},signal:new AbortController().signal,
+      limits:{configurations:17,simulations:1},simulate:async()=>score(1100)};
+    const page=await optimizeAuctionGearEnhancements(input);
+    assert.ok(page.checkpoint.seedSelections.length>0);
+    digest.update(JSON.stringify(page.checkpoint.seedSelections));
+  }
+  assert.equal(digest.digest("hex"),"2a8bd4c1a15c7310e5f31dd7e1f16308b60a5daeaaa27e8d5e8ae70941f43a66");
+});

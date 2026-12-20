@@ -73,6 +73,7 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         31 => prices::tiers(data, out),
         32 => enhancements::prepare(data, args, out),
         33 => results::rank_receipts(data, out),
+        34 => enhancements::seeds(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]

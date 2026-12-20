@@ -123,3 +123,92 @@ fn suffix_limit_and_cost_are_joint() {
     table[8] = 3.;
     assert_eq!(run(&table, 1.), [0., 1., 1.]);
 }
+
+// Bounded mode explores four cheap purchases, then three strata of changes
+// across up to eleven evenly spaced axes. Every returned seed must still pass
+// the same suffix and receipt checks as a normal configuration.
+pub fn seeds(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let Some((&preview, args)) = args.split_first() else {
+        return Err(());
+    };
+    let width = args.len();
+    if width > 180 {
+        return Err(());
+    }
+    if width == 0 {
+        return Ok(0);
+    }
+    let start = args
+        .iter()
+        .copied()
+        .map(index)
+        .collect::<Result<Vec<_>>>()?;
+    let mut alternatives = Vec::new();
+    let mut singles = Vec::new();
+    let mut original = Vec::new();
+    let mut variable = Vec::new();
+    for (axis, &current) in start.iter().enumerate() {
+        let n = index(*data.first().ok_or(())?)?;
+        let rows = data[1..].get(..n).ok_or(())?;
+        data = &data[n + 1..];
+        if current >= n {
+            return Err(());
+        }
+        // Empty -2, retained -1, unpriced 0, otherwise actual unit price.
+        let other: Vec<_> = (0..n).filter(|&i| i != current && rows[i] != -2.).collect();
+        if !other.is_empty() {
+            variable.push(axis);
+        }
+        alternatives.push(other);
+        if preview != 0. {
+            original.push(rows.iter().position(|&x| x < 0.).ok_or(())?);
+            let first = rows.iter().position(|&x| x >= 0.);
+            for i in std::iter::once(current).chain(first.filter(|&i| i != current)) {
+                if rows[i] > 0. {
+                    singles.push((integer(rows[i])?, axis, i))
+                }
+            }
+        }
+    }
+    if !data.is_empty() {
+        return Err(());
+    }
+    let mut written = 0;
+    let mut add = |value: &[usize]| -> Result<()> {
+        if value == start
+            || out[..written]
+                .chunks_exact(width)
+                .any(|s| s.iter().zip(value).all(|(&x, &y)| x == y as f64))
+        {
+            return Ok(());
+        }
+        let row = out.get_mut(written..written + width).ok_or(())?;
+        for (c, &v) in row.iter_mut().zip(value) {
+            *c = v as f64
+        }
+        written += width;
+        Ok(())
+    };
+    singles.sort_by_key(|row| row.0);
+    for (_, axis, i) in singles.into_iter().take(4) {
+        let mut row = original.clone();
+        row[axis] = i;
+        add(&row)?;
+    }
+    let spread = 11.min(variable.len());
+    for stratum in 0..3 {
+        let mut all = start.clone();
+        for &axis in &variable {
+            let options = &alternatives[axis];
+            all[axis] = options[(options.len() - 1) * stratum / 2];
+        }
+        add(&all)?;
+        for i in 0..spread {
+            let axis = variable[i * (variable.len() - 1) / (spread - 1).max(1)];
+            let mut row = start.clone();
+            row[axis] = all[axis];
+            add(&row)?;
+        }
+    }
+    Ok(written)
+}

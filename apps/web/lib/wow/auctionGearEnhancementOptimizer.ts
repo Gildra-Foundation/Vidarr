@@ -1162,39 +1162,16 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       try { assertFreshMarket({sourceUpdatedAt:input.prices.sourceUpdatedAt ?? ""}, input.now); }
       catch { config.status = "market_unverified"; marketVerified=false;clearRetained();reasons.add("market_unverified"); if(!exact)advance();break; }
       if (!exact && !checkpoint.seedSelections) {
-        // Diversify before the fast radix digit can spend the native budget on one enchant axis.
-        // Seeds share ALL normal feasibility checks and the mechanical cache. They are heuristic,
-        // not evidence of a globally optimal combination or independent statistical confirmation.
-        const alternatives = axes.map((axis,index)=>axis.map((choice,i)=>({choice,i})).filter(({choice,i})=>
-          i !== indices[index] && choice.enhancement !== null).map(({i})=>i));
-        const variableAxes = alternatives.flatMap((values,index)=>values.length ? [index] : []);
-        const spread = Array.from({length:Math.min(11,variableAxes.length)},(_,i)=>
-          variableAxes[Math.floor(i * (variableAxes.length - 1) / Math.max(1,Math.min(11,variableAxes.length)-1))]);
-        const seeds: number[][] = [], seen = new Set([indices.join(",")]);
-        const add = (values:number[]) => {const key=values.join(",");if (!seen.has(key)) {seen.add(key);seeds.push(values);}};
-        const at = (axis:number, stratum:number) => alternatives[axis][stratum === 0 ? 0 : stratum === 1 ? Math.floor((alternatives[axis].length-1)/2) : alternatives[axis].length-1];
-        if (preview) {
-          // A single inexpensive scroll can beat the full package per gold.
-          // Keep the other sockets and enchants exactly as equipped.
-          const original = axes.map(axis => axis.findIndex(c => !c.enhancement || c.retained));
-          const singles = axes.flatMap((axis, digit) => {
-            const cheapest = axis.findIndex(c => c.enhancement && !c.retained);
-            return [...new Set([indices[digit], cheapest])].flatMap(index => {
-              const choice = axis[index];
-              if (!choice?.enhancement || choice.retained) return [];
-              const cost = commodityPrices.cost(choice.enhancement.consumableItemId, 1);
-              return cost === null ? [] : [{ digit, index, cost }];
-            });
-          });
-          for (const { digit, index } of singles.sort((a,b) => a.cost-b.cost).slice(0,4)) {
-            const values = [...original]; values[digit] = index; add(values);
+        const rows: number[] = [];
+        for (const axis of axes) {
+          rows.push(axis.length);
+          for (const {enhancement:e,retained} of axis) {
+            rows.push(!e ? -2 : retained ? -1 : preview ? commodityPrices.cost(e.consumableItemId,1) ?? 0 : 0);
           }
         }
-        for (let stratum=0; stratum<3; stratum++) {
-          // Includes later slots even when there are more axes than available native evaluations.
-          add(indices.map((value,axis)=>alternatives[axis].length ? at(axis,stratum) : value));
-          for (const axis of spread) { const values=[...indices];values[axis]=at(axis,stratum);add(values); }
-        }
+        const seedRows = gearNumbers(34,new Float64Array(rows),[Number(preview),...indices],40*axes.length);
+        const seeds: number[][] = [];
+        for(let i=0;i<seedRows.length;i+=axes.length) seeds.push(Array.from(seedRows.subarray(i,i+axes.length)));
         checkpoint.seedSelections = seeds; checkpoint.nextSeed = 0;
       }
       if (finalists.some(f=>f.simulation.engine !== simulation.engine)) throw new Error("simulation_version_changed");
