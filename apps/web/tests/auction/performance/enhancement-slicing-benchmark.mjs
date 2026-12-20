@@ -7,6 +7,14 @@ import {stripTypeScriptTypes} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
+import * as auctionRingRatings from '../../../lib/wow/auctionRingRatings.ts';
+import * as auctionGearMechanicalCache from '../../../lib/wow/auctionGearMechanicalCache.ts';
+import * as gearItemModifiers from '../../../lib/wow/gearItemModifiers.ts';
+import * as characterProfessions from '../../../lib/wow/characterProfessions.ts';
+import * as auctionGearWeights from '../../../lib/wow/auctionGearWeights.ts';
+import * as auctionEnhancementOrder from '../../../lib/wow/auctionEnhancementOrder.ts';
+import * as auctionMidnightGemPrices from '../../../lib/wow/auctionMidnightGemPrices.ts';
+import * as gearBridge from '../../../lib/wow/auctionGearCore.ts';
 import {validatedAuctionEnhancementMetadata} from '../../../lib/wow/auctionItemVariant.ts';
 import * as catalog from '../../../lib/wow/auctionEnhancementCatalog.ts';
 import {createExactCommodityPriceCache,exactCommodityQuote} from '../../../lib/wow/auctionGearCost.ts';
@@ -37,9 +45,9 @@ const prices=Object.fromEntries([...gems,...enchants].map((row,index)=>[row.cons
 const normalize=value=>JSON.parse(JSON.stringify(value,(key,value)=>key==='sourceUpdatedAt'?undefined:value));
 async function run(repeat){
  const phases={},configurationTrace=[];const time=(key,work)=>{const began=performance.now();try{return work();}finally{const row=phases[key]??={calls:0,ms:0};row.calls++;row.ms+=performance.now()-began;}};
- const cryptoFor=label=>(algorithm,...args)=>{const began=performance.now(),h=createHash(algorithm,...args),wrapper={update:(...args)=>{h.update(...args);return wrapper;},digest:(...args)=>{try{return h.digest(...args);}finally{const row=phases[label]??={calls:0,ms:0};row.calls++;row.ms+=performance.now()-began;}}};return wrapper;};
- const globals={Map,Set,WeakMap,Date,Object,Number,JSON,Math,BigInt,Array,Error,AbortSignal,setImmediate,clearImmediate};
- const optimize=new vm.Script(strip(optimizerSource)+'\n;optimizeAuctionGearEnhancements').runInNewContext({...globals,createHash:cryptoFor('optimizerHash'),structuredClone:value=>time('clone',()=>structuredClone(value)),compareGearSimulationResults,assertFreshMarket,createExactCommodityPriceCache:prices=>{const cache=time('commoditySnapshot',()=>createExactCommodityPriceCache(prices));return {cost:(...args)=>time('commodityCost',()=>cache.cost(...args)),quote:(...args)=>time('commodityQuote',()=>cache.quote(...args))};},exactCommodityQuote:(...args)=>time('commodityQuote',()=>exactCommodityQuote(...args))});
+ const cryptoFor=label=>(algorithm,...args)=>{const began=performance.now(),h=createHash(algorithm,...args),wrapper={update:(...args)=>{h.update(...args);return wrapper;},copy:()=>h.copy(),digest:(...args)=>{try{return h.digest(...args);}finally{const row=phases[label]??={calls:0,ms:0};row.calls++;row.ms+=performance.now()-began;}}};return wrapper;};
+ const globals={...auctionRingRatings,...auctionGearMechanicalCache,...gearItemModifiers,...characterProfessions,...auctionGearWeights,...auctionEnhancementOrder,...auctionMidnightGemPrices,...gearBridge,Map,Set,WeakMap,Date,Object,Number,JSON,Math,BigInt,Array,Error,AbortSignal,setImmediate,clearImmediate};
+ const optimize=new vm.Script(strip(optimizerSource)+'\n;optimizeAuctionGearEnhancements').runInNewContext({...globals,createHash:cryptoFor('optimizerHash'),structuredClone:value=>time('clone',()=>structuredClone(value)),compareGearSimulationResults,assertFreshMarket,createExactCommodityPriceCache:prices=>{const cache=time('commoditySnapshot',()=>createExactCommodityPriceCache(prices));return {tiers:(...args)=>time('commodityTiers',()=>cache.tiers(...args)),cost:(...args)=>time('commodityCost',()=>cache.cost(...args)),quote:(...args)=>time('commodityQuote',()=>cache.quote(...args))};},exactCommodityQuote:(...args)=>time('commodityQuote',()=>exactCommodityQuote(...args))});
  const stage=new vm.Script(strip(stageSource)+'\n;evaluateAuctionEnhancementStage').runInNewContext({...globals,...catalog,validatedAuctionEnhancementMetadata,createHash:cryptoFor('stageHash'),auctionPlanCost,auctionGearPurchase,customizedAuctionGearOptions,ownedAuctionGearChanges,auctionGearSlots,prepareGearLoadout,compareGearSimulationResults,assertFreshMarket,
   resolveExactEnhancements:(...args)=>time('catalogResolve',()=>catalog.resolveExactEnhancements(...args)),lookupInstalled:(...args)=>time('installedResolve',()=>catalog.lookupInstalled(...args)),
   optimizeAuctionGearEnhancements:async input=>{const began=performance.now();try{const result=await optimize(input);configurationTrace.push(...result.configurations);return result;}finally{const row=phases.optimizer??={calls:0,ms:0};row.calls++;row.ms+=performance.now()-began;}}});
