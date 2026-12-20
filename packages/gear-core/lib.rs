@@ -1,4 +1,5 @@
 //! Numeric selection kernel. No filesystem, RNG, network or combat calls.
+mod allocation;
 #[cfg(not(target_arch = "wasm32"))]
 mod auction;
 #[cfg(not(target_arch = "wasm32"))]
@@ -44,6 +45,7 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         2 => retail::walk(data, args, out),
         8 => prices::quote(data, args, out),
         9 => prices::bill(data, out),
+        10..=12 => allocation::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]

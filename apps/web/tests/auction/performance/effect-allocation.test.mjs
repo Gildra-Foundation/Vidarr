@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+
 import { stripTypeScriptTypes } from "node:module";
 import { test } from "node:test";
 import { cheapestAuctionEffectSelection } from "../../../lib/wow/auctionGearEffects.ts";
@@ -78,8 +78,6 @@ export async function cheapestAuctionEffectSelection(groups: AuctionEffectGroup[
 const compile = (source, MapType = Map) => new Function("Map", stripTypeScriptTypes(source, { mode: "strip" })
   .replace(/^export /gm, "") + "\nreturn cheapestAuctionEffectSelection;")(MapType);
 const before = compile(beforeSource);
-const currentSource = readFileSync(new URL("../../../lib/wow/auctionGearEffects.ts", import.meta.url), "utf8");
-const afterSource = currentSource.slice(currentSource.indexOf("type Purchase ="));
 const signal = () => new AbortController().signal;
 const slots = ["HEAD", "NECK", "SHOULDER", "BACK", "CHEST", "WRIST", "HANDS", "WAIST", "LEGS", "FEET",
   "FINGER_1", "FINGER_2", "TRINKET_1", "TRINKET_2", "MAIN_HAND", "OFF_HAND"];
@@ -262,7 +260,7 @@ test("optional before/after allocator benchmark keeps identical selections at th
       slots: groups.length, optionRows: groups.reduce((sum, group) => sum + group.options.length, 0),
       physicalLots: new Set(groups.flatMap(group => group.options.map(row => row.auctionId))).size,
       callsPerSample: calls, samplesMs: times, medianMs: { before: median(times.before), after: median(times.after) },
-      mapAllocations: { before: await mapAllocations(beforeSource, groups), after: await mapAllocations(afterSource, groups) },
+      legacyMapAllocations: await mapAllocations(beforeSource, groups),
       medianReductionPercent: 100 * (1 - median(times.after) / median(times.before)) });
   }
   console.log(JSON.stringify({ scope: "Pure allocator only; synthetic identical lots, full exact selection, no native simulation or end-to-end speed claim", samples }));
