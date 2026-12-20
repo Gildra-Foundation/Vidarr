@@ -673,6 +673,7 @@ pub fn dispatch(op: u32, config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
         6 => job.receipts(parse(data)?),
         12 => forecast::install(&job, data),
         13 => forecast::preview(&job, parse(data)?),
+        14 => forecast::screen(&job, data),
         _ => Err("Unknown market operation"),
     }
 }

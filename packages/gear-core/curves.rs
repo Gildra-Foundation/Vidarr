@@ -263,3 +263,24 @@ pub fn designs(config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
     }
     encode(&(corners, curves))
 }
+
+impl Curve {
+    /// None protects a possible threshold crossing for simulation.
+    pub fn uncertainty(&self, x: f64, rating: bool) -> Option<f64> {
+        if x == 0. {
+            return Some(0.);
+        }
+        let risky = self.segments.iter().enumerate().any(|(i, &kind)| {
+            self.knots[i + 1].0 >= x.min(0.) && self.knots[i].0 <= x.max(0.) && kind != Rising
+        });
+        if risky && (rating || self.segments.contains(&Falling) || !self.boundaries().is_empty()) {
+            return None;
+        }
+        let i = self
+            .knots
+            .windows(2)
+            .position(|p| x >= p[0].0 && x <= p[1].0)?;
+        let t = (x - self.knots[i].0) / (self.knots[i + 1].0 - self.knots[i].0);
+        Some(3. * ((1. - t) * self.errors[i] + t * self.errors[i + 1]))
+    }
+}

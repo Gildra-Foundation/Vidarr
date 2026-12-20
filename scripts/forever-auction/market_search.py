@@ -426,7 +426,8 @@ def _search(scorer, document, request, player, book, budget, native, options, st
         if not direct and model is None:
             return propose(weights)
         reserved = ()
-        if math.prod(map(len,domain.values()))<=limit:
+        small = math.prod(map(len,domain.values()))<=limit
+        if small:
             # On small searches, score every legal combination before any slot shortlist.
             if native and limit <= 256:
                 pool = native.small(domain)
@@ -442,7 +443,8 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                     if player.valid(gear) and player.receipt(gear,book,budget) is not None:
                         pool.append(gear)
         else:
-            reserved = stat_corners.boundary_swaps(player,book,budget,domain,model,limit)
+            if not native:
+                reserved = stat_corners.boundary_swaps(player,book,budget,domain,model,limit)
             # Keep both beams. A local slope can miss a strong purchase after other swaps.
             pool = list(dict.fromkeys(g for pair in zip_longest(propose(fitted,model),propose(weights))
                                       for g in pair if g is not None))
@@ -454,7 +456,10 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                                                full_iterations=iterations if replay_quick else None)
         if direct:
             return pool
-        selected,screened = stat_corners.screen(player,book,budget,pool,weights,model,base_dps,limit,reserved,errors=errors)
+        if native:
+            selected,screened = native.screen(domain,pool,base_dps,reserve=not small)
+        else:
+            selected,screened = stat_corners.screen(player,book,budget,pool,weights,model,base_dps,limit,reserved,errors=errors)
         if not replay_quick:
             status["previewScreened"] += screened
         return selected

@@ -17,7 +17,7 @@ fn dispatch(op: u32, config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
         #[cfg(not(target_arch = "wasm32"))]
         1 => crate::auction::index(config, data),
         #[cfg(not(target_arch = "wasm32"))]
-        2..=8 | 12..=13 => crate::forever::equipment::dispatch(op, config, data),
+        2..=8 | 12..=14 => crate::forever::equipment::dispatch(op, config, data),
         9 => crate::calibration::slopes(config, data),
         10 => crate::curves::calibrate(config, data),
         11 => crate::curves::designs(config, data),

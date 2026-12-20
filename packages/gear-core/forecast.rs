@@ -132,3 +132,168 @@ pub(super) fn preview(job: &Prepared, own: bool) -> Check<Vec<u8>> {
     let n = quick(&job.market(own), &model, &mut out).map_err(|_| "Invalid beam search")?;
     encode(&out[..n].iter().map(|v| *v as usize).collect::<Vec<_>>())
 }
+
+impl Forecast {
+    fn reserve(&self, job: &Prepared, market: &Market, limit: usize) -> Vec<Gear> {
+        let mut reserved = vec![];
+        if limit < 4 {
+            return reserved;
+        }
+        for c in &self.curves {
+            for knee in c.boundaries() {
+                let mut nearest: [Option<(f64, u64, Gear)>; 2] = [None, None];
+                for &(s, items) in &market.domains {
+                    if s >= 14 {
+                        continue;
+                    }
+                    let old = market.original[s];
+                    let start = job.stats[old].get(c.stat);
+                    for &value in items {
+                        let id = value as usize;
+                        if id == old || id == 0 || !job.stats[id].calibrate {
+                            continue;
+                        }
+                        let delta = job.stats[id].get(c.stat) - start;
+                        if delta == 0. {
+                            continue;
+                        }
+                        let side = &mut nearest[(delta >= knee) as usize];
+                        let distance = (delta - knee).abs();
+                        if side.is_some_and(|prior| prior.0 < distance) {
+                            continue;
+                        }
+                        let mut g = market.original;
+                        g[s] = id;
+                        if market.valid(&g) {
+                            if let Some(cost) = market.price(&g) {
+                                let choice = (distance, cost, g);
+                                if side.is_none_or(|prior| choice < prior) {
+                                    *side = Some(choice)
+                                }
+                            }
+                        }
+                    }
+                }
+                for (_, _, g) in nearest.into_iter().flatten() {
+                    if !reserved.contains(&g) {
+                        reserved.push(g)
+                    }
+                    if reserved.len() >= (limit / 6).max(1) {
+                        return reserved;
+                    }
+                }
+            }
+        }
+        reserved
+    }
+
+    fn interval(&self, job: &Prepared, model: &Model, g: &Gear, margin: f64) -> Option<(f64, f64)> {
+        let mut delta = Stats::default();
+        for (slot, (&old, &new)) in job.original.iter().zip(g).enumerate() {
+            if old == new {
+                continue;
+            }
+            if slot >= 14 || !job.stats[old].plain || !job.stats[new].plain {
+                return None;
+            }
+            for &(i, v) in &job.stats[old].values {
+                delta.add(i, -v)
+            }
+            for &(i, v) in &job.stats[new].values {
+                delta.add(i, v)
+            }
+        }
+        let mut selected = [0.; MAX_AXES];
+        for (k, &i) in self.beam.indices.iter().enumerate() {
+            selected[k] = delta.get(i)
+        }
+        let joint = model.interpolate(&selected)?;
+        let mut error = 0.;
+        for c in &self.curves {
+            error += c.uncertainty(delta.get(c.stat), self.ratings.contains(&c.stat))?;
+        }
+        for &(i, x) in &delta.values {
+            if x != 0. && (*self.raw.get(&i)? < 0. || *self.beam.weights.get(&i)? < 0.) {
+                return None;
+            }
+        }
+        error += 3.
+            * model.sum(
+                delta
+                    .values
+                    .iter()
+                    .map(|(i, v)| v.abs() * self.errors.get(i).copied().unwrap_or_default()),
+            );
+        let changes = delta.values.iter().filter(|(_, v)| *v != 0.);
+        let raw = model.sum(changes.clone().map(|(i, v)| self.raw[i] * v));
+        let fitted = model.sum(changes.clone().map(|(i, v)| self.beam.weights[i] * v));
+        let mixed = joint - model.origin
+            + model.sum(
+                changes
+                    .filter(|(i, _)| !self.beam.indices.contains(i))
+                    .map(|(i, v)| self.raw[i] * v),
+            );
+        Some((
+            raw.min(fitted).min(mixed) - margin - error,
+            raw.max(fitted).max(mixed) + margin + error,
+        ))
+    }
+}
+
+pub(super) fn screen(job: &Prepared, data: &[u8]) -> Check<Vec<u8>> {
+    let (own, reserve, baseline, pool): (bool, bool, f64, Vec<Gear>) = parse(data)?;
+    let fit = job.forecast.get().ok_or("Missing forecast")?;
+    let model = Model::read(&fit.beam.args, job.stats.len()).map_err(|_| "Invalid forecast")?;
+    let market = job.market(own);
+    let reserved = if reserve {
+        fit.reserve(job, &market, model.limit)
+    } else {
+        vec![]
+    };
+    let mut bounds = HashMap::new();
+    let (mut best, mut value) = (0f64, 0f64);
+    for &g in &pool {
+        if g == job.original || reserved.contains(&g) {
+            continue;
+        }
+        if g.iter().any(|&i| i >= job.stats.len()) {
+            return Err("Unknown candidate");
+        }
+        if let Some((lo, hi)) = fit.interval(job, &model, &g, baseline.abs() * 0.001) {
+            let cost = market.price(&g).ok_or("Invalid pool receipt")?;
+            best = best.max(lo);
+            if cost > 0 {
+                value = value.max(lo / cost as f64)
+            }
+            bounds.insert(g, (hi, cost));
+        }
+    }
+    let mut damage = vec![];
+    let mut paid = vec![];
+    let mut rejected = HashSet::new();
+    for (&g, &(high, price)) in &bounds {
+        if high >= best || (price > 0 && high > 0. && high >= value * price as f64) {
+            damage.push((-high, price, g));
+            if price > 0 && high > 0. {
+                paid.push((-high / price as f64, price, g))
+            }
+        } else {
+            rejected.insert(g);
+        }
+    }
+    let mut rows = vec![job.original];
+    for objective in [damage, paid] {
+        if let Some((_, _, g)) = objective
+            .into_iter()
+            .min_by(|a, b| a.partial_cmp(b).unwrap())
+        {
+            rows.push(g)
+        }
+    }
+    rows.extend(reserved);
+    rows.extend(pool.into_iter().filter(|g| !rejected.contains(g)));
+    let mut seen = HashSet::new();
+    rows.retain(|g| seen.insert(*g));
+    rows.truncate(model.limit);
+    encode(&(rows, rejected.len()))
+}

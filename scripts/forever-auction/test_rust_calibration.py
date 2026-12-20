@@ -80,3 +80,23 @@ class Calibration(TestCase):
             actual=job.quick(job.options,fitted,{},30,model.with_curves(rows))
             expected=market_search.quick_baskets(player,book,opts,fitted,100,30,{},model.with_curves(rows))
             self.assertEqual(expected,actual)
+
+    def test_reserved_swaps_and_two_objective_screen(self):
+        from stat_curves import Curve, RATINGS
+        from stat_corners import Corners
+        from test_gear_core import market
+        for seed in range(8):
+            player,book,opts=market(seed,70,seed%2==1)
+            weights={0:1.55,1:2.33}
+            errors={0:.01,1:0.}
+            if seed==5:
+                weights[1]=-.2
+            curves=(Curve(0,((0,0),(7,5),(100,5)),("rising","plateau"),(0,.1,.4)),)
+            model=Corners(((0,0,100),(1,0,150)),(100.,180.,270.,380.),curves)
+            limit=24
+            with gear_core.prepare(player,book,list(opts),70) as job:
+                fitted,_=job.fit(model,curves,weights,errors,{},limit,RATINGS)
+                pool=job.quick(job.options,weights,{},48,None)
+                ranked=stat_corners.boundary_swaps(player,book,70,opts,model,limit)
+                expected=stat_corners.screen(player,book,70,pool,weights,model,100.,limit,ranked,errors=errors)
+                self.assertEqual(expected,job.screen(job.options,pool,100.))
