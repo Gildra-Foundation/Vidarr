@@ -674,6 +674,9 @@ pub fn dispatch(op: u32, config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
         12 => forecast::install(&job, data),
         13 => forecast::preview(&job, parse(data)?),
         14 => forecast::screen(&job, data),
+        15 => forecast::swaps::preview(&job, data),
+        16 => forecast::swaps::refine(&job, data),
+        17 => forecast::swaps::canonical(&job, data),
         _ => Err("Unknown market operation"),
     }
 }

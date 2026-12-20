@@ -316,7 +316,7 @@ def _search(scorer, document, request, player, book, budget, native, options, st
         if publish and (not resume or stage in ("simulate","compare","sets","done")):
             publish(status)
     event("profile")
-    battles = Battles(scorer,player,weight_cache,counts)
+    battles = Battles(scorer,player,weight_cache,counts,native)
     baseline = battles.measure([player.original],iterations)[0]
     mean = gear_core.mean if native else statistics.mean
     base_dps = mean(baseline)
@@ -442,9 +442,17 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                         continue
                     if player.valid(gear) and player.receipt(gear,book,budget) is not None:
                         pool.append(gear)
+        elif native:
+            pool,probes = native.preview(domain,(mode=="quick" or replay_quick) and iterations>100)
+            if probes:
+                scores = []
+                for start in range(0,len(probes),WINDOW):
+                    event("simulate" if replay_quick else "weights")
+                    measured = battles.measure(probes[start:start+WINDOW],iterations if replay_quick else 32)
+                    scores.extend(row[:32] for row in measured)
+                pool = native.refine(pool,probes,baseline,scores)
         else:
-            if not native:
-                reserved = stat_corners.boundary_swaps(player,book,budget,domain,model,limit)
+            reserved = stat_corners.boundary_swaps(player,book,budget,domain,model,limit)
             # Keep both beams. A local slope can miss a strong purchase after other swaps.
             pool = list(dict.fromkeys(g for pair in zip_longest(propose(fitted,model),propose(weights))
                                       for g in pair if g is not None))

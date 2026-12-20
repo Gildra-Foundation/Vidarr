@@ -67,7 +67,8 @@ def canonical(gear,catalog):
 
 
 class Battles:
-    def __init__(self,scorer,player,cache,counts):
+    def __init__(self,scorer,player,cache,counts,native=None):
+        self.native = native
         self.scorer,self.player,self.counts = scorer,player,counts
         self.cache = cache if hasattr(cache,"get_fights") else None
         self.local = OrderedDict()
@@ -91,12 +92,15 @@ class Battles:
         progressive = self.continue_rounds and encounter is None
         unique = {}
         keys = []
-        for gear in gears:
-            normalized = canonical(gear,self.player.catalog)
+        normalized_gears = (self.native.canonical(gears) if self.native else
+                            [canonical(gear,self.player.catalog) for gear in gears])
+        by_key = {}
+        for gear,normalized in zip(gears,normalized_gears,strict=True):
             data = [iterations,encounter,[x.proto() for x in normalized]]
             key = hashlib.sha256(self.profile+json.dumps(data,sort_keys=True,separators=(",",":")).encode()).hexdigest()
             keys.append(key)
             unique.setdefault(key,gear)
+            by_key[key] = normalized
         ready = {k:self.local[k] for k in unique if k in self.local}
         if self.cache:
             ready.update(self.cache.get_fights([k for k in unique if k not in ready]))
@@ -106,7 +110,7 @@ class Battles:
         for key in missing:
             req, actor = fork_player(self.player.request)
             req["simOptions"] = req["simOptions"].copy()
-            prefix = self.prefixes.get(canonical(unique[key],self.player.catalog), ()) if progressive else ()
+            prefix = self.prefixes.get(by_key[key], ()) if progressive else ()
             offset = len(prefix) if len(prefix) < iterations else 0
             if offset:
                 prefixes[key] = prefix
@@ -138,8 +142,8 @@ class Battles:
             ready.update(samples)
             self.counts["batches"] += 1
         if progressive and iterations in (32,100):
-            for key,gear in unique.items():
-                self.prefixes[canonical(gear,self.player.catalog)] = ready[key]
+            for key in unique:
+                self.prefixes[by_key[key]] = ready[key]
         self.counts["simulationFights"] += len(missing)*iterations-sum(map(len,prefixes.values()))
         self.counts["cacheHits"] += len(keys)-len(missing)
         self.local.update(ready)

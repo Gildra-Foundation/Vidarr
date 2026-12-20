@@ -380,13 +380,28 @@ class Prepared(Market):
                                                own=options is not self.options))
         return [self._gear(result[i:i+N]) for i in range(0, len(result), N)]
 
+    def _ids(self, gears):
+        return [list(map(self.ids.__getitem__, g)) for g in gears]
+
+    def canonical(self, gears):
+        rows = exchange(17,self.handle,self._ids(gears))
+        return list(map(self._gear,rows))
+
+    def preview(self, options, refine):
+        pool,probes = exchange(15,self.handle,(options is not self.options,refine))
+        return list(map(self._gear,pool)),list(map(self._gear,probes))
+
+    def refine(self, pool, probes, baseline, scores):
+        data = dict(pool=self._ids(pool),probes=self._ids(probes),baseline=baseline[:32],scores=scores)
+        return list(map(self._gear,exchange(16,self.handle,data)))
+
     def screen(self, options, pool, baseline, reserve=True):
-        candidates = [list(map(self.ids.__getitem__, gear)) for gear in pool]
+        candidates = self._ids(pool)
         rows,cut = exchange(14,self.handle,(options is not self.options,reserve,baseline,candidates))
         return [self._gear(row) for row in rows],cut
 
     def receipts(self, gears):
-        rows = [list(map(self.ids.__getitem__, gear)) for gear in gears]
+        rows = self._ids(gears)
         return [Invoice(*row) for row in exchange(6, self.handle, rows)]
 
 

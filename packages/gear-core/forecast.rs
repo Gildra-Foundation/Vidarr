@@ -1,6 +1,8 @@
 //! Fit the joint DPS surface once and retain the same calibrated response
 //! across purchased gear, owned upgrades, and a resumed preview.
 use super::*;
+#[path = "swaps.rs"]
+pub(super) mod swaps;
 use crate::curves::{Axis, Curve as Response};
 use crate::fights::mean;
 
