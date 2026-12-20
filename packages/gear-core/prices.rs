@@ -212,3 +212,54 @@ pub fn offers(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(n)
 }
+
+// Renew a saved recommendation only if every line still has an exact
+// receipt and the whole shopping basket fits into the current budget.
+pub fn renewed(amounts: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[items, budget] = args else {
+        return Err(());
+    };
+    let (Ok(mut total), Ok(cap)) = (integer(items), integer(budget)) else {
+        return error(out, -1.);
+    };
+    for &amount in amounts {
+        let Ok(line) = integer(amount) else {
+            return error(out, -1.);
+        };
+        total = total.saturating_add(line);
+    }
+    *out.first_mut().ok_or(())? = if total <= cap { total as f64 } else { -1. };
+    Ok(1)
+}
+
+// This legacy quote-only route groups requests in first-seen order.
+// Sharing a SKU also shares the available stock.
+pub fn requested(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[items, budget] = args else {
+        return Err(());
+    };
+    if rows.len() % 3 != 0 || out.len() < 1 + 2 * (rows.len() / 3) {
+        return Err(());
+    }
+    let mut positions = std::collections::HashMap::new();
+    let mut size = 1;
+    out[0] = u8::from(rows.is_empty() && items <= budget) as f64;
+    for row in rows.chunks_exact(3) {
+        let (Ok(sku), Ok(count), true) = (positive(row[0]), positive(row[1]), row[2] == 1.) else {
+            return error(out, -1.);
+        };
+        let j = *positions.entry(sku).or_insert_with(|| {
+            let i = size;
+            out[i] = row[0];
+            out[i + 1] = 0.;
+            size += 2;
+            i + 1
+        });
+        let total = out[j] as u64 + count;
+        if total >= 1 << 53 {
+            return error(out, -2.);
+        }
+        out[j] = total as f64;
+    }
+    Ok(size)
+}

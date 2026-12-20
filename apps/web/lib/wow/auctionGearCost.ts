@@ -14,18 +14,24 @@ export function exactCommodityCost(ladder: readonly (readonly [number, number])[
 export function auctionGearCostBreakdown(options: AuctionGearOption[], requested: readonly EnhancementRequest[], prices: ExactCommodityPrices, budgetCopper: number) {
   if (!Number.isSafeInteger(budgetCopper) || budgetCopper < 0) throw new Error("invalid_budget");
   const itemsCopper = auctionPlanCost(options);
-  const quantities = new Map<number, number>();
+  const rows = new Float64Array(3*requested.length);
+  let p = 0;
   for (const request of requested) {
-    if (!Number.isSafeInteger(request.itemId) || request.itemId <= 0 || !Number.isSafeInteger(request.quantity) || request.quantity <= 0 || !["gem", "enchant"].includes(request.kind)) throw new Error("invalid_enhancement_request");
-    const quantity = (quantities.get(request.itemId) ?? 0) + request.quantity;
-    if (!Number.isSafeInteger(quantity)) throw new Error("invalid_commodity_quantity");
-    quantities.set(request.itemId, quantity);
+    rows[p++] = numericField(request.itemId);
+    rows[p++] = numericField(request.quantity);
+    rows[p++] = Number(request.kind === "gem" || request.kind === "enchant");
   }
-  const enhancements = [...quantities].map(([itemId, quantity]) => ({ itemId, quantity,
-    quotedCopper: prices[itemId] ? exactCommodityCost(prices[itemId].ladder, quantity) : null,
-    compatibility: "unverified" as const }));
+  const totals = gearNumbers(83,rows,[itemsCopper,budgetCopper],1+2*requested.length);
+  if (totals[0] < 0) throw new Error(totals[0] === -1 ? "invalid_enhancement_request" : "invalid_commodity_quantity");
+  const enhancements = [];
+  for (let i=1;i<totals.length;i+=2) {
+    const itemId = totals[i], quantity = totals[i+1];
+    enhancements.push({ itemId, quantity,
+      quotedCopper: prices[itemId] ? exactCommodityCost(prices[itemId].ladder, quantity) : null,
+      compatibility: "unverified" as const });
+  }
   return { itemsCopper, enhancements, totalCopper: requested.length ? null : itemsCopper,
-    budgetCertified: !requested.length && itemsCopper <= budgetCopper,
+    budgetCertified: Boolean(totals[0]),
     coverage: requested.length ? "enhancement_compatibility_unverified" as const : "items_only" as const,
     ownedImprovementPolicy: "preserve_installed_no_inventory_credit" as const };
 }
