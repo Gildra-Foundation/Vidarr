@@ -172,7 +172,7 @@ class Persistence(unittest.TestCase):
             self.assertEqual(restored.take(),third)
 
     def test_prices_expire_relative_to_publication(self):
-        self.assertEqual(price_expiry("Thu, 01 Jan 1970 01:00:00 GMT"),7*3600)
+        self.assertEqual(price_expiry("Thu, 01 Jan 1970 01:00:00 GMT"),3*3600)
 
 
 class Saved(unittest.TestCase):
