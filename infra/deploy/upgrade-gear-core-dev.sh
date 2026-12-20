@@ -13,7 +13,7 @@ image=$(docker inspect -f '{{.Image}}' "$container")
 git diff --exit-code --quiet "$old" "$rev" -- scripts/forever-auction \
   apps/web/data/wow/forever/picker-effects.json infra/deploy/compose.forever-auction-dev.yml \
   ':!scripts/forever-auction/gear_core.py' ':!scripts/forever-auction/market_search.py' \
-  ':!scripts/forever-auction/serve_market.py' ':!scripts/forever-auction/test_*.py' \
+  ':!scripts/forever-auction/serve_market.py' ':!scripts/forever-auction/live_market.py' ':!scripts/forever-auction/test_*.py' \
   ':!scripts/forever-auction/auctions.py' ':!scripts/forever-auction/improvements.py' \
   ':!scripts/forever-auction/combat_batches.py' ':!scripts/forever-auction/market_jobs.py' \
   ':!scripts/forever-auction/owned_items.py' ':!scripts/forever-auction/player_gear.py' \
