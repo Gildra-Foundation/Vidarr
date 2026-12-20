@@ -142,3 +142,90 @@ pub fn cheaper(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     *out.first_mut().ok_or(())? = skip as u8 as f64;
     Ok(1)
 }
+
+// Precompute each certified enchant/gem pairing once. Rows contain the
+// rating coordinate and already rounded amount from the pinned DBC.
+pub fn matrix(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[n] = args else { return Err(()) };
+    let n = index(n)?;
+    if data.len() % 2 != 0 || n > data.len() / 2 {
+        return Err(());
+    }
+    let (enchants, gems) = data.split_at(2 * n);
+    let len = enchants.len().checked_mul(gems.len()).ok_or(())?;
+    if len > out.len() {
+        return Err(());
+    }
+    out[..len].fill(0.);
+    let mut rows = out[..len].chunks_exact_mut(4);
+    for e in enchants.chunks_exact(2) {
+        for g in gems.chunks_exact(2) {
+            let row = rows.next().ok_or(())?;
+            for effect in [e, g] {
+                *row.get_mut(index(effect[0])?).ok_or(())? += integer(effect[1])? as f64;
+            }
+        }
+    }
+    Ok(len)
+}
+
+// The score cache needs integer totals and the sorted multiset of
+// descriptions. Never replace a color count with a mere presence bit.
+pub fn totals(data: &[f64], out: &mut [f64]) -> Result<usize> {
+    if data.len() % 5 != 0 || out.len() < 4 + data.len() / 5 {
+        return Err(());
+    }
+    out[..4].fill(0.);
+    let mut count = 4;
+    for row in data.chunks_exact(5) {
+        for j in 0..4 {
+            out[j] += integer(row[j])? as f64;
+            integer(out[j])?;
+        }
+        if row[4] != 0. {
+            out[count] = integer(row[4])? as f64;
+            count += 1;
+        }
+    }
+    out[4..count].sort_unstable_by(f64::total_cmp);
+    Ok(count)
+}
+
+// A pair of scrolls adds at most 58 in one coordinate. The legacy scroll
+// code has the opposite byte order to the joint jewelry index, by design.
+pub fn scrolls(data: &[f64], out: &mut [f64]) -> Result<usize> {
+    if data.len() % 2 != 0 || out.len() < data.len() / 2 {
+        return Err(());
+    }
+    for (row, dst) in data.chunks_exact(2).zip(out) {
+        let rank = index(row[0])?;
+        let (axis, amount) = if row[1] < 0. {
+            (rank % 4, 1 + rank / 4)
+        } else {
+            (rank, index(row[1])?)
+        };
+        if axis >= 4 || amount > 29 {
+            return Err(());
+        }
+        *dst = (amount << (7 * axis)) as f64;
+    }
+    Ok(data.len() / 2)
+}
+
+pub fn powers(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[count] = args else { return Err(()) };
+    let n = index(count)?;
+    if n > data.len() || out.len() < 2 {
+        return Err(());
+    }
+    let (rings, hands) = data.split_at(n);
+    out[0] = rings.iter().sum();
+    out[1] = if hands.len() == 2 {
+        hands[0] + hands[1]
+    } else {
+        0.
+    };
+    integer(out[0])?;
+    integer(out[1])?;
+    Ok(2)
+}

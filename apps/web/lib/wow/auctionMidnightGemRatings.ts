@@ -1,3 +1,4 @@
+import { gearRatingTotals } from "./auctionGearCore";
 import { isDirectRingEnchant, isEyesOfTheEagle } from "./auctionRingRatings";
 import type { OwnedAuctionGearChange } from "./auctionGearEnhancementOptimizer";
 import type { SimcGearChange } from "./gearSimulation";
@@ -105,8 +106,7 @@ export function ownedMidnightGemScore(owned: readonly OwnedAuctionGearChange[], 
         ? isDirectRingEnchant(edit.enchantId) : bareRings?.has(edit.slotType)))) return;
   }
 
-  const ratings = [0, 0, 0, 0];
-  const descriptions: number[] = [];
+  const rows: number[] = [];
   const edits = owned.slice();
   for (const slot of replaced) {
     const index = owned.findIndex(edit => edit.slotType === slot);
@@ -115,12 +115,11 @@ export function ownedMidnightGemScore(owned: readonly OwnedAuctionGearChange[], 
         edit.gems.length !== 1 || edit.gems[0].index !== 0) return;
     const gem = midnightGemRating90(edit.gems[0].itemId);
     if (!gem) return;
-    descriptions.push(gem.descriptionId);
-    for (const [axis, amount] of gem.ratings.entries()) ratings[axis] += amount;
+    rows.push(...gem.ratings,gem.descriptionId);
     edits[index] = { ...edit, gems: [{ ...edit.gems[0], itemId: 0 }] };
   }
   // Multiplicity matters to Signet of Azerothian Blessings. For a partial
   // replacement the key must also identify which original socket was kept.
-  return { edits, signature: { ratings, descriptions: descriptions.sort((a, b) => a - b),
+  return { edits, signature: { ...gearRatingTotals(rows),
     ...(replaced.length === 2 ? {slots:replaced} : {}) } };
 }

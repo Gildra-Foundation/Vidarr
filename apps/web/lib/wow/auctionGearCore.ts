@@ -313,3 +313,9 @@ export function gearMarketIndex(offers:readonly import("./auctionMarket").Auctio
   }
   return gearNumbers(70,data,[budget,offers.length],1+2*offers.length);
 }
+
+/** One four-coordinate rating vector and optional color per input row. */
+export function gearRatingTotals(rows: number[]) {
+  const values = gearNumbers(73,new Float64Array(rows),[],4+rows.length/5);
+  return { ratings:Array.from(values.subarray(0,4)),descriptions:Array.from(values.subarray(4)) };
+}
