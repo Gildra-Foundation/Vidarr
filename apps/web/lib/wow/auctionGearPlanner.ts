@@ -1,4 +1,4 @@
-import { gearDomain, gearTraversal, rankGear, gearNumbers, numericField, symbols } from "./auctionGearCore";
+import { gearDomain, gearOffers, gearTraversal, rankGear, gearNumbers, numericField, symbols } from "./auctionGearCore";
 import { auctionWeightEstimator, orderWeightedOffers, type AuctionWeightContext } from "./auctionGearWeights";
 import { auctionRingMirrorOrder } from "./auctionGearRingMirrors";
 import { ignoresItemContext } from "./gearItemModifiers";
@@ -121,14 +121,11 @@ function prepare(input: PlannerInput) {
   if (!Array.isArray(input.selectedSlots) || new Set(input.selectedSlots).size !== input.selectedSlots.length) throw new Error("invalid_equipment_slots");
   assertFreshMarket(input.market);
   const slots = [...input.selectedSlots].sort();
-  const options = input.options.filter(o => slots.includes(o.candidate.slotType) && o.candidate.eligible &&
-    o.candidate.variants.some(v => v.key === o.variantKey) && o.costCopper <= input.budgetCopper);
+  const options = gearOffers(input.options,slots,input.specId,input.budgetCopper);
   // Input identity and exhaustive assembly stay canonical. Expensive DPS work
   // follows discovery priority, which has no relationship to physical lot IDs.
   const priorityOptions = [...options];
   options.sort((a, b) => a.id.localeCompare(b.id));
-  if (new Set(options.map(o => o.id)).size !== options.length) throw new Error("invalid_auction_selection");
-  for (const option of options) auctionPlanCost([option]);
   const inputKey = createHash("sha256").update(JSON.stringify({ searchId: input.searchId, budget: input.budgetCopper,
     ...(input.objective === "value" ? { objective: "value" } : {}),
     slots, loadout: input.loadout, specId: input.specId,

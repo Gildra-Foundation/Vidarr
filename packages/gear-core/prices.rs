@@ -175,3 +175,40 @@ fn progressive_costs() {
     tiers(&[9007199254740991., 2.], &mut tiers_out).unwrap();
     assert_eq!(tiers_out, [9007199254740991., -4., -4., -4., -4.]);
 }
+
+// Validate independent offers in one pass. Equipment-only discovery checks
+// the affordable selected subset. Enhanced cursors include the entire catalog
+// in their identity, even when some offers can be pruned later on price.
+pub fn offers(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[budget, spec, enhanced] = args else {
+        return Err(());
+    };
+    if rows.len() % 10 != 0 || out.len() < rows.len() / 10 {
+        return Err(());
+    }
+    let mut ids = std::collections::HashSet::with_capacity(rows.len() / 10);
+    let mut n = 0;
+    for (i, row) in rows.chunks_exact(10).enumerate() {
+        let &[id, lot, cost, quantity, selected, allowed, variant, usable, price, valid_id] = row
+        else {
+            return Err(());
+        };
+        let candidate = selected >= 0. && allowed == 1. && variant == 1.;
+        if enhanced == 0. && !(candidate && price <= budget) {
+            continue;
+        }
+        if (enhanced == 1. && valid_id != 1.)
+            || !ids.insert(super::index(id)?)
+            || positive(lot).is_err()
+            || positive(cost).is_err()
+            || positive(quantity).is_err()
+        {
+            return error(out, -1.);
+        }
+        if candidate && (enhanced == 0. || spec == usable) {
+            out[n] = i as f64;
+            n += 1;
+        }
+    }
+    Ok(n)
+}

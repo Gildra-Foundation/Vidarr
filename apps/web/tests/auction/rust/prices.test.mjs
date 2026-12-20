@@ -50,3 +50,26 @@ test("Prepared enhancement tiers preserve stock, snapshot and deferred overflow"
   assert.deepEqual([...cache.tiers(3,2)],[-1,-1]);
   assert.throws(()=>cache.tiers(1,181),/invalid_commodity_quantity/);
 });
+
+test("Plain discovery and enhanced coverage validate different offer domains",async()=>{
+  const {searchAuctionGearOptions}=await import("../../../lib/wow/auctionGearPlanner.ts");
+  const {createAuctionGearEnhancedLoadoutIterator:create}=await import("../../../lib/wow/auctionGearEnhancedLoadouts.ts");
+  const item={id:"one",auctionId:11,costCopper:10,quantity:1,variantKey:"exact",
+    candidate:{eligible:true,itemId:31,slotType:"HEAD",inventoryType:1,itemClassId:4,itemSubclassId:4,
+      constraints:{},compatibility:{specId:72},variants:[{key:"exact",itemLevel:100,bonusIds:[]}]}};
+  const input={specId:72,selectedSlots:["HEAD"],equipment:{equipped_items:[]},loadout:[],budgetCopper:10,
+    searchId:"test",signal:new AbortController().signal,market:{sourceUpdatedAt:new Date().toISOString()},
+    simulate:async()=>({engine:"SimulationCraft test",dps:100,dpsError:1,confidence:95,iterations:100})};
+  const bad={...item,id:"outside",costCopper:11,quantity:0};
+  await searchAuctionGearOptions({...input,options:[item,bad]});
+  assert.throws(()=>create({...input,options:[item,bad]}),/invalid_auction_selection/);
+  assert.equal(create({...input,options:[{...item,costCopper:11}]}).totalAssignments,"2");
+  assert.equal(create({...input,options:[{...item,candidate:{...item.candidate,compatibility:{specId:63}}}]}).totalAssignments,"1");
+  for (const change of [{quantity:0},{costCopper:0},{auctionId:0},{costCopper:"10"},{quantity:0.5}]) {
+    const options=[{...item,...change}];
+    await assert.rejects(searchAuctionGearOptions({...input,options}),/invalid_auction_selection/);
+    assert.throws(()=>create({...input,options}),/invalid_auction_selection/);
+  }
+  await assert.rejects(searchAuctionGearOptions({...input,options:[item,item]}),/invalid_auction_selection/);
+  assert.throws(()=>create({...input,options:[item,item]}),/invalid_auction_selection/);
+});

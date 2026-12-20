@@ -1,4 +1,4 @@
-import { gearDomain, gearTraversal, gearNumbers, numericField, symbols } from "./auctionGearCore";
+import { gearDomain, gearOffers, gearTraversal, gearNumbers, numericField, symbols } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { auctionEffectGroupKey, auctionEffectGroups, cheapestAuctionEffectSelection, type AuctionEffectGroup } from "./auctionGearEffects";
 import { auctionNativeItemOptions, ignoresItemContext, validAuctionItemContext, verifiedAuctionDropCurve } from "./gearItemModifiers";
@@ -168,16 +168,9 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
   if (!Array.isArray(input.options) || !Array.isArray(input.loadout) || !input.equipment || typeof input.equipment !== "object" ||
       Array.isArray(input.equipment) || !Number.isSafeInteger(input.specId) || input.specId <= 0) throw new Error("invalid_auction_selection");
   if (!Number.isSafeInteger(input.budgetCopper) || input.budgetCopper < 0) throw new Error("invalid_budget");
-  const ids = new Set<string>();
   const options = input.options.slice().sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-  for (const option of options) {
-    if (typeof option.id !== "string" || !option.id || ids.has(option.id)) throw new Error("invalid_auction_selection");
-    ids.add(option.id);
-    auctionPlanCost([option]);
-  }
   const slotOrder = new Map<string, number>(slots.map((slot, index) => [slot, index]));
-  const eligible = options.filter(option => slotOrder.has(option.candidate.slotType) && option.candidate.eligible &&
-    option.candidate.compatibility.specId === input.specId && option.candidate.variants.some(variant => variant.key === option.variantKey));
+  const eligible = gearOffers(options,slots,input.specId,input.budgetCopper,true);
   const resolve = prepareAuctionEquipment(input,eligible,slots);
   const engine = input.engine && ignoresItemContext(input.engine) ? input.engine : undefined;
   const version = input.nativeLotGroups ?? 3;

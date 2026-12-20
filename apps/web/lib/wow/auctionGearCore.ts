@@ -210,3 +210,26 @@ export function gearReceiptRank(a:Receipt,b:Receipt|undefined,mode:keyof typeof 
   const x=a.configuration.key,y=b.configuration.key;
   return binary ? (x<y ? -1 : x>y ? 1 : 0) : x.localeCompare(y);
 }
+
+/** One validation per input page. Multi-item receipts still use joint billing. */
+export function gearOffers(options:AuctionGearOption[],slots:readonly string[],specId:number,budget:number,enhanced=false) {
+  const ids=symbols<string>();
+  const input=new Float64Array(10*options.length);
+  let p=0;
+  for (const o of options) {
+    const c=o.candidate;
+    input[p++]=ids(o.id);
+    input[p++]=numericField(o.auctionId);
+    input[p++]=numericField(o.costCopper);
+    input[p++]=numericField(o.quantity);
+    input[p++]=slots.indexOf(c.slotType);
+    input[p++]=Number(!!c.eligible);
+    input[p++]=Number(!!c.variants?.some(v=>v.key===o.variantKey));
+    input[p++]=numericField(c.compatibility?.specId);
+    input[p++]=Number(o.costCopper);
+    input[p++]=Number(typeof o.id==="string" && !!o.id);
+  }
+  const picked=gearNumbers(53,input,[budget,specId,Number(enhanced)],options.length);
+  if (picked[0]<0) throw new Error("invalid_auction_selection");
+  return Array.from(picked,i=>options[i]);
+}
