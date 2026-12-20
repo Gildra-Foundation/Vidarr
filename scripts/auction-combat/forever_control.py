@@ -91,7 +91,10 @@ def trial(args, profile, catalog, snapshot, cache, trace=None):
             "domainExhausted", "candidatesPerSlot", "cut32", "cut100")
     leaders = {key: {k: row[k] for k in ("dps","copper","gain","gainStandardError","gainPerGold")}
                for key in ("bestDps","bestValue") if (row:=result.get(key))}
-    return dict(combatCpu=round(combat_cpu()-before,4),leaders=leaders,result=digest([result[k] for k in keys]), samples=digest(engine.records),
+    if args.mode == "full" and not result["domainExhausted"]:
+        raise ValueError("Incomplete full search")
+    return dict(domainSize=result["domainSize"], exhausted=result["domainExhausted"],
+                visited=result["visited"], scored=result["scored"], combatCpu=round(combat_cpu()-before,4),leaders=leaders,result=digest([result[k] for k in keys]), samples=digest(engine.records),
                 batches=len(engine.records), series={str(n):count for n,count in engine.calls.items()},
                 marketSeconds=round(ready-start, 4), totalSeconds=round(end-start, 4),
                 stages={k: round(v, 4) for k, v in engine.elapsed.items()},
