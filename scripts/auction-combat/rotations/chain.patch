@@ -1,0 +1,27 @@
+--- a/sim/expressions.cpp
++++ b/sim/expressions.cpp
+@@ -1473,0 +1474,19 @@
++#include "chain.hpp"
++template<bool And>
++struct chain_t final : expr_t {
++  std::unique_ptr<expr_t> source;
++  expr_t *a,*b,*c;
++  explicit chain_t(std::unique_ptr<expr_t> root, expr_t* x, expr_t* y, expr_t* z)
++    : expr_t("rotation chain"),source(std::move(root)),a(x),b(y),c(z) {}
++  double evaluate() override {return rotation_chain<And>(a,b,c);}
++};
++template<bool And, class Op>
++static void fuse(std::unique_ptr<expr_t>& root) {
++  if (auto* p=dynamic_cast<Op*>(root.get())) {
++    if (auto* l=dynamic_cast<Op*>(p->left.get()))
++      root=std::make_unique<chain_t<And>>(std::move(root),l->left.get(),l->right.get(),p->right.get());
++    else if (auto* r=dynamic_cast<Op*>(p->right.get()))
++      root=std::make_unique<chain_t<And>>(std::move(root),p->left.get(),r->left.get(),r->right.get());
++  }
++}
++
+@@ -1489,0 +1509,4 @@
++  }
++  if (!analyze_further && expression) {
++    fuse<true,expression::logical_and_t>(expression);
++    fuse<false,expression::logical_or_t>(expression);
