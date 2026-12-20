@@ -13,6 +13,7 @@ mod exchange;
 mod fights;
 #[cfg(not(target_arch = "wasm32"))]
 mod forever;
+mod modifiers;
 mod prices;
 mod results;
 mod retail;
@@ -67,6 +68,7 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         27 => cursor::run(data, args, out),
         28 => prices::minima(data, args, out),
         29 => retail::walk(data, args, out, true),
+        30 => modifiers::run(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
