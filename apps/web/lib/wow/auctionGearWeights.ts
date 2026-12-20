@@ -76,7 +76,7 @@ export function auctionWeightEstimator(baseline: GearPlanSimulation, context?: A
       rows[offset+1] = Number(Boolean(worn?.effects?.length || option.customization ||
         c.constraints.setId || c.constraints.setName || !r?.nativeNoItemEffects || r.engine !== baseline.engine ||
         r.effects?.length || r.weapon || r.enhancements?.status !== "verified"));
-      rows[offset+2] = Number(Boolean(r?.enhancements?.socketCount));
+      rows[offset+2] = Number(Boolean(r?.enhancements?.status === "verified" && r.enhancements.socketCount));
       writeStats(rows,offset+3,worn?.stats);
       writeStats(rows,offset+3+columns.size,r?.stats);
       offset += stride;
