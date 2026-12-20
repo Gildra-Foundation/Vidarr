@@ -24,3 +24,21 @@ class PerSlotRawStat(unittest.TestCase):
             with self.assertRaises(ValueError):
                 perturb(request,stat,amount,slot)
         self.assertEqual(original,request)
+
+    def test_trials_share_only_read_only_data(self):
+        from market_search import weapon_perturb
+        def player_of(value):
+            return value["raid"]["parties"][0]["players"][0]
+        player = {"rotation":{"priorityList":[{}]}, "bonusStats":{"stats":[3],"pseudoStats":[7]},
+                  "equipment":{"items":[{"id":42},{"id":42},{}]}}
+        request = {"raid":{"parties":[{"players":[player,{}]},{}]}, "simOptions":{"iterations":5}}
+        original = copy.deepcopy(request)
+        a = perturb(request,0,4)
+        b = weapon_perturb(a,0,5)
+        c = perturb(b,2,7,1)
+        self.assertIs(player_of(c)["rotation"],player["rotation"])
+        self.assertEqual(player_of(a)["bonusStats"]["pseudoStats"],[7])
+        self.assertEqual(player_of(b)["bonusStats"]["pseudoStats"][0],12)
+        self.assertEqual(player_of(b)["equipment"],player["equipment"])
+        self.assertEqual(player_of(c)["bonusStats"]["stats"][0],7)
+        self.assertEqual(original,request)

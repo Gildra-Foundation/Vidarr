@@ -8,7 +8,7 @@ import json
 import math
 import statistics
 
-from reference_calibrate import Reference
+from reference_calibrate import Reference, fork_player
 
 WINDOW = 12
 
@@ -83,8 +83,8 @@ class Battles:
         )
         # measure replaces the entire item vector. Keep all other combat
         # inputs, and hash the actual target equipment separately below.
-        context = deepcopy(player.request)
-        context["raid"]["parties"][0]["players"][0]["equipment"]["items"] = []
+        context, actor = fork_player(player.request)
+        actor["equipment"] = dict(actor["equipment"], items=[])
         self.profile = hashlib.sha256(json.dumps(context,sort_keys=True,separators=(",",":")).encode()).digest()
 
     def measure(self, gears, iterations, encounter=None):
@@ -104,14 +104,15 @@ class Battles:
         requests = []
         prefixes = {}
         for key in missing:
-            req = deepcopy(self.player.request)
+            req, actor = fork_player(self.player.request)
+            req["simOptions"] = req["simOptions"].copy()
             prefix = self.prefixes.get(canonical(unique[key],self.player.catalog), ()) if progressive else ()
             offset = len(prefix) if len(prefix) < iterations else 0
             if offset:
                 prefixes[key] = prefix
                 req["simOptions"]["randomSeed"] = str(int(req["simOptions"]["randomSeed"])+offset)
             req["simOptions"]["iterations"] = iterations-offset
-            req["raid"]["parties"][0]["players"][0]["equipment"]["items"] = [x.proto() for x in unique[key]]
+            actor["equipment"] = dict(actor["equipment"], items=[x.proto() for x in unique[key]])
             if encounter is not None:
                 req["encounter"] = deepcopy(encounter)
             requests.append(req)

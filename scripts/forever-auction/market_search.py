@@ -19,7 +19,7 @@ import time
 
 from auctions import Buyouts, COPPER_PER_GOLD
 from player_gear import EMPTY, PlayerGear, SLOTS, Worn
-from reference_calibrate import FIELDS, perturb
+from reference_calibrate import FIELDS, fork_player, perturb
 from loot_sources import changes_for
 from inventory import WOWSIMS
 import raid_engine
@@ -81,9 +81,9 @@ WEAPON_FIELDS = tuple((name,i) for i,name in enumerate(SLOTS[14:17]))
 
 
 def weapon_perturb(request,index,step):
-    trial = deepcopy(request)
-    player = trial["raid"]["parties"][0]["players"][0]
-    pseudo = player.setdefault("bonusStats",{}).setdefault("pseudoStats",[])
+    trial, player = fork_player(request)
+    bonus = player["bonusStats"] = player.get("bonusStats", {}).copy()
+    pseudo = bonus["pseudoStats"] = list(bonus.get("pseudoStats", ()))
     # The upstream engine reads indexed pseudo stats for hand DPS, skill and six schools.
     pseudo.extend([0]*(40-len(pseudo)))
     pseudo[index] += step
