@@ -18,6 +18,7 @@ import threading
 
 from auctions import COPPER_PER_GOLD
 from combat_batches import CombatPool
+from gear_core import pin_catalog
 from encounters import settings
 from improvements import market_book
 from live_market import LiveMarket, price_expiry
@@ -431,6 +432,14 @@ def purchases_current(result,original,current):
     return True
 
 
+def ordinary_catalog(catalog):
+    # The legacy combat binary cannot equip these new items.
+    effects = raid_engine.raid_effects()
+    for item in effects["items"] + effects["owned"]:
+        catalog.items.pop(item["id"], None)
+    return catalog
+
+
 def work(job,prepared=None):
     state = Path(os.environ["FOREVER_STATE"])
     revision = (HERE/"REVISION").read_text().strip()
@@ -472,11 +481,8 @@ def work(job,prepared=None):
         if raid_engine.required(body):
             bundle = raid_engine.BUNDLE
             catalog = prepared[1] if prepared else raid_engine.combat_catalog(bundle, catalog)
-        else:
-            # The legacy combat binary cannot equip these new items.
-            effects = raid_engine.raid_effects()
-            for item in effects["items"] + effects["owned"]:
-                catalog.items.pop(item["id"], None)
+        elif not prepared:
+            ordinary_catalog(catalog)
         book = market_book(snap,catalog,enhanced,encoded=encoded)
         del encoded
         if source!="market":
@@ -671,9 +677,11 @@ def supervise(jobs):
 if __name__=="__main__":
     if sys.argv[1]=="--standby":
         base=MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
-        prepared=(base,raid_engine.combat_catalog(raid_engine.BUNDLE,base))
-        job=sys.stdin.readline().strip()
-        if job:
-            work(job,prepared)
+        raid=raid_engine.combat_catalog(raid_engine.BUNDLE,base)
+        ordinary_catalog(base)
+        with pin_catalog(base), pin_catalog(raid):
+            job=sys.stdin.readline().strip()
+            if job:
+                work(job,(base,raid))
     else:
         work(sys.argv[1])

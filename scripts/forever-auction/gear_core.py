@@ -82,9 +82,36 @@ class LotSpan:
             yield Lot(*_LOT.unpack_from(self.data, self.offset + i*_LOT.size))
 
 
-def buyouts(snapshot, catalog):
-    config = dict(items={k: [list(v.get("scalingOptions", {})), v.get("randomSuffixOptions", [])]
+def _database(catalog):
+    return dict(items=catalog.items, suffixes=catalog.suffixes, enchants=catalog.enchants)
+
+
+@contextmanager
+def pin_catalog(catalog):
+    """Prepare a reviewed immutable combat database before taking a job."""
+    if not library():
+        yield
+        return
+    if hasattr(catalog, "gear_handle"):
+        raise RuntimeError("Catalog is already pinned")
+    handle = exchange(7, None, _database(catalog))
+    try:
+        catalog.gear_handle = handle
+        catalog.gear_index = json.dumps(_index(catalog), separators=(",", ":")).encode()
+        yield
+    finally:
+        vars(catalog).pop("gear_index", None)
+        vars(catalog).pop("gear_handle", None)
+        exchange(8, handle, None)
+
+
+def _index(catalog):
+    return dict(items={k: [list(v.get("scalingOptions", {})), v.get("randomSuffixOptions", [])]
                          for k, v in catalog.items.items()}, suffixes=list(catalog.suffixes))
+
+
+def buyouts(snapshot, catalog):
+    config = getattr(catalog, "gear_index", None) or _index(catalog)
     raw = exchange(1, config, snapshot)
     cursor = 8 + _LENGTH.unpack_from(raw, 4)[0]
     book = Buyouts([])
@@ -304,7 +331,7 @@ def prepare(player, book, slots, budget, allowed=None):
     config = dict(budget=budget, rules=player.rules, faction=player.faction, dual=player.dual_wield,
                   professions=list(player.professions), enchanting=RULES["professions"]["Enchanting"],
                   original=list(map(worn, player.original)), owned=[(worn(w),n) for w,n in player.owned.items()],
-                  items=player.catalog.items, suffixes=player.catalog.suffixes, enchants=player.catalog.enchants,
+                  db=getattr(player.catalog, "gear_handle", None) or _database(player.catalog),
                   drops=list(map(key, book.drops)), slots=list(slots), lots=extras,
                   effects=improvements.effects if improvements else {}, prices=improvements.prices if improvements else {},
                   allowed=None if allowed is None else {s:list(map(key, allowed[s])) for s in slots})

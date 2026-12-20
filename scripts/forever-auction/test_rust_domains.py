@@ -54,3 +54,17 @@ class Domains(TestCase):
         player.catalog.suffixes[6] = dict(id=6, stats=[-1000, 1000, 5000])
         book.drops[Worn(2,6).variant] = [{}]
         self.compare(player,book,[4,6],100)
+
+    def test_pinned_databases_are_independent_and_released(self):
+        a,b = market(7,100),market(2,100)
+        one,two = a[0].catalog,b[0].catalog
+        with gear_core.pin_catalog(one), gear_core.pin_catalog(two):
+            self.assertNotEqual(one.gear_handle, two.gear_handle)
+            for player,book,opts in (a,b,a):
+                self.compare(player,book,list(opts),100)
+            closed=one.gear_handle
+        self.assertFalse(hasattr(one,'gear_handle'))
+        self.assertFalse(hasattr(two,'gear_handle'))
+        one.gear_handle=closed
+        with self.assertRaises(ValueError), gear_core.prepare(a[0],a[1],list(a[2]),100):
+            self.fail("A closed catalog must not fall back to stale data")

@@ -39,12 +39,39 @@ struct Input {
     slots: Vec<usize>,
     allowed: Option<HashMap<usize, HashSet<Variant>>>,
     drops: Vec<Variant>,
-    items: HashMap<u64, Value>,
-    suffixes: HashMap<u64, Value>,
-    enchants: HashMap<u64, Vec<Value>>,
+    #[serde(deserialize_with = "database")]
+    db: Arc<Database>,
     effects: HashMap<u64, Value>,
     prices: HashMap<u64, Offers>,
     lots: Vec<(Variant, Offers)>,
+}
+
+#[derive(Deserialize)]
+struct Database {
+    items: HashMap<u64, Value>,
+    suffixes: HashMap<u64, Value>,
+    enchants: HashMap<u64, Vec<Value>>,
+}
+
+static CATALOGS: LazyLock<Mutex<HashMap<u64, Arc<Database>>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
+fn database<'de, D: serde::Deserializer<'de>>(
+    reader: D,
+) -> std::result::Result<Arc<Database>, D::Error> {
+    use serde::de::Error;
+    let raw = <&serde_json::value::RawValue>::deserialize(reader)?.get();
+    if raw.starts_with('{') {
+        return serde_json::from_str(raw)
+            .map(Arc::new)
+            .map_err(Error::custom);
+    }
+    let id = raw.parse::<u64>().map_err(Error::custom)?;
+    CATALOGS
+        .lock()
+        .map_err(|_| Error::custom("Catalog unavailable"))?
+        .get(&id)
+        .cloned()
+        .ok_or_else(|| Error::custom("Unknown catalog"))
 }
 
 fn present(v: &Value) -> bool {
@@ -151,7 +178,7 @@ impl Input {
             }
         }
         let mut add = |w: Worn| -> Check<()> {
-            let item = self.items.get(&w.0).ok_or("Unknown item")?;
+            let item = self.db.items.get(&w.0).ok_or("Unknown item")?;
             for s in self.slots_for(item) {
                 if let Some(set) = choices.get_mut(&s) {
                     if self.allowed.as_ref().is_none_or(|by_slot| {
@@ -176,7 +203,8 @@ impl Input {
         }
         if choices.get(&14).is_some_and(|items| {
             items.iter().any(|w| {
-                self.items
+                self.db
+                    .items
                     .get(&w.0)
                     .is_some_and(|item| item["handType"] == 4)
             })
@@ -196,7 +224,8 @@ impl Input {
                         self.effects
                             .iter()
                             .filter(|(p, e)| {
-                                self.prices[p][0].0 <= self.budget && self.fits(e, &self.items[&id])
+                                self.prices[p][0].0 <= self.budget
+                                    && self.fits(e, &self.db.items[&id])
                             })
                             .map(|(_, e)| number(&e["effectId"]))
                             .collect::<Vec<_>>()
@@ -237,12 +266,12 @@ impl Stats {
                 ..Self::default()
             });
         }
-        let item = &input.items[&w.0];
+        let item = &input.db.items[&w.0];
         let base = &item["scalingOptions"]["0"];
         let suffix = if w.1 == 0 {
             &Value::Null
         } else {
-            input.suffixes.get(&w.1).ok_or("Unknown random suffix")?
+            input.db.suffixes.get(&w.1).ok_or("Unknown random suffix")?
         };
         let simple = !any(
             item,
@@ -285,6 +314,7 @@ impl Stats {
         }
         if w.2 != 0 {
             let effect = input
+                .db
                 .enchants
                 .get(&w.2)
                 .and_then(|list| list.iter().find(|e| input.fits(e, item)))
@@ -407,7 +437,7 @@ impl Prepared {
                     .as_ref()
                     .map_or(-1., |q| q.0.min(cap as u128) as f64)
             };
-            let item = input.items.get(&w.0).unwrap_or(&Value::Null);
+            let item = input.db.items.get(&w.0).unwrap_or(&Value::Null);
             let scale = &item["scalingOptions"]["0"];
             let special = any(item, &["itemEffects", "setId", "procRate"]);
             let product = if w.2 == 0 {
@@ -583,6 +613,23 @@ fn lookup(id: u64) -> Check<Arc<Prepared>> {
         .ok_or("Closed market")
 }
 pub fn dispatch(op: u32, config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
+    if op == 7 {
+        let db: Database = parse(data)?;
+        let id = NEXT.fetch_add(1, AtomicOrder::Relaxed);
+        CATALOGS
+            .lock()
+            .map_err(|_| "Catalog unavailable")?
+            .insert(id, Arc::new(db));
+        return encode(&id);
+    }
+    if op == 8 {
+        let id: u64 = parse(config)?;
+        CATALOGS
+            .lock()
+            .map_err(|_| "Catalog unavailable")?
+            .remove(&id);
+        return encode(&());
+    }
     if op == 2 {
         let (job, items, domains) = Prepared::build(parse(config)?, data)?;
         let id = NEXT.fetch_add(1, AtomicOrder::Relaxed);

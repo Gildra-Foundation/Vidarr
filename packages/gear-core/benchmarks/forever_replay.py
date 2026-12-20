@@ -53,6 +53,7 @@ def main():
     parser.add_argument("--record", type=Path, help="WoWSims score executable")
     parser.add_argument("--repeat", type=int, default=5)
     parser.add_argument("--pinned", action="store_true", help="Pass the bytes already saved in the queue")
+    parser.add_argument("--standby", action="store_true", help="Preload the immutable catalog like the DEV standby process")
     parser.add_argument("--case", choices=["all", "neck", "paid"], default="all")
     args = parser.parse_args()
     if args.repeat < 1:
@@ -78,7 +79,11 @@ def main():
         if data["inputs"] != fingerprint([profile, params, snapshot]):
             raise ValueError("Wrong market, search parameters or profile")
     times = []
-    with CombatPool(args.record) if args.record else nullcontext() as engine:
+    if args.standby:
+        from gear_core import pin_catalog
+    begin = time.perf_counter()
+    with (pin_catalog(catalog) if args.standby else nullcontext()), (CombatPool(args.record) if args.record else nullcontext()) as engine:
+        prepared = time.perf_counter() - begin
         for i in range(1 if args.record else 1 + args.repeat):
             scorer = Fights(engine, data["batches"])
             start = time.perf_counter()
@@ -102,7 +107,7 @@ def main():
             if args.record or i:
                 times.append([ready-start, end-ready-scorer.seconds, scorer.seconds, end-start])
     labels = ["bookMs", "searchMs", "scorerIncludingTraceMs", "totalMs"]
-    print(json.dumps(dict(case=args.case, batches=scorer.calls, fights=result["simulationFights"],
+    print(json.dumps(dict(case=args.case, catalogStartupMs=round(prepared*1000,3), batches=scorer.calls, fights=result["simulationFights"],
                           results=fingerprint(actual), lots=len(snapshot["auctions"]), trials=len(times),
                           **{k: round(statistics.median(v)*1000, 3) for k,v in zip(labels,zip(*times))})))
 
