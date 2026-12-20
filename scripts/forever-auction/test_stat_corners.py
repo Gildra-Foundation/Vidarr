@@ -45,6 +45,24 @@ class StatCorners(unittest.TestCase):
         return run(self.engine,self.profile,self.catalog,self.book,1,kwargs.pop("budget",100),
                    slots=[10],**kwargs)
 
+    def test_same_joint_points_across_changed_auction_limits(self):
+        with tempfile.TemporaryDirectory() as state:
+            jobs=Jobs(state)
+            jobs.initialize()
+            cache=WeightCache(jobs,"alice","build")
+            def measure(hi,store):
+                return calibrate(self.engine,dict(self.profile,simOptions={}),
+                    ((0,0,hi),(1,-5,6),(2,0,4)),"mage",store,lambda *_:None,with_cost=True)
+            self.assertEqual(measure(5,cache)[3],768)
+            self.engine.points.clear()
+            model,_,reused,cost=measure(9,cache)
+            self.assertFalse(reused)
+            self.assertEqual(cost,384)
+            self.assertEqual(len(self.engine.points),4)
+            self.assertTrue(all(x==9 for x,y,z in self.engine.points))
+            self.assertEqual(model,measure(9,None)[0])
+            self.assertEqual(measure(9,cache)[2:],(True,0))
+
     def test_factorial_contrasts_and_conditional_gain(self):
         before = deepcopy(self.profile)
         model,_,_ = calibrate(self.engine,dict(self.profile,simOptions={}),

@@ -9,9 +9,8 @@ import math
 import statistics
 import gear_core
 
-from combat_batches import batch
 from reference_calibrate import FIELDS, perturb
-from stat_curves import MAX_AXES, RATINGS
+from stat_curves import MAX_AXES, RATINGS, _sample_window
 
 CORNER_SEED = 5691873
 CORNER_FIGHTS = 96
@@ -159,7 +158,8 @@ class Corners:
         return joint
 
 
-def calibrate(scorer, request, axes, profile, cache, progress):
+def calibrate(scorer, request, axes, profile, cache, progress, *, with_cost=False):
+    cost = 0
     points = list(product(*[(lo,hi) for _,lo,hi in axes]))
     contract = [profile,axes,CORNER_SEED,CORNER_FIGHTS]
     key = "corners-v1:"+hashlib.sha256(json.dumps(contract,separators=(",",":")).encode()).hexdigest()
@@ -178,13 +178,16 @@ def calibrate(scorer, request, axes, profile, cache, progress):
         for start in range(0,len(trials),2):
             progress(start,len(points))
             average = gear_core.mean if gear_core.library() else statistics.mean
-            means.extend(average(scores) for scores in batch(scorer,trials[start:start+2]))
+            samples, charged = _sample_window(scorer,trials[start:start+2],cache,profile,CORNER_FIGHTS)
+            cost += charged
+            means.extend(average(scores) for scores in samples)
         if len(means)!=len(points) or not all(map(math.isfinite,means)):
             raise ValueError("Incomplete stat calibration")
         if cache:
             cache.put_weights(key,means)
     progress(len(points),len(points))
-    return Corners(axes,tuple(means)),key,reused
+    result = Corners(axes,tuple(means)),key,reused
+    return (*result,cost) if with_cost else result
 
 
 def interactions(player, model, fitted):

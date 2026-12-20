@@ -425,8 +425,8 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                 completed = 0 if status["weightsReused"] else len(fields)*len(WEIGHT_STEPS)*len(WEIGHT_SEEDS)
                 status.update(weightsDone=completed+done,weightsTotal=completed+total)
                 event("weights")
-            model,key,reused = stat_corners.calibrate(
-                scorer,player.request,axes,digest,weight_cache,corner_progress)
+            model,key,reused,corner_cost = stat_corners.calibrate(
+                scorer,player.request,axes,digest,weight_cache,corner_progress,with_cost=True)
             def curve_progress(done,total):
                 corner_progress(len(model.means)+done,len(model.means)+total)
             curves,curve_key,curve_reused,cost = stat_curves.calibrate(
@@ -442,7 +442,7 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                           statCurves=[dict(c.record(),stat=stat_corners.NAMES[c.stat],applied=active,
                                            observedBreakpoints=knots) for c,(active,knots) in zip(curves,labels,strict=True)])
             status.update(cornerProfile=key,cornersReused=reused,
-                          cornerFights=0 if reused else len(model.means)*stat_corners.CORNER_FIGHTS,
+                          cornerFights=corner_cost,
                           cornerWeights=[dict(stat=stat_corners.NAMES[i],low=lo,high=hi,dpsPerUnit=fitted[i])
                                          for i,lo,hi in axes])
 
