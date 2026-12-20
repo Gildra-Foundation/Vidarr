@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 
+from auctions import Buyouts
 from player_gear import EMPTY, SLOTS
 
 N = len(SLOTS)
@@ -16,7 +17,7 @@ DEFAULT = Path(__file__).with_name("libgear.so")
 @lru_cache(maxsize=2)
 def _load(path):
     lib = ctypes.CDLL(path)
-    if lib.gear_version() != 1:
+    if lib.gear_version() != 2:
         raise RuntimeError("Unexpected gear kernel ABI")
     lib.gear_run.argtypes = [ctypes.c_uint32] + [ctypes.c_void_p, ctypes.c_size_t] * 3
     lib.gear_run.restype = ctypes.c_ssize_t
@@ -55,18 +56,12 @@ class Market:
         counts = Counter()
         for w, count in player.owned.items():
             counts[w.variant] += count
-        variants = {}
+        variants = self._quotes(book, budget)
         products = {}
         classes = {}
         prices = array("d")
         rows = array("d")
         improvements = getattr(book, "improvements", None)
-
-        # A WoW equipment variant can occupy at most two slots. Buy out
-        # whole lots using the same quantity-aware quote as the final receipt.
-        def quote(variant, n):
-            value = book.quote(variant, n)
-            return min(value[0], budget+1) if value else -1
 
         def product_group(w):
             if not improvements or not w.enchant:
@@ -90,8 +85,6 @@ class Market:
 
         for w in self.items:
             v = w.variant
-            if v not in variants:
-                variants[v] = len(variants), quote(v, 1), quote(v, 2)
             variant, one, two = variants[v]
             record = player.catalog.items.get(w.base, {})
             info = record.get("scalingOptions", {}).get("0", {})
@@ -107,6 +100,31 @@ class Market:
         self.data = self._domains(options)
         if len(self.data) > 16_777_216:
             raise UnsupportedMarket()
+
+    def _quotes(self, book, budget):
+        # Cap prices at the first unaffordable copper before conversion to double.
+        # The final receipt still selects actual auction IDs with the original tie-break.
+        variants = dict.fromkeys(w.variant for w in self.items)
+        if type(book) is not Buyouts or getattr(book.quote, "__wrapped__", None) != book._quote:
+            raise UnsupportedMarket()
+        offers = array("d")
+        for variant in variants:
+            if variant in book.drops:
+                offers.append(-1)
+                continue
+            lots = book.by_item.get(variant, ())
+            offers.append(len(lots))
+            for lot in lots:
+                offers.append(min(lot.copper, budget+1))
+                offers.append(min(lot.quantity, 2))
+        if len(offers) > 16_777_216:
+            raise UnsupportedMarket()
+        quotes = self._call(5, offers, array("d", [budget]), 2*len(variants))
+        if len(quotes) != 2*len(variants):
+            raise RuntimeError("Incomplete market prices")
+        for i, variant in enumerate(variants):
+            variants[variant] = i, quotes[2*i], quotes[2*i+1]
+        return variants
 
     def _domains(self, options):
         data = self.table[:]

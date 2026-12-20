@@ -50,6 +50,57 @@ impl<'a> Reader<'a> {
     }
 }
 
+/// Cheapest whole-lot costs for one or two copies per variant. Buying two
+/// consumes one multi-item lot or two distinct lots. The first minimum is
+/// updated *after* pricing the pair so a single auction cannot sell twice.
+pub fn quotes(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let [budget] = args else { return Err(()) };
+    let cap = integer(*budget)? + 1;
+    let mut rd = Reader(data);
+    let mut cells = 0;
+    while !rd.0.is_empty() {
+        let count = rd.number()?;
+        let pair = out.get_mut(cells..cells + 2).ok_or(())?;
+        cells += 2;
+        if count == -1. {
+            pair.fill(0.); // available from a selected loot source
+            continue;
+        }
+        let mut one = u64::MAX;
+        let mut two = u64::MAX;
+        for _ in 0..index(count)? {
+            let price = integer(rd.number()?)?.min(cap);
+            let quantity = rd.id()?;
+            if quantity == 0 {
+                return Err(());
+            }
+            if quantity >= 2 {
+                two = two.min(price)
+            }
+            if one != u64::MAX {
+                two = two.min((one + price).min(cap))
+            }
+            one = one.min(price);
+        }
+        for (dest, cost) in pair.iter_mut().zip([one, two]) {
+            *dest = if cost == u64::MAX { -1. } else { cost as f64 };
+        }
+    }
+    Ok(cells)
+}
+
+#[test]
+fn quote_one_stack_or_distinct_lots() {
+    let mut out = [0.; 10];
+    let input = [
+        -1., 0., 1., 4., 1., 3., 12., 3., 5., 1., 6., 1., 1., 20., 2.,
+    ];
+    assert_eq!(quotes(&input, &[15.], &mut out), Ok(10));
+    assert_eq!(out, [0., 0., -1., -1., 4., -1., 5., 11., 16., 16.]);
+    assert!(quotes(&[1., 4.], &[15.], &mut out).is_err());
+    assert!(quotes(&[1., 4., 0.], &[15.], &mut out).is_err());
+}
+
 struct Market<'a> {
     budget: u64,
     rows: &'a [f64],

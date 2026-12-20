@@ -33,12 +33,18 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         2 => retail::walk(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
+        #[cfg(not(target_arch = "wasm32"))]
+        5 => forever::quotes(data, args, out),
         _ => Err(()),
     }
 }
 #[no_mangle]
 pub extern "C" fn gear_version() -> u32 {
-    1
+    if cfg!(target_arch = "wasm32") {
+        1
+    } else {
+        2
+    }
 }
 #[cfg(target_arch = "wasm32")]
 #[no_mangle]

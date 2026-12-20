@@ -42,6 +42,23 @@ def market(seed, budget, enhanced=False):
 
 @unittest.skipUnless(gear_core.library(), "Build libgear.so to test native selection")
 class KernelTests(unittest.TestCase):
+    def test_whole_lot_prices_match_exact_receipts(self):
+        from auctions import Lot
+        player, book, opts = market(9, 100)
+        engine = gear_core.build(player, book, opts, 100)
+        rng = Random(8802)
+        for budget in (0, 9, 50, 2**53-2):
+            for _ in range(10):
+                for i, item in enumerate(engine.items):
+                    book.by_item[item.variant] = [
+                        Lot(i*10+j, rng.choice([1, 5, 5, 10, 48, 2**55]), rng.choice([1, 1, 2, 20]))
+                        for j in range(rng.randrange(7))]
+                book.quote.cache_clear()
+                for variant, (_, one, two) in engine._quotes(book, budget).items():
+                    for n, actual in enumerate((one, two), start=1):
+                        receipt = book.quote(variant, n)
+                        self.assertEqual(actual, min(receipt[0], budget+1) if receipt else -1)
+
     def test_preview_equivalence(self):
         for seed in range(16):
             budget = (0, 8, 24, 57)[seed % 4]
