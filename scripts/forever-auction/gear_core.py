@@ -462,3 +462,19 @@ def decide(baseline, samples, base_dps, cost, gear, current, efficient):
     if reply:
         wins,saves,dps,gain,value,error = reply
         return bool(wins),bool(saves),dps,gain,value if cost else None,error
+
+
+def _coefficients(rows):
+    return ({i:x for i,x,_ in rows}, {i:e for i,_,e in rows})
+
+
+def read_weights(rows, fields, steps, weapon=False):
+    data = exchange(9, dict(fields=fields, steps=steps, seeds=[], n=0, weapon=weapon), rows)
+    return _coefficients(data)
+
+
+def slopes(scores, fields, steps, seeds, n, weapon):
+    coefficients, rows = exchange(9, dict(fields=fields, steps=steps, seeds=seeds, n=n, weapon=weapon),
+                                  scores.tobytes())
+    weights, errors = _coefficients(coefficients)
+    return weights, rows, errors

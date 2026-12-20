@@ -1,5 +1,6 @@
 """Simulate affordable Forever auction gear on an imported WoWSims character."""
 import argparse
+from array import array
 from contextlib import nullcontext
 from copy import deepcopy
 from functools import lru_cache
@@ -99,8 +100,9 @@ def ranking_fields(player, options):
     return [field for field in FIELDS if field[1] in indices]
 
 
-def slopes(scorer, request, progress=None, fields=FIELDS, add=perturb):
+def slopes(scorer, request, progress=None, fields=FIELDS, add=perturb, *, with_errors=False):
     """Measure each raw stat at each step on both seed ranges of this exact player."""
+    raw = array("d") if gear_core.library() else None
     samples = {}
     ranges = {}
     done = 0
@@ -108,19 +110,29 @@ def slopes(scorer, request, progress=None, fields=FIELDS, add=perturb):
     for seed in WEIGHT_SEEDS:
         probe = dict(request,simOptions=dict(request["simOptions"],iterations=WEIGHT_ITERATIONS,randomSeed=str(seed)))
         base = scorer.score(probe)
+        if raw is not None:
+            raw.extend(base)
         probes = [(index,step) for _,index in fields for step in WEIGHT_STEPS]
         for start in range(0,len(probes),WINDOW):
             group = probes[start:start+WINDOW]
             trials = batch(scorer,[add(probe,index,step) for index,step in group])
             for (index,step),trial in zip(group,trials,strict=True):
-                paired = [(b-a)/step for a,b in zip(base,trial,strict=True)]
-                key = index,step
-                samples.setdefault(key,[]).extend(paired)
-                ranges.setdefault(key,[]).append(dict(seed=seed,dpsPerUnit=statistics.mean(paired),
-                    standardError=statistics.stdev(paired)/math.sqrt(len(paired))))
+                if raw is not None:
+                    if len(base)!=WEIGHT_ITERATIONS or len(trial)!=len(base):
+                        raise ValueError("Incomplete paired probe")
+                    raw.extend(trial)
+                else:
+                    paired = [(b-a)/step for a,b in zip(base,trial,strict=True)]
+                    key = index,step
+                    samples.setdefault(key,[]).extend(paired)
+                    ranges.setdefault(key,[]).append(dict(seed=seed,dpsPerUnit=statistics.mean(paired),
+                        standardError=statistics.stdev(paired)/math.sqrt(len(paired))))
                 done += 1
                 if progress:
                     progress(done,total)
+    if raw is not None:
+        result = gear_core.slopes(raw, fields, WEIGHT_STEPS, WEIGHT_SEEDS, WEIGHT_ITERATIONS, add is weapon_perturb)
+        return result if with_errors else result[:2]
     weights = {}
     details = []
     for name,index in fields:
@@ -338,9 +350,15 @@ def _search(scorer, document, request, player, book, budget, native, options, st
         details = weight_cache.get_weights(digest) if weight_cache else None
         status["weightsReused"] = details is not None
         if details is None:
-            weights,details = slopes(scorer,player.request,weight_progress,fields) if fields else ({},[])
+            if native:
+                weights,details,errors = (slopes(scorer,player.request,weight_progress,fields,with_errors=True)
+                                         if fields else ({},[],{}))
+            else:
+                weights,details = slopes(scorer,player.request,weight_progress,fields) if fields else ({},[])
             if weight_cache:
                 weight_cache.put_weights(digest,details)
+        elif native:
+            weights,errors = gear_core.read_weights(details,fields,WEIGHT_STEPS)
         else:
             indices = dict(FIELDS)
             weights = {}
@@ -356,11 +374,16 @@ def _search(scorer, document, request, player, book, budget, native, options, st
             status["weaponWeightsReused"] = hand_rows is not None
             if hand_rows is None:
                 event("weaponWeights")
-                _,hand_rows = slopes(scorer,player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
+                hand_weights,hand_rows = slopes(scorer,player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
                 if weight_cache:
                     weight_cache.put_weights(key,hand_rows)
-            for hand,slot in zip(SLOTS[14:17],(14,15,16),strict=True):
-                weapon_weights[slot] = statistics.mean(row["dpsPerUnit"] for row in hand_rows if row["stat"]==hand)
+            elif native:
+                hand_weights,_ = gear_core.read_weights(hand_rows,WEAPON_FIELDS,WEIGHT_STEPS,True)
+            if native:
+                weapon_weights = {14+i:v for i,v in hand_weights.items()}
+            else:
+                for hand,slot in zip(SLOTS[14:17],(14,15,16),strict=True):
+                    weapon_weights[slot] = statistics.mean(row["dpsPerUnit"] for row in hand_rows if row["stat"]==hand)
             status["weaponWeights"] = hand_rows
             status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(WEAPON_FIELDS)*len(WEIGHT_STEPS))
         spans = native.ranges(weights) if native else stat_corners.all_ranges(player,options,weights)
@@ -386,7 +409,8 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                           cornerWeights=[dict(stat=stat_corners.NAMES[i],low=lo,high=hi,dpsPerUnit=fitted[i])
                                          for i,lo,hi in axes])
 
-        errors = stat_corners.weight_errors(details)
+        if not native:
+            errors = stat_corners.weight_errors(details)
 
     def preview(domain, replay_quick=False):
         def propose(coefficients, calibration=None):
