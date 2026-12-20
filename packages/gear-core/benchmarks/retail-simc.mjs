@@ -85,7 +85,19 @@ async function trial(){
     confirmed:[!!r.bestDpsConfirmed,!!r.bestValueConfirmed],elapsed,transport,hash,search:elapsed-transport-hash};
 }
 const rows=[];
-for(let i=worker?0:-2;i<(worker?1:Number(repeats));i++){const row=await trial();if(i>=0)rows.push(row)}
+for(let i=worker?0:-2;i<(worker?1:Number(repeats));i++){
+  if(globalThis.gearTraffic)globalThis.gearTraffic={};
+  const row=await trial();
+  if(i>=0)rows.push({...row,...(globalThis.gearTraffic?{traffic:globalThis.gearTraffic}:{})});
+}
 const report={...rows[0],trials:rows.length};
 for(const key of ["elapsed","transport","hash","search"]) report[key]=+rows.map(row=>row[key]).sort((a,b)=>a-b)[Math.floor(rows.length/2)].toFixed(3);
+if(report.traffic){
+  const median=values=>+values.sort((a,b)=>a-b)[Math.floor(values.length/2)].toFixed(3);
+  const fields=["calls","input","output","reuse","wall","wasm"];
+  const ops=new Set(rows.flatMap(r=>Object.keys(r.traffic)));
+  const stats=op=>Object.fromEntries(fields.map(field=>[field,median(rows.map(r=>op?
+    r.traffic[op]?.[field]??0:Object.values(r.traffic).reduce((sum,item)=>sum+item[field],0)))]));
+  report.traffic={total:stats(),operations:Object.fromEntries([...ops].map(op=>[op,stats(op)]))};
+}
 console.log(JSON.stringify(report));
