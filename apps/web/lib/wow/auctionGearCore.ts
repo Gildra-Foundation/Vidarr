@@ -23,21 +23,41 @@ function kernel() {
   return api;
 }
 
-// A synchronous call cannot interleave with another job. Copy the result before
-// releasing linear memory, including when a later call grows that memory.
+// Keep up to four immutable price tables in the server's WASM instance.
+// The key is private to one traversal. A new snapshot, even at the same price,
+// cannot pick up another job's table. No player or job objects are retained.
+const tables = new Map<Float64Array, { ptr: number; size: number }>();
+const maxTableCells = 131_072; // at most 4 MiB reserved across four jobs
 function run(api: Kernel, op: number, input: Float64Array, cursor: readonly number[], capacity: number) {
   const size = input.length + cursor.length + capacity;
-  const ptr = api.gear_alloc(size);
+  const retain = op === 2 && size <= maxTableCells;
+  const existing = retain ? tables.get(input) : undefined;
+  if (existing && existing.size !== size) throw new Error("gear_core_capacity");
+  if (existing) tables.delete(input);
+  else if (retain && tables.size >= 4) {
+    const [key, oldest] = tables.entries().next().value!;
+    tables.delete(key);
+    api.gear_free(oldest.ptr, oldest.size);
+  }
+  const ptr = existing?.ptr ?? api.gear_alloc(size);
   if (!ptr) throw new Error("gear_core_capacity");
+  let stored = false;
   try {
+    // The Rust allocator can grow linear memory on any intervening call.
+    // Rebuild views from the current buffer, never retain a typed view.
     const view = new Float64Array(api.memory.buffer, ptr, size);
-    view.set(input);
+    if (!existing) view.set(input);
     view.set(cursor, input.length);
     const args = ptr + 8 * input.length, output = args + 8 * cursor.length;
     const n = api.gear_run(op, ptr, input.length, args, cursor.length, output, capacity);
     if (n < 0 || n > capacity) throw new Error("gear_core_input");
-    return new Float64Array(api.memory.buffer, output, n).slice();
-  } finally { api.gear_free(ptr, size); }
+    const result = new Float64Array(api.memory.buffer, output, n).slice();
+    if (retain) {
+      tables.set(input, {ptr, size});
+      stored = true;
+    }
+    return result;
+  } finally { if (!stored) api.gear_free(ptr, existing?.size ?? size); }
 }
 
 /** Order equal scores by discovery order, including repair pairs in canonical order. */
