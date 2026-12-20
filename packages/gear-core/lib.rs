@@ -4,6 +4,8 @@ mod auction;
 #[cfg(not(target_arch = "wasm32"))]
 mod calibration;
 #[cfg(not(target_arch = "wasm32"))]
+mod curves;
+#[cfg(not(target_arch = "wasm32"))]
 mod exchange;
 #[cfg(not(target_arch = "wasm32"))]
 mod fights;

@@ -19,6 +19,7 @@ fn dispatch(op: u32, config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
         #[cfg(not(target_arch = "wasm32"))]
         2..=8 => crate::forever::equipment::dispatch(op, config, data),
         9 => crate::calibration::slopes(config, data),
+        10 => crate::curves::calibrate(config, data),
         _ => Err("Unknown gear operation"),
     }
 }

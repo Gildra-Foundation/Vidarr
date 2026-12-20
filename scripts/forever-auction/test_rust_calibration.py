@@ -33,3 +33,29 @@ class Calibration(TestCase):
             expected=probe()
         with patch('statistics.stdev',side_effect=AssertionError("Python variance")):
             self.assertEqual(expected,probe())
+
+    def test_curves_generate_identical_requests_and_confirmations(self):
+        import stat_curves
+        class Track(Samples):
+            def score(self,request):
+                p=request["raid"]["parties"][0]["players"][0]
+                batch.append((p.get("bonusStats",{}).get("stats",[]),dict(request["simOptions"])))
+                samples=super().score(request)
+                if self.noise:
+                    return [x+(-1)**i*(x-500) for i,x in enumerate(samples)]
+                return samples
+        axes=((17,-29,115),(0,-55,77),(1,-1,50),(20,-31,2),(22,-2,25),(23,-11,140))
+        for noise in (True,False):
+            for fn in (lambda x,y,z:1.55*min(x,37)+y*z*.3, lambda x,y,z: -x*x-3*min(y,0)+z,
+                       lambda x,y,z: min(x,10)+.1*y+z*z/4, lambda x,y,z: 0):
+                def run():
+                    obj=Track(fn,None,noise)
+                    return stat_curves.calibrate(obj,profile(),axes,'snapshot',None,lambda *a:None)
+                batch=[]
+                with patch.object(gear_core,'library',return_value=None):
+                    expected=run()
+                calls=batch
+                batch=[]
+                with patch.object(stat_curves,'_measure',side_effect=AssertionError("Python curve")):
+                    self.assertEqual(expected,run())
+                self.assertEqual(calls,batch)
