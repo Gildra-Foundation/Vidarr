@@ -210,21 +210,17 @@ function costlierArmorPairs(axes: Choice[][], slots: readonly EnhancementSlot[],
   return guards;
 }
 
-// The pinned table adds at most 34 points per rating per ring. Base 128
-// keeps all four coordinates distinct after adding two rings and a +5 neck gem.
-function ringRatingKey(ratings: number[]) {
-  return ratings.reduce((key, rating) => key * 128 + rating, 0);
-}
 type RingPriceOptions = {
   enchantAxis: number;
   gemAxis: number;
-  byGem: Map<Choice, Map<Choice, { rating: number; lower: number; upper: number }>>;
-  upper: Map<number, number>;
+  byGem: Map<Choice, Map<Choice, { rating: number; lower: number }>>;
+  paidUpper: number[];
+  upper: number[];
 };
 type NeckGemPrices = {
   axis: number;
   byGem: Map<Choice, { rating: number; lower: number }>;
-  upper: Map<number, number>;
+  upper: number[];
 };
 type JewelryPrices = { rings: RingPriceOptions[]; includeNeck: boolean; neck?: NeckGemPrices };
 type PairedRingPrices = { axis: number; skips: (selected: Choice[]) => boolean };
@@ -250,95 +246,51 @@ function costlierRingScrollPairs(axes: Choice[][], slots: readonly EnhancementSl
   return guards.size ? {first, second, guards} : undefined;
 }
 
-/** A joint substitute must cover every changed purchase at maximum marginal prices.
- * Each source saves at least its first-unit price, for any legal use in other slots. */
+/** Index native upper bounds only when a fully certified receipt reaches
+ * this stride. Instance data on an unknown host cannot witness a swap. */
+function jewelryIndex(left: number[], right: number[], neck: number[]) {
+  const data = new Float64Array(left.length+right.length+neck.length);
+  data.set(left);
+  data.set(right,left.length);
+  data.set(neck,left.length+right.length);
+  return gearNumbers(59,data,[left.length/2,right.length/2],1+left.length*right.length/2+neck.length);
+}
+
 function pairedRingPriceGuard({ rings, neck }: JewelryPrices): PairedRingPrices | undefined {
   if (rings.length !== 2) return;
   const [left, right] = rings;
-  if (!left.upper.size || !right.upper.size) return;
-  // Most early configurations contain an uncertified or retained edit. Build
-  // the joint price table only if a real receipt can use it on this pass.
-  const minimumUpper = new Map<number, number>();
-  // Compute a five-purchase bound only for rating totals actually visited.
-  const minimumWithNeck = new Map<number, number>();
-  let built = false;
+  if (!left.upper.length || !right.upper.length) return;
+  let prices: Float64Array | undefined;
   return {
     axis: Math.min(left.enchantAxis, right.enchantAxis, neck?.axis ?? Infinity),
     skips(selected) {
       const a = left.byGem.get(selected[left.gemAxis])?.get(selected[left.enchantAxis]);
       const b = right.byGem.get(selected[right.gemAxis])?.get(selected[right.enchantAxis]);
       if (!a || !b) return false;
-      const lower = a.lower + b.lower;
       const gem = neck?.byGem.get(selected[neck.axis]);
-      if (!Number.isSafeInteger(lower) || (!lower && !gem)) return false;
-      if (!built) {
-        for (const [ratingA, priceA] of left.upper) for (const [ratingB, priceB] of right.upper) {
-          const price = priceA + priceB, rating = ratingA + ratingB;
-          if (Number.isSafeInteger(price) && price < (minimumUpper.get(rating) ?? Infinity))
-            minimumUpper.set(rating, price);
-        }
-        built = true;
-      }
-      const ringRating = a.rating + b.rating;
-      if ((minimumUpper.get(ringRating) ?? Infinity) < lower) return true;
-      if (!neck || !gem || !Number.isSafeInteger(lower + gem.lower)) return false;
-      const rating = ringRating + gem.rating;
-      let minimum = minimumWithNeck.get(rating);
-      if (minimum === undefined) {
-        minimum = Infinity;
-        for (const [neckRating, price] of neck.upper) {
-          // Equality here is equality of the four coordinates. Every legal
-          // two-ring sum plus one gem has digits <= 73, strictly below 128.
-          const ringsPrice = minimumUpper.get(rating - neckRating);
-          if (ringsPrice !== undefined && Number.isSafeInteger(ringsPrice + price))
-            minimum = Math.min(minimum, ringsPrice + price);
-        }
-        minimumWithNeck.set(rating, minimum);
-      }
-      return minimum < lower + gem.lower;
+      prices ??= jewelryIndex(left.upper,right.upper,neck?.upper ?? []);
+      return !!gearNumbers(60,prices,[1,a.rating,a.lower,b.rating,b.lower,gem?.rating ?? NaN,gem?.lower ?? NaN],1)[0];
     },
   };
 }
 
-/** The other ring is unchanged, including any unrecognized gem, proc or
- * enchant. Maximum marginal prices already allow for its shared purchases. */
 function ringNeckPriceGuards(rings: RingPriceOptions[], neck: NeckGemPrices, axes: Choice[][], slots: readonly EnhancementSlot[]) {
   const guards = new Map<number, (selected: Choice[]) => boolean>();
   for (const ring of rings) {
-    // Sorted slot axes put both finger choices before the neck. At the
-    // enchant stride all three purchases are fixed, including the ring gem.
     if (ring.gemAxis >= neck.axis) continue;
+    // A bare worn ring has a separate finalist identity. Keep both receipts.
     const owned = slots[axes[ring.enchantAxis][0].slot].owned;
-    // A worn ring with no paid enchant retains a distinct public finalist
-    // identity. Preserve its receipts even when a shared simulator score exists.
-    let upper = ring.upper;
-    if (owned) {
-      upper = new Map();
-      for (const enchants of ring.byGem.values()) for (const [enchant, offer] of enchants) {
-        if (enchant.enhancement && offer.upper < (upper.get(offer.rating) ?? Infinity))
-          upper.set(offer.rating, offer.upper);
-      }
-    }
-    if (!upper.size) continue;
-    const minimum = new Map<number, number>();
+    const upper = owned ? ring.paidUpper : ring.upper;
+    if (!upper.length) continue;
+    let prices: Float64Array | undefined;
     guards.set(ring.enchantAxis, selected => {
       const enchant = selected[ring.enchantAxis];
       if (owned && !enchant.enhancement) return false;
       const a = ring.byGem.get(selected[ring.gemAxis])?.get(enchant);
       const b = neck.byGem.get(selected[neck.axis]);
-      if (!a || !b || !Number.isSafeInteger(a.lower + b.lower)) return false;
-      const rating = a.rating + b.rating;
-      let price = minimum.get(rating);
-      if (price === undefined) {
-        price = Infinity;
-        for (const [neckRating, neckPrice] of neck.upper) {
-          const ringPrice = upper.get(rating - neckRating);
-          if (ringPrice !== undefined && Number.isSafeInteger(ringPrice + neckPrice))
-            price = Math.min(price, ringPrice + neckPrice);
-        }
-        minimum.set(rating, price);
-      }
-      return price < a.lower + b.lower;
+      if (!a || !b) return false;
+      prices ??= jewelryIndex(upper,[0,0],neck.upper);
+      return !!gearNumbers(60,prices,[0,a.rating,a.lower,0,0,b.rating,b.lower],1)[0];
     });
   }
   return guards;
@@ -356,63 +308,64 @@ function markCostlierRingPairs(axes: Choice[][], slots: readonly EnhancementSlot
     return !choice.retained && (!owned || e !== null) && (!e || (!e.category && !e.profession && !e.uniqueEquipped &&
       !unique.has(e.kind + ":" + e.simulationId) && (e.kind !== "gem" || e.consumableItemId === e.simulationId)));
   };
-  const priceRange = (choice: Choice) => {
-    const id = choice.enhancement?.consumableItemId;
-    return { choice, first: id ? prices[id].ladder[0][0] : 0, last: id ? maximumMarginal(id) : 0 };
-  };
+  function offers(axis: Choice[], owned: boolean) {
+    return axis.flatMap(choice => {
+      if (!allowed(choice,owned)) return [];
+      const id = choice.enhancement?.consumableItemId;
+      const sim = choice.enhancement?.simulationId ?? 0;
+      const rating = choice.socket === null ? combinedRingRatings90(sim,0) : combinedRingRatings90(0,sim);
+      if (!rating) return [];
+      return [{choice, cells:[...rating,id ? prices[id].ladder[0][0] : 0,id ? maximumMarginal(id) : 0,Number(!!id)]}];
+    });
+  }
   for (const [axisIndex, axis] of axes.entries()) {
     const { slot, socket } = axis[0], target = slots[slot];
     if (paired?.includeNeck && target.slotType === "NECK" && socket === 0 && target.owned && target.ownedItemId &&
         target.allowOwnedChanges && target.sockets.length === 1 && target.sockets[0].type === "14" &&
         !target.installed?.enchant && !axes.some(other => other[0].slot === slot && other[0].socket === null)) {
-      const neck: NeckGemPrices = { axis: axisIndex, byGem: new Map(), upper: new Map() };
-      for (const choice of axis) {
-        if (!choice.enhancement || !allowed(choice, true)) continue;
-        const ratings = combinedRingRatings90(0, choice.enhancement.simulationId);
-        if (!ratings) continue;
-        const { first, last } = priceRange(choice);
-        const key = ringRatingKey(ratings);
-        neck.byGem.set(choice, { rating: key, lower: first });
-        if (last < (neck.upper.get(key) ?? Infinity)) neck.upper.set(key, last);
-      }
-      if (neck.upper.size) paired.neck = neck;
+      const neck: NeckGemPrices = { axis: axisIndex, byGem: new Map(), upper: [] };
+      const gems = offers(axis,true);
+      const rows = new Float64Array(7*(gems.length+1)); // identity scroll
+      gems.forEach((g,i)=>rows.set(g.cells,7*i));
+      const proof = gearNumbers(58,rows,[gems.length],5*gems.length);
+      gems.forEach(({choice},i)=>{
+        neck.byGem.set(choice,{rating:proof[5*i],lower:proof[5*i+1]});
+        if (Number.isFinite(proof[5*i+3])) neck.upper.push(proof[5*i],proof[5*i+3]);
+      });
+      if (neck.upper.length) paired.neck = neck;
     }
     if (socket !== null || !ringSlots.has(target.slotType) || target.owned && !(target.allowOwnedChanges && target.ownedItemId) ||
         target.sockets.length !== 1 || target.sockets[0].type !== "14") continue;
     const enchantAxis = axisIndex;
     const socketAxis = axes[enchantAxis + 1];
     if (!socketAxis || socketAxis[0].slot !== slot || socketAxis[0].socket !== 0) continue;
-    const gems = socketAxis.filter(c => allowed(c, target.owned) && combinedRingRatings90(0, c.enhancement?.simulationId ?? 0)).map(priceRange);
-    // An authenticated bare enchant contributes zero. Still require explicit
-    // gem purchases on owned rings so both receipts replace the same socket.
-    const preserveOwnedEnchant = target.owned && !bareOwnedRings?.has(target.slotType);
-    const enchants = axis.filter(c => allowed(c, preserveOwnedEnchant) && combinedRingRatings90(c.enhancement?.simulationId ?? 0, 0)).map(priceRange);
+    const gems = offers(socketAxis,target.owned);
+    const enchants = offers(axis,target.owned && !bareOwnedRings?.has(target.slotType));
     const ring: RingPriceOptions | undefined = paired && (target.slotType === "FINGER_1" || target.slotType === "FINGER_2") ? {
-      enchantAxis, gemAxis: enchantAxis + 1, byGem: new Map(), upper: new Map(),
+      enchantAxis, gemAxis: enchantAxis + 1, byGem: new Map(), upper: [], paidUpper: [],
     } : undefined;
-    const groups = new Map<number, { upper: number; pairs: { gem: Choice; enchant: Choice; lower: number }[] }>();
-    for (const gem of gems) for (const enchant of enchants) {
-      const key = ringRatingKey(combinedRingRatings90(enchant.choice.enhancement?.simulationId ?? 0, gem.choice.enhancement?.simulationId ?? 0)!);
-      const group = groups.get(key) ?? { upper: Infinity, pairs: [] };
-      const upper = gem.last + enchant.last, lower = gem.first + enchant.first;
-      if (Number.isSafeInteger(upper)) group.upper = Math.min(group.upper, upper);
-      if (Number.isSafeInteger(lower)) group.pairs.push({ gem: gem.choice, enchant: enchant.choice, lower });
-      groups.set(key, group);
-      if (ring && Number.isSafeInteger(lower)) {
-        let byEnchant = ring.byGem.get(gem.choice);
-        if (!byEnchant) ring.byGem.set(gem.choice, byEnchant = new Map());
-        byEnchant.set(enchant.choice, { rating: key, lower, upper });
+    if (paired && ring) paired.rings.push(ring);
+    if (!gems.length || !enchants.length) continue;
+    const rows = new Float64Array(7*(gems.length+enchants.length));
+    gems.forEach((g,i)=>rows.set(g.cells,7*i));
+    enchants.forEach((e,i)=>rows.set(e.cells,7*(gems.length+i)));
+    const proof = gearNumbers(58,rows,[gems.length],5*gems.length*enchants.length);
+    let p = 0;
+    for (const {choice:gem} of gems) {
+      const byEnchant = new Map<Choice,{rating:number;lower:number}>();
+      if (ring) ring.byGem.set(gem,byEnchant);
+      for (const {choice:enchant} of enchants) {
+        const rating = proof[p++], lower = proof[p++], skip = proof[p++], upper = proof[p++], paid = proof[p++];
+        if (ring) {
+          if (lower >= 0) byEnchant.set(enchant,{rating,lower});
+          if (Number.isFinite(upper)) ring.upper.push(rating,upper);
+          if (Number.isFinite(paid)) ring.paidUpper.push(rating,paid);
+        }
+        if (!skip) continue;
+        const skipped = guards.get(gem) ?? { enchantAxis, enchants: new Set<Choice>() };
+        skipped.enchants.add(enchant);
+        guards.set(gem, skipped);
       }
-    }
-    if (paired && ring) {
-      for (const [key, group] of groups) if (Number.isSafeInteger(group.upper)) ring.upper.set(key, group.upper);
-      paired.rings.push(ring);
-    }
-    for (const group of groups.values()) for (const { gem, enchant, lower } of group.pairs) {
-      if (group.upper >= lower) continue;
-      const skipped = guards.get(gem) ?? { enchantAxis, enchants: new Set<Choice>() };
-      skipped.enchants.add(enchant);
-      guards.set(gem, skipped);
     }
   }
 }

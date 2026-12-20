@@ -17,6 +17,7 @@ mod fights;
 #[cfg(not(target_arch = "wasm32"))]
 mod forever;
 mod groups;
+mod jewelry;
 mod mirrors;
 mod modifiers;
 mod prices;
@@ -102,6 +103,9 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         55 => substitutions::marginal(data, args, out),
         56 => substitutions::conditional(data, args, out),
         57 => substitutions::pairs(data, args, out),
+        58 => jewelry::hosts(data, args, out),
+        59 => jewelry::combine(data, args, out),
+        60 => jewelry::cheaper(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]

@@ -48,3 +48,41 @@ test("An armor exchange needs both sides and an exclusive consumable per slot", 
   assert.deepEqual(run(data,0,6,5,8),[0,0,0,0]);
   assert.deepEqual(run([...data,2,4,50,8,1,2,NaN],0,6,5,7),[0,0,0,0]);
 });
+
+test("Jewelry uses four independent coordinates, first versus last unit and a paid-only minimum", () => {
+  // 3 haste without a scroll and 1+2 haste have equal totals. Crit cannot replace haste.
+  const input=new Float64Array([
+    0,3,0,0,7,9,1, 0,1,0,0,1,2,1, 3,0,0,0,5,6,1,
+    0,0,0,0,0,0,0, 0,2,0,0,1,4,1,
+  ]);
+  const run=()=>gearNumbers(58,input,[3],30);
+  const a=run();
+  assert.equal(a[0],a[15]);
+  assert.deepEqual(Array.from(a.slice(1,5)),[7,1,6,6]);
+  assert.equal(a[22],0);
+  input[33]=5;
+  assert.equal(run()[2],0);
+  input[33]=Infinity;
+  assert.deepEqual(Array.from(run().slice(1,5)),[7,0,9,Infinity]);
+});
+
+test("Two-ring and neck proof is strict, overflow-safe and matches an exhaustive reference", () => {
+  const left=[0,5,128,3,1,4],right=[0,3,128,7,1,6],neck=[1,3,128,4];
+  const table=gearNumbers(59,new Float64Array([...left,...right,...neck]),[3,3],23);
+  let queries=0;
+  for (const a of [0,1,128]) for (const b of [0,1,128]) for (const c of [0,1,128]) {
+    for (let cost=0;cost<20;cost++) {
+      let cheaper=false;
+      for(let i=0;i<left.length;i+=2) for(let j=0;j<right.length;j+=2) {
+        const rating=left[i]+right[j],price=left[i+1]+right[j+1];
+        if (rating===a+b && price<cost) cheaper=true;
+        if (c) for(let k=0;k<neck.length;k+=2) if (rating+neck[k]===a+b+c && price+neck[k+1]<cost+5) cheaper=true;
+      }
+      assert.equal(!!gearNumbers(60,table,[1,a,cost,b,0,c||NaN,5],1)[0],cheaper);
+      queries++;
+    }
+  }
+  assert.equal(queries,540);
+  assert.equal(gearNumbers(60,table,[1,0,Number.MAX_SAFE_INTEGER,1,1,128,1],1)[0],0);
+  assert.equal(gearNumbers(60,table,[0,0,9,0,0,NaN,NaN],1)[0],0);
+});
