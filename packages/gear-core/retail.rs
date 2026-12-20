@@ -27,9 +27,10 @@ pub fn rank(data: &[f64], out: &mut [f64]) -> Result<usize> {
 // args = the current mixed-radix position. No product of radices is needed.
 // Output rows are [decision, ...cursor]. -1 is an exact independent purchase,
 // -2 requests joint lot allocation. A nonnegative axis rejects that prefix.
-pub fn walk(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+pub fn walk(mut data: &[f64], args: &[f64], out: &mut [f64], include_price: bool) -> Result<usize> {
     let n = args.len();
-    if !(1..=16).contains(&n) || out.len() < (n + 1) {
+    let width = n + 1 + usize::from(include_price);
+    if !(1..=16).contains(&n) || out.len() < width {
         return Err(());
     }
     let budget = integer(*data.first().ok_or(())?)?;
@@ -52,7 +53,7 @@ pub fn walk(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
         return Err(());
     }
     let mut count = 0;
-    for row in out.chunks_exact_mut(n + 1) {
+    for row in out.chunks_exact_mut(width) {
         let (mut remaining, mut decision) = (budget, -1.);
         let mut selected = [0; 16];
         for i in 0..n {
@@ -60,6 +61,10 @@ pub fn walk(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
                 continue;
             }
             let offset = (cursor[i] - 1) * 2;
+            if axes[i][offset + 1] == -1. {
+                decision = -2.;
+                break;
+            }
             let family = integer(axes[i][offset + 1])?;
             if family != 0 && selected[..i].contains(&family) {
                 decision = -2.;
@@ -77,6 +82,9 @@ pub fn walk(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
         for i in 0..n {
             row[i + 1] = cursor[i] as f64;
         }
+        if include_price {
+            row[n + 1] = (budget - remaining) as f64
+        }
         count += row.len();
         if !advance(
             &mut cursor[..n],
@@ -93,10 +101,14 @@ pub fn walk(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     Ok(count)
 }
 
+#[cfg(test)]
+fn legacy(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    walk(data, args, out, false)
+}
 #[test]
 fn shared_and_budget() {
     let mut out = [0.; 64];
-    let n = walk(
+    let n = legacy(
         &[10., 3., 8., 7., 12., 0., 3., 8., 7., 3., 0.],
         &[1., 0.],
         &mut out,
@@ -106,8 +118,8 @@ fn shared_and_budget() {
         &out[..n],
         &[-1., 1., 0., -2., 1., 1., 1., 1., 2., 0., 2., 0.]
     );
-    assert!(walk(&[10., 2., 12.], &[2.], &mut out).is_err());
-    assert!(walk(&[10., 3., 12.], &[0.], &mut out).is_err());
+    assert!(legacy(&[10., 2., 12.], &[2.], &mut out).is_err());
+    assert!(legacy(&[10., 3., 12.], &[0.], &mut out).is_err());
 }
 #[test]
 fn stable_order() {
@@ -128,6 +140,6 @@ fn cursor_beyond_u64() {
     let mut out = [0.; 34];
     let mut cursor = [32.; 16];
     cursor[15] = 31.;
-    assert_eq!(walk(&data, &cursor, &mut out), Ok(34));
+    assert_eq!(legacy(&data, &cursor, &mut out), Ok(34));
     assert_eq!(out[33], 32.);
 }

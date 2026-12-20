@@ -58,3 +58,12 @@ test("Decimals round-trip exact mixed-radix progress beyond 128 bits", async()=>
   assert.equal(gearDomain([2,2,2]).advance(old,0,true),false);
   assert.deepEqual(old,[0,1,1]);
 });
+
+test("Conflicting aliases require joint validation even with intervening groups",()=>{
+  const group=(itemId,costCopper,id)=>({options:[{auctionId:7,candidate:{itemId},costCopper,id}]});
+  const search=gearTraversal([[group(2,7,"a"),group(2,7,"b")],[group(3,5,"c"),group(3,5,"d")]],12);
+  for(const cursor of [[1,1],[1,2],[2,1],[2,2]]) assert.equal(search.decision(cursor),-2);
+  const plain=gearTraversal([[group(1,11,"a")]],11);
+  assert.equal(plain.decision([1]),-1);
+  assert.equal(plain.cost([1]),11);
+});

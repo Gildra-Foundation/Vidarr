@@ -80,3 +80,59 @@ pub fn bill(rows: &[f64], out: &mut [f64]) -> Result<usize> {
     out[0] = total as f64;
     Ok(1)
 }
+
+// Resolve ties by the raw UTF-16 id. Repeated aliases and lot IDs pointing
+// to different items must always go through joint physical allocation.
+pub fn minima(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    use std::collections::HashMap;
+    if out.len() < 2 * args.len() {
+        return Err(());
+    }
+    let mut lots = HashMap::<u64, (usize, f64)>::new();
+    for (g, &width) in args.iter().enumerate() {
+        let n = super::index(width)?;
+        if n == 0 {
+            return Err(());
+        }
+        let mut price = f64::INFINITY;
+        let mut key = &[][..];
+        let mut family = 0.;
+        let mut force = false;
+        for i in 0..n {
+            let row = data.get(..4).ok_or(())?;
+            let count = super::index(row[3])?;
+            let id = data.get(4..).and_then(|v| v.get(..count)).ok_or(())?;
+            data = &data[4 + count..];
+            let item = row[0];
+            if i == 0 {
+                family = item
+            }
+            if family != item || positive(item).is_err() {
+                force = true
+            }
+            let lot = integer(row[1])?;
+            if let Some((old, other)) = lots.insert(lot, (g, item)) {
+                if old == g || other != item {
+                    force = true;
+                    out[2 * old + 1] = -1.;
+                    if other != item {
+                        lots.insert(lot, (g, f64::NAN));
+                    }
+                }
+            }
+            if row[2] < price || (row[2] == price && id < key) {
+                price = row[2];
+                key = id;
+                out[2 * g] = i as f64;
+            }
+        }
+        if positive(price).is_err() {
+            return Err(());
+        }
+        out[2 * g + 1] = if force { -1. } else { family };
+    }
+    if !data.is_empty() {
+        return Err(());
+    }
+    Ok(2 * args.len())
+}

@@ -47,7 +47,7 @@ fn advance(cursor: &mut [usize], widths: &[usize], axis: usize) -> bool {
 fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     match op {
         1 => retail::rank(data, out),
-        2 => retail::walk(data, args, out),
+        2 => retail::walk(data, args, out, false),
         8 => prices::quote(data, args, out),
         9 => prices::bill(data, out),
         10..=12 => allocation::run(op, data, args, out),
@@ -65,6 +65,8 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         24 => retail_equip::prepared(data, args, out),
         25..=26 => warmup::run(op, data, args, out),
         27 => cursor::run(data, args, out),
+        28 => prices::minima(data, args, out),
+        29 => retail::walk(data, args, out, true),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]

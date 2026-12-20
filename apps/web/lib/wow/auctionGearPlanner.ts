@@ -407,8 +407,8 @@ export async function assembleAuctionGear(input: PlannerInput & {
       (grouping ?? 0) >= 5 ? "drop-curve" : grouping === 4 ? "tuning-cap" : grouping === 3, jewelry, (grouping ?? 0) >= 10,
       armor, stable && grouping === 14));
   const flatGroups = groups.flat();
-  const cheapestSingles = flatGroups.map(group => group.options.reduce((best, option) =>
-    option.costCopper < best.costCopper || option.costCopper === best.costCopper && option.id < best.id ? option : best));
+  const nativeTraversal = gearTraversal(groups,input.budgetCopper);
+  const cheapestSingles = nativeTraversal.cheapest;
   const radices = groups.map(group => group.length + 1);
   const domain = gearDomain(radices);
   const combinationCount = domain.count;
@@ -495,9 +495,8 @@ export async function assembleAuctionGear(input: PlannerInput & {
       equipConflictBranches > equipConflictAssignments || proofPruned + procurementAssignments + equipConflictAssignments > totalAssignments)
     throw new Error("invalid_search_checkpoint");
   const remainingInBranch = (axis: number) => domain.remaining(traversal.cursor,axis);
-  let nativeTraversal: ReturnType<typeof gearTraversal>;
   const advance = (from = traversal.cursor.length - 1) => {
-    if (nativeTraversal?.advance(traversal.cursor, from)) return;
+    if (nativeTraversal.advance(traversal.cursor, from)) return;
     traversal.exhausted = !domain.advance(traversal.cursor,from,true);
   };
   const byId = new Map(options.map(option => [option.id, option]));
@@ -799,29 +798,6 @@ export async function assembleAuctionGear(input: PlannerInput & {
       if (pending.size >= window || selections.length >= 256) await commitWindow();
       if (assignments % 256 === 0) await yieldTraversal();
     }
-    // Adjacent cursor positions share their leading choices. Reuse only the
-    // exact receipt for an unchanged prefix in this immutable offer pool.
-    const previousChoices: number[] = [];
-    // A multi-slot lot only couples prices when another selected group can
-    // use it. Index all offers in cursor order, including same-group duplicates.
-    const overlappingGroups = new Map<AuctionEffectGroup, Set<AuctionEffectGroup>>();
-    if (!directVerification && !yieldBeforeEnumeration && !traversal.exhausted) {
-      nativeTraversal = gearTraversal(groups, input.budgetCopper, group => cheapestSingles[groupIndex.get(group)!]);
-      const groupsByLot = new Map<number, AuctionEffectGroup[]>();
-      for (const group of flatGroups) {
-        const overlaps = new Set<AuctionEffectGroup>();
-        for (const option of group.options) {
-          const prior = groupsByLot.get(option.auctionId);
-          if (prior) {
-            for (const other of prior) overlaps.add(other);
-            if (prior[prior.length - 1] !== group) prior.push(group);
-          } else groupsByLot.set(option.auctionId, [group]);
-        }
-        if (overlaps.size) overlappingGroups.set(group, overlaps);
-      }
-    }
-    const prefixReceipts: AuctionGearOption[][] = [[]];
-    const prefixCosts = [0];
     while (!directVerification && !yieldBeforeEnumeration && traversal.nextSeed === seeds.length && traversal.nextPair === pairs.length && !traversal.exhausted && assignments < maxAssignments && !input.shouldYield?.()) {
       input.signal.throwIfAborted();
       const dominatedAxis = dominatedGroups.size ? traversal.cursor.findIndex((choice, axis) =>
@@ -852,47 +828,25 @@ export async function assembleAuctionGear(input: PlannerInput & {
           continue;
         }
       }
-      const effectSelection: AuctionEffectGroup[] = [];
+      const decision = nativeTraversal.decision(traversal.cursor);
       let selection: AuctionGearOption[] = [];
-      let costCopper = 0, invalidPrefix = -1;
-      const decision = nativeTraversal?.decision(traversal.cursor) ?? -2;
-      if (decision >= 0) invalidPrefix = decision;
-      else if (decision === -1) selection = chosenIndices.map(index => cheapestSingles[index]);
-      // Reuse the receipt of the longest unchanged, affordable prefix for joint lots.
-      else for (let index = 0; index < groups.length; index++) {
-        const choice = traversal.cursor[index];
-        if (choice) effectSelection.push(groups[index][choice - 1]);
-        if (previousChoices[index] === choice) {
-          selection = prefixReceipts[index + 1];
-          costCopper = prefixCosts[index + 1];
-          continue;
-        }
-        previousChoices.length = index;
-        if (choice) {
-          const group = groups[index][choice - 1];
-          const overlaps = overlappingGroups.get(group);
-          if (effectSelection.length <= 16 && (!overlaps || !effectSelection.some(selected => overlaps.has(selected)))) {
-            const offer = cheapestSingles[groupIndex.get(group)!];
-            if (offer.costCopper > input.budgetCopper - costCopper) invalidPrefix = index;
-            else {
-              costCopper += offer.costCopper;
-              selection = [...selection, offer];
-            }
-          } else {
-            const purchase = await cheapestAuctionEffectSelection(effectSelection, input.budgetCopper, input.signal);
-            if (!purchase) invalidPrefix = index;
-            else {
-              selection = purchase.options;
-              costCopper = purchase.costCopper;
+      let invalidPrefix = decision >= 0 ? decision : -1;
+      if (decision === -1) selection = chosenIndices.map(index => cheapestSingles[index]);
+      if (decision === -2) {
+        // A shared receipt can succeed even when independent prices exceed
+        // budget. Locate a failing prefix only after joint allocation fails.
+        const purchase = await cheapestAuctionEffectSelection(chosenGroups,input.budgetCopper,input.signal);
+        if (purchase) selection = purchase.options;
+        else {
+          const axes = traversal.cursor.flatMap((choice,i)=>choice?[i]:[]);
+          invalidPrefix = axes[axes.length-1];
+          for (let count=1;count<chosenGroups.length;count++) {
+            if (!await cheapestAuctionEffectSelection(chosenGroups.slice(0,count),input.budgetCopper,input.signal)) {
+              invalidPrefix = axes[count-1];
+              break;
             }
           }
         }
-        if (invalidPrefix < 0) {
-          previousChoices.push(choice);
-          prefixReceipts[index + 1] = selection;
-          prefixCosts[index + 1] = costCopper;
-        }
-        if (invalidPrefix >= 0) break;
       }
       if (trackBranches && invalidPrefix >= 0) {
         procurementBranches++;

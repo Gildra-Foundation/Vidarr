@@ -48,7 +48,7 @@ export function symbols<T>() {
 
 function run(api: Kernel, op: number, input: Float64Array, cursor: readonly number[], capacity: number) {
   const size = input.length + cursor.length + capacity;
-  const retain = (op === 2 || op === 24) && size <= maxTableCells;
+  const retain = (op === 29 || op === 24) && size <= maxTableCells;
   const existing = retain ? tables.get(input) : undefined;
   if (existing && existing.size !== size) throw new Error("gear_core_capacity");
   if (existing) tables.delete(input);
@@ -100,40 +100,53 @@ export function rankGear<T>(entries: T[], score: (entry: T) => number, priority?
 }
 
 /** Batch ordinary independent purchases. Joint lots need exact physical receipts. */
-export function gearTraversal(groups: AuctionEffectGroup[][], budget: number,
-    cheapest: (g: AuctionEffectGroup) => AuctionGearOption) {
+export function gearTraversal(groups: AuctionEffectGroup[][], budget: number) {
   const api = kernel();
-  if (!groups.length || groups.length > 16) return;
-  const lots = new Map<number, number>();
-  const input = new Float64Array(1 + groups.reduce((n,axis) => n + 1 + 2 * axis.length, 0));
-  let i = 0;
+  if (!groups.length || groups.length > 16) throw new Error("invalid_equipment_slots");
+  const widths: number[] = [];
+  let size = 0;
+  for (const axis of groups) for (const group of axis) {
+    widths.push(group.options.length);
+    for (const o of group.options) size += 4 + (o.id?.length ?? 0);
+  }
+  const rows = new Float64Array(size);
+  let p = 0;
+  for (const axis of groups) for (const group of axis) for (const o of group.options) {
+    const id = o.id ?? "";
+    rows[p++] = numericField(o.candidate.itemId);
+    rows[p++] = numericField(o.auctionId);
+    rows[p++] = numericField(o.costCopper);
+    rows[p++] = id.length;
+    for (let j=0;j<id.length;j++) rows[p++] = id.charCodeAt(j);
+  }
+  const indices = run(api,28,rows,widths,widths.length*2);
+  const cheapest: AuctionGearOption[] = [];
+  const input = new Float64Array(1 + groups.length + indices.length);
+  let i = 0, j = 0;
   input[i++] = budget;
   for (const axis of groups) {
-    input[i++] = axis.length + 1;
+    input[i++] = axis.length+1;
     for (const group of axis) {
-      const offer = cheapest(group);
-      const item = offer.candidate.itemId;
-      if (!Number.isSafeInteger(item) || item <= 0) return;
-      const seen = new Set<number>();
-      for (const option of group.options) {
-        const id = option.auctionId;
-        if (option.candidate.itemId !== item || seen.has(id) || (lots.has(id) && lots.get(id) !== item)) return;
-        seen.add(id);
-        lots.set(id, item);
-      }
+      const offer = group.options[indices[j++]];
+      cheapest.push(offer);
       input[i++] = offer.costCopper;
-      input[i++] = item;
+      input[i++] = indices[j++];
     }
   }
-  const width = groups.length + 1;
+  const width = groups.length + 2;
   let batch: Float64Array = new Float64Array(0), offset = 0;
   function matches(cursor: number[]) {
     return offset < batch.length && cursor.every((choice,j) => choice === batch[offset + j + 1]);
   }
   return {
+    cheapest,
+    cost(cursor: number[]) {
+      if (!matches(cursor) || batch[offset] !== -1) throw new Error("gear_core_cursor");
+      return batch[offset+width-1];
+    },
     decision(cursor: number[]) {
       if (!matches(cursor)) {
-        batch = run(api, 2, input, cursor, 128 * width);
+        batch = run(api, 29, input, cursor, 128 * width);
         offset = 0;
         if (!matches(cursor)) throw new Error("gear_core_cursor");
       }

@@ -237,37 +237,11 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
     return { version: 2, ...groupsVersion, inputKey, cursor: [...saved.cursor], exhausted: saved.exhausted, visited: saved.visited };
   };
   const advance = (state: AuctionGearEnhancedLoadoutState, axis: number) => {
-    if (!nativeTraversal?.advance(state.cursor,axis)) state.exhausted = !domain.advance(state.cursor,axis);
+    if (!nativeTraversal.advance(state.cursor,axis)) state.exhausted = !domain.advance(state.cursor,axis);
   };
-  // A physical lot always belongs to one base item. Fall back to joint
-  // procurement if the supplied pool breaks that invariant.
-  const lotItems = new Map<number, number>();
-  let consistentItems = true;
-  for (const option of eligible) {
-    const prior = lotItems.get(option.auctionId);
-    if (prior !== undefined && prior !== option.candidate.itemId) consistentItems = false;
-    lotItems.set(option.auctionId, option.candidate.itemId);
-  }
-  const cheapest = new Map<AuctionEffectGroup, AuctionGearOption>();
-  for (const rows of choices) for (const group of rows) {
-    const distinctLots = new Set(group.options.map(option => option.auctionId));
-    if (distinctLots.size !== group.options.length) consistentItems = false;
-    cheapest.set(group, group.options.reduce((a, b) =>
-      b.costCopper < a.costCopper || b.costCopper === a.costCopper && b.id < a.id ? b : a));
-  }
-  const nativeTraversal = consistentItems ? gearTraversal(choices, input.budgetCopper, group => cheapest.get(group)!) : undefined;
+  const nativeTraversal = gearTraversal(choices,input.budgetCopper);
+  const cheapest = new Map(choices.flat().map((group,i) => [group,nativeTraversal.cheapest[i]]));
   async function procure(groups: AuctionEffectGroup[], signal: AbortSignal) {
-    if (consistentItems) {
-      const selected = groups.map(group => cheapest.get(group)!);
-      if (new Set(selected.map(option => option.candidate.itemId)).size === groups.length) {
-        let remaining = input.budgetCopper;
-        for (const option of selected) {
-          if (option.costCopper > remaining) return null;
-          remaining -= option.costCopper;
-        }
-        return { options: selected, costCopper: input.budgetCopper - remaining };
-      }
-    }
     if (groups.every(group => group.options.length === 1)) {
       const options = groups.map(group => group.options[0]);
       try {
@@ -318,10 +292,10 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
       let advanceAxis = slots.length - 1;
       try {
         const groups = chosen.map(choice => choice.group);
-        const decision = nativeTraversal?.decision(state.cursor) ?? -2;
+        const decision = nativeTraversal.decision(state.cursor);
         const selectedOffers = decision === -1 ? groups.map(group => cheapest.get(group)!) : undefined;
         const purchase = selectedOffers ? { options: selectedOffers,
-          costCopper: selectedOffers.reduce((sum, option) => sum + option.costCopper, 0) } :
+          costCopper: nativeTraversal.cost(state.cursor) } :
           decision >= 0 ? null : await procure(groups, limits.signal);
         const higherHandPrice = purchase && handFamilies.size && dominatedHandPrice(state.cursor, purchase.options, limits.signal);
         if (!purchase) {
