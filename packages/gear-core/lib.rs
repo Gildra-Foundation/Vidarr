@@ -1,5 +1,9 @@
 //! Numeric selection kernel. No filesystem, RNG, network or combat calls.
 #[cfg(not(target_arch = "wasm32"))]
+mod auction;
+#[cfg(not(target_arch = "wasm32"))]
+mod exchange;
+#[cfg(not(target_arch = "wasm32"))]
 mod forever;
 mod retail;
 type Result<T> = std::result::Result<T, ()>;
@@ -43,7 +47,7 @@ pub extern "C" fn gear_version() -> u32 {
     if cfg!(target_arch = "wasm32") {
         1
     } else {
-        2
+        3
     }
 }
 #[cfg(target_arch = "wasm32")]

@@ -108,8 +108,12 @@ class Improvements:
         return lines if details else (cost,tuple(sorted(ids)))
 
 
-def market_book(snap,catalog,enhanced):
-    book = Buyouts(snap["auctions"],catalog.resolve)
+def market_book(snap, catalog, enhanced, *, encoded=None):
+    import gear_core
+    if gear_core.library():
+        book = gear_core.buyouts(encoded if encoded is not None else {"auctions": snap["auctions"]}, catalog)
+    else:
+        book = Buyouts(snap["auctions"], catalog.resolve)
     if enhanced:
         book.improvements = Improvements(snap["commodities"],catalog)
         book.counts["permanentProducts"] = len(book.improvements.effects)

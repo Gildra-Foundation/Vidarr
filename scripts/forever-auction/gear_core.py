@@ -2,12 +2,14 @@
 from array import array
 from collections import Counter
 import ctypes
+import json
 from functools import lru_cache
 import os
 from pathlib import Path
 import sys
 
-from auctions import Buyouts
+from auctions import Buyouts, Lot
+from variants import Variant
 from player_gear import EMPTY, SLOTS
 
 N = len(SLOTS)
@@ -17,10 +19,15 @@ DEFAULT = Path(__file__).with_name("libgear.so")
 @lru_cache(maxsize=2)
 def _load(path):
     lib = ctypes.CDLL(path)
-    if lib.gear_version() != 2:
+    if lib.gear_version() != 3:
         raise RuntimeError("Unexpected gear kernel ABI")
     lib.gear_run.argtypes = [ctypes.c_uint32] + [ctypes.c_void_p, ctypes.c_size_t] * 3
     lib.gear_run.restype = ctypes.c_ssize_t
+    lib.gear_exchange.argtypes = [ctypes.c_uint32, ctypes.c_char_p, ctypes.c_size_t,
+                                  ctypes.c_char_p, ctypes.c_size_t, ctypes.POINTER(ctypes.c_size_t)]
+    lib.gear_exchange.restype = ctypes.c_void_p
+    lib.gear_reply_free.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+    lib.gear_reply_free.restype = None
     return lib
 
 
@@ -29,6 +36,40 @@ def library():
     if path is None:
         path = str(DEFAULT) if DEFAULT.is_file() else ""
     return _load(path) if path else None
+
+
+def exchange(op, config, data):
+    def pack(value):
+        return value if isinstance(value, bytes) else json.dumps(
+            value, separators=(",", ":"), allow_nan=False).encode()
+    lib = library()
+    left, right = pack(config), pack(data)
+    length = ctypes.c_size_t()
+    ptr = lib.gear_exchange(op, left, len(left), right, len(right), ctypes.byref(length))
+    if not ptr:
+        raise RuntimeError("Failed gear operation")
+    try:
+        answer = json.loads(ctypes.string_at(ptr, length.value))
+    finally:
+        lib.gear_reply_free(ptr, length)
+    if isinstance(answer, dict) and "error" in answer:
+        raise ValueError(answer["error"])
+    return answer
+
+
+def buyouts(snapshot, catalog):
+    config = dict(items={k: [list(v.get("scalingOptions", {})), v.get("randomSuffixOptions", [])]
+                         for k, v in catalog.items.items()}, suffixes=list(catalog.suffixes))
+    counts, records = exchange(1, config, snapshot)
+    book = Buyouts([])
+    book.counts.update(counts)
+    book.indexed = {}
+    for base, suffix, raw, one, two in records:
+        v = Variant(base, suffix)
+        lots = tuple(Lot(*offer) for offer in raw)
+        book.by_item[v] = lots
+        book.indexed[v] = (lots, (one[0], tuple(one[1])), (two[0], tuple(two[1])) if two else None)
+    return book
 
 
 class UnsupportedMarket(Exception):
@@ -107,6 +148,12 @@ class Market:
         variants = dict.fromkeys(w.variant for w in self.items)
         if type(book) is not Buyouts or getattr(book.quote, "__wrapped__", None) != book._quote:
             raise UnsupportedMarket()
+        if book.indexed is not None:
+            # One index covers budget screening, traversal and exact physical receipts.
+            def amount(v, n):
+                quote = book.quote(v, n)
+                return min(quote[0], budget+1) if quote else -1
+            return {v: (i, amount(v, 1), amount(v, 2)) for i, v in enumerate(variants)}
         offers = array("d")
         for variant in variants:
             if variant in book.drops:
