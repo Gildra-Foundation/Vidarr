@@ -5,7 +5,7 @@ import { observeAuctionEquipment, type EquipmentLeaders } from "./auctionGearPla
 import { createHash } from "node:crypto";
 import { createAuctionGearEnhancedLoadoutIterator, enhancedFinalistOptionKey, type AuctionGearEnhancedLoadoutState } from "./auctionGearEnhancedLoadouts";
 import { evaluateAuctionEnhancementStage, type AuctionEnhancedRecommendation, type AuctionEnhancementStageResult, type AuctionEnhancementStageState } from "./auctionGearEnhancementStage";
-import { compareAuctionEnhancementValue, type ValuePrecisionContenders } from "./auctionGearEnhancementOptimizer";
+import { type ValuePrecisionContenders } from "./auctionGearEnhancementOptimizer";
 import { auctionSocketedRingCurve, bareJewelrySuffixIdentity } from "./auctionGearEffects";
 import { hasLevel90NeckGemRatings } from "./auctionGearMechanicalCache";
 import { auctionEnhancementCatalogInfo } from "./auctionEnhancementCatalog";
@@ -403,17 +403,27 @@ export async function advanceAuctionGearExhaustiveEnhancements(input: Input): Pr
       const pass = state.precisionPass;
       const complete = pass?.phase === "done";
       const peak = pass?.peak, preferred = pass?.preferred;
-      const verified = preferred && confirmedGain(preferred) ? preferred : undefined;
-      const value = [pass?.outsideValue, verified].filter((row): row is Receipt => Boolean(row))
-        .sort((a, b) => compareAuctionEnhancementValue(a, b, state.preciseBaseline!.dps))[0];
-      const dps = preferred && confirmedGain(preferred) ? preferred : pass?.confirmedDps ?? preferred;
+      const receipts = [preferred, pass?.outsideValue, pass?.confirmedDps, peak, pass?.second, pass?.tiedAlternative];
+      const keys = [...new Set(receipts.flatMap(row=>row ? [row.configuration.key] : []))].sort((a,b)=>a.localeCompare(b));
+      const facts = new Float64Array(5*receipts.length);
+      for (const [i,row] of receipts.entries()) if (row) {
+        facts[5*i] = row.simulation.dps;
+        facts[5*i+1] = row.simulation.dpsError;
+        facts[5*i+2] = row.configuration.totalCopper!;
+        facts[5*i+3] = Number(confirmedGain(row));
+        facts[5*i+4] = keys.indexOf(row.configuration.key);
+      }
+      const ranking = gearNumbers(78,facts,[state.preciseBaseline?.dps ?? 0,Number(complete),Number(input.objective === "value")],16);
+      const [best,gold,significant,marginDps] = ranking;
+      const dps = receipts[best], value = receipts[gold];
       const verifiedObjectives = complete && dps ? { dps: dps.configuration.key, value: (value ?? dps).configuration.key } : undefined;
-      const choices = [input.objective === "value" ? value ?? dps : dps, preferred, value, peak];
-      if (complete) choices.push(pass?.confirmedDps, pass?.second, pass?.tiedAlternative);
-      const unique = new Map(choices.filter((row): row is Receipt => Boolean(row)).map(row => [row.configuration.key, row]));
-      // Publish an independently measured purchase as soon as it is useful.
-      // Only completion can certify a winner or its statistical tie group.
-      const measured = [...unique.values()];
+      // An unfinished pass can publish purchases, but only completion can certify a tie group.
+      const measured: Receipt[] = [], indistinguishableKeys: string[] = [];
+      for (let i=4;i<ranking.length;i+=2) {
+        const receipt = receipts[ranking[i]]!;
+        measured.push(receipt);
+        if (ranking[i+1]) indistinguishableKeys.push(receipt.configuration.key);
+      }
       const rows = complete || measured.some(row => row.optionIds.length || row.configuration.ownedChanges?.length)
         ? measured : recommendations(state, input.objective);
       const sourceUpdatedAt = state.stage.quotes?.sourceUpdatedAt;
@@ -421,9 +431,8 @@ export async function advanceAuctionGearExhaustiveEnhancements(input: Input): Pr
       const published = rows.map((row, index) => ({ ...row, label: index ? `exhaustive:alternative-${index}` : "exhaustive",
         configuration: { ...row.configuration, sourceUpdatedAt: sourceUpdatedAt ?? row.configuration.sourceUpdatedAt } }));
       const recheck = complete && preferred && peak && pass?.second ? {
-        keys: [...unique.keys()], leaderKey: peak.configuration.key, preferredKey: preferred.configuration.key,
-        significant: !pass.tiedAlternative, marginDps: compareGearSimulationResults(peak.simulation, pass.second.simulation).uncertainty.marginDps,
-        indistinguishableKeys: published.filter(row => !compareGearSimulationResults(peak.simulation, row.simulation).uncertainty.significant).map(row => row.configuration.key),
+        keys: measured.map(row=>row.configuration.key), leaderKey: peak.configuration.key, preferredKey: preferred.configuration.key,
+        significant: !!significant, marginDps, indistinguishableKeys,
       } : undefined;
       return { state, result: { traversal: "exhaustive", includesOwnedEquipment: true, complete, equipmentChecked: state.equipmentChecked,
         status: !complete ? "pending" : rows.length ? "ready" : state.unavailable ? "unavailable" : "no_affordable_configuration",

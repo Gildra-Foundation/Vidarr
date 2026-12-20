@@ -122,6 +122,7 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         75 => jewelry::powers(data, args, out),
         76 => results::publish(data, args, out),
         77 => results::scenarios(data, args, out),
+        78 => results::stream_report(data, args, out),
         58 => jewelry::hosts(data, args, out),
         59 => jewelry::combine(data, args, out),
         60 => jewelry::cheaper(data, args, out),

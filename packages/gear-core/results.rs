@@ -596,3 +596,76 @@ pub fn scenarios(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(count)
 }
+
+// No receipt archive is required for the streaming precision pass. Six
+// optional records: cheapest tie, outside value, confirmed DPS, peak,
+// runner-up and tied alternative. Rows are DPS, SE, price, verified, key.
+pub fn stream_report(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[base, complete, by_value] = args else {
+        return Err(());
+    };
+    if rows.len() != 30 || out.len() < 16 || rows.iter().any(|x| !x.is_finite()) {
+        return Err(());
+    }
+    let dps = |i: usize| rows[5 * i];
+    let se = |i: usize| rows[5 * i + 1];
+    let cost = |i: usize| rows[5 * i + 2];
+    let key = |i: usize| rows[5 * i + 4];
+    let present = |i| (dps(i) > 0.).then_some(i);
+    let preferred = present(0);
+    let verified = preferred.filter(|_| rows[3] != 0.);
+    let best = verified.or(present(2)).or(preferred);
+    let value = match (present(1), verified) {
+        (Some(a), Some(b)) => {
+            let mut score = [0.];
+            rank_receipts(
+                &[2., dps(a), cost(a), dps(b), cost(b), base, 0., 0., 0.],
+                &mut score,
+            )?;
+            Some(if score[0] > 0. || (score[0] == 0. && key(a) > key(b)) {
+                b
+            } else {
+                a
+            })
+        }
+        (a, b) => a.or(b),
+    };
+    let requested = if by_value != 0. { value.or(best) } else { best };
+    out[..4].copy_from_slice(&[
+        best.map_or(-1., |i| i as f64),
+        value.map_or(-1., |i| i as f64),
+        u8::from(present(5).is_none()) as f64,
+        if present(3).is_some() && present(4).is_some() {
+            margin(se(3), se(4)).ceil()
+        } else {
+            0.
+        },
+    ]);
+    let picks = [
+        requested,
+        preferred,
+        value,
+        present(3),
+        present(2),
+        present(4),
+        present(5),
+    ];
+    let mut size = 4;
+    for &i in picks[..if complete != 0. { 7 } else { 4 }].iter().flatten() {
+        let pos = match (4..size)
+            .step_by(2)
+            .find(|&j| key(out[j] as usize) == key(i))
+        {
+            Some(j) => j,
+            None => {
+                size += 2;
+                size - 2
+            }
+        };
+        out[pos] = i as f64;
+        out[pos + 1] =
+            u8::from(present(3).is_some() && (dps(3) - dps(i)).abs() <= margin(se(3), se(i)))
+                as f64;
+    }
+    Ok(size)
+}

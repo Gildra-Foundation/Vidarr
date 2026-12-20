@@ -34,3 +34,24 @@ test("Public ranking tests every tie against the peak and preserves both verifie
   }
   assert.equal(controls,400);
 });
+
+test("Streaming reports keep both winners through empty and unfinished precision passes",()=>{
+  let seed=34127;
+  const rand=n=>(seed=(1664525*seed+1013904223)>>>0)%n;
+  for(let trial=0;trial<300;trial++){
+    const rows=Array.from({length:6},(_,i)=>rand(5)?{i,dps:1001+rand(8),se:rand(4),cost:rand(10),ok:rand(3)>0,key:rand(5)}:undefined);
+    const [preferred,outside,confirmed,peak,second,tied]=rows;
+    const table=Float64Array.from(rows.flatMap(r=>r?[r.dps,r.se,r.cost,Number(r.ok),r.key]:[0,0,0,0,0]));
+    const dps=preferred?.ok?preferred:confirmed??preferred;
+    const value=[outside,preferred?.ok?preferred:undefined].filter(Boolean).sort((a,b)=>
+      a.cost/(a.dps-1000)-b.cost/(b.dps-1000)||b.dps-a.dps||a.cost-b.cost||a.key-b.key)[0];
+    for(const complete of [0,1])for(const byValue of [0,1]){
+      const choices=[byValue?value??dps:dps,preferred,value,peak,...(complete?[confirmed,second,tied]:[])];
+      const unique=new Map(choices.filter(Boolean).map(r=>[r.key,r]));
+      const margin=peak&&second?Math.ceil(1.96*Math.hypot(peak.se,second.se)):0;
+      const expected=[dps?.i??-1,value?.i??-1,Number(!tied),margin,...[...unique.values()].flatMap(r=>[r.i,
+        Number(!!peak&&Math.abs(peak.dps-r.dps)<=1.96*Math.hypot(peak.se,r.se))])];
+      assert.deepEqual([...gearNumbers(78,table,[1000,complete,byValue],16)],expected);
+    }
+  }
+});
