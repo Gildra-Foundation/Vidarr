@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import threading
+import time
 from urllib.error import URLError
 
 from live_market import LiveMarket
@@ -68,11 +69,12 @@ class Handler(BaseHTTPRequestHandler):
                     if cancel:
                         service.jobs.calibration.cancel(owner,token)
                     elif service.jobs.idle() and body.get("source")=="market":
-                        # Only use the directory already read by /options. Never
-                        # trigger a market download from a speculative request.
+                        # Only an accepted profile and a known public house
+                        # can schedule a later background price check.
                         params = validate(body,service.catalog,getattr(service.market,"directory",{}))
                         accepted = service.jobs.calibration.request(owner,token,params)
                         if accepted:
+                            service.jobs.hot.visit(params,time.monotonic())
                             service.jobs.wake.set()
                     self.send_json(202,dict(preparing=accepted))
                     return
@@ -87,6 +89,7 @@ class Handler(BaseHTTPRequestHandler):
                     if params["source"]!="loot":
                         params.update(houseUntil=service.market.directory_expires,houseFaction=houses[params["house"]]["faction"])
                     job=service.jobs.add(owner,params)
+                    service.jobs.hot.visit(params,time.monotonic())
                 self.send_json(202,service.jobs.get(job,owner))
                 return
             elif self.command in ("GET","DELETE") and re.fullmatch("/jobs/[0-9a-f]{32}",path):

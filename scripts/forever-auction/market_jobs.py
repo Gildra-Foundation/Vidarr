@@ -9,7 +9,9 @@ import json
 import os
 from pathlib import Path
 import secrets
+import select
 import signal
+from dataclasses import dataclass
 import sqlite3
 import subprocess
 import sys
@@ -21,7 +23,7 @@ from combat_batches import CombatPool
 from gear_core import pin_catalog,require_library
 from encounters import settings
 from improvements import market_book
-from live_market import LiveMarket, price_expiry
+from live_market import CHECK_INTERVAL, LiveMarket, price_expiry
 from loot_sources import add_drops, selection
 from market_search import import_request, permitted_market, run, precalculate
 from precalibration import IdleCalibration
@@ -101,11 +103,99 @@ def validate(body,catalog,houses):
 QUEUE_ORDER = """COALESCE(json_extract(result,'$.nextTurn'),0) DESC, created + CASE WHEN json_extract(input,'$.mode')='quick'
     AND json_array_length(input,'$.slots') BETWEEN 1 AND 2 THEN 0 ELSE 45 END, rowid"""
 
+class HotMarkets:
+    """Only public routing facts cross from the HTTP server to idle preparation."""
+    def __init__(self):
+        self.lock=threading.Lock()
+        self.hot={}
+
+    def visit(self,body,now):
+        if not body.get("house"):
+            return
+        key=(body["house"],body.get("enhanced",False),raid_engine.required(body))
+        with self.lock:
+            due=self.hot.pop(key,(0,0))[1]
+            self.hot[key]=(now+1800,due)
+            if len(self.hot)>3:
+                del self.hot[next(iter(self.hot))]
+
+    def due(self,now):
+        with self.lock:
+            self.hot={k:v for k,v in self.hot.items() if v[0]>now}
+            for key,(until,due) in reversed(self.hot.items()):
+                if due<=now:
+                    self.hot[key]=(until,now+CHECK_INTERVAL)
+                    return key
+
+    def checked(self,key,path,success):
+        # A restored file can already be almost due. Never start a second
+        # three-minute window just because the standby has been replaced.
+        delay=60
+        if success:
+            try:
+                delay=min(CHECK_INTERVAL,max(1,path.stat().st_mtime+CHECK_INTERVAL-time.time()))
+            except OSError:
+                pass
+        with self.lock:
+            if key in self.hot:
+                self.hot[key]=(self.hot[key][0],time.monotonic()+delay)
+
+    def reset(self):
+        # A new disposable process needs its own native index. The disk
+        # validator prevents the restore from triggering extra downloads.
+        with self.lock:
+            self.hot={k:(v[0],0) for k,v in self.hot.items()}
+
+
+@dataclass
+class ReadyMarket:
+    digest: str
+    meta: dict
+    count: int
+    packed: bytes
+    book: object
+
+
+class MarketShelf:
+    """The standby owns up to three public indexes, consumed by exactly one job."""
+    def __init__(self,market,catalogs):
+        self.market,self.catalogs=market,catalogs
+        self.ready={}
+
+    def refresh(self,key):
+        house,enhanced,raid=key
+        old=self.ready.get(key)
+        market=self.market
+        if old and old.digest==market.recent_digest(house,enhanced) and expiry(old.meta)>time.time():
+            return
+        snap=market.snapshot(house,enhanced)
+        faction=market.houses()[house]["faction"]
+        if old and old.digest==market.price_digest and old.meta["faction"]==faction:
+            return
+        snap["faction"]=faction
+        raw=json.dumps(snap,separators=(",",":")).encode()
+        public={k:v for k,v in snap.items() if k not in ("auctions","commodities")}
+        count=len(snap["auctions"])
+        del snap
+        book=market_book(public,self.catalogs[int(raid)],enhanced,encoded=raw)
+        entry=ReadyMarket(market.price_digest,public,count,gzip.compress(raw,compresslevel=1,mtime=0),book)
+        self.ready.pop(key,None)
+        self.ready[key]=entry
+        if len(self.ready)>3:
+            del self.ready[next(iter(self.ready))]
+
+    def take(self,key):
+        row=self.ready.pop(key,None)
+        if row and expiry(row.meta)>time.time() and row.digest==self.market.recent_digest(*key[:2]):
+            return row
+
+
 class Jobs:
     def __init__(self,state,revision=None):
         self.revision=revision
         self.wake = threading.Event()
         self.calibration = IdleCalibration()
+        self.hot = HotMarkets()
         self.path = Path(state)/"jobs.sqlite"
         # A single supervisor writes immutable samples, HTTP threads only read.
         self.recent_seconds = ()
@@ -162,14 +252,16 @@ class Jobs:
     def pin(self,job,snapshot,expiry,revision):
         raw = json.dumps(snapshot,separators=(",",":")).encode()
         encoded = gzip.compress(raw,compresslevel=1,mtime=0)
+        self.pin_packed(job,encoded,expiry,revision)
+        return raw
+
+    def pin_packed(self,job,encoded,expiry,revision):
         digest = hashlib.sha256(encoded).hexdigest()
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             db.execute("INSERT OR IGNORE INTO snapshots VALUES(?,?,?)",(digest,expiry,encoded))
             db.execute("""INSERT OR REPLACE INTO resume SELECT id,input,?,?,? FROM jobs
                        WHERE id=? AND state='running'""",(digest,expiry,revision,job))
-
-        return raw
 
     def resume(self,owner,job):
         with self.connect() as db:
@@ -455,7 +547,7 @@ def combat_source(bundle,market,owner,jobs):
     return binary,WeightCache(jobs,owner,scope)
 
 
-def work(job,prepared=None):
+def work(job,prepared=None,shelf=None):
     state = Path(os.environ["FOREVER_STATE"])
     revision = (HERE/"REVISION").read_text().strip()
     jobs = Jobs(state,revision)
@@ -468,7 +560,7 @@ def work(job,prepared=None):
         previous = json.loads(row["result"])
         house = body["house"]
         enhanced = body.get("enhanced",False)
-        prices=None
+        prices=ready=None
         encoded = jobs.pinned_bytes(job)
         snap = json.loads(encoded) if encoded is not None else None
         source = body.get("source","market")
@@ -485,10 +577,17 @@ def work(job,prepared=None):
                 market.directory={house:{"faction":body["houseFaction"]}}
                 market.directory_expires=body["houseUntil"]
             faction = market.houses()[house]["faction"]
-            snap = market.snapshot(house,enhanced)
-            prices=market.price_digest
-            snap["faction"] = faction
-            encoded = jobs.pin(job,snap,expiry(snap),revision)
+            if shelf:
+                ready=shelf.take((house,enhanced,raid_engine.required(body)))
+            if ready and ready.meta["faction"]==faction:
+                snap,prices=ready.meta,ready.digest
+                jobs.pin_packed(job,ready.packed,expiry(snap),revision)
+            else:
+                ready=None
+                snap = market.snapshot(house,enhanced)
+                prices=market.price_digest
+                snap["faction"] = faction
+                encoded = jobs.pin(job,snap,expiry(snap),revision)
         faction = snap["faction"]
         expires = expiry(snap)
         catalog = prepared[0] if prepared else MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
@@ -498,7 +597,7 @@ def work(job,prepared=None):
             catalog = prepared[1] if prepared else raid_engine.combat_catalog(bundle, catalog)
         elif not prepared:
             ordinary_catalog(catalog)
-        book = market_book(snap,catalog,enhanced,encoded=encoded)
+        book = ready.book if ready else market_book(snap,catalog,enhanced,encoded=encoded)
         del encoded
         if source!="market":
             add_drops(book,body["locations"],PlayerGear(body["profile"],catalog).faction,
@@ -508,7 +607,7 @@ def work(job,prepared=None):
                     randomProperties=body.get("randomProperties",False),inventoryCount=len(book.inventory),inventorySkipped=body.get("skipped",0),source=source,locations=body.get("locations",[]),house=house,
                     region=snap.get("region"),ruleset=snap.get("ruleset"),marketUpdated=snap.get("updated"),
                     commodityUpdated=snap.get("commodityUpdated"),enhanced=enhanced,expiresAt=expires,
-                    totalListings=len(snap["auctions"]),revision=revision)
+                    totalListings=ready.count if ready else len(snap["auctions"]),marketIndexReused=bool(ready),revision=revision)
         if bundle != raid_engine.BUNDLE and (rates := effect_revision(bundle)):
             meta["effectRevision"] = rates
         del snap
@@ -650,6 +749,31 @@ def warm_standby(jobs,proc,lease):
             proc.wait()
 
 
+def refresh_standby(jobs,proc,key):
+    # The standby acknowledges one public command at a time. A private job
+    # never queues behind a slow network read or an unresponsive provider.
+    try:
+        proc.stdin.write((json.dumps({"refresh":key})+"\n").encode())
+        proc.stdin.flush()
+        while True:
+            if select.select([proc.stdout],[],[],.15)[0]:
+                status=proc.stdout.readline().strip()
+                if status in (b"ready",b"failed"):
+                    path=LiveMarket(jobs.path.parent).snapshot_path(*key[:2])
+                    jobs.hot.checked(key,path,status==b"ready")
+                    print(json.dumps(dict(event="auction_market",state=status.decode(),house=key[0])),flush=True)
+                    return proc
+                break
+            if jobs.wake.is_set():
+                break
+    except BrokenPipeError:
+        pass
+    if proc.poll() is None:
+        proc.kill()
+    proc.wait()
+    return None
+
+
 def supervise(jobs):
     cleanup_at = 0
     standby = None
@@ -661,13 +785,18 @@ def supervise(jobs):
         job = jobs.take()
         if not job:
             # One disposable process. No job input or player data in standby.
-            if standby is None:
+            if standby is None or standby.poll() is not None:
                 standby=subprocess.Popen([sys.executable,__file__,"--standby"],stdin=subprocess.PIPE,
-                                         start_new_session=True)
+                                         stdout=subprocess.PIPE,start_new_session=True)
+                jobs.hot.reset()
             lease = jobs.calibration.take()
             if lease:
                 warm_standby(jobs,standby,lease)
                 standby = None
+                continue
+            key=jobs.hot.due(time.monotonic())
+            if key and jobs.idle():
+                standby=refresh_standby(jobs,standby,key)
                 continue
             jobs.wake.wait(1)
             continue
@@ -736,7 +865,19 @@ if __name__=="__main__":
         raid=raid_engine.combat_catalog(raid_engine.BUNDLE,base)
         ordinary_catalog(base)
         with pin_catalog(base), pin_catalog(raid):
-            job=sys.stdin.readline().strip()
+            shelf=MarketShelf(LiveMarket(os.environ["FOREVER_STATE"]),(base,raid))
+            while True:
+                job=sys.stdin.readline().strip()
+                if not job.startswith("{") or "refresh" not in (cmd:=json.loads(job)):
+                    break
+                try:
+                    shelf.refresh(tuple(cmd["refresh"]))
+                    print("ready",flush=True)
+                except Exception:
+                    print("failed",flush=True)
+            # stdout was the acknowledgement pipe. Private work only logs
+            # aggregate diagnostics to the container's normal error stream.
+            sys.stdout=sys.stderr
             if job.startswith("{"):
                 try:
                     warm_worker(json.loads(job),(base,raid))
@@ -744,6 +885,6 @@ if __name__=="__main__":
                     # No profile, token or engine error text in service logs.
                     print('{"event":"auction_calibration_failed"}',flush=True)
             elif job:
-                work(job,(base,raid))
+                work(job,(base,raid),shelf)
     else:
         work(sys.argv[1])

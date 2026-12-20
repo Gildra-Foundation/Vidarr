@@ -89,3 +89,70 @@ class Prices(unittest.TestCase):
                 else:
                     with self.assertRaises(HTTPError):
                         fetch("https://example.test",{})
+
+
+class Standby(unittest.TestCase):
+    def test_hot_scope_has_no_profile_and_expires_without_a_new_search(self):
+        from market_jobs import HotMarkets
+        hot=HotMarkets()
+        with patch("market_jobs.raid_engine.required",return_value=False):
+            hot.visit(dict(house=111,source="market",profile="private"),0)
+            hot.visit(dict(house=111,source="market",profile="another"),1)
+            hot.visit(dict(house=None,source="loot"),2)
+        self.assertEqual(hot.due(3),(111,False,False))
+        self.assertIsNone(hot.due(4))
+        self.assertEqual(hot.due(184),(111,False,False))
+        self.assertIsNone(hot.due(1802))
+
+    def test_native_book_scoped_by_house_mode_catalog_digest_and_age(self):
+        from market_jobs import MarketShelf
+        with TemporaryDirectory() as state:
+            market=LiveMarket(state)
+            market.houses=lambda:{111:dict(faction=1)}
+            stamp=formatdate(usegmt=True)
+            market.get=lambda *args: (dict(id=111,auctions=[]),{"Last-Modified":stamp})
+            shelf=MarketShelf(market,("base","raid"))
+            key=(111,False,False)
+            with patch("market_jobs.market_book",return_value=object()) as index:
+                shelf.refresh(key)
+                shelf.refresh(key)
+                self.assertEqual(index.call_count,1)
+                self.assertIsNone(shelf.take((111,True,False)))
+                self.assertIsNone(shelf.take((111,False,True)))
+                self.assertIsNone(shelf.take((113,False,False)))
+                row=shelf.take(key)
+                self.assertIs(row.book,index.return_value)
+                self.assertIsNone(shelf.take(key))
+                shelf.refresh(key)
+                os.utime(market.snapshot_path(111,False),(0,0))
+                self.assertIsNone(shelf.take(key))
+                shelf.refresh(key)
+                market.snapshot_path(111,False).write_bytes(b"other")
+                self.assertIsNone(shelf.take(key))
+
+    def test_slow_background_refresh_yields_to_queued_search(self):
+        import subprocess
+        import sys
+        from market_jobs import Jobs,refresh_standby
+        with TemporaryDirectory() as state:
+            jobs=Jobs(state)
+            jobs.wake.set()
+            with subprocess.Popen([sys.executable,"-c","import time; time.sleep(20)"],
+                                  stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
+                self.assertIsNone(refresh_standby(jobs,proc,(111,False,False)))
+                self.assertIsNotNone(proc.poll())
+
+    def test_next_check_follows_disk_age_not_standby_birth(self):
+        from market_jobs import HotMarkets
+        with TemporaryDirectory() as state:
+            path=LiveMarket(state).snapshot_path(111,False)
+            path.touch()
+            os.utime(path,(0,time.time()-170))
+            hot=HotMarkets()
+            now=time.monotonic()
+            with patch("market_jobs.raid_engine.required",return_value=False):
+                hot.visit(dict(house=111),now)
+            key=hot.due(now)
+            hot.checked(key,path,True)
+            self.assertIsNone(hot.due(now+8))
+            self.assertEqual(hot.due(now+12),key)
