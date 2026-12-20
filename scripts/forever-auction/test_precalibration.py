@@ -78,6 +78,11 @@ class Calibration(unittest.TestCase):
         class Broken(Counter):
             def score(self,request):
                 return [float("nan")]*48
+        from market_search import probe_engine
+        probes = probe_engine(Broken(),self.cache,"incomplete",FIELDS,writing=True)
+        with self.assertRaisesRegex(ValueError,"Incomplete paired probe"):
+            probes.score({})
+        self.assertEqual(self.cache.get_fights(probes.keys),{})
         with self.assertRaisesRegex(ValueError,"Incomplete paired probe"):
             precalculate(Broken(),self.p,self.catalog,None,self.cache,True)
         self.assertEqual(7584,precalculate(Counter(),self.p,self.catalog,None,self.cache,False))
