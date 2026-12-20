@@ -55,3 +55,14 @@ test("Streaming reports keep both winners through empty and unfinished precision
     }
   }
 });
+
+test("Only a close screening pair opens a third recheck after both refined scores arrive",()=>{
+  const absent=[0,0,0], top=[120,1,100], row=[110,1,100], near=[119,1,100], lower=[95,1,100];
+  const picks=(runner,third,precise)=>Array.from(gearNumbers(79,Float64Array.from([top,runner,third,
+    absent,lower,[89,1,750],row].flat()),precise,7));
+  assert.deepEqual(picks(row,near,[120,1,119,1]),[0,4,6]);
+  assert.deepEqual(picks(near,near,[120,1,0,0]),[0,1,4,6]);
+  assert.deepEqual(picks(near,near,[120,1,120,1]),[0,1,2,4,6]);
+  assert.deepEqual(picks(near,near,[120,1,130,1]),[0,1,4,6]);
+  assert.deepEqual(picks(near,row,[99,1,100,1]),[0,1,2,4,6]);
+});

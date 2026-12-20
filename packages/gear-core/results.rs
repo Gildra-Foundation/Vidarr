@@ -669,3 +669,36 @@ pub fn stream_report(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usiz
     }
     Ok(size)
 }
+
+// Legacy saved checkpoints can lack a full receipt archive. Only nominate
+// the third measured set after resolving both members of a close pair.
+// Include value and both baseline endpoints independently of that pair.
+pub fn rechecks(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[a, ae, b, be] = args else {
+        return Err(());
+    };
+    if rows.len() != 21 || out.len() < 7 || rows.iter().chain(args).any(|x| !x.is_finite()) {
+        return Err(());
+    }
+    let close = rows[3] > 0. && (rows[0] - rows[3]).abs() <= margin(rows[1], rows[4]);
+    let (peak, se) = if a >= b { (a, ae) } else { (b, be) };
+    let third = close
+        && a > 0.
+        && b > 0.
+        && rows[6] > 0.
+        && (rows[6] >= peak || peak - rows[6] <= margin(se, rows[7]));
+    let mut size = 0;
+    for (i, row) in rows.chunks_exact(3).enumerate() {
+        let include = match i {
+            0 => close || row[2] == 100.,
+            1 => close,
+            2 => third,
+            _ => row[2] == 100.,
+        };
+        if include {
+            out[size] = i as f64;
+            size += 1
+        }
+    }
+    Ok(size)
+}

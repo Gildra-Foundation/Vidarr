@@ -376,23 +376,21 @@ export async function advanceAuctionGearExhaustiveEnhancements(input: Input): Pr
         return { options, recommendation };
       });
     }
-    const leaders = new Map<string, Leader>();
-    const add = (leader: Leader) => leaders.set(leader.recommendation.configuration.key, leader);
-    const a = state.measured.recommendation, b = state.runnerUp?.recommendation;
-    if (state.runnerUp && b && !compareGearSimulationResults(a.simulation, b.simulation).uncertainty.significant) {
-      add(state.measured);
-      add(state.runnerUp);
-      const refinedA = state.precise?.[a.configuration.key], refinedB = state.precise?.[b.configuration.key];
-      if (refinedA && refinedB && state.nextMeasured) {
-        const leading = refinedA.dps >= refinedB.dps ? refinedA : refinedB;
-        const next = state.nextMeasured.recommendation.simulation;
-        if (next.dps >= leading.dps || !compareGearSimulationResults(leading, next).uncertainty.significant) add(state.nextMeasured);
-      }
+    const choices = [state.measured,state.runnerUp,state.nextMeasured,state.dps,state.value,
+      state.valuePrecision?.lower,state.valuePrecision?.upper];
+    const facts = new Float64Array(choices.length*3);
+    for (const [i,choice] of choices.entries()) if (choice) {
+      const sim = choice.recommendation.simulation;
+      facts[3*i] = sim.dps;
+      facts[3*i+1] = sim.dpsError;
+      facts[3*i+2] = sim.iterations;
     }
-    // A cheap value winner can be far below the DPS finalists. Its published
-    // gain and price-per-DPS still need the same native finalist precision.
-    for (const leader of [state.measured, state.dps, state.value, state.valuePrecision?.lower, state.valuePrecision?.upper]) {
-      if (leader && leader.recommendation.simulation.iterations === 100) add(leader);
+    const a = state.precise?.[state.measured.recommendation.configuration.key];
+    const b = state.runnerUp && state.precise?.[state.runnerUp.recommendation.configuration.key];
+    const leaders = new Map<string, Leader>();
+    for (const index of gearNumbers(79,facts,[a?.dps ?? 0,a?.dpsError ?? 0,b?.dps ?? 0,b?.dpsError ?? 0],choices.length)) {
+      const leader = choices[index]!;
+      leaders.set(leader.recommendation.configuration.key,leader);
     }
     return [...leaders.values()];
   };
