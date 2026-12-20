@@ -48,7 +48,7 @@ if __name__ == "__main__":
         ("upper < peak and", "True and"), ("upper < rate*cost", "True"),
         ("upper < peak and", "upper <= peak and"),
     ])
-    check(ROOT, "calibrate_replay", "test_calibrate", [
+    check(ROOT, "calibrate_replay", "test_calibrate_replay", [
         ("changes and changes <=", "changes and changes !="),
         ("mapping.append(seen[k])", "mapping.append(i)"),
     ])
