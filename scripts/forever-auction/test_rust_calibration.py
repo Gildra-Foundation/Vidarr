@@ -59,3 +59,24 @@ class Calibration(TestCase):
                 with patch.object(stat_curves,'_measure',side_effect=AssertionError("Python curve")):
                     self.assertEqual(expected,run())
                 self.assertEqual(calls,batch)
+
+    def test_surface_and_capped_rating_axes(self):
+        from stat_curves import Curve, RATINGS, MAX_AXES
+        from stat_corners import Corners
+        from test_gear_core import market
+        spans=((0,-3,19),(1,-5,25),(2,-9,10),(17,-30,25),(3,0,40),(20,0,11),(4,-4,7))
+        weights={0:1.55,1:2.33,2:.3,17:0,3:.07,20:.05,4:.01}
+        axes,curves=stat_corners.designs(spans,weights)
+        self.assertEqual((axes,curves),gear_core.designs(spans,weights,RATINGS,MAX_AXES))
+        model=Corners(axes,(2.,5.,4.,11.1,14.7,16.3,17.4,22.))
+        rows=(Curve(17,((-30,-4),(0,0),(25,0)),("rising","plateau"),(.5,0,.4)),
+              Curve(1,((-5,-10),(0,0),(25,50)),("rising","rising"),(0,0,0)),
+              Curve(0,((-3,-3),(0,0),(19,5)),("rising","diminishing"),(0,0,0)))
+        player,book,opts=market(1,100)
+        with gear_core.prepare(player,book,list(opts),100) as job:
+            fitted,labels=job.fit(model,rows,weights,{},{},30,RATINGS)
+            self.assertEqual(model.adjusted(weights),fitted)
+            self.assertEqual([(c.material(),c.boundaries()) for c in rows],labels)
+            actual=job.quick(job.options,fitted,{},30,model.with_curves(rows))
+            expected=market_search.quick_baskets(player,book,opts,fitted,100,30,{},model.with_curves(rows))
+            self.assertEqual(expected,actual)

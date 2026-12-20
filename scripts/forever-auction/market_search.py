@@ -387,7 +387,8 @@ def _search(scorer, document, request, player, book, budget, native, options, st
             status["weaponWeights"] = hand_rows
             status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(WEAPON_FIELDS)*len(WEIGHT_STEPS))
         spans = native.ranges(weights) if native else stat_corners.all_ranges(player,options,weights)
-        axes,curve_axes = stat_corners.designs(spans,weights)
+        axes,curve_axes = (gear_core.designs(spans,weights,stat_curves.RATINGS,stat_curves.MAX_AXES)
+                           if native else stat_corners.designs(spans,weights))
         if axes:
             def corner_progress(done,total):
                 completed = 0 if status["weightsReused"] else len(fields)*len(WEIGHT_STEPS)*len(WEIGHT_SEEDS)
@@ -399,11 +400,16 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                 corner_progress(len(model.means)+done,len(model.means)+total)
             curves,curve_key,curve_reused,cost = stat_curves.calibrate(
                 scorer,player.request,curve_axes,digest,weight_cache,curve_progress)
-            model = model.with_curves(curves)
+            if native:
+                fitted,labels = native.fit(model,curves,weights,errors,weapon_weights,limit,stat_curves.RATINGS)
+                model = stat_corners.Corners(axes,model.means,tuple(c for c,(active,_) in zip(curves,labels,strict=True) if active))
+            else:
+                model = model.with_curves(curves)
+                fitted = model.adjusted(weights)
+                labels = [(c.material(),c.boundaries()) for c in curves]
             status.update(curveProfile=curve_key,curvesReused=curve_reused,curveFights=cost,
-                          statCurves=[dict(c.record(),stat=stat_corners.NAMES[c.stat],applied=c.material(),
-                                           observedBreakpoints=c.boundaries()) for c in curves])
-            fitted = model.adjusted(weights)
+                          statCurves=[dict(c.record(),stat=stat_corners.NAMES[c.stat],applied=active,
+                                           observedBreakpoints=knots) for c,(active,knots) in zip(curves,labels,strict=True)])
             status.update(cornerProfile=key,cornersReused=reused,
                           cornerFights=0 if reused else len(model.means)*stat_corners.CORNER_FIGHTS,
                           cornerWeights=[dict(stat=stat_corners.NAMES[i],low=lo,high=hi,dpsPerUnit=fitted[i])

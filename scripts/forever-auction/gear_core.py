@@ -364,9 +364,19 @@ class Prepared(Market):
         return tuple((i, int(a) if a.is_integer() else a, int(b) if b.is_integer() else b)
                      for i,a,b in exchange(5, self.handle, weights))
 
+    def fit(self, model, curves, weights, errors, hands, limit, ratings):
+        config = dict(axes=model.axes, means=model.means, curves=[c.record() for c in curves],
+                      weights=weights, errors=errors, hands=hands, limit=limit, ratings=ratings,
+                      compensated=sys.version_info >= (3,12))
+        fitted, labels = exchange(12,self.handle,config)
+        return {int(i):x for i,x in fitted.items()}, [(used,tuple(knots)) for used,knots in labels]
+
     def quick(self, options, weights, weapon_weights, limit, model):
-        args, indices = self._model(weights, weapon_weights, limit, model)
-        result = exchange(4, self.handle, dict(args=args.tolist(), indices=indices, weights=weights,
+        if model:
+            result = exchange(13,self.handle,options is not self.options)
+        else:
+            args, indices = self._model(weights, weapon_weights, limit, None)
+            result = exchange(4, self.handle, dict(args=args.tolist(), indices=indices, weights=weights,
                                                own=options is not self.options))
         return [self._gear(result[i:i+N]) for i in range(0, len(result), N)]
 
@@ -478,3 +488,9 @@ def slopes(scores, fields, steps, seeds, n, weapon):
                                   scores.tobytes())
     weights, errors = _coefficients(coefficients)
     return weights, rows, errors
+
+
+
+def designs(spans,weights,ratings,max_axes):
+    corners,curves = exchange(11,(ratings,max_axes,weights),spans)
+    return tuple(spans[i] for i in corners),tuple(spans[i] for i in curves)

@@ -1,6 +1,8 @@
 //! Prepare an immutable per-job catalog. Equipment, product stock and stats
 //! share the same ordered instance IDs in both previews and every full window.
 use super::*;
+#[path = "forecast.rs"]
+mod forecast;
 use crate::exchange::{encode, parse, Check};
 use serde::Deserialize;
 use serde_json::Value;
@@ -343,6 +345,7 @@ impl Stats {
 }
 
 struct Prepared {
+    forecast: std::sync::OnceLock<forecast::Forecast>,
     budget: u64,
     original: Gear,
     rows: Vec<f64>,
@@ -396,6 +399,7 @@ impl Prepared {
             .map(|(&s, v)| (s, v.iter().map(|w| ids[w]).collect()))
             .collect();
         let mut out = Self {
+            forecast: Default::default(),
             original: input.original.map(|w| ids[&w]),
             budget: input.budget,
             rows: Vec::with_capacity(FIELDS * items.len()),
@@ -667,6 +671,8 @@ pub fn dispatch(op: u32, config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
         }
         5 => encode(&job.ranges(parse(data)?)),
         6 => job.receipts(parse(data)?),
+        12 => forecast::install(&job, data),
+        13 => forecast::preview(&job, parse(data)?),
         _ => Err("Unknown market operation"),
     }
 }

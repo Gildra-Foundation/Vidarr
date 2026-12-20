@@ -232,3 +232,34 @@ pub fn calibrate(config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
         encode(&(jobs, confirm, ()))
     }
 }
+
+/// The strongest three axes use factorial corners. Ratings get priority
+/// for curves even where the current loadout's local slope is zero.
+pub fn designs(config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
+    let (ratings, cap, weights): (Vec<usize>, usize, std::collections::BTreeMap<usize, f64>) =
+        parse(config)?;
+    let spans: Vec<Axis> = parse(data)?;
+    let mut active = vec![];
+    for (j, &(stat, _, _)) in spans.iter().enumerate() {
+        if *weights.get(&stat).ok_or("Missing slope")? != 0. || ratings.contains(&stat) {
+            active.push(j)
+        }
+    }
+    let mut corners = vec![];
+    let mut curves = vec![];
+    if !active.is_empty() {
+        corners.extend(0..spans.len().min(3));
+        for stat in ratings {
+            if let Some(i) = spans.iter().position(|v| v.0 == stat) {
+                curves.push(i)
+            }
+        }
+        for j in active {
+            if !curves.contains(&j) {
+                curves.push(j)
+            }
+        }
+        curves.truncate(cap);
+    }
+    encode(&(corners, curves))
+}

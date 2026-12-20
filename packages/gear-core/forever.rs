@@ -409,9 +409,13 @@ impl<'a> Model<'a> {
         if self.coeff.is_empty() {
             return Some(0.);
         }
+        let joint = self.interpolate(d)?;
+        Some(joint - self.origin - self.sum(self.coeff.iter().zip(d).map(|(a, b)| a * b)))
+    }
+    fn surface(axes: &[(f64, f64)], means: &[f64], d: &[f64]) -> Option<f64> {
         let mut values = [0.; 8];
-        values[..self.means.len()].copy_from_slice(self.means);
-        for (j, &(lo, hi)) in self.axes.iter().enumerate().rev() {
+        values[..means.len()].copy_from_slice(means);
+        for (j, &(lo, hi)) in axes.iter().enumerate().rev() {
             if d[j] < lo || d[j] > hi {
                 return None;
             }
@@ -421,7 +425,10 @@ impl<'a> Model<'a> {
                 values[k] = a + (values[2 * k + 1] - a) * f
             }
         }
-        let mut joint = values[0];
+        Some(values[0])
+    }
+    fn interpolate(&self, d: &[f64]) -> Option<f64> {
+        let mut joint = Self::surface(&self.axes, self.means, d)?;
         for c in &self.curves {
             let x = d[c.axis];
             if x == 0. {
@@ -439,7 +446,7 @@ impl<'a> Model<'a> {
             };
             joint += gain - c.slope * x;
         }
-        Some(joint - self.origin - self.sum(self.coeff.iter().zip(d).map(|(a, b)| a * b)))
+        Some(joint)
     }
     fn estimate(&self, market: &Market, g: &Gear) -> f64 {
         let mut delta = [0.; MAX_AXES];
