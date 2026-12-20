@@ -336,3 +336,66 @@ class Forecast(unittest.TestCase):
         self.assertTrue({82,83}.issubset(attempted),attempted)
         self.assertEqual(d["bestDps"]["lots"],(80,))
         self.assertEqual(d["bestValue"]["lots"],(80,))
+
+
+class CurveReplay(unittest.TestCase):
+    def test_partial_overlap_replays_only_same_owner_profile_and_revision(self):
+        from stat_curves import calibrate
+        with tempfile.TemporaryDirectory() as state:
+            jobs=Jobs(state)
+            jobs.initialize()
+            cache=WeightCache(jobs,"alice","release")
+            def measure(hi, store, identity="mage"):
+                scorer=Samples(lambda x,y,z: x+2*y,noise=True)
+                curves,_,_,cost=calibrate(scorer,profile(),((17,0,hi),(0,0,80)),identity,store,lambda *_:None)
+                self.assertEqual(scorer.count,cost)
+                return curves,cost
+            original=measure(100,cache)
+            self.assertEqual(original,measure(100,None))
+            expected,total=measure(140,None)
+            actual,charged=measure(140,cache)
+            self.assertEqual(expected,actual)
+            self.assertGreater(charged,0)
+            self.assertLess(charged,total)
+            self.assertEqual((expected,0),measure(140,cache))
+            for owner,release,identity in (("other","release","mage"),("alice","next","mage"),("alice","release","changed")):
+                self.assertEqual((expected,total),measure(140,WeightCache(jobs,owner,release),identity))
+
+    def test_cancelled_window_reuses_only_complete_samples(self):
+        from stat_curves import calibrate
+        with tempfile.TemporaryDirectory() as state:
+            jobs=Jobs(state)
+            jobs.initialize()
+            cache=WeightCache(jobs,"alice","release")
+            scorer=Samples(lambda x,y,z: x-y)
+            def stop(done,total):
+                if done:
+                    raise InterruptedError()
+            args=(scorer,profile(),((17,-60,100),(0,-40,80)),"mage")
+            with self.assertRaises(InterruptedError):
+                calibrate(*args,cache,stop)
+            done=scorer.count
+            first,_,_,cost=calibrate(*args,cache,lambda *_:None)
+            reference,_,_,total=calibrate(*args,None,lambda *_:None)
+            self.assertGreater(done,0)
+            self.assertEqual(reference,first)
+            self.assertEqual(done+cost,total)
+
+    def test_seed_order_and_incomplete_window(self):
+        from stat_curves import _sample_window
+        class Scorer:
+            def score(self,request):
+                seed=int(request["simOptions"]["randomSeed"])
+                return [seed,seed+1]
+        with tempfile.TemporaryDirectory() as state:
+            jobs=Jobs(state)
+            jobs.initialize()
+            cache=WeightCache(jobs,"alice","release")
+            def measure(seeds):
+                trials=[dict(simOptions=dict(randomSeed=str(s),iterations=2)) for s in seeds]
+                return _sample_window(Scorer(),trials,cache,"mage",2)
+            self.assertEqual(measure([11,51]),([[11,12],[51,52]],4))
+            self.assertEqual(measure([51,21,11]),([[51,52],[21,22],[11,12]],2))
+            with jobs.connect() as db:
+                db.execute("UPDATE fights SET samples=?",(bytes(8),))
+            self.assertEqual(measure([11,21]),([[11,12],[21,22]],4))

@@ -146,6 +146,34 @@ def _refine(curve):
     return candidates
 
 
+def _sample_window(scorer, trials, cache, profile, n):
+    """Reuse exact paired measurements across designs, never fitted segments."""
+    store = cache if hasattr(cache,"get_fights") and hasattr(cache,"put_fights") else None
+    if store is None:
+        keys = list(range(len(trials)))
+        saved = {}
+    else:
+        # Owner, database and scorer revision are scoped by WeightCache.
+        # Hash the actual request including perturbation, seed and precision.
+        keys = ["curve-sample-v1:"+hashlib.sha256(json.dumps(
+            [profile,trial],sort_keys=True,separators=(",",":"),allow_nan=False
+        ).encode()).hexdigest() for trial in trials]
+        saved = store.get_fights(keys)
+    def valid(row):
+        return len(row)==n and all(map(math.isfinite,row))
+    missing = {key:trial for key,trial in zip(keys,trials,strict=True)
+               if key not in saved or not valid(saved[key])}
+    if missing:
+        rows = batch(scorer,list(missing.values()))
+        if len(rows)!=len(missing) or not all(map(valid,rows)):
+            raise ValueError("Incomplete paired curve samples")
+        measured = dict(zip(missing,rows,strict=True))
+        if store is not None:
+            store.put_fights(measured)
+        saved.update(measured)
+    return [saved[key] for key in keys], n*len(missing)
+
+
 def calibrate(scorer,request,axes,profile,cache,progress):
     """Fit around the actual equipment. Cache only a complete, deterministic design."""
     contract = [profile,axes,SEEDS,ITERATIONS,MAX_POINTS,CONFIRM_ITERATIONS,CONFIRM_POINTS]
@@ -168,9 +196,7 @@ def calibrate(scorer,request,axes,profile,cache,progress):
                     probe = dict(request,simOptions=dict(request["simOptions"],iterations=n,
                                                        randomSeed=str(seed)))
                     trials.append(perturb(probe,i,x) if x else probe)
-            samples = batch(scorer,trials)
-            if len(samples)!=len(trials) or any(len(v)!=n or not all(map(math.isfinite,v)) for v in samples):
-                raise ValueError("Incomplete paired curve samples")
+            samples, charged = _sample_window(scorer,trials,cache,profile,n)
             for j,(i,x) in enumerate(part):
                 values = tuple(v for row in samples[j*len(SEEDS):(j+1)*len(SEEDS)] for v in row)
                 if i is None:
@@ -180,7 +206,7 @@ def calibrate(scorer,request,axes,profile,cache,progress):
                 else:
                     points[i][x] = values
             used += len(part)
-            cost += n*len(trials)
+            cost += charged
 
     if gear_core.library():
         turn = -1
