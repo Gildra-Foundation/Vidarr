@@ -18,6 +18,7 @@ mod fights;
 mod forever;
 mod groups;
 mod jewelry;
+mod midnight;
 mod mirrors;
 mod modifiers;
 mod prices;
@@ -104,6 +105,11 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         56 => substitutions::conditional(data, args, out),
         57 => substitutions::pairs::<false>(data, args, out),
         61 => substitutions::pairs::<true>(data, args, out),
+        62 => midnight::offers(data, args, out),
+        63 => midnight::source(data, args, out),
+        64 => midnight::cut(data, args, out),
+        65 => midnight::orders(data, args, out),
+        66 => midnight::prepare(data, out),
         58 => jewelry::hosts(data, args, out),
         59 => jewelry::combine(data, args, out),
         60 => jewelry::cheaper(data, args, out),

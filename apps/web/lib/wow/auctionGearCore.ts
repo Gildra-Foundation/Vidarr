@@ -49,7 +49,7 @@ export function symbols<T>() {
 
 function run(api: Kernel, op: number, input: Float64Array, cursor: readonly number[], capacity: number) {
   const size = input.length + cursor.length + capacity;
-  const retain = (op === 29 || op === 24 || op === 54 || op === 60 || op === 32 || op === 37) && size <= maxTableCells;
+  const retain = (op === 29 || op === 24 || op === 54 || op === 60 || op === 63 || op === 64 || op === 65 || op === 32 || op === 37) && size <= maxTableCells;
   const existing = retain ? tables.get(input) : undefined;
   if (existing && existing.size !== size) throw new Error("gear_core_capacity");
   if (existing) tables.delete(input);
