@@ -129,3 +129,102 @@ pub fn conditional(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize>
     }
     Ok(count * (1 + width))
 }
+
+// Rows: axis, enchant, SKU, flags (8 for gem), unit, exact two-unit cost,
+// certified rating. A non-empty exchange list enables the pinned armor rules.
+// Output is a bit per ordered pair including ineligible rows, left-major.
+pub fn pairs(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[a, b, ref rules @ ..] = args else {
+        return Err(());
+    };
+    let (a, b) = (integer(a)?, integer(b)?);
+    if a == b || data.len() % 7 != 0 || rules.len() % 4 != 0 {
+        return Err(());
+    }
+    let armor = !rules.is_empty();
+    let mut unique = HashSet::new();
+    let mut axes = HashMap::new();
+    let mut left = Vec::new();
+    let mut right = Vec::new();
+    for row in data.chunks_exact(7) {
+        let axis = integer(row[0])?;
+        let flags = index(row[3])?;
+        if flags & (UNIQUE | 8) == UNIQUE {
+            unique.insert(integer(row[1])?);
+        }
+        if flags & RETAINED == 0 && row[2] != 0. {
+            let position = if !armor && axis == b { a } else { axis };
+            let entry = axes.entry(integer(row[2])?).or_insert(position);
+            if *entry != position {
+                *entry = u64::MAX
+            }
+        }
+        if axis == a {
+            left.push(row)
+        }
+        if axis == b {
+            right.push(row)
+        }
+    }
+    let count = left.len().checked_mul(right.len()).ok_or(())?;
+    if left.is_empty() || right.is_empty() || count > out.len() {
+        return Err(());
+    }
+    out[..count].fill(0.);
+    let eligible = |row: &&[f64]| {
+        row[3] == 0.
+            && (row[2] == 0.
+                || (!unique.contains(&(row[1] as u64))
+                    && axes.get(&(row[2] as u64)) != Some(&u64::MAX)))
+            && (armor || row[6].is_finite())
+    };
+    let mut offers = HashMap::<_, Vec<(usize, f64)>>::new();
+    for (i, x) in left.iter().enumerate().filter(|(_, r)| eligible(r)) {
+        for (j, y) in right.iter().enumerate().filter(|(_, r)| eligible(r)) {
+            let price = if x[2] != 0. && x[2] == y[2] {
+                x[5]
+            } else {
+                x[4] + y[4]
+            };
+            if integer(price).is_err() {
+                continue;
+            }
+            let key = if armor {
+                (integer(x[1])?, integer(y[1])?)
+            } else {
+                (integer(x[6] + y[6])?, 0)
+            };
+            offers
+                .entry(key)
+                .or_default()
+                .push((i * right.len() + j, price));
+        }
+    }
+    let mut mark = |first: &[(usize, f64)], second: &[(usize, f64)]| {
+        let min = first
+            .iter()
+            .chain(second)
+            .map(|p| p.1)
+            .fold(f64::INFINITY, f64::min);
+        for &(i, price) in first.iter().chain(second) {
+            if price > min {
+                out[i] = 1.
+            }
+        }
+    };
+    if armor {
+        for rule in rules.chunks_exact(4) {
+            if let (Some(first), Some(second)) = (
+                offers.get(&(integer(rule[0])?, integer(rule[1])?)),
+                offers.get(&(integer(rule[2])?, integer(rule[3])?)),
+            ) {
+                mark(first, second)
+            }
+        }
+    } else {
+        for group in offers.values() {
+            mark(group, &[])
+        }
+    }
+    Ok(count)
+}

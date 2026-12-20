@@ -26,3 +26,25 @@ test("Every installed enchant needs its own cheaper certified substitute", () =>
   input[8]=5;
   assert.deepEqual(check(),[0,0,0,0]);
 });
+
+test("Two scrolls price a shared SKU together, skip restricted witnesses and keep tied pairs", () => {
+  for (const extra of [[],[2,5,50,8,1,2,1],[2,5,0,3,NaN,NaN,1]]) {
+    for (const both of [2,6,9,NaN]) {
+      const data = new Float64Array([
+        0,5,50,0,1,both,1, 0,6,60,0,3,6,0,
+        1,5,50,0,1,both,1, 1,7,70,0,3,6,2,
+        ...extra,
+      ]);
+      const proof=gearNumbers(57,data,[0,1],4);
+      assert.deepEqual(Array.from(proof),[Number(!extra.length && both>6),0,0,Number(!extra.length && both<6)]);
+    }
+  }
+});
+
+test("An armor exchange needs both sides and an exclusive consumable per slot", () => {
+  const data = [1,0,0,0,0,0,0, 1,5,50,0,1,2,NaN, 0,6,60,0,4,8,NaN, 0,7,70,0,1,2,NaN];
+  const run = (rows,...rules)=>Array.from(gearNumbers(57,new Float64Array(rows),[1,0,...rules],4));
+  assert.deepEqual(run(data,0,6,5,7),[1,0,0,0]);
+  assert.deepEqual(run(data,0,6,5,8),[0,0,0,0]);
+  assert.deepEqual(run([...data,2,4,50,8,1,2,NaN],0,6,5,7),[0,0,0,0]);
+});

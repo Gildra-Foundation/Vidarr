@@ -165,55 +165,46 @@ const armorEnchantExchanges90 = {
   FEET: [[7958, 7962, 8014, 7992], [7958, 8018, 7988, 7992], [7988, 7962, 8014, 8018]],
 } as const;
 
+/** Keep all original positions in the input so Rust can rule out using
+ * shared stock or a unique-equipped scroll as a cheaper witness. */
+function enchantPairTable(axes: Choice[][], cost: (sku: number, quantity: number) => number | null, rings: boolean) {
+  const data = new Float64Array(axes.reduce((size,axis)=>size+axis.length*7,0));
+  let p = 0;
+  for (const [index,axis] of axes.entries()) for (const choice of axis) {
+    const e = choice.enhancement;
+    const sku = e?.consumableItemId ?? 0;
+    const flags = Number(choice.retained) | (e?.uniqueEquipped ? 2 : 0) | (e?.profession || e?.category ? 4 : 0)
+      | (choice.socket !== null ? 8 : 0);
+    const rating = rings && !flags ? ringScrollRating90(e?.simulationId ?? 0) : undefined;
+    data[p++] = index;
+    data[p++] = e?.simulationId ?? 0;
+    data[p++] = sku;
+    data[p++] = flags;
+    data[p++] = sku && !flags ? cost(sku,1) ?? NaN : 0;
+    data[p++] = sku && rating !== undefined ? cost(sku,2) ?? NaN : NaN;
+    data[p++] = rating ?? NaN;
+  }
+  return data;
+}
+
 function costlierArmorPairs(axes: Choice[][], slots: readonly EnhancementSlot[], bare: ReadonlySet<string>,
   prices: ExactCommodityPrices) {
   const guards = new Map<Choice, {lowerAxis: number; lowerChoices: Set<Choice>}>();
   const head = axes.findIndex(a => a[0].socket === null && slots[a[0].slot].slotType === "HEAD");
   if (head < 0 || !bare.has("HEAD")) return guards;
-  const unique = new Set<number>(), skuAxis = new Map<number, number>();
-  for (const [index, axis] of axes.entries()) for (const c of axis) {
-    const e = c.enhancement;
-    if (!e) continue;
-    if (e.kind === "enchant" && e.uniqueEquipped) unique.add(e.simulationId);
-    if (c.retained) continue;
-    const previous = skuAxis.get(e.consumableItemId);
-    skuAxis.set(e.consumableItemId, previous === undefined || previous === index ? index : -1);
-  }
-  function offers(index: number) {
-    const byEnchant = new Map<number, { choice: Choice; price: number }[]>();
-    for (const choice of axes[index]) {
-      const e = choice.enhancement;
-      if (choice.retained || e && (e.uniqueEquipped || e.category || e.profession || unique.has(e.simulationId) ||
-          skuAxis.get(e.consumableItemId) !== index)) continue;
-      // A slot-exclusive SKU only needs one unit for any legal completion.
-      const id = e?.simulationId ?? 0, price = e ? prices[e.consumableItemId]?.ladder[0]?.[0] : 0;
-      if (price === undefined) continue;
-      const list = byEnchant.get(id) ?? [];
-      list.push({choice, price});
-      byEnchant.set(id, list);
-    }
-    return byEnchant;
-  }
-  const heads = offers(head);
+  const data = enchantPairTable(axes,sku=>prices[sku]?.ladder[0]?.[0] ?? null,false);
   for (const [slot, exchanges] of Object.entries(armorEnchantExchanges90)) {
     if (!bare.has(slot)) continue;
     const other = axes.findIndex(a => a[0].socket === null && slots[a[0].slot].slotType === slot);
     if (other < 0) continue;
-    const others = offers(other);
-    const pairs = (a: number, b: number) => (heads.get(a) ?? []).flatMap(h =>
-      (others.get(b) ?? []).map(o => ({high: head > other ? h.choice : o.choice,
-        low: head > other ? o.choice : h.choice, price: h.price + o.price})).filter(p => Number.isSafeInteger(p.price)));
-    for (const [a, b, c, d] of exchanges) {
-      const left = pairs(a, b), right = pairs(c, d);
-      if (!left.length || !right.length) continue;
-      const group = [...left, ...right], best = group.reduce((min, p) => Math.min(min, p.price), Infinity);
-      for (const p of group) if (best < p.price) {
-        // In slot order FEET < HEAD < SHOULDER, each high axis has just one
-        // exchange partner. Every lower digit below that partner can vary.
-        const guard = guards.get(p.high) ?? {lowerAxis: Math.min(head, other), lowerChoices: new Set<Choice>()};
-        guard.lowerChoices.add(p.low);
-        guards.set(p.high, guard);
-      }
+    const mask = gearNumbers(57,data,[head,other,...exchanges.flat()],axes[head].length*axes[other].length);
+    // Sorted slot axes put FEET before HEAD before SHOULDER.
+    for (let i=0;i<mask.length;i++) if (mask[i]) {
+      const h = axes[head][Math.floor(i/axes[other].length)], o = axes[other][i%axes[other].length];
+      const high = head>other ? h : o;
+      const guard = guards.get(high) ?? {lowerAxis: Math.min(head,other),lowerChoices:new Set<Choice>()};
+      guard.lowerChoices.add(head>other ? o : h);
+      guards.set(high,guard);
     }
   }
   return guards;
@@ -247,37 +238,14 @@ function costlierRingScrollPairs(axes: Choice[][], slots: readonly EnhancementSl
     axes.findIndex(axis => axis[0].socket === null && slots[axis[0].slot].slotType === slot));
   const [first, second] = ringAxes;
   if (first < 0 || second <= first) return;
-  const external = new Set<number>(), unique = new Set<number>();
-  for (const [index, axis] of axes.entries()) for (const c of axis) {
-    const e = c.enhancement;
-    if (!e) continue;
-    if (e.kind === "enchant" && e.uniqueEquipped) unique.add(e.simulationId);
-    if (!c.retained && index !== first && index !== second) external.add(e.consumableItemId);
-  }
-  const [left, right] = ringAxes.map(index => axes[index].flatMap(choice => {
-    const e = choice.enhancement;
-    if (choice.retained || e && (e.category || e.profession || e.uniqueEquipped ||
-        external.has(e.consumableItemId) || unique.has(e.simulationId))) return [];
-    const rating = ringScrollRating90(e?.simulationId ?? 0), sku = e?.consumableItemId ?? 0;
-    const unit = sku ? cost(sku, 1) : 0;
-    return rating !== undefined && unit !== null ? [{ choice, rating, sku, unit }] : [];
-  }));
-  const groups = new Map<number, { best: number; pairs: { left: Choice; right: Choice; price: number }[] }>();
-  for (const a of left) for (const b of right) {
-    const price = a.sku && a.sku === b.sku ? cost(a.sku, 2) : a.unit + b.unit;
-    if (price === null || !Number.isSafeInteger(price)) continue;
-    const rating = a.rating + b.rating;
-    const group = groups.get(rating) ?? {best: price, pairs: []};
-    group.best = Math.min(group.best, price);
-    group.pairs.push({left: a.choice, right: b.choice, price});
-    groups.set(rating, group);
-  }
+  const width = axes[second].length;
+  const mask = gearNumbers(57,enchantPairTable(axes,cost,true),ringAxes,axes[first].length*width);
   const guards = new Map<Choice, Set<Choice>>();
-  for (const {best, pairs} of groups.values()) for (const pair of pairs) {
-    if (pair.price <= best) continue;
-    const blocked = guards.get(pair.right) ?? new Set<Choice>();
-    blocked.add(pair.left);
-    guards.set(pair.right, blocked);
+  for (let i=0;i<mask.length;i++) if (mask[i]) {
+    const right = axes[second][i%width];
+    const blocked = guards.get(right) ?? new Set<Choice>();
+    blocked.add(axes[first][Math.floor(i/width)]);
+    guards.set(right,blocked);
   }
   return guards.size ? {first, second, guards} : undefined;
 }
