@@ -8,6 +8,7 @@ import json
 import math
 import statistics
 
+from neck_equivalence import allowed, canonical_neck
 from reference_calibrate import Reference, fork_player
 
 WINDOW = 12
@@ -86,6 +87,7 @@ class Battles:
         # inputs, and hash the actual target equipment separately below.
         context, actor = fork_player(player.request)
         actor["equipment"] = dict(actor["equipment"], items=[])
+        self.share_necks = isinstance(scorer, CombatPool) and allowed(getattr(scorer, "binary", None), actor)
         self.profile = hashlib.sha256(json.dumps(context,sort_keys=True,separators=(",",":")).encode()).digest()
 
     def measure(self, gears, iterations, encounter=None):
@@ -96,6 +98,8 @@ class Battles:
                             [canonical(gear,self.player.catalog) for gear in gears])
         by_key = {}
         for gear,normalized in zip(gears,normalized_gears,strict=True):
+            if self.share_necks:
+                normalized = canonical_neck(normalized)
             data = [iterations,encounter,[x.proto() for x in normalized]]
             key = hashlib.sha256(self.profile+json.dumps(data,sort_keys=True,separators=(",",":")).encode()).hexdigest()
             keys.append(key)

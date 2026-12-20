@@ -12,7 +12,9 @@ SERVER = ROOT.parents[1]/"forever-auction"
 def check(directory, module, tests, edits):
     source = (directory/f"{module}.py").read_text()
     with tempfile.TemporaryDirectory() as work:
-        env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (directory, ROOT, SERVER))))
+        if directory == SERVER:
+            (Path(work)/"passive-necks.json").write_bytes((SERVER/"passive-necks.json").read_bytes())
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (directory, ROOT, SERVER, ROOT.parent))))
         for old, new in [("", ""), *edits]:
             if old and source.count(old) != 1:
                 raise ValueError(f"stale mutation {old}")
@@ -45,4 +47,15 @@ if __name__ == "__main__":
         ("strict or card", "card"), ("strict or card", "strict"),
         ("upper < peak and", "True and"), ("upper < rate*cost", "True"),
         ("upper < peak and", "upper <= peak and"),
+    ])
+    check(SERVER, "neck_equivalence", "test_neck_equivalence", [
+        ("checksum(Path(binary)) == SCORER", "True"),
+        ('"itemSwap" in actor', "False"), ('"database" in actor', "False"),
+        ("any(item in config for item in IDS)", "False"),
+        ("not neck.enchant and", "True and"),
+        ("Worn(target, neck.suffix)", "Worn(target, 0)"),
+    ])
+    check(SERVER, "combat_batches", "test_neck_equivalence", [
+        ("if self.share_necks:", "if False:"),
+        ("unique.setdefault(key,gear)", "unique.setdefault(key,normalized)"),
     ])

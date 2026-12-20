@@ -1,0 +1,120 @@
+package main
+
+import (
+	"encoding/json"
+	"github.com/wowsims/forever/sim"
+	"github.com/wowsims/forever/sim/core"
+	"github.com/wowsims/forever/sim/core/proto"
+	pb "google.golang.org/protobuf/proto"
+	"os"
+	"reflect"
+	"sort"
+	"testing"
+)
+
+// Run against the same source, embedded database and registration order as the
+// pinned auction scorer. Only signed-off base IDs may enter this projection.
+func equivalent(a, b core.Item) bool {
+	for _, v := range []core.Item{a, b} {
+		if !passive(v, 1) || v.Type != proto.ItemType_ItemTypeNeck || v.Enchant.EffectID != 0 || v.RandomSuffix.ID <= 0 {
+			return false
+		}
+		p := v.ScalingOptions[0]
+		if !pb.Equal(p, &proto.ScalingItemProperties{RandPropPoints: p.RandPropPoints, Ilvl: p.Ilvl}) {
+			return false
+		}
+	}
+	if core.ItemEquipmentBaseStats(a) != core.ItemEquipmentBaseStats(b) {
+		return false
+	}
+	// For passive necks random points have a single consumer, the rounded
+	// suffix in ItemEquipmentBaseStats. Retain the entire suffix.
+	for _, v := range []*core.Item{&a, &b} {
+		v.ID = 0
+		v.Name = ""
+		v.ScalingOptions = nil
+		v.RandPropPoints = 0
+	}
+	return reflect.DeepEqual(a, b)
+}
+
+func TestCertificate(t *testing.T) {
+	core.InstallPairRates()
+	sim.RegisterAll()
+	mk := func(id int32) core.Item { return core.NewItem(core.ItemSpec{ID: id, RandomSuffix: 12725}) }
+	a, b := mk(12025), mk(12034)
+	if !equivalent(a, b) {
+		t.Fatal("known pair")
+	}
+	for _, fn := range []func(*core.Item){
+		func(x *core.Item) { x.Stats[1]++ }, func(x *core.Item) { x.RandomSuffix.ID++ },
+		func(x *core.Item) { x.SetID = 2 }, func(x *core.Item) { x.Enchant.EffectID = 3 },
+		func(x *core.Item) { x.RandPropPoints += 5 }, func(x *core.Item) { x.Unique = !x.Unique },
+	} {
+		c := b
+		fn(&c)
+		if equivalent(a, c) {
+			t.Fatal("false certificate")
+		}
+	}
+	path := os.Getenv("NECK_DB")
+	if path == "" {
+		return
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var db struct {
+		Items []struct {
+			ID                  int32
+			RandomSuffixOptions []int32
+		}
+	}
+	if err = json.Unmarshal(raw, &db); err != nil {
+		t.Fatal(err)
+	}
+	groups := map[int32][]core.Item{}
+	for _, it := range db.Items {
+		switch it.ID {
+		case 12022, 12023, 12024, 12025, 12026, 12027, 12031, 12032, 12034, 12035, 12036, 12042, 12043, 12044, 12045, 12046, 12048:
+		default:
+			continue
+		}
+		for _, s := range it.RandomSuffixOptions {
+			v := core.NewItem(core.ItemSpec{ID: it.ID, RandomSuffix: s})
+			if v.ID != it.ID || v.RandomSuffix.ID != s {
+				t.Fatal("database mismatch")
+			}
+			groups[s] = append(groups[s], v)
+		}
+	}
+	type edge struct{ From, To int32 }
+	table := map[edge][]int{}
+	for s, items := range groups {
+		for i, v := range items {
+			for _, w := range items[:i] {
+				if equivalent(v, w) {
+					e := edge{v.ID, w.ID}
+					table[e] = append(table[e], int(s))
+					break
+				}
+			}
+		}
+	}
+	out := map[int32]map[int32][]int{}
+	for k, v := range table {
+		sort.Ints(v)
+		if out[k.From] == nil {
+			out[k.From] = map[int32][]int{}
+		}
+		out[k.From][k.To] = v
+	}
+	data, err := json.Marshal(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(os.Getenv("CERTIFICATE"), data, 0600); err != nil {
+		t.Fatal(err)
+	}
+}
