@@ -1,0 +1,16 @@
+--- a/engine/sim/sim.cpp
++++ b/engine/sim/sim.cpp
+@@ -0,0 +1,2 @@
++#include <cstdlib>
++#include <cstdio>
+@@ -3168,0 +3171,10 @@
++      if ( const char* trace = std::getenv( "GILDRA_SIMC_CAPTURE" ) )
++      {
++        const auto& dps = player_no_pet_list[ 0 ]->collected_data.dps;
++        auto f = std::fopen( trace, "a" );
++        if ( !f ) throw std::runtime_error( "cannot capture observations" );
++        const auto name = profileset_name.empty() ? std::string( "base" ) : std::string( profileset_name );
++        std::fprintf( f, "%s %d %llu %zu %a\n", name.c_str(), current_iteration,
++                      static_cast<unsigned long long>( seed ), dps.size(), dps.size() ? dps.data().back() : 0. );
++        std::fclose( f );
++      }
