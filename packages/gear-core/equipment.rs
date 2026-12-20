@@ -29,13 +29,18 @@ struct Rules {
 }
 
 #[derive(Deserialize)]
-struct Input {
-    budget: u64,
+struct Character {
     rules: Rules,
     faction: u64,
     professions: Vec<u64>,
     enchanting: u64,
     dual: bool,
+}
+
+#[derive(Deserialize)]
+struct Input {
+    character: Character,
+    budget: u64,
     original: [Worn; SLOTS],
     owned: Vec<(Worn, u64)>,
     slots: Vec<usize>,
@@ -101,7 +106,7 @@ fn only(v: &Value, keys: &[&str]) -> bool {
         .is_none_or(|o| o.keys().all(|k| keys.contains(&k.as_str())))
 }
 
-impl Input {
+impl Character {
     fn slots_for(&self, item: &Value) -> std::ops::Range<usize> {
         let class = &self.rules;
         let prof = number(&item["requiredProfession"]);
@@ -164,7 +169,9 @@ impl Input {
             && ((kind == 2) == (weapon == 7))
             && (source != 14 || matches!(number(&item["rangedWeaponType"]), 1..=3))
     }
+}
 
+impl Input {
     fn choices(
         &self,
         quotes: &HashMap<Variant, [Option<Quote>; 2]>,
@@ -181,7 +188,7 @@ impl Input {
         }
         let mut add = |w: Worn| -> Check<()> {
             let item = self.db.items.get(&w.0).ok_or("Unknown item")?;
-            for s in self.slots_for(item) {
+            for s in self.character.slots_for(item) {
                 if let Some(set) = choices.get_mut(&s) {
                     if self.allowed.as_ref().is_none_or(|by_slot| {
                         by_slot.get(&s).is_some_and(|a| a.contains(&(w.0, w.1)))
@@ -227,7 +234,7 @@ impl Input {
                             .iter()
                             .filter(|(p, e)| {
                                 self.prices[p][0].0 <= self.budget
-                                    && self.fits(e, &self.db.items[&id])
+                                    && self.character.fits(e, &self.db.items[&id])
                             })
                             .map(|(_, e)| number(&e["effectId"]))
                             .collect::<Vec<_>>()
@@ -319,7 +326,7 @@ impl Stats {
                 .db
                 .enchants
                 .get(&w.2)
-                .and_then(|list| list.iter().find(|e| input.fits(e, item)))
+                .and_then(|list| list.iter().find(|e| input.character.fits(e, item)))
                 .ok_or("Invalid enchant")?;
             let mut active = false;
             if let Some(stats) = effect["stats"].as_array() {
@@ -455,7 +462,9 @@ impl Prepared {
                     let mut keys = input
                         .effects
                         .iter()
-                        .filter(|(_, e)| number(&e["effectId"]) == w.2 && input.fits(e, item))
+                        .filter(|(_, e)| {
+                            number(&e["effectId"]) == w.2 && input.character.fits(e, item)
+                        })
                         .map(|(&k, _)| k)
                         .collect::<Vec<_>>();
                     keys.sort_unstable();
@@ -752,4 +761,91 @@ impl Prepared {
         }
         encode(&rows)
     }
+}
+
+#[derive(Deserialize)]
+struct Inventory {
+    equipped: bool,
+    rows: Vec<(u64, Value, Value, Option<usize>)>,
+    #[serde(deserialize_with = "database")]
+    db: Arc<Database>,
+}
+
+/// The exporter omits slots on loose bag items. Unlike an already equipped
+/// instance, a loose item must resolve to one specific scaling/suffix variant.
+pub fn admit(config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
+    let who: Character = parse(config)?;
+    let Inventory { equipped, rows, db } = parse(data)?;
+    let mut result = vec![];
+    let mut groups = HashSet::new();
+    let mut unique = HashSet::new();
+    let mut two_hand = false;
+    let mut off = false;
+    let mut valid = true;
+    for (id, bonuses, enchant, slot) in rows {
+        if equipped && id == 0 {
+            result.push(None);
+            continue;
+        }
+        let Some(item) = db.items.get(&id) else {
+            result.push(None);
+            continue;
+        };
+        if !equipped
+            && item["scalingOptions"]
+                .as_object()
+                .is_none_or(|m| m.len() != 1 || !m.contains_key("0"))
+        {
+            result.push(None);
+            continue;
+        }
+        let suffix = match bonuses.as_array().map(|x| x.as_slice()) {
+            Some([]) if equipped || !present(&item["randomSuffixOptions"]) => 0,
+            Some([v])
+                if number(v) > 0
+                    && db.suffixes.contains_key(&number(v))
+                    && contains(&item["randomSuffixOptions"], number(v)) =>
+            {
+                number(v)
+            }
+            _ => {
+                result.push(None);
+                continue;
+            }
+        };
+        let effect = enchant.as_u64().ok_or("Invalid equipped item")?;
+        let slots = who.slots_for(item);
+        if slots.is_empty() || slot.is_some_and(|s| !slots.contains(&s)) {
+            result.push(None);
+            continue;
+        }
+        if effect != 0
+            && db
+                .enchants
+                .get(&effect)
+                .is_none_or(|effects| !effects.iter().any(|e| who.fits(e, item)))
+        {
+            if equipped {
+                return encode(&(false, vec![(id, suffix, effect)], slot));
+            }
+            result.push(None);
+            continue;
+        }
+        if equipped {
+            if slot == Some(14) {
+                two_hand = item["handType"] == 4
+            }
+            if slot == Some(15) {
+                off = true
+            }
+            let group = number(&item["limitCategory"]);
+            if (present(&item["unique"]) && !unique.insert(id))
+                || (group != 0 && !groups.insert(group))
+            {
+                valid = false
+            }
+        }
+        result.push(Some((id, suffix, effect)));
+    }
+    encode(&(valid && !(two_hand && off), result, None::<usize>))
 }

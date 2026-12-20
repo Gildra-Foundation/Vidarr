@@ -68,3 +68,18 @@ class Domains(TestCase):
         one.gear_handle=closed
         with self.assertRaises(ValueError), gear_core.prepare(a[0],a[1],list(a[2]),100):
             self.fail("A closed catalog must not fall back to stale data")
+
+    def test_import_never_calls_interpreted_rules(self):
+        import test_exporter_bags
+        from owned_items import inventory
+        from player_gear import PlayerGear
+        example=test_exporter_bags.ExporterBags()
+        example.setUp()
+        expected=inventory(example.data,example.player)
+        with patch.object(PlayerGear,'eligible_slots',side_effect=AssertionError("Python class rules")), \
+             patch.object(PlayerGear,'enchant_fits',side_effect=AssertionError("Python enchant rules")), \
+             patch.object(PlayerGear,'valid',side_effect=AssertionError("Python compatibility")):
+            player=PlayerGear(example.player.request,example.catalog)
+            self.assertEqual(expected,inventory(example.data,player))
+            example.data["export"]["items"][2]["enchant"]=9999
+            self.assertEqual(inventory(example.data,player)[1],1)

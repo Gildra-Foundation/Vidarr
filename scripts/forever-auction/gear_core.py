@@ -328,8 +328,7 @@ def prepare(player, book, slots, budget, allowed=None):
     extras = [] if packed else [(key(v), [(l.id, l.copper, l.quantity) for l in lots])
                                  for v, lots in book.by_item.items()]
     improvements = getattr(book, "improvements", None)
-    config = dict(budget=budget, rules=player.rules, faction=player.faction, dual=player.dual_wield,
-                  professions=list(player.professions), enchanting=RULES["professions"]["Enchanting"],
+    config = dict(budget=budget, character=_character(player),
                   original=list(map(worn, player.original)), owned=[(worn(w),n) for w,n in player.owned.items()],
                   db=getattr(player.catalog, "gear_handle", None) or _database(player.catalog),
                   drops=list(map(key, book.drops)), slots=list(slots), lots=extras,
@@ -514,3 +513,31 @@ def slopes(scores, fields, steps, seeds, n, weapon):
 def designs(spans,weights,ratings,max_axes):
     corners,curves = exchange(11,(ratings,max_axes,weights),spans)
     return tuple(spans[i] for i in corners),tuple(spans[i] for i in curves)
+
+def _character(player):
+    return dict(rules=player.rules, faction=player.faction, dual=player.dual_wield,
+                professions=list(player.professions), enchanting=RULES["professions"]["Enchanting"])
+
+
+def admit(player, rows, equipped=False):
+    catalog = player.catalog
+    db = getattr(catalog, "gear_handle", None)
+    if db is None:
+        # HTTP validation and standalone imports need only the records in this document.
+        ids = {w[0] for w in rows}
+        effects = {w[2] for w in rows if type(w[2]) is int}
+        suffixes = {w[1][0] for w in rows if isinstance(w[1],list) and len(w[1])==1 and type(w[1][0]) is int}
+        db = dict(items={i:catalog.items[i] for i in ids if i in catalog.items},
+                  enchants={i:catalog.enchants[i] for i in effects if i in catalog.enchants},
+                  suffixes={i:catalog.suffixes[i] for i in suffixes if i in catalog.suffixes})
+    valid, accepted, slot = exchange(18,_character(player),dict(equipped=equipped,rows=rows,db=db))
+    if equipped:
+        if slot is not None:
+            base,_,enchant = accepted[0]
+            raise ValueError(f"Invalid enchant {enchant} on {catalog.items[base]['name']} in {SLOTS[slot]}")
+        for i,(before,after) in enumerate(zip(rows,accepted,strict=True)):
+            if before[0] and not after:
+                raise ValueError(f"Invalid equipped item {before[0]} in {SLOTS[i]}")
+        if not valid:
+            raise ValueError("Baseline violates weapon or unique-equipped restrictions")
+    return [Worn(*v) for v in accepted if v]
