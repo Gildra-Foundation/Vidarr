@@ -178,14 +178,20 @@ type EquipmentOptions = (best: EquipmentLeaders["best"]) => AuctionGearOption[];
 
 export function observeAuctionEquipment(leaders: EquipmentLeaders, selection: AuctionGearOption[], simulation: GearPlanSimulation,
   optionsFor: EquipmentOptions, objective?: "value" | "dps") {
-  const cost = auctionPlanCost(selection);
+  observePricedEquipment(leaders,selection,simulation,optionsFor,objective,auctionPlanCost(selection));
+}
+
+// Only the current search page owns these validated prices. Never trust a
+// serialized receipt after a refresh, even if its option IDs still exist.
+function observePricedEquipment(leaders: EquipmentLeaders, selection: AuctionGearOption[], simulation: GearPlanSimulation,
+  optionsFor: EquipmentOptions, objective: "value" | "dps" | undefined, cost: number, prices?: WeakMap<object,number>) {
   const prior = new Float64Array(9);
   let key: string | undefined;
   [leaders.best,leaders.bestDpsConfirmed,leaders.bestValueConfirmed].forEach((old,i) => {
     if (!old) return;
     const tied = old.simulation.dps === simulation.dps;
     prior[3*i] = old.simulation.dps;
-    if (tied || i === 2) prior[3*i+1] = auctionPlanCost(optionsFor(old));
+    if (tied || i === 2) prior[3*i+1] = prices?.get(old) ?? auctionPlanCost(optionsFor(old));
     if (tied && cost === prior[3*i+1]) {
       key ??= selectionKey(selection);
       prior[3*i+2] = Number(key < old.optionIds.slice().sort().join("|"));
@@ -194,6 +200,7 @@ export function observeAuctionEquipment(leaders: EquipmentLeaders, selection: Au
   const [peak,confirmed,dps,value] = gearNumbers(18,prior,[leaders.baseline.dps,leaders.baseline.dpsError,
     simulation.dps,simulation.dpsError,cost],4);
   const best = { optionIds: selection.map(option => option.id), simulation };
+  if (peak || dps || value) prices?.set(best,cost);
   if (peak) leaders.best = best;
   if (value) leaders.bestValueConfirmed = best;
   if (dps) leaders.bestDpsConfirmed = best;
@@ -520,9 +527,13 @@ export async function assembleAuctionGear(input: PlannerInput & {
     return option;
   });
 
-  for (const best of [checkpoint.best, checkpoint.bestConfirmed, checkpoint.bestValueConfirmed, checkpoint.bestDpsConfirmed]) if (best) {
-    auctionPlanLoadout(input.loadout, optionsFor(best), input.specId, slots);
-    if (auctionPlanCost(optionsFor(best)) > input.budgetCopper) throw new Error("invalid_search_checkpoint");
+  const prices = new WeakMap<object,number>();
+  for (const best of [checkpoint.best, checkpoint.bestConfirmed, checkpoint.bestValueConfirmed, checkpoint.bestDpsConfirmed]) if (best && !prices.has(best)) {
+    const selection = optionsFor(best);
+    auctionPlanLoadout(input.loadout,selection,input.specId,slots);
+    const price = auctionPlanCost(selection);
+    if (price > input.budgetCopper) throw new Error("invalid_search_checkpoint");
+    prices.set(best,price);
   }
   const confirmed = (simulation: GearPlanSimulation) => {
     const comparison = compareGearSimulationResults(checkpoint.baseline, simulation);
@@ -531,8 +542,9 @@ export async function assembleAuctionGear(input: PlannerInput & {
   for (const best of [checkpoint.bestConfirmed, checkpoint.bestValueConfirmed, checkpoint.bestDpsConfirmed]) {
     if (best && !confirmed(best.simulation)) throw new Error("invalid_search_checkpoint");
   }
-  const consider = (selection: AuctionGearOption[], simulation: GearPlanSimulation, leaders: EquipmentLeaders = checkpoint) =>
-    observeAuctionEquipment(leaders, selection, simulation, optionsFor, input.objective);
+  const consider = (selection: AuctionGearOption[], simulation: GearPlanSimulation, leaders: EquipmentLeaders = checkpoint,
+      cost = auctionPlanCost(selection)) =>
+    observePricedEquipment(leaders,selection,simulation,optionsFor,input.objective,cost,prices);
 
   if (replayLegacyCandidates) {
     for (const best of [checkpoint.best, checkpoint.bestConfirmed]) if (best) consider(optionsFor(best), best.simulation);
@@ -543,7 +555,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
       const simulation = checkpoint.simulationCache[auctionSelectionEffectKey([option])];
       if (!simulation) continue;
       if (!compatibleSelection([option])) continue;
-      consider([option], simulation);
+      consider([option],simulation,checkpoint,option.costCopper);
     }
     const byEffect = new Map(flatGroups.flatMap(group => group.options.map(option => [auctionEffectGroupKey(option), group] as const)));
     for (const incumbent of input.incumbents ?? []) {
@@ -555,7 +567,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
       if (!purchase) continue;
       if (!compatibleSelection(purchase.options)) continue;
       checkpoint.simulationCache[auctionSelectionEffectKey(purchase.options)] = simulation;
-      consider(purchase.options, simulation);
+      consider(purchase.options,simulation,checkpoint,purchase.costCopper);
     }
   }
   save();
@@ -658,8 +670,8 @@ export async function assembleAuctionGear(input: PlannerInput & {
   const controller = new AbortController();
   const signal = AbortSignal.any([input.signal, controller.signal]);
   const pending = new Map<string, Promise<PromiseSettledResult<GearPlanSimulation>>>();
-  const selections: { selection: AuctionGearOption[]; key: string }[] = [];
-  const measureSelection = (selection: AuctionGearOption[]) => {
+  const selections: { selection: AuctionGearOption[]; key: string; price: number }[] = [];
+  const measureSelection = (selection: AuctionGearOption[], price: number) => {
     const exact = auctionSelectionEffectKey(selection);
     const equivalent = reuseAppliedStats && auctionAppliedStatsKey(selection, checkpoint.baseline.engine, input.bareEquipmentProofs);
     const cachedExact = checkpoint.simulationCache[exact];
@@ -677,34 +689,34 @@ export async function assembleAuctionGear(input: PlannerInput & {
       pending.set(key, measurement.then(value => ({ status: "fulfilled", value }),
         reason => { controller.abort(reason); return { status: "rejected", reason }; }));
     }
-    selections.push({ selection, key });
+    selections.push({ selection, key, price });
     return true;
   };
-  const quickQueue: AuctionGearOption[][] = [];
-  const evaluate = (selection: AuctionGearOption[]) => {
+  const quickQueue: {selection:AuctionGearOption[];price:number}[] = [];
+  const evaluate = (selection: AuctionGearOption[], price:number) => {
     if (!input.quickProbe || !selection.length || checkpoint.simulationCache[auctionSelectionEffectKey(selection)])
-      return measureSelection(selection);
+      return measureSelection(selection,price);
     if (calls + pending.size + quickQueue.length >= max) return false;
-    quickQueue.push(selection);
+    quickQueue.push({selection,price});
     return true;
   };
   const screenQuickWindow = async () => {
     const candidates = quickQueue.splice(0);
-    const probes = await Promise.all(candidates.map(async selection => {
+    const probes = await Promise.all(candidates.map(async ({selection,price}) => {
       const score = validSimulation(await input.quickProbe!(selection, signal), checkpoint.baseline.engine);
       if (score.iterations !== 32) throw new Error("invalid_simulation_result");
-      return { selection, score, price: auctionPlanCost(selection) };
+      return { selection, score, price };
     }));
     // A noisy first pass competes on both objectives. Only ordinary
     // measurements may become published leaders or seed a full continuation.
     const fields = (m: GearPlanSimulation) => [m.dps,m.dpsError,m.iterations];
     const value = checkpoint.bestValueConfirmed;
     const config = [...fields(checkpoint.baseline),...fields(checkpoint.bestDpsConfirmed?.simulation ?? checkpoint.baseline)];
-    if (value) config.push(...fields(value.simulation),auctionPlanCost(optionsFor(value)));
+    if (value) config.push(...fields(value.simulation),prices.get(value) ?? auctionPlanCost(optionsFor(value)));
     const rows = new Float64Array(probes.length*4);
     probes.forEach(({score,price},i) => rows.set([...fields(score),price],4*i));
     const survivors = gearNumbers(19,rows,config,probes.length);
-    for (const index of survivors) measureSelection(probes[index].selection);
+    for (const index of survivors) measureSelection(probes[index].selection,probes[index].price);
     return probes.length - survivors.length;
   };
   const commitWindow = async () => {
@@ -731,12 +743,12 @@ export async function assembleAuctionGear(input: PlannerInput & {
       checkpoint.quickScreenedOut = (checkpoint.quickScreenedOut ?? 0) + discarded;
       calls += discarded;
     }
-    for (const { selection, key } of selections) {
+    for (const { selection, key, price } of selections) {
       // Discovery and warm-start scoring look up individual items by their original identity.
       if (selection.length === 1 && key.startsWith("applied-v2:"))
         checkpoint.simulationCache[auctionSelectionEffectKey(selection)] = checkpoint.simulationCache[key];
       checkpoint.validCombinations++;
-      consider(selection, checkpoint.simulationCache[key]);
+      consider(selection,checkpoint.simulationCache[key],checkpoint,price);
     }
     selections.length = 0;
     Object.assign(checkpoint, traversal, { cursor: [...traversal.cursor] });
@@ -770,7 +782,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
       input.signal.throwIfAborted();
       const seed = seeds[traversal.nextSeed].map(index => flatGroups[index]);
       const purchase = seed.some(group => dominatedGroups.has(group)) ? null : await cheapestAuctionEffectSelection(seed, input.budgetCopper, input.signal);
-      if (purchase && !ringMirrors?.skipsReceipt(purchase.options) && compatibleSelection(purchase.options) && !evaluate(purchase.options)) break;
+      if (purchase && !ringMirrors?.skipsReceipt(purchase.options) && compatibleSelection(purchase.options) && !evaluate(purchase.options,purchase.costCopper)) break;
       traversal.nextSeed++;
       traversal.combinationsChecked++;
       assignments++;
@@ -787,7 +799,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
       const first = flatGroups[pair.first], second = flatGroups[pair.second];
       const purchase = dominatedGroups.has(first) || dominatedGroups.has(second) ? null :
         await cheapestAuctionEffectSelection([first, second], input.budgetCopper, input.signal);
-      if (purchase && !ringMirrors?.skipsReceipt(purchase.options) && compatibleSelection(purchase.options) && !evaluate(purchase.options)) break;
+      if (purchase && !ringMirrors?.skipsReceipt(purchase.options) && compatibleSelection(purchase.options) && !evaluate(purchase.options,purchase.costCopper)) break;
       traversal.nextPair++;
       traversal.combinationsChecked++;
       assignments++;
@@ -803,7 +815,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
         traversal.nextPair >= previewPairs && nextEquipmentSingle < flatGroups.length && assignments < maxAssignments && !input.shouldYield?.()) {
       input.signal.throwIfAborted();
       const offer = cheapestSingles[nextEquipmentSingle];
-      if (!dominatedGroups.has(flatGroups[nextEquipmentSingle]) && compatibleSelection([offer]) && !evaluate([offer])) break;
+      if (!dominatedGroups.has(flatGroups[nextEquipmentSingle]) && compatibleSelection([offer]) && !evaluate([offer],offer.costCopper)) break;
       nextEquipmentSingle++;
       assignments++;
       if (pending.size >= window || selections.length >= 256) await commitWindow();
@@ -840,14 +852,17 @@ export async function assembleAuctionGear(input: PlannerInput & {
         }
       }
       const decision = nativeTraversal.decision(traversal.cursor);
-      let selection: AuctionGearOption[] = [];
+      let selection: AuctionGearOption[] = [], price = 0;
       let invalidPrefix = decision >= 0 ? decision : -1;
-      if (decision === -1) selection = chosenIndices.map(index => cheapestSingles[index]);
+      if (decision === -1) {
+        selection = chosenIndices.map(index => cheapestSingles[index]);
+        price = nativeTraversal.cost(traversal.cursor);
+      }
       if (decision === -2) {
         // A shared receipt can succeed even when independent prices exceed
         // budget. Locate a failing prefix only after joint allocation fails.
         const purchase = await cheapestAuctionEffectSelection(chosenGroups,input.budgetCopper,input.signal);
-        if (purchase) selection = purchase.options;
+        if (purchase) { selection = purchase.options; price = purchase.costCopper; }
         else {
           const axes = traversal.cursor.flatMap((choice,i)=>choice?[i]:[]);
           invalidPrefix = axes[axes.length-1];
@@ -865,7 +880,7 @@ export async function assembleAuctionGear(input: PlannerInput & {
       }
       if (invalidPrefix < 0) {
         if (compatibleSelection(selection)) {
-          if (!evaluate(selection)) break;
+          if (!evaluate(selection,price)) break;
         } else {
           const conflict = auctionConflictingPurchaseSlot(chosenGroups.map(group => group.options[0]), input.specId);
           if (conflict) {
