@@ -4,6 +4,7 @@ mod allocation;
 mod auction;
 #[cfg(not(target_arch = "wasm32"))]
 mod calibration;
+mod cursor;
 #[cfg(not(target_arch = "wasm32"))]
 mod curves;
 #[cfg(not(target_arch = "wasm32"))]
@@ -63,6 +64,7 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         23 => retail_equip::restrictions(data, args, out),
         24 => retail_equip::prepared(data, args, out),
         25..=26 => warmup::run(op, data, args, out),
+        27 => cursor::run(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]

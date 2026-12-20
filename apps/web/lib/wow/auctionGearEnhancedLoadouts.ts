@@ -1,4 +1,4 @@
-import { gearTraversal } from "./auctionGearCore";
+import { gearDomain, gearTraversal } from "./auctionGearCore";
 import { createHash } from "node:crypto";
 import { auctionEffectGroupKey, auctionEffectGroups, cheapestAuctionEffectSelection, type AuctionEffectGroup } from "./auctionGearEffects";
 import { auctionNativeItemOptions, ignoresItemContext, validAuctionItemContext, verifiedAuctionDropCurve } from "./gearItemModifiers";
@@ -221,41 +221,23 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
   // Zero keeps the equipped item (or the empty slot). It also emits the empty
   // purchase set, allowing the caller to process the retained-equipment case.
   const radices = choices.map(rows => rows.length + 1);
-  const total = radices.reduce((count, radix) => count * BigInt(radix), 1n);
+  const domain = gearDomain(radices);
+  const total = domain.count;
   const inputKey = createHash("sha256").update(JSON.stringify({ traversal: 3, ...groupsVersion, slots, options, loadout: input.loadout,
     equipment: input.equipment, specId: input.specId, budgetCopper: input.budgetCopper })).digest("hex");
-  // Each stride counts the suffix assignments below one choice at this slot.
-  let suffixCount = total;
-  const strides = radices.map(radix => {
-    suffixCount /= BigInt(radix);
-    return suffixCount;
-  });
   const initialState = (): AuctionGearEnhancedLoadoutState => ({ version: 2, ...groupsVersion, inputKey, cursor: slots.map(() => 0), exhausted: false, visited: "0" });
   const restore = (saved: AuctionGearEnhancedLoadoutState): AuctionGearEnhancedLoadoutState => {
     if (!saved || saved.version !== 2 || saved.inputKey !== inputKey || !Array.isArray(saved.cursor) || saved.cursor.length !== radices.length ||
         saved.cursor.some((index, slot) => !Number.isSafeInteger(index) || index < 0 || index >= radices[slot]) ||
-        typeof saved.exhausted !== "boolean" || typeof saved.visited !== "string" || saved.visited.length > total.toString().length ||
+        typeof saved.exhausted !== "boolean" || typeof saved.visited !== "string" || saved.visited.length > total.length ||
         !/^(0|[1-9]\d*)$/.test(saved.visited)) throw new Error("invalid_search_checkpoint");
-    const ordinal = saved.cursor.reduce((value, index, slot) => value * BigInt(radices[slot]) + BigInt(index), 0n);
-    const visited = BigInt(saved.visited);
-    if (saved.exhausted ? visited !== total || ordinal !== 0n : visited !== ordinal || visited >= total) throw new Error("invalid_search_checkpoint");
+    const ordinal = domain.ordinal(saved.cursor);
+    if (saved.exhausted ? saved.visited !== total || ordinal !== "0" : saved.visited !== ordinal)
+      throw new Error("invalid_search_checkpoint");
     return { version: 2, ...groupsVersion, inputKey, cursor: [...saved.cursor], exhausted: saved.exhausted, visited: saved.visited };
   };
   const advance = (state: AuctionGearEnhancedLoadoutState, axis: number) => {
-    const visited = BigInt(state.visited);
-    if (axis === state.cursor.length - 1) {
-      state.visited = (visited + 1n).toString();
-    } else {
-      const stride = strides[axis];
-      state.visited = ((visited / stride + 1n) * stride).toString();
-    }
-    if (nativeTraversal?.advance(state.cursor, axis)) return;
-    state.cursor.fill(0, axis + 1);
-    for (let slot = axis; slot >= 0; slot--) {
-      if (++state.cursor[slot] < radices[slot]) return;
-      state.cursor[slot] = 0;
-    }
-    state.exhausted = true;
+    if (!nativeTraversal?.advance(state.cursor,axis)) state.exhausted = !domain.advance(state.cursor,axis);
   };
   // A physical lot always belongs to one base item. Fall back to joint
   // procurement if the supplied pool breaks that invariant.
@@ -370,17 +352,16 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
       if (assignments % 128 === 0) await new Promise<void>(resolve => setImmediate(resolve));
     }
     limits.signal.throwIfAborted();
+    state.visited = state.exhausted ? total : domain.ordinal(state.cursor);
     return { state, loadouts, complete: state.exhausted };
   }
   // Completed compatible assignments can be revisited by ordinal without walking
   // the unchanged prefix or materializing the entire equipment domain.
   async function optionIdsAt(ordinal: string, signal: AbortSignal) {
     signal.throwIfAborted();
-    if (!/^(0|[1-9]\d*)$/.test(ordinal) || ordinal.length > total.toString().length || BigInt(ordinal) >= total)
-      throw new Error("invalid_search_checkpoint");
-    const at = BigInt(ordinal);
+    const cursor = domain.position(ordinal);
     const groups = choices.flatMap((rows, axis) => {
-      const index = Number(at / strides[axis] % BigInt(radices[axis]));
+      const index = cursor[axis];
       return index ? [rows[index - 1]] : [];
     });
     const purchase = await procure(groups, signal);
@@ -393,5 +374,5 @@ export function createAuctionGearEnhancedLoadoutIterator(input: AuctionGearEnhan
       group.options.map(option => [option.id, handFamilies.get(group)?.options ?? group.options] as const))));
     return singleAliases.get(id) ?? [];
   }
-  return { inputKey, totalAssignments: total.toString(), initialState, nextBatch, optionIdsAt, equivalentSingles };
+  return { inputKey, totalAssignments: total, initialState, nextBatch, optionIdsAt, equivalentSingles };
 }

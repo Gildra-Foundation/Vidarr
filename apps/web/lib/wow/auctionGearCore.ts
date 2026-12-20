@@ -150,3 +150,26 @@ export function gearTraversal(groups: AuctionEffectGroup[][], budget: number,
     },
   };
 }
+
+/** Mixed-radix positions remain exact beyond the JS safe-integer range.
+ * The wire representation of an ordinal is a sequence of decimal digits. */
+export function gearDomain(radices: readonly number[]) {
+  const shape = new Float64Array(radices);
+  const decimal = (args: number[]) => gearNumbers(27,shape,args,10*shape.length+1).join("");
+  const count = decimal([0]);
+  return {
+    count,
+    ordinal(cursor: readonly number[]) { return decimal([2,0,...cursor]); },
+    remaining(cursor: readonly number[],axis: number) { return BigInt(decimal([3,axis,...cursor])); },
+    position(text: string) {
+      if (!/^(0|[1-9]\d*)$/.test(text) || text.length > count.length ||
+          text.length === count.length && text >= count) throw new Error("invalid_search_checkpoint");
+      return Array.from(gearNumbers(27,shape,[1,...Array.from(text,Number)],shape.length));
+    },
+    advance(cursor: number[],axis: number, preserveTerminalSuffix = false) {
+      const row = gearNumbers(27,shape,[preserveTerminalSuffix ? 5 : 4,axis,...cursor],shape.length+1);
+      for (let i=0;i<cursor.length;i++) cursor[i] = row[i+1];
+      return !!row[0];
+    },
+  };
+}

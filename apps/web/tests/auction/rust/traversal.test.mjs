@@ -41,3 +41,20 @@ test("Rust traversal matches every resumed cursor and first invalid prefix", { s
     }
   }
 });
+
+test("Decimals round-trip exact mixed-radix progress beyond 128 bits", async()=>{
+  const {gearDomain} = await import("../../../lib/wow/auctionGearCore.ts");
+  const widths=Array.from({length:16},(_,i)=>1001+i);
+  const domain=gearDomain(widths);
+  const count=widths.reduce((x,w)=>x*BigInt(w),1n);
+  assert.equal(domain.count,count.toString());
+  assert.throws(()=>domain.position(domain.count),/invalid_search_checkpoint/);
+  const cursor=domain.position(String(count-2n));
+  assert.equal(domain.ordinal(cursor),String(count-2n));
+  assert.equal(domain.remaining(cursor,2),2n);
+  assert.equal(domain.advance(cursor,2),false);
+  assert.equal(domain.ordinal(cursor),"0");
+  const old = [1,1,1];
+  assert.equal(gearDomain([2,2,2]).advance(old,0,true),false);
+  assert.deepEqual(old,[0,1,1]);
+});

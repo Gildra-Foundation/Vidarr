@@ -1,4 +1,4 @@
-import { gearTraversal, rankGear, gearNumbers, numericField, symbols } from "./auctionGearCore";
+import { gearDomain, gearTraversal, rankGear, gearNumbers, numericField, symbols } from "./auctionGearCore";
 import { auctionWeightEstimator, orderWeightedOffers, type AuctionWeightContext } from "./auctionGearWeights";
 import { auctionRingMirrorOrder } from "./auctionGearRingMirrors";
 import { ignoresItemContext } from "./gearItemModifiers";
@@ -410,7 +410,8 @@ export async function assembleAuctionGear(input: PlannerInput & {
   const cheapestSingles = flatGroups.map(group => group.options.reduce((best, option) =>
     option.costCopper < best.costCopper || option.costCopper === best.costCopper && option.id < best.id ? option : best));
   const radices = groups.map(group => group.length + 1);
-  const combinationCount = radices.reduce((product, radix) => product * BigInt(radix), 1n).toString();
+  const domain = gearDomain(radices);
+  const combinationCount = domain.count;
   let checkpoint: AuctionGearAssemblyCheckpoint, calls = 0;
   let replayLegacyCandidates = false;
   if (input.checkpoint) {
@@ -493,26 +494,11 @@ export async function assembleAuctionGear(input: PlannerInput & {
   if (substitutionBranches > proofPruned || procurementBranches > procurementAssignments ||
       equipConflictBranches > equipConflictAssignments || proofPruned + procurementAssignments + equipConflictAssignments > totalAssignments)
     throw new Error("invalid_search_checkpoint");
-  const suffixSize = Array<bigint>(radices.length).fill(1n);
-  for (let axis = radices.length - 2; axis >= 0; axis--)
-    suffixSize[axis] = suffixSize[axis + 1] * BigInt(radices[axis + 1]);
-  const remainingInBranch = (axis: number) => {
-    let remaining = suffixSize[axis];
-    for (let i = axis + 1; i < radices.length; i++)
-      if (traversal.cursor[i]) remaining -= BigInt(traversal.cursor[i]) * suffixSize[i];
-    return remaining;
-  };
+  const remainingInBranch = (axis: number) => domain.remaining(traversal.cursor,axis);
   let nativeTraversal: ReturnType<typeof gearTraversal>;
   const advance = (from = traversal.cursor.length - 1) => {
     if (nativeTraversal?.advance(traversal.cursor, from)) return;
-    for (let index = from; index >= 0; index--) {
-      if (++traversal.cursor[index] < radices[index]) {
-        traversal.cursor.fill(0, index + 1);
-        return;
-      }
-      traversal.cursor[index] = 0;
-    }
-    traversal.exhausted = true;
+    traversal.exhausted = !domain.advance(traversal.cursor,from,true);
   };
   const byId = new Map(options.map(option => [option.id, option]));
   const optionsFor = (best: typeof checkpoint.best) => best.optionIds.map(id => {
