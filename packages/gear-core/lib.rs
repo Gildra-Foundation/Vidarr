@@ -23,6 +23,7 @@ mod prices;
 mod results;
 mod retail;
 mod retail_equip;
+mod substitutions;
 mod warmup;
 mod weights;
 type Result<T> = std::result::Result<T, ()>;
@@ -98,6 +99,8 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         52 => caps::hand_dominated(data, args, out),
         53 => prices::offers(data, args, out),
         54 => retail_equip::prepared(data, args, out).map(|_| 1),
+        55 => substitutions::marginal(data, args, out),
+        56 => substitutions::conditional(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]

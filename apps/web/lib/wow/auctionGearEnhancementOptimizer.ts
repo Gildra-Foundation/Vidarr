@@ -458,95 +458,84 @@ function pruneCostlierEnhancements(axes: Choice[][], prices: ExactCommodityPrice
   conditional: Map<Choice, { axis: number; enchants: Set<number> }> | undefined,
   ringSlots?: ReadonlySet<string>, pairGuards?: RingPairGuards,
   purchasedEnchantEffect?: EnhancementOptimizerInput["purchasedEnchantEffect"], paired?: JewelryPrices, bareOwnedRings?: ReadonlySet<string>) {
-  const originalAxes = axes.slice();
-  const lastPrice = new Map<number, number>();
-  const maximumMarginal = (id: number) => {
-    const cached = lastPrice.get(id);
-    if (cached !== undefined) return cached;
-    let demand = originalAxes.filter(axis => axis.some(c => !c.retained && c.enhancement?.consumableItemId === id)).length;
-    let price = Infinity;
-    for (const [unit, quantity] of prices[id].ladder) {
-      demand -= quantity;
-      if (demand <= 0) { price = unit; break; }
-    }
-    lastPrice.set(id, price);
-    return price;
-  };
-  // Compute demand against the original axes, including restricted purchases
-  // that may consume one of the same scrolls on a different slot.
-  const dominated = new Set<Choice>();
-  // A retained or restricted copy in another position can make this ID unique
-  // for the entire loadout, even when the current offer has no such flag.
-  const uniqueGems = new Set<number>(), uniqueEnchants = new Set<number>();
-  if (purchasedGemEffect || ownedGemEffect || purchasedEnchantEffect) {
-    for (const axis of axes) for (const { enhancement } of axis) {
-      if (enhancement?.uniqueEquipped)
-        (enhancement.kind === "gem" ? uniqueGems : uniqueEnchants).add(enhancement.simulationId);
-    }
-  }
-  const enchantAxes = new Map<number, number>();
-  for (const [index, axis] of axes.entries()) if (axis[0].socket === null) enchantAxes.set(axis[0].slot, index);
-  let removedGems = false;
-  for (const axis of axes) {
-    const { socket, slot } = axis[0], target = slots[slot];
+  // Upload each original position once. Even a restricted purchase can
+  // consume the last cheap unit of a SKU needed by another socket.
+  const table: number[] = [], ladders: number[] = [];
+  const uploaded = new Set<number>(), enchantAxes = new Map<number,number>();
+  for (const [index,axis] of axes.entries()) {
+    const {slot,socket} = axis[0], target = slots[slot];
+    if (socket === null) enchantAxes.set(slot,index);
     const gemEffect = target.owned ? ownedGemEffect : purchasedGemEffect;
-    if (socket !== null && (!gemEffect || target.sockets.length !== 1 || target.sockets[socket].type !== "14")) continue;
-    const byEffect = new Map<number, Choice[]>();
     for (const choice of axis) {
       const e = choice.enhancement;
-      if (choice.retained || !e || e.category || e.uniqueEquipped || e.profession) continue;
-      let effect = e.simulationId;
-      if (socket === null && purchasedEnchantEffect) {
-        const certified = purchasedEnchantEffect(target.slotType, e.simulationId);
-        if (certified !== undefined) {
-          if (uniqueEnchants.has(e.simulationId)) continue;
-          effect = certified;
-        }
+      const flags = Number(choice.retained) | (e?.uniqueEquipped ? 2 : 0) | (e?.profession || e?.category ? 4 : 0);
+      let effect: number | undefined;
+      if (e && !flags) {
+        if (socket === null) effect = purchasedEnchantEffect?.(target.slotType,e.simulationId);
+        else if (target.sockets.length === 1 && target.sockets[socket].type === "14" && e.consumableItemId === e.simulationId)
+          effect = gemEffect?.(target.slotType,e.simulationId,0);
       }
-      if (socket !== null) {
-        if (e.consumableItemId !== e.simulationId || uniqueGems.has(e.simulationId)) continue;
-        const certified = gemEffect?.(target.slotType, e.simulationId, 0);
-        if (certified === undefined) continue;
-        effect = certified;
-      }
-      const group = byEffect.get(effect);
-      if (group) group.push(choice);
-      else byEffect.set(effect, [choice]);
+      table.push(index,e?.consumableItemId ?? 0,socket === null ? 1 : 2,e?.simulationId ?? 0,flags,effect ?? NaN);
+      if (!e || choice.retained || uploaded.has(e.consumableItemId)) continue;
+      uploaded.add(e.consumableItemId);
+      const ladder = prices[e.consumableItemId].ladder;
+      const length = Math.min(axes.length,ladder.length);
+      ladders.push(e.consumableItemId,length);
+      for (let i=0;i<length;i++) ladders.push(ladder[i][0],ladder[i][1]);
     }
-    for (const group of byEffect.values()) {
-      if (group.length < 2) continue;
-      const bound = group.reduce((min, c) => Math.min(min, maximumMarginal(c.enhancement!.consumableItemId)), Infinity);
-      for (const c of group) if (bound < prices[c.enhancement!.consumableItemId].ladder[0][0]) {
-        if (socket !== null && gemEffect) {
-          const enchantAxis = enchantAxes.get(slot);
-          if (enchantAxis !== undefined) {
-            const substitutes = group.filter(other => maximumMarginal(other.enhancement!.consumableItemId) <
-              prices[c.enhancement!.consumableItemId].ladder[0][0]);
-            const choices = axes[enchantAxis].map(choice => choice.enhancement?.simulationId ?? 0);
-            const safe = choices.filter(enchant => {
-              const effect = gemEffect(target.slotType, c.enhancement!.simulationId, enchant);
-              return effect !== undefined && substitutes.some(other => gemEffect(target.slotType, other.enhancement!.simulationId, enchant) === effect);
-            });
-            if (safe.length !== choices.length) {
-              if (safe.length) conditional?.set(c, { axis: enchantAxis, enchants: new Set(safe) });
-              continue;
-            }
-          }
-          removedGems = true;
-        }
-        dominated.add(c);
-      }
+  }
+  if (!table.length) return;
+  const proof = gearNumbers(55,new Float64Array(table),ladders,table.length/2);
+  const lastPrice = new Map<number,number>(), unique = new Set<string>();
+  const dominated = new Set<Choice>();
+  let removedGems = false, offset = 0;
+  for (const axis of axes) {
+    const {socket,slot} = axis[0], target = slots[slot];
+    const candidates: number[] = [];
+    let flagged = false;
+    for (let i=0;i<axis.length;i++) {
+      const e = axis[i].enhancement, row = (offset+i)*3;
+      if (!e) continue;
+      if (proof[row+2]) unique.add(e.kind + ":" + e.simulationId);
+      if (!axis[i].retained) lastPrice.set(e.consumableItemId,proof[row]);
+      if (proof[row+1]) candidates.push(i);
+      if (proof[row+1] === 2) flagged = true;
     }
+    const start = offset;
+    offset += axis.length;
+    if (!flagged) continue;
+    const enchantAxis = socket === null ? undefined : enchantAxes.get(slot);
+    if (enchantAxis === undefined) {
+      for (const i of candidates) if (proof[(start+i)*3+1] === 2) dominated.add(axis[i]);
+      if (socket !== null) removedGems = true;
+      continue;
+    }
+    const certify = (target.owned ? ownedGemEffect : purchasedGemEffect)!;
+    const enchants = axes[enchantAxis].map(c=>c.enhancement?.simulationId ?? 0);
+    const matrix = new Float64Array(candidates.length*(3+enchants.length));
+    let cursor = 0;
+    for (const i of candidates) {
+      const e = axis[i].enhancement!;
+      matrix[cursor++] = table[(start+i)*6+5];
+      matrix[cursor++] = prices[e.consumableItemId].ladder[0][0];
+      matrix[cursor++] = proof[(start+i)*3];
+      for (const id of enchants) matrix[cursor++] = certify(target.slotType,e.simulationId,id) ?? NaN;
+    }
+    const safe = gearNumbers(56,matrix,[enchants.length],candidates.length*(1+enchants.length));
+    candidates.forEach((i,j)=>{
+      const row = j*(1+enchants.length);
+      if (safe[row]) { dominated.add(axis[i]); removedGems = true; }
+      else if (conditional) {
+        const ids = enchants.filter((_,k)=>safe[row+1+k]);
+        if (ids.length) conditional.set(axis[i],{axis:enchantAxis,enchants:new Set(ids)});
+      }
+    });
   }
   if (dominated.size) {
     for (const [index, axis] of axes.entries()) axes[index] = axis.filter(c => !dominated.has(c));
   }
   if (ringSlots?.size && pairGuards) {
-    const unique = new Set<string>();
-    for (const axis of originalAxes) for (const { enhancement } of axis) {
-      if (enhancement?.uniqueEquipped) unique.add(enhancement.kind + ":" + enhancement.simulationId);
-    }
-    markCostlierRingPairs(axes, slots, ringSlots, prices, maximumMarginal, pairGuards, unique, paired, bareOwnedRings);
+    markCostlierRingPairs(axes, slots, ringSlots, prices, id=>lastPrice.get(id)!, pairGuards, unique, paired, bareOwnedRings);
     if (pairGuards.size) return "combined_ring_cost";
   }
   return conditional?.size ? "conditional_ring_gems" : removedGems ? "equivalent_gems" : dominated.size ? "equivalent_scrolls" : undefined;
