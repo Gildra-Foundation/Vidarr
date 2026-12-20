@@ -5,7 +5,7 @@ import type { CatalogRecord } from "@/lib/api/client";
 import { auctionVariantKey, resolvedAuctionVariant } from "./auctionItemVariant";
 import { AUCTION_ITEM_REFERENCE_TTL_MS, getAuctionItemReferences, equippedAuctionReferences, nativeMatchesItemReference, type AuctionItemReference } from "./auctionItemReference";
 import { resolveAuctionVariants } from "./auctionVariantResolver";
-import { gearMarketIndex } from "./auctionGearCore";
+import { gearMarketIndex, gearNumbers } from "./auctionGearCore";
 import { gearEntityDetails, lookupGearRecords } from "./gearCandidateRepository";
 import { normalizeGearCandidate, type CatalogGearEntity, type GearCandidate, type GearCandidateContext } from "./gearCandidates";
 import type { AuctionOffer, AuctionSnapshot } from "./auctionMarket";
@@ -255,15 +255,23 @@ function catalogPriorityHint(record: CatalogRecord): CatalogPriorityHint {
     requiredLevel: requiredLevel && Number.isSafeInteger(requiredLevel) ? requiredLevel : undefined };
 }
 
-function compareCatalogHints(left: CatalogPriorityHint | undefined, right: CatalogPriorityHint | undefined, characterLevel: number) {
-  // Raw base item levels span historical stat squishes and are not comparable
-  // across level brackets. Prefer the closest known wearable requirement first.
-  const levelFit = (hint: CatalogPriorityHint | undefined) => hint?.requiredLevel && hint.requiredLevel <= characterLevel
-    ? characterLevel - hint.requiredLevel : Infinity;
-  const leftFit = levelFit(left), rightFit = levelFit(right);
-  const overLevel = (hint: CatalogPriorityHint | undefined) => Number((hint?.requiredLevel ?? 0) > characterLevel);
-  return (leftFit === rightFit ? 0 : leftFit - rightFit) || overLevel(left) - overLevel(right) ||
-    (right?.itemLevel ?? 0) - (left?.itemLevel ?? 0);
+function orderCatalog<T>(entries: T[], hint: (entry:T)=>CatalogPriorityHint|undefined, level:number) {
+  if (entries.length < 2) return entries;
+  const rows = new Float64Array(2*entries.length);
+  let p = 0;
+  for (const entry of entries) {
+    const summary = hint(entry);
+    rows[p++] = summary?.requiredLevel ?? 0;
+    rows[p++] = summary?.itemLevel ?? 0;
+  }
+  return Array.from(gearNumbers(71,rows,[level],entries.length),i=>entries[i]);
+}
+
+function variantFirst(state: AuctionGearDiscovery, level: number) {
+  const item = state.offers.get(state.variantKeys[state.variantCursor])?.[0]?.itemId;
+  const variant = state.catalogHints?.get(item ?? 0);
+  const pending = state.catalogHints?.get(state.records[0].externalId);
+  return orderCatalog([variant,pending],hint=>hint,level)[0] === variant;
 }
 
 function prioritizePendingDiscovery(state: AuctionGearDiscovery, characterLevel: number) {
@@ -271,10 +279,9 @@ function prioritizePendingDiscovery(state: AuctionGearDiscovery, characterLevel:
   // Older checkpoints can recover retained summary hints. Already detailed items
   // without a summary remain unknown rather than guessing from presentation.
   for (const record of state.records) if (!hints.has(record.externalId)) hints.set(record.externalId, catalogPriorityHint(record));
-  state.records.sort((left, right) => compareCatalogHints(hints.get(left.externalId), hints.get(right.externalId), characterLevel));
-  const pending = state.variantKeys.slice(state.variantCursor);
-  pending.sort((left, right) => compareCatalogHints(hints.get(state.offers.get(left)?.[0]?.itemId ?? 0),
-    hints.get(state.offers.get(right)?.[0]?.itemId ?? 0), characterLevel));
+  state.records = orderCatalog(state.records,record=>hints.get(record.externalId),characterLevel);
+  const pending = orderCatalog(state.variantKeys.slice(state.variantCursor),
+    key=>hints.get(state.offers.get(key)?.[0]?.itemId ?? 0),characterLevel);
   // Stable metadata ties retain arrival order; item IDs never estimate usefulness.
   state.variantKeys = state.variantKeys.slice(0, state.variantCursor).concat(pending);
 }
@@ -417,9 +424,7 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
     } else if (state.variantCursor < state.variantKeys.length &&
       // After the first comparison, collect a full reference window when more details are ready.
       (!paired || !state.records.length || state.variantKeys.length - state.variantCursor >= detailBatch) &&
-      (!state.records.length || compareCatalogHints(
-      state.catalogHints?.get(state.offers.get(state.variantKeys[state.variantCursor])?.[0]?.itemId ?? 0),
-      state.catalogHints?.get(state.records[0].externalId), input.characterLevel) <= 0)) {
+      (!state.records.length || variantFirst(state,input.characterLevel))) {
       // Each candidate may also need an exact reference control.
       const size = input.stopAfterNewCandidates ? initialVariantBatch : paired ? detailBatch : batchLimit / 2;
       const keys = state.variantKeys.slice(state.variantCursor, state.variantCursor + size);
@@ -622,11 +627,11 @@ export function auctionGearDiscoveryOptions(state: AuctionGearDiscovery): Auctio
       cached.candidateCount === state.candidates.size && cached.hints === state.catalogHints &&
       cached.hintCount === (state.catalogHints?.size ?? 0) && cached.level === state.catalogPriorityLevel) return cached.options.slice();
   const options: AuctionGearOption[] = [];
-  const entries = [...state.candidates];
+  let entries = [...state.candidates];
   // Refresh can resolve a newly arrived high-priority item after older items.
   // Publish the same global hint order; Map insertion order is only a stable tie.
-  if (state.catalogPriorityLevel !== undefined) entries.sort(([, left], [, right]) => compareCatalogHints(
-    state.catalogHints?.get(left[0]?.itemId), state.catalogHints?.get(right[0]?.itemId), state.catalogPriorityLevel!));
+  if (state.catalogPriorityLevel !== undefined)
+    entries = orderCatalog(entries,([,choices])=>state.catalogHints?.get(choices[0]?.itemId),state.catalogPriorityLevel);
   for (const [key, candidates] of entries) for (const offer of state.offers.get(key) ?? []) for (const candidate of candidates) options.push({
     id: `${offer.auctionId}:${candidate.slotType}:${key}`, auctionId: offer.auctionId, quantity: offer.quantity,
     costCopper: offer.buyoutCopper, candidate, variantKey: key,

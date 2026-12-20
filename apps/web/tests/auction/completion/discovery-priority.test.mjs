@@ -7,7 +7,7 @@ import { auctionSummarySlotMatch } from "../../../lib/wow/gearCompatibility.ts";
 import { normalizeGearCandidate } from "../../../lib/wow/gearCandidates.ts";
 import { auctionVariantKey, resolvedAuctionVariant } from "../../../lib/wow/auctionItemVariant.ts";
 import { supportedAuctionModifiers } from "../../../lib/wow/gearItemModifiers.ts";
-import { gearMarketIndex } from "../../../lib/wow/auctionGearCore.ts";
+import { gearMarketIndex, gearNumbers } from "../../../lib/wow/auctionGearCore.ts";
 import { AUCTION_ITEM_REFERENCE_TTL_MS, equippedAuctionReferences, nativeMatchesItemReference } from "../../../lib/wow/auctionItemReference.ts";
 import { planAuctionGear } from "../../../lib/wow/auctionGearPlanner.ts";
 
@@ -24,7 +24,7 @@ async function setup(rows, locale = "en_US", characterLevel = 81) {
   const source = await readFile(new URL("../../../lib/wow/auctionGearDiscovery.ts", import.meta.url), "utf8");
   const d = new vm.Script(strip(source) + "\n;({createAuctionGearDiscovery,advanceAuctionGearDiscovery,refreshAuctionGearDiscovery,auctionGearDiscoveryComplete,auctionGearDiscoveryOptions,auctionGearDiscoveryCoverage})")
     .runInNewContext({ Date, Map, Set, Object, Number, JSON, auctionSummarySlotMatch, normalizeGearCandidate, auctionVariantKey,
-      resolvedAuctionVariant, gearMarketIndex, supportedAuctionModifiers, AUCTION_ITEM_REFERENCE_TTL_MS, equippedAuctionReferences, nativeMatchesItemReference,
+      resolvedAuctionVariant, gearMarketIndex, gearNumbers, supportedAuctionModifiers, AUCTION_ITEM_REFERENCE_TTL_MS, equippedAuctionReferences, nativeMatchesItemReference,
       lookupGearRecords: async (ids, _locale, itemClass, maxRequiredLevel, signal) => {
         assert.equal(maxRequiredLevel, undefined, "Base required level must never filter scaled variants");
         assert(ids.length <= 800, "Summary work remains bounded; repository pages stay at 100");

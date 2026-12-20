@@ -44,3 +44,13 @@ test("Variant keys remain byte-identical to persisted keys without mutating prov
     assert.deepEqual(offer,before);
   }
 });
+
+test("Catalog priority is stable within level brackets and does not exclude unknown scaling",()=>{
+  const hints=Array.from({length:1001},(_,i)=>[i%8?i%94:0,(i*7)%12]);
+  for (const level of [1,40,81,90]) {
+    const fit=i=>hints[i][0]&&hints[i][0]<=level ? level-hints[i][0] : Infinity;
+    const over=i=>Number(hints[i][0]>level);
+    const order=hints.map((_,i)=>i).sort((a,b)=>fit(a)-fit(b)||over(a)-over(b)||hints[b][1]-hints[a][1]);
+    assert.deepEqual(Array.from(gearNumbers(71,new Float64Array(hints.flat()),[level],hints.length)),order);
+  }
+});

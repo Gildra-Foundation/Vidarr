@@ -80,3 +80,36 @@ pub fn market(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> 
     }
     Ok(end)
 }
+
+// Unknown summaries follow wearable requirements, before over-level hints.
+// Only the simulator's resolved facts may disqualify an item. Ties retain
+// provider arrival order, even after adding variants to an existing cursor.
+pub fn priority(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[level] = args else { return Err(()) };
+    if data.len() % 2 != 0 || out.len() < data.len() / 2 {
+        return Err(());
+    }
+    let mut order: Vec<_> = data
+        .chunks_exact(2)
+        .enumerate()
+        .map(|(i, row)| {
+            let requirement = row[0];
+            let fit = if requirement > 0. && requirement <= level {
+                level - requirement
+            } else {
+                f64::INFINITY
+            };
+            (i, fit, requirement > level, row[1])
+        })
+        .collect();
+    order.sort_unstable_by(|a, b| {
+        a.1.total_cmp(&b.1)
+            .then_with(|| a.2.cmp(&b.2))
+            .then_with(|| b.3.total_cmp(&a.3))
+            .then_with(|| a.0.cmp(&b.0))
+    });
+    for (dest, row) in out.iter_mut().zip(order) {
+        *dest = row.0 as f64
+    }
+    Ok(data.len() / 2)
+}

@@ -115,6 +115,7 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         68 => results::precision(data, args, out),
         69 => results::market(data, args, out),
         70 => discovery::market(data, args, out),
+        71 => discovery::priority(data, args, out),
         58 => jewelry::hosts(data, args, out),
         59 => jewelry::combine(data, args, out),
         60 => jewelry::cheaper(data, args, out),
