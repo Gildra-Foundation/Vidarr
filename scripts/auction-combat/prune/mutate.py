@@ -48,6 +48,10 @@ if __name__ == "__main__":
         ("upper < peak and", "True and"), ("upper < rate*cost", "True"),
         ("upper < peak and", "upper <= peak and"),
     ])
+    check(ROOT, "calibrate_replay", "test_calibrate", [
+        ("changes and changes <=", "changes and changes !="),
+        ("mapping.append(seen[k])", "mapping.append(i)"),
+    ])
     check(ROOT, "branches", "test_branches", [
         ("x.state is None or ", ""), ("x.cost <= 0", "x.cost < 0"),
         ("not x.display and ", ""), ("or not x.available", ""),
