@@ -97,8 +97,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    from gear_core import library
-    native = library()
+    from gear_core import require_library
+    native = require_library()
     from raid_engine import check_bundle, BUNDLE
     check_bundle(BUNDLE)
     from pair_release import effect_revision
@@ -108,7 +108,7 @@ def main():
     jobs=Jobs(state,revision)
     jobs.initialize()
     server = MarketServer(("0.0.0.0",8192),Handler)
-    server.gear_core = native.gear_version() if native else None
+    server.gear_core = native.gear_version()
     server.revision=revision
     server.catalog=MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
     server.profiles=[dict(id=k,faction=PlayerGear(p,server.catalog).faction) for k,p in demos().items()]

@@ -18,7 +18,7 @@ import threading
 
 from auctions import COPPER_PER_GOLD
 from combat_batches import CombatPool
-from gear_core import pin_catalog
+from gear_core import pin_catalog,require_library
 from encounters import settings
 from improvements import market_book
 from live_market import LiveMarket, price_expiry
@@ -675,6 +675,7 @@ def supervise(jobs):
 
 
 if __name__=="__main__":
+    require_library()
     if sys.argv[1]=="--standby":
         base=MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
         raid=raid_engine.combat_catalog(raid_engine.BUNDLE,base)

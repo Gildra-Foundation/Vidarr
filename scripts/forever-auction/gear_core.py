@@ -37,7 +37,15 @@ def library():
     path = os.environ.get("GILDRA_GEAR_LIBRARY")
     if path is None:
         path = str(DEFAULT) if DEFAULT.is_file() else ""
+    if not path and os.environ.get("GILDRA_GEAR_REQUIRED") == "1":
+        raise RuntimeError("The Forever market service requires the Rust gear kernel")
     return _load(path) if path else None
+
+
+def require_library():
+    """The service, standby process and job child must never select the test interpreter."""
+    os.environ["GILDRA_GEAR_REQUIRED"] = "1"
+    return library()
 
 
 def exchange(op, config, data):
