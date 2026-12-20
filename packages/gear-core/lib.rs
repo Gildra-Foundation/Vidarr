@@ -16,6 +16,7 @@ mod fights;
 #[cfg(not(target_arch = "wasm32"))]
 mod forever;
 mod groups;
+mod mirrors;
 mod modifiers;
 mod prices;
 mod results;
@@ -88,6 +89,8 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         44 => groups::receipt_order(data, out),
         45 => groups::independent(data, args, out),
         46 => groups::dominated(data, args, out),
+        47 => mirrors::pairs(data, args, out),
+        48 => mirrors::skip(args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
