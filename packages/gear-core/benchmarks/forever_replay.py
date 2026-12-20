@@ -54,19 +54,27 @@ def main():
     parser.add_argument("--repeat", type=int, default=5)
     parser.add_argument("--pinned", action="store_true", help="Pass the bytes already saved in the queue")
     parser.add_argument("--standby", action="store_true", help="Preload the immutable catalog like the DEV standby process")
-    parser.add_argument("--case", choices=["all", "neck", "paid"], default="all")
+    parser.add_argument("--demo",choices=list(demos()),default="warrior-fury")
+    parser.add_argument("--case", choices=["all", "neck", "paid", "enhanced"], default="all")
     args = parser.parse_args()
     if args.repeat < 1:
         parser.error("Expected positive repetitions")
     if args.record and args.trace.exists():
         parser.error("Use a new private trace path")
     catalog = MarketCatalog.load(args.database)
-    profile = demos()["warrior-fury"]
+    profile = demos()[args.demo]
     with gzip.open(args.snapshot) as stream:
         snapshot = json.load(stream)
     options = dict(encoded=json.dumps(snapshot,separators=(",",":")).encode()) if args.pinned else {}
-    params = dict(house_faction=1, budget=100_000_000, direct_small=True)
-    if args.case != "all":
+    # Pinned EU normal snapshots used by this comparison, cross-checked with
+    # the official auction directory. Never bypass the profile faction check.
+    faction = {111:1,113:2}.get(snapshot.get("house"))
+    if faction is None:
+        raise ValueError("Unverified benchmark house")
+    params = dict(house_faction=faction, budget=100_000_000, direct_small=True)
+    if args.case == "enhanced":
+        params.update(mode="full", budget=10_000, slots=[16])
+    elif args.case != "all":
         profile["raid"]["parties"][0]["players"][0]["equipment"]["items"][1] = {}
         params["slots"] = [1]
         if args.case == "neck":
@@ -87,7 +95,7 @@ def main():
         for i in range(1 if args.record else 1 + args.repeat):
             scorer = Fights(engine, data["batches"])
             start = time.perf_counter()
-            book = market_book(snapshot, catalog, False, **options)
+            book = market_book(snapshot, catalog, args.case=="enhanced", **options)
             ready = time.perf_counter()
             result = run(scorer, profile, catalog, book, **params)
             end = time.perf_counter()
@@ -107,7 +115,7 @@ def main():
             if args.record or i:
                 times.append([ready-start, end-ready-scorer.seconds, scorer.seconds, end-start])
     labels = ["bookMs", "searchMs", "scorerIncludingTraceMs", "totalMs"]
-    print(json.dumps(dict(case=args.case, catalogStartupMs=round(prepared*1000,3), batches=scorer.calls, fights=result["simulationFights"],
+    print(json.dumps(dict(case=args.case, demo=args.demo, catalogStartupMs=round(prepared*1000,3), batches=scorer.calls, fights=result["simulationFights"],
                           results=fingerprint(actual), lots=len(snapshot["auctions"]), trials=len(times),
                           **{k: round(statistics.median(v)*1000, 3) for k,v in zip(labels,zip(*times))})))
 
