@@ -157,3 +157,116 @@ pub fn inventory(slots: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(29)
 }
+
+// slot, item, inventory, subclass, unique, category, limit, locked.
+// Validate the final state, not intermediate swaps: replacing both copies
+// of a unique ring is legal even when each individual change would fail.
+const WIDTH: usize = 8;
+fn invalid(rows: &[&[f64]], spec: usize) -> u8 {
+    let (mut main, mut off) = (None, None);
+    for (i, &item) in rows.iter().enumerate() {
+        if rows[..i].iter().any(|row| row[0] == item[0]) {
+            return 1;
+        }
+        match num(item[0]) {
+            MAIN => main = Some(item),
+            OFF => off = Some(item),
+            _ => (),
+        }
+    }
+    for &item in rows {
+        if item[4] != 0. && rows.iter().filter(|row| row[1] == item[1]).nth(1).is_some() {
+            return 2;
+        }
+        if item[5] != 0. && rows.iter().filter(|row| row[5] == item[5]).count() as f64 > item[6] {
+            return 2;
+        }
+    }
+    if let Some(off) = off {
+        if two(num(off[2])) && !titan(spec, num(off[3])) {
+            return 3;
+        }
+        if let Some(main) = main {
+            if two(num(main[2]))
+                && (!titan(spec, num(main[3])) || !matches!(num(off[2]), 13 | 17 | 22))
+            {
+                return 4;
+            }
+        }
+    }
+    0
+}
+pub fn loadout(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[mode, spec, split, lock_off] = args else {
+        return Err(());
+    };
+    let (mode, spec, split) = (index(mode)?, num(spec), index(split)?);
+    let count = rows.len() / WIDTH;
+    if count * WIDTH != rows.len() || split > count || out.len() < 3 + count || mode > 2 {
+        return Err(());
+    }
+    let mut final_set = Vec::with_capacity(count);
+    out[..3].fill(0.);
+    if mode == 2 {
+        // Only a conflict between purchases is a proof against the whole
+        // prefix. Owned equipment might still be replaced by a later axis.
+        for (i, item) in rows.chunks_exact(WIDTH).enumerate() {
+            final_set.push(item);
+            let error = invalid(&final_set, spec);
+            if error != 0 {
+                if error == 1 {
+                    out[0] = 1.
+                } else {
+                    out[1] = (i + 1) as f64
+                }
+                break;
+            }
+        }
+        return Ok(2);
+    }
+    let changes = &rows[split * WIDTH..];
+    let replacing = |slot| changes.chunks_exact(WIDTH).any(|r| r[0] == slot);
+    let mut remove = false;
+    if mode == 1 {
+        if changes.chunks_exact(WIDTH).any(|row| row[7] != 0.) {
+            out[0] = 5.;
+            return Ok(1);
+        }
+        for (i, item) in changes.chunks_exact(WIDTH).enumerate() {
+            if changes[..i * WIDTH]
+                .chunks_exact(WIDTH)
+                .any(|r| r[0] == item[0])
+            {
+                out[0] = 1.;
+                return Ok(1);
+            }
+            if num(item[0]) == MAIN {
+                remove = two(num(item[2])) && !titan(spec, num(item[3]))
+            }
+        }
+        if remove && replacing(OFF as f64) {
+            out[0] = 4.;
+            return Ok(1);
+        }
+    }
+    out[1] = u8::from(remove) as f64;
+    for (i, item) in rows.chunks_exact(WIDTH).enumerate() {
+        if mode == 1 && i < split {
+            if remove && num(item[0]) == OFF {
+                if lock_off != 0. {
+                    out[0] = 5.;
+                    return Ok(1);
+                }
+                out[2] = 1.;
+                continue;
+            }
+            if replacing(item[0]) {
+                continue;
+            }
+        }
+        out[3 + final_set.len()] = i as f64;
+        final_set.push(item);
+    }
+    out[0] = invalid(&final_set, spec) as f64;
+    Ok(3 + final_set.len())
+}

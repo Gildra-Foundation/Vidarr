@@ -6,7 +6,7 @@ import { quickAuctionStatChoices } from "./auctionGearStatChoices";
 import { createHash } from "node:crypto";
 import { assertFreshMarket, type AuctionSnapshot } from "./auctionMarket";
 import { candidateLoadoutItem, compareGearSimulationResults } from "./gearSimulation";
-import { isTwoHandWeapon, supportsTitanGrip, validateGearLoadout, type GearLoadoutItem } from "./gearCompatibility";
+import { firstPurchaseConflict, resolveEquipment, type GearLoadoutItem } from "./gearCompatibility";
 import { auctionAppliedStatsKey, auctionDominatedArmorOptions, auctionEffectGroupKey, auctionEffectGroups, auctionSelectionEffectKey, cheapestAuctionEffectSelection, stableAuctionReceiptOrder, type AuctionEffectGroup } from "./auctionGearEffects";
 export { auctionSelectionEffectKey } from "./auctionGearEffects";
 import type {
@@ -34,31 +34,13 @@ export function auctionPlanCost(options: AuctionGearOption[]) {
 }
 
 export function auctionPlanLoadout(base: GearLoadoutItem[], options: AuctionGearOption[], specId: number, selectedSlots?: readonly string[]) {
-  const slots = new Set(options.map(o => o.candidate.slotType));
-  if (selectedSlots && [...slots].some(slot => !selectedSlots.includes(slot))) throw new Error("equipment_slot_locked");
-  const main = options.find(o => o.candidate.slotType === "MAIN_HAND")?.candidate;
-  const removeOffhand = main && isTwoHandWeapon(main.inventoryType) && !supportsTitanGrip(specId, main.itemSubclassId);
-  if (removeOffhand && slots.has("OFF_HAND")) throw new Error("two_hand_offhand_conflict");
-  if (removeOffhand && base.some(item => item.slotType === "OFF_HAND") && selectedSlots && !selectedSlots.includes("OFF_HAND")) throw new Error("equipment_slot_locked");
-  const final = [...base.filter(item => !slots.has(item.slotType) && !(removeOffhand && item.slotType === "OFF_HAND")), ...options.map(o => candidateLoadoutItem(o.candidate))];
-  validateGearLoadout(final, specId);
-  return final;
+  return resolveEquipment(base, options.map(o => candidateLoadoutItem(o.candidate)), specId, selectedSlots).final;
 }
 
 /** Find a conflict among the purchases themselves. Later replacements can repair
  * a conflict with owned gear, but cannot remove a purchase in this prefix. */
 export function auctionConflictingPurchaseSlot(ordered: AuctionGearOption[], specId: number) {
-  const fixed: GearLoadoutItem[] = [];
-  for (const option of ordered) {
-    fixed.push(candidateLoadoutItem(option.candidate));
-    try { validateGearLoadout(fixed, specId); }
-    catch (error) {
-      if (error instanceof Error && ["unique_equipped_conflict", "offhand_weapon_not_supported", "two_hand_offhand_conflict"].includes(error.message))
-        return option.candidate.slotType;
-      throw error;
-    }
-  }
-  return undefined;
+  return firstPurchaseConflict(ordered.map(o => candidateLoadoutItem(o.candidate)), specId);
 }
 
 export function auctionGearPurchase(option: AuctionGearOption): AuctionGearPurchase {

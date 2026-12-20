@@ -58,6 +58,7 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         19 => results::screen(data, args, out),
         20 => retail_equip::admit(args, out),
         21 => retail_equip::inventory(args, out),
+        22 => retail_equip::loadout(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]

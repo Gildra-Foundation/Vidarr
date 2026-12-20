@@ -2,7 +2,7 @@ import { gearNumbers, numericField } from "./auctionGearCore";
 import { readAuctionWeights } from "./auctionGearWeights";
 import { supportedAuctionModifiers } from "./gearItemModifiers";
 import { createHash } from "node:crypto";
-import { isTwoHandWeapon, supportsTitanGrip, validateGearLoadout, type GearLoadoutItem } from "./gearCompatibility";
+import { isTwoHandWeapon, supportsTitanGrip, validateGearLoadout, resolveEquipment, type GearLoadoutItem } from "./gearCompatibility";
 import type { GearCandidate, GearCandidateVariant } from "./gearCandidates";
 
 export type GearSimulationScenario = "single-target" | "aoe" | "execute";
@@ -174,15 +174,8 @@ export function prepareGearLoadout(input: GearLoadoutInput) {
 
 export function resolveGearLoadout(input: GearLoadoutInput, selectedSlots?: readonly string[]) {
   const replaced = new Set(input.selections.map((s)=>s.candidate.slotType));
-  if (selectedSlots && [...replaced].some(slot => !selectedSlots.includes(slot))) throw new Error("equipment_slot_locked");
-  if (replaced.size !== input.selections.length) throw new Error("duplicate_equipment_slot");
-  const main = input.selections.find((s)=>s.candidate.slotType === "MAIN_HAND")?.candidate;
-  const removeOffhand = Boolean(main && isTwoHandWeapon(main.inventoryType) && !supportsTitanGrip(input.specId, main.itemSubclassId));
-  if (removeOffhand && replaced.has("OFF_HAND")) throw new Error("two_hand_offhand_conflict");
-  const removesEquipped = removeOffhand && input.loadout.some(i=>i.slotType==="OFF_HAND");
-  if (removesEquipped && selectedSlots && !selectedSlots.includes("OFF_HAND")) throw new Error("equipment_slot_locked");
-  const final = [...input.loadout.filter((item)=>!replaced.has(item.slotType) && !(removeOffhand && item.slotType === "OFF_HAND")), ...input.selections.map(s=>candidateLoadoutItem(s.candidate))];
-  validateGearLoadout(final, input.specId);
+  const { final, removeOffhand, removesEquipped } = resolveEquipment(input.loadout,
+    input.selections.map(s => candidateLoadoutItem(s.candidate)), input.specId, selectedSlots);
   const equipment = removeOffhand ? {...input.equipment, equipped_items: equippedItems(input.equipment).filter((item)=>item.slot?.type !== "OFF_HAND")} : input.equipment;
   // Check raw equipped items, variants, gems and enchants for every replacement.
   // Slot uniqueness, limits and weapon compatibility were checked together above.

@@ -86,23 +86,46 @@ export type GearLoadoutItem = {
   limitCategoryId?: number;
   limitQuantity?: number;
 };
+const equipmentErrors = ["","duplicate_equipment_slot","unique_equipped_conflict",
+  "offhand_weapon_not_supported","two_hand_offhand_conflict","equipment_slot_locked"];
+
+function equipmentInput(items: GearLoadoutItem[], specId: number, mode: 0 | 1 | 2, baseCount = 0, selected?: readonly string[]) {
+  const rows = new Float64Array(items.length*8);
+  let custom: string[] | undefined;
+  let i = 0;
+  for (const item of items) {
+    let slot = slots.indexOf(item.slotType);
+    if (slot < 0) {
+      custom ??= [];
+      if (!custom.includes(item.slotType)) custom.push(item.slotType);
+      slot = slots.length + custom.indexOf(item.slotType);
+    }
+    rows[i++] = slot;
+    rows[i++] = item.itemId;
+    rows[i++] = numericField(item.inventoryType);
+    rows[i++] = numericField(item.itemSubclassId);
+    rows[i++] = Number(!!item.uniqueEquipped);
+    rows[i++] = item.limitCategoryId || 0;
+    rows[i++] = item.limitQuantity ?? 1;
+    rows[i++] = Number(!!selected && !selected.includes(item.slotType));
+  }
+  const reply = gearNumbers(22,rows,[mode,numericField(specId),baseCount,
+    Number(!!selected && !selected.includes("OFF_HAND"))],3+items.length);
+  if (reply[0]) throw new Error(equipmentErrors[reply[0]]);
+  return reply;
+}
+
 export function validateGearLoadout(items: GearLoadoutItem[], specId: number) {
-  const slots = new Set<string>(),
-    counts = new Map<string, number>();
-  for (const item of items) {
-    if (slots.has(item.slotType)) throw new Error("duplicate_equipment_slot");
-    slots.add(item.slotType);
-    counts.set(`item:${item.itemId}`, (counts.get(`item:${item.itemId}`) ?? 0) + 1);
-    if (item.limitCategoryId) counts.set(`category:${item.limitCategoryId}`, (counts.get(`category:${item.limitCategoryId}`) ?? 0) + 1);
-  }
-  for (const item of items) {
-    if (item.uniqueEquipped && counts.get(`item:${item.itemId}`)! > 1) throw new Error("unique_equipped_conflict");
-    if (item.limitCategoryId && counts.get(`category:${item.limitCategoryId}`)! > (item.limitQuantity ?? 1)) throw new Error("unique_equipped_conflict");
-  }
-  const main = items.find(item => item.slotType === "MAIN_HAND"),
-    off = items.find(item => item.slotType === "OFF_HAND");
-  if (off && isTwoHandWeapon(off.inventoryType) && !supportsTitanGrip(specId, off.itemSubclassId)) throw new Error("offhand_weapon_not_supported");
-  if (main && off && isTwoHandWeapon(main.inventoryType)) {
-    if (!supportsTitanGrip(specId, main.itemSubclassId) || ![13, 17, 22].includes(off.inventoryType)) throw new Error("two_hand_offhand_conflict");
-  }
+  equipmentInput(items,specId,0);
+}
+
+export function firstPurchaseConflict(items: GearLoadoutItem[], specId: number) {
+  const reply = equipmentInput(items,specId,2);
+  return reply[1] ? items[reply[1]-1].slotType : undefined;
+}
+
+export function resolveEquipment(base: GearLoadoutItem[], changes: GearLoadoutItem[], specId: number, selected?: readonly string[]) {
+  const items = base.concat(changes);
+  const reply = equipmentInput(items,specId,1,base.length,selected);
+  return {removeOffhand: !!reply[1], removesEquipped: !!reply[2], final: Array.from(reply.subarray(3),i => items[i])};
 }
