@@ -1,7 +1,7 @@
 //! Native projections are valid only for the audited item parser. Keep raw
 //! evidence on unsupported or ambiguous inputs; do not infer missing proofs.
 use super::{index, integer, Result};
-fn known(data: &[f64]) -> bool {
+pub(crate) fn known(data: &[f64]) -> bool {
     if data.len() > 48 {
         return false;
     }

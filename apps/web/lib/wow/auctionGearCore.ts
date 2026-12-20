@@ -285,3 +285,31 @@ export function gearReceiptLeaders<T extends Receipt & {simulation:{dpsError:num
   const ranks = gearNumbers(67,rows,[base,error,Number(value),Number(exact),Number(endpoints),limit,candidate.simulation.dpsError],8+limit);
   return {leaders:Array.from(ranks.subarray(0,8),i=>receipts[i]),finalists:Array.from(ranks.subarray(8),i=>receipts[i]!)};
 }
+
+/** One descriptor per physical offer. Invalid modifier shapes use an
+ * unknown modifier so Rust can account for them without admitting them. */
+export function gearMarketIndex(offers:readonly import("./auctionMarket").AuctionOffer[], budget:number) {
+  let size = 5*offers.length;
+  for (const {bonusIds,modifiers} of offers) {
+    size += bonusIds.length + (Array.isArray(modifiers) && modifiers.length<=24 ? 2*modifiers.length : 2);
+  }
+  const data = new Float64Array(size);
+  let p = 0;
+  for (const {buyoutCopper,itemId,contextId,bonusIds,modifiers} of offers) {
+    const valid = Array.isArray(modifiers) && modifiers.length<=24;
+    data[p++] = numericField(buyoutCopper);
+    data[p++] = numericField(itemId);
+    data[p++] = numericField(contextId);
+    data[p++] = bonusIds.length;
+    data[p++] = valid ? modifiers.length : 1;
+    for (const id of bonusIds) data[p++] = id;
+    if (valid) for (const modifier of modifiers) {
+      data[p++] = numericField(modifier?.type);
+      data[p++] = numericField(modifier?.value);
+    } else {
+      data[p++] = NaN;
+      data[p++] = NaN;
+    }
+  }
+  return gearNumbers(70,data,[budget,offers.length],1+2*offers.length);
+}

@@ -5,7 +5,7 @@ import type { CatalogRecord } from "@/lib/api/client";
 import { auctionVariantKey, resolvedAuctionVariant } from "./auctionItemVariant";
 import { AUCTION_ITEM_REFERENCE_TTL_MS, getAuctionItemReferences, equippedAuctionReferences, nativeMatchesItemReference, type AuctionItemReference } from "./auctionItemReference";
 import { resolveAuctionVariants } from "./auctionVariantResolver";
-import { supportedAuctionModifiers } from "./gearItemModifiers";
+import { gearMarketIndex } from "./auctionGearCore";
 import { gearEntityDetails, lookupGearRecords } from "./gearCandidateRepository";
 import { normalizeGearCandidate, type CatalogGearEntity, type GearCandidate, type GearCandidateContext } from "./gearCandidates";
 import type { AuctionOffer, AuctionSnapshot } from "./auctionMarket";
@@ -104,21 +104,29 @@ function indexMarketOffers(state: AuctionGearDiscovery, market: AuctionSnapshot)
   const saved = indexedMarkets.get(state.offers);
   if (saved?.snapshotId === market.id && saved.budgetCopper === state.budgetCopper && saved.source.deref() === market.offers &&
       state.catalogItemClasses && state.supportedSummaryItems && state.unsupportedLotsByItem) return saved.ids;
-  const affordable = market.offers.filter(offer => offer.buyoutCopper <= state.budgetCopper);
+  const index = gearMarketIndex(market.offers,state.budgetCopper);
   const legacyClasses = !state.catalogItemClasses;
   state.catalogItemClasses ??= new Map();
   state.supportedSummaryItems ??= new Set();
   state.unsupportedLotsByItem = new Map();
   const offers = new Map<string, AuctionOffer[]>();
-  for (const offer of affordable) {
-    if (!supportedAuctionModifiers(offer.modifiers)) {
+  const variants: AuctionOffer[][] = [];
+  for (let i=0;i<market.offers.length;i++) {
+    const group = index[1+i];
+    if (!group) continue;
+    const offer = market.offers[i];
+    if (group < 0) {
       state.unsupportedLotsByItem.set(offer.itemId, (state.unsupportedLotsByItem.get(offer.itemId) ?? 0) + 1);
       if (legacyClasses && state.queuedItems.has(offer.itemId)) state.catalogRetryAt.set(offer.itemId, 0);
       continue;
     }
-    const key = auctionVariantKey(offer), list = offers.get(key) ?? [];
+    let list = variants[group];
+    if (!list) {
+      const key = auctionVariantKey(offer);
+      list = variants[group] = offers.get(key) ?? [];
+      offers.set(key,list);
+    }
     list.push(offer);
-    offers.set(key, list);
   }
   state.offers = offers;
   state.itemVariants = new Map();
@@ -127,8 +135,8 @@ function indexMarketOffers(state: AuctionGearDiscovery, market: AuctionSnapshot)
     variants.push(key);
     state.itemVariants.set(list[0].itemId, variants);
   }
-  state.affordableLots = affordable.length;
-  const ids = [...new Set(affordable.map(offer => offer.itemId))].sort((a, b) => a - b);
+  state.affordableLots = index[0];
+  const ids = Array.from(index.subarray(1+market.offers.length));
   indexedMarkets.set(offers, { source: new WeakRef(market.offers), snapshotId: market.id, budgetCopper: state.budgetCopper, ids });
   return ids;
 }

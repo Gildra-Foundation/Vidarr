@@ -10,6 +10,7 @@ import vm from "node:vm";
 import * as planner from "../../../lib/wow/auctionGearPlanner.ts";
 import { auctionVariantKey } from "../../../lib/wow/auctionItemVariant.ts";
 import { supportedAuctionModifiers } from "../../../lib/wow/gearItemModifiers.ts";
+import { gearMarketIndex } from "../../../lib/wow/auctionGearCore.ts";
 import { equipmentCompatibility } from "../../../lib/wow/gearCompatibility.ts";
 import { auctionGearProfileFingerprint } from "../../../lib/wow/auctionGearFingerprint.ts";
 
@@ -47,7 +48,7 @@ const executable = source => stripTypeScriptTypes(source, { mode: "strip" })
 export async function growingMarketRunner() {
   const discovery = new vm.Script(executable(readProduct("lib/wow/auctionGearDiscovery.ts")) +
     "\n;({createAuctionGearDiscovery,refreshAuctionGearDiscovery,auctionGearDiscoveryCoverage,auctionGearDiscoveryOptions})")
-    .runInNewContext({ createAuctionGearDiagnostics, logAuctionGearDiagnostics, parseAuctionGearEncounter, parseAuctionGearCompareScenarios, evaluateAuctionGearScenarios, Map, Set, Object, Number, JSON, auctionVariantKey, supportedAuctionModifiers });
+    .runInNewContext({ createAuctionGearDiagnostics, logAuctionGearDiagnostics, parseAuctionGearEncounter, parseAuctionGearCompareScenarios, evaluateAuctionGearScenarios, Map, Set, Object, Number, JSON, auctionVariantKey, gearMarketIndex, supportedAuctionModifiers });
   const offers = slots.map((_, index) => ({ auctionId: 1000 + index, itemId: 2000 + index, quantity: 1,
     buyoutCopper: 1, contextId: 0, bonusIds: [], modifiers: [] }));
   const snapshot = values => ({ id: createHash("sha256").update(JSON.stringify(values)).digest("hex"), region: "eu",

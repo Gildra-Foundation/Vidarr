@@ -7,6 +7,7 @@ import {strip,market,context} from '../reliability/market-harness.mjs';
 import {normalizeGearCandidate} from '../../../lib/wow/gearCandidates.ts';
 import {auctionVariantKey} from '../../../lib/wow/auctionItemVariant.ts';
 import {supportedAuctionModifiers} from '../../../lib/wow/gearItemModifiers.ts';
+import {gearMarketIndex} from '../../../lib/wow/auctionGearCore.ts';
 
 // Item191242/class19 and crafted-stat79 mirror the published profession witness;
 // Recipe2555/class9/name also mirrors saved published catalog metadata.
@@ -19,7 +20,7 @@ async function setup(rows,offers=rows.map(row=>offer(row.id))) {
  const source=await readFile(new URL('../../../lib/wow/auctionGearDiscovery.ts',import.meta.url),'utf8');
  const record=(row,detail=false)=>{const classId=detail?row.detailClass??row.classId:row.classId;return{id:`offline-${row.id}`,externalId:row.id,type:'item',slug:`offline-${row.id}`,name:row.name??'Offline catalog item',payload:row.payload??{},tooltip:{blocks:classId===undefined?[]:[{type:'item_registry',class_id:classId,subclass_id:4,inventory_type:9}]}};};
  const impossible=()=>{throw Error('Unsupported variants must never reach native/reference work');};
- const d=new vm.Script(strip(source)+'\n;({createAuctionGearDiscovery,advanceAuctionGearDiscovery,refreshAuctionGearDiscovery,auctionGearDiscoveryCoverage})').runInNewContext({Map,Set,Object,Number,JSON,Date:Clock,auctionVariantKey,supportedAuctionModifiers,normalizeGearCandidate,
+ const d=new vm.Script(strip(source)+'\n;({createAuctionGearDiscovery,advanceAuctionGearDiscovery,refreshAuctionGearDiscovery,auctionGearDiscoveryCoverage})').runInNewContext({Map,Set,Object,Number,JSON,Date:Clock,auctionVariantKey,gearMarketIndex, supportedAuctionModifiers,normalizeGearCandidate,
   lookupGearRecords:async(ids,_locale,itemClass,maxRequired,signal)=>{state.lookups.push([...ids]);assert(ids.length<=800);assert.equal(itemClass,undefined);assert.equal(maxRequired,undefined);if(state.hold)await state.hold;signal.throwIfAborted();if(state.fail)throw Error('offline_catalog_unavailable');return ids.flatMap(id=>{const row=state.rows.get(id);return row&&!row.missingSummary?[record(row)]:[];});},
   gearEntityDetails:async(records,_locale,_sources,signal)=>{state.details.push(records.map(r=>r.externalId));assert(records.length<=8);signal.throwIfAborted();if(state.holdDetails)await state.holdDetails;return records.flatMap(r=>{const row=state.rows.get(r.externalId);return row&&!row.missingDetail?[record(row,true)]:[];});},
   getAuctionItemReferences:async(ids,_region,_token,_signal,_locale,nonEquipment)=>{
