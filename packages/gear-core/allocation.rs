@@ -2,8 +2,23 @@
 //! cover any subset of its slots up to stock. Each DP layer consumes a lot once.
 use super::{index, integer, Result};
 use std::cell::RefCell;
-use std::collections::{BTreeMap, VecDeque};
+use std::collections::{BTreeMap, HashMap, VecDeque};
 
+struct Ids {
+    text: Vec<u16>,
+    offsets: Vec<usize>,
+}
+impl Ids {
+    fn get(&self, index: usize) -> &[u16] {
+        &self.text[self.offsets[index]..self.offsets[index + 1]]
+    }
+    fn push(&mut self, codes: &[f64]) -> usize {
+        let i = self.offsets.len() - 1;
+        self.text.extend(codes.iter().map(|&x| x as u16));
+        self.offsets.push(self.text.len());
+        i
+    }
+}
 struct Lot {
     mask: u16,
     fields: [f64; 4], // price, quantity, item, variant
@@ -17,8 +32,8 @@ struct Purchase {
 impl Purchase {
     // Match the JS UTF-16 comparison of sorted IDs joined by '|', including
     // cases where one ID is a prefix of another.
-    fn key(&self, ids: &[Vec<u16>]) -> Vec<u16> {
-        let mut keys: Vec<_> = self.options.iter().map(|&i| ids[i].as_slice()).collect();
+    fn key(&self, ids: &Ids) -> Vec<u16> {
+        let mut keys: Vec<_> = self.options.iter().map(|&i| ids.get(i)).collect();
         keys.sort_unstable();
         keys.join(&124)
     }
@@ -35,7 +50,7 @@ impl Layer {
             positions: BTreeMap::from([(0, 0)]),
         }
     }
-    fn update(&mut self, mask: u16, candidate: Purchase, ids: &[Vec<u16>]) {
+    fn update(&mut self, mask: u16, candidate: Purchase, ids: &Ids) {
         if let Some(&j) = self.positions.get(&mask) {
             let old = &mut self.entries[j].1;
             if candidate.cost < old.cost
@@ -51,10 +66,12 @@ impl Layer {
 }
 struct Component {
     mask: u16,
-    lots: VecDeque<Lot>,
+    lots: VecDeque<usize>,
+    single: Option<(f64, usize)>,
 }
 struct Search {
-    ids: Vec<Vec<u16>>,
+    ids: Ids,
+    lots: Vec<Lot>,
     components: VecDeque<Component>,
     budget: f64,
     result: Purchase,
@@ -74,14 +91,24 @@ fn safe(x: f64) -> bool {
 }
 impl Search {
     fn new(mut rows: &[f64], args: &[f64]) -> Result<Option<Self>> {
-        let &[n, budget] = args else { return Err(()) };
+        let &[n, budget, count] = args else {
+            return Err(());
+        };
         let n = index(n)?;
         if n > 16 {
             return Err(());
         }
-        let mut ids = Vec::new();
-        let mut lots = Vec::<Lot>::new();
-        let mut seen = BTreeMap::new();
+        let count = index(count)?;
+        if count > rows.len() / 7 {
+            return Err(());
+        }
+        let mut ids = Ids {
+            text: Vec::with_capacity(rows.len() - 7 * count),
+            offsets: Vec::with_capacity(count + 1),
+        };
+        ids.offsets.push(0);
+        let mut lots = Vec::<Lot>::with_capacity(count);
+        let mut seen = HashMap::with_capacity(count);
         let mut components: Vec<_> = (0..n).map(|i| 1u16 << i).collect();
         while !rows.is_empty() {
             let row = rows.get(..7).ok_or(())?;
@@ -92,12 +119,7 @@ impl Search {
             let lot_id = integer(row[1])?;
             let size = index(row[6])?;
             rows = &rows[7..];
-            let id: Vec<u16> = rows
-                .get(..size)
-                .ok_or(())?
-                .iter()
-                .map(|&x| x as u16)
-                .collect();
+            let id = ids.push(rows.get(..size).ok_or(())?);
             rows = &rows[size..];
             let fields = row[2..6].try_into().map_err(|_| ())?;
             let pos = *seen.entry(lot_id).or_insert_with(|| {
@@ -113,10 +135,9 @@ impl Search {
                 return Ok(None);
             }
             let old = lot.choices[slot];
-            if old == usize::MAX || id < ids[old] {
-                lot.choices[slot] = ids.len()
+            if old == usize::MAX || ids.get(id) < ids.get(old) {
+                lot.choices[slot] = id
             }
-            ids.push(id);
             if lot.mask != 0 {
                 let union = components[slot] | components[lot.mask.trailing_zeros() as usize];
                 if union != components[slot] {
@@ -135,18 +156,20 @@ impl Search {
                 groups.push_back(Component {
                     mask,
                     lots: VecDeque::new(),
+                    single: None,
                 });
             }
         }
-        for lot in lots {
+        for (i, lot) in lots.iter().enumerate() {
             let part = groups
                 .iter_mut()
                 .find(|c| c.mask & lot.mask != 0)
                 .ok_or(())?;
-            part.lots.push_back(lot);
+            part.lots.push_back(i);
         }
         Ok(Some(Self {
             ids,
+            lots,
             components: groups,
             budget,
             result: Purchase::default(),
@@ -159,15 +182,42 @@ impl Search {
     fn step(&mut self) -> Step {
         let mut left = 256;
         while let Some(c) = self.components.front_mut() {
-            while let Some(lot) = c.lots.front() {
+            if c.mask.is_power_of_two() {
+                let slot = c.mask.trailing_zeros() as usize;
+                while let Some(i) = c.lots.pop_front() {
+                    let lot = &self.lots[i];
+                    let price = lot.fields[0];
+                    if lot.fields[1] >= 1. {
+                        if !safe(price) {
+                            return Step::Error(-3.);
+                        }
+                        let option = lot.choices[slot];
+                        if price <= self.budget - self.result.cost
+                            && c.single.is_none_or(|(cost, id)| {
+                                price < cost
+                                    || (price == cost && self.ids.get(option) < self.ids.get(id))
+                            })
+                        {
+                            c.single = Some((price, option));
+                        }
+                    }
+                    left -= 1;
+                    if left == 0 {
+                        return Step::Yield;
+                    }
+                }
+                let Some((cost, id)) = c.single else {
+                    return Step::Impossible;
+                };
+                self.result.cost += cost;
+                self.result.options.push(id);
+                self.components.pop_front();
+                continue;
+            }
+            while let Some(&i) = c.lots.front() {
+                let lot = &self.lots[i];
                 if self.previous.is_empty() {
-                    // A singleton only extends the zero state.
-                    let len = if c.mask.is_power_of_two() {
-                        1
-                    } else {
-                        self.layer.entries.len()
-                    };
-                    self.previous.extend_from_slice(&self.layer.entries[..len]);
+                    self.previous.extend_from_slice(&self.layer.entries);
                 }
                 while self.state < self.previous.len() {
                     let (covered, purchase) = &self.previous[self.state];
@@ -286,4 +336,49 @@ pub fn run(op: u32, rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
             Ok(1)
         }
     }
+}
+
+// A wide independent market needs neither the ID strings nor a DP. This proof
+// fails closed on any shared lot or tied minimum; the exact allocator then
+// resolves aliases, stock and UTF-16 order. Always check the entire market.
+pub fn independent(rows: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let (&budget, widths) = args.split_first().ok_or(())?;
+    if widths.len() > 16 || out.len() < widths.len() + 2 || rows.len() % 3 != 0 {
+        return Err(());
+    }
+    out[0] = 0.;
+    let mut ids = std::collections::HashSet::with_capacity(rows.len() / 3);
+    let mut price = 0.;
+    let mut pos = 0;
+    for (i, &width) in widths.iter().enumerate() {
+        let mut best = f64::INFINITY;
+        let mut tied = false;
+        for _ in 0..index(width)? {
+            let row = rows.get(3 * pos..3 * pos + 3).ok_or(())?;
+            if !ids.insert(integer(row[0])?) || !safe(row[1]) || row[1] < 0. || !(row[2] >= 1.) {
+                return Ok(1);
+            }
+            if row[1] < best {
+                best = row[1];
+                tied = false;
+                out[2 + i] = pos as f64
+            } else if row[1] == best {
+                tied = true
+            }
+            pos += 1;
+        }
+        if tied || !best.is_finite() {
+            return Ok(1);
+        }
+        price += best;
+        if !safe(price) {
+            return Ok(1);
+        }
+    }
+    if rows.len() != 3 * pos {
+        return Err(());
+    }
+    out[0] = if price > budget { -1. } else { 1. };
+    out[1] = price;
+    Ok(widths.len() + 2)
 }

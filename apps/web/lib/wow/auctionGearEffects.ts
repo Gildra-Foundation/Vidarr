@@ -373,6 +373,33 @@ export async function cheapestAuctionEffectSelection(groups: AuctionEffectGroup[
   if (groups.length > 16) throw new Error("invalid_equipment_slots");
   const variants = symbols<string>();
   const options: AuctionGearOption[] = [];
+  const lengths = groups.map(group => group.options.length);
+  const count = lengths.reduce((n,x) => n+x,0);
+  const pick = (reply: Float64Array) => {
+    const picked = Array.from(reply.subarray(2), j => options[j]);
+    picked.sort((a,b) => a.candidate.slotType.localeCompare(b.candidate.slotType));
+    signal.throwIfAborted();
+    return {options: picked, costCopper: reply[1]};
+  };
+  if (count >= 128) {
+    const prices = new Float64Array(count*3);
+    let p = 0;
+    for (const group of groups) for (const o of group.options) {
+      options.push(o);
+      prices[p++] = numericField(o.auctionId);
+      prices[p++] = numericField(o.costCopper);
+      prices[p++] = numericField(o.quantity);
+    }
+    const result = gearNumbers(13,prices,[budgetCopper,...lengths],groups.length+2);
+    if (result[0]) {
+      for (let j = 256; j <= count; j += 256) {
+        await new Promise<void>(resolve => setImmediate(resolve));
+        signal.throwIfAborted();
+      }
+      return result[0] < 0 ? null : pick(result);
+    }
+    options.length = 0;
+  }
   let size = 0;
   for (const group of groups) for (const o of group.options) size += 7 + o.id.length;
   const rows = new Float64Array(size);
@@ -389,7 +416,7 @@ export async function cheapestAuctionEffectSelection(groups: AuctionEffectGroup[
     for (let j = 0; j < o.id.length; j++) rows[i++] = o.id.charCodeAt(j);
   }
   const empty = new Float64Array(0);
-  let reply = gearNumbers(10,rows,[groups.length,budgetCopper],groups.length+2);
+  let reply = gearNumbers(10,rows,[groups.length,budgetCopper,options.length],groups.length+2);
   while (reply[0] === 0) {
     const token = reply[1];
     try {
@@ -405,8 +432,5 @@ export async function cheapestAuctionEffectSelection(groups: AuctionEffectGroup[
   if (reply[0] === -2) throw new Error("invalid_auction_selection");
   if (reply[0] === -3) throw new Error("invalid_budget");
   if (reply[0] !== 1 || reply.length !== groups.length+2) throw new Error("gear_core_allocation");
-  const picked = Array.from(reply.subarray(2), j => options[j]);
-  picked.sort((a,b) => a.candidate.slotType.localeCompare(b.candidate.slotType));
-  signal.throwIfAborted();
-  return {options: picked, costCopper: reply[1]};
+  return pick(reply);
 }

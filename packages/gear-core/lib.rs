@@ -46,6 +46,7 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         8 => prices::quote(data, args, out),
         9 => prices::bill(data, out),
         10..=12 => allocation::run(op, data, args, out),
+        13 => allocation::independent(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         3..=4 => forever::run(op, data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
