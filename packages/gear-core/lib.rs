@@ -4,6 +4,8 @@ mod auction;
 #[cfg(not(target_arch = "wasm32"))]
 mod exchange;
 #[cfg(not(target_arch = "wasm32"))]
+mod fights;
+#[cfg(not(target_arch = "wasm32"))]
 mod forever;
 mod retail;
 type Result<T> = std::result::Result<T, ()>;
@@ -41,6 +43,8 @@ fn execute(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
         5 => forever::quotes(data, args, out),
         #[cfg(not(target_arch = "wasm32"))]
         6 => forever::equipment::window(data, args, out),
+        #[cfg(not(target_arch = "wasm32"))]
+        7 => fights::run(data, args, out),
         _ => Err(()),
     }
 }

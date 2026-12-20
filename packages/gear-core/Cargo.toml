@@ -12,3 +12,7 @@ crate-type = ["cdylib"]
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip", "raw_value", "preserve_order"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+num-bigint = "0.4"
+num-traits = "0.2"

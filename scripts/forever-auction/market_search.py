@@ -306,7 +306,8 @@ def _search(scorer, document, request, player, book, budget, native, options, st
     event("profile")
     battles = Battles(scorer,player,weight_cache,counts)
     baseline = battles.measure([player.original],iterations)[0]
-    base_dps = statistics.mean(baseline)
+    mean = gear_core.mean if native else statistics.mean
+    base_dps = mean(baseline)
     status["baselineDps"] = base_dps
     status["bestDps"] = dict(changes=[],lots=[],purchases=[],copper=0,dps=base_dps,gain=0,gainPerGold=None,gainStandardError=0)
     status["engineRevision"] = getattr(catalog, "engine_revision", WOWSIMS)
@@ -671,10 +672,10 @@ def _search(scorer, document, request, player, book, budget, native, options, st
         labels = [k for k in ("bestDps","bestValue") if status[k]]
         gears = [player.original]+[restore(status[k]) for k in labels]
         scores = battles.measure(gears,iterations,encounter)
-        base = statistics.mean(scores[0])
+        base = mean(scores[0])
         row = dict(**preset,baselineDps=base)
         for label,values in zip(labels,scores[1:],strict=True):
-            damage = statistics.mean(values)
+            damage = mean(values)
             row[label] = dict(dps=damage,gain=damage-base)
         status["comparisons"].append(row)
     if set_bundle is not None:

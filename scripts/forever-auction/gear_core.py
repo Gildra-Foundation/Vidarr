@@ -407,3 +407,23 @@ class Invoice:
         from improvements import PERMANENT
         return [dict(id=ident, name=PERMANENT[product][2], quantity=n, copper=copper, enhancement=True)
                 for ident, product, n, copper in self.lines]
+
+
+def _numbers(op, values, args, size):
+    data = array("d", values)
+    config = array("d", args)
+    out = array("d", [0.]) * size
+    if not data:
+        raise ValueError("Empty fight sample")
+    n = library().gear_run(op, *data.buffer_info(), *config.buffer_info(), *out.buffer_info())
+    if not 0 <= n <= size:
+        raise ValueError("Invalid combat sample")
+    return out[:n]
+
+
+def moments(values):
+    return tuple(_numbers(7, values, [1], 2))
+
+
+def mean(values):
+    return _numbers(7, values, [0], 1)[0]
