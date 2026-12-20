@@ -64,7 +64,7 @@ const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 function file(key: string) {
   const root = process.env.GILDRA_AUCTION_STATE_DIR;
   if (!root || !isAbsolute(root)) return;
-  const dir = join(root,"public-markets");
+  const dir = join(/* turbopackIgnore: true */ root,"public-markets");
   return { dir, path: join(dir,hash("v1:"+key)+".gz") };
 }
 
@@ -72,8 +72,8 @@ export async function readPublicMarket<T extends PublicMarket>(key: string): Pro
   const f = file(key);
   if (!f) return;
   try {
-    if ((await stat(f.path)).size > limit) return;
-    const raw = await decompress(await readFile(f.path), { maxOutputLength: limit });
+    if ((await stat(/* turbopackIgnore: true */ f.path)).size > limit) return;
+    const raw = await decompress(await readFile(/* turbopackIgnore: true */ f.path), { maxOutputLength: limit });
     const [scope,value] = JSON.parse(raw.toString("utf8")) as [string,T];
     if (scope !== key || !value.sourceUpdatedAt || !(Date.parse(value.fetchedAt) <= Date.now())) return;
     assertFreshMarket({ sourceUpdatedAt: value.sourceUpdatedAt });
@@ -92,10 +92,10 @@ export async function savePublicMarket<T extends PublicMarket>(key: string, valu
     await mkdir(f.dir, { recursive: true, mode: 0o700 });
     await writeFile(tmp,bytes,{ flag:"wx",mode:0o600 });
     await rename(tmp,f.path);
-    const names = (await readdir(f.dir)).filter(n => /^[a-f0-9]{64}\.gz$/.test(n));
+    const names = (await readdir(/* turbopackIgnore: true */ f.dir)).filter(n => /^[a-f0-9]{64}\.gz$/.test(n));
     const all = await Promise.all(names.map(async n => {
       const path = join(f.dir,n);
-      return { path, time: (await stat(path)).mtimeMs };
+      return { path, time: (await stat(/* turbopackIgnore: true */ path)).mtimeMs };
     }));
     for (const old of all.sort((a,b) => b.time-a.time).slice(12)) await unlink(old.path);
   } catch {
