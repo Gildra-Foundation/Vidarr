@@ -657,6 +657,15 @@ pub fn run(op: u32, data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize
 // by prefix depth so the Python boundary can reconstruct arbitrary-size
 // ordinals without rounding a product of radices to a double or u64.
 fn full(m: &Market, args: &[f64], out: &mut [f64]) -> Result<usize> {
+    traverse(m, args, out, None)
+}
+
+fn traverse(
+    m: &Market,
+    args: &[f64],
+    out: &mut [f64],
+    known: Option<&HashSet<Gear>>,
+) -> Result<usize> {
     let mut rd = Reader(args);
     let limit = rd.id()?;
     let n = m.domains.len();
@@ -682,6 +691,7 @@ fn full(m: &Market, args: &[f64], out: &mut [f64]) -> Result<usize> {
     while !rd.0.is_empty() {
         seen.insert(rd.gear()?);
     }
+    let seen = known.unwrap_or(&seen);
     let mut pos = 1 + 2 * n;
     out[..pos].fill(0.);
     let (mut consumed, mut leaves) = (0, 0);

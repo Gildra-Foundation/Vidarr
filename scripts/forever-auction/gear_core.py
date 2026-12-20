@@ -342,9 +342,9 @@ def prepare(player, book, slots, budget, allowed=None):
                   drops=list(map(key, book.drops)), slots=list(slots), lots=extras,
                   effects=improvements.effects if improvements else {}, prices=improvements.prices if improvements else {},
                   allowed=None if allowed is None else {s:list(map(key, allowed[s])) for s in slots})
-    handle, items, domains, fields = exchange(2, config, packed)
+    handle, items, domains, fields, size, own_size = exchange(2, config, packed)
     try:
-        job = Prepared(handle, player, items, domains, fields)
+        job = Prepared(handle, player, items, domains, fields, size, own_size)
         del config, items, domains, extras
         yield job
     finally:
@@ -354,7 +354,7 @@ def prepare(player, book, slots, budget, allowed=None):
 class Prepared(Market):
     window_op = 6
 
-    def __init__(self, handle, player, items, domains, fields):
+    def __init__(self, handle, player, items, domains, fields, size, own_size):
         self.lib = library()
         self.player = player
         self.handle = handle
@@ -362,10 +362,31 @@ class Prepared(Market):
         self.ids = {item:i for i,item in enumerate(self.items)}
         self.options = {int(slot):[self.items[i] for i in rows] for slot,rows in domains.items()}
         self.fields = fields
-        self.data = array("d", [handle, 0])
+        self.size = int(size)
+        self.own_size = int(own_size)
+        self.own = object()
+        self._seen = None
 
-    def _domains(self, options):
-        return array("d", [self.handle, 1])
+    def resume(self, cursor, seen, limit, own=False):
+        keys = self._ids(seen) if seen is not None and seen is not self._seen else None
+        end,rows,invalid,expensive = exchange(19,self.handle,(str(cursor),limit,own,keys))
+        if keys is not None:
+            self._seen = seen
+        return int(end),list(map(self._gear,rows)),int(invalid),int(expensive)
+
+    def small(self, domain):
+        own = domain is not self.options
+        end = self.own_size if own else self.size
+        rows = []
+        cursor = 0
+        while cursor<end:
+            cursor,window,_,_ = self.resume(cursor,None,256,own)
+            rows.extend(window)
+        return rows
+
+    def merge(self, purchases, upgrades):
+        rows = exchange(20,self.handle,(self._ids(purchases),self._ids(upgrades)))
+        return list(map(self._gear,rows))
 
     def ranges(self, weights):
         return tuple((i, int(a) if a.is_integer() else a, int(b) if b.is_integer() else b)

@@ -298,7 +298,7 @@ def _search(scorer, document, request, player, book, budget, native, options, st
     fixed_slots = [(i, w) for i, w in enumerate(player.original) if i not in options]
     def in_scope(gear):
         return all(gear[i] == worn for i, worn in fixed_slots)
-    domain_size = math.prod(len(v) for v in options.values())
+    domain_size = native.size if native else math.prod(len(v) for v in options.values())
     counts = dict(scored=0,unaffordable=0,incompatible=0,cut32=0,cut100=0,batches=0,cacheHits=0,simulationFights=0)
     status = dict(mode=mode,engine="WoWSims Forever",slots=list(options),marketCounts=dict(book.counts),
                   candidatesPerSlot={SLOTS[s]:len(v) for s,v in options.items()},
@@ -427,10 +427,11 @@ def _search(scorer, document, request, player, book, budget, native, options, st
         if not direct and model is None:
             return propose(weights)
         reserved = ()
-        small = math.prod(map(len,domain.values()))<=limit
+        size = (native.size if domain is options else native.own_size) if native else math.prod(map(len,domain.values()))
+        small = size<=limit
         if small:
             # On small searches, score every legal combination before any slot shortlist.
-            if native and limit <= 256:
+            if native:
                 pool = native.small(domain)
             else:
                 pool = []
@@ -475,10 +476,13 @@ def _search(scorer, document, request, player, book, budget, native, options, st
 
     early = preview(options)
     if hasattr(book,"improvements"):
-        own = {s:[w for w in items if w.base==player.original[s].base and w.suffix==player.original[s].suffix]
-               for s,items in options.items()}
-        upgrades = preview(own)
-        early = list(dict.fromkeys(g for pair in zip_longest(early,upgrades) for g in pair if g is not None))
+        if native:
+            early = native.merge(early,preview(native.own))
+        else:
+            own = {s:[w for w in items if w.base==player.original[s].base and w.suffix==player.original[s].suffix]
+                   for s,items in options.items()}
+            upgrades = preview(own)
+            early = list(dict.fromkeys(g for pair in zip_longest(early,upgrades) for g in pair if g is not None))
     if not all(map(in_scope, early)):
         raise ValueError("Preview changed a locked slot")
     status["previewCount"] = len(early)
@@ -692,19 +696,20 @@ def _search(scorer, document, request, player, book, budget, native, options, st
         seen = set(early)
         # A prefix can only need more physical copies as slots are filled.
         # Leave every unassigned slot empty and credit the entire owned stock.
-        spans = []
-        span = domain_size
-        fixed = list(player.original)
-        for slot,items in options.items():
-            fixed[slot] = EMPTY
-            span //= len(items)
-            spans.append((slot,items,span))
+        if not native:
+            spans = []
+            span = domain_size
+            fixed = list(player.original)
+            for slot,items in options.items():
+                fixed[slot] = EMPTY
+                span //= len(items)
+                spans.append((slot,items,span))
         cursor = int(status["cursor"])
         while cursor<domain_size:
             window = []
             stop = min(cursor+256,domain_size)
             if native:
-                cursor, window, invalid, expensive = native.full(cursor, spans, seen, WINDOW)
+                cursor, window, invalid, expensive = native.resume(cursor, seen, WINDOW)
                 counts["incompatible"] += invalid
                 counts["unaffordable"] += expensive
                 status["visited"] += invalid + expensive

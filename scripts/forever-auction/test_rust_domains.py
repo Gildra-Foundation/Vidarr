@@ -83,3 +83,32 @@ class Domains(TestCase):
             self.assertEqual(expected,inventory(example.data,player))
             example.data["export"]["items"][2]["enchant"]=9999
             self.assertEqual(inventory(example.data,player)[1],1)
+
+    def test_native_ordinal_above_u64_and_seen_on_resume(self):
+        import math
+        from auctions import Buyouts
+        from variants import Variant
+        player,_,_=market(2,0)
+        player.owned.clear()
+        book=Buyouts([])
+        for kind in range(1,15):
+            for j in range(23):
+                base=1000+kind*30+j
+                record=dict(type=kind,id=base,scalingOptions={"0":{}})
+                if kind==13: record.update(handType=2,weaponType=1)
+                if kind==14: record.update(rangedWeaponType=player.rules["ranged"][0])
+                player.catalog.items[base]=record
+                book.drops[Variant(base)]=[{}]
+        with gear_core.prepare(player,book,range(17),0) as job:
+            n=math.prod(map(len,job.options.values()))
+            self.assertGreater(n,2**64)
+            self.assertEqual(job.size,n)
+            last=tuple(v[-1] for v in job.options.values())
+            seen={last}
+            cursor,window,bad,expensive=job.resume(n-15,seen,12)
+            self.assertEqual((cursor,len(window),bad,expensive),(n-3,12,0,0))
+            cursor,window,bad,expensive=job.resume(cursor,seen,12)
+            self.assertEqual((cursor,len(window),bad,expensive),(n,2,0,0))
+            self.assertNotIn(last,window)
+            with self.assertRaises(ValueError):
+                job.resume(n+1,seen,12)

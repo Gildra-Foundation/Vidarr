@@ -1,6 +1,8 @@
 //! Prepare an immutable per-job catalog. Equipment, product stock and stats
 //! share the same ordered instance IDs in both previews and every full window.
 use super::*;
+use num_bigint::BigUint;
+use num_traits::ToPrimitive;
 #[path = "forecast.rs"]
 mod forecast;
 use crate::exchange::{encode, parse, Check};
@@ -352,6 +354,7 @@ impl Stats {
 }
 
 struct Prepared {
+    seen: std::sync::OnceLock<HashSet<Gear>>,
     forecast: std::sync::OnceLock<forecast::Forecast>,
     budget: u64,
     original: Gear,
@@ -407,6 +410,7 @@ impl Prepared {
             .collect();
         let mut out = Self {
             forecast: Default::default(),
+            seen: Default::default(),
             original: input.original.map(|w| ids[&w]),
             budget: input.budget,
             rows: Vec::with_capacity(FIELDS * items.len()),
@@ -653,7 +657,20 @@ pub fn dispatch(op: u32, config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
         if id >= 1 << 53 {
             return Err("Job ID overflow");
         }
-        let reply = encode(&(id, items, domains, job.fields()))?;
+        let size = |domain: &BTreeMap<usize, Vec<f64>>| {
+            domain
+                .values()
+                .fold(BigUint::from(1u8), |n, v| n * v.len())
+                .to_string()
+        };
+        let reply = encode(&(
+            id,
+            items,
+            domains,
+            job.fields(),
+            size(&job.all),
+            size(&job.own),
+        ))?;
         JOBS.lock()
             .map_err(|_| "Registry unavailable")?
             .insert(id, Arc::new(job));
@@ -686,6 +703,20 @@ pub fn dispatch(op: u32, config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
         15 => forecast::swaps::preview(&job, data),
         16 => forecast::swaps::refine(&job, data),
         17 => forecast::swaps::canonical(&job, data),
+        19 => job.resume(data),
+        20 => {
+            let (a, b): (Vec<Gear>, Vec<Gear>) = parse(data)?;
+            let mut rows = vec![];
+            let mut seen = HashSet::new();
+            for i in 0..a.len().max(b.len()) {
+                for &g in [a.get(i), b.get(i)].into_iter().flatten() {
+                    if seen.insert(g) {
+                        rows.push(g)
+                    }
+                }
+            }
+            encode(&rows)
+        }
         _ => Err("Unknown market operation"),
     }
 }
@@ -849,4 +880,60 @@ pub fn admit(config: &[u8], data: &[u8]) -> Check<Vec<u8>> {
         result.push(Some((id, suffix, effect)));
     }
     encode(&(valid && !(two_hand && off), result, None::<usize>))
+}
+
+impl Prepared {
+    fn resume(&self, data: &[u8]) -> Check<Vec<u8>> {
+        let (offset, limit, own, preview): (String, usize, bool, Option<HashSet<Gear>>) =
+            parse(data)?;
+        if let Some(keys) = preview {
+            if own || keys.iter().flatten().any(|&v| v >= self.stats.len()) {
+                return Err("Invalid preview keys");
+            }
+            self.seen
+                .set(keys)
+                .map_err(|_| "Preview already registered")?;
+        }
+        let m = self.market(own);
+        if !(1..=256).contains(&limit) || offset.len() > 512 {
+            return Err("Invalid search limits");
+        }
+        let start = offset
+            .parse::<BigUint>()
+            .map_err(|_| "Invalid search offset")?;
+        let mut position = start.clone();
+        let mut args = vec![limit as f64];
+        for (_, values) in m.domains.iter().rev() {
+            let width = values.len() as u64;
+            args.push((&position % width).to_u64().ok_or("Invalid radix")? as f64);
+            position /= width;
+        }
+        if position != BigUint::default() {
+            return Err("Search offset outside market");
+        }
+        args[1..].reverse();
+        let first = 1 + 2 * m.domains.len();
+        let mut out = vec![0.; first + limit * SLOTS];
+        let count =
+            traverse(&m, &args, &mut out, self.seen.get()).map_err(|_| "Invalid search window")?;
+        let (mut invalid, mut expensive) = (BigUint::default(), BigUint::default());
+        for (i, (_, values)) in m.domains.iter().enumerate() {
+            invalid = invalid * values.len() + out[1 + 2 * i] as u64;
+            expensive = expensive * values.len() + out[2 + 2 * i] as u64;
+        }
+        let gears: Vec<Gear> = out[first..count]
+            .chunks_exact(SLOTS)
+            .map(|row| std::array::from_fn(|i| row[i] as usize))
+            .collect();
+        let end = &start + &invalid + &expensive + out[0] as u64 + gears.len();
+        if end <= start {
+            return Err("Cursor did not advance");
+        }
+        encode(&(
+            end.to_string(),
+            gears,
+            invalid.to_string(),
+            expensive.to_string(),
+        ))
+    }
 }
