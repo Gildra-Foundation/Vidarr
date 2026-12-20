@@ -25,6 +25,7 @@ from player_gear import EMPTY, PlayerGear, SLOTS, Worn
 from reference_calibrate import FIELDS, fork_player, perturb
 from loot_sources import changes_for
 from inventory import WOWSIMS
+from precalibration import Probes, weight_key
 import raid_engine
 from variants import MarketCatalog
 
@@ -266,6 +267,39 @@ def free_finalists(rows, scores, budget, domain_size, fights=100):
     return sorted(rows, key=lambda row: -statistics.mean(scores[row[0]][:fights]))[:limit]
 
 
+def combat_player(document,catalog,primary,iterations,seed):
+    request = import_request(document)
+    request["encounter"] = apply(request["encounter"],primary)
+    request["simOptions"] = dict(iterations=iterations,randomSeed=str(seed),useLabeledRands=True)
+    return request,PlayerGear(request,catalog)
+
+
+def calibration_key(player,fields):
+    return weight_key(player.request,getattr(player.catalog,"engine_revision",WOWSIMS),fields,
+                      WEIGHT_SEEDS,WEIGHT_STEPS,WEIGHT_ITERATIONS)
+
+
+def probe_engine(scorer,cache,key,fields,*,writing=False):
+    return Probes(scorer,cache,key,fields,WEIGHT_SEEDS,WEIGHT_STEPS,WEIGHT_ITERATIONS,writing=writing)
+
+
+def precalculate(scorer,document,catalog,primary,cache,weapons):
+    """No lots, inferred price ranges, ranking or user-visible job."""
+    _,player = combat_player(document,catalog,primary,750,3241701)
+    digest = calibration_key(player,FIELDS)
+    groups = [(digest,FIELDS,perturb)]
+    if weapons:
+        groups.append((digest+":weapon-dps-v1",WEAPON_FIELDS,weapon_perturb))
+    executed = 0
+    for key,fields,add in groups:
+        if cache.get_weights(key) is None:
+            measured = probe_engine(scorer,cache,key,fields,writing=True)
+            _,details = slopes(measured,player.request,fields=fields,add=add)
+            cache.put_weights(key,details)
+            executed += measured.executed
+    return executed
+
+
 def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick",iterations=750,
         limit=72,seed=3241701,allowed=None,publish=None,check_cancel=None,weight_cache=None,
         primary=None,comparisons=(),resume=None,set_bundle=None,direct_small=False):
@@ -274,10 +308,7 @@ def run(scorer,document,catalog,book,house_faction,budget,slots=None,mode="quick
     if type(iterations) is not int or iterations<2 or type(limit) is not int or limit<1:
         raise ValueError("Invalid simulation settings")
     start = time.monotonic()
-    request = import_request(document)
-    request["encounter"] = apply(request["encounter"],primary)
-    request["simOptions"] = dict(iterations=iterations,randomSeed=str(seed),useLabeledRands=True)
-    player = PlayerGear(request,catalog)
+    request,player = combat_player(document,catalog,primary,iterations,seed)
     player.owned.update(Worn.from_item(x) for x in getattr(book,"inventory",()))
     permitted_market(player.faction,house_faction)
     slots = list(range(17)) if slots is None else list(slots)
@@ -331,12 +362,7 @@ def _search(scorer, document, request, player, book, budget, native, options, st
     fields = FIELDS
     if budget == 0 and domain_size > 72:
         fields = [f for f in FIELDS if f[1] in native.fields] if native else ranking_fields(player,options)
-    # The field mask is part of the private cache key. Include the
-    # complete combat profile and measurement contract in its private cache identity.
-    context = dict(request={k:v for k,v in player.request.items() if k!="simOptions"},engine=status["engineRevision"],
-                   fields=fields,seeds=WEIGHT_SEEDS,steps=WEIGHT_STEPS,iterations=WEIGHT_ITERATIONS,
-                   protocol=1)
-    digest = hashlib.sha256(json.dumps(context,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    digest = calibration_key(player,fields)
     model = None
     status.update(cornerFights=0,cornerProfile=None,curveProfile=None,curveFights=0,previewScreened=0)
     # When every combination fits, no model is needed to choose the shortlist.
@@ -350,12 +376,15 @@ def _search(scorer, document, request, player, book, budget, native, options, st
             event("weights")
         details = weight_cache.get_weights(digest) if weight_cache else None
         status["weightsReused"] = details is not None
+        status["weightFightsReplayed"] = 0
         if details is None:
+            measured = probe_engine(scorer,weight_cache,digest,fields)
             if native:
-                weights,details,errors = (slopes(scorer,player.request,weight_progress,fields,with_errors=True)
+                weights,details,errors = (slopes(measured,player.request,weight_progress,fields,with_errors=True)
                                          if fields else ({},[],{}))
             else:
-                weights,details = slopes(scorer,player.request,weight_progress,fields) if fields else ({},[])
+                weights,details = slopes(measured,player.request,weight_progress,fields) if fields else ({},[])
+            status.update(weightFights=measured.executed,weightFightsReplayed=measured.reused)
             if weight_cache:
                 weight_cache.put_weights(digest,details)
         elif native:
@@ -367,7 +396,6 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                 index = indices[row["stat"]]
                 weights[index] = weights.get(index,0)+row["dpsPerUnit"]/len(WEIGHT_STEPS)
         status["weights"] = details
-        status["weightFights"] = 0 if status["weightsReused"] or not fields else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(fields)*len(WEIGHT_STEPS))
         weapon_weights = {}
         if any(slot in options for slot in (14,15,16)):
             key = digest+":weapon-dps-v1"
@@ -375,7 +403,9 @@ def _search(scorer, document, request, player, book, budget, native, options, st
             status["weaponWeightsReused"] = hand_rows is not None
             if hand_rows is None:
                 event("weaponWeights")
-                hand_weights,hand_rows = slopes(scorer,player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
+                hands = probe_engine(scorer,weight_cache,key,WEAPON_FIELDS)
+                hand_weights,hand_rows = slopes(hands,player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
+                status["weightFightsReplayed"] += hands.reused
                 if weight_cache:
                     weight_cache.put_weights(key,hand_rows)
             elif native:
@@ -386,7 +416,7 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                 for hand,slot in zip(SLOTS[14:17],(14,15,16),strict=True):
                     weapon_weights[slot] = statistics.mean(row["dpsPerUnit"] for row in hand_rows if row["stat"]==hand)
             status["weaponWeights"] = hand_rows
-            status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else WEIGHT_ITERATIONS*len(WEIGHT_SEEDS)*(1+len(WEAPON_FIELDS)*len(WEIGHT_STEPS))
+            status["weaponWeightFights"] = 0 if status["weaponWeightsReused"] else hands.executed
         spans = native.ranges(weights) if native else stat_corners.all_ranges(player,options,weights)
         axes,curve_axes = (gear_core.designs(spans,weights,stat_curves.RATINGS,stat_curves.MAX_AXES)
                            if native else stat_corners.designs(spans,weights))
