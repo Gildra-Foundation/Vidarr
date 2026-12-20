@@ -20,3 +20,20 @@ test("Retail class, inventory, hand and proficiency matrix from the original ser
   }
   assert.equal(h.digest("hex"),"ae1c31a6c8d6d1ada834f21d2451ab3b3daf3afeeccd572bbed57be5c4d68390");
 });
+
+test("Character restrictions include signed DB2 masks, rank and the upper race word",async()=>{
+  const {normalizeGearCandidate} = await import("../../../lib/wow/gearCandidates.ts");
+  const ctx={classId:1,specId:72,slotType:"CHEST",characterLevel:90,raceId:65,faction:"HORDE",currentItemLevel:200,
+    professions:{ranks:{123:null,456:6},complete:true},acquisition:{type:"auction",evidence:"auction"},
+    season:{id:"s",patch:"p",expansionId:11,activityNames:[]}};
+  const check=(fields,extra={})=>normalizeGearCandidate({id:"id",externalId:12,name:"armor",
+    payload:{db2:{ExpansionID:11,BaseItemLevel:100,...fields}},
+    tooltip:{blocks:[{type:"item_registry",class_id:4,subclass_id:4,inventory_type:5},
+      {type:"item_variants",entries:[{key:"base",item_level:300,bonus_list_ids:[],context_id:0}]}]}},
+    {...ctx,...extra}).rejectionReasons;
+  assert.deepEqual(check({AllowableClass:"-1",AllowableRaces_1:1,Flags_1:1,RequiredSkill:123,RequiredSkillRank:0}),[]);
+  assert.deepEqual(check({AllowableClass:"18446744073709551616",AllowableRaces_0:1,Flags_1:2,RequiredSkill:456,RequiredSkillRank:7,RequiredLevel:91}),
+    ["class_restricted","race_restricted","profession_restricted","faction_restricted","level_restricted"]);
+  assert.deepEqual(check({AllowableClass:"+1",RequiredSkill:123,RequiredSkillRank:1}),["class_restricted","equip_requirements_unverified"]);
+  assert.deepEqual(check({AllowableRaces_1:"9223372036854775808",RequiredSkill:456,RequiredSkillRank:6},{raceId:128}),[]);
+});

@@ -324,3 +324,90 @@ pub fn prepared(data: &[f64], picks: &[f64], out: &mut [f64]) -> Result<usize> {
     }
     Ok(n)
 }
+
+// DB2 stores arbitrarily long signed decimals. Only 64 low bits are needed
+// per race word. Track exact zero separately for an unrestricted class mask.
+fn mask(codes: &[f64]) -> Option<(u64, bool)> {
+    let negative = codes.first() == Some(&45.);
+    let digits = &codes[usize::from(negative)..];
+    if digits.is_empty() {
+        return None;
+    }
+    let mut value = 0u64;
+    let mut zero = true;
+    for &code in digits {
+        let d = super::integer(code).ok()?.checked_sub(48)?;
+        if d > 9 {
+            return None;
+        }
+        zero &= d == 0;
+        value = value.wrapping_mul(10).wrapping_add(d);
+    }
+    Some((
+        if negative {
+            value.wrapping_neg()
+        } else {
+            value
+        },
+        zero,
+    ))
+}
+pub fn restrictions(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[n, m, class, race, skill, rank, present, complete, known, current, ability, faction, holiday, flags, side, level, player] =
+        args
+    else {
+        return Err(());
+    };
+    let (n, m) = (index(n)?, index(m)?);
+    if n > data.len() || m > data.len() - n || out.len() < 6 {
+        return Err(());
+    }
+    let (a, b) = data.split_at(n);
+    let (b, c) = b.split_at(m);
+    let class = num(class);
+    let race = num(race);
+    let mut count = 0;
+    let mut reject = |code: f64| {
+        out[count] = code;
+        count += 1
+    };
+    if !mask(a).is_some_and(|(bits, zero)| {
+        zero || ((1..=64).contains(&class) && bits & (1 << (class - 1)) != 0)
+    }) {
+        reject(1.)
+    }
+    if (b != [48.] || c != [48.])
+        && (race == 0
+            || race == usize::MAX
+            || !mask(if race > 64 { c } else { b })
+                .is_some_and(|(bits, _)| bits & (1 << ((race - 1) % 64)) != 0))
+    {
+        reject(2.)
+    }
+    if skill > 0. {
+        if index(skill).is_err() || super::integer(rank).is_err() || present == 0. {
+            reject(3.)
+        } else if known == 0. {
+            reject(if complete != 0. { 4. } else { 3. })
+        } else if known == 1. {
+            if rank > 0. {
+                reject(3.)
+            }
+        } else if super::integer(current).is_err() {
+            reject(3.)
+        } else if current < rank {
+            reject(4.)
+        }
+    }
+    if ability > 0. || faction > 0. || holiday > 0. {
+        reject(3.)
+    }
+    let bits = flags.trunc().rem_euclid(4.) as u8;
+    if (bits & 1 != 0 && side != 1.) || (bits & 2 != 0 && side != 2.) {
+        reject(5.)
+    }
+    if level > player {
+        reject(6.)
+    }
+    Ok(count)
+}

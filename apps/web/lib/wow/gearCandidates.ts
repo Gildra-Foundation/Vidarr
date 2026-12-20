@@ -1,4 +1,5 @@
-import { professionEligibility, type CharacterProfessions } from "./characterProfessions";
+import { gearNumbers, numericField } from "./auctionGearCore";
+import type { CharacterProfessions } from "./characterProfessions";
 import { supportedAuctionModifiers } from "./gearItemModifiers";
 import { normalizeInventoryType, equipmentCompatibility, type GearLoadoutItem } from "./gearCompatibility";
 import type { GearPlannerWeapon } from "./gearPlannerPresentation";
@@ -164,11 +165,8 @@ function variantsFor(entity: CatalogGearEntity): GearCandidateVariant[] {
   }).sort((a, b) => b.itemLevel - a.itemLevel || a.key.localeCompare(b.key));
 }
 
-function classAllowed(maskText: string, classId: number) {
-  if (!/^-?\d+$/.test(maskText)) return false;
-  const mask = BigInt(maskText || "0");
-  return mask === 0n || (mask & (1n << BigInt(classId - 1))) !== 0n;
-}
+const equipRejections = ["","class_restricted","race_restricted","equip_requirements_unverified",
+  "profession_restricted","faction_restricted","level_restricted"];
 
 function sourceFor(entity: CatalogGearEntity, activityNames: string[]): GearAcquisitionSource {
   const sources = blocks(entity, "acquisition");
@@ -208,24 +206,23 @@ export function normalizeGearCandidate(entity: CatalogGearEntity, context: GearC
   const rejectionReasons: string[] = [];
   const compatibility = equipmentCompatibility({ ...context, inventoryType, itemClassId, itemSubclassId });
   if (compatibility) rejectionReasons.push(compatibility);
-  if (!classAllowed(allowableClassMask, context.classId)) rejectionReasons.push("class_restricted");
-  const race0=String(requirements.race_mask_0 ?? payloadValue(entity,"AllowableRaces_0") ?? "0");
-  const race1=String(requirements.race_mask_1 ?? payloadValue(entity,"AllowableRaces_1") ?? "0");
-  if(race0!=="0" || race1!=="0") {
-    const race=context.raceId;
-    const mask=race && race>64 ? race1 : race0;
-    if(!race || !/^-?\d+$/.test(mask) || (BigInt(mask) & (1n << BigInt((race-1)%64)))===0n) rejectionReasons.push("race_restricted");
-  }
-  const requiredSkill = number(requirements.required_skill_id ?? payloadValue(entity, "RequiredSkill"));
-  if (requiredSkill > 0) {
-    const rank = number(requirements.required_skill_rank ?? payloadValue(entity, "RequiredSkillRank"), -1);
-    const eligibility = professionEligibility(context.professions, requiredSkill, rank);
-    if (eligibility !== "eligible") rejectionReasons.push(eligibility === "unknown" ? "equip_requirements_unverified" : "profession_restricted");
-  }
-  if (number(requirements.required_ability_id ?? payloadValue(entity,"RequiredAbility"))>0 || number(requirements.faction_id ?? payloadValue(entity,"MinFactionID"))>0 || number(requirements.holiday_id ?? payloadValue(entity,"RequiredHoliday"))>0) rejectionReasons.push("equip_requirements_unverified");
-  const factionFlags=number(payloadValue(entity,"Flags_1"));
-  if(((factionFlags & 1)!==0 && context.faction!=="HORDE") || ((factionFlags & 2)!==0 && context.faction!=="ALLIANCE")) rejectionReasons.push("faction_restricted");
-  if (requiredLevel > context.characterLevel) rejectionReasons.push("level_restricted");
+  const race0 = String(requirements.race_mask_0 ?? payloadValue(entity,"AllowableRaces_0") ?? "0");
+  const race1 = String(requirements.race_mask_1 ?? payloadValue(entity,"AllowableRaces_1") ?? "0");
+  const masks = allowableClassMask + race0 + race1;
+  const encoded = new Float64Array(masks.length);
+  for (let i=0;i<masks.length;i++) encoded[i] = masks.charCodeAt(i);
+  const skill = number(requirements.required_skill_id ?? payloadValue(entity,"RequiredSkill"));
+  const current = context.professions?.ranks[skill];
+  const errors = gearNumbers(23,encoded,[allowableClassMask.length,race0.length,context.classId,context.raceId ?? 0,
+    skill,number(requirements.required_skill_rank ?? payloadValue(entity,"RequiredSkillRank"),-1),
+    Number(!!context.professions),Number(!!context.professions?.complete),
+    current === undefined ? 0 : current === null ? 1 : 2,numericField(current ?? 0),
+    number(requirements.required_ability_id ?? payloadValue(entity,"RequiredAbility")),
+    number(requirements.faction_id ?? payloadValue(entity,"MinFactionID")),
+    number(requirements.holiday_id ?? payloadValue(entity,"RequiredHoliday")),
+    number(payloadValue(entity,"Flags_1")),context.faction === "HORDE" ? 1 : context.faction === "ALLIANCE" ? 2 : 0,
+    requiredLevel, context.characterLevel],6);
+  for (const code of errors) rejectionReasons.push(equipRejections[code]);
   if (source.type !== "auction" && seasonStatus !== "current") rejectionReasons.push(seasonStatus === "legacy" ? "legacy_season" : "season_unverified");
   if (source.evidence === "missing") rejectionReasons.push("acquisition_source_missing");
   const unique = isUniqueEquipped(entity);
