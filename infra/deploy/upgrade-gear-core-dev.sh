@@ -15,6 +15,7 @@ git diff --exit-code --quiet "$old" "$rev" -- scripts/forever-auction \
   ':!scripts/forever-auction/gear_core.py' ':!scripts/forever-auction/market_search.py' \
   ':!scripts/forever-auction/serve_market.py' ':!scripts/forever-auction/live_market.py' ':!scripts/forever-auction/test_*.py' \
   ':!scripts/forever-auction/auctions.py' ':!scripts/forever-auction/improvements.py' \
+  ':!scripts/forever-auction/neck_equivalence.py' ':!scripts/forever-auction/passive-necks.json' \
   ':!scripts/forever-auction/combat_batches.py' ':!scripts/forever-auction/market_jobs.py' \
   ':!scripts/forever-auction/owned_items.py' ':!scripts/forever-auction/player_gear.py' \
   ':!scripts/forever-auction/reference_calibrate.py' ':!scripts/forever-auction/set_effects.py' \
