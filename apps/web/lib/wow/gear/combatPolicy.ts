@@ -1,6 +1,6 @@
 import retailCatalog from "../../../../../backend/internal/rotationlab/gear_actions.json";
 import {foreverControls} from "./foreverControls";
-export const retailControls:Record<string,{key:string;spell:number;en:string;ru:string;icon:string}[]>=retailCatalog;
+export const retailControls:Record<string,{key:string;spell:number;talentNode?:number;baseSpell?:number;en:string;ru:string;icon:string}[]>=retailCatalog;
 /** Persist semantic choices, never engine expressions or untrusted spell IDs.
  * An absent policy preserves the engine/imported rotation and its preparation. */
 export type CombatCondition =

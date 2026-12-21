@@ -140,6 +140,7 @@ export function CombatEditor(props:Props) {
   const update=(patch:Partial<CombatPolicy>)=>{if(p)set({...p,...patch});};
   function switchMode(next:string){
     if(next==="default"){set();return;}
+    if (!buttons.length) return;
     const mode=next==="priority"?"priority":"set";
     set(p?{...p,mode}:{version:1,edition,spec,mode,trinkets:true,consumables:true,
       buffs:edition==="retail"?["raid"]:[],rules:buttons.map(b=>({ability:b.key,conditions:[]}))});
@@ -182,9 +183,10 @@ export function CombatEditor(props:Props) {
     {open&&<fieldset className={styles.stack} disabled={props.locked}>
       {signedIn&&<Profiles {...props}/>}
       <div className={styles.bar}>{(["default","set","priority"] as const).map((value,i)=>
-        <AtlasButton key={value} aria-pressed={mode===value} variant={mode===value?"secondary":"ghost"} onClick={()=>switchMode(value)}>
+        <AtlasButton key={value} disabled={value!=="default"&&!buttons.length} aria-pressed={mode===value} variant={mode===value?"secondary":"ghost"} onClick={()=>switchMode(value)}>
           {[t("Default","Стандартная"),t("Abilities","Способности"),t("Priorities","Приоритеты")][i]}</AtlasButton>)}</div>
-      {conflict&&<span role="alert">{t("Remove unavailable talents or their conditions before running.","Уберите недоступные таланты или условия с ними перед расчётом.")}</span>}
+      {!buttons.length&&<span role="status">{t("No supported abilities for these talents. Use the default rotation.","Для этих талантов нет доступных способностей в редакторе. Выберите стандартную ротацию.")}</span>}
+      {conflict&&!!buttons.length&&<span role="alert">{t("Remove unavailable talents or their conditions before running.","Уберите недоступные таланты или условия с ними перед расчётом.")}</span>}
       {p&&<>
         <div className={styles.buttons}>{buttons.map(b=>{
           const selected=p.rules.some(r=>r.ability===b.key);
