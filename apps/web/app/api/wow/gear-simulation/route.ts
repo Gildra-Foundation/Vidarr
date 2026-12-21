@@ -1,3 +1,4 @@
+import {parseAuctionGearEncounter,type AuctionGearEncounter} from "@/lib/wow/auctionGearScenarios";
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
@@ -17,7 +18,7 @@ type Body = {
   candidateItemId?: number;
   candidateEntityId?: string;
   variantKey?: string;
-  scenario?: GearSimulationScenario;
+  scenario?: GearSimulationScenario; fightLengthSeconds?: number; targets?: number; combatPolicy?: unknown;
   enchantId?: number;
   gemIds?: number[];
 };
@@ -42,7 +43,7 @@ function sameOrigin(request: Request) {
 }
 
 async function simulate(input: {
-  key: string; spec: string; scenario: GearSimulationScenario; duration: number; targets: number;
+  key: string; combatPolicy?: AuctionGearEncounter["combatPolicy"]; spec: string; scenario: GearSimulationScenario; duration: number; targets: number;
   talentLoadout: string; armory: { profile: Record<string, unknown>; specializations: Record<string, unknown>; equipment: Record<string, unknown> };
   gearChanges?: SimcGearChange[]; signal: AbortSignal;
 }) {
@@ -52,7 +53,7 @@ async function simulate(input: {
     method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, cache: "no-store",
     body: JSON.stringify({
       spec: input.spec, scenario: input.scenario, fightLengthSeconds: input.duration, targets: input.targets,
-      actionListMode: "native", talentLoadout: input.talentLoadout, armory: input.armory, gearChanges: input.gearChanges,
+      actionListMode: input.combatPolicy?"gear-policy":"native", combatPolicy:input.combatPolicy, talentLoadout: input.talentLoadout, armory: input.armory, gearChanges: input.gearChanges,
     }),
     signal: AbortSignal.any([input.signal, AbortSignal.timeout(50_000)]),
   });
@@ -88,7 +89,8 @@ export async function POST(request: Request) {
     const active = details.activeSpec?.toLocaleLowerCase("en-US") ?? "";
     const theme = talentSpecThemes.find((entry) => entry.classId === character.playableClass.id
       && [entry.specName.toLowerCase(), entry.specNameRu.toLocaleLowerCase("ru-RU")].includes(active));
-    if (!theme || theme.specId !== armory.activeSpecializationId) return reply({ error: "specialization_unresolved" }, 422);
+    const {fightLengthSeconds,targets,combatPolicy}=parseAuctionGearEncounter(body);
+    if (!theme || (combatPolicy && theme.slug!==combatPolicy.spec) || theme.specId !== armory.activeSpecializationId) return reply({ error: "specialization_unresolved" }, 422);
     const pool = await getGearCandidatesForEquippedItem({
       itemId: equipped.id, itemName: equipped.name, itemLevel: equipped.itemLevel, slotType,
       classId: character.playableClass.id, specId: theme.specId, characterLevel: character.level, raceId:character.playableRace.id, faction:character.faction.type,
@@ -104,9 +106,9 @@ export async function POST(request: Request) {
     });
     const prepared = prepareGearLoadout({ selections:[{candidate,variantKey:body.variantKey,customization:{enchantId:body.enchantId,gemIds:body.gemIds}}],equipment:armory.equipment,loadout,specId:theme.specId });
     const change=prepared.changes[0];
-    const encounter = scenario === "aoe" ? { duration: 60, targets: 5 } : scenario === "execute" ? { duration: 90, targets: 1 } : { duration: 120, targets: 1 };
+    const encounter = {duration:fightLengthSeconds,targets,combatPolicy};
     const profileFingerprint = createHash("sha256").update(JSON.stringify(armory)).digest("hex");
-    const common = { profileFingerprint, talentLoadout: armory.activeTalentLoadout, scenario, duration: encounter.duration, targets: encounter.targets, actionListMode: "native" as const };
+    const common = { profileFingerprint, talentLoadout: armory.activeTalentLoadout, scenario, duration: encounter.duration, targets: encounter.targets, ...(combatPolicy?{actionListMode:"gear-policy" as const,combatPolicy}:{actionListMode:"native" as const}) };
     const baselineKey = gearComparisonFingerprint(common);
     const candidateKey = gearComparisonFingerprint({ ...common, change });
     const workerInput = { spec: theme.slug, scenario, ...encounter, talentLoadout: armory.activeTalentLoadout, armory, signal: request.signal };
@@ -117,7 +119,7 @@ export async function POST(request: Request) {
     if(baseline.engine !== simulated.engine) throw new Error("simulation_version_changed");
     const comparison = compareGearSimulationResults(baseline, simulated);
     return reply({
-      scenario: { id: scenario, fightLengthSeconds: encounter.duration, targets: encounter.targets },
+      scenario: { id: scenario, combatPolicy, fightLengthSeconds: encounter.duration, targets: encounter.targets },
       current: { itemId: equipped.id, name: equipped.name, itemLevel: equipped.itemLevel },
       candidate: { itemId: candidate.itemId, entityId: candidate.entityId, name: candidate.name, itemLevel: candidate.variants.find((entry) => entry.key === body.variantKey)?.itemLevel, variantKey: body.variantKey, source: candidate.source, constraints: candidate.constraints },
       change, removedSlots:prepared.removedSlots, ...comparison, engine: simulated.engine, iterations: Math.min(baseline.iterations, simulated.iterations),
@@ -126,7 +128,7 @@ export async function POST(request: Request) {
     }, 200, { "X-Gildra-Engine": "simulationcraft" });
   } catch (error) {
     const code = error instanceof Error ? error.message : "gear_simulation_unavailable";
-    const validationCodes = new Set(["candidate_slot_mismatch", "simulation_variant_not_found", "candidate_matches_equipped_variant", "equipped_variant_unverified", "equipment_constraints_unverified", "two_hand_offhand_conflict", "fury_weapon_pair_mismatch", "unique_equipped_conflict", "two_hand_requires_offhand_removal", "invalid_enchant_for_slot", "invalid_gems_for_slot"]);
+    const validationCodes = new Set(["invalid_plan_request","candidate_slot_mismatch", "simulation_variant_not_found", "candidate_matches_equipped_variant", "equipped_variant_unverified", "equipment_constraints_unverified", "two_hand_offhand_conflict", "fury_weapon_pair_mismatch", "unique_equipped_conflict", "two_hand_requires_offhand_removal", "invalid_enchant_for_slot", "invalid_gems_for_slot"]);
     return validationCodes.has(code) ? reply({ error: code }, 422) : reply({ error: "gear_simulation_unavailable" }, 503, { "Retry-After": "2" });
   }
 }

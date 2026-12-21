@@ -138,8 +138,8 @@ export function gearComparisonFingerprint(input: {
   change?: SimcGearChange;
   changes?: SimcGearChange[];
   engineVersion?: string;
-} & ({ actionListMode: "native"; rules?: never } | { actionListMode?: "custom"; rules: string[] })) {
-  const contract = input.actionListMode === "native" ? { ...input, simulationContract: nativeGearSimulationContract,
+} & ({ actionListMode: "native"; rules?: never } | {actionListMode:"gear-policy"; combatPolicy:import("./gear/combatPolicy").CombatPolicy} | { actionListMode?: "custom"; rules: string[] })) {
+  const contract = input.actionListMode === "native" || input.actionListMode==="gear-policy" ? { ...input, simulationContract: nativeGearSimulationContract,
     measurementContract: nativeGearMeasurementContract } : input;
   return createHash("sha256").update(JSON.stringify(contract)).digest("hex");
 }
