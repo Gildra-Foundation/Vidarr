@@ -102,6 +102,7 @@ function Conditions({value,ru,edition,spec,talents,set}:{talents?:string;spec:st
   const t=(en:string,r:string)=>ru?r:en;
   const auras=availableAuras(edition,talents);
   const kinds=spec!==policySpec[edition]?["targets","seconds","remaining",edition==="forever"?"phase":"health"]:["rage","targets","seconds","remaining",...(auras.length?["buff"]:[]),...(auras.includes("flurry")?["stacks"]:[]),edition==="forever"?"phase":"health"];
+  const unavailable=t(" (talent unavailable)"," (нет таланта)");
   function initial(kind:CombatCondition["kind"]):CombatCondition{
     if(kind==="buff")return {kind,aura:auras[0],active:true};
     if(kind==="phase")return {kind,value:"execute"};
@@ -112,12 +113,14 @@ function Conditions({value,ru,edition,spec,talents,set}:{talents?:string;spec:st
       const change=(next:CombatCondition)=>set(value.map((item,k)=>k===i?next:item));
       return <div className={styles.bar} key={i}>
         <AtlasSelect aria-label={t("Condition","Условие")} value={c.kind} onChange={e=>change(initial(e.target.value as CombatCondition["kind"]))}>
+          {!kinds.includes(c.kind)&&<option disabled value={c.kind}>{label(c.kind,ru)+unavailable}</option>}
           {kinds.map(k=><option key={k} value={k}>{label(k,ru)}</option>)}
         </AtlasSelect>
         {c.kind==="phase"?<AtlasSelect aria-label={label("phase",ru)} value={c.value} onChange={e=>change({...c,value:e.target.value==="execute"?"execute":"normal"})}>
           <option value="normal">{t("Before Execute","До казни")}</option><option value="execute">{t("Execute","Казнь")}</option></AtlasSelect>
         :c.kind==="buff"?<>
           <AtlasSelect aria-label={label("buff",ru)} value={c.aura} onChange={e=>change({...c,aura:e.target.value})}>
+            {!auras.includes(c.aura)&&<option disabled value={c.aura}>{label(c.aura,ru)+unavailable}</option>}
             {auras.map(k=><option key={k} value={k}>{label(k,ru)}</option>)}</AtlasSelect>
           <AtlasSelect aria-label={t("State","Состояние")} value={String(c.active)} onChange={e=>change({...c,active:e.target.value==="true"})}>
             <option value="true">{t("Active","Есть")}</option><option value="false">{t("Absent","Нет")}</option></AtlasSelect></>
