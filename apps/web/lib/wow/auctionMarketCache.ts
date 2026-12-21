@@ -45,7 +45,7 @@ const globals = globalThis as typeof globalThis & {
 // Register only a public address and application-authenticated loader, never
 // a request, character, user token or the large snapshot itself.
 export function watchMarket(key: string, refresh: Watch["refresh"], verified: number) {
-  if (!process.env.BATTLENET_CLIENT_ID || !process.env.BATTLENET_CLIENT_SECRET) return;
+  if (process.env.VIDARR_GILDRA_DEV !== "1" && (!process.env.BATTLENET_CLIENT_ID || !process.env.BATTLENET_CLIENT_SECRET)) return;
   const watch = globals.__publicMarketWatch ??= createMarketWatch();
   watch.visit(key, refresh, verified);
   globals.__publicMarketTimer ??= setInterval(async () => {

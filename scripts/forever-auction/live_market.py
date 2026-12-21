@@ -50,7 +50,18 @@ class LiveMarket:
         self.token_expires = self.directory_expires = 0
 
     def get(self,path,since=None):
-        if time.time() >= self.token_expires:
+        bridge = os.environ.get("VIDARR_TOKEN_SOCKET") if os.environ.get("VIDARR_LOCAL") == "1" else None
+        if bridge and time.time() >= self.token_expires:
+            import socket
+            with socket.socket(socket.AF_UNIX) as client:
+                client.settimeout(35)
+                client.connect(bridge)
+                with client.makefile("rb") as stream:
+                    grant = json.load(stream)
+            if not grant.get("access_token") or grant.get("expires_at", 0) <= time.time():
+                raise RuntimeError("Blizzard authorization unavailable")
+            self.token, self.token_expires = grant["access_token"], grant["expires_at"]
+        elif time.time() >= self.token_expires:
             if not os.environ.get("BATTLENET_CLIENT_ID") or not os.environ.get("BATTLENET_CLIENT_SECRET"):
                 raise RuntimeError("Missing Blizzard credentials")
             key = os.environ["BATTLENET_CLIENT_ID"] + ":" + os.environ["BATTLENET_CLIENT_SECRET"]

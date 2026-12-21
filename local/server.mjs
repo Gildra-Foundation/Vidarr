@@ -1,3 +1,4 @@
+import {connectDev} from "./gildra-dev.mjs";
 import {createServer} from "node:http";
 import {createInterface} from "node:readline";
 import {readFileSync,existsSync,mkdirSync,writeFileSync,realpathSync} from "node:fs";
@@ -16,6 +17,8 @@ env.AUTH_SECRET=readFileSync(secret,"utf8");
 env.GILDRA_AUCTION_STATE_DIR=state;
 env.GILDRA_GEAR_WASM ||= resolve("standalone/gear.wasm");
 env.API_INTERNAL_URL=env.VIDARR_CATALOG_URL||"http://catalog.local";
+const tokenSocket=env.VIDARR_GILDRA_DEV==="1" ? await connectDev() : undefined;
+const live=!!tokenSocket || !!(env.BATTLENET_CLIENT_ID && env.BATTLENET_CLIENT_SECRET);
 const children=[];
 function stop(){
   for(const child of children) if(child.exitCode===null) child.kill();
@@ -52,7 +55,7 @@ if(existsSync(database)){
   if(market && (!/^[1-9]\d*$/.test(env.VIDARR_HOUSE||"") || !/^[123]$/.test(env.VIDARR_FACTION||"")))
     throw Error("Set VIDARR_HOUSE and VIDARR_FACTION for the local market");
   env.FOREVER_AUCTION_URL=await start(env.PYTHON||"python3",["-B","scripts/forever-auction/serve_market.py"],{
-    ...base,VIDARR_LOCAL:"1",FOREVER_STATE:resolve(state,"forever"),FOREVER_DATABASE:resolve(database),
+    ...base,VIDARR_TOKEN_SOCKET:tokenSocket,VIDARR_LOCAL:"1",FOREVER_STATE:resolve(state,"forever"),FOREVER_DATABASE:resolve(database),
     GILDRA_GEAR_LIBRARY:env.GILDRA_GEAR_LIBRARY||resolve(dir,"libgear.so"),GILDRA_GEAR_REQUIRED:"1",
     VIDARR_FOREVER_MARKET:market,VIDARR_HOUSE:env.VIDARR_HOUSE,VIDARR_FACTION:env.VIDARR_FACTION,
     BATTLENET_CLIENT_ID:env.BATTLENET_CLIENT_ID,BATTLENET_CLIENT_SECRET:env.BATTLENET_CLIENT_SECRET});
@@ -106,7 +109,7 @@ globalThis.fetch=async(input,init={})=>{
     const equipment=api.equipmentFor(url);
     if(equipment) return Response.json(equipment);
     if(headers.get("authorization")==="Bearer vidarr-local"){
-      if(!env.BATTLENET_CLIENT_ID) return new Response(null,{status:503});
+      if(!live) return new Response(null,{status:503});
       headers.set("authorization","Bearer "+await api.auctionApplicationToken());
     }
   }
@@ -114,7 +117,7 @@ globalThis.fetch=async(input,init={})=>{
 };
 const initial=api.initial?await api.importCharacter(api.initial):null;
 const config={initial,simc:!!env.ROTATION_WORKER_URL,forever:!!env.FOREVER_AUCTION_URL,
-  live:!!(env.BATTLENET_CLIENT_ID&&env.BATTLENET_CLIENT_SECRET),
+  live,
   retailLots:api.marketSize,foreverFile:!!env.VIDARR_FOREVER_MARKET,catalog:items.size};
 const publicDir=realpathSync("apps/web/public");
 const files=new Map([["/","local/index.html"],["/ui.js",".artifacts/ui.js"],["/ui.css",".artifacts/ui.css"]]);

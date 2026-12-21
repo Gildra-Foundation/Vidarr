@@ -9,7 +9,7 @@ import { compactLadder, reagentRanks, summarizeAuctions, type AuctionItemSummary
 
 // Bounded process caches share in-flight requests. Only public prices get a disk backup.
 type Cached = { value?: unknown; expires: number; pending?: Promise<unknown>; error?: Error };
-const globals = globalThis as typeof globalThis & { __auctionBrowser?: Map<string, Cached> };
+const globals = globalThis as typeof globalThis & { __vidarrToken?: () => Promise<string>; __auctionBrowser?: Map<string, Cached> };
 const cache = globals.__auctionBrowser ??= new Map<string, Cached>();
 let active = 0;
 async function memo<T>(key: string, ttl: number, load: () => Promise<T>): Promise<T> {
@@ -47,6 +47,7 @@ async function readJSON(response: Response, limit = 2 * 1024 * 1024): Promise<un
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
 export async function auctionApplicationToken(): Promise<string> {
+  if (globals.__vidarrToken) return globals.__vidarrToken();
   return memo("oauth", 50 * 60_000, async () => {
     const id = process.env.BATTLENET_CLIENT_ID, secret = process.env.BATTLENET_CLIENT_SECRET;
     if (!id || !secret) throw new Error("not_configured");
