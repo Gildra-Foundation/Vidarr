@@ -4,7 +4,7 @@
     {"key": "wrath", "spell": 190984, "en": "Wrath", "ru": "Гнев", "icon": "spell_nature_wrathv2"}
   ],
   "feral-druid": [
-    {"key": "ferocious-bite", "spell": 22568, "en": "Ferocious Bite", "ru": "Свирепый укус", "icon": "ability_druid_ferociousbite"},
+    {"key": "ferocious-bite", "generator": "shred", "spell": 22568, "en": "Ferocious Bite", "ru": "Свирепый укус", "icon": "ability_druid_ferociousbite"},
     {"key": "shred", "spell": 5221, "en": "Shred", "ru": "Полоснуть", "icon": "spell_shadow_vampiricaura"}
   ],
   "devastation-evoker": [
@@ -90,7 +90,7 @@
     {"key": "chaos-strike", "spell": 162794, "en": "Chaos Strike", "ru": "Удар Хаоса", "icon": "ability_demonhunter_chaosstrike"}
   ],
   "devourer-demon-hunter": [
-    {"key": "void-ray", "spell": 473728, "talentNode": 107336, "en": "Void Ray", "ru": "Луч Бездны", "icon": "inv_12_dh_void_ability_voidray"},
+    {"key": "void-ray", "generator": "consume", "spell": 473728, "talentNode": 107336, "en": "Void Ray", "ru": "Луч Бездны", "icon": "inv_12_dh_void_ability_voidray"},
     {"key": "consume", "spell": 473662, "en": "Consume", "ru": "Поглощение", "icon": "inv_12_dh_void_ability_consume"}
   ],
   "frost-death-knight": [
@@ -104,15 +104,15 @@
     {"key": "festering-strike", "spell": 85948, "en": "Festering Strike", "ru": "Удар разложения", "icon": "spell_deathknight_festering_strike"}
   ],
   "outlaw-rogue": [
-    {"key": "dispatch", "spell": 2098, "en": "Dispatch", "ru": "Устранение", "icon": "ability_rogue_waylay"},
+    {"key": "dispatch", "generator": "sinister-strike", "spell": 2098, "en": "Dispatch", "ru": "Устранение", "icon": "ability_rogue_waylay"},
     {"key": "sinister-strike", "spell": 193315, "en": "Sinister Strike", "ru": "Коварный удар", "icon": "spell_shadow_ritualofsacrifice"}
   ],
   "subtlety-rogue": [
-    {"key": "eviscerate", "spell": 196819, "en": "Eviscerate", "ru": "Потрошение", "icon": "ability_rogue_eviscerate"},
+    {"key": "eviscerate", "generator": "backstab", "spell": 196819, "en": "Eviscerate", "ru": "Потрошение", "icon": "ability_rogue_eviscerate"},
     {"key": "backstab", "spell": 53, "en": "Backstab", "ru": "Удар в спину", "icon": "ability_backstab"}
   ],
   "assassination-rogue": [
-    {"key": "envenom", "spell": 32645, "en": "Envenom", "ru": "Отравление", "icon": "ability_rogue_disembowel"},
+    {"key": "envenom", "generator": "mutilate", "spell": 32645, "en": "Envenom", "ru": "Отравление", "icon": "ability_rogue_disembowel"},
     {"key": "mutilate", "spell": 1329, "en": "Mutilate", "ru": "Расправа", "icon": "ability_rogue_shadowstrikes"}
   ]
 }

@@ -15,6 +15,7 @@ import (
 var gearCatalog []byte
 
 type gearButton struct {
+	Generator  string
 	Key        string
 	Spell      int
 	TalentNode int
@@ -97,6 +98,23 @@ func (c CombatCondition) expression() (string, error) {
 		return "", errCombatPolicy
 	}
 	return field + op + strconv.Itoa(n), nil
+}
+
+// Keep draft parsing separate from admission so stored configurations
+// can be reopened and repaired without silently adding unselected actions.
+func (p *CombatPolicy) missingGenerator() bool {
+	for _, b := range builds[p.Spec] {
+		if b.Generator == "" {
+			continue
+		}
+		has := func(k string) bool {
+			return slices.ContainsFunc(p.Rules, func(r CombatRule) bool { return r.Ability == k })
+		}
+		if has(b.Key) && !has(b.Generator) {
+			return true
+		}
+	}
+	return false
 }
 
 func (p *CombatPolicy) compile() ([]string, error) {
@@ -213,7 +231,13 @@ func (p *CombatPolicy) compile() ([]string, error) {
 			case "dispatch", "eviscerate", "envenom", "ferocious-bite":
 				add(b.Key, "combo_points>=5")
 			case "arcane-barrage":
-				add(b.Key, "buff.arcane_charge.stack>=4")
+				_, blast := selected["arcane-blast"]
+				_, orb := selected["arcane-orb"]
+				if blast || orb {
+					add(b.Key, "buff.arcane_charge.stack>=4")
+				} else {
+					add(b.Key)
+				}
 			default:
 				add(b.Key)
 			}

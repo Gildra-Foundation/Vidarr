@@ -7,7 +7,7 @@ import type { GearCandidate, GearCandidateVariant } from "./gearCandidates";
 
 export type GearSimulationScenario = "single-target" | "aoe" | "execute";
 // Independent of the stored editor schema. Bump when compiled action semantics change.
-export const gearPolicyCompiler = "simc-policy-v2";
+export const gearPolicyCompiler = "simc-policy-v3";
 export const nativeGearSimulationContract = "native-apl-v1";
 export const nativeGearMeasurementContract = "native-dps-mean-v1";
 export const auctionMeasurementContract = `${nativeGearMeasurementContract}:auction-100-750`;

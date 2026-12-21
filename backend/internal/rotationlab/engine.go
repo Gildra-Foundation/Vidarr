@@ -52,6 +52,9 @@ func ValidateInput(input SimulationInput) error {
 		if input.CombatPolicy == nil || input.Spec != input.CombatPolicy.Spec || input.tankProfile != "" {
 			return errCombatPolicy
 		}
+		if input.CombatPolicy.missingGenerator() {
+			return errCombatPolicy
+		}
 		if _, err := input.CombatPolicy.compile(); err != nil {
 			return err
 		}
