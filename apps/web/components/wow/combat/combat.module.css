@@ -32,5 +32,5 @@
   .top button:not(.handle) {flex:1}
 }
 @media(prefers-reduced-motion:no-preference) and (forced-colors:none) and (prefers-reduced-transparency:no-preference) {
-  :global(html:not([data-motion="reduced"])) .buttons button {transition:border-color .16s ease,background-color .16s ease}
+  :global(html:not([data-motion="reduced"])) .buttons button {transition:border-color var(--atlas-duration-fast) ease,background-color var(--atlas-duration-fast) ease}
 }
