@@ -1,14 +1,20 @@
 // Local replay only. Never log the account snapshot or put it in source control.
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {replayUncertainty} from "../lib/wow/gear/replayUncertainty.ts";
 import {parseCombatPolicy} from "../lib/wow/gear/combatPolicy.ts";
 const url=new URL("/v1/wow/rotation/simulations",process.env.ROTATION_WORKER_URL??"http://127.0.0.1:58197");
 assert(["localhost","127.0.0.1"].includes(url.hostname));
 const {spec,armory,talentLoadout}=JSON.parse(readFileSync(process.env.GILDRA_WEIGHTS_ARMORY));
 assert.equal(spec,"fury-warrior");
-const common={spec,armory,talentLoadout,scenario:"single-target",fightLengthSeconds:120,targets:1,precision:"auction-candidate"};
-const combatPolicy=parseCombatPolicy({version:1,spec,edition:"retail",mode:"priority",trinkets:false,consumables:false,buffs:[],
+const timing=process.argv.includes("--timing");
+const common={spec,armory,talentLoadout,scenario:"single-target",fightLengthSeconds:timing?30:120,targets:1,precision:"auction-candidate"};
+const originalPolicy=parseCombatPolicy({version:1,spec,edition:"retail",mode:"priority",trinkets:false,consumables:false,buffs:[],
   rules:["bloodthirst","raging-blow"].map(ability=>({ability,conditions:[]}))},"retail");
+// The optional timing comparison holds every action and queue delay fixed.
+const control=timing?{...common,actionListMode:"gear-policy",combatPolicy:
+  parseCombatPolicy({...originalPolicy,queueLagMs:150},"retail")}:{...common,actionListMode:"native"};
+const combatPolicy=timing?parseCombatPolicy({...control.combatPolicy,invulnerableSeconds:6},"retail"):originalPolicy;
 const base={...common,combatPolicy,actionListMode:"gear-policy"};
 const candidates=[[240918,240892],[240914,240906]].map(gemIds=>({gearChanges:[{slot:"neck",itemId:268265,bonusIds:[13335,13848,13987],gemIds}]}));
 async function run(input,calibrate=false){
@@ -19,14 +25,26 @@ async function run(input,calibrate=false){
   assert.equal(response.ok,true,"HTTP "+response.status+(response.ok?"":" "+(await response.json()).code));
   const data=await response.json();
   if(calibrate)assert.ok(data.auctionWeightsV1);
+  const expected={"auction-quick-32":32,"auction-candidate":100,"auction-finalist":750};
+  for(const sample of data.results??[data]){
+    assert.equal(sample.iterations,expected[input.base?.precision??input.precision]);
+    assert.ok(Number.isFinite(sample.dpsError)&&sample.dpsError>=0);
+  }
   console.log(input.base?.precision??input.precision,input.base?.actionListMode??input.actionListMode,Math.round(performance.now()-before)+"ms",
     (data.results??[data]).map(x=>[x.iterations,x.dpsMean,x.dpsError]));
   return data;
 }
-const standard=await run({...common,actionListMode:"native"},true);
+const reference=await run(control,true);
 const custom=await run(base,true);
-assert.notEqual(standard.dpsMean,custom.dpsMean);
-assert.notDeepEqual(standard.auctionWeightsV1,custom.auctionWeightsV1);
+assert.notEqual(reference.dpsMean,custom.dpsMean);
+assert.notDeepEqual(reference.auctionWeightsV1,custom.auctionWeightsV1);
+if(timing){
+  const check=await run(control);
+  assert.equal(check.dpsMean,reference.dpsMean);
+  assert.ok(custom.dpsMean<reference.dpsMean);
+  assert.notDeepEqual(reference.auctionWeightsV1.slopes,custom.auctionWeightsV1.slopes);
+  console.log("Haste slopes without and with immunity",reference.auctionWeightsV1.slopes.haste_rating,custom.auctionWeightsV1.slopes.haste_rating);
+}
 for(const precision of ["auction-quick-32","auction-candidate","auction-finalist"]){
   const batch=await run({base:{...base,precision},candidates});
   assert.equal(batch.results.length,2);
@@ -41,15 +59,15 @@ for(const precision of ["auction-quick-32","auction-candidate","auction-finalist
 // Hold gear fixed across policies. A change in the gear delta is not a significance test.
 const precision="auction-finalist";
 const rows=[];
-for(const profile of [{...common,actionListMode:"native"},base]){
+for(const profile of [control,base]){
   const batch=await run({base:{...profile,precision},candidates});
   const means=batch.results.map(x=>x.dpsMean);
   assert.equal(means.length,2);
   assert.ok(means.every(n=>Number.isFinite(n)&&n>0));
-  rows.push(means[1]-means[0]);
+  rows.push({dps:means,errors:batch.results.map(x=>x.dpsError),delta:means[1]-means[0]});
 }
-assert.notEqual(rows[0],rows[1]);
-console.log("B minus A DPS, standard and custom",rows);
+assert.notEqual(rows[0].delta,rows[1].delta);
+console.log(timing?"B minus A DPS, without and with immunity":"B minus A DPS, standard and custom",rows.map(r=>r.delta));
 
 // Exercise the exact server replay path with encrypted receipts, not user-supplied gear.
 const {mkdtempSync,rmSync}=await import("node:fs");
@@ -66,8 +84,8 @@ try{
   const snapshot={...armory,activeTalentLoadout:talentLoadout};
   const fingerprint=auctionGearProfileFingerprint(snapshot);
   const receipts=candidates.map(({gearChanges},i)=>({
-    source:"auction",characterSlug:"fixture",spec,engine:standard.engine,fingerprint,equipment:armory.equipment,
-    changes:gearChanges,encounter:{scenario:"single-target",fightLengthSeconds:120,targets:1,...(i?{combatPolicy}:{})},
+    source:"auction",characterSlug:"fixture",spec,engine:reference.engine,fingerprint,equipment:armory.equipment,
+    changes:gearChanges,encounter:{scenario:"single-target",fightLengthSeconds:common.fightLengthSeconds,targets:1,...(i?{combatPolicy}:control.combatPolicy?{combatPolicy:control.combatPolicy}:{})},
   }));
   const ids=receipts.map(row=>saveReplay("owner",row));
   assert.throws(()=>readReplays("different",ids));
@@ -77,6 +95,9 @@ try{
   const signal=AbortSignal.timeout(90000);
   await assert.rejects(replayRotations(pair,{...snapshot,activeTalentLoadout:"changed"},signal),/snapshot_changed/);
   const result=await replayRotations(pair,snapshot,signal);
-  assert.deepEqual(result.rows.map(row=>row.delta),rows);
-  console.log("Encrypted replay verified",result.rows.map(row=>row.errors));
+  assert.equal(result.iterations,750);
+  assert.deepEqual(result.rows,rows);
+  const bounds=result.rows.map(replayUncertainty);
+  assert.ok(bounds.every(item=>item&&Number.isFinite(item.margin)&&!item.paired));
+  console.log("Encrypted replay verified",bounds);
 }finally{rmSync(dir,{recursive:true,force:true});}
