@@ -266,3 +266,51 @@ func TestMaxGearScenarios(t *testing.T) {
 		})
 	}
 }
+
+// Same MID2 actor and gear. The second export was produced by SimC with
+// spec_talents+=/reckless_abandon:0. Never infer availability from zero casts.
+func TestFuryReplacementButtons(t *testing.T) {
+	binary := os.Getenv("GILDRA_ROTATION_SIMC")
+	if binary == "" {
+		t.Skip("set GILDRA_ROTATION_SIMC for native MID2 checks")
+	}
+	e := SimCEngine{binary: binary, auctionBinary: binary, profileDir: "profiles", iterations: 100, timeout: 30 * time.Second}
+	for _, tc := range []struct {
+		name, loadout string
+		blood, crush  bool
+	}{
+		{"talent", "", true, true},
+		{"without", "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDzMmZ2MzMzMDjZmxYmZmlZmxMzMbGzMAAQMW2GYBMBzwEYG2AmZYsBAAzMMGDjBjB", false, false},
+		{"condition", "", false, true},
+		{"removed", "", true, false},
+		{"set", "", true, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			i := furyInput("recklessness", "bloodthirst", "raging-blow")
+			i.Armory = nil
+			i.TalentLoadout = tc.loadout
+			i.Precision = ""
+			switch tc.name {
+			case "condition":
+				i.CombatPolicy.Rules[1].Conditions = []CombatCondition{{Kind: "targets", Op: "gte", Value: json.RawMessage("2")}}
+			case "removed":
+				i.CombatPolicy.Rules = i.CombatPolicy.Rules[:2]
+			case "set":
+				i.CombatPolicy.Mode = "set"
+			}
+			result, err := e.run(context.Background(), i)
+			if err != nil {
+				t.Fatal(err)
+			}
+			p := result.Sim.Players[0]
+			counts := map[string]float64{}
+			for _, s := range p.Stats {
+				counts[s.Name] = s.NumExecutes.Mean
+			}
+			t.Logf("%.2f DPS bloodthirst %.2f bloodbath %.2f raging_blow %.2f crushing_blow %.2f", p.CollectedData.DPS.Mean, counts["bloodthirst"], counts["bloodbath"], counts["raging_blow"], counts["crushing_blow"])
+			if counts["recklessness"] == 0 || (counts["bloodbath"] > 0) != tc.blood || (counts["crushing_blow"] > 0) != tc.crush || (counts["bloodthirst"] > 0) != (tc.name != "condition") || (counts["raging_blow"] > 0) != (tc.name != "removed") {
+				t.Fatal("unexpected replacement or base action")
+			}
+		})
+	}
+}

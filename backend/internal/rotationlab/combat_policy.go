@@ -169,11 +169,21 @@ func (p *CombatPolicy) compile() ([]string, error) {
 		if !ok {
 			return
 		}
-		action := "actions+=/" + strings.ReplaceAll(key, "-", "_")
+		suffix := ""
 		if conditions = append(extra, conditions...); len(conditions) > 0 {
-			action += ",if=" + strings.Join(conditions, "&")
+			suffix = ",if=" + strings.Join(conditions, "&")
 		}
-		args = append(args, action)
+		// SimC marks the base attack unavailable while Reckless Abandon
+		// replaces it. Both forms share the button's priority and conditions.
+		if p.Spec == "fury-warrior" {
+			switch key {
+			case "bloodthirst":
+				args = append(args, "actions+=/bloodbath"+suffix)
+			case "raging-blow":
+				args = append(args, "actions+=/crushing_blow"+suffix)
+			}
+		}
+		args = append(args, "actions+=/"+strings.ReplaceAll(key, "-", "_")+suffix)
 	}
 	if p.Mode == "priority" {
 		for _, r := range p.Rules {

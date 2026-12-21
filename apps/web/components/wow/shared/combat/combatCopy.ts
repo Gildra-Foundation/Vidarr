@@ -45,7 +45,12 @@ export function hint(key:string,ru:boolean,spec?:string){
     return name+" · "+hint[ru?1:0];
   }
   if(spec&&Object.hasOwn(foreverControls,spec))return foreverControls[spec].actions[key][ru?4:3];
-  return buttons[key][ru?3:2];}
+  const text=buttons[key][ru?3:2];
+  if(spec==="fury-warrior" && (key==="bloodthirst" || key==="raging-blow")){
+    return text+(ru?" Во время «Безрассудства» усиленная талантом версия сохраняет приоритет и условия этой кнопки.":" During Recklessness, the talent replacement uses this button’s priority and conditions.");
+  }
+  return text;
+}
 const labels:Record<string,Pair>={
   rage:["Rage","Ярость"],targets:["Targets","Целей"],seconds:["Elapsed, s","Прошло, с"],
   remaining:["Remaining, s","Осталось, с"],stacks:["Flurry stacks","Заряды «Шквала»"],
