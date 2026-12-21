@@ -1,0 +1,9 @@
+import {AuctionGearOptimizer} from "@/components/wow/audit/AuctionGearOptimizer";
+import {GearFarmPlanner} from "@/components/wow/audit/GearFarmPlanner";
+import type {CharacterAuditSnapshot} from "@/lib/wow/characterAudit";
+export default async function Page({searchParams}:{searchParams:Promise<{lang:string;picker:string}>}){
+ const {lang,picker}=await searchParams;
+ const snapshot={specialization:{slug:"fury-warrior",role:"dps"},gear:[],character:{itemLevel:250}} as unknown as CharacterAuditSnapshot;
+ const props={characterSlug:"fixture",snapshotKey:"fixture",snapshot,localePrefix:lang==="ru"?"/ru" as const:"" as const};
+ return <main>{picker==="farm"?<GearFarmPlanner {...props}/>:<AuctionGearOptimizer {...props} specializationSlug="fury-warrior"/>}</main>
+}

@@ -335,7 +335,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
         <AtlasValyroSelect native value={String(targets)} options={Array.from({length:8},(_,i)=>({label:String(i+1),value:String(i+1)}))}
           onValueChange={value=>changeSettings({...settings,targets:Number(value)})}/></label>}
     </fieldset>}
-    {supportedPolicy("retail",snapshot?.specialization.slug)&&<CombatEditor spec={snapshot?.specialization.slug} key={preferenceKey} edition="retail" signedIn character={characterSlug}
+    {supportedPolicy("retail",snapshot?.specialization.slug)&&<CombatEditor spec={snapshot?.specialization.slug} key={"rotation:"+preferenceKey} edition="retail" signedIn character={characterSlug}
       ru={ru} locked={canCancel} encounter={{scenario,fightLengthSeconds,targets}} combatPolicy={settings.combatPolicy}
       onChange={next=>changeSettings({...settings,...next.encounter,combatPolicy:next.combatPolicy})}/>}
     <FarmImport key={preferenceKey} character={characterSlug} importId={settings.importId} ru={ru} disabled={canCancel}
