@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import {mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {combatStore} from "../lib/wow/gear/combatStore.ts";
+import {parseCombatPolicy} from "../lib/wow/gear/combatPolicy.ts";
+
+const tmp=mkdtempSync(join(tmpdir(),"combat-profile-test-"));
+process.env.GILDRA_AUCTION_STATE_DIR=tmp;
+process.env.AUTH_SECRET="temporary isolated test secret";
+try {
+  const store=(owner="a",name="main")=>combatStore(owner,"forever",name,"warrior-fury");
+  const policy={version:1,edition:"forever",spec:"warrior-fury",mode:"set",trinkets:true,consumables:false,buffs:[],
+    rules:["whirlwind","bloodthirst"].map(ability=>({ability,conditions:[]}))};
+  const encounter={scenario:"aoe",fightLengthSeconds:90,targets:4};
+  const payload={action:"save",revision:"",name:"Fury",combatPolicy:policy,encounter};
+  const first=store().change(payload);
+  assert.deepEqual(store().read(),first);
+  assert.equal(store("b").read().profiles.length,0);
+  assert.equal(store("a","alt").read().profiles.length,0);
+  assert.equal(store().change(payload).conflict,true);
+  const second=store().change({...payload,revision:first.revision,name:"Copy"});
+  assert.equal(second.profiles.length,2);
+  assert.notEqual(second.profiles[0].id,second.profiles[1].id);
+  const id=second.profiles[0].id;
+  const edited=store().change({...payload,id,revision:second.revision,name:"Renamed"});
+  assert.equal(edited.profiles[0].name,"Renamed");
+  assert.deepEqual(edited.profiles[0].encounter,encounter);
+  const remaining=store().change({action:"delete",id,revision:edited.revision});
+  assert.equal(remaining.profiles.length,1);
+  assert.equal(remaining.profiles[0].name,"Copy");
+  for(const delta of [{version:2},{edition:"retail"},{rules:[]},{rules:[policy.rules[0],policy.rules[0]]},
+    {rules:[{ability:"bloodthirst",conditions:[{kind:"rage",op:"gte",value:101}]}]}, {actions:"anything"}])
+    assert.throws(()=>parseCombatPolicy({...policy,...delta},"forever"));
+  assert.deepEqual(parseCombatPolicy({...policy,rules:[...policy.rules].reverse()},"forever"),policy);
+  assert.throws(()=>combatStore("a","retail","main","warrior-fury"));
+  console.log("Combat profiles: ownership, CRUD, revision conflicts, normalization and mutations passed");
+} finally {rmSync(tmp,{recursive:true,force:true});}

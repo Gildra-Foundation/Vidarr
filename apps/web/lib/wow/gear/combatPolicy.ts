@@ -25,3 +25,73 @@ export type CombatAbility = {
   talent?: { tree: number; index: number };
   cooldown?: boolean;
 };
+
+export const policyAbilities = {
+  forever: ["death-wish", "bloodrage", "execute", "whirlwind", "cleave", "bloodthirst", "heroic-strike", "sunder-armor"],
+  retail: ["recklessness", "avatar", "rampage", "execute", "bloodthirst", "raging-blow", "whirlwind"],
+};
+export const policyBuffs = {
+  forever: ["leaderOfThePack", "trueshotAura", "markOfTheWild", "windfuryTotem"],
+  retail: ["raid"],
+};
+export const policyAuras = {
+  forever: ["flurry", "death-wish"], retail: ["enrage", "recklessness", "avatar"],
+};
+export const policySpec = { forever: "warrior-fury", retail: "fury-warrior" };
+export type Edition = keyof typeof policySpec;
+export type CombatSetup = {
+  combatPolicy?: CombatPolicy;
+  encounter?: {scenario: "single-target" | "aoe" | "execute"; fightLengthSeconds: number; targets: number};
+};
+export type CombatProfile = CombatSetup & {id: string; name: string};
+export type CombatLibrary = {revision: string; profiles: CombatProfile[]};
+
+function check(ok: unknown): asserts ok {
+  if (!ok) throw new Error("invalid_plan_request");
+}
+function fields(value:unknown, keys:string): asserts value is Record<string,unknown> {
+  check(value && typeof value==="object" && !Array.isArray(value) &&
+    Object.keys(value).sort().join(" ")===keys.split(" ").sort().join(" "));
+}
+function condition(raw:unknown, edition:Edition): CombatCondition {
+  check(raw && typeof raw==="object" && "kind" in raw);
+  const value = raw as Record<string,unknown>;
+  const kind=value.kind;
+  if (kind==="phase") {
+    fields(value,"kind value");
+    check(edition==="forever" && (value.value==="execute" || value.value==="normal"));
+    return {kind,value:value.value};
+  }
+  if (kind==="buff") {
+    fields(value,"kind aura active");
+    check(typeof value.aura==="string" && policyAuras[edition].includes(value.aura) && typeof value.active==="boolean");
+    return {kind,aura:value.aura,active:value.active};
+  }
+  fields(value,"kind op value");
+  check(kind==="rage" || kind==="targets" || kind==="seconds" || kind==="remaining" ||
+    (kind==="health" && edition==="retail") || (kind==="stacks" && edition==="forever"));
+  const max={rage:100, targets:8, seconds:300, remaining:300, health:100, stacks:3}[kind];
+  check((value.op==="gte" || value.op==="lte") && typeof value.value==="number" &&
+    Number.isInteger(value.value) && value.value >= (kind==="targets"?1:0) && value.value<=max);
+  return {kind,op:value.op,value:value.value};
+}
+
+export function parseCombatPolicy(raw:unknown, edition:Edition):CombatPolicy {
+  fields(raw,"version edition spec mode rules trinkets consumables buffs");
+  const abilities=policyAbilities[edition];
+  check(raw.version===1 && raw.edition===edition && raw.spec===policySpec[edition] &&
+    (raw.mode==="priority" || raw.mode==="set") && typeof raw.trinkets==="boolean" && typeof raw.consumables==="boolean");
+  check(Array.isArray(raw.buffs) && raw.buffs.length<=policyBuffs[edition].length &&
+    raw.buffs.every(b=>policyBuffs[edition].includes(b)) && new Set(raw.buffs).size===raw.buffs.length);
+  check(Array.isArray(raw.rules) && raw.rules.length>0 && raw.rules.length<=abilities.length);
+  const rules=raw.rules.map(rule=>{
+    fields(rule,"ability conditions");
+    check(typeof rule.ability==="string" && abilities.includes(rule.ability) &&
+      Array.isArray(rule.conditions) && rule.conditions.length<=8);
+    return {ability:rule.ability,conditions:rule.conditions.map(c=>condition(c,edition))};
+  });
+  check(new Set(rules.map(r=>r.ability)).size===rules.length);
+  if(raw.mode==="set")rules.sort((a,b)=>abilities.indexOf(a.ability)-abilities.indexOf(b.ability));
+  return {version:1,edition,spec:raw.spec,mode:raw.mode,rules,trinkets:raw.trinkets,
+    consumables:raw.consumables,buffs:[...raw.buffs].sort()};
+}
