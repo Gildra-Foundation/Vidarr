@@ -59,6 +59,11 @@ try {
       await pin.click({timeout:150000});
       assert.match(await comparison.innerText(),/Bloodrage \(Rage ≥ 45\)/);
       assert.match(await comparison.innerText(),/Δ [+-]/);
+      await comparison.getByRole("button",{name:"Test both sets with both rotations"}).click();
+      const matrix=comparison.locator("[data-cross-result]");
+      await matrix.waitFor({timeout:150000});
+      assert.match(await matrix.innerText(),/750 fights per set/);
+      assert.equal((await matrix.innerText()).match(/DPS SE/g)?.length,2);
       console.log(await comparison.innerText());
     }
     assert.deepEqual(errors,[]);

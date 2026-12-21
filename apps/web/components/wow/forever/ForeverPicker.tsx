@@ -1,6 +1,6 @@
 "use client";
 import {foreverControls} from "@/lib/wow/gear/foreverControls";
-import {CombatComparison} from "../shared/combat/CombatComparison";
+import {CombatComparison,type CrossResult} from "../shared/combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
 import {incompatibleTalents,parseCombatPolicy,type CombatPolicy} from "@/lib/wow/gear/combatPolicy";
 import { defaultHouse, foreverCalibration, foreverEndpoint as endpoint, foreverFaction } from "@/lib/wow/gear/characterCalibration";
@@ -130,6 +130,21 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
   if (res.status===429 && result.error==="Search queue is full") throw new QueueFull(result.error);
   if (!res.ok) throw new Error(result.error ?? String(res.status));
   return result;
+}
+
+// Keep the original export in this mounted picker only. The worker clears it on completion.
+function rotationReplay(input:object){
+  return async (compareRotations:[string,string])=>{
+    type ReplayJob=Job & CrossResult;
+    let task=await api<ReplayJob>(endpoint,"POST",{...input,compareRotations});
+    const deadline=Date.now()+10*60*1000;
+    while(active(task)&&Date.now()<deadline){
+      await new Promise(resolve=>setTimeout(resolve,1500));
+      task=await api<ReplayJob>(endpoint+"?id="+task.id);
+    }
+    if(task.state!=="done"||task.rows?.length!==2)throw new Error("Replay unavailable");
+    return task;
+  };
 }
 
 type Saved=Pick<Job,"id"|"manualBags"|"bankImport"|"engineRevision"|"effectRevision"|"scenarioKey"|"baselineDps"|"profileKey"|"bestDps"|"marketUpdated"|"slots"|"budgetCopper">&{label:string;created:number};
@@ -374,6 +389,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
   const [rotation,changeRotation]=useState<{scope:string;policy?:CombatPolicy}>();
   const combatPolicy=rotationSpec&&rotation?.scope===scope?rotation.policy:undefined;
   const invalidPolicy=combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,demo?undefined:actor?.talentsString);
+  const [submitted,setSubmitted]=useState<{id:string;replay:ReturnType<typeof rotationReplay>}>();
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState({openCurrent:false});
   const stopWaiting=useRef<(()=>void)|null>(null);
@@ -509,6 +525,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
         stopWaiting.current=()=>finish(false);
       }));
       if(!j)return;
+      setSubmitted({id:j.id,replay:rotationReplay({...body,combatPolicy:undefined})});
       rememberSearch(dungeon && body.locations.includes(dungeon) ? dungeon : "",j.id,selected,heroKey);
       setJob(j); setJobId(j.id);
     } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
@@ -802,6 +819,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
       {!!unresolved && <p className={styles.note}>{t("Listings excluded because their exact item variant is unknown","Пропущено лотов, у которых не удалось определить точную версию предмета")} · {unresolved.toLocaleString(lang)}</p>}
     </AtlasSection>}
     <CombatComparison edition="forever" ru={ru} result={job?.state==="done"&&job.comparisonKey&&job.rotationEncounter&&job.bestDps&&job.baselineDps!==undefined?{
+      jobId:job.id,replay:submitted?.id===job.id?submitted.replay:undefined,
       scope:JSON.stringify([job.comparisonKey,job.engineRevision,job.effectRevision]),market:job.marketUpdated,
       policy:job.combatPolicy,encounter:job.rotationEncounter,baseline:job.baselineDps,se:job.baselineSE,
       dps:job.bestDps.dps,cost:job.bestDps.copper,gainSE:job.bestDps.gainStandardError,

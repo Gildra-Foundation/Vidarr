@@ -6,7 +6,14 @@ import type {CombatPolicy} from "@/lib/wow/gear/combatPolicy";
 import {abilities,label,conditionSummary} from "./combatCopy";
 import styles from "./combat.module.css";
 
+export type CrossResult = {
+  iterations:number;
+  rows:{dps:[number,number];delta:number;se?:number}[];
+};
+
 type Reading={
+  jobId?:string;
+  replay?:(ids:[string,string])=>Promise<CrossResult>;
   scope:string; market?:string; policy?:CombatPolicy;
   encounter:{scenario:string;fightLengthSeconds:number;targets:number};
   baseline:number; se?:number; dps:number; cost:number; changes:string[];
@@ -17,6 +24,19 @@ type Entry=Reading & {name:string};
 // Keep only explicit pins in this mounted picker. Never attribute a recovered result to the current form.
 export function CombatComparison({result,ru,edition}:{edition:CombatPolicy["edition"];result?:Reading;ru:boolean}) {
   const [rows,store]=useState<Entry[]>([]);
+  const [pending,wait]=useState(false);
+  const [cross,show]=useState<{a:Entry;b:Entry;result?:CrossResult}>();
+  async function measure(a:Entry,b:Entry){
+    const replay=a.replay??b.replay;
+    if(!a.jobId||!b.jobId||!replay||pending)return;
+    wait(true);
+    show(undefined);
+    try {
+      show({a,b,result:await replay([a.jobId,b.jobId])});
+    } catch {
+      show({a,b});
+    } finally {wait(false);}
+  }
   const [name,rename]=useState("");
   const t=(en:string,r:string)=>ru?r:en;
   if(!result&&!rows.length)return null;
@@ -72,6 +92,21 @@ export function CombatComparison({result,ru,edition}:{edition:CombatPolicy["edit
           {same&&i>0&&<small>{t("Change in gear gain","Разница в приросте")} · {format(gain-reference.dps+reference.baseline,true)} DPS
             {" · "+t("Different swaps","Различия в заменах")+" · "+([...reference.changes.filter(x=>!r.changes.includes(x)).map(x=>"− "+x),
               ...r.changes.filter(x=>!reference.changes.includes(x)).map(x=>"+ "+x)].join(" · ")||"—")}</small>}
+          {i>0&&same&&reference.jobId&&r.jobId&&reference.jobId!==r.jobId&&(reference.replay||r.replay)&&
+            <AtlasButton disabled={pending} size="sm" onClick={()=>void measure(reference,r)}>
+              {pending?t("Simulating…","Идёт расчёт…"):t("Test both sets with both rotations","Проверить оба комплекта с обеими ротациями")}
+            </AtlasButton>}
+          {cross&&cross.a===reference&&cross.b===r&&<div role="status" className={styles.stack} data-cross-result>
+            {cross.result?<><strong>{t("Sets","Комплекты")} 1 → {i+1} · {cross.result.iterations} {t("fights per set","боёв на комплект")}</strong>
+              {cross.result.rows.map((row,index)=><div key={index}>
+                {index?i+1:1}. {index?r.name:reference.name} · {format(row.dps[0])} → {format(row.dps[1])} DPS
+                {" · Δ "+delta(row.dps[1],row.dps[0])}{row.se!==undefined&&" ± "+format(row.se)+" DPS SE"}
+              </div>)}
+              <small>{t("Each row uses its own rotation and encounter. These new estimates can differ from the search.",
+                "Каждая строка использует свою ротацию и условия боя. Новые оценки могут отличаться от результатов поиска.")}</small>
+            </>:t("Could not replay these searches. Retry after the active search finishes or run both searches again.",
+              "Не удалось повторить расчёты. Дождитесь окончания поиска или заново подберите оба комплекта.")}
+          </div>}
         </section>;
       })}
       {!!rows.length&&<small>{t("SE is the standard error. Gear margins apply within a run. Differences between runs are estimates with no significance test.",
