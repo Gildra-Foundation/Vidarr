@@ -42,9 +42,14 @@ try{
     return Response.json({engine,iterations:750,dpsMean:dps,dps,dpsError:5,confidence:95},{headers:{"x-gildra-engine":"simulationcraft"}});
   };
   for(const source of ["auction","farm"]){
+    const scenarioPolicy={...policy};
+    if(source==="farm"){
+      delete scenarioPolicy.movementYards;
+      scenarioPolicy.invulnerableSeconds=6;
+    }
     const pair=[1,2].map(n=>saveReplay(owner,{source,spec:policy.spec,engine,characterSlug:"fixture",
       fingerprint:auctionGearProfileFingerprint(snapshot),equipment:{marker:n},changes:[{slot:"neck",itemId:n}],
-      encounter:{scenario:"single-target",fightLengthSeconds:120,targets:1,combatPolicy:n===2?policy:undefined}}));
+      encounter:{scenario:"single-target",fightLengthSeconds:120,targets:1,combatPolicy:n===2?scenarioPolicy:undefined}}));
     const post=(body=pair,headers={})=>POST(new Request("http://localhost/api/wow/gear-replay",{method:"POST",headers,body:JSON.stringify(body)}));
     state.session=undefined;
     assert.equal((await post()).status,401);
@@ -68,7 +73,9 @@ try{
     assert.equal(result.status,200);
     assert.deepEqual((await result.json()).rows.map(r=>r.dps),[[1,2],[101,102]]);
     assert.deepEqual(calls.slice(-4).map(r=>r.combatPolicy?.queueLagMs),[undefined,undefined,150,150]);
-    assert.deepEqual(calls.slice(-4).map(r=>r.combatPolicy?.movementYards),[undefined,undefined,28,28]);
+    for(const key of ["movementYards","invulnerableSeconds"]){
+      assert.deepEqual(calls.slice(-4).map(r=>r.combatPolicy?.[key]),[undefined,undefined,scenarioPolicy[key],scenarioPolicy[key]]);
+    }
     assert.deepEqual(calls.slice(-4).map(r=>[r.actionListMode,r.gearChanges[0].itemId]),
       [["native",1],["native",2],["gear-policy",1],["gear-policy",2]]);
   }

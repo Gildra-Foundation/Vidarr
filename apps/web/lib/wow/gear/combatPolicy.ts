@@ -28,6 +28,7 @@ export type CombatPolicy = {
   rules: CombatRule[];
   reactionMs?: number;
   queueLagMs?: 50 | 150 | 300;
+  invulnerableSeconds?: 3 | 6 | 10;
   movementYards?: 14 | 28 | 42;
   trinkets: boolean;
   consumables: boolean;
@@ -123,14 +124,16 @@ export function supportsRaidTiming(edition:Edition,spec:string) {
 }
 
 export function parseCombatPolicy(raw:unknown, edition:Edition):CombatPolicy {
-  const delay=raw&&typeof raw==="object"&&Object.hasOwn(raw,"reactionMs");
-  const queued=raw&&typeof raw==="object"&&Object.hasOwn(raw,"queueLagMs");
-  const moving=raw&&typeof raw==="object"&&Object.hasOwn(raw,"movementYards");
-  fields(raw,"version edition spec mode rules trinkets consumables buffs"+(delay?" reactionMs":"")+(moving?" movementYards":"")+(queued?" queueLagMs":""));
+  const has=(key:string)=>!!raw&&typeof raw==="object"&&Object.hasOwn(raw,key);
+  const delay=has("reactionMs"),queued=has("queueLagMs"),moving=has("movementYards"),immune=has("invulnerableSeconds");
+  fields(raw,"version edition spec mode rules trinkets consumables buffs"+
+    (delay?" reactionMs":"")+(moving?" movementYards":"")+(queued?" queueLagMs":"")+(immune?" invulnerableSeconds":""));
   if(delay)check(edition==="forever" && typeof raw.reactionMs==="number"&&Number.isInteger(raw.reactionMs)&&raw.reactionMs>=10&&raw.reactionMs<=1500);
   check(supportedPolicy(edition,raw.spec));
   const lag=raw.queueLagMs;
   if(queued)check(supportsRaidTiming(edition,raw.spec)&&(lag===50||lag===150||lag===300));
+  const seconds=raw.invulnerableSeconds;
+  if(immune)check(!moving&&supportsRaidTiming(edition,raw.spec)&&(seconds===3||seconds===6||seconds===10));
   const yards=raw.movementYards;
   if(moving)check(supportsRaidTiming(edition,raw.spec)&&(yards===14||yards===28||yards===42));
   const control=edition==="forever"?foreverControls[raw.spec]:undefined;
@@ -152,6 +155,7 @@ export function parseCombatPolicy(raw:unknown, edition:Edition):CombatPolicy {
   check(new Set(rules.map(r=>r.ability)).size===rules.length);
   if(raw.mode==="set")rules.sort((a,b)=>abilities.indexOf(a.ability)-abilities.indexOf(b.ability));
   return {...(queued?{queueLagMs:lag as CombatPolicy["queueLagMs"]}:{}),
+    ...(immune?{invulnerableSeconds:seconds as CombatPolicy["invulnerableSeconds"]}:{}),
     ...(moving?{movementYards:yards as CombatPolicy["movementYards"]}:{}),...(delay?{reactionMs:Number(raw.reactionMs)}:{}),version:1,edition,spec:raw.spec,mode:raw.mode,rules,trinkets:raw.trinkets,
     consumables:raw.consumables,buffs:[...raw.buffs].sort()};
 }

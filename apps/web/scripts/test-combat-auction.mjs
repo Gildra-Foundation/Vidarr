@@ -16,6 +16,7 @@ assert.notEqual(key(fight),"81aec04c3a1e40e7c99144846742b1c4f150c109a9666f86cc3a
 assert.equal(key({...fight,combatPolicy:undefined}),"c93f8d74fa32a58c6b98ca8802ede04656912b53a04bf4f095665637a0085bcf");
 const delays=[undefined,50,150,300].map(queueLagMs=>queueLagMs===undefined?fight:
   {...fight,combatPolicy:{...policy,queueLagMs}});
+for(const invulnerableSeconds of [3,6,10])delays.push({...fight,combatPolicy:{...policy,invulnerableSeconds}});
 assert.equal(new Set(delays.map(key)).size,delays.length);
 for(const expected of delays)for(const actual of delays){
   assert.equal(auctionGearEncounterMatches(expected,actual),expected===actual);
@@ -42,6 +43,14 @@ for(const slug of [spec,...Object.keys(retailControls)]){
   }
   const p={...policy,spec:slug,rules};
   assert.deepEqual(parseCombatPolicy(p,"retail"),p);
+  for(const invulnerableSeconds of [3,6,10,0,null,"3",9,100]){
+    const phase={...p,invulnerableSeconds,queueLagMs:50};
+    assert.throws(()=>parseCombatPolicy({...phase,movementYards:14},"retail"));
+    if([3,6,10].includes(invulnerableSeconds)&&[spec,"fire-mage"].includes(slug)){
+      assert.deepEqual(normalizeFarmSettings({...fight,combatPolicy:phase}).combatPolicy,phase);
+      assert.deepEqual(parseAuctionClientFormIntent({...intent,combatPolicy:phase}).combatPolicy,phase);
+    }else assert.throws(()=>parseCombatPolicy(phase,"retail"));
+  }
   for(const queueLagMs of [50,150,300,0,49,301,null,"50"]){
     const timed={...p,queueLagMs,movementYards:14};
     if([50,150,300].includes(queueLagMs)&&[spec,"fire-mage"].includes(slug)){
