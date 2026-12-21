@@ -15,6 +15,7 @@ try {
   assert.equal(parseCombatPolicy({...policy,reactionMs:500},"forever").reactionMs,500);
   for(const reactionMs of [null,0,1.5,1501,"100"])assert.throws(()=>parseCombatPolicy({...policy,reactionMs},"forever"));
   assert.throws(()=>parseCombatPolicy({...policy,edition:"retail",spec:"fury-warrior",reactionMs:500},"retail"));
+  assert.throws(()=>parseCombatPolicy({...policy,movementYards:28},"forever"));
   const encounter={scenario:"aoe",fightLengthSeconds:90,targets:4};
   const payload={action:"save",revision:"",name:"Fury",combatPolicy:policy,encounter};
   const incomplete={version:1,edition:"retail",spec:"devourer-demon-hunter",mode:"set",rules:[{ability:"void-ray",conditions:[]}],trinkets:false,consumables:false,buffs:[]};

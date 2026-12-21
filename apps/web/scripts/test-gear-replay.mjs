@@ -26,7 +26,7 @@ const original=globalThis.fetch;
 try{
   const {POST}=await import("../app/api/wow/gear-replay/route.ts");
   const owner=createHash("sha256").update("battle-net:"+actor).digest("hex");
-  const policy={version:1,edition:"retail",spec:"fury-warrior",mode:"priority",trinkets:true,consumables:false,buffs:[],
+  const policy={version:1,edition:"retail",spec:"fury-warrior",mode:"priority",movementYards:28,trinkets:true,consumables:false,buffs:[],
     rules:[{ability:"bloodthirst",conditions:[]}]};
   const calls=[];
   const engine="SimulationCraft test";
@@ -67,6 +67,7 @@ try{
     const result=await pending;
     assert.equal(result.status,200);
     assert.deepEqual((await result.json()).rows.map(r=>r.dps),[[1,2],[101,102]]);
+    assert.deepEqual(calls.slice(-4).map(r=>r.combatPolicy?.movementYards),[undefined,undefined,28,28]);
     assert.deepEqual(calls.slice(-4).map(r=>[r.actionListMode,r.gearChanges[0].itemId]),
       [["native",1],["native",2],["gear-policy",1],["gear-policy",2]]);
   }
