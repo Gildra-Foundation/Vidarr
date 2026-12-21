@@ -164,6 +164,17 @@ export async function measureFarmSets(input: Run) {
         propose(greedy(positive,best));
         propose(greedy(positive.filter(o=>!o.offer)));
       }
+      // Active trinket order can change cooldown usage. Verify both orders
+      // in the surrounding set, using only independently eligible options.
+      const complete = greedy(positive);
+      const trinkets = complete.filter(o=>o.candidate.slotType==="TRINKET_1" || o.candidate.slotType==="TRINKET_2");
+      if(trinkets.length===2 && trinkets[0].variantKey!==trinkets[1].variantKey) {
+        const flipped = trinkets.map(t=>measured.find(o=>o.candidate.slotType!==t.candidate.slotType &&
+          trinkets.some(other=>other.candidate.slotType===o.candidate.slotType) &&
+          o.activityId===t.activityId && o.candidate.itemId===t.candidate.itemId && o.variantKey===t.variantKey &&
+          o.offer?.auctionId===t.offer?.auctionId && o.copy===t.copy));
+        if(flipped.every((o):o is Option=>!!o)) propose([...complete.filter(o=>!trinkets.includes(o)),...flipped]);
+      }
       // A low solo score can hide a proc combination. Reserve a bounded
       // part of the first page for distinct pairs without unrelated gains.
       const pairStart = proposals.size;

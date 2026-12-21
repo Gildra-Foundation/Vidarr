@@ -1,5 +1,10 @@
 "use client";
 
+import {incompatibleTalents,missingGenerator,supportedPolicy} from "@/lib/wow/gear/combatPolicy";
+import {farmRotationSwaps} from "@/lib/wow/gear/rotationSwaps";
+import {CombatComparison} from "../shared/combat/CombatComparison";
+import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
+import {parseAuctionGearEncounter} from "@/lib/wow/auctionGearScenarios";
 import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import { waitLabel } from "@/lib/wow/gearFarm/wait";
 import Image from "next/image";
@@ -208,7 +213,15 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const readPreferences = useCallback(() => readFarmPreferences(preferenceKey), [preferenceKey]);
   const rawPreferences = useSyncExternalStore(subscribeFarmPreferences, readPreferences, () => defaultFarmPreferences);
   const preferencesHydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
-  const settings = useMemo(() => JSON.parse(rawPreferences) as GearFarmSettings, [rawPreferences]);
+  const activeSpec = snapshot?.specialization.slug;
+  const settings = useMemo(() => {
+    const restored = JSON.parse(rawPreferences) as GearFarmSettings;
+    // The fallback snapshot key can survive a specialization change. Keep the
+    // encounter and loot filters, but never submit another spec's buttons.
+    if (restored.combatPolicy && restored.combatPolicy.spec !== activeSpec) delete restored.combatPolicy;
+    return restored;
+  }, [rawPreferences, activeSpec]);
+  const invalidRotation = !!missingGenerator(settings.combatPolicy) || incompatibleTalents(settings.combatPolicy,undefined,snapshot?.unavailableRotationButtons);
   const [previous,setPrevious] = useState<ReturnType<typeof parseFarmScope>>();
   const [invalidBudget, setInvalidBudget] = useState(false);
   const selected = settings.selectedSlots ?? [];
@@ -225,6 +238,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const [picked, pick] = useState<{scope:string; key:"cheap"|"fast"|"dps"}>();
   const [opened,setOpened] = useState<SavedFarm>();
   const intent = useRef("");
+  const {scenario,fightLengthSeconds,targets}=parseAuctionGearEncounter(settings);
   const changeSettings = (next: GearFarmSettings) => {
     setOpened(undefined);
     pick(undefined);
@@ -254,6 +268,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const choice = original?.alternatives && picked?.scope === scope ? picked.key : undefined;
   const completed = original && original.alternatives && choice ? {...original,plan:original.alternatives[choice]} : original;
   const search = (next: GearFarmSettings) => {
+    if (!!missingGenerator(next.combatPolicy) || incompatibleTalents(next.combatPolicy,undefined,snapshot?.unavailableRotationButtons)) return;
     setOpened(undefined);
     const updated = parseFarmScope({...next,characterSlug,profileKey:snapshotKey,locale:ru?"ru":"en"});
     intent.current = farmScopeKey(updated);
@@ -300,7 +315,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
             writeFarmPreferences(preferenceKey,{...previous,selectedSlots:previous.selectedSlots ?? [...auctionGearSlots]});
           }}>{ru?"Последний подбор":"Last search"}</button>}
         {canCancel ? <button type="button" className={tools.quiet} disabled={current?.cancelling} onClick={() => void active.current?.cancel()}>{current?.cancelling ? c.cancelling : c.cancel}</button> : null}
-        <AtlasButton className={tools.findGear} variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length || invalidBudget || noSources} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</AtlasButton>
+        <AtlasButton className={tools.findGear} variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || invalidRotation || !selected.length || invalidBudget || noSources} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</AtlasButton>
       </div>
     </div>
     {running && <div className={tools.status}>
@@ -319,6 +334,20 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     <UpgradeOverview request={request} snapshot={snapshot} selected={selected} disabled={!preferencesHydrated || canCancel} ru={ru} farm={invalidBudget ? null : completed}
       onChange={next => changeSettings({ ...settings, selectedSlots: next.length ? next : undefined })} />
     <FarmOptions roleStats={roleStats} settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
+    {!roleStats && <fieldset className={tools.fields} disabled={canCancel}>
+      <legend>{ru?"Параметры боя":"Encounter settings"}</legend>
+      <DurationPresets ru={ru} value={fightLengthSeconds} set={value=>changeSettings({...settings,fightLengthSeconds:value})}/>
+      <label className={tools.field}>{ru?"Длительность, с":"Duration, seconds"}
+        <input key={fightLengthSeconds} type="number" min={30} max={600} step={1} required defaultValue={fightLengthSeconds}
+          onBlur={e=>{if(e.target.validity.valid)changeSettings({...settings,fightLengthSeconds:e.target.valueAsNumber});
+            else e.target.value=String(fightLengthSeconds);}}/></label>
+      {scenario==="aoe"&&<label className={tools.field}>{ru?"Цели":"Targets"}
+        <AtlasValyroSelect native value={String(targets)} options={Array.from({length:8},(_,i)=>({label:String(i+1),value:String(i+1)}))}
+          onValueChange={value=>changeSettings({...settings,targets:Number(value)})}/></label>}
+    </fieldset>}
+    {supportedPolicy("retail",snapshot?.specialization.slug)&&<CombatEditor unavailable={snapshot?.unavailableRotationButtons} spec={snapshot?.specialization.slug} key={"rotation:"+preferenceKey} edition="retail" signedIn character={characterSlug}
+      ru={ru} locked={canCancel} encounter={{scenario,fightLengthSeconds,targets}} combatPolicy={settings.combatPolicy}
+      onChange={next=>changeSettings({...settings,...next.encounter,combatPolicy:next.combatPolicy})}/>}
     <FarmImport key={preferenceKey} character={characterSlug} importId={settings.importId} ru={ru} disabled={canCancel}
       change={snapshot=>changeSettings(replaceImportedBudget(JSON.parse(readPreferences()),snapshot))}/>
     <FarmResources settings={settings} change={changeSettings} ru={ru} disabled={canCancel}/>
@@ -332,6 +361,14 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       }}/>
     <FarmFilters settings={settings} ru={ru} change={changeSettings} disabled={canCancel}/>
     {noSources && <span className={tools.status}>{ru?"Выбери локацию":"Select a location"}</span>}
+    {supportedPolicy("retail",snapshot?.specialization.slug)&&<CombatComparison slotName={slot=>upgradeSlotName(slot,ru)} edition="retail" ru={ru} result={completed?.baselineDps!==undefined&&completed.settings&&!invalidBudget?{
+      jobId:choice?completed.alternativeReplays?.[choice]:completed.replayId,scope:JSON.stringify([completed.profileFingerprint,completed.engine,{...completed.settings,combatPolicy:undefined,scenario:undefined,
+        fightLengthSeconds:undefined,targets:undefined},choice]),market:completed.market?.updatedAt,policy:completed.settings.combatPolicy,
+      encounter:parseAuctionGearEncounter({...completed.settings,combatPolicy:undefined}),baseline:completed.baselineDps,
+      dps:completed.plan?.dps??completed.baselineDps,cost:completed.plan?.costCopper??0,
+      margin:completed.plan?completed.baselineDps*completed.plan.marginPercent/100:undefined,
+      confidence:95,changes:farmRotationSwaps(completed.plan)
+    }:undefined}/>}
     {completed?.inventory && <span className={tools.status}>{ru?"Импорт проверен":"Verified import"} · {completed.inventory.verified} / {ru?"Пропущено":"Skipped"} · {completed.inventory.skipped}</span>}
     {reset && <span role="status" data-week-reset className={tools.status}>{result?.inventory?.vault
       ? c.refreshVault : c.refreshWeek}</span>}

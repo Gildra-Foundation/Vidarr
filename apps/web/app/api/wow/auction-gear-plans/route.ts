@@ -1,3 +1,4 @@
+import { missingGenerator } from "@/lib/wow/gear/combatPolicy";
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
@@ -286,7 +287,7 @@ async function postPlan(request: Request) {
       return queueFailure(user.id, code);
     }
   }
-  if (Object.keys(body).some(key => !["action", "characterSlug", "budgetGold", "selectedSlots", "scenario", "fightLengthSeconds", "targets", "compareScenarios", "objective", "locale", "clientRequestId", "enhancementMode", "runMode"].includes(key))) return reply({ error: "invalid_plan_request" }, 400);
+  if (Object.keys(body).some(key => !["action", "characterSlug", "budgetGold", "selectedSlots", "scenario", "combatPolicy", "fightLengthSeconds", "targets", "compareScenarios", "objective", "locale", "clientRequestId", "enhancementMode", "runMode"].includes(key))) return reply({ error: "invalid_plan_request" }, 400);
   const {
     characterSlug,
     scenario = "single-target",
@@ -300,6 +301,7 @@ async function postPlan(request: Request) {
   let encounter, compareScenarios;
   try { encounter = parseAuctionGearEncounter(body); compareScenarios = parseAuctionGearCompareScenarios(body.compareScenarios); }
   catch { return reply({ error: "invalid_plan_request" }, 400); }
+  if (missingGenerator(encounter.combatPolicy)) return reply({ error: "invalid_plan_request" }, 400);
   let budgetCopper: number;
   try {
     budgetCopper = goldToCopper(body.budgetGold);
@@ -314,7 +316,7 @@ async function postPlan(request: Request) {
   const requestFingerprint = clientRequestId ? createHash("sha256").update(JSON.stringify({
     ...execution,
     ...(body.enhancementMode !== undefined ? { enhancementMode } : {}),
-    characterSlug, locale, budgetCopper, selectedSlots, scenario, ...(body.fightLengthSeconds !== undefined ? { fightLengthSeconds: encounter.fightLengthSeconds } : {}), ...(body.targets !== undefined ? { targets: encounter.targets } : {}), ...(body.compareScenarios !== undefined ? { compareScenarios } : {}), ...(objective === "value" ? { objective } : {}),
+    characterSlug, locale, budgetCopper, selectedSlots, scenario, ...(encounter.combatPolicy ? {combatPolicy:encounter.combatPolicy} : {}), ...(body.fightLengthSeconds !== undefined ? { fightLengthSeconds: encounter.fightLengthSeconds } : {}), ...(body.targets !== undefined ? { targets: encounter.targets } : {}), ...(body.compareScenarios !== undefined ? { compareScenarios } : {}), ...(objective === "value" ? { objective } : {}),
   })).digest("hex") : undefined;
   try {
     const input = {
@@ -323,7 +325,7 @@ async function postPlan(request: Request) {
       budgetCopper,
       selectedSlots,
       scenario: scenario as GearSimulationScenario,
-      ...(body.fightLengthSeconds !== undefined ? { fightLengthSeconds: encounter.fightLengthSeconds } : {}),
+      ...(encounter.combatPolicy ? {combatPolicy:encounter.combatPolicy} : {}), ...(body.fightLengthSeconds !== undefined ? { fightLengthSeconds: encounter.fightLengthSeconds } : {}),
       ...(body.targets !== undefined ? { targets: encounter.targets } : {}),
       ...(body.compareScenarios !== undefined ? { compareScenarios } : {}),
       objective: objective as "value" | "dps",

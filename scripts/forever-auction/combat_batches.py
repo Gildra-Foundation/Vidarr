@@ -8,6 +8,7 @@ import json
 import math
 import statistics
 
+from combat_policy import bind_trinkets
 from neck_equivalence import allowed, canonical_neck
 from reference_calibrate import Reference, fork_player
 
@@ -121,6 +122,7 @@ class Battles:
                 req["simOptions"]["randomSeed"] = str(int(req["simOptions"]["randomSeed"])+offset)
             req["simOptions"]["iterations"] = iterations-offset
             actor["equipment"] = dict(actor["equipment"], items=[x.proto() for x in unique[key]])
+            bind_trinkets(actor)
             if encounter is not None:
                 req["encounter"] = deepcopy(encounter)
             requests.append(req)

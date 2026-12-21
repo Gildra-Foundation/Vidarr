@@ -1,3 +1,4 @@
+import {rotationSwap} from "./gear/rotationSwaps";
 import { gearNumbers } from "./auctionGearCore";
 import type { AuctionEnhancedRecommendation } from "./auctionGearEnhancementStage";
 import type { AuctionGearAssemblyResult, AuctionGearComparison, AuctionGearObjective, AuctionGearPurchase } from "./auctionGearTypes";
@@ -152,4 +153,29 @@ export function auctionGearLoadoutComparison(results: readonly AuctionGearResult
     result.enhancement?.configuration.slots.map(slot => [slot.slotType, slot.variantKey, slot.enchantId, slot.gemIds]).sort() ?? [],
   ]);
   return loadout(value) === loadout(dps) ? null : { value, dps };
+}
+
+// Compare the same recommendation as the shopping list, including improvements on owned gear.
+export function auctionRotationReading(assembly: AuctionGearAssemblyResult) {
+  const winner = recommendedAuctionGearResult(auctionGearResults(assembly), assembly.objective ?? "dps");
+  const baseline = winner?.comparison.baselineDps ?? assembly.comparison.baselineDps;
+  const enhancement = winner?.enhancement;
+  return {
+    baseline,
+    dps: winner?.comparison.candidateDps ?? baseline,
+    cost: winner?.totalCopper ?? 0,
+    margin: winner?.comparison.uncertainty.marginDps,
+    confidence: winner?.comparison.confidence,
+    changes: winner ? [
+      ...winner.purchases.map(p => rotationSwap(p.slotType,p.name+" ("+p.itemLevel+")","item",p.itemId,p.variantKey,p.itemLevel)),
+      ...winner.removedSlots.map(s => rotationSwap(s,"—","removed")),
+      ...enhancement?.configuration.consumables.map(c =>
+        rotationSwap("",c.quantity+" × "+(enhancement.consumableNames[c.itemId] || "#"+c.itemId),"supply",c.itemId,c.quantity)) ?? [],
+      ...enhancement?.configuration.slots.filter(s => s.enchantId || s.gemIds.some(Boolean)).map(s =>
+        rotationSwap(s.slotType,[
+          s.enchantId && (enhancement.enhancementNames?.enchants[s.enchantId] || "#"+s.enchantId),
+          ...s.gemIds.filter(Boolean).map(id=>enhancement.enhancementNames?.gems[id] || "#"+id)
+        ].filter(Boolean).join(" · "),"enhancement",s.enchantId,s.gemIds)) ?? [],
+    ] : [],
+  };
 }

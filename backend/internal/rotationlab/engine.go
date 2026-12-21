@@ -29,7 +29,11 @@ func ValidateInput(input SimulationInput) error {
 	if input.Scenario != "single-target" && input.Scenario != "aoe" && input.Scenario != "execute" {
 		return errors.New("invalid scenario")
 	}
-	if input.FightLengthSeconds < 30 || input.FightLengthSeconds > 300 || input.Targets < 1 || input.Targets > 8 {
+	maxLength := 300
+	if input.gearMode() {
+		maxLength = 600
+	}
+	if input.FightLengthSeconds < 30 || input.FightLengthSeconds > maxLength || input.Targets < 1 || input.Targets > 8 {
 		return errors.New("simulation bounds exceeded")
 	}
 	if input.ActionListMode != "" && input.ActionListMode != ActionListModeCustom && !input.gearMode() {
@@ -45,7 +49,10 @@ func ValidateInput(input SimulationInput) error {
 		return errors.New("invalid native simulation precision")
 	}
 	if input.ActionListMode == ActionListModePolicy {
-		if input.Spec != "fury-warrior" || input.tankProfile != "" {
+		if input.CombatPolicy == nil || input.Spec != input.CombatPolicy.Spec || input.tankProfile != "" {
+			return errCombatPolicy
+		}
+		if input.CombatPolicy.missingGenerator() {
 			return errCombatPolicy
 		}
 		if _, err := input.CombatPolicy.compile(); err != nil {

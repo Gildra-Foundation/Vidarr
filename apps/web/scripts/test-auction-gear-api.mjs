@@ -94,6 +94,7 @@ try {
   await expectError("POST", "{".repeat(4 * 1024 * 1024 + 1), 413, "request_too_large", { raw: true });
   for (const invalid of [null, [], "not an object"]) await expectError("POST", invalid, 400, "invalid_plan_request");
   await expectError("POST", "{", 400, "invalid_plan_request", { raw: true });
+  await expectError("POST", { ...searchBody, combatPolicy:{version:1,edition:"retail",spec:"devourer-demon-hunter",mode:"set",rules:[{ability:"void-ray",conditions:[]}],trinkets:false,consumables:false,buffs:[]} }, 400, "invalid_plan_request");
   await expectError("POST", { ...searchBody, action: "replace" }, 400, "invalid_plan_request");
   await expectError("POST", { ...searchBody, stats: { strength: 999999 } }, 400, "invalid_plan_request");
   await expectError("POST", { ...searchBody, prices: [1] }, 400, "invalid_plan_request");
@@ -101,11 +102,14 @@ try {
   for (const slots of [[], ["INVENTED_SLOT"], ["WRIST", "WRIST"], "WRIST", [1]]) await expectError("POST", { ...searchBody, selectedSlots: slots }, 400, "invalid_equipment_slots");
   for (const budgetGold of [1, "-1", "1.00001", "1e6"]) await expectError("POST", { ...searchBody, budgetGold }, 400, "invalid_budget");
   assert.equal(state.starts.length, 0, "Invalid input reached an expensive search");
-  const started = await send("POST", searchBody);
+  const combatPolicy={version:1,edition:"retail",spec:"fury-warrior",mode:"priority",trinkets:true,consumables:false,buffs:[],
+    rules:[{ability:"bloodthirst",conditions:[{kind:"rage",op:"gte",value:20}]}]};
+  await expectError("POST",{...searchBody,combatPolicy:{...combatPolicy,edition:"forever"}},400,"invalid_plan_request");
+  const started = await send("POST", {...searchBody,combatPolicy});
   assert.equal(started.status, 202);
   const completed = await waitFor(started.payload);
   assert.equal(completed.status, "completed");assert.equal(completed.result.budgetCopper, 100001);
-  assert.deepEqual(state.starts[0].input, { characterSlug: searchBody.characterSlug, budgetCopper: 100001, selectedSlots: ["WRIST"], scenario: "single-target", objective: "dps", locale: "ru" });
+  assert.deepEqual(state.starts[0].input, { combatPolicy, characterSlug: searchBody.characterSlug, budgetCopper: 100001, selectedSlots: ["WRIST"], scenario: "single-target", objective: "dps", locale: "ru" });
   assert.equal(state.starts[0].actor, owner(tokenA));assert.equal(state.starts[0].token, tokenA);
   state.session = { battleNetAccessToken: tokenB };
   await expectError("GET", undefined, 404, "plan_not_found", { query: `?id=${started.payload.id}` });

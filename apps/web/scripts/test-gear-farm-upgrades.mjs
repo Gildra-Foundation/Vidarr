@@ -187,3 +187,41 @@ const combined=await measureFarmSets({...setsInput,options:marginal,settings:{mo
   simulate:async p=>measurement(p.changes.length===2?10125:10001)});
 assert.equal(combined.winner.plan.deltaDps,125);
 assert(marginal.every(o=>o.target.verification==="not_upgrade"));
+
+// A single visit has the same cost for all rows, so every quick objective
+// chooses the first row. The wider set must survive for an independent run.
+const closeRows=[10150,10149,10148,10147,10010].map((dps,i)=>{
+  const row=structuredClone(both.winner);
+  if(i!==3)row.options.pop();
+  Object.assign(row.plan,{dps,deltaDps:dps-10000,deltaPercent:(dps-10000)/100,marginPercent:0.1,route:["dungeon"]});
+  Object.assign(row.measurement,{iterations:100,dps,dpsError:10});
+  prepared.set(row.measurement,{changes:row.options,index:i});
+  return row;
+});
+const retested=[];
+const noisy=await verifyFinalists(closeRows,setsInput.settings,base100,prepared,async p=>{
+  if(!p.changes.length)return measurement(10000);
+  retested.push(p.index);
+  return measurement(p.index===3?10300:10100);
+},input.signal);
+assert.deepEqual(retested.sort(),[0,1,3]);
+assert.equal(Math.max(...noisy.pool.map(row=>row.plan.dps)),10300);
+assert.ok(noisy.pool.every(row=>row.measurement.iterations===750));
+
+// A trinket swap wins only alongside a third replacement. Scoring standalone
+// pairs or inferring the second slot from the first would miss this case.
+const ordered=[left,right,left,right,left].map(o=>structuredClone(o));
+for(const [i,o] of ordered.entries()){
+  o.candidate.slotType=o.target.slotType=["TRINKET_1","TRINKET_2","TRINKET_2","TRINKET_1","HEAD"][i];
+  o.target.deltaDps=100-i;
+}
+const helm=ordered[4];
+helm.candidate.itemId=helm.target.itemId=999012;
+helm.candidate.inventoryType=1;
+helm.candidate.itemSubclassId=4;
+const head={itemId:97,slotType:"HEAD",inventoryType:1,itemSubclassId:4};
+const mirrorRun=await measureFarmSets({...setsInput,options:ordered,loadout:[...setsInput.loadout,head],
+  equipment:{equipped_items:[...setsInput.equipment.equipped_items,{item:{id:97},slot:{type:"HEAD"}}]},
+  simulate:async p=>measurement(p.changes.length===3&&p.changes.some(c=>c.slot==="trinket1"&&c.itemId===right.candidate.itemId)?10700:10100)});
+assert.equal(mirrorRun.winner.plan.dps,10700);
+assert.ok(mirrorRun.simulations<=16);

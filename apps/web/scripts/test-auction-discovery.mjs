@@ -1,3 +1,8 @@
+import { conflictsWithRetailBuild } from "../lib/wow/gear/retailTalents.ts";
+import { saveReplay } from "../lib/wow/gear/rotationReplay.ts";
+import { auctionGearResults, recommendedAuctionGearResult } from "../lib/wow/auctionGearResult.ts";
+import { snapshotLoadout } from "../lib/wow/snapshotLoadout.ts";
+import { gearPolicyCompiler } from "../lib/wow/gearSimulation.ts";
 import { parseAuctionGearEnhancementMode } from "../lib/wow/auctionGearEnhancementMode.ts";
 import { auctionEnhancementCatalogInfo } from "../lib/wow/auctionEnhancementCatalog.ts";
 import { createAuctionGearDiagnostics, logAuctionGearDiagnostics } from "../lib/wow/auctionGearDiagnostics.ts";
@@ -75,7 +80,7 @@ const discovery = new vm.Script(strip(discoverySource) + "\n;({createAuctionGear
     gearMarketIndex, gearNumbers, supportedAuctionModifiers, equippedAuctionReferences, nativeMatchesItemReference, AUCTION_ITEM_REFERENCE_TTL_MS, Date, lookupGearRecords, gearEntityDetails, getAuctionItemReferences, resolveAuctionVariants });
 const runnerSource = await readFile(new URL("../lib/wow/auctionGearRunner.ts", import.meta.url), "utf8");
 const runner = new vm.Script(strip(runnerSource) + "\n;({startAuctionGearSearchFromSnapshot,continueAuctionGearSearch,verifyAuctionGearSearch,assembleAuctionGearSearch,selectedAuctionGearAssemblyOptions,snapshotAuctionGearContext,restoreAuctionGearContext})")
-  .runInNewContext({ parseAuctionGearEnhancementMode, auctionEnhancementCatalogInfo, createAuctionGearDiagnostics, logAuctionGearDiagnostics, parseAuctionGearEncounter, parseAuctionGearCompareScenarios, evaluateAuctionGearScenarios, createHash, Date, Map, Set, Object, Number, JSON, AbortSignal, process, ...planner, ...searchStore, ...discovery, auctionGearProfileFingerprint, nativeGearSimulationMeasurement, validAuctionWeapon, auctionGearMechanicalCache, auctionGearMechanicalKey, resolveAuctionVariants, auctionGearVariantSelectionKey,
+  .runInNewContext({ conflictsWithRetailBuild, saveReplay, auctionGearResults, recommendedAuctionGearResult, snapshotLoadout, gearPolicyCompiler, parseAuctionGearEnhancementMode, auctionEnhancementCatalogInfo, createAuctionGearDiagnostics, logAuctionGearDiagnostics, parseAuctionGearEncounter, parseAuctionGearCompareScenarios, evaluateAuctionGearScenarios, createHash, Date, Map, Set, Object, Number, JSON, AbortSignal, process, ...planner, ...searchStore, ...discovery, auctionGearProfileFingerprint, nativeGearSimulationMeasurement, validAuctionWeapon, auctionGearMechanicalCache, auctionGearMechanicalKey, resolveAuctionVariants, auctionGearVariantSelectionKey,
     talentSpecThemes: [{ classId: 1, specId: 72, role: "melee", slug: "fury-warrior" }],
     getCharacterAuctionMarket: async () => { contextStarts.push("market"); if (contextGate) await contextGate; return fixture.market; },
     getBattleNetSimulationSnapshot: async () => armory,

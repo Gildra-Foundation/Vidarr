@@ -1,0 +1,12 @@
+import {AuctionGearOptimizer} from "@/components/wow/audit/AuctionGearOptimizer";
+import {GearFarmPlanner} from "@/components/wow/audit/GearFarmPlanner";
+import type {CharacterAuditSnapshot} from "@/lib/wow/characterAudit";
+export default async function Page({searchParams}:{searchParams:Promise<{lang:string;picker:string;tree?:string}>}){
+ const {lang,picker,tree}=await searchParams;
+ const hunter=tree==="none"||tree==="one";
+ const slug=tree==="void"?"devourer-demon-hunter":hunter?"beast-mastery-hunter":tree==="fire"?"fire-mage":"fury-warrior";
+ const blocked=hunter?(tree==="none"?["kill-command","barbed-shot","cobra-shot"]:["barbed-shot","cobra-shot"]):tree==="fire"?["pyroblast"]:undefined;
+ const snapshot={specialization:{slug,role:"dps"},...(blocked?{unavailableRotationButtons:blocked}:{}),gear:[],character:{itemLevel:250}} as unknown as CharacterAuditSnapshot;
+ const props={characterSlug:"fixture",snapshotKey:"fixture",snapshot,localePrefix:lang==="ru"?"/ru" as const:"" as const};
+ return <main>{picker==="farm"?<GearFarmPlanner {...props}/>:<AuctionGearOptimizer {...props} specializationSlug={slug}/>}</main>
+}

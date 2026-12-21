@@ -1,3 +1,4 @@
+import { missingGenerator } from "@/lib/wow/gear/combatPolicy";
 import { farmLibrary } from "@/lib/wow/gearFarm/library";
 import {resourceKeys} from "@/lib/wow/gearFarm/resources";
 import {gearOwner} from "@/lib/wow/gear/owner";
@@ -36,6 +37,11 @@ async function owner() {
 }
 function scopeFromQuery(params: URLSearchParams) {
   const value: Record<string, unknown> = Object.fromEntries(params);
+  for(const key of ["fightLengthSeconds","targets"])if(/^\d{1,3}$/.test(params.get(key)??""))value[key]=Number(params.get(key));
+  if(params.has("combatPolicy")) {
+    try { value.combatPolicy=JSON.parse(atob(params.get("combatPolicy")!)); }
+    catch { throw new Error("invalid_plan_request"); }
+  }
   for (const key of ["vault", "thisWeek"]) if (params.get(key) === "true") value[key] = true;
   if (/^[0-9]{1,16}$/.test(params.get("depth") ?? "")) value.depth = Number(params.get("depth"));
   if (params.has("excludedSources")) value.excludedSources = params.get("excludedSources")!.split(",");
@@ -136,7 +142,7 @@ export async function POST(request: Request) {
       } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > 2048) {
+      if (size > 8192) {
         await reader.cancel();
         return reply({
           error: "request_too_large"
@@ -169,6 +175,7 @@ export async function POST(request: Request) {
       library.save(job,body.label,body.choice);
       return reply({saved:library.list()},201);
     }
+    if (missingGenerator(scope.combatPolicy)) throw new Error("invalid_plan_request");
     if (!isFarmRequestId(body.clientRequestId)) throw new Error("invalid_plan_request");
     const { profileKey: _profileKey, ...input } = scope;
     return reply(enqueueGearFarmJob(user.id, (signal, progress, reserveTank) => runGearFarmPlan(input, user.token, signal, progress,user.id,reserveTank),

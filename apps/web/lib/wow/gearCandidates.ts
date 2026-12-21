@@ -9,7 +9,7 @@ export type GearAcquisitionSource = {
   name?: string;
   location?: string;
   difficultyMask?: number;
-  evidence: "catalog" | "auction" | "missing";
+  evidence: "catalog" | "battle-net-journal" | "auction" | "missing";
 };
 
 export type GearCandidateConstraints = {

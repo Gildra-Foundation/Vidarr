@@ -91,6 +91,7 @@ export type CharacterAuditSnapshot = {
   scores?: CharacterAuditScores;
   appearance: CharacterAppearanceProfile;
   activeTalentLoadout?: string;
+  unavailableRotationButtons?: string[];
   activeHeroTalentTreeId?: number;
   combatStats?: {
     primary: number;

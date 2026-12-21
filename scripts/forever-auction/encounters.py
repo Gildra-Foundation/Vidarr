@@ -13,9 +13,9 @@ def parse(value):
     seconds,targets = DEFAULTS[name]
     seconds = value.get("fightLengthSeconds",seconds)
     targets = value.get("targets",targets)
-    if (type(seconds) is not int or not 30<=seconds<=300 or type(targets) is not int
+    if (type(seconds) is not int or not 30<=seconds<=600 or type(targets) is not int
             or not 1<=targets<=8 or (name!="aoe" and targets!=1)):
-        raise ValueError("Choose 30–300 seconds and 1–8 targets for AoE or one target otherwise")
+        raise ValueError("Choose 30–600 seconds and 1–8 targets for AoE or one target otherwise")
     return dict(scenario=name,fightLengthSeconds=seconds,targets=targets)
 
 

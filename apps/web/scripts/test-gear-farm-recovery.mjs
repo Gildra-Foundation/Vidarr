@@ -12,6 +12,13 @@ const result = {character:{name:'Synthetic',level:81,equippedItemLevel:120,specI
 const tick = () => new Promise(r=>setTimeout(r,2));
 async function until(predicate) {for(let i=0;i<200;i++){if(predicate())return;await tick();}assert.fail('Lifecycle did not settle');}
 const mutateScopes = [{profileKey:'profile-b'},{characterSlug:'eu--other--fixture'},{locale:'ru'},{dungeonDifficulty:'heroic'},{raidDifficulty:'heroic'},{dungeonDifficulty:'mythic-plus',mythicKeyLevel:2}].map(change=>parseFarmScope({...scope,...change}));
+const combatPolicy={version:1,edition:"retail",spec:"fury-warrior",mode:"set",trinkets:true,consumables:false,buffs:[],rules:[{ability:"bloodthirst",conditions:[]}]};
+const custom=parseFarmScope({...scope,combatPolicy});
+const params=new URL(farmRecoveryUrl(custom),"http://localhost").searchParams;
+assert.deepEqual(JSON.parse(atob(params.get("combatPolicy"))),combatPolicy);
+assert.equal(params.get("fightLengthSeconds"),"120");
+mutateScopes.push(custom,parseFarmScope({...scope,fightLengthSeconds:61}));
+assert.throws(()=>parseFarmScope({...scope,combatPolicy:{...combatPolicy,rules:[]}}));
 let now = Date.now();
 const retained = createGearFarmJobStore({now:()=>now});
 const id = identity(scope, nonce(now)), pending = deferred(); let calls=0;

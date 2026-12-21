@@ -754,9 +754,13 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 		fmt.Sprintf("max_time=%d", input.FightLengthSeconds),
 		fmt.Sprintf("desired_targets=%d", input.Targets),
 		"vary_combat_length=0", "fixed_time=1", "threads=1", "deterministic=1",
-		"calculate_scale_factors=0", fmt.Sprintf("report_details=%d", details), "fight_style=Patchwerk",
-		fmt.Sprintf("json=%s,version=2,full_states=%d", reportPath, fullStates),
+		"calculate_scale_factors=0", fmt.Sprintf("report_details=%d", details),
 	}
+	// Explicit Patchwerk clears raid_events during SimC initialization.
+	if input.ActionListMode != ActionListModePolicy || input.CombatPolicy == nil || (input.CombatPolicy.MovementYards == nil && input.CombatPolicy.InvulnerableSeconds == nil) {
+		args = append(args, "fight_style=Patchwerk")
+	}
+	args = append(args, fmt.Sprintf("json=%s,version=2,full_states=%d", reportPath, fullStates))
 	if input.withoutSeasonSet {
 		args = append(args, "set_bonus=midnight_season_2_2pc=0/midnight_season_2_4pc=0")
 	}

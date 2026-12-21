@@ -81,7 +81,13 @@ class Handler(BaseHTTPRequestHandler):
                 if isinstance(body,dict) and set(body)=={"savedId","label"}:
                     self.send_json(200,dict(saved=service.jobs.library(owner,body["savedId"],body["label"])))
                     return
-                if isinstance(body,dict) and set(body)=={"resume"} and isinstance(body["resume"],str):
+                if isinstance(body,dict) and "compareRotations" in body:
+                    # Replaying physical gear does not require today's auction prices.
+                    house = body.get("house")
+                    houses = {house: {"faction": 3}} if type(house) is int else {}
+                    params = validate(body, service.catalog, houses)
+                    job = service.jobs.compare_rotations(owner, params, body["compareRotations"])
+                elif isinstance(body,dict) and set(body)=={"resume"} and isinstance(body["resume"],str):
                     job=service.jobs.resume(owner,body["resume"])
                 else:
                     houses={} if isinstance(body,dict) and body.get("source")=="loot" else service.market.houses()

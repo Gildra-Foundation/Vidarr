@@ -1,3 +1,6 @@
+import { conflictsWithRetailBuild } from "../gear/retailTalents";
+import {saveReplay} from "../gear/rotationReplay";
+import {auctionGearProfileFingerprint} from "../auctionGearFingerprint";
 import {measureTanks} from "./tank";
 import {measureTier,tierId} from "./setBonus";
 import {getFarmSeason} from "./season";
@@ -22,6 +25,7 @@ import { catalogLoadoutItem, gearSlotCategoryPaths } from "../gearCandidates";
 import { currentGearSeason, lookupGearEntities } from "../gearCandidateRepository";
 import { requestedFarmRules, farmAccess, farmLootDifficultyMembership } from "./rules";
 import { normalizeFarmSettings } from "./settings";
+import {publishedJournalLoot} from "./journal";
 import { getFarmLoot, type FarmLoot } from "./repository";
 import { sourceTargets, sortFarmActivities, type EquippedFarmItem } from "./planner";
 import { resolveFarmRewards, farmSourceCoverageComplete } from "./rewards";
@@ -36,7 +40,7 @@ import { farmMeasurements, weightedControl } from "./measurement";
 import { parseAuctionGearEncounter } from "../auctionGearScenarios";
 import { confirmFarmImprovements, type FarmSimulationOption } from "./confirmation";
 import type { GearPlanSimulation } from "../auctionGearPlanner";
-import { nativeGearSimulationMeasurement } from "../gearSimulation";
+import { gearPolicyCompiler, nativeGearSimulationMeasurement } from "../gearSimulation";
 import type { FarmActivity, FarmProgress, GearFarmInput, GearFarmResult } from "./types";
 export async function runGearFarmPlan(input: GearFarmInput, token: string, signal: AbortSignal, progress: (p: FarmProgress) => void,owner?:string,reserveTank?:()=>Promise<void>): Promise<GearFarmResult> {
   signal.throwIfAborted();
@@ -74,7 +78,8 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const equippedItemLevel = Number(armory.profile.equipped_item_level);
   if (!Number.isInteger(equippedItemLevel) || equippedItemLevel <= 0) throw new Error("equipment_constraints_unverified");
   const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
-  if (!theme) throw new Error("specialization_unresolved");
+  if (!theme || (settings.combatPolicy && settings.combatPolicy.spec!==theme.slug)) throw new Error("specialization_unresolved");
+  if (conflictsWithRetailBuild(settings.combatPolicy, armory.activeTalentLoadout)) throw new Error("character_snapshot_changed");
   if (theme.role==="tank" && !settings.selectedSlots && reserveTank) {
     await reserveTank();
     signal.throwIfAborted();
@@ -114,6 +119,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     if(rule.unsupportedReason||access==="level_locked"||access==="gear_locked")return;
     return getFarmLoot(rule,input.locale,signal).then(source=>({source}),error=>({error}));
   });
+  let journalSignal:AbortSignal|undefined;
   for (const [index, rule] of rules.entries()) {
     signal.throwIfAborted();
     progress({
@@ -143,7 +149,20 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     }
     const loaded=await sources[index]!;
     if("error" in loaded)throw loaded.error;
-    const source=loaded.source;
+    let alternate;
+    if(!loaded.source.instance && supportsDamage && activity.access==="level_condition_met" && token){
+      journalSignal??=AbortSignal.any([signal,AbortSignal.timeout(30000)]);
+      if(!journalSignal.aborted){
+        alternate=await publishedJournalLoot(rule.name,input.locale,character.region,token,journalSignal)
+          .catch(()=>undefined);
+        signal.throwIfAborted();
+      }
+      if(alternate){
+        sourceSearchLimited=true;
+        activity.lootSource="battle-net-journal";
+      }
+    }
+    const source=alternate??loaded.source;
     instancesChecked += 1;
     if (!source.instance) activity.unsupportedReason = "source_unavailable";
     if (source.instance) {
@@ -227,7 +246,8 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   // Weights rank the shortlist only. When every option will be simulated
   // there is no selection decision for the extra stat probes to inform.
   const limit=settings.mode==="full"?128:32;
-  const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>,withoutTier=false, precision=initialPrecision, verifiedEngine="") => farmMeasurements(JSON.stringify([profileFingerprint,withoutTier, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
+  const compilerScope = (fight: ReturnType<typeof parseAuctionGearEncounter>) => fight.combatPolicy ? [gearPolicyCompiler] : [];
+  const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>,withoutTier=false, precision=initialPrecision, verifiedEngine="") => farmMeasurements(JSON.stringify([profileFingerprint,withoutTier, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL, ...compilerScope(encounter)]),
     async (prepared, simSignal): Promise<GearPlanSimulation> => {
       const run=async(weights:boolean)=>{
         const response = await fetch(`${(process.env.ROTATION_WORKER_URL ?? "http://127.0.0.1:58082").replace(/\/$/, "")}/v1/wow/rotation/simulations`, {
@@ -237,7 +257,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
           signal: AbortSignal.any([simSignal, AbortSignal.timeout(50_000)]),
           body: JSON.stringify({
             spec: theme.slug, ...encounter, precision,
-            actionListMode: "native", talentLoadout: armory.activeTalentLoadout,
+            actionListMode: encounter.combatPolicy?"gear-policy":"native", talentLoadout: armory.activeTalentLoadout,
             armory: { profile: armory.profile, specializations: armory.specializations, equipment: prepared.equipment },
             ...(prepared.changes.length ? { gearChanges: prepared.changes } : {}),
           }),
@@ -247,7 +267,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
         return nativeGearSimulationMeasurement(await response.json());
       };
       if (rewards.options.length>limit && !withoutTier && !prepared.changes.length && precision === "auction-candidate")
-        return weightedControl(JSON.stringify([profileFingerprint,theme.slug,encounter,process.env.ROTATION_WORKER_URL]),run);
+        return weightedControl(JSON.stringify([profileFingerprint,theme.slug,encounter,process.env.ROTATION_WORKER_URL,...compilerScope(encounter)]),run);
       return run(false);
     },verifiedEngine);
   const measurements=createMeasurements(encounter);
@@ -325,7 +345,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const valid = verified?.plans ?? pool;
   const ranked = valid.length ? selectFarmPlans(valid,settings) : undefined;
   const extra=ranked?.finalists && confirmation.baseline ? await compareEncounters(ranked.finalists,preparedByResult,confirmation.baseline,
-    settings.scenario,scenario=>finalMeasurements(parseAuctionGearEncounter({scenario})),signal) : {executions:0,cacheHits:0};
+    settings.scenario,scenario=>finalMeasurements(parseAuctionGearEncounter({scenario,combatPolicy:settings.combatPolicy})),signal) : {executions:0,cacheHits:0};
   if(ranked?.finalists&&confirmation.baseline&&character.level===90) {
     const control=finalMeasurements(encounter,true);
     try {
@@ -341,7 +361,28 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   extra.cacheHits+=finalStats.cacheHits;
   sets?.save(ranked?.finalists ?? []);
   if (enhanced?.plans.length && !valid.some(p=>p.plan.consumables?.length)) enhanced.status = "unavailable";
+  const replays=new Map<GearPlanSimulation,string>();
+  if(confirmation.engine&&token&&!role&&confirmation.baseline){
+    // Match persisted farm jobs across an account's renewed Battle.net session.
+    const ownerKey=owner??createHash("sha256").update("battle-net:"+token).digest("hex");
+    const fingerprint=auctionGearProfileFingerprint(armory);
+    for(const measurement of ranked?.finalists?.map(row=>row.measurement)??[confirmation.baseline]){
+      const prepared=preparedByResult.get(measurement);
+      if(!prepared)continue;
+      const id=saveReplay(ownerKey,{source:"farm",characterSlug:input.characterSlug,spec:theme.slug,
+        engine:confirmation.engine,fingerprint,encounter,equipment:prepared.equipment,changes:prepared.changes});
+      if(id)replays.set(measurement,id);
+    }
+  }
+  const main=ranked?.winner?.measurement??confirmation.baseline;
+  const replayId=main&&replays.get(main);
+  const alternativeReplays=ranked?.alternatives&&Object.fromEntries(
+    Object.entries(ranked.alternatives).map(([key,plan])=>{
+      const match=ranked.finalists?.find(row=>row.plan===plan);
+      return [key,match&&replays.get(match.measurement)];
+    }));
   return {
+    ...(replayId?{replayId,alternativeReplays}:{}),
     inventory:owned?{verified:new Set(owned.options.map(o=>o.copy)).size,skipped:owned.skipped,vault:personalVault}:undefined,
     removedPlans: verified?.removed,
     character: {

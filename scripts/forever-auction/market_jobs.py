@@ -19,18 +19,18 @@ import time
 import threading
 
 from auctions import COPPER_PER_GOLD
-from combat_batches import CombatPool
+from combat_batches import Battles, CombatPool
 from combat_policy import compile_policy
 from gear_core import pin_catalog,require_library
 from encounters import settings
 from improvements import market_book
 from live_market import CHECK_INTERVAL, LiveMarket, price_expiry
 from loot_sources import add_drops, selection
-from market_search import import_request, permitted_market, run, precalculate
+from market_search import combat_player, import_request, permitted_market, run, precalculate
 from precalibration import IdleCalibration
 from owned_items import BANK_FORMAT, inventory
 from pair_release import auction_executable, effect_revision
-from player_gear import PlayerGear
+from player_gear import PlayerGear, SLOTS, Worn
 from reference_calibrate import CONTROLS
 from variants import MarketCatalog
 import raid_engine
@@ -83,6 +83,10 @@ def validate(body,catalog,houses):
         raise ValueError("Expected a WoWSims JSON profile")
     try:
         req = import_request(profile)
+        # Only the rotation and explicit encounter may differ in a side-by-side comparison.
+        comparison_key = hashlib.sha256(json.dumps(
+            [req,source,locations,house,budget,mode,slots,enhanced,rolls,body.get("inventory")],
+            sort_keys=True,separators=(",",":")).encode()).hexdigest()
         if "combatPolicy" in body:
             compile_policy(req, body["combatPolicy"])
         player = PlayerGear(req,catalog)
@@ -97,7 +101,7 @@ def validate(body,catalog,houses):
     except (IndexError,KeyError,AttributeError,TypeError) as e:
         raise ValueError("Incomplete WoWSims player, equipment or encounter") from e
     inventory_format=(body.get("inventory") or {}).get("format")
-    return dict(owned=owned,skipped=skipped,manualBags=inventory_format=="wowsims-bags",bankImport=inventory_format==BANK_FORMAT,
+    return dict(comparisonKey=comparison_key,owned=owned,skipped=skipped,manualBags=inventory_format=="wowsims-bags",bankImport=inventory_format==BANK_FORMAT,
                 **({"combatPolicy":body["combatPolicy"]} if "combatPolicy" in body else {}),
                 demo=demo,randomProperties=rolls,source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
                 enhanced=enhanced,primary=primary,comparisons=comparisons)
@@ -371,6 +375,42 @@ class Jobs:
         self.wake.set()
         return job
 
+    def compare_rotations(self, owner, body, ids):
+        # Finished jobs deliberately discard the profile. Revalidate the submitted
+        # original, and take gear and policy exclusively from this owner's receipts.
+        if not isinstance(ids, list) or len(ids) != 2 or "combatPolicy" in body:
+            raise ValueError("Invalid pair")
+        # A plain receipt still denotes maximum DPS. Older servers reject
+        # structured value requests instead of silently replaying maximum DPS.
+        selections = []
+        for ref in ids:
+            if isinstance(ref, dict) and set(ref) == {"id", "goal"} and ref["goal"] == "bestValue":
+                key, goal = ref["id"], "bestValue"
+            else:
+                key, goal = ref, "bestDps"
+            if not isinstance(key, str) or len(key) != 32 or (key, goal) in selections:
+                raise ValueError("Invalid pair")
+            selections.append((key, goal))
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            self.check_queue(db, owner)
+            pair = []
+            for key, goal in selections:
+                row = db.execute("""SELECT result FROM jobs WHERE id=? AND owner=?
+                    AND state='done' AND json_extract(result,'$.rotationComparison') IS NULL AND created>?""", (key, owner, time.time()-7*86400)).fetchone()
+                result = json.loads(row[0]) if row else {}
+                if (not body.get("comparisonKey") or result.get("comparisonKey") != body["comparisonKey"]
+                        or result.get("revision") != self.revision or not result.get(goal)):
+                    raise ValueError("Incompatible searches")
+                pair.append(dict(policy=result.get("combatPolicy"), primary=result.get("primary"),
+                                 changes=result[goal]["changes"]))
+            job = secrets.token_hex(16)
+            db.execute("INSERT INTO jobs VALUES (?,?,?,'queued',?,?,NULL)",
+                       (job, owner, time.time(), json.dumps(dict(body, rotationPair=pair), allow_nan=False),
+                        json.dumps(dict(rotationComparison=True))))
+        self.wake.set()
+        return job
+
     def library(self,owner,job=None,label=None):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -379,7 +419,7 @@ class Jobs:
                      WHERE owner=? AND created>? ORDER BY created DESC"""
             if job is not None:
                 if not isinstance(job,str) or not db.execute(
-                        "SELECT 1 FROM jobs WHERE id=? AND owner=? AND state='done' AND created>?",
+                        "SELECT 1 FROM jobs WHERE id=? AND owner=? AND state='done' AND json_extract(result,'$.rotationComparison') IS NULL AND created>?",
                         (job,owner,cutoff)).fetchone():
                     raise ValueError("Search not found")
                 if label is None:
@@ -400,7 +440,7 @@ class Jobs:
 
     def latest(self,owner):
         with self.connect() as db:
-            row=db.execute("SELECT id FROM jobs WHERE owner=? AND created>? ORDER BY created DESC LIMIT 1",
+            row=db.execute("SELECT id FROM jobs WHERE owner=? AND json_extract(result,'$.rotationComparison') IS NULL AND created>? ORDER BY created DESC LIMIT 1",
                            (owner,time.time()-7*86400)).fetchone()
             return row[0] if row else None
 
@@ -565,6 +605,36 @@ def work(job,prepared=None,shelf=None):
         search_turn(job,prepared,None)
 
 
+def score_rotation_pair(engine, catalog, body, cache):
+    # A fresh seed avoids selecting winners and assessing them on the same samples.
+    iterations = 750
+    counts = dict(batches=0, simulationFights=0, cacheHits=0)
+    rows = []
+    first = body["rotationPair"][0]
+    for entry in body["rotationPair"]:
+        # Same seed, input profile and ordered gear pair for both rows.
+        if rows and entry["policy"] == first["policy"] and entry["primary"] == first["primary"]:
+            rows.append(rows[0])
+            continue
+        profile = import_request(body["profile"])
+        if entry["policy"] is not None:
+            compile_policy(profile, entry["policy"])
+        _, player = combat_player(profile, catalog, entry["primary"], iterations, 7641293)
+        gears = []
+        for candidate in body["rotationPair"]:
+            items = list(player.original)
+            for change in candidate["changes"]:
+                items[SLOTS.index(change["slot"])] = Worn.from_item(change["item"])
+            gears.append(tuple(items))
+        samples = Battles(engine, player, cache, counts).measure(gears, iterations)
+        delta = [b-a for a,b in zip(*samples, strict=True)]
+        if len(delta) != iterations:
+            raise ValueError("Incomplete simulation samples")
+        rows.append(dict(dps=list(map(statistics.mean, samples)), delta=statistics.mean(delta),
+                         se=statistics.stdev(delta)/math.sqrt(iterations)))
+    return dict(rotationComparison=True, rows=rows, iterations=iterations, **counts)
+
+
 def search_turn(job,prepared,shelf):
     state = Path(os.environ["FOREVER_STATE"])
     revision = (HERE/"REVISION").read_text().strip()
@@ -576,6 +646,22 @@ def search_turn(job,prepared,shelf):
     try:
         body = json.loads(row["input"])
         previous = json.loads(row["result"])
+        if "rotationPair" in body:
+            raid = raid_engine.required(body)
+            bundle = raid_engine.BUNDLE if raid else HERE/"reference-engine"
+            if prepared:
+                catalog = prepared[int(raid)]
+            else:
+                catalog = MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
+                if raid:
+                    catalog = raid_engine.combat_catalog(bundle, catalog)
+                else:
+                    ordinary_catalog(catalog)
+            binary, cache = combat_source(bundle, body["source"] == "market", row["owner"], jobs)
+            with CombatPool(binary) as engine:
+                jobs.checkpoint(job, score_rotation_pair(engine, catalog, body, cache))
+            jobs.finish(job, "done")
+            return
         house = body["house"]
         enhanced = body.get("enhanced",False)
         prices=ready=None
@@ -626,6 +712,8 @@ def search_turn(job,prepared,shelf):
                     region=snap.get("region"),ruleset=snap.get("ruleset"),marketUpdated=snap.get("updated"),
                     commodityUpdated=snap.get("commodityUpdated"),enhanced=enhanced,expiresAt=expires,
                     totalListings=ready.count if ready else len(snap["auctions"]),marketIndexReused=bool(ready),revision=revision)
+        if body.get("comparisonKey"):
+            meta.update(comparisonKey=body["comparisonKey"],combatPolicy=body.get("combatPolicy"))
         if bundle != raid_engine.BUNDLE and (rates := effect_revision(bundle)):
             meta["effectRevision"] = rates
         del snap

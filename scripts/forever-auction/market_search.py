@@ -35,7 +35,7 @@ def import_request(document):
         request = deepcopy(document)
     elif "player" in document and "encounter" in document:
         raid = dict(parties=[dict(players=[deepcopy(document["player"])],buffs=document.get("partyBuffs",{}))],
-                    buffs=document.get("raidBuffs",{}),debuffs=document.get("debuffs",{}),
+                    buffs=deepcopy(document.get("raidBuffs",{})),debuffs=document.get("debuffs",{}),
                     tanks=document.get("tanks",[]),targetDummies=document.get("targetDummies",0))
         request = dict(raid=raid,encounter=document["encounter"])
     else:
@@ -354,6 +354,10 @@ def _search(scorer, document, request, player, book, budget, native, options, st
     mean = gear_core.mean if native else statistics.mean
     base_dps = mean(baseline)
     status["baselineDps"] = base_dps
+    if len(baseline)>1:
+        status["baselineSE"] = statistics.stdev(baseline)/math.sqrt(len(baseline))
+    status["rotationEncounter"] = primary or dict(scenario="profile",fightLengthSeconds=request["encounter"]["duration"],
+                                                  targets=len(request["encounter"]["targets"]))
     status["bestDps"] = dict(changes=[],lots=[],purchases=[],copper=0,dps=base_dps,gain=0,gainPerGold=None,gainStandardError=0)
     status["engineRevision"] = getattr(catalog, "engine_revision", WOWSIMS)
     def fingerprint(value):

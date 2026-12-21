@@ -37,7 +37,7 @@ export function FarmOptions({settings, ru, change, invalid, setInvalid, roleStat
   };
   return <details className={styles.moreTargets} data-farm-options>
     <summary>{[settings.vault ? (ru?"Великое хранилище":"Great Vault") : combined ? (ru ? "Добыча + рынок" : "Loot + market") : (ru ? "Только добыча" : "Loot only"),
-      roleStats ? "" : settings.scenario === "aoe" ? "AoE" : settings.scenario === "execute" ? (ru ? "Добивание" : "Execute") : (ru ? "Одна цель" : "Single target"),
+      roleStats ? "" : settings.scenario === "aoe" ? "AoE" : settings.scenario === "execute" ? (ru ? "Жажда крови при 20% здоровья цели" : "Bloodlust at 20% health") : (ru ? "Одна цель" : "Single target"),
       roleStats ? "" : settings.mode === "full" ? (ru ? "Полный подбор" : "Full search") : (ru ? "Быстрый подбор" : "Quick search"),
       enhanced ? (ru ? "Чары и камни" : "Enchants and gems") : "", paid ? formatGold(settings.budgetGold! * 10000, ru ? "ru" : "en") : ""].filter(Boolean).join(" · ")}</summary>
     <div className={tools.fields}>
@@ -54,8 +54,8 @@ export function FarmOptions({settings, ru, change, invalid, setInvalid, roleStat
       {!roleStats && <><div className={tools.field}><label htmlFor={id+"-scenario"}>{ru ? "Бой" : "Encounter"}</label>
         <AtlasValyroSelect native id={id+"-scenario"} value={settings.scenario ?? "single-target"} options={[
           {value:"single-target",label:ru ? "Одна цель" : "Single target"}, {value:"aoe",label:ru ? "AoE · 5 целей" : "AoE · 5 targets"},
-          {value:"execute",label:ru ? "Добивание" : "Execute"},
-        ]} onValueChange={value => change({...settings,scenario:value as GearFarmSettings["scenario"]})} /></div>
+          {value:"execute",label:ru ? "Жажда крови при 20% здоровья цели" : "Bloodlust at 20% health"},
+        ]} onValueChange={value => change({...settings,targets:undefined,fightLengthSeconds:undefined,scenario:value as GearFarmSettings["scenario"]})} /></div>
       <div className={tools.field}><label htmlFor={id+"-mode"}>{ru ? "Подбор" : "Search"}</label>
         <AtlasValyroSelect native id={id+"-mode"} value={settings.mode ?? "quick"} options={[
           {value:"quick",label:ru ? "Быстрый" : "Quick"}, {value:"full",label:ru ? "Полный" : "Full"},

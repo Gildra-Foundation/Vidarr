@@ -1,6 +1,7 @@
 /** All prices, gear and simulations here are isolated synthetic fixtures. */
+import {farmRotationSwaps,rotationDifferences,rotationSwap} from "../lib/wow/gear/rotationSwaps.ts";
 import assert from 'node:assert/strict';
-import { auctionGearResults, recommendedAuctionGearResult, auctionGearResultMatchesIntent } from '../lib/wow/auctionGearResult.ts';
+import { auctionRotationReading, auctionGearResults, recommendedAuctionGearResult, auctionGearResultMatchesIntent } from '../lib/wow/auctionGearResult.ts';
 const comparison = (gain, significant = true) => ({baselineDps:1000,candidateDps:1000+gain,deltaDps:gain,deltaPercent:gain/10,uncertainty:{significant,marginDps:5}});
 const purchase = id => ({auctionId:id,itemId:id,name:`Synthetic ${id}`,slotType:'HEAD',variantKey:'exact',itemLevel:1,lotCostCopper:100,quantity:1});
 const enhanced = (key,gain,itemsCopper,gemsCopper,extra={}) => ({label:key,configuration:{key,slots:[],consumables:[{itemId:10,kind:'gem',quantity:2,quotedCopper:gemsCopper}],itemsCopper,totalCopper:gemsCopper===null?null:itemsCopper+gemsCopper,fullyEnhanced:true,status:'priced',...extra},comparison:comparison(gain),purchases:[purchase(Number(key))],consumableNames:{}});
@@ -40,3 +41,24 @@ const intent={budgetGold:'1',objective:'value',selectedSlots:['HEAD','NECK'],sce
 const recovered={budgetCopper:10000,objective:'value',selectedSlots:['NECK','HEAD'],scenario:'single-target',fightLengthSeconds:120,targets:1};
 assert(auctionGearResultMatchesIntent(intent,recovered));assert(!auctionGearResultMatchesIntent(intent,{...recovered,objective:'dps'}));assert(!auctionGearResultMatchesIntent(intent,{...recovered,objective:undefined}));assert(auctionGearResultMatchesIntent({...intent,objective:'dps'},{...recovered,objective:undefined}));assert(!auctionGearResultMatchesIntent(intent,{...recovered,budgetCopper:20000}));assert(!auctionGearResultMatchesIntent(intent,{...recovered,selectedSlots:['HEAD']}));assert(!auctionGearResultMatchesIntent(intent,{...recovered,targets:2}));
 console.log('Auction selected-result cost, objective, uncertainty and recovery contracts passed.');
+
+const reading = auctionRotationReading({...assembly, objective:"value"});
+assert.equal(reading.cost,300);
+assert.equal(reading.dps,1060);
+const label=s=>s.slot?"Head · "+s.description:s.description;
+assert.deepEqual(reading.changes.map(label),["Head · Synthetic 2 (1)","2 × #10"]);
+const other=structuredClone(assembly);
+other.enhancementOptimization.recommendations[0].purchases[0].variantKey="other";
+const variants=auctionRotationReading({...other,objective:"value"}).changes;
+assert.deepEqual(rotationDifferences(reading.changes,variants,label,"different variant"),["Head · Synthetic 2 (1) (different variant)"]);
+const renamed=reading.changes.map(s=>({...s,description:"another translation"}));
+assert.deepEqual(rotationDifferences(reading.changes,renamed,label,"variant"),[]);
+const target={slotType:"HEAD",itemId:2,itemLevel:100,name:"Synthetic"};
+const farm=opts=>farmRotationSwaps({items:[{target,...opts}]});
+assert.notEqual(farm({variantKey:"a"})[0].key,farm({variantKey:"b"})[0].key);
+assert.equal(farm({auctionId:4})[0].key,farm({auctionId:5})[0].key);
+assert.notEqual(farm({target:{...target,imported:{gemIds:[8]}}})[0].key,farm({target:{...target,imported:{gemIds:[9]}}})[0].key);
+assert.equal(farm({target:{...target,bonusIds:[9,10]}})[0].key,farm({target:{...target,bonusIds:[10,9]}})[0].key);
+const identical=rotationSwap("HEAD","Test",1);
+assert.deepEqual(rotationDifferences([identical,identical],[identical],label,"variant"),["− Head · Test"]);
+assert.equal(auctionRotationReading({...assembly, objective:"dps"}).dps,1100);
