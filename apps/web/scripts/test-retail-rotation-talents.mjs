@@ -15,6 +15,10 @@ const policy=ability=>parseCombatPolicy({version:1,edition:"retail",spec,mode:"s
 assert.equal(conflictsWithRetailBuild(undefined,code),false);
 assert.equal(conflictsWithRetailBuild(policy("bloodthirst"),code),false);
 const stale=policy("avatar");
+// The same choice override as TestFuryAvatarTalent, with the verified tree hash.
+const learned=code.replace("MmZmZzYm","MmZmZxYm");
+assert.deepEqual(missingRetailButtons(spec,learned),[]);
+assert.equal(conflictsWithRetailBuild(stale,learned),false);
 assert.equal(conflictsWithRetailBuild(stale,code),true);
 assert.equal(conflictsWithRetailBuild({...stale,rules:[...policy("bloodthirst").rules,...stale.rules]},code),true);
 await assert.rejects(createAuctionGearContextFromSnapshot({combatPolicy:stale},{playableClass:{id:1}},

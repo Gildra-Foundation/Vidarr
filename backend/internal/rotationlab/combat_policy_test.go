@@ -314,3 +314,45 @@ func TestFuryReplacementButtons(t *testing.T) {
 		})
 	}
 }
+
+// SimC overrides one choice node in the MID2 profile. Sending the same
+// policy directly to the worker tests engine readiness independently of web.
+func TestFuryAvatarTalent(t *testing.T) {
+	const withAvatar = "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDzMmZ2MzMzMDjZmZGzMzsMzMmZmZxYmBAAixy2ALgJYGmAzwGwMDjNAAYmhxYYMYM"
+	binary := os.Getenv("GILDRA_ROTATION_SIMC")
+	if binary == "" {
+		t.Skip("set GILDRA_ROTATION_SIMC for native MID2 checks")
+	}
+	e := SimCEngine{binary: binary, auctionBinary: binary, profileDir: "profiles", iterations: 100, timeout: 30 * time.Second}
+	for _, tc := range []struct {
+		name, loadout     string
+		learned, selected bool
+	}{
+		{"unlearned", "", false, true},
+		{"learned", withAvatar, true, true},
+		{"disabled", withAvatar, true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			i := furyInput("avatar", "bloodthirst")
+			if !tc.selected {
+				i.CombatPolicy.Rules = i.CombatPolicy.Rules[1:]
+			}
+			i.Armory = nil
+			i.TalentLoadout = tc.loadout
+			i.Precision = ""
+			result, err := e.run(context.Background(), i)
+			if err != nil {
+				t.Fatal(err)
+			}
+			p := result.Sim.Players[0]
+			counts := map[string]float64{}
+			for _, s := range p.Stats {
+				counts[s.Name] = s.NumExecutes.Mean
+			}
+			t.Logf("%.2f DPS avatar %.2f bloodthirst %.2f", p.CollectedData.DPS.Mean, counts["avatar"], counts["bloodthirst"])
+			if counts["bloodthirst"] == 0 || (counts["avatar"] > 0) != (tc.learned && tc.selected) {
+				t.Fatal("Avatar execution mismatch")
+			}
+		})
+	}
+}
