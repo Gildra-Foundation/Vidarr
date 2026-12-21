@@ -5,6 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {mkdtempSync,rmSync} from "node:fs";
 import assert from "node:assert/strict";
+import {gearOwner} from "../lib/wow/gear/owner.ts";
 import {saveReplay} from "../lib/wow/gear/rotationReplay.ts";
 import {auctionGearProfileFingerprint} from "../lib/wow/auctionGearFingerprint.ts";
 const dir=mkdtempSync(join(tmpdir(),"replay-route-"));
@@ -29,11 +30,14 @@ try{
     rules:[{ability:"bloodthirst",conditions:[]}]};
   const calls=[];
   const engine="SimulationCraft test";
-  let release;
+  let release,holdNext;
   globalThis.fetch=async (url,options)=>{
     const payload=JSON.parse(options.body);
     calls.push(payload);
-    if(calls.length===1)await new Promise(resolve=>{release=resolve;});
+    if(calls.length===1||holdNext){
+      holdNext=false;
+      await new Promise(resolve=>{release=resolve;});
+    }
     const dps=payload.armory.equipment.marker+(payload.combatPolicy?100:0);
     return Response.json({engine,iterations:750,dpsMean:dps,dps,dpsError:5,confidence:95},{headers:{"x-gildra-engine":"simulationcraft"}});
   };
@@ -67,7 +71,42 @@ try{
       [["native",1],["native",2],["gear-policy",1],["gear-policy",2]]);
   }
   assert.equal(calls.length,8);
-  console.log("Auction and farm paired replay, isolation, snapshots and concurrency passed");
+  const account=randomUUID();
+  const stable=gearOwner({battleNetAccessToken:actor,farmAccount:account});
+  const saveFarm=(key,n)=>saveReplay(key,{source:"farm",spec:policy.spec,engine,characterSlug:"fixture",
+    fingerprint:auctionGearProfileFingerprint(snapshot),equipment:{marker:n},changes:[{slot:"neck",itemId:n}],
+    encounter:{scenario:"single-target",fightLengthSeconds:120,targets:1,combatPolicy:n===2?policy:undefined}});
+  const old=saveFarm(stable,1);
+  const renewed={battleNetAccessToken:randomUUID(),farmAccount:account};
+  const fresh=saveFarm(gearOwner(renewed),2);
+  const repeat=(session,ids=[old,fresh])=>{
+    state.session=session;
+    return POST(new Request("http://localhost/api/wow/gear-replay",{method:"POST",body:JSON.stringify(ids)}));
+  };
+  assert.equal((await repeat({farmAccount:account})).status,401);
+  assert.equal((await repeat({...renewed,farmAccount:randomUUID()})).status,409);
+  assert.equal((await repeat({battleNetAccessToken:renewed.battleNetAccessToken})).status,409);
+  assert.equal((await repeat(renewed,[saveFarm(owner,1),fresh])).status,409);
+  assert.equal(calls.length,8);
+  holdNext=true;
+  const running=repeat(renewed);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal((await repeat({...renewed,battleNetAccessToken:randomUUID()})).status,429);
+  release();
+  const afterLogin=await running;
+  assert.equal(afterLogin.status,200);
+  assert.deepEqual((await afterLogin.json()).rows.map(r=>r.dps),[[1,2],[101,102]]);
+  // An unexpired token-scoped receipt from before the migration is still usable in that session.
+  assert.equal((await repeat({battleNetAccessToken:actor,farmAccount:account},[saveFarm(owner,1),fresh])).status,200);
+  assert.equal(calls.length,16);
+  const now=Date.now;
+  try {
+    const future=now()+3600001;
+    Date.now=()=>future;
+    assert.equal((await repeat(renewed)).status,409);
+    assert.equal(calls.length,16);
+  } finally {Date.now=now;}
+  console.log("Auction and farm replay, renewed login, isolation, expiry, snapshots and concurrency passed");
 }finally{
   globalThis.fetch=original;
   hooks.deregister();

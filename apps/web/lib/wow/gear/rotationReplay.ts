@@ -27,11 +27,12 @@ export function saveReplay(owner:string,receipt:Receipt){
   if(archive(owner,id)?.save({...receipt,compiler:gearPolicyCompiler,until:Date.now()+3600000}))return id;
 }
 
-export function readReplays(owner:string,ids:unknown){
+export function readReplays(owner:string,ids:unknown,tokenOwner?:string){
   if(!owner||!Array.isArray(ids)||ids.length!==2||ids[0]===ids[1]||
       !ids.every(key=>typeof key==="string"&&/^[a-f0-9]{64}$/.test(key)))throw new Error("invalid_pair");
   const pair=ids.map((key):Receipt=>{
-    const row=archive(owner,key)?.read();
+    const row=archive(owner,key)?.read() ??
+      (tokenOwner&&tokenOwner!==owner ? archive(tokenOwner,key)?.read() : undefined);
     if(!(row?.until>Date.now()) || (row.encounter?.combatPolicy && row.compiler!==gearPolicyCompiler))throw new Error("expired_pair");
     return {...row,encounter:parseAuctionGearEncounter(row.encounter)};
   });

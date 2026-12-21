@@ -1,4 +1,4 @@
-import {createHash} from "node:crypto";
+import {gearOwner} from "@/lib/wow/gear/owner";
 import {auth} from "@/auth";
 import {getBattleNetCharacterBySlug} from "@/lib/wow/battleNetCharacters";
 import {getBattleNetSimulationSnapshot} from "@/lib/wow/battleNetCharacterDetails";
@@ -11,9 +11,12 @@ export async function POST(request:Request){
   if(request.headers.get("sec-fetch-site")==="cross-site"||
     (origin&&(!URL.canParse(origin)||new URL(origin).host!==(request.headers.get("x-forwarded-host")??request.headers.get("host")))))
     return reply({error:"cross_site_blocked"},403);
-  const token=(await auth())?.battleNetAccessToken;
+  const session=await auth();
+  const token=session?.battleNetAccessToken;
   if(!token)return reply({error:"session_expired"},401);
-  const owner=createHash("sha256").update("battle-net:"+token).digest("hex");
+  const owner=gearOwner(session)!;
+  // Auction searches and older farm receipts use the current token's scope.
+  const tokenOwner=gearOwner({battleNetAccessToken:token});
   if(pending.has(owner))return reply({error:"busy"},429);
   pending.add(owner);
   try{
@@ -26,7 +29,7 @@ export async function POST(request:Request){
       if(text.length+value.length>512)return reply({error:"invalid_pair"},413);
       text+=Buffer.from(value).toString("ascii");
     }
-    const pair=readReplays(owner,JSON.parse(text));
+    const pair=readReplays(owner,JSON.parse(text),tokenOwner);
     const character=await getBattleNetCharacterBySlug(token,"en",pair[0].characterSlug,request.signal,{cache:"no-store"});
     if(!character)return reply({error:"character_not_found"},404);
     const armory=await getBattleNetSimulationSnapshot(token,character,request.signal,{professions:pair[0].source==="auction"});

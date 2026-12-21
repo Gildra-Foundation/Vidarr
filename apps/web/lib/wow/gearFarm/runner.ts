@@ -364,7 +364,8 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   if (enhanced?.plans.length && !valid.some(p=>p.plan.consumables?.length)) enhanced.status = "unavailable";
   const replays=new Map<GearPlanSimulation,string>();
   if(confirmation.engine&&token&&!role&&confirmation.baseline){
-    const ownerKey=createHash("sha256").update("battle-net:"+token).digest("hex");
+    // Match persisted farm jobs across an account's renewed Battle.net session.
+    const ownerKey=owner??createHash("sha256").update("battle-net:"+token).digest("hex");
     const fingerprint=auctionGearProfileFingerprint(armory);
     for(const measurement of ranked?.finalists?.map(row=>row.measurement)??[confirmation.baseline]){
       const prepared=preparedByResult.get(measurement);
