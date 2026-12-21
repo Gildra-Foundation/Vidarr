@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { getBattleNetSimulationSnapshot } from "../lib/wow/battleNetCharacterDetails.ts";
+import { requestedFarmRules } from "../lib/wow/gearFarm/rules.ts";
 import { runGearFarmFromSnapshot } from "../lib/wow/gearFarm/runner.ts";
 import { getAuctionGearSearch } from "../lib/wow/auctionGearSearchStore.ts";
 import {
@@ -20,6 +21,9 @@ import {
 import { parseCombatPolicy } from "../lib/wow/gear/combatPolicy.ts";
 const mode = process.argv[2] ?? "loot";
 assert.ok(["loot", "auction", "combined"].includes(mode));
+const enhance = process.argv.includes("--enhanced");
+const raid = process.argv.includes("--raid");
+const locale = process.argv.includes("--ru") ? "ru" : "en";
 const fullMarket = process.argv.includes("--full-market");
 const worker = new URL(process.env.ROTATION_WORKER_URL);
 assert.ok(["localhost", "127.0.0.1"].includes(worker.hostname));
@@ -41,9 +45,14 @@ const token = (await auth.json()).access_token;
 const owner = createHash("sha256")
   .update("battle-net:" + token)
   .digest("hex");
+const realm = raid ? process.env.QA_PUBLIC_REALM : "eversong";
+const name = raid ? process.env.QA_PUBLIC_FURY?.toLowerCase() : "элкардия";
+assert.ok(realm && name);
 const response = await fetch(
-  "https://eu.api.blizzard.com/profile/wow/character/eversong/" +
-    encodeURIComponent("элкардия") +
+  "https://eu.api.blizzard.com/profile/wow/character/" +
+    encodeURIComponent(realm) +
+    "/" +
+    encodeURIComponent(name) +
     "?namespace=profile-eu&locale=en_GB",
   { signal, headers: { Authorization: "Bearer " + token } },
 );
@@ -127,8 +136,8 @@ const progress = ({ phase }) => {
   }
 };
 const common = {
-  characterSlug: "eu--eversong--элкардия",
-  locale: "en",
+  characterSlug: ["eu", realm, name].join("--"),
+  locale,
   scenario: "single-target",
   fightLengthSeconds: 60,
   targets: 1,
@@ -141,8 +150,17 @@ async function search() {
       {
         ...input,
         sources: mode,
+        ...(enhance ? { enhancementMode: "enhanced" } : {}),
+        ...(raid
+          ? {
+              raidDifficulty: "mythic",
+              excludedSources: requestedFarmRules()
+                .filter((r) => r.slug !== "venomous-abyss")
+                .map((r) => r.slug),
+            }
+          : {}),
         ...(mode === "combined"
-          ? { budgetGold: 10000, selectedSlots: ["NECK"] }
+          ? { budgetGold: 10000, selectedSlots: ["HEAD"] }
           : {}),
       },
       character,
@@ -167,12 +185,42 @@ async function search() {
       "instances",
       result.coverage.instancesChecked,
     );
+    console.log(
+      "exact variants",
+      result.coverage.exactVariants,
+      "market measured",
+      result.market?.measured,
+      "activities",
+      result.activities
+        .filter((a) => a.lootItemsChecked)
+        .map((a) => [
+          a.id,
+          a.lootSource ?? "catalog",
+          a.bosses.length,
+          a.targets.length,
+          a.variantsUnverified,
+        ]),
+    );
+    if (result.activities.some((a) => a.lootSource))
+      assert.equal(result.coverage.searchLimited, true);
+    if (enhance)
+      console.log(
+        "enhancements",
+        result.enhancementStatus,
+        result.coverage.enhancedSets,
+      );
+    if (raid) assert.equal(result.activities[0].journalInstanceId, 1320);
+    assert.ok(result.coverage.exactVariants > 0);
     if (mode === "loot")
       assert.ok(
         result.coverage.lootItemsChecked > 0,
         "No accessible loot in the published catalog",
       );
-    if (mode === "combined") assert.equal(result.market?.status, "available");
+    if (mode === "combined") {
+      assert.equal(result.market?.status, "available");
+      assert.ok(result.market.measured > 0);
+    }
+    if (enhance) assert.ok(result.coverage.enhancedSets > 0);
     assert.deepEqual(result.settings.combatPolicy, policy);
     return result;
   }
