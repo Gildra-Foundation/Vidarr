@@ -1,0 +1,28 @@
+diff --git a/engine/dbc/sc_data.cpp b/engine/dbc/sc_data.cpp
+index eb3b25c..850119e 100644
+--- a/engine/dbc/sc_data.cpp
++++ b/engine/dbc/sc_data.cpp
+@@ -590,8 +590,9 @@ spell_data_t* custom_dbc_data_t::get_mutable_spell( unsigned spell_id )
+
+ const spell_data_t* custom_dbc_data_t::find_spell( unsigned spell_id ) const
+ {
+-  auto spell = range::find( spells_, spell_id, &spell_data_t::id );
+-  if ( spell != spells_.end() )
++  auto spell = std::lower_bound( spells_.begin(), spells_.end(), spell_id,
++    []( const spell_data_t* s, unsigned id ) { return s->id() < id; } );
++  if ( spell != spells_.end() && ( *spell )->id() == spell_id )
+     return *spell;
+   return nullptr;
+ }
+@@ -599,7 +600,10 @@ const spell_data_t* custom_dbc_data_t::find_spell( unsigned spell_id ) const
+ void custom_dbc_data_t::add_spell( spell_data_t* spell )
+ {
+   assert( find_spell( spell->id() ) == nullptr );
+-  spells_.push_back( spell );
++  // Spell IDs are immutable. Keep the pointer index sorted as chains are cloned.
++  auto pos = std::lower_bound( spells_.begin(), spells_.end(), spell->id(),
++    []( const spell_data_t* s, unsigned id ) { return s->id() < id; } );
++  spells_.insert( pos, spell );
+ }
+
+ spelleffect_data_t* custom_dbc_data_t::get_mutable_effect( unsigned effect_id )

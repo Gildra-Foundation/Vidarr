@@ -1,0 +1,95 @@
+import { gearNumbers, numericField, symbols } from "./auctionGearCore";
+import { candidateLoadoutItem } from "./gearSimulation";
+import { ignoresItemContext, supportedAuctionModifiers, validAuctionItemContext } from "./gearItemModifiers";
+import type { AuctionEffectGroup } from "./auctionGearEffects";
+import type { AuctionGearOption } from "./auctionGearTypes";
+
+const firstRingSlot = "FINGER_1", secondRingSlot = "FINGER_2";
+// Every socket bonus on a ring in this native revision. The table check in
+// verify-bare-ring-slots.py verifies that each program adds only stats.
+const statOnlyRingSocketBonuses = new Set([
+  2782, 3153, 3263, 3267, 3308, 3309, 3353, 3354, 3596, 3752, 3765, 4123, 4135, 4143, 4147, 4154,
+  4160, 4211, 4827, 4830, 4831, 4833, 4834, 4836, 4837, 4838, 4839, 4840, 5168, 5171, 5199, 5203,
+  5207, 5208, 5209, 5210, 5211, 5212, 5214, 5218, 5226, 5234, 5244, 5247, 5248, 5249, 5254, 5265, 5267,
+]);
+
+function bareRingIdentity(option: AuctionGearOption, engine: string) {
+  const candidate = option.candidate;
+  const variant = candidate.variants.find(row => row.key === option.variantKey);
+  const resolution = variant?.resolution;
+  const enhancements = resolution?.enhancements;
+  if (!Number.isSafeInteger(option.auctionId) || option.auctionId <= 0 ||
+      !Number.isSafeInteger(option.quantity) || option.quantity < 1 ||
+      !Number.isSafeInteger(option.costCopper) || option.costCopper <= 0 ||
+      option.id !== `${option.auctionId}:${candidate.slotType}:${option.variantKey}`) return;
+  if (option.customization || !candidate.constraints || candidate.constraints.setId || candidate.constraints.setName) return;
+  if (!variant || !Number.isInteger(variant.itemLevel) || variant.itemLevel <= 0 ||
+      !validAuctionItemContext(variant.contextId) || !supportedAuctionModifiers(variant.modifiers ?? []) ||
+      !Array.isArray(variant.bonusIds) || variant.bonusIds.length > 20 || !variant.bonusIds.every((id, i, bonuses) =>
+        Number.isInteger(id) && id > 0 && id <= 1_000_000 && (!i || id > bonuses[i - 1]))) return;
+  if (!resolution || resolution.engine !== engine ||
+      resolution.metadataVersion !== 3 || resolution.weapon || resolution.effects?.length ||
+      !Array.isArray(resolution.appliedStatsV1) || resolution.appliedStatsV1.length !== 46 ||
+      !resolution.appliedStatsV1.every(Number.isSafeInteger)) return;
+  // Local replacements receive gems only through customization, excluded above.
+  // The native loader can populate socket_bonus_stats before checking colors.
+  // Any such stats travel with their original item when both rings swap.
+  if (enhancements?.status !== "verified" || !Array.isArray(enhancements.socketColors) ||
+    enhancements.socketColors.length !== 3) return;
+  const constraints = Object.entries(candidateLoadoutItem(candidate)).filter(([key]) => key !== "slotType").sort(([a], [b]) => a.localeCompare(b));
+  const key = JSON.stringify([option.variantKey, variant.itemLevel, variant.contextId, variant.bonusIds, variant.modifiers, constraints,
+    resolution.appliedStatsV1, enhancements.socketColors, enhancements.socketBonusId, option.quantity, option.costCopper]);
+  return {key,fields:[candidate.itemId,candidate.inventoryType,candidate.itemClassId,candidate.itemSubclassId,
+    Number(resolution.nativeNoItemEffects===true || resolution.nativeIgnoredRingUseV1===true),
+    Number(!variant.bonusIds.length && (variant.modifiers ?? []).every(modifier=>modifier.type===28)),
+    Number(Array.isArray(resolution.effects) && !resolution.effects.length),
+    enhancements.socketCount,enhancements.socketBonusId,Number(statOnlyRingSocketBonuses.has(enhancements.socketBonusId ?? -1)),
+    enhancements.requiredProfessionId,...enhancements.socketColors].map(x=>numericField(x as number))};
+}
+
+/** Two bare local rings give the pinned Fury actor the same integer stat sum and
+ * average level in either orientation. Neither registers an effect, gem or set
+ * bonus. Keep the physical receipt preferred by observeAuctionEquipment.
+ * A proof only spans other slots when neither can consume the selected lots. */
+export function auctionRingMirrorOrder(groups: AuctionEffectGroup[][], slots: string[], engine: string, specId: number) {
+  const left = slots.indexOf(firstRingSlot), right = slots.indexOf(secondRingSlot);
+  if (specId !== 72 || !ignoresItemContext(engine) || left < 0 || right <= left) return;
+  const shared: number[] = [];
+  for (const [i,axis] of groups.entries()) if (i!==left && i!==right)
+    for (const group of axis) for (const option of group.options) shared.push(numericField(option.auctionId));
+  const rows:number[] = [];
+  const identity = symbols<string>();
+  const write = (axis: number) => {
+    for (const group of groups[axis]) {
+      rows.push(group.options.length);
+      for (const option of group.options) {
+        const ring=bareRingIdentity(option,engine);
+        rows.push(numericField(option.auctionId),numericField(option.costCopper));
+        if (ring) rows.push(1+identity(ring.key),...ring.fields);
+        else rows.push(...Array(15).fill(0));
+      }
+    }
+  };
+  write(left);
+  const split=rows.length;
+  write(right);
+  const pairs=gearNumbers(47,new Float64Array(rows),[specId,Number(ignoresItemContext(engine)),split,...shared],
+    3*Math.min(groups[left].length,groups[right].length));
+  if (!pairs.length) return;
+  const leftRank: number[]=[],rightRank: number[]=[], byLot=new Map<number,number>();
+  for (let i=0;i<pairs.length;i+=3) {
+    leftRank[pairs[i]]=rightRank[pairs[i+1]]=i+1;
+    byLot.set(pairs[i+2],i+1);
+  }
+  const empty=new Float64Array(0);
+  const skip=(a?:number,b?:number)=>!!(a && b && gearNumbers(48,empty,[a,b],1)[0]);
+  return {
+    left,axis:right,leftRank,rightRank,
+    skips(cursor:number[]) { return skip(leftRank[cursor[left]],rightRank[cursor[right]]); },
+    skipsReceipt(options:AuctionGearOption[]) {
+      const a=options.find(o=>o.candidate.slotType===firstRingSlot);
+      const b=options.find(o=>o.candidate.slotType===secondRingSlot);
+      return skip(a && byLot.get(a.auctionId),b && byLot.get(b.auctionId));
+    },
+  };
+}

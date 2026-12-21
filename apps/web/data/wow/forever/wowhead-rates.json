@@ -1,0 +1,162 @@
+{
+  "blackrock-depths": {
+    "9042/11755": {
+      "href": "https://www.wowhead.com/forever/item=11755/vereks-collar",
+      "percent": 31.0
+    },
+    "9042/22242": {
+      "href": "https://www.wowhead.com/forever/item=22242/vereks-leash",
+      "percent": 31.69
+    }
+  },
+  "dire-maul": {
+    "14349/18354": {
+      "href": "https://www.wowhead.com/forever/item=18354/pimgibs-collar",
+      "percent": 37.07
+    }
+  },
+  "hall-of-thanes": {
+    "261316/270230": {
+      "href": "https://www.wowhead.com/forever/item=270230/kindlegem-girdle",
+      "percent": 31.85
+    },
+    "261316/270231": {
+      "href": "https://www.wowhead.com/forever/item=270231/flamefist-grips",
+      "percent": 32.68
+    },
+    "261316/271095": {
+      "href": "https://www.wowhead.com/forever/item=271095/fang-of-magmatus",
+      "percent": 35.47
+    }
+  },
+  "scholomance": {
+    "10506/13955": {
+      "href": "https://www.wowhead.com/forever/item=13955/stoneform-shoulders",
+      "percent": 22.76
+    },
+    "10506/13956": {
+      "href": "https://www.wowhead.com/forever/item=13956/clutch-of-andros",
+      "percent": 18.71
+    },
+    "10506/13957": {
+      "href": "https://www.wowhead.com/forever/item=13957/gargoyle-slashers",
+      "percent": 18.48
+    },
+    "10506/13960": {
+      "href": "https://www.wowhead.com/forever/item=13960/heart-of-the-fiend",
+      "percent": 18.96
+    },
+    "10506/13967": {
+      "href": "https://www.wowhead.com/forever/item=13967/windreaver-greaves",
+      "percent": 18.48
+    },
+    "10506/13969": {
+      "href": "https://www.wowhead.com/forever/item=13969/loomguard-armbraces",
+      "percent": 19.26
+    },
+    "10506/13983": {
+      "href": "https://www.wowhead.com/forever/item=13983/gravestone-war-axe",
+      "percent": 24.14
+    },
+    "10506/14024": {
+      "href": "https://www.wowhead.com/forever/item=14024/frightalon",
+      "percent": 23.5
+    },
+    "10506/16734": {
+      "href": "https://www.wowhead.com/forever/item=16734/boots-of-valor",
+      "percent": 22.19
+    },
+    "10508/13314": {
+      "href": "https://www.wowhead.com/forever/item=13314/alannas-embrace",
+      "percent": 2.02
+    },
+    "10508/14340": {
+      "href": "https://www.wowhead.com/forever/item=14340/freezing-lich-robes",
+      "percent": 14.29
+    },
+    "10508/14502": {
+      "href": "https://www.wowhead.com/forever/item=14502/frostbite-girdle",
+      "percent": 14.55
+    },
+    "10508/14525": {
+      "href": "https://www.wowhead.com/forever/item=14525/boneclenched-gauntlets",
+      "percent": 14.41
+    },
+    "10508/16689": {
+      "href": "https://www.wowhead.com/forever/item=16689/magisters-mantle",
+      "percent": 17.46
+    },
+    "10508/18694": {
+      "href": "https://www.wowhead.com/forever/item=18694/shadowy-mail-greaves",
+      "percent": 15.14
+    },
+    "10508/18695": {
+      "href": "https://www.wowhead.com/forever/item=18695/spellbound-tome",
+      "percent": 15.54
+    }
+  },
+  "stratholme": {
+    "11120/276419": {
+      "href": "https://www.wowhead.com/forever/item=276419/lightcrest-hammer",
+      "percent": 31.46
+    }
+  },
+  "the-deadmines": {
+    "642/1937": {
+      "href": "https://www.wowhead.com/forever/item=1937/buzz-saw",
+      "percent": 29.32
+    },
+    "642/2169": {
+      "href": "https://www.wowhead.com/forever/item=2169/buzzer-blade",
+      "percent": 29.62
+    },
+    "642/285292": {
+      "href": "https://www.wowhead.com/forever/item=285292/dull-sawblade",
+      "percent": 28.29
+    }
+  },
+  "the-drowned-city": {
+    "260243/274608": {
+      "href": "https://www.wowhead.com/forever/item=274608/maw-of-minloth",
+      "percent": 32.8
+    },
+    "260243/274609": {
+      "href": "https://www.wowhead.com/forever/item=274609/serpentbane-crown",
+      "percent": 34.17
+    },
+    "260243/274610": {
+      "href": "https://www.wowhead.com/forever/item=274610/ritual-binders-gloves",
+      "percent": 32.95
+    },
+    "263886/274611": {
+      "href": "https://www.wowhead.com/forever/item=274611/robe-of-the-drowned",
+      "percent": 32.52
+    },
+    "263886/274612": {
+      "href": "https://www.wowhead.com/forever/item=274612/waterlogged-burial-shroud",
+      "percent": 32.77
+    },
+    "263886/274615": {
+      "href": "https://www.wowhead.com/forever/item=274615/heart-of-the-primeval",
+      "percent": 34.69
+    }
+  },
+  "uldaman": {
+    "6907/9394": {
+      "href": "https://www.wowhead.com/forever/item=9394/horned-viking-helmet",
+      "percent": 43.41
+    },
+    "6907/9398": {
+      "href": "https://www.wowhead.com/forever/item=9398/worn-running-boots",
+      "percent": 40.64
+    },
+    "6908/9403": {
+      "href": "https://www.wowhead.com/forever/item=9403/battered-viking-shield",
+      "percent": 42.69
+    },
+    "6908/9404": {
+      "href": "https://www.wowhead.com/forever/item=9404/olafs-all-purpose-shield",
+      "percent": 45.09
+    }
+  }
+}

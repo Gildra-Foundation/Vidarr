@@ -1,0 +1,66 @@
+package main
+
+import (
+	"encoding/json"
+	"github.com/wowsims/forever/sim/core"
+	"os"
+	"testing"
+)
+
+// Offline upper limit on reuse. A passive item may still have ID consumers
+// in a specific rotation. No service is allowed to trust this projection.
+func passive(v core.Item, slot int) bool {
+	if slot >= 12 || v.ID <= 0 || v.SetID != 0 || v.SetName != "" || v.TempEnchant != 0 ||
+		v.WeaponImbue != 0 || len(v.ItemEffects) != 0 || core.HasItemEffect(v.ID) ||
+		len(v.PseudoStats) != 0 || len(v.RandomSuffix.PseudoStats) != 0 ||
+		len(v.ScalingOptions) != 1 || v.ScalingOptions[0] == nil {
+		return false
+	}
+	p := v.ScalingOptions[0]
+	if len(p.WeaponSkills) > 0 || len(p.AreaStats) > 0 || len(p.MobTypeStats) > 0 {
+		return false
+	}
+	e := v.Enchant
+	return !core.HasEnchantEffect(e.EffectID) && len(e.PseudoStats) == 0 &&
+		e.WeaponDamage == 0 && e.ProcKind == 0 && len(e.EnchantEffects) == 0
+}
+
+func exportStates(t *testing.T) {
+	path := os.Getenv("STATE_INPUT")
+	if path == "" {
+		return
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rows [][]core.ItemSpec
+	if err = json.Unmarshal(raw, &rows); err != nil {
+		t.Fatal(err)
+	}
+	var result []any
+	for _, spec := range rows {
+		var eq core.Equipment
+		if len(spec) != len(eq) {
+			t.Fatal("shape")
+		}
+		for i, row := range spec {
+			if row.ID == 0 {
+				continue
+			}
+			v := core.NewItem(row)
+			eq[i] = v
+			if passive(v, i) {
+				spec[i] = core.ItemSpec{ID: -int32(v.Type), RandomSuffix: int32(v.ArmorType)}
+			}
+		}
+		result = append(result, []any{spec, eq.Stats(0)})
+	}
+	out, err := json.Marshal(result)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(path+".states", out, 0600); err != nil {
+		t.Fatal(err)
+	}
+}

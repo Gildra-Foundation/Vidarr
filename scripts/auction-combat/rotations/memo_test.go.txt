@@ -1,0 +1,36 @@
+package core
+
+import (
+	"github.com/wowsims/forever/sim/core/proto"
+	"testing"
+	"time"
+)
+
+func TestCompiledLeafMemo(t *testing.T) {
+	sim := &Simulation{Environment: &Environment{}, Duration: 100}
+	u := &Unit{}
+	for _, lhs := range []APLValue{&APLValueNumberTargets{}, &APLValueCurrentRage{unit: u}, &APLValueRemainingTime{}} {
+		for _, op := range []proto.APLValueCompare_ComparisonOperator{
+			proto.APLValueCompare_OpGt, proto.APLValueCompare_OpLe, proto.APLValueCompare_OpGe, proto.APLValueCompare_OpLt, proto.APLValueCompare_OpEq, proto.APLValueCompare_OpNe} {
+			for k := 0; k < 8; k++ {
+				cmp := &APLValueCompare{op: op, lhs: lhs, rhs: &APLValueConst{intVal: int32(k), durationVal: time.Duration(k), floatVal: float64(k)}}
+				a := APLAction{condition: &APLValueNot{val: cmp}}
+				a.compileBranches()
+				for i := 0; i < 500; i++ {
+					if i%100 == 0 {
+						sim.currentSeed++
+						sim.Duration += 2
+					}
+					sim.CurrentTime = sim.Duration - time.Duration((i/2)%10)
+					sim.Encounter.ActiveTargets = make([]*Target, (i/3)%9)
+					u.currentRage = float64((i/5)%20) / 2
+					for j := 0; j < 2; j++ {
+						if a.evaluateBranches(sim) == cmp.GetBool(sim) {
+							t.Fatal(lhs.Type(), op, k, i, j)
+						}
+					}
+				}
+			}
+		}
+	}
+}

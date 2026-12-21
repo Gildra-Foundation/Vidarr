@@ -1,0 +1,34 @@
+--- a/engine-rs/src/config.rs
++++ b/engine-rs/src/config.rs
+@@ -744,6 +744,15 @@
+         let t = self.t;
+         let applied = &mut self.item_effects_applied;
+         let unresolved = &mut self.item_effects_unresolved;
++        if item.id == Some(18383) && effect == "Equip: Force Imbued (1302248)" {
++            self.item_procs.push(ItemProc {
++                name: "Force Imbued".into(), trigger: "force_imbued".into(), kind: "damage".into(),
++                amount: Some(2.0), school: Some("arcane".into()), chance: Some(1.0),
++                item_id: item.id, item_index: Some(idx), ..Default::default()
++            });
++            applied.push(json!({"item":item.name,"effect":effect,"proc_model":"force_imbued"}));
++            return;
++        }
+         // Only the verified Forever projection carries this marker. Leave old presets intact.
+         // The adapter verifies the item, a non-orc target and the exact melee-only preset.
+         if item.id == Some(22321) && effect == "Equip: Flame Lash (27656)" {
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -1030,6 +1030,13 @@
+             self.add_debuff("Spider's Kiss", 10.0, None);
+         }
+         for proc in &c.item_procs {
++            if proc.trigger == "force_imbued" && proc.item_id == Some(18383) {
++                let label = "Item - Force Imbued";
++                let (out, mult) = self.spell_outcome(label, "arcane", true);
++                self.row(label).casts += 1.0;
++                self.deal(label, 2.0, "arcane", "spell", false, false, 1.0, 0.0, out, mult);
++                continue;
++            }
+             if proc.trigger == "weapon" {
+                 // Python: `item is not hand_item` – the proc's source item must be the swinging weapon.
+                 let same = match (proc.item_id, hand_item) { (Some(pid), Some(h)) => h.id == Some(pid), _ => false };

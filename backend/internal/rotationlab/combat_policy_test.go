@@ -1,0 +1,134 @@
+package rotationlab
+
+import (
+	"context"
+	"encoding/json"
+	"os"
+	"strings"
+	"testing"
+	"time"
+)
+
+func furyInput(keys ...string) SimulationInput {
+	p := &CombatPolicy{Edition: "retail", Version: 1, Spec: "fury-warrior", Mode: "priority"}
+	for _, key := range keys {
+		p.Rules = append(p.Rules, CombatRule{Ability: key, Conditions: []CombatCondition{}})
+	}
+	return SimulationInput{Spec: p.Spec, Scenario: "single-target", Targets: 1, FightLengthSeconds: 120,
+		ActionListMode: ActionListModePolicy, CombatPolicy: p,
+		Armory:        &ArmorySnapshot{Profile: json.RawMessage("{}"), Specializations: json.RawMessage("{}"), Equipment: json.RawMessage("{}")},
+		TalentLoadout: strings.Repeat("A", 30), Precision: auctionCandidatePrecision, marketCombat: true, auctionWeights: true}
+}
+
+func TestGearPolicyRejectsMutations(t *testing.T) {
+	input := furyInput("bloodthirst", "whirlwind")
+	if err := ValidateInput(input); err != nil {
+		t.Fatal(err)
+	}
+	for _, change := range []func(*SimulationInput){
+		func(i *SimulationInput) { i.CombatPolicy = nil },
+		func(i *SimulationInput) { i.ActionListMode = ActionListModeNative },
+		func(i *SimulationInput) { i.CombatPolicy.Rules = nil },
+		func(i *SimulationInput) { i.CombatPolicy.Edition = "forever" },
+		func(i *SimulationInput) { i.Spec = "arms-warrior" },
+		func(i *SimulationInput) { i.CombatPolicy.Rules[0].Ability = "whirlwind" },
+		func(i *SimulationInput) { i.CombatPolicy.Rules[0].Ability = "bloodthirst,if=1" },
+		func(i *SimulationInput) {
+			i.CombatPolicy.Rules[0].Conditions = []CombatCondition{{Kind: "rage", Op: "gte", Value: json.RawMessage("101")}}
+		},
+	} {
+		mutated := furyInput("bloodthirst", "whirlwind")
+		change(&mutated)
+		if ValidateInput(mutated) == nil {
+			t.Fatalf("accepted mutation %+v", mutated)
+		}
+	}
+	e := SimCEngine{auctionBinary: "simc", warmup: &auctionWarmup{}}
+	owner := strings.Repeat("a", 64)
+	k, ok := e.warmKey(owner, input)
+	reverse, ok2 := e.warmKey(owner, furyInput("whirlwind", "bloodthirst"))
+	if !ok || !ok2 || k == reverse {
+		t.Fatal("warmup ignored policy")
+	}
+}
+
+func TestGearPolicySimC(t *testing.T) {
+	binary := os.Getenv("GILDRA_ROTATION_SIMC")
+	if binary == "" {
+		t.Skip("set GILDRA_ROTATION_SIMC for native MID2 checks")
+	}
+	e := SimCEngine{binary: binary, auctionBinary: binary, profileDir: "profiles", iterations: 100, timeout: 30 * time.Second}
+	means := map[string]float64{}
+	for _, name := range []string{"native", "bloodthirst", "raging-blow", "set", "condition"} {
+		i := furyInput("bloodthirst", "raging-blow", "rampage", "whirlwind")
+		p := i.CombatPolicy
+		switch name {
+		case "native":
+			i.ActionListMode = ActionListModeNative
+			i.CombatPolicy = nil
+		case "raging-blow":
+			p.Rules[0], p.Rules[1] = p.Rules[1], p.Rules[0]
+		case "set":
+			p.Mode = "set"
+			p.Trinkets = true
+			p.Consumables = true
+			p.Buffs = []string{"raid"}
+			p.Rules = append(p.Rules, CombatRule{Ability: "recklessness"}, CombatRule{Ability: "avatar"}, CombatRule{Ability: "execute"})
+			i.Scenario = "aoe"
+			i.Targets = 3
+		case "condition":
+			p.Rules[0].Conditions = []CombatCondition{{Kind: "targets", Op: "gte", Value: json.RawMessage("3")}}
+		}
+		if err := ValidateInput(i); err != nil {
+			t.Fatal(err)
+		}
+		// Use the sanitized public MID2 player instead of any private account.
+		i.Armory = nil
+		i.TalentLoadout = ""
+		i.Precision = ""
+		start := time.Now()
+		result, err := e.run(context.Background(), i)
+		if err != nil {
+			t.Fatal(err)
+		}
+		player := result.Sim.Players[0]
+		data := player.CollectedData
+		counts := map[string]float64{}
+		for _, s := range player.Stats {
+			counts[s.Name] = s.NumExecutes.Mean
+		}
+		means[name] = data.DPS.Mean
+		t.Logf("%s %.3f ± %.3f SE, %v, bloodthirst %.2f raging_blow %.2f", name, data.DPS.Mean, data.DPS.MeanStdDev, time.Since(start), counts["bloodthirst"], counts["raging_blow"])
+		if counts["auto_attack_mh"] == 0 || data.DPS.Mean <= 0 {
+			t.Fatal("missing melee")
+		}
+		if name == "bloodthirst" || name == "raging-blow" {
+			if len(data.ActionSequence) < 2 || data.ActionSequence[1].Name != strings.ReplaceAll(name, "-", "_") {
+				t.Fatal("wrong opener")
+			}
+			for _, k := range []string{"recklessness", "execute", "potion", "flask", "food", "augmentation"} {
+				if counts[k] != 0 {
+					t.Fatal("unexpected action", k)
+				}
+			}
+		}
+		if name == "set" && (counts["potion"] == 0 || counts["recklessness"] == 0) {
+			t.Fatal("missing cooldown")
+		}
+		if name == "condition" && counts["bloodthirst"] != 0 {
+			t.Fatal("ignored target count")
+		}
+		i.Precision = auctionCandidatePrecision
+		payload, err := e.runReport(context.Background(), i, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		rows, err := parseSimulationBatch(payload, 1, 100)
+		if err != nil || rows[0].DPSMean != data.DPS.Mean {
+			t.Fatalf("auction measurement mismatch %v %v", rows, err)
+		}
+	}
+	if means["bloodthirst"] == means["raging-blow"] {
+		t.Fatal("priority ignored")
+	}
+}

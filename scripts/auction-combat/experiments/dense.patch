@@ -1,0 +1,50 @@
+--- a/sim/core/lanes_amd64.go
++++ b/sim/core/lanes_amd64.go
+@@ -42,0 +43,5 @@
++type seedStream struct {
++	generator Rand
++	prefix    uint32
++	values    [8]uint32
++}
+@@ -44,2 +49,2 @@
+-	batch  seedBatch
+-	hashes map[string][8]uint32
++	batch   seedBatch
++	streams []seedStream
+@@ -55 +60 @@
+-	if w.hashes == nil || lane < 0 || lane >= 8 {
++	if w.streams == nil || lane < 0 || lane >= 8 {
+@@ -60,5 +64,0 @@
+-		if w.hashes == nil {
+-			w.hashes = make(map[string][8]uint32, len(sim.testRands))
+-		} else {
+-			clear(w.hashes)
+-		}
+@@ -66,0 +67,10 @@
++	// testRands is append-only. A new label may first appear mid-packet.
++	if len(w.streams) != len(sim.testRands) {
++		w.streams = w.streams[:0]
++		for label, rng := range sim.testRands {
++			w.streams = append(w.streams, seedStream{generator: rng, prefix: hash(label)})
++		}
++		w.fill()
++	} else if lane == 0 {
++		w.fill()
++	}
+@@ -71,7 +81,9 @@
+-	for label, rng := range sim.testRands {
+-		row, ok := w.hashes[label]
+-		if !ok {
+-			row = w.batch.hashLabel(label)
+-			w.hashes[label] = row
+-		}
+-		rng.Seed(int64(row[lane]))
++	for j := range w.streams {
++		s := &w.streams[j]
++		s.generator.Seed(int64(s.values[lane]))
++	}
++}
++func (w *randWindow) fill() {
++	for i := range w.streams {
++		s := &w.streams[i]
++		laneHash(&s.values, &w.batch.digits, w.batch.n, s.prefix)

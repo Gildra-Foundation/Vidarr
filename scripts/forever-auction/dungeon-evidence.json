@@ -1,0 +1,859 @@
+[
+  {
+    "slug": "ragefire-chasm",
+    "previous": "Bazzalan",
+    "id": 14151,
+    "npcId": 11518,
+    "boss": "Jergosh the Invoker",
+    "url": "https://azeroth.wiki/forever/items/chanting-blade",
+    "sha256": "ae51c188848d3531eec8d8e28bd9de9181637535e8890833b6b5729f742560ba",
+    "observations": {
+      "neverff": [
+        1574,
+        4857
+      ],
+      "recorder": [
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "slug": "the-deadmines",
+    "previous": "Sneed",
+    "id": 1937,
+    "npcId": 642,
+    "boss": "Sneed's Shredder",
+    "url": "https://azeroth.wiki/forever/items/buzz-saw",
+    "sha256": "b849470a107a4ad282b62bffd6dd0ecc1aea244a7555060a175dd5f1748cdbb2",
+    "observations": {
+      "recorder": [
+        3,
+        3
+      ]
+    }
+  },
+  {
+    "slug": "the-deadmines",
+    "previous": "Sneed",
+    "id": 2169,
+    "npcId": 642,
+    "boss": "Sneed's Shredder",
+    "url": "https://azeroth.wiki/forever/items/buzzer-blade",
+    "sha256": "f48d98346acabff4f1d1c26c2a0f1e823a06ad4cce625b84ad31f534a4703460",
+    "encounter": "https://azeroth.wiki/forever/dungeons/the-deadmines/sneed#tab=loot"
+  },
+  {
+    "slug": "the-deadmines",
+    "previous": "Sneed",
+    "id": 285292,
+    "npcId": 642,
+    "boss": "Sneed's Shredder",
+    "url": "https://azeroth.wiki/forever/items/dull-sawblade",
+    "sha256": "48c85bb504a457ceb4684dab4588a626d491d81223eb0845694e839d2a456e6d",
+    "encounter": "https://azeroth.wiki/forever/dungeons/the-deadmines/sneed#tab=loot"
+  },
+  {
+    "slug": "blackfathom-deeps",
+    "previous": "Geilhast",
+    "id": 273840,
+    "npcId": 6243,
+    "boss": "Gelihast",
+    "url": "https://azeroth.wiki/forever/items/cursed-murloc-eye",
+    "sha256": "625291d194831275aa1ffb19e567d3e852c8ef51d0f6731824a606ac04a45699",
+    "observations": {
+      "neverff": [
+        1893,
+        6011
+      ],
+      "recorder": [
+        1,
+        5
+      ]
+    }
+  },
+  {
+    "slug": "blackfathom-deeps",
+    "previous": "Geilhast",
+    "id": 6906,
+    "npcId": 6243,
+    "boss": "Gelihast",
+    "url": "https://azeroth.wiki/forever/items/algae-fists",
+    "sha256": "95a9e745d26e2c20206eed5789de6a5c7c81f4300ae5fcd4b8aea0836dc50c1a",
+    "observations": {
+      "neverff": [
+        1845,
+        6011
+      ],
+      "recorder": [
+        1,
+        5
+      ]
+    }
+  },
+  {
+    "slug": "blackfathom-deeps",
+    "previous": "Geilhast",
+    "id": 6905,
+    "npcId": 6243,
+    "boss": "Gelihast",
+    "url": "https://azeroth.wiki/forever/items/reef-axe",
+    "sha256": "2e54b896e72489673c167e0263e42dd02dae9a8439b4ef0cc4ed290abf1bda6e",
+    "observations": {
+      "neverff": [
+        1905,
+        6011
+      ],
+      "recorder": [
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "slug": "scarlet-monastery",
+    "previous": "High Inquisitor Whitemane",
+    "id": 7726,
+    "npcId": 3976,
+    "boss": "Scarlet Commander Mograine",
+    "url": "https://azeroth.wiki/forever/items/aegis-of-the-scarlet-commander",
+    "sha256": "dac1a9a2362999c0e212c732cdfc2856763ae4e892b4b0d819d1f800e3a2503b",
+    "encounter": "https://azeroth.wiki/forever/dungeons/scarlet-monastery/high-inquisitor-whitemane#tab=loot"
+  },
+  {
+    "slug": "scarlet-monastery",
+    "previous": "High Inquisitor Whitemane",
+    "id": 7723,
+    "npcId": 3976,
+    "boss": "Scarlet Commander Mograine",
+    "url": "https://azeroth.wiki/forever/items/mograine-s-might",
+    "sha256": "65dc701cb8bf564bb8fc0cfeb65c6ff8d3dca5f8c1462a7259332f060520eed5",
+    "observations": {
+      "neverff": [
+        1179,
+        4697
+      ],
+      "recorder": [
+        5,
+        6
+      ]
+    }
+  },
+  {
+    "slug": "scarlet-monastery",
+    "previous": "High Inquisitor Whitemane",
+    "id": 7724,
+    "npcId": 3976,
+    "boss": "Scarlet Commander Mograine",
+    "url": "https://azeroth.wiki/forever/items/gauntlets-of-divinity",
+    "sha256": "eb2b44c4d6aa40a6f7a01c832da8099c90109d6de673c7f503a44fd5d468f52b",
+    "observations": {
+      "neverff": [
+        1184,
+        4697
+      ]
+    }
+  },
+  {
+    "slug": "scarlet-monastery",
+    "previous": "High Inquisitor Whitemane",
+    "id": 10330,
+    "npcId": 3976,
+    "boss": "Scarlet Commander Mograine",
+    "url": "https://azeroth.wiki/forever/items/scarlet-leggings",
+    "sha256": "40cd0f23e3370770e3b7b44e86561e47d10f5b034cafe769476fd870046875cc",
+    "observations": {
+      "neverff": [
+        1094,
+        4697
+      ],
+      "recorder": [
+        1,
+        6
+      ]
+    }
+  },
+  {
+    "slug": "uldaman",
+    "previous": "The Lost Dwarves",
+    "id": 9400,
+    "npcId": 6906,
+    "boss": "Baelog",
+    "url": "https://azeroth.wiki/forever/items/baelog-s-shortbow",
+    "sha256": "5e832236ff0b83a29572d21bfbcae4b3617ed9af4e259c87c32e61205d4d762d",
+    "friendly": [
+      "alliance"
+    ],
+    "observations": {
+      "neverff": [
+        315,
+        766
+      ]
+    }
+  },
+  {
+    "slug": "uldaman",
+    "previous": "The Lost Dwarves",
+    "id": 9401,
+    "npcId": 6906,
+    "boss": "Baelog",
+    "url": "https://azeroth.wiki/forever/items/nordic-longshank",
+    "sha256": "6ef5d24d57206170c955ae03bebe1822f8c2bed11ddf9f7cd7fc7f7c9c936c47",
+    "friendly": [
+      "alliance"
+    ],
+    "observations": {
+      "neverff": [
+        371,
+        766
+      ]
+    }
+  },
+  {
+    "slug": "uldaman",
+    "previous": "The Lost Dwarves",
+    "id": 9394,
+    "npcId": 6907,
+    "boss": "Eric \\\"The Swift\\\"",
+    "url": "https://azeroth.wiki/forever/items/horned-viking-helmet",
+    "sha256": "4315771cb78017c480fdab99acddb78a28ef775cbf26a04a0b753b61780f9ceb",
+    "friendly": [
+      "alliance"
+    ]
+  },
+  {
+    "slug": "uldaman",
+    "previous": "The Lost Dwarves",
+    "id": 9398,
+    "npcId": 6907,
+    "boss": "Eric \\\"The Swift\\\"",
+    "url": "https://azeroth.wiki/forever/items/worn-running-boots",
+    "sha256": "7e21613208d649f68fba8252b544d01b7a0c65a931b6f3fd9930f0f4580676af",
+    "friendly": [
+      "alliance"
+    ]
+  },
+  {
+    "slug": "uldaman",
+    "previous": "The Lost Dwarves",
+    "id": 9403,
+    "npcId": 6908,
+    "boss": "Olaf",
+    "url": "https://azeroth.wiki/forever/items/battered-viking-shield",
+    "sha256": "2c685bbe30a3e3fede0e842de416e7f11cb74998fac50b31046bcdb1bb89a817",
+    "friendly": [
+      "alliance"
+    ]
+  },
+  {
+    "slug": "uldaman",
+    "previous": "The Lost Dwarves",
+    "id": 9404,
+    "npcId": 6908,
+    "boss": "Olaf",
+    "url": "https://azeroth.wiki/forever/items/olaf-s-all-purpose-shield",
+    "sha256": "0e394cd872a3bd8e53a8ddd570a609c1b38314496364c4b7dd7dbbf0bc09429f",
+    "friendly": [
+      "alliance"
+    ]
+  },
+  {
+    "slug": "sunken-temple",
+    "previous": "Jammal'an the Prophet",
+    "id": 10803,
+    "npcId": 5711,
+    "boss": "Ogom the Wretched",
+    "url": "https://azeroth.wiki/forever/items/blade-of-the-wretched",
+    "sha256": "d69cb6ba32283a6e592388a162a5f9ff593d4bab70ff9dd514c115240d7ed803",
+    "observations": {
+      "neverff": [
+        443,
+        1367
+      ]
+    }
+  },
+  {
+    "slug": "sunken-temple",
+    "previous": "Jammal'an the Prophet",
+    "id": 10804,
+    "npcId": 5711,
+    "boss": "Ogom the Wretched",
+    "url": "https://azeroth.wiki/forever/items/fist-of-the-damned",
+    "sha256": "0a74c17036b60f667de6dfca5e9ba9c9268528de636256cac49f2a0bff91892a",
+    "observations": {
+      "neverff": [
+        461,
+        1367
+      ]
+    }
+  },
+  {
+    "slug": "sunken-temple",
+    "previous": "Jammal'an the Prophet",
+    "id": 10805,
+    "npcId": 5711,
+    "boss": "Ogom the Wretched",
+    "url": "https://azeroth.wiki/forever/items/eater-of-the-dead",
+    "sha256": "cd2398349ce2e031890ec48f71dc1050e5440503ddfc61d9d96b553218f3e9ec",
+    "observations": {
+      "neverff": [
+        431,
+        1367
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Warder Stilgiss",
+    "id": 11755,
+    "npcId": 9042,
+    "boss": "Verek",
+    "url": "https://azeroth.wiki/forever/items/verek-s-collar",
+    "sha256": "f467315a3798a5d444afa6594dcd6d5aabde957813e3a48790656263ba9ca258"
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Warder Stilgiss",
+    "id": 22242,
+    "npcId": 9042,
+    "boss": "Verek",
+    "url": "https://azeroth.wiki/forever/items/verek-s-leash",
+    "sha256": "9387ef8480f276a45ae5df13988ef31f579abcb07dbe752b13e491f975baf781"
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11726,
+    "npcId": 9027,
+    "boss": "Gorosh the Dervish",
+    "url": "https://azeroth.wiki/forever/items/savage-gladiator-chain",
+    "sha256": "a673f0e78158d4c4bc8b352e3eafa9f20078d575efe0635ab09753871144ff0b",
+    "observations": {
+      "neverff": [
+        16,
+        215
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 22257,
+    "npcId": 9027,
+    "boss": "Gorosh the Dervish",
+    "url": "https://azeroth.wiki/forever/items/bloodclot-band",
+    "sha256": "4a4cd62332b00ff6f810b0ebbd1ae4ec4e7c57a7662efdee29d97f3e9804a4ed",
+    "observations": {
+      "neverff": [
+        72,
+        215
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 22266,
+    "npcId": 9027,
+    "boss": "Gorosh the Dervish",
+    "url": "https://azeroth.wiki/forever/items/flarethorn",
+    "sha256": "88758919f7b5ab7311df921a0a1a8cd27cea6a4f1422539cbfc2f5b63bcdb5a8",
+    "observations": {
+      "neverff": [
+        60,
+        215
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 22271,
+    "npcId": 9027,
+    "boss": "Gorosh the Dervish",
+    "url": "https://azeroth.wiki/forever/items/leggings-of-frenzied-magic",
+    "sha256": "95e2b3ebdaccb3d6ac626b63b46251a5f0d5cb317cb3fe2a40105f32348d1d35",
+    "observations": {
+      "neverff": [
+        65,
+        215
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11702,
+    "npcId": 9028,
+    "boss": "Grizzle",
+    "url": "https://azeroth.wiki/forever/items/grizzle-s-skinner",
+    "sha256": "0ca183e81e8b200d936acc508e03330d613606f17a67e999cffdc00c4f7ab041",
+    "observations": {
+      "neverff": [
+        88,
+        483
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11703,
+    "npcId": 9028,
+    "boss": "Grizzle",
+    "url": "https://azeroth.wiki/forever/items/stonewall-girdle",
+    "sha256": "8917276c56b9b78a434db991d7b1550a4a891913cccecf67b511724c7e8be740",
+    "observations": {
+      "neverff": [
+        94,
+        483
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 22270,
+    "npcId": 9028,
+    "boss": "Grizzle",
+    "url": "https://azeroth.wiki/forever/items/entrenching-boots",
+    "sha256": "7478fbf5ef159c33791766ece1c44e473742081812d07bfbd0abc7f71609bf85",
+    "observations": {
+      "neverff": [
+        85,
+        483
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11679,
+    "npcId": 9029,
+    "boss": "Eviscerator",
+    "url": "https://azeroth.wiki/forever/items/rubicund-armguards",
+    "sha256": "7aeb5bfcf8cb0ecdfef285c98b9ab5fff21a80dc590917169348f82c8a506cec",
+    "observations": {
+      "neverff": [
+        114,
+        463
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11685,
+    "npcId": 9029,
+    "boss": "Eviscerator",
+    "url": "https://azeroth.wiki/forever/items/splinthide-shoulders",
+    "sha256": "c377722a3eae890385d8ce3296d639dc518dfb73e05a0feba05160c98aa31229",
+    "observations": {
+      "neverff": [
+        124,
+        463
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11686,
+    "npcId": 9029,
+    "boss": "Eviscerator",
+    "url": "https://azeroth.wiki/forever/items/girdle-of-beastial-fury",
+    "sha256": "c9f3ec48e9377a5312f91bcbd25ad83da5d064e1d3d79bae6678e3c2e42abe84",
+    "observations": {
+      "neverff": [
+        118,
+        463
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11730,
+    "npcId": 9029,
+    "boss": "Eviscerator",
+    "url": "https://azeroth.wiki/forever/items/savage-gladiator-grips",
+    "sha256": "0a26ad9efda3f2fcbe5d6f07d01d1e4f227fbc18d3f43314d5dfd80963915d9c",
+    "observations": {
+      "neverff": [
+        101,
+        463
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11662,
+    "npcId": 9030,
+    "boss": "Ok'thor the Breaker",
+    "url": "https://azeroth.wiki/forever/items/ban-thok-sash",
+    "sha256": "0ccffdf1b535485548f3a6f6d4c5c89258123f932fde4a5a768cd67914b9e2f8",
+    "observations": {
+      "neverff": [
+        103,
+        431
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11665,
+    "npcId": 9030,
+    "boss": "Ok'thor the Breaker",
+    "url": "https://azeroth.wiki/forever/items/ogreseer-fists",
+    "sha256": "aa9468fa35cc1eee45669d65fc72e2093a72c013944dcdbee6c0e174b5a9477a",
+    "observations": {
+      "neverff": [
+        97,
+        431
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11728,
+    "npcId": 9030,
+    "boss": "Ok'thor the Breaker",
+    "url": "https://azeroth.wiki/forever/items/savage-gladiator-leggings",
+    "sha256": "fdb498d960600eff352d5336dba4931b38b28139e5a8c27f70143346791e7ce9",
+    "observations": {
+      "neverff": [
+        114,
+        431
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11677,
+    "npcId": 9031,
+    "boss": "Anub'shiah",
+    "url": "https://azeroth.wiki/forever/items/graverot-cape",
+    "sha256": "dacb6a41f9edad3fe48f07375d8f335b4ed03eebf90cf8b436d4b8da31a02d38",
+    "observations": {
+      "neverff": [
+        102,
+        398
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11678,
+    "npcId": 9031,
+    "boss": "Anub'shiah",
+    "url": "https://azeroth.wiki/forever/items/carapace-of-anub-shiah",
+    "sha256": "4a8454c662efd83c762249972f835c30366e13c479728ff2b9ffd9f42c7b68ae",
+    "observations": {
+      "neverff": [
+        101,
+        398
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11731,
+    "npcId": 9031,
+    "boss": "Anub'shiah",
+    "url": "https://azeroth.wiki/forever/items/savage-gladiator-greaves",
+    "sha256": "3c749f7d93f6fff28af4501b58d799f66d33ec84e42c3c32b2191177b8d8d174",
+    "observations": {
+      "neverff": [
+        103,
+        398
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11633,
+    "npcId": 9032,
+    "boss": "Hedrum the Creeper",
+    "url": "https://azeroth.wiki/forever/items/spiderfang-carapace",
+    "sha256": "58498e65b7dd46ab768d7f58a7281d250f14128ee69e506eb62d7be34b18a23d",
+    "observations": {
+      "neverff": [
+        99,
+        411
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11634,
+    "npcId": 9032,
+    "boss": "Hedrum the Creeper",
+    "url": "https://azeroth.wiki/forever/items/silkweb-gloves",
+    "sha256": "161d58978413c183e9f15ae1c9c2079339b4095840f8f9a899e46bc4705bed34",
+    "observations": {
+      "neverff": [
+        105,
+        411
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11635,
+    "npcId": 9032,
+    "boss": "Hedrum the Creeper",
+    "url": "https://azeroth.wiki/forever/items/hookfang-shanker",
+    "sha256": "cdd3ae3cd7120f0f2d624d3f9a9dc94534200bc83682f3241018c91165f4d81a",
+    "observations": {
+      "neverff": [
+        97,
+        411
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11729,
+    "npcId": 9032,
+    "boss": "Hedrum the Creeper",
+    "url": "https://azeroth.wiki/forever/items/savage-gladiator-helm",
+    "sha256": "ca93a5a29634b42a4a7633ad5fe13de630442de1a216768fe9cc0787c43f8121",
+    "observations": {
+      "neverff": [
+        106,
+        411
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "The Vault",
+    "id": 22205,
+    "npcId": 9476,
+    "boss": "Watchman Doomgrip",
+    "url": "https://azeroth.wiki/forever/items/black-steel-bindings",
+    "sha256": "ebb3f92133b732ba5d47aad2d731171fb96276e67e65b2971bc7cd366b62d6a4"
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "The Vault",
+    "id": 22254,
+    "npcId": 9476,
+    "boss": "Watchman Doomgrip",
+    "url": "https://azeroth.wiki/forever/items/wand-of-eternal-light",
+    "sha256": "5532bc8dda73de2ec38a7b953ea00cfd8e817d758369139c71f0e00c8194786b"
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "The Vault",
+    "id": 22255,
+    "npcId": 9476,
+    "boss": "Watchman Doomgrip",
+    "url": "https://azeroth.wiki/forever/items/magma-forged-band",
+    "sha256": "f0ac3c197fbc22cca6b867c7861055cfee4b73cfb070a4f7a72e65c317f3fb6c"
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "The Vault",
+    "id": 22256,
+    "npcId": 9476,
+    "boss": "Watchman Doomgrip",
+    "url": "https://azeroth.wiki/forever/items/mana-shaping-handwraps",
+    "sha256": "e8ef1b7c49dd976c1c04507f1e4176ace14d8889afdf1325b940becbda1e3b90"
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11722,
+    "npcId": 9028,
+    "boss": "Grizzle",
+    "url": "https://azeroth.wiki/forever/items/dregmetal-spaulders",
+    "sha256": "cc667577f86b916ec4d33530eebf51c8eec21b0577f71e3b474c170a2fec003e",
+    "observations": {
+      "neverff": [
+        103,
+        483
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11824,
+    "npcId": 9030,
+    "boss": "Ok'thor the Breaker",
+    "url": "https://azeroth.wiki/forever/items/cyclopean-band",
+    "sha256": "3addad88e69a494adbc0c29f84d7804c5d5c685ff34c07c8c0ec22466e454f8b",
+    "observations": {
+      "neverff": [
+        116,
+        431
+      ]
+    }
+  },
+  {
+    "slug": "blackrock-depths",
+    "previous": "Ring of Law",
+    "id": 11675,
+    "npcId": 9031,
+    "boss": "Anub'shiah",
+    "url": "https://azeroth.wiki/forever/items/shadefiend-boots",
+    "sha256": "ab76143d7200ef3f972997f02af1dd10e3268187f7f897e5c747444b2b4fd3e4",
+    "observations": {
+      "neverff": [
+        88,
+        398
+      ]
+    }
+  },
+  {
+    "slug": "dire-maul",
+    "previous": "Lethtendris",
+    "id": 18354,
+    "npcId": 14349,
+    "boss": "Pimgib",
+    "url": "https://azeroth.wiki/forever/items/pimgib-s-collar",
+    "sha256": "92c99960f1d28b1ec291b844bee8c7b5b07fe11eca1fbcfe2b16af5834162326"
+  },
+  {
+    "slug": "scholomance",
+    "previous": "Kirtonos",
+    "id": 16734,
+    "npcId": 10506,
+    "boss": "Kirtonos the Herald",
+    "url": "https://azeroth.wiki/forever/items/boots-of-valor",
+    "sha256": "a4ac37889fb03b8e1fa9c443c59deef13148fc942f723bc9ecde7ba6b880d969",
+    "encounter": "https://azeroth.wiki/forever/dungeons/scholomance/kirtonos#tab=loot"
+  },
+  {
+    "slug": "scholomance",
+    "previous": "Kirtonos",
+    "id": 13957,
+    "npcId": 10506,
+    "boss": "Kirtonos the Herald",
+    "url": "https://azeroth.wiki/forever/items/gargoyle-slashers",
+    "sha256": "21f46f5a62d38a95e1b5b03faebc112b1b8a5076c01156616e65af05549d1027"
+  },
+  {
+    "slug": "scholomance",
+    "previous": "Kirtonos",
+    "id": 13967,
+    "npcId": 10506,
+    "boss": "Kirtonos the Herald",
+    "url": "https://azeroth.wiki/forever/items/windreaver-greaves",
+    "sha256": "af23a51fc03c2f5bd7c8e43d2f1e9c3fb7cf3f46fb16b03f91f3a0efbef0b535"
+  },
+  {
+    "slug": "scholomance",
+    "previous": "Kirtonos",
+    "id": 13969,
+    "npcId": 10506,
+    "boss": "Kirtonos the Herald",
+    "url": "https://azeroth.wiki/forever/items/loomguard-armbraces",
+    "sha256": "1fbed7975425cbe19665afbe080394323d913ccf8288529b1d0be935483625ac"
+  },
+  {
+    "slug": "scholomance",
+    "previous": "Kirtonos",
+    "id": 13983,
+    "npcId": 10506,
+    "boss": "Kirtonos the Herald",
+    "url": "https://azeroth.wiki/forever/items/gravestone-war-axe",
+    "sha256": "c69f701c870b2c1758242b4f5b3db00cd945b84ec60fc997dae759b7948d01ca"
+  },
+  {
+    "slug": "scholomance",
+    "previous": "Kirtonos",
+    "id": 14024,
+    "npcId": 10506,
+    "boss": "Kirtonos the Herald",
+    "url": "https://azeroth.wiki/forever/items/frightalon",
+    "sha256": "4f5846cc761dce78939397c565605487eed09955fc1f4e7357ebff46dc947bb0"
+  },
+  {
+    "slug": "scholomance",
+    "previous": "Ras Frostwhisperer",
+    "id": 16689,
+    "npcId": 10508,
+    "boss": "Ras Frostwhisper",
+    "url": "https://azeroth.wiki/forever/items/magister-s-mantle",
+    "sha256": "b7e57003b661ce64a0e20a4d689d601d519c782ac963080e99a4e5258b2ecfba",
+    "encounter": "https://azeroth.wiki/forever/dungeons/scholomance/ras-frostwhisperer#tab=loot"
+  },
+  {
+    "slug": "scholomance",
+    "previous": "Ras Frostwhisperer",
+    "id": 13314,
+    "npcId": 10508,
+    "boss": "Ras Frostwhisper",
+    "url": "https://azeroth.wiki/forever/items/alanna-s-embrace",
+    "sha256": "6306353b73334f6bcc9b89f202ded9a4b903126ffc9aae84978b3da618033a85"
+  },
+  {
+    "slug": "scholomance",
+    "previous": "Kirtonos",
+    "id": 13955,
+    "npcId": 10506,
+    "boss": "Kirtonos the Herald",
+    "url": "https://azeroth.wiki/forever/items/stoneform-shoulders",
+    "sha256": "a6353bfcd4e9351bf36cce4ac6cfd79c4fcedf8fa2b76330ea36936d1084fc04"
+  },
+  {
+    "slug": "scholomance",
+    "previous": "Kirtonos",
+    "id": 13956,
+    "npcId": 10506,
+    "boss": "Kirtonos the Herald",
+    "url": "https://azeroth.wiki/forever/items/clutch-of-andros",
+    "sha256": "cdd7a4e9e2ba742e82586d1e8191e3950f62fbdf2a44bd7a3d320daa07701686"
+  },
+  {
+    "slug": "scholomance",
+    "previous": "Kirtonos",
+    "id": 13960,
+    "npcId": 10506,
+    "boss": "Kirtonos the Herald",
+    "url": "https://azeroth.wiki/forever/items/heart-of-the-fiend",
+    "sha256": "e687fa48a6f5181f650af5e31a65e28e4e02b8c45216806a6ff8e84f3eca066b"
+  },
+  {
+    "slug": "city-of-dalaran",
+    "previous": "Mana Elemental",
+    "id": 273043,
+    "npcId": 246016,
+    "boss": "Arcanic Enigma",
+    "url": "https://azeroth.wiki/forever/items/wand-of-mana-concentration",
+    "sha256": "9dfbf0e5771851d247e213db70f5f941fb383f61e2a1b91b0276525ccf4cd171",
+    "observations": {
+      "neverff": [
+        1636,
+        5380
+      ]
+    }
+  },
+  {
+    "slug": "city-of-dalaran",
+    "previous": "Mana Elemental",
+    "id": 273044,
+    "npcId": 246016,
+    "boss": "Arcanic Enigma",
+    "url": "https://azeroth.wiki/forever/items/violet-sorcerer-s-robes",
+    "sha256": "4a55778050af411d91c11cee4c382917e74611dc053f45ccc3956fb76e360a62",
+    "observations": {
+      "neverff": [
+        1797,
+        5380
+      ]
+    }
+  }
+]

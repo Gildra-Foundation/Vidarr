@@ -1,0 +1,15 @@
+--- a/engine/dbc/sc_const_data.cpp
++++ b/engine/dbc/sc_const_data.cpp
+@@ -265 +265,3 @@
+-    for ( unsigned int j = 0, vend = NUM_CLASS_FAMILY_FLAGS * 32; j < vend; j++ )
++    // Each spell occurs once in the family index. Preserve traversal order
++    // and test 32 bits at once. A spell may match more than one word.
++    for ( unsigned j = 0; j < NUM_CLASS_FAMILY_FLAGS; ++j )
+@@ -267 +269 @@
+-      if ( effect->class_flag( j ) && s->class_flag( j ) && !range::contains( affected_spells, s ) )
++      if ( effect->class_flags( j ) & s->class_flags( j ) )
+@@ -269 +271,3 @@
+-        affected_spells.push_back( s );
++        if ( !range::contains( affected_spells, s ) )
++          affected_spells.push_back( s );
++        break;

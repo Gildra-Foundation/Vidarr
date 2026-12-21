@@ -1,0 +1,49 @@
+// Offline full report for comparing haste thresholds to auction scores.
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"github.com/wowsims/forever/sim"
+	"github.com/wowsims/forever/sim/core"
+	"github.com/wowsims/forever/sim/core/proto"
+	"google.golang.org/protobuf/encoding/protojson"
+	"os"
+)
+
+func main() {
+	core.InstallPairRates()
+	sim.RegisterAll()
+	scanner := bufio.NewScanner(os.Stdin)
+	scanner.Buffer(make([]byte, 8192), 8<<20)
+	out := json.NewEncoder(os.Stdout)
+	for scanner.Scan() {
+		request := new(proto.RaidSimRequest)
+		if err := protojson.Unmarshal(scanner.Bytes(), request); err != nil {
+			panic(err)
+		}
+		request.SimOptions.SaveAllValues = true
+		result := core.RunRaidSim(request)
+		if result.GetError() != nil {
+			panic("simulation failed")
+		}
+		raid := result.GetRaidMetrics()
+		casts := map[string]float64{}
+		for _, action := range raid.Parties[0].Players[0].Actions {
+			if action.IsPassive {
+				continue
+			}
+			for _, target := range action.Targets {
+				if target.Casts > 0 {
+					casts[action.Id.String()] += float64(target.Casts) / float64(request.SimOptions.Iterations)
+				}
+			}
+		}
+		if err := out.Encode(map[string]any{"scores": raid.Dps.AllValues, "casts": casts, "logs": result.GetLogs()}); err != nil {
+			panic(err)
+		}
+	}
+	if err := scanner.Err(); err != nil {
+		panic(err)
+	}
+}

@@ -1,0 +1,67 @@
+package core
+
+import (
+	"github.com/wowsims/forever/sim/core/proto"
+	"math/rand"
+	"slices"
+	"testing"
+)
+
+type auctionLeaf struct {
+	DefaultAPLValueImpl
+	id    int
+	value bool
+	log   *[]int
+}
+
+func (l *auctionLeaf) String() string           { return "leaf" }
+func (l *auctionLeaf) Type() proto.APLValueType { return proto.APLValueType_ValueTypeBool }
+
+func (l *auctionLeaf) GetBool(*Simulation) bool {
+	*l.log = append(*l.log, l.id)
+	return l.value
+}
+
+// A matching boolean alone can hide a reordered or duplicated class callback.
+func TestAuctionShortCircuit(t *testing.T) {
+	random := rand.New(rand.NewSource(43645))
+	var log []int
+	var makeCondition func(int) APLValue
+	makeCondition = func(depth int) APLValue {
+		if depth > 0 {
+			op := random.Intn(4)
+			if op == 0 {
+				return &APLValueNot{val: makeCondition(depth - 1)}
+			}
+			if op < 3 {
+				args := make([]APLValue, random.Intn(5))
+				for i := range args {
+					args[i] = makeCondition(depth - 1)
+				}
+				if op == 1 {
+					return &APLValueAnd{vals: args}
+				}
+				return &APLValueOr{vals: args}
+			}
+		}
+		return &auctionLeaf{id: random.Int(), value: random.Intn(2) == 1, log: &log}
+	}
+	var action APLAction
+	for i := 0; i < 5000; i++ {
+		action.condition = makeCondition(6)
+		log = nil
+		want := action.condition.GetBool(nil)
+		order := log
+		log = nil
+		action.compileBranches()
+		got := false
+		if len(action.branches) == 0 {
+			got = action.condition.GetBool(nil)
+		} else {
+			got = action.evaluateBranches(nil)
+		}
+		if got != want || !slices.Equal(order, log) {
+			t.Fatalf("short circuit mismatch at tree %d", i)
+		}
+	}
+}

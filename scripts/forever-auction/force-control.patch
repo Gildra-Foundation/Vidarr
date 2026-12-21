@@ -1,0 +1,20 @@
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -988,6 +988,7 @@
+     // ---- procs -----------------------------------------------------------
+     fn on_weapon_hit(&mut self, hand: Hand, white: bool, ability_name: &str, damage: f64) {
+         let c = self.c;
++        self.row("Force landed").casts += 1.0;
+         let hand_item = c.hand_item(hand).filter(|i| !i.is_empty());
+         let speed = hand_item.map_or(2.0, |i| i.speed_or(2.0));
+         let is_extra = ability_name == "Melee (Extra Attack)" || ability_name == "Windfury Attack";
+--- a/engine-rs/src/bin/gildra_score.rs
++++ b/engine-rs/src/bin/gildra_score.rs
+@@ -99,6 +99,7 @@
+     let mut answer =
+         json!({"scores":scores, "stats":config.stats, "unresolved":config.item_effects_unresolved,
+               "unresolvedSets":config.unresolved_set_bonuses});
++    answer["force"] = json!(results.iter().map(|r| (r.rows.get("Force landed"), r.rows.get("Item - Force Imbued"))).collect::<Vec<_>>());
+     if config.piercing > 0 {
+         let mut rolls = [0_u64; 3];
+         let mut skipped = 0;

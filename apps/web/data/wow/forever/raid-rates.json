@@ -1,0 +1,791 @@
+{
+  "barrow-deeps": {
+    "259866/278661": {
+      "percent": 12.5
+    },
+    "259866/278931": {
+      "anchor": "well-of-sorrow",
+      "kills": 3,
+      "seen": 1
+    },
+    "259866/278932": {
+      "percent": 7.5
+    },
+    "259866/278933": {
+      "percent": 15.0
+    },
+    "259867/18204": {
+      "anchor": "chillhowl",
+      "kills": 49,
+      "seen": 1
+    },
+    "259867/278555": {
+      "anchor": "chillhowl",
+      "kills": 49,
+      "seen": 4
+    },
+    "259867/278607": {
+      "anchor": "chillhowl",
+      "kills": 49,
+      "seen": 3
+    },
+    "259867/278611": {
+      "anchor": "chillhowl",
+      "kills": 49,
+      "seen": 5
+    },
+    "259867/278615": {
+      "anchor": "chillhowl",
+      "kills": 49,
+      "seen": 8
+    },
+    "259867/278616": {
+      "anchor": "chillhowl",
+      "kills": 49,
+      "seen": 6
+    },
+    "259867/278656": {
+      "anchor": "chillhowl",
+      "kills": 49,
+      "seen": 4
+    },
+    "259867/278657": {
+      "anchor": "chillhowl",
+      "kills": 49,
+      "seen": 5
+    },
+    "259867/278666": {
+      "anchor": "chillhowl",
+      "kills": 49,
+      "seen": 8
+    },
+    "259867/279493": {
+      "anchor": "chillhowl",
+      "kills": 49,
+      "seen": 2
+    },
+    "259902/278659": {
+      "anchor": "khalith-the-dreadspinner",
+      "kills": 16,
+      "seen": 2
+    },
+    "259902/278660": {
+      "percent": 11.0
+    },
+    "259902/278664": {
+      "anchor": "khalith-the-dreadspinner",
+      "kills": 16,
+      "seen": 3
+    },
+    "259902/278934": {
+      "anchor": "khalith-the-dreadspinner",
+      "kills": 16,
+      "seen": 3
+    },
+    "259902/278935": {
+      "percent": 5.93
+    },
+    "259902/278938": {
+      "anchor": "khalith-the-dreadspinner",
+      "kills": 16,
+      "seen": 2
+    },
+    "259902/278939": {
+      "anchor": "khalith-the-dreadspinner",
+      "kills": 16,
+      "seen": 2
+    },
+    "259902/278942": {
+      "anchor": "khalith-the-dreadspinner",
+      "kills": 16,
+      "seen": 1
+    },
+    "259902/279496": {
+      "anchor": "khalith-the-dreadspinner",
+      "kills": 16,
+      "seen": 1
+    },
+    "259904/278668": {
+      "anchor": "elder-tangleclaw",
+      "kills": 18,
+      "seen": 3
+    },
+    "259904/278669": {
+      "anchor": "elder-tangleclaw",
+      "kills": 18,
+      "seen": 3
+    },
+    "259904/278947": {
+      "anchor": "elder-tangleclaw",
+      "kills": 18,
+      "seen": 1
+    },
+    "259904/278958": {
+      "anchor": "elder-tangleclaw",
+      "kills": 18,
+      "seen": 2
+    },
+    "259904/278960": {
+      "anchor": "elder-tangleclaw",
+      "kills": 18,
+      "seen": 1
+    },
+    "259904/278961": {
+      "anchor": "elder-tangleclaw",
+      "kills": 18,
+      "seen": 2
+    },
+    "259904/278962": {
+      "anchor": "elder-tangleclaw",
+      "kills": 18,
+      "seen": 2
+    },
+    "259904/278963": {
+      "anchor": "elder-tangleclaw",
+      "kills": 18,
+      "seen": 3
+    },
+    "259904/279497": {
+      "percent": 3.02
+    },
+    "259907/278614": {
+      "percent": 14.72
+    },
+    "259907/278658": {
+      "percent": 8.26
+    },
+    "259907/278662": {
+      "anchor": "amethrax",
+      "kills": 7,
+      "seen": 2
+    },
+    "259907/278918": {
+      "anchor": "amethrax",
+      "kills": 7,
+      "seen": 1
+    },
+    "259907/278919": {
+      "percent": 10.66
+    },
+    "259907/278920": {
+      "percent": 7.44
+    },
+    "259907/278921": {
+      "anchor": "amethrax",
+      "kills": 7,
+      "seen": 1
+    }
+  },
+  "hyjal-summit": {
+    "249787/278221": {
+      "percent": 13.04
+    },
+    "249787/278299": {
+      "percent": 8.7
+    },
+    "249787/278300": {
+      "anchor": "anara-chillwind",
+      "kills": 7,
+      "seen": 2
+    },
+    "249787/278301": {
+      "anchor": "anara-chillwind",
+      "kills": 7,
+      "seen": 1
+    },
+    "249787/278302": {
+      "anchor": "anara-chillwind",
+      "kills": 7,
+      "seen": 1
+    },
+    "249787/278303": {
+      "anchor": "anara-chillwind",
+      "kills": 7,
+      "seen": 1
+    },
+    "249787/278304": {
+      "anchor": "anara-chillwind",
+      "kills": 7,
+      "seen": 1
+    },
+    "249787/278305": {
+      "anchor": "anara-chillwind",
+      "kills": 7,
+      "seen": 1
+    },
+    "249787/278306": {
+      "anchor": "anara-chillwind",
+      "kills": 7,
+      "seen": 1
+    },
+    "249787/278307": {
+      "percent": 17.65
+    },
+    "249787/278309": {
+      "anchor": "anara-chillwind",
+      "kills": 7,
+      "seen": 1
+    },
+    "249787/278310": {
+      "percent": 17.39
+    },
+    "249787/278311": {
+      "percent": 4.35
+    },
+    "249787/278538": {
+      "percent": 13.04
+    },
+    "249790/278202": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 15
+    },
+    "249790/278203": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 11
+    },
+    "249790/278204": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 14
+    },
+    "249790/278205": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 9
+    },
+    "249790/278206": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 16
+    },
+    "249790/278207": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 22
+    },
+    "249790/278208": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 30
+    },
+    "249790/278209": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 13
+    },
+    "249790/278210": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 16
+    },
+    "249790/278211": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 11
+    },
+    "249790/278212": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 8
+    },
+    "249790/278213": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 17
+    },
+    "249790/278214": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 18
+    },
+    "249790/278215": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 19
+    },
+    "249790/278496": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 4
+    },
+    "249790/278509": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 13
+    },
+    "249790/278513": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 16
+    },
+    "249790/278519": {
+      "anchor": "bandalar",
+      "kills": 143,
+      "seen": 16
+    },
+    "250070/278226": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 4
+    },
+    "250070/278227": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 9
+    },
+    "250070/278413": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 8
+    },
+    "250070/278414": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 6
+    },
+    "250070/278416": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 8
+    },
+    "250070/278417": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 6
+    },
+    "250070/278418": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 9
+    },
+    "250070/278419": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 10
+    },
+    "250070/278420": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 10
+    },
+    "250070/278421": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 7
+    },
+    "250070/278422": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 2
+    },
+    "250070/278424": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 6
+    },
+    "250070/278425": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 13
+    },
+    "250070/278426": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 12
+    },
+    "250070/278503": {
+      "percent": 3.53
+    },
+    "250070/278508": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 9
+    },
+    "250070/278510": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 10
+    },
+    "250070/278514": {
+      "anchor": "old-gloomlurker",
+      "kills": 76,
+      "seen": 13
+    },
+    "250074/278390": {
+      "anchor": "tracker-stillwind",
+      "kills": 3,
+      "seen": 1
+    },
+    "250074/278412": {
+      "anchor": "tracker-stillwind",
+      "kills": 3,
+      "seen": 1
+    },
+    "250075/278428": {
+      "anchor": "gharalis-the-abyssal",
+      "kills": 7,
+      "seen": 1
+    },
+    "250075/278431": {
+      "anchor": "gharalis-the-abyssal",
+      "kills": 7,
+      "seen": 2
+    },
+    "250075/278432": {
+      "percent": 6.25
+    },
+    "250075/278434": {
+      "anchor": "gharalis-the-abyssal",
+      "kills": 7,
+      "seen": 1
+    },
+    "250075/278435": {
+      "anchor": "gharalis-the-abyssal",
+      "kills": 7,
+      "seen": 1
+    },
+    "250075/278439": {
+      "anchor": "gharalis-the-abyssal",
+      "kills": 7,
+      "seen": 1
+    },
+    "250075/278440": {
+      "percent": 10.42
+    },
+    "250075/278442": {
+      "anchor": "gharalis-the-abyssal",
+      "kills": 7,
+      "seen": 2
+    },
+    "250075/278504": {
+      "anchor": "gharalis-the-abyssal",
+      "kills": 7,
+      "seen": 1
+    },
+    "250075/278545": {
+      "percent": 8.33
+    },
+    "250075/279491": {
+      "anchor": "gharalis-the-abyssal",
+      "kills": 7,
+      "seen": 1
+    },
+    "250075/280206": {
+      "percent": 12.5
+    },
+    "250076/278216": {
+      "percent": 14.9
+    },
+    "250076/278217": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 2
+    },
+    "250076/278236": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 3
+    },
+    "250076/278237": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 4
+    },
+    "250076/278238": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 2
+    },
+    "250076/278239": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 2
+    },
+    "250076/278240": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 2
+    },
+    "250076/278247": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 1
+    },
+    "250076/278248": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 2
+    },
+    "250076/278250": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 4
+    },
+    "250076/278251": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 2
+    },
+    "250076/278253": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 2
+    },
+    "250076/278270": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 5
+    },
+    "250076/278271": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 1
+    },
+    "250076/278511": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 4
+    },
+    "250076/279484": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 4
+    },
+    "250076/279485": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 2
+    },
+    "250076/279486": {
+      "anchor": "ancient-of-decay",
+      "kills": 29,
+      "seen": 4
+    },
+    "250077/278229": {
+      "anchor": "kathris-the-haunted",
+      "kills": 11,
+      "seen": 4
+    },
+    "250077/278445": {
+      "percent": 2.56
+    },
+    "250077/278449": {
+      "anchor": "kathris-the-haunted",
+      "kills": 11,
+      "seen": 3
+    },
+    "250077/278450": {
+      "percent": 3.33
+    },
+    "250077/278453": {
+      "percent": 20.0
+    },
+    "250077/278474": {
+      "percent": 20.0
+    },
+    "253861/278312": {
+      "percent": 15.38
+    },
+    "253861/278313": {
+      "anchor": "elder-minderel",
+      "kills": 3,
+      "seen": 1
+    },
+    "253861/278317": {
+      "percent": 22.22
+    },
+    "253861/278318": {
+      "percent": 22.22
+    },
+    "253861/278320": {
+      "percent": 22.22
+    },
+    "253861/278541": {
+      "anchor": "elder-minderel",
+      "kills": 3,
+      "seen": 1
+    },
+    "253861/278542": {
+      "anchor": "elder-minderel",
+      "kills": 3,
+      "seen": 2
+    },
+    "257638/278219": {
+      "percent": 5.56
+    },
+    "257638/278220": {
+      "anchor": "sylvestris-dusksong",
+      "kills": 6,
+      "seen": 1
+    },
+    "257638/278272": {
+      "percent": 13.33
+    },
+    "257638/278273": {
+      "percent": 3.33
+    },
+    "257638/278275": {
+      "anchor": "sylvestris-dusksong",
+      "kills": 6,
+      "seen": 2
+    },
+    "257638/278278": {
+      "anchor": "sylvestris-dusksong",
+      "kills": 6,
+      "seen": 1
+    },
+    "257638/278280": {
+      "anchor": "sylvestris-dusksong",
+      "kills": 6,
+      "seen": 1
+    },
+    "257638/278294": {
+      "percent": 10.0
+    },
+    "257638/278546": {
+      "anchor": "sylvestris-dusksong",
+      "kills": 6,
+      "seen": 2
+    },
+    "encounter-3339/278218": {
+      "percent": 8.82
+    },
+    "encounter-3339/278254": {
+      "anchor": "time-lost-battalion",
+      "kills": 10,
+      "seen": 3
+    },
+    "encounter-3339/278256": {
+      "percent": 11.76
+    },
+    "encounter-3339/278257": {
+      "percent": 10.29
+    },
+    "encounter-3339/278259": {
+      "percent": 1.82
+    },
+    "encounter-3339/278260": {
+      "percent": 12.73
+    },
+    "encounter-3339/278264": {
+      "anchor": "time-lost-battalion",
+      "kills": 10,
+      "seen": 2
+    },
+    "encounter-3339/278266": {
+      "anchor": "time-lost-battalion",
+      "kills": 10,
+      "seen": 1
+    },
+    "encounter-3339/278267": {
+      "anchor": "time-lost-battalion",
+      "kills": 10,
+      "seen": 2
+    },
+    "encounter-3339/278269": {
+      "anchor": "time-lost-battalion",
+      "kills": 10,
+      "seen": 3
+    },
+    "encounter-3339/278526": {
+      "anchor": "time-lost-battalion",
+      "kills": 10,
+      "seen": 2
+    },
+    "encounter-3339/278539": {
+      "percent": 7.35
+    },
+    "encounter-3339/279489": {
+      "percent": 10.29
+    }
+  },
+  "onyxias-lair": {
+    "10184/17064": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 3
+    },
+    "10184/17067": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 7
+    },
+    "10184/17068": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 3
+    },
+    "10184/17075": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 1
+    },
+    "10184/17078": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 4
+    },
+    "10184/18205": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 5
+    },
+    "10184/18813": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 2
+    },
+    "10184/228162": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 9
+    },
+    "10184/228165": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 6
+    },
+    "10184/228166": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 5
+    },
+    "10184/278548": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 3
+    },
+    "10184/278549": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 5
+    },
+    "10184/278550": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 8
+    },
+    "10184/278551": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 4
+    },
+    "10184/278552": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 3
+    },
+    "10184/278553": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 2
+    },
+    "10184/279047": {
+      "anchor": "onyxia",
+      "kills": 53,
+      "seen": 2
+    }
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "before": [
+    {
+      "race": "RaceOrc",
+      "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+      "revision": "99fe2b5fbcdf78b0422d57598ac842fac329df26",
+      "baselineDps": 212.09815288313627,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "OffHand",
+            "item": {
+              "id": 9401
+            },
+            "name": "Nordic Longshank",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "uldaman",
+                "kind": "dungeon",
+                "zone": "Uldaman",
+                "zoneId": 1337,
+                "boss": "Baelog",
+                "npcId": 6906,
+                "evidence": "https://azeroth.wiki/forever/items/nordic-longshank"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 322.19518575631645,
+        "gain": 110.09703287318018,
+        "gainPerGold": null,
+        "gainStandardError": 0.5108195563599447
+      },
+      "slots": [
+        15
+      ],
+      "locations": [
+        "uldaman"
+      ],
+      "mode": "full",
+      "domainExhausted": true,
+      "visited": 3,
+      "domainSize": "3",
+      "scored": 2,
+      "simulationFights": 1500,
+      "observedRates": {}
+    },
+    {
+      "race": "RaceHuman",
+      "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+      "revision": "99fe2b5fbcdf78b0422d57598ac842fac329df26",
+      "baselineDps": 211.9464402637099,
+      "bestDps": {
+        "changes": [],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 211.9464402637099,
+        "gain": 0,
+        "gainPerGold": null,
+        "gainStandardError": 0
+      },
+      "slots": [
+        15
+      ],
+      "locations": [
+        "uldaman"
+      ],
+      "mode": "full",
+      "domainExhausted": true,
+      "visited": 2,
+      "domainSize": "2",
+      "scored": 1,
+      "simulationFights": 750,
+      "observedRates": {}
+    }
+  ],
+  "dev": [
+    {
+      "race": "RaceOrc",
+      "views": [
+        {
+          "lang": "ru",
+          "width": 390,
+          "percent": "48,43%",
+          "raw": "Выпадения 371 / 766",
+          "interval": "95%-й доверительный интервал · 44,911–51,971%",
+          "minutes": 51.6,
+          "overflow": 0,
+          "errors": []
+        },
+        {
+          "lang": "ru",
+          "width": 1440,
+          "percent": "48,43%",
+          "raw": "Выпадения 371 / 766",
+          "interval": "95%-й доверительный интервал · 44,911–51,971%",
+          "minutes": 51.6,
+          "overflow": 0,
+          "errors": []
+        },
+        {
+          "lang": "en",
+          "width": 390,
+          "percent": "48.43%",
+          "raw": "Drops 371 / 766",
+          "interval": "95% confidence interval · 44.911–51.971%",
+          "minutes": 51.6,
+          "overflow": 0,
+          "errors": []
+        },
+        {
+          "lang": "en",
+          "width": 1440,
+          "percent": "48.43%",
+          "raw": "Drops 371 / 766",
+          "interval": "95% confidence interval · 44.911–51.971%",
+          "minutes": 51.6,
+          "overflow": 0,
+          "errors": []
+        }
+      ],
+      "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+      "revision": "99fe2b5fbcdf78b0422d57598ac842fac329df26",
+      "baselineDps": 212.09815288313627,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "OffHand",
+            "item": {
+              "id": 9401
+            },
+            "name": "Nordic Longshank",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "uldaman",
+                "kind": "dungeon",
+                "zone": "Uldaman",
+                "zoneId": 1337,
+                "boss": "Baelog",
+                "npcId": 6906,
+                "evidence": "https://azeroth.wiki/forever/items/nordic-longshank"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 322.19518575631645,
+        "gain": 110.09703287318018,
+        "gainPerGold": null,
+        "gainStandardError": 0.5108195563599447
+      },
+      "slots": [
+        15
+      ],
+      "locations": [
+        "uldaman"
+      ],
+      "mode": "full",
+      "domainExhausted": true,
+      "visited": 3,
+      "domainSize": "3",
+      "scored": 2,
+      "simulationFights": 1500,
+      "observedRates": {
+        "uldaman": {
+          "source": "uldaman",
+          "samples": {},
+          "counts": {
+            "6906/9401": {
+              "seen": 371,
+              "kills": 766,
+              "href": "https://azeroth.wiki/forever/items/nordic-longshank"
+            }
+          }
+        }
+      }
+    },
+    {
+      "race": "RaceHuman",
+      "views": [
+        {
+          "lang": "ru",
+          "width": 390,
+          "percent": null,
+          "raw": null,
+          "interval": null,
+          "minutes": null,
+          "overflow": 0,
+          "errors": []
+        },
+        {
+          "lang": "ru",
+          "width": 1440,
+          "percent": null,
+          "raw": null,
+          "interval": null,
+          "minutes": null,
+          "overflow": 0,
+          "errors": []
+        },
+        {
+          "lang": "en",
+          "width": 390,
+          "percent": null,
+          "raw": null,
+          "interval": null,
+          "minutes": null,
+          "overflow": 0,
+          "errors": []
+        },
+        {
+          "lang": "en",
+          "width": 1440,
+          "percent": null,
+          "raw": null,
+          "interval": null,
+          "minutes": null,
+          "overflow": 0,
+          "errors": []
+        }
+      ],
+      "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+      "revision": "99fe2b5fbcdf78b0422d57598ac842fac329df26",
+      "baselineDps": 211.9464402637099,
+      "bestDps": {
+        "changes": [],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 211.9464402637099,
+        "gain": 0,
+        "gainPerGold": null,
+        "gainStandardError": 0
+      },
+      "slots": [
+        15
+      ],
+      "locations": [
+        "uldaman"
+      ],
+      "mode": "full",
+      "domainExhausted": true,
+      "visited": 2,
+      "domainSize": "2",
+      "scored": 1,
+      "simulationFights": 750,
+      "observedRates": {}
+    }
+  ],
+  "replay": [
+    {
+      "race": "RaceOrc",
+      "faction": 2,
+      "slot": 15,
+      "allowed": [
+        9401
+      ],
+      "iterations": 750,
+      "baseline": 212.09815288313627,
+      "dps": 322.19518575631645,
+      "gain": 110.0970328731802,
+      "error": 0.5108195563599447
+    },
+    {
+      "race": "RaceHuman",
+      "faction": 1,
+      "slot": 15,
+      "allowed": [],
+      "iterations": 750,
+      "baseline": 211.9464402637099,
+      "dps": 211.9464402637099,
+      "gain": 0.0,
+      "error": 0.0
+    }
+  ]
+}

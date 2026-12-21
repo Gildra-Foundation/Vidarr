@@ -1,0 +1,50 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import styles from "./auctionProgress.module.css";
+import { auctionProgressCopy } from "./auctionProgressCopy";
+
+type Count = { completed: number; total: number };
+
+export function AuctionProgress({ label, counted, stageKey, locale }: {
+  label: string; counted: Count | null; stageKey: string; locale: string;
+}) {
+  const sample = useRef<{ key: string; first: number; time: number; last: number } | null>(null);
+  const [estimate, setEstimate] = useState<number | null>(null);
+  const completed = counted?.completed, total = counted?.total;
+  useEffect(() => {
+    const now = performance.now();
+    if (completed === undefined || total === undefined) {
+      sample.current = null;
+      setEstimate(null);
+      return;
+    }
+    const previous = sample.current;
+    if (!previous || previous.key !== stageKey || completed < previous.last) {
+      sample.current = { key: stageKey, first: completed, last: completed, time: now };
+      setEstimate(null);
+      return;
+    }
+    previous.last = completed;
+    const elapsed = (now - previous.time) / 1000;
+    const advanced = completed - previous.first;
+    setEstimate(advanced >= 2 && elapsed >= 2 && completed < total
+      ? Math.ceil(elapsed * (total - completed) / advanced) : null);
+  }, [stageKey, completed, total]);
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    const start = performance.now();
+    const timer = window.setInterval(() => setElapsed(Math.floor((performance.now() - start) / 1000)), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const copy = auctionProgressCopy[locale === "ru" ? "ru" : "en"];
+  return <div className={styles.runProgress}>
+    <strong role="status">{label}</strong>
+    <progress aria-label={label} max={counted?.total ?? 1} value={counted?.completed} />
+    <small>{counted ? copy.stage + ' · ' + counted.completed.toLocaleString(locale) + ' / ' + counted.total.toLocaleString(locale)
+      : copy.unknown}
+      {counted && estimate !== null && copy.about + (estimate >= 60 ? Math.ceil(estimate / 60) + copy.minutes : estimate + copy.seconds)}
+      {elapsed > 0 && copy.elapsed + Math.floor(elapsed / 60) + ':' + String(elapsed % 60).padStart(2, '0')}
+    </small>
+  </div>;
+}

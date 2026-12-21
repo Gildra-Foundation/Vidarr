@@ -1,0 +1,34 @@
+package core
+
+import (
+	"math"
+	"testing"
+)
+
+func TestFightLanes(t *testing.T) {
+	for _, first := range []int64{-1, 0, 1, 7, 9, 15, 16, 248, 249, 255, 256, 3241701, math.MaxInt64 - 7, math.MaxInt64 - 6} {
+		for remaining := 1; remaining <= 17; remaining++ {
+			for _, enabled := range []bool{false, true} {
+				var batch seedBatch
+				ok := batch.prepare(first, remaining, enabled)
+				if ok && (!enabled || first <= 0 || remaining < 8 || first > math.MaxInt64-7) {
+					t.Fatalf("invalid batch %v %v", first, remaining)
+				}
+				if first == 3241701 && enabled && remaining >= 8 && vectorAvailable && !ok {
+					t.Fatal("missed vector path")
+				}
+				if !ok {
+					continue
+				}
+				for _, label := range []string{"", "attack", "main hand", "Fireball", "Пример", "a\x00b"} {
+					got := batch.hashLabel(label)
+					for i, v := range got {
+						if int64(v) != makeTestRandSeed(first+int64(i), label) {
+							t.Fatalf("incorrect RNG lane %d first %d", i, first)
+						}
+					}
+				}
+			}
+		}
+	}
+}

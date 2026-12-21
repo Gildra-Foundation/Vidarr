@@ -1,0 +1,12 @@
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -1547,2 +1547,3 @@
+                     "second_wind" => {
++                        eprintln!("start {} {} {}", self.t, self.mana, self.max_mana);
+                         self.wind_next = self.t + 1.0;
+@@ -3001,3 +3002,5 @@
+             if self.wind_remaining > 0 && t + EPS >= self.wind_next {
++                let before = self.mana;
+                 self.gain_mana(63.0);
++                eprintln!("tick {} {} {} {}", t, before, self.mana, self.max_mana);
+                 self.wind_remaining -= 1;

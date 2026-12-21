@@ -1,0 +1,62 @@
+package rotationlab
+
+import (
+	"context"
+	"errors"
+
+	"github.com/google/uuid"
+)
+
+func isAuctionMeasurement(input SimulationInput) bool {
+	return input.gearMode() &&
+		(input.Precision == auctionQuickProbePrecision || input.Precision == auctionCandidatePrecision || input.Precision == auctionFinalistPrecision)
+}
+
+// Auction scoring needs native uncertainty, not the editor's playback data.
+// Keep the established result envelope so database-backed workers can persist
+// these runs with the same ID, context and engine metadata as full simulations.
+func (e *SimCEngine) simulateMeasurement(ctx context.Context, input SimulationInput) (SimulationResult, error) {
+	var tank *TankMetrics
+	m, weights := e.weightedBaseline(ctx, input)
+	if weights == nil {
+		if err := ctx.Err(); err != nil {
+			return SimulationResult{}, err
+		}
+		payload, err := e.runReport(ctx, input, nil)
+		if err != nil {
+			return SimulationResult{}, err
+		}
+		measurements, err := parseSimulationBatch(payload, 1, e.iterationBudget(input))
+		if err != nil {
+			return SimulationResult{}, err
+		}
+		m = measurements[0]
+		if input.tankProfile != "" {
+			tank, err = readTankMetrics(payload, input.tankProfile, &input)
+			if err == nil && m.Engine == roleEngineLabel && (tank.DTPSStandardError == nil || tank.Samples != m.Iterations-1) {
+				return SimulationResult{}, errors.New("unverified native tank samples")
+			}
+			if err != nil {
+				return SimulationResult{}, err
+			}
+		}
+	}
+	return measurementResult(input, m, weights, tank), nil
+}
+
+func measurementResult(input SimulationInput, m batchMeasurement, weights *auctionStatWeights, tank *TankMetrics) SimulationResult {
+	baselineIncluded := false
+	source, notice := "simulationcraft-default-apl", "SimulationCraft measured the character gear with its maintained default action priority list."
+	if input.CombatPolicy != nil {
+		source, notice = "user-priority-model", "SimulationCraft measured the character gear with the selected combat policy."
+	}
+	return SimulationResult{
+		Tank: tank, AuctionWeights: weights, ID: uuid.NewString(), Status: "completed", Engine: m.Engine,
+		Scenario: input.Scenario, FightLengthSeconds: input.FightLengthSeconds, Targets: input.Targets,
+		DPS: m.DPS, DPSMean: m.DPSMean, DPSError: m.DPSError, Iterations: m.Iterations, Confidence: m.Confidence,
+		FuryWithoutLeechHealing: input.Armory != nil && input.GearChange == nil && len(input.GearChanges) == 0 && m.furyWithoutLeechHealing,
+		BaselineIncluded:        &baselineIncluded,
+		ModelNotice:             notice,
+		Accuracy:                Accuracy{Mode: "simulationcraft-armory", RotationSource: source},
+	}
+}

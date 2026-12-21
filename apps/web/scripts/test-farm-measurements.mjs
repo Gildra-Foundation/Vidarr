@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { farmMeasurements } from "../lib/wow/gearFarm/measurement.ts";
+const signal = new AbortController().signal;
+const baseline = {changes:[],equipment:{}}, item = {changes:[{slot:"head",itemId:12}],equipment:{}};
+let calls = 0;
+const measure = async () => { calls++; return { engine:"SimulationCraft test", iterations:100,confidence:95,dps:10,dpsError:1 }; };
+const first = farmMeasurements("test-scope",measure);
+await first.simulate(baseline,signal);
+await Promise.all([first.simulate(item,signal), first.simulate(item,signal)]);
+assert.deepEqual(first.stats(),{executions:2,cacheHits:1});
+const second = farmMeasurements("test-scope",measure);
+await second.simulate(baseline,signal);
+await second.simulate(item,signal);
+assert.equal(calls,3);
+const other = farmMeasurements("other-scope",measure);
+await other.simulate(baseline,signal);
+await other.simulate(item,signal);
+assert.equal(calls,5);
+await assert.rejects(other.simulate(item,AbortSignal.abort()),{name:"AbortError"});
+console.log("PASS cache, repeat baseline, concurrent deduplication, scenario isolation, cancellation");
+
+const aux=()=>farmMeasurements("auxiliary-750",measure,"SimulationCraft test");
+await aux().simulate(baseline,signal);
+const reused=aux();
+await reused.simulate(baseline,signal);
+assert.deepEqual(reused.stats(),{executions:0,cacheHits:1});
+const changed=farmMeasurements("auxiliary-750",measure,"SimulationCraft new");
+await assert.rejects(changed.simulate(baseline,signal),/simulation_version_changed/);
+
+const {weightedControl}=await import("../lib/wow/gearFarm/measurement.ts");
+const probes=[];
+const trial=(key,engine,dps)=>weightedControl(key,async weights=>{
+  probes.push(weights);
+  return {engine,dps,dpsError:1,iterations:100,confidence:95,...(weights?{auctionWeightsV1:{spec:"test"}}:{})};
+});
+await trial("profile1","v1",100);
+assert.equal((await trial("profile1","v1",100)).auctionWeightsV1.spec,"test");
+await trial("profile2","v1",100);
+await trial("profile1","v2",100);
+await trial("profile1","v2",101);
+assert.deepEqual(probes,[true,false,true,false,true,false,true]);

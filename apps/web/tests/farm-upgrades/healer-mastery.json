@@ -1,0 +1,129 @@
+[
+  {
+    "spec": 65,
+    "health": 581540,
+    "mastery": {
+      "rating_bonus": 41.673912,
+      "value": 67.17391,
+      "rating_normalized": 1278
+    },
+    "changes": [
+      -121,
+      -147,
+      -147,
+      -91,
+      95,
+      -73,
+      -91,
+      -21,
+      -121,
+      -27,
+      -21
+    ]
+  },
+  {
+    "spec": 105,
+    "health": 580860,
+    "mastery": {
+      "rating_bonus": 30.039,
+      "value": 40.527,
+      "rating_normalized": 1054
+    },
+    "changes": [
+      -147,
+      -147,
+      -61,
+      -46,
+      -4,
+      -10,
+      -61,
+      -46,
+      -61,
+      -21
+    ]
+  },
+  {
+    "spec": 256,
+    "health": 567240,
+    "mastery": {
+      "rating_bonus": 33.251087,
+      "value": 44.051083,
+      "rating_normalized": 1133
+    },
+    "changes": [
+      -155,
+      -9,
+      -155,
+      25,
+      -47,
+      -61,
+      -47,
+      -20,
+      -15,
+      19,
+      -61,
+      -29
+    ]
+  },
+  {
+    "spec": 264,
+    "health": 644680,
+    "mastery": {
+      "rating_bonus": 59.608696,
+      "value": 92.608696,
+      "rating_normalized": 914
+    },
+    "changes": [
+      -147,
+      10,
+      -147,
+      -46,
+      -46,
+      -46,
+      31,
+      -46,
+      48,
+      -1,
+      -21
+    ]
+  },
+  {
+    "spec": 270,
+    "health": 560640,
+    "mastery": {
+      "rating_bonus": 625.05585,
+      "value": 874.5358,
+      "rating_normalized": 922
+    },
+    "changes": [
+      -147,
+      -147,
+      -61,
+      -46,
+      -4,
+      -10,
+      -61,
+      -46,
+      -61,
+      -21
+    ]
+  },
+  {
+    "spec": 1468,
+    "health": 593400,
+    "mastery": {
+      "rating_bonus": 8.647826,
+      "value": 24.847826,
+      "rating_normalized": 221
+    },
+    "changes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      45
+    ]
+  }
+]

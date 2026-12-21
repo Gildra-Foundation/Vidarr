@@ -1,0 +1,16 @@
+--- a/sim/core/aura.go
++++ b/sim/core/aura.go
+@@ -4,0 +5 @@
++	"sync/atomic"
+@@ -1036,0 +1038,2 @@
++var ProbeComplete, ProbeHarmful, ProbeTaken atomic.Uint64
++
+@@ -1038,0 +1042,4 @@
++	if spell.Unit.Type == PlayerUnit {
++		ProbeComplete.Add(1)
++		if spell.ProcMask.Matches(ProcMaskSpellDamage) { ProbeHarmful.Add(1) }
++	}
+@@ -1059,0 +1067 @@
++	if result.Target.Type == PlayerUnit { ProbeTaken.Add(1) }
+@@ -1095,0 +1104 @@
++	if result.Target.Type == PlayerUnit { ProbeTaken.Add(1) }

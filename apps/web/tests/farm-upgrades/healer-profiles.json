@@ -1,0 +1,920 @@
+[
+  {
+    "spec": 65,
+    "stats": {
+      "spell_power": 2483,
+      "versatility": 1163,
+      "versatility_healing_done_bonus": 21.537037,
+      "spell_haste": {
+        "rating_normalized": 121,
+        "value": 7.8874946
+      },
+      "spell_crit": {
+        "rating_normalized": 0,
+        "value": 9
+      }
+    },
+    "options": [
+      {
+        "slot": "FEET",
+        "item": 273777,
+        "old": 244766,
+        "delta": {
+          "gain": 24,
+          "haste": 71,
+          "crit": 0,
+          "versatility": 65
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 273781,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 152,
+          "crit": 201,
+          "versatility": -147
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251173,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 232,
+          "crit": 121,
+          "versatility": -147
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 251133,
+        "old": 244742,
+        "delta": {
+          "gain": 19,
+          "haste": 62,
+          "crit": 40,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251142,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 111,
+          "crit": 0,
+          "versatility": -147
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 193728,
+        "old": 244766,
+        "delta": {
+          "gain": 24,
+          "haste": 0,
+          "crit": 0,
+          "versatility": 89
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 159425,
+        "old": 244742,
+        "delta": {
+          "gain": 19,
+          "haste": 42,
+          "crit": 0,
+          "versatility": 60
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 268239,
+        "old": 244742,
+        "delta": {
+          "gain": 16,
+          "haste": 0,
+          "crit": 31,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268245,
+        "old": 244766,
+        "delta": {
+          "gain": 18,
+          "haste": 40,
+          "crit": 93,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268260,
+        "old": 244766,
+        "delta": {
+          "gain": 24,
+          "haste": 43,
+          "crit": 0,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251234,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 0,
+          "crit": 227,
+          "versatility": -147
+        }
+      }
+    ]
+  },
+  {
+    "spec": 105,
+    "stats": {
+      "spell_power": 2428,
+      "versatility": 822,
+      "versatility_healing_done_bonus": 15.222223,
+      "spell_haste": {
+        "rating_normalized": 651,
+        "value": 14.795458
+      },
+      "spell_crit": {
+        "rating_normalized": 0,
+        "value": 5
+      }
+    },
+    "options": [
+      {
+        "slot": "NECK",
+        "item": 273781,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 5,
+          "crit": 201,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251173,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 85,
+          "crit": 121,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 251153,
+        "old": 244553,
+        "delta": {
+          "gain": 22,
+          "haste": 86,
+          "crit": 51,
+          "versatility": -61
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 251135,
+        "old": 244560,
+        "delta": {
+          "gain": 17,
+          "haste": 64,
+          "crit": 38,
+          "versatility": -46
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 159327,
+        "old": 244553,
+        "delta": {
+          "gain": 22,
+          "haste": 0,
+          "crit": 80,
+          "versatility": -61
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 251183,
+        "old": 244560,
+        "delta": {
+          "gain": 17,
+          "haste": 0,
+          "crit": 67,
+          "versatility": -46
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268247,
+        "old": 244553,
+        "delta": {
+          "gain": -7,
+          "haste": 77,
+          "crit": 0,
+          "versatility": -21
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 268240,
+        "old": 244560,
+        "delta": {
+          "gain": 12,
+          "haste": 34,
+          "crit": 66,
+          "versatility": -46
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268261,
+        "old": 244553,
+        "delta": {
+          "gain": 22,
+          "haste": 42,
+          "crit": 95,
+          "versatility": -61
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251234,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": -147,
+          "crit": 227,
+          "versatility": 0
+        }
+      }
+    ]
+  },
+  {
+    "spec": 256,
+    "stats": {
+      "spell_power": 2507,
+      "versatility": 607,
+      "versatility_healing_done_bonus": 11.240741,
+      "spell_haste": {
+        "rating_normalized": 838,
+        "value": 22.616816
+      },
+      "spell_crit": {
+        "rating_normalized": 0,
+        "value": 5
+      }
+    },
+    "options": [
+      {
+        "slot": "NECK",
+        "item": 273781,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": -3,
+          "crit": 201,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 251154,
+        "old": 239677,
+        "delta": {
+          "gain": 14,
+          "haste": -47,
+          "crit": 64,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251173,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 77,
+          "crit": 121,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 251137,
+        "old": 239684,
+        "delta": {
+          "gain": 22,
+          "haste": -10,
+          "crit": 0,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 251127,
+        "old": 239677,
+        "delta": {
+          "gain": 14,
+          "haste": 15,
+          "crit": 40,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 159259,
+        "old": 239684,
+        "delta": {
+          "gain": 22,
+          "haste": -7,
+          "crit": 83,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 159263,
+        "old": 239677,
+        "delta": {
+          "gain": 14,
+          "haste": -47,
+          "crit": 60,
+          "versatility": 42
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268218,
+        "old": 239684,
+        "delta": {
+          "gain": 16,
+          "haste": -61,
+          "crit": 92,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268255,
+        "old": 239684,
+        "delta": {
+          "gain": 26,
+          "haste": 32,
+          "crit": 0,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 268228,
+        "old": 239677,
+        "delta": {
+          "gain": 11,
+          "haste": -47,
+          "crit": 35,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 251219,
+        "old": 239684,
+        "delta": {
+          "gain": 22,
+          "haste": 19,
+          "crit": 57,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251234,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": -155,
+          "crit": 227,
+          "versatility": 0
+        }
+      }
+    ]
+  },
+  {
+    "spec": 257,
+    "stats": {
+      "spell_power": 2496,
+      "versatility": 789,
+      "versatility_healing_done_bonus": 14.611111,
+      "spell_haste": {
+        "rating_normalized": 815,
+        "value": 22.078407
+      },
+      "spell_crit": {
+        "rating_normalized": 0,
+        "value": 5
+      }
+    },
+    "options": [
+      {
+        "slot": "NECK",
+        "item": 273781,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 5,
+          "crit": 201,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251173,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 85,
+          "crit": 121,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 251154,
+        "old": 270644,
+        "delta": {
+          "gain": 14,
+          "haste": -34,
+          "crit": 64,
+          "versatility": -60
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 251127,
+        "old": 270644,
+        "delta": {
+          "gain": 14,
+          "haste": 28,
+          "crit": 40,
+          "versatility": -60
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 251137,
+        "old": 270632,
+        "delta": {
+          "gain": 18,
+          "haste": 51,
+          "crit": 0,
+          "versatility": -89
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 159259,
+        "old": 270632,
+        "delta": {
+          "gain": 18,
+          "haste": 54,
+          "crit": 83,
+          "versatility": -89
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 159263,
+        "old": 270644,
+        "delta": {
+          "gain": 14,
+          "haste": -34,
+          "crit": 60,
+          "versatility": -18
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268218,
+        "old": 270632,
+        "delta": {
+          "gain": 12,
+          "haste": 0,
+          "crit": 92,
+          "versatility": -89
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268255,
+        "old": 270632,
+        "delta": {
+          "gain": 22,
+          "haste": 93,
+          "crit": 0,
+          "versatility": -89
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251234,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": -147,
+          "crit": 227,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 251219,
+        "old": 270632,
+        "delta": {
+          "gain": 18,
+          "haste": 80,
+          "crit": 57,
+          "versatility": -89
+        }
+      }
+    ]
+  },
+  {
+    "spec": 264,
+    "stats": {
+      "spell_power": 2427,
+      "versatility": 944,
+      "versatility_healing_done_bonus": 17.481482,
+      "spell_haste": {
+        "rating_normalized": 685,
+        "value": 15.568185
+      },
+      "spell_crit": {
+        "rating_normalized": 0,
+        "value": 5
+      }
+    },
+    "options": [
+      {
+        "slot": "NECK",
+        "item": 273781,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 152,
+          "crit": 201,
+          "versatility": -147
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 273775,
+        "old": 244568,
+        "delta": {
+          "gain": 17,
+          "haste": -46,
+          "crit": 0,
+          "versatility": 47
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251173,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 232,
+          "crit": 121,
+          "versatility": -147
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 251145,
+        "old": 270760,
+        "delta": {
+          "gain": 18,
+          "haste": 80,
+          "crit": 0,
+          "versatility": -23
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 251125,
+        "old": 270760,
+        "delta": {
+          "gain": 18,
+          "haste": 0,
+          "crit": 48,
+          "versatility": 9
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 159380,
+        "old": 244568,
+        "delta": {
+          "gain": 17,
+          "haste": -6,
+          "crit": 62,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 159388,
+        "old": 270760,
+        "delta": {
+          "gain": 18,
+          "haste": 0,
+          "crit": 60,
+          "versatility": -80
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 251200,
+        "old": 244568,
+        "delta": {
+          "gain": 17,
+          "haste": 18,
+          "crit": 38,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268233,
+        "old": 270760,
+        "delta": {
+          "gain": 18,
+          "haste": 42,
+          "crit": 0,
+          "versatility": -80
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268258,
+        "old": 270760,
+        "delta": {
+          "gain": 15,
+          "haste": 0,
+          "crit": 90,
+          "versatility": -80
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251234,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 0,
+          "crit": 227,
+          "versatility": -147
+        }
+      }
+    ]
+  },
+  {
+    "spec": 270,
+    "stats": {
+      "spell_power": 2425,
+      "versatility": 1081,
+      "versatility_healing_done_bonus": 20.018518,
+      "spell_haste": {
+        "rating_normalized": 539,
+        "value": 12.249994
+      },
+      "spell_crit": {
+        "rating_normalized": 0,
+        "value": 5
+      }
+    },
+    "options": [
+      {
+        "slot": "NECK",
+        "item": 273781,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 5,
+          "crit": 201,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251173,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": 85,
+          "crit": 121,
+          "versatility": 0
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 251153,
+        "old": 244553,
+        "delta": {
+          "gain": 22,
+          "haste": 86,
+          "crit": 51,
+          "versatility": -61
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 251135,
+        "old": 244560,
+        "delta": {
+          "gain": 17,
+          "haste": 64,
+          "crit": 38,
+          "versatility": -46
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 159327,
+        "old": 244553,
+        "delta": {
+          "gain": 22,
+          "haste": 0,
+          "crit": 80,
+          "versatility": -61
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 251183,
+        "old": 244560,
+        "delta": {
+          "gain": 17,
+          "haste": 0,
+          "crit": 67,
+          "versatility": -46
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268247,
+        "old": 244553,
+        "delta": {
+          "gain": -7,
+          "haste": 77,
+          "crit": 0,
+          "versatility": -21
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 268240,
+        "old": 244560,
+        "delta": {
+          "gain": 12,
+          "haste": 34,
+          "crit": 66,
+          "versatility": -46
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268261,
+        "old": 244553,
+        "delta": {
+          "gain": 22,
+          "haste": 42,
+          "crit": 95,
+          "versatility": -61
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251234,
+        "old": 240952,
+        "delta": {
+          "gain": 0,
+          "haste": -147,
+          "crit": 227,
+          "versatility": 0
+        }
+      }
+    ]
+  },
+  {
+    "spec": 1468,
+    "stats": {
+      "spell_power": 2426,
+      "versatility": 1328,
+      "versatility_healing_done_bonus": 24.592592,
+      "spell_haste": {
+        "rating_normalized": 999,
+        "value": 22.704542
+      },
+      "spell_crit": {
+        "rating_normalized": 0,
+        "value": 5
+      }
+    },
+    "options": [
+      {
+        "slot": "NECK",
+        "item": 273781,
+        "old": 270587,
+        "delta": {
+          "gain": 0,
+          "haste": 81,
+          "crit": 201,
+          "versatility": -239
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 251145,
+        "old": 270727,
+        "delta": {
+          "gain": 18,
+          "haste": 42,
+          "crit": 0,
+          "versatility": -30
+        }
+      },
+      {
+        "slot": "NECK",
+        "item": 251173,
+        "old": 270587,
+        "delta": {
+          "gain": 0,
+          "haste": 161,
+          "crit": 121,
+          "versatility": -239
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 251125,
+        "old": 270727,
+        "delta": {
+          "gain": 18,
+          "haste": -38,
+          "crit": 48,
+          "versatility": 2
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 159380,
+        "old": 270740,
+        "delta": {
+          "gain": 14,
+          "haste": 5,
+          "crit": 62,
+          "versatility": -59
+        }
+      },
+      {
+        "slot": "WRIST",
+        "item": 251200,
+        "old": 270740,
+        "delta": {
+          "gain": 14,
+          "haste": 29,
+          "crit": 38,
+          "versatility": -59
+        }
+      },
+      {
+        "slot": "FEET",
+        "item": 268258,
+        "old": 270727,
+        "delta": {
+          "gain": 15,
+          "haste": -38,
+          "crit": 90,
+          "versatility": -87
+        }
+      }
+    ]
+  }
+]

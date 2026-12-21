@@ -1,0 +1,9 @@
+--- a/action/action.cpp
++++ b/action/action.cpp
+@@ -2634 +2634 @@
+-  if ( !cooldown->is_ready() )
++  if (internal_cooldown->ready > internal_cooldown->sim.current_time())
+@@ -2636,2 +2636 @@
+-
+-  if ( internal_cooldown->down() )
++  if (cooldown->ready > cooldown->sim.current_time() && !cooldown->is_ready())

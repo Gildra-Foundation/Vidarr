@@ -1,0 +1,40 @@
+--- a/engine/player/player_collected_data.cpp
++++ b/engine/player/player_collected_data.cpp
+@@ -6,0 +7 @@
++#include "score_lanes.hpp"
+@@ -237,0 +239,16 @@
++#ifdef AUCTION_DELTAS
++  if ( dps.simple || dps.data().size() < 4 )
++    dps.analyze();
++  else
++  {
++    dps.sort();
++    dps.analyze_basics();
++    const auto& values = dps.data();
++    dps.variance = squared_deltas( values.data(), values.size(), dps.mean(),
++                                   !std::getenv( "GILDRA_SCALAR_CONTROL" ) ) / values.size();
++    dps.std_dev = std::sqrt( dps.variance );
++    dps.mean_variance = dps.variance / values.size();
++    dps.mean_std_dev = std::sqrt( dps.mean_variance );
++    dps.create_histogram();
++  }
++#else
+@@ -238,0 +256 @@
++#endif
+@@ -349,0 +368,14 @@
++#ifdef AUCTION_RATES
++  const double raw[] = { total_priority_iteration_dmg, total_iteration_dmg,
++                         total_iteration_dmg, total_iteration_heal };
++  const double elapsed[] = { uptime, uptime, sim_length, uptime };
++  double out[ 4 ];
++  static const bool enabled = !std::getenv( "GILDRA_SCALAR_CONTROL" );
++  rates( raw, elapsed, out, enabled );
++  prioritydps.add( out[ 0 ] );
++  dps.add( out[ 1 ] );
++  dpse.add( out[ 2 ] );
++  double dps_metric = out[ 1 ];
++  compound_heal.add( total_iteration_heal );
++  hps.add( out[ 3 ] );
++#else
+@@ -356,0 +389 @@
++#endif

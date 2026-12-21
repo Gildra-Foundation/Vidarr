@@ -1,0 +1,43 @@
+--- a/sim/core/apl_action.go
++++ b/sim/core/apl_action.go
+@@ -319 +319 @@
+-	value   APLValue
++	value   interface{ GetBool(*Simulation) bool }
+@@ -338 +338 @@
+-		action.branches = append(action.branches, auctionBranch{expr, yes, no})
++		action.branches = append(action.branches, auctionBranch{bindMemo(expr), yes, no})
+@@ -363,0 +364,34 @@
++}
++
++type numericMemo struct {
++	test          *APLValueCompare
++	key           func(*Simulation) float64
++	last          float64
++	valid, result bool
++}
++
++func (m *numericMemo) GetBool(sim *Simulation) bool {
++	k := m.key(sim)
++	if m.valid && k == m.last { /*hit*/
++		return m.result
++	}
++	/*miss*/
++	m.result = m.test.GetBool(sim)
++	m.last, m.valid = k, true
++	return m.result
++}
++func bindMemo(expr APLValue) interface{ GetBool(*Simulation) bool } {
++	c, ok := expr.(*APLValueCompare)
++	if !ok {
++		return expr
++	}
++	if _, fixed := c.rhs.(*APLValueConst); !fixed {
++		return expr
++	}
++	switch left := c.lhs.(type) {
++	case *APLValueCurrentRage:
++		return &numericMemo{test: c, key: left.GetFloat}
++	case *APLValueNumberTargets:
++		return &numericMemo{test: c, key: func(sim *Simulation) float64 { return float64(left.GetInt(sim)) }}
++	}
++	return expr

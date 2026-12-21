@@ -1,0 +1,168 @@
+[
+  {
+    "items": [
+      {
+        "id": 19147
+      }
+    ],
+    "revision": "0fa0e8f39e34949a9d97f7df4cf25df70e4429b6",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "inventoryCount": 1,
+    "inventorySkipped": 0,
+    "manualBags": true,
+    "baselineDps": 557.8302504000453,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Finger2",
+          "item": {
+            "id": 19147
+          },
+          "name": "Ring of Spell Power",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "owned"
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 575.1264834313629,
+      "gain": 17.29623303131757,
+      "gainPerGold": null,
+      "gainStandardError": 0.055102843609084344
+    },
+    "domainSize": "4",
+    "visited": 4,
+    "scored": 3,
+    "simulationFights": 1500,
+    "domainExhausted": true,
+    "randomProperties": false,
+    "source": "loot",
+    "locations": [
+      "uldaman"
+    ],
+    "mode": "full",
+    "slots": [
+      10,
+      11
+    ]
+  },
+  {
+    "items": [
+      {
+        "id": 19147
+      },
+      {
+        "id": 19147
+      }
+    ],
+    "revision": "0fa0e8f39e34949a9d97f7df4cf25df70e4429b6",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "inventoryCount": 2,
+    "inventorySkipped": 0,
+    "manualBags": true,
+    "baselineDps": 557.8302504000453,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Finger1",
+          "item": {
+            "id": 19147
+          },
+          "name": "Ring of Spell Power",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "owned"
+        },
+        {
+          "slot": "Finger2",
+          "item": {
+            "id": 19147
+          },
+          "name": "Ring of Spell Power",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "owned"
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 592.4227164626803,
+      "gain": 34.592466062635026,
+      "gainPerGold": null,
+      "gainStandardError": 0.1102056872181685
+    },
+    "domainSize": "4",
+    "visited": 4,
+    "scored": 4,
+    "simulationFights": 2250,
+    "domainExhausted": true,
+    "randomProperties": false,
+    "source": "loot",
+    "locations": [
+      "uldaman"
+    ],
+    "mode": "full",
+    "slots": [
+      10,
+      11
+    ]
+  },
+  {
+    "items": [
+      {
+        "id": 11118,
+        "random_suffix": 13089
+      },
+      {
+        "id": 11118,
+        "random_suffix": 13093
+      }
+    ],
+    "revision": "0fa0e8f39e34949a9d97f7df4cf25df70e4429b6",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "inventoryCount": 2,
+    "inventorySkipped": 0,
+    "manualBags": true,
+    "baselineDps": 557.8302504000453,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Finger2",
+          "item": {
+            "id": 11118,
+            "randomSuffix": 13093
+          },
+          "name": "Archaedic Stone of the Elder",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "owned"
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 570.2954472348256,
+      "gain": 12.465196834780272,
+      "gainPerGold": null,
+      "gainStandardError": 0.820091705947196
+    },
+    "domainSize": "9",
+    "visited": 9,
+    "scored": 5,
+    "simulationFights": 2250,
+    "domainExhausted": true,
+    "randomProperties": false,
+    "source": "loot",
+    "locations": [
+      "uldaman"
+    ],
+    "mode": "full",
+    "slots": [
+      10,
+      11
+    ]
+  }
+]

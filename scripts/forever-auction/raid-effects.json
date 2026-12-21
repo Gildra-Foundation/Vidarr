@@ -1,0 +1,1839 @@
+{
+  "items": [
+    {
+      "id": 18204,
+      "name": "Eskhandar's Pelt",
+      "icon": "inv_misc_cape_07",
+      "type": 4,
+      "armorType": 1,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "setName": "Spirit of Eskhandar",
+      "setId": 261,
+      "expansion": 1,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 27,
+          "stats": {
+            "2": 10,
+            "14": 16,
+            "15": 16,
+            "17": 10,
+            "18": 14,
+            "27": 50
+          },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                6
+              ],
+              "stats": {
+                "14": 15,
+                "15": 15
+              }
+            }
+          ],
+          "ilvl": 65
+        }
+      },
+      "areaTypes": [
+        12
+      ],
+      "mobTypes": [
+        6
+      ]
+    },
+    {
+      "id": 279493,
+      "name": "Chillhowl's Dominion",
+      "icon": "inv_gauntlets_32",
+      "type": 7,
+      "armorType": 4,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 40,
+          "stats": {
+            "0": 24,
+            "2": 12,
+            "22": 6,
+            "27": 529
+          },
+          "ilvl": 75
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1292684,
+          "buffName": "Increase Threat All 02 (1292684)"
+        }
+      ]
+    },
+    {
+      "id": 278963,
+      "name": "Totem of Elders",
+      "icon": "inv_relics_totemofrebirth",
+      "type": 14,
+      "rangedWeaponType": 8,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 27,
+          "ilvl": 65
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1308939,
+          "buffName": "Totem of Elders (1308939)"
+        }
+      ],
+      "mobTypes": [
+        1
+      ]
+    },
+    {
+      "id": 278936,
+      "name": "Mask of the Dreadmother",
+      "icon": "inv_misc_bandana_03",
+      "type": 1,
+      "armorType": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 48,
+          "stats": {
+            "0": 19,
+            "1": 14,
+            "2": 28,
+            "22": 10,
+            "27": 167
+          },
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1294777,
+          "buffName": "Reduce Dispel Type Duration - Poison 10 (1294777)"
+        }
+      ]
+    },
+    {
+      "id": 278938,
+      "name": "Venomclasp Gauntlets",
+      "icon": "inv_gauntlets_10",
+      "type": 7,
+      "armorType": 4,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 37,
+          "stats": {
+            "2": 19,
+            "4": 33,
+            "5": 11,
+            "18": 14,
+            "27": 482
+          },
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1308910,
+          "buffName": "Venomclasp Cleansing (1308911)",
+          "proc": {
+            "icdMs": 100,
+            "procChance": 0.07
+          }
+        }
+      ]
+    },
+    {
+      "id": 278939,
+      "name": "The Hanging Thread",
+      "icon": "spell_nature_web",
+      "type": 12,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "unique": true,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 37,
+          "stats": {
+            "2": 10,
+            "14": 30,
+            "15": 30,
+            "36": 15
+          },
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 17330,
+          "buffName": "Hanging Thread (17330)",
+          "effectDurationMs": 10000,
+          "onUse": {
+            "cooldownMs": 180000,
+            "categoryId": 2554,
+            "categoryCooldownMs": 10000
+          }
+        }
+      ]
+    },
+    {
+      "id": 278661,
+      "name": "Hexcalibur",
+      "type": 13,
+      "weaponType": 9,
+      "handType": 4,
+      "weaponSpeed": 3.4,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 49,
+          "weaponDamageMin": 182,
+          "weaponDamageMax": 274,
+          "unroundedDps": 67.12978,
+          "stats": {
+            "0": 28,
+            "2": 20,
+            "3": 16,
+            "9": 13
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1308843,
+          "buffName": "Hexcalibur (1308843)",
+          "effectDurationMs": 10000,
+          "scalingOptions": {
+            "0": {
+              "stats": {
+                "4": 50,
+                "5": 50
+              }
+            }
+          },
+          "proc": {
+            "ppm": 2.1
+          }
+        }
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 2.1,
+        "status": 1
+      }
+    },
+    {
+      "id": 278929,
+      "name": "Moonmist Mask",
+      "type": 1,
+      "armorType": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 48,
+          "stats": {
+            "2": 14,
+            "3": 28,
+            "4": 29,
+            "5": 10,
+            "13": 19,
+            "27": 167
+          },
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1298502,
+          "buffName": "Decrease Threat All 02 (1298502)"
+        }
+      ]
+    },
+    {
+      "id": 18202,
+      "name": "Eskhandar's Left Claw",
+      "icon": "inv_misc_monsterclaw_04",
+      "type": 13,
+      "weaponType": 3,
+      "handType": 3,
+      "weaponSpeed": 1.5,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "setName": "Spirit of Eskhandar",
+      "setId": 261,
+      "expansion": 1,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 21,
+          "weaponDamageMin": 54,
+          "weaponDamageMax": 101,
+          "unroundedDps": 51.638294,
+          "stats": {
+            "0": 7,
+            "1": 9
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 22639,
+          "buffName": "Eskhandar's Rake (22639)",
+          "effectDurationMs": 5000,
+          "proc": {
+            "ppm": 2.05
+          }
+        }
+      ],
+      "areaTypes": [
+        12
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 2.05,
+        "status": 3
+      }
+    },
+    {
+      "id": 278202,
+      "name": "Dreampiercer",
+      "type": 13,
+      "weaponType": 6,
+      "handType": 4,
+      "weaponSpeed": 3.2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 49,
+          "weaponDamageMin": 171,
+          "weaponDamageMax": 258,
+          "unroundedDps": 67.12978,
+          "stats": {
+            "0": 22,
+            "2": 19,
+            "13": 15
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 16908,
+          "buffName": "Dispel Magic (16908)",
+          "proc": {}
+        }
+      ]
+    },
+    {
+      "id": 278208,
+      "name": "Seed of Eternity",
+      "icon": "spell_lifegivingseed",
+      "type": 12,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "unique": true,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 36,
+          "stats": {
+            "2": 10,
+            "22": 10
+          },
+          "ilvl": 65
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1308118,
+          "buffName": "Seed of Eternity (1308118)",
+          "effectDurationMs": 20000,
+          "onUse": {
+            "cooldownMs": 360000,
+            "categoryCooldownMs": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": 278211,
+      "name": "Grovewalker Treads",
+      "icon": "inv_boots_05",
+      "type": 10,
+      "armorType": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 36,
+          "stats": {
+            "0": 10,
+            "1": 20,
+            "17": 10,
+            "27": 136
+          },
+          "ilvl": 65
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306076,
+          "buffName": "Grovewalker (1306076)",
+          "effectDurationMs": -1
+        }
+      ],
+      "areaTypes": [
+        1
+      ]
+    },
+    {
+      "id": 278216,
+      "name": "Bulwark of Lost Seasons",
+      "icon": "inv_shield_1h_raidhyjalc60_d_01",
+      "type": 13,
+      "weaponType": 7,
+      "handType": 3,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 28,
+          "stats": {
+            "2": 13,
+            "22": 8,
+            "24": 48,
+            "27": 2645
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306676,
+          "buffName": "Bulwark of Lost Seasons (1306676)"
+        }
+      ],
+      "areaTypes": [
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": 278217,
+      "name": "Wyr'raendor, the Rotcleaver",
+      "icon": "inv_axe_2h_raidhyjalc60_d_01",
+      "type": 13,
+      "weaponType": 1,
+      "handType": 4,
+      "weaponSpeed": 3.7,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 49,
+          "weaponDamageMin": 198,
+          "weaponDamageMax": 298,
+          "unroundedDps": 67.12978,
+          "stats": {
+            "0": 29,
+            "2": 24
+          },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                4
+              ],
+              "stats": {
+                "14": 30,
+                "15": 30
+              }
+            }
+          ],
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306622,
+          "buffName": "Rotcleaver (1306622)",
+          "proc": {
+            "ppm": 2
+          }
+        }
+      ],
+      "mobTypes": [
+        4,
+        8
+      ],
+      "creatureFamilies": [
+        8
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 2,
+        "status": 1
+      }
+    },
+    {
+      "id": 278236,
+      "name": "Robe of Withered Boughs",
+      "icon": "inv_chest_cloth_42",
+      "type": 5,
+      "armorType": 1,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 47,
+          "stats": {
+            "2": 11,
+            "3": 12,
+            "4": 30,
+            "5": 30,
+            "17": 20,
+            "27": 100
+          },
+          "ilvl": 65
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306362,
+          "buffName": "Resist Snare/Root 15 (1306362)"
+        }
+      ]
+    },
+    {
+      "id": 278237,
+      "name": "Mask of Festering Madness",
+      "icon": "inv_misc_bandana_01",
+      "type": 1,
+      "armorType": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 47,
+          "stats": {
+            "1": 27,
+            "2": 17,
+            "14": 22,
+            "15": 22,
+            "17": 12,
+            "27": 160,
+            "36": 5
+          },
+          "ilvl": 65
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306607,
+          "buffName": "Reduce Dispel Type Duration - Disease 15 (1306607)"
+        }
+      ]
+    },
+    {
+      "id": 278238,
+      "name": "Thornrot Treads",
+      "icon": "inv_boots_04",
+      "type": 10,
+      "armorType": 3,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 36,
+          "stats": {
+            "2": 8,
+            "3": 18,
+            "4": 18,
+            "5": 6,
+            "27": 286
+          },
+          "ilvl": 65
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306650,
+          "buffName": "Efficiency - Mana 01 (1306650)"
+        }
+      ]
+    },
+    {
+      "id": 278250,
+      "name": "Sporebloom Bracers",
+      "icon": "inv_bracer_12",
+      "type": 6,
+      "armorType": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 27,
+          "stats": {
+            "2": 10,
+            "3": 7,
+            "4": 26,
+            "5": 9,
+            "27": 86,
+            "35": 10
+          },
+          "ilvl": 65
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306672,
+          "buffName": "Sporebloom (1306672)",
+          "effectDurationMs": -1
+        }
+      ],
+      "areaTypes": [
+        5
+      ]
+    },
+    {
+      "id": 278218,
+      "name": "Rumination",
+      "icon": "inv_sword_1h_raidhyjalc60_d_01",
+      "type": 13,
+      "weaponType": 9,
+      "handType": 2,
+      "weaponSpeed": 2.5,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 21,
+          "weaponDamageMin": 90,
+          "weaponDamageMax": 168,
+          "unroundedDps": 51.638294,
+          "stats": {
+            "14": 24,
+            "15": 24
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306682,
+          "buffName": "Rumination (1306682)"
+        }
+      ],
+      "procRate": {
+        "kind": 2,
+        "rate": 50,
+        "status": 2
+      }
+    },
+    {
+      "id": 278258,
+      "name": "Greathelm of the Colossus",
+      "icon": "inv_helmet_01",
+      "type": 1,
+      "armorType": 4,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 48,
+          "stats": {
+            "0": 33,
+            "2": 23,
+            "17": 10,
+            "27": 626
+          },
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306686,
+          "buffName": "Greathelm of the Colossus (1306686)"
+        },
+        {
+          "buffId": 1306687,
+          "buffName": "Greathelm of the Colossus (1306687)"
+        }
+      ]
+    },
+    {
+      "id": 278259,
+      "name": "Phantom Commander Cloak",
+      "type": 4,
+      "armorType": 1,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 28,
+          "stats": {
+            "1": 23,
+            "14": 10,
+            "15": 10,
+            "27": 52
+          },
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306680,
+          "buffName": "Resist Fear 05 (1306680)"
+        }
+      ]
+    },
+    {
+      "id": 278264,
+      "name": "Vaelorian's Clutches",
+      "icon": "inv_gauntlets_22",
+      "type": 7,
+      "armorType": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 37,
+          "stats": {
+            "0": 10,
+            "1": 17,
+            "2": 11,
+            "27": 128,
+            "33": 10
+          },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                2
+              ],
+              "stats": {
+                "14": 33,
+                "15": 33
+              }
+            }
+          ],
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306681,
+          "buffName": "Increased Off Hand Hit 02 (1306681)"
+        }
+      ],
+      "mobTypes": [
+        2
+      ]
+    },
+    {
+      "id": 18203,
+      "name": "Eskhandar's Right Claw",
+      "icon": "inv_misc_monsterclaw_04",
+      "type": 13,
+      "weaponType": 3,
+      "handType": 1,
+      "weaponSpeed": 1.5,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "setName": "Spirit of Eskhandar",
+      "setId": 261,
+      "expansion": 1,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 21,
+          "weaponDamageMin": 54,
+          "weaponDamageMax": 101,
+          "unroundedDps": 51.638294,
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 22640,
+          "buffName": "Eskhandar's Rage (22640)",
+          "effectDurationMs": 6000,
+          "proc": {
+            "ppm": 1.5
+          }
+        }
+      ],
+      "areaTypes": [
+        12
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 1.5,
+        "status": 1
+      }
+    },
+    {
+      "id": 278219,
+      "name": "Featherstorm Longbow",
+      "icon": "inv_bow_1h_raidhyjalc60_d_01",
+      "type": 14,
+      "rangedWeaponType": 1,
+      "weaponSpeed": 2.9,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 16,
+          "weaponDamageMin": 81,
+          "weaponDamageMax": 152,
+          "unroundedDps": 40.27787,
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306765,
+          "buffName": "Storm Shot (1306765)",
+          "proc": {
+            "ppm": 1.95
+          }
+        }
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 1.95,
+        "status": 3
+      }
+    },
+    {
+      "id": 278278,
+      "name": "Libram of the Wild Sky",
+      "icon": "inv_misc_book_02",
+      "type": 14,
+      "rangedWeaponType": 7,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 28,
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306786,
+          "buffName": "Libram of the Wild Sky (1306786)"
+        }
+      ],
+      "mobTypes": [
+        1
+      ]
+    },
+    {
+      "id": 278298,
+      "name": "Skywarden Pendant",
+      "icon": "inv_jewelry_necklace_22",
+      "type": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 28,
+          "stats": {
+            "1": 13,
+            "2": 6,
+            "17": 10,
+            "18": 7
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306759,
+          "buffName": "Skywarden Pedant (1306759)"
+        }
+      ]
+    },
+    {
+      "id": 278419,
+      "name": "Old Gloomlurker Eye",
+      "icon": "inv_elemental_primal_life",
+      "type": 12,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "unique": true,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 36,
+          "stats": {
+            "35": 15
+          },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                4
+              ],
+              "stats": {
+                "5": 35
+              }
+            }
+          ],
+          "ilvl": 65
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1307014,
+          "buffName": "Old Gloomlurker Eye (1307014)",
+          "effectDurationMs": 10000,
+          "onUse": {
+            "cooldownMs": 300000,
+            "categoryCooldownMs": -1
+          }
+        }
+      ],
+      "mobTypes": [
+        4
+      ]
+    },
+    {
+      "id": 278503,
+      "name": "Boots of Hidden Tracks",
+      "icon": "inv_boots_cloth_15",
+      "type": 10,
+      "armorType": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 40,
+          "stats": {
+            "1": 30,
+            "2": 12,
+            "27": 153
+          },
+          "ilvl": 75
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1293069,
+          "buffName": "Stealth 10 (1293069)"
+        }
+      ]
+    },
+    {
+      "id": 278436,
+      "name": "Leggings of Borrowed Flesh",
+      "icon": "inv_pants_03",
+      "type": 9,
+      "armorType": 3,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 48,
+          "stats": {
+            "1": 32,
+            "3": 21,
+            "15": 24,
+            "18": 14,
+            "27": 380
+          },
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1294786,
+          "buffName": "Resist Charm 05 (1294786)"
+        }
+      ]
+    },
+    {
+      "id": 278440,
+      "name": "Totem of The Undergrove",
+      "icon": "spell_nature_diseasecleansingtotem",
+      "type": 14,
+      "rangedWeaponType": 8,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 28,
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1307208,
+          "buffName": "Totem of The Undergrove (1307208)"
+        }
+      ],
+      "mobTypes": [
+        8
+      ]
+    },
+    {
+      "id": 278504,
+      "name": "Gharalis' Nightmare",
+      "icon": "spell_shadow_evileye",
+      "type": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 30,
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                8
+              ],
+              "stats": {
+                "5": 30,
+                "14": 51,
+                "15": 51
+              }
+            }
+          ],
+          "ilvl": 75
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1300925,
+          "buffName": "Resist Charm 10 (1300925)"
+        }
+      ],
+      "mobTypes": [
+        8
+      ]
+    },
+    {
+      "id": 280206,
+      "name": "Abysswalker Greathammer",
+      "type": 13,
+      "weaponType": 4,
+      "handType": 4,
+      "weaponSpeed": 3.6,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 49,
+          "weaponDamageMin": 193,
+          "weaponDamageMax": 290,
+          "unroundedDps": 67.12978,
+          "stats": {
+            "0": 27,
+            "2": 25
+          },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                8
+              ],
+              "stats": {
+                "14": 36,
+                "15": 36
+              }
+            }
+          ],
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1307940,
+          "buffName": "Light in the Dark (1307940)",
+          "proc": {
+            "ppm": 1.5
+          }
+        }
+      ],
+      "mobTypes": [
+        2,
+        8
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 1.5,
+        "status": 1
+      }
+    },
+    {
+      "id": 278229,
+      "name": "Soulrip Staff",
+      "icon": "inv_staff_2h_raidhyjalc60_d_01",
+      "type": 13,
+      "weaponType": 8,
+      "handType": 4,
+      "weaponSpeed": 3.1,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 49,
+          "weaponDamageMin": 123,
+          "weaponDamageMax": 186,
+          "unroundedDps": 49.917015,
+          "stats": {
+            "2": 28,
+            "3": 19,
+            "4": 98,
+            "5": 98,
+            "18": 28
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1307288,
+          "buffName": "Soulrip (1307315)",
+          "proc": {
+            "icdMs": 1000
+          }
+        }
+      ],
+      "mobTypes": [
+        8
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 2.1,
+        "status": 3
+      }
+    },
+    {
+      "id": 278299,
+      "name": "Robe of Veiled Stars",
+      "icon": "inv_shirt_17",
+      "type": 5,
+      "armorType": 1,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 47,
+          "stats": {
+            "2": 21,
+            "3": 13,
+            "4": 37,
+            "5": 12,
+            "27": 100
+          },
+          "ilvl": 65
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1298505,
+          "buffName": "Decrease Threat All 04 (1298505)"
+        }
+      ]
+    },
+    {
+      "id": 278304,
+      "name": "Prism of Duality",
+      "icon": "ability_druid_eclipse",
+      "type": 12,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "unique": true,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 36,
+          "stats": {
+            "17": 12
+          },
+          "ilvl": 65
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1308128,
+          "buffName": "Prism of Duality (1308128)"
+        }
+      ],
+      "creatureFamilies": [
+        19
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 2.8,
+        "status": 3
+      }
+    },
+    {
+      "id": 278316,
+      "name": "Froststride Sabatons",
+      "icon": "inv_boots_plate_07",
+      "type": 10,
+      "armorType": 4,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 37,
+          "stats": {
+            "2": 15,
+            "3": 22,
+            "4": 29,
+            "5": 10,
+            "27": 530
+          },
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306908,
+          "buffName": "Froststrider (1306908)",
+          "effectDurationMs": -1
+        }
+      ],
+      "areaTypes": [
+        3
+      ]
+    },
+    {
+      "id": 278480,
+      "name": "Foreststalker Treads",
+      "icon": "inv_boots_cloth_02",
+      "type": 10,
+      "armorType": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 37,
+          "stats": {
+            "1": 21,
+            "2": 19,
+            "18": 14,
+            "27": 141
+          },
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1308022,
+          "buffName": "Foreststalker (1308022)",
+          "effectDurationMs": -1
+        }
+      ],
+      "areaTypes": [
+        1
+      ]
+    },
+    {
+      "id": 278501,
+      "name": "Blackthorne Boots",
+      "icon": "inv_boots_cloth_11",
+      "type": 10,
+      "armorType": 1,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 40,
+          "stats": {
+            "2": 12,
+            "3": 12,
+            "4": 37,
+            "5": 12,
+            "13": 11,
+            "27": 79
+          },
+          "ilvl": 75
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306900,
+          "buffName": "Mod Crit Chance At Target Health 06% (1306900)"
+        }
+      ]
+    },
+    {
+      "id": 278224,
+      "name": "Yjn'raathma, Sword of the Still Wind",
+      "icon": "inv_sword_1h_raidhyjalc60_d_01",
+      "type": 13,
+      "weaponType": 9,
+      "handType": 2,
+      "weaponSpeed": 2.6,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 21,
+          "weaponDamageMin": 93,
+          "weaponDamageMax": 175,
+          "unroundedDps": 51.638294,
+          "stats": {
+            "1": 7,
+            "2": 6,
+            "17": 11
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306933,
+          "buffName": "Yjn'raathma, Sword of the Still Wind (1306933)",
+          "proc": {
+            "ppm": 2
+          }
+        }
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 2,
+        "status": 3
+      }
+    },
+    {
+      "id": 278456,
+      "name": "Rootbinder's Boots",
+      "icon": "inv_boots_cloth_04",
+      "type": 10,
+      "armorType": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 38,
+          "stats": {
+            "2": 21,
+            "3": 11,
+            "4": 24,
+            "5": 8,
+            "27": 144
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1307519,
+          "buffName": "Rootbinder's Will (1307519)",
+          "effectDurationMs": 10000,
+          "onUse": {
+            "cooldownMs": 360000,
+            "categoryCooldownMs": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": 278506,
+      "name": "Ring of Root and Star",
+      "icon": "inv_misc_root_02",
+      "type": 11,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "unique": true,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 30,
+          "stats": {
+            "0": 7,
+            "2": 15,
+            "21": 11,
+            "22": 4
+          },
+          "ilvl": 75
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1307508,
+          "buffName": "Bramble Root (1307508)"
+        },
+        {
+          "buffId": 1307509,
+          "buffName": "Blazing Star (1307509)"
+        }
+      ]
+    },
+    {
+      "id": 279488,
+      "name": "Nightsaber Leggings",
+      "icon": "inv_pants_cloth_08",
+      "type": 9,
+      "armorType": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 49,
+          "stats": {
+            "1": 28,
+            "2": 29,
+            "17": 10,
+            "27": 184
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1308020,
+          "buffName": "Nightsaber Leggings (1308020)"
+        }
+      ]
+    },
+    {
+      "id": 278461,
+      "name": "Secare'alas, Edge of Shattering Skies",
+      "icon": "inv_weapon_shortblade_39",
+      "type": 13,
+      "weaponType": 2,
+      "handType": 2,
+      "weaponSpeed": 1.6,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 21,
+          "weaponDamageMin": 57,
+          "weaponDamageMax": 107,
+          "unroundedDps": 51.638294,
+          "stats": {
+            "2": 8,
+            "17": 13
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1307696,
+          "buffName": "Skyshatter (1307696)",
+          "proc": {
+            "ppm": 2.9
+          }
+        }
+      ],
+      "mobTypes": [
+        3
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 2.9,
+        "status": 1
+      }
+    },
+    {
+      "id": 280213,
+      "name": "Darkened Apotheosis Signet",
+      "icon": "inv_jewelry_ring_45",
+      "type": 11,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "unique": true,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 29,
+          "stats": {
+            "2": 10,
+            "3": 9,
+            "4": 40,
+            "5": 13
+          },
+          "ilvl": 72
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1306680,
+          "buffName": "Resist Fear 05 (1306680)"
+        }
+      ]
+    },
+    {
+      "id": 17064,
+      "name": "Shard of the Scale",
+      "icon": "inv_misc_monsterscales_15",
+      "type": 12,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "unique": true,
+      "setName": "Scale of the Gods",
+      "setId": 241,
+      "expansion": 1,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 37,
+          "stats": {
+            "31": 8
+          },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                3
+              ],
+              "stats": {
+                "5": 33
+              }
+            }
+          ],
+          "ilvl": 68
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1305426,
+          "buffName": "Shard of the Scale (1305424)",
+          "proc": {
+            "icdMs": 10000
+          }
+        }
+      ],
+      "mobTypes": [
+        3
+      ]
+    },
+    {
+      "id": 17067,
+      "name": "Ancient Cornerstone Grimoire",
+      "icon": "inv_misc_book_07",
+      "type": 13,
+      "weaponType": 5,
+      "handType": 3,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "expansion": 1,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 28,
+          "stats": {
+            "2": 8,
+            "3": 14,
+            "4": 21,
+            "5": 21,
+            "13": 7
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 17490,
+          "buffName": "Summon Skeleton (17490)",
+          "effectDurationMs": 60000,
+          "onUse": {
+            "cooldownMs": 900000,
+            "categoryId": 94,
+            "categoryCooldownMs": 60000
+          }
+        },
+        {
+          "buffId": 1305405,
+          "buffName": "Ancient Cornerstone Grimoire (1305405)"
+        }
+      ]
+    },
+    {
+      "id": 17068,
+      "name": "Deathbringer",
+      "icon": "inv_axe_09",
+      "type": 13,
+      "weaponType": 1,
+      "handType": 2,
+      "weaponSpeed": 2.9,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "expansion": 1,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 21,
+          "weaponDamageMin": 104,
+          "weaponDamageMax": 195,
+          "unroundedDps": 51.638294,
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1305398,
+          "buffName": "Shadow Bolt (1305398)",
+          "proc": {
+            "ppm": 1.95
+          }
+        }
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 1.95,
+        "status": 3
+      }
+    },
+    {
+      "id": 17075,
+      "name": "Vis'kag the Bloodletter",
+      "icon": "inv_sword_18",
+      "type": 13,
+      "weaponType": 9,
+      "handType": 2,
+      "weaponSpeed": 2.6,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "unique": true,
+      "expansion": 1,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 21,
+          "weaponDamageMin": 93,
+          "weaponDamageMax": 175,
+          "unroundedDps": 51.638294,
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1305394,
+          "buffName": "Fatal Wound (1305394)",
+          "proc": {
+            "ppm": 0.95
+          }
+        }
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 0.95,
+        "status": 1
+      }
+    },
+    {
+      "id": 18205,
+      "name": "Eskhandar's Collar",
+      "icon": "inv_belt_12",
+      "type": 2,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "setName": "Spirit of Eskhandar",
+      "setId": 261,
+      "expansion": 1,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 28,
+          "stats": {
+            "2": 12,
+            "14": 22,
+            "15": 22,
+            "18": 14
+          },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                6
+              ],
+              "stats": {
+                "14": 27,
+                "15": 27
+              }
+            }
+          ],
+          "ilvl": 68
+        }
+      },
+      "areaTypes": [
+        12
+      ],
+      "mobTypes": [
+        6
+      ]
+    },
+    {
+      "id": 228162,
+      "name": "Deceit",
+      "type": 13,
+      "weaponType": 2,
+      "handType": 1,
+      "weaponSpeed": 1.6,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 21,
+          "weaponDamageMin": 57,
+          "weaponDamageMax": 107,
+          "unroundedDps": 51.638294,
+          "stats": {
+            "2": 9,
+            "25": 12
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1305416,
+          "buffName": "Deceit (1305416)",
+          "effectDurationMs": 15000,
+          "onUse": {
+            "cooldownMs": 600000,
+            "categoryId": 1153,
+            "categoryCooldownMs": 120000
+          }
+        }
+      ]
+    },
+    {
+      "id": 278551,
+      "name": "Matron's Call",
+      "type": 13,
+      "weaponType": 4,
+      "handType": 1,
+      "weaponSpeed": 2.3,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 21,
+          "weaponDamageMin": 55,
+          "weaponDamageMax": 103,
+          "unroundedDps": 34.42553,
+          "stats": {
+            "2": 9,
+            "3": 5,
+            "4": 184,
+            "5": 61,
+            "13": 11
+          },
+          "ilvl": 70
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1305718,
+          "buffName": "Matron's Call (1305732)",
+          "effectDurationMs": 15000,
+          "proc": {
+            "icdMs": 45000
+          }
+        }
+      ],
+      "procRate": {
+        "kind": 1,
+        "rate": 3.75,
+        "status": 3
+      }
+    }
+  ],
+  "owned": [
+    {
+      "id": 278476,
+      "name": "Bark of the Scale",
+      "icon": "inv_misc_herb_nightmareseed",
+      "type": 12,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "unique": true,
+      "setName": "Scale of the Gods",
+      "setId": 241,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 38,
+          "stats": {
+            "35": 15
+          },
+          "mobTypeStats": [
+            {
+              "mobTypes": [
+                3
+              ],
+              "stats": {
+                "5": 33
+              }
+            }
+          ],
+          "ilvl": 72
+        }
+      },
+      "itemEffects": [
+        {
+          "buffId": 1307791,
+          "buffName": "Bark of the Scale (1307792)",
+          "proc": {
+            "icdMs": 10000
+          }
+        }
+      ],
+      "mobTypes": [
+        3
+      ]
+    }
+  ]
+}

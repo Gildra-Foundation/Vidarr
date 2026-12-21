@@ -1,0 +1,45 @@
+--- a/engine-rs/src/paladin.rs
++++ b/engine-rs/src/paladin.rs
+@@ -1184,7 +1184,10 @@
+                     let justice = kind == "extra_attack" && effect["name"] == crate::justice::NAME;
+                     if justice && self.time < self.item_ready.get(crate::justice::NAME).copied().unwrap_or(0.0) {
++                        crate::justice::blocked();
+                         continue;
+                     }
+-                    if self.rng.random() < chance {
++                    let draw = self.rng.random();
++                    if justice { crate::justice::roll(draw, chance, self.time, self.item_ready.get(crate::justice::NAME).map(|t| t - crate::justice::ICD)); }
++                    if draw < chance {
+                         if justice {
+                             self.item_ready.insert(crate::justice::NAME.into(), self.time + crate::justice::ICD);
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -1045,8 +1045,11 @@
+             let key = &proc.name;
+             if proc.icd != 0.0 && self.item_icd.get(key).copied().unwrap_or(-1e9) + proc.icd > self.t {
++                if key == crate::justice::NAME { crate::justice::blocked(); }
+                 continue;
+             }
+             let chance = match proc.chance { Some(ch) => ch, None => proc.ppm.unwrap_or(0.0) * speed / 60.0 };
+-            if self.rng.random() >= chance {
++            let draw = self.rng.random();
++            if key == crate::justice::NAME { crate::justice::roll(draw, chance, self.t, self.item_icd.get(key).copied()); }
++            if draw >= chance {
+                 continue;
+             }
+--- a/engine-rs/src/bin/gildra_score.rs
++++ b/engine-rs/src/bin/gildra_score.rs
+@@ -181,8 +181,11 @@
+     let request: Request = serde_json::from_str(line).map_err(|e| e.to_string())?;
+     let bonus = request.bonus.map(Bonus::try_from).transpose()?;
+-    match request.engine.as_str() {
++    forever_engine::justice::counts();
++    let mut answer = match request.engine.as_str() {
+         "spec" => spec_scores(request.profile, bonus.as_ref(), catalog),
+         "paladin" => paladin_scores(request.profile, bonus.as_ref(), catalog),
+         _ => Err("Unknown simulation engine".into()),
+-    }
++    }?;
++    answer["justice"] = json!(forever_engine::justice::counts());
++    Ok(answer)
+ }

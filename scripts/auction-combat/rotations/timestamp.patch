@@ -1,0 +1,7 @@
+--- a/sim/cooldown.cpp
++++ b/sim/cooldown.cpp
+@@ -6,0 +7 @@
++#include "cooldown_cache.hpp"
+@@ -552 +553 @@
+-    return make_mem_fn_expr( "cooldown_up", *this, &cooldown_t::up );
++    return make_fn_expr( "cooldown_up", [this,cache=cooldown_cache<timespan_t,false>{}]() mutable {return cache.up(ready,sim.current_time());} );

@@ -1,0 +1,54 @@
+--- a/engine-rs/src/lib.rs
++++ b/engine-rs/src/lib.rs
+@@ -8,2 +8,3 @@
+ pub mod paladin;
++pub mod piercing;
+ pub mod rng;
+--- a/engine-rs/src/config.rs
++++ b/engine-rs/src/config.rs
+@@ -178,2 +178,3 @@
+ pub struct Config {
++    pub piercing: u64,
+     pub t: &'static Tables,
+@@ -352,2 +353,3 @@
+         let mut c = Config {
++            piercing: 0,
+             t, request, spec, rotation_key, weave_penalty, duration, variance, iterations, seed, race, boss_type, targets, incoming, racial_enabled, racial, gear, gear_slots, buffs, debuffs, consumes,
+@@ -360,2 +362,12 @@
+         if c.buffs.contains("bloodlust") { c.notes.push("Requested Bloodlust scenario: 30% haste from the pull; 40-second duration is provisional pending confirmed Forever spell data.".into()); }
++        for item in &c.gear {
++            if let Some(value) = item.extra.get("gildraSpellPiercing") {
++                let points = value.as_u64().ok_or("Invalid piercing total")?;
++                if c.piercing != 0 || !(1..=8).contains(&points)
++                    || (points >= 6 && spec_id != "mage-fire") {
++                    return Err("Unsupported piercing loadout".into());
++                }
++                c.piercing = points;
++            }
++        }
+         c.init_talents()?;
+--- a/engine-rs/src/iteration.rs
++++ b/engine-rs/src/iteration.rs
+@@ -121,2 +121,4 @@
+ pub struct IterResult {
++    #[serde(skip)]
++    pub piercing: Option<crate::piercing::Counts>,
+     pub ending_health: f64,
+@@ -160,2 +162,3 @@
+     pub rng: PyRandom,
++    piercing: Option<Box<crate::piercing::Piercing>>,
+     pub trace: bool,
+@@ -253,2 +256,3 @@
+         let mut it = Iteration {
++            piercing: crate::piercing::Piercing::new(c.piercing, seed),
+             c, rng, trace, log: vec![], duration, execute_at: duration * 0.8, t: 0.0, rows: IndexMap::new(), total: 0.0, threat: 0.0, taken: 0.0,
+@@ -854,2 +858,5 @@
+             dmg *= self.armor_mult();
++        }
++        if let Some(p) = &mut self.piercing {
++            dmg *= p.multiplier(name, school, periodic);
+         }
+@@ -3056,2 +3063,3 @@
+         IterResult {
++            piercing: self.piercing.map(|p| p.counts),
+             ending_health: self.health, effective_healing: self.healed, overhealing: self.overheal, peak_3s_damage: self.peak_3s_damage,

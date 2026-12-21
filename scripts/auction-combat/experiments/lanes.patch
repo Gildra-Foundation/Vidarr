@@ -1,0 +1,110 @@
+--- a/sim/core/sim.go
++++ b/sim/core/sim.go
+@@ -341,0 +342 @@
++	var window randWindow
+@@ -364 +365 @@
+-		sim.reseedRands(int64(i))
++		window.reseed(sim,i)
+--- /dev/null
++++ b/sim/core/lanes_amd64.go
+@@ -0,0 +1,79 @@
++package core
++
++import (
++	"golang.org/x/sys/cpu"
++	"math"
++	"math/bits"
++)
++
++var vectorAvailable = cpu.X86.HasAVX2
++
++type seedBatch struct {
++	first  int64
++	n      int
++	digits [16][8]uint32
++}
++
++func (b *seedBatch) prepare(first int64, remaining int, enabled bool) bool {
++	if !enabled || !vectorAvailable || remaining < 8 || first < 1 || first > math.MaxInt64-7 {
++		return false
++	}
++	b.n = (bits.Len64(uint64(first)) + 3) / 4
++	if (bits.Len64(uint64(first+7))+3)/4 != b.n {
++		return false
++	}
++	b.first = first
++	for i := 0; i < 8; i++ {
++		v := first + int64(i)
++		for j := b.n - 1; j >= 0; j-- {
++			b.digits[j][i] = uint32("0123456789abcdef"[v&15])
++			v >>= 4
++		}
++	}
++	return true
++}
++
++//go:noescape
++func laneHash(out *[8]uint32, digits *[16][8]uint32, n int, prefix uint32)
++func (b *seedBatch) hashLabel(label string) (out [8]uint32) {
++	laneHash(&out, &b.digits, b.n, hash(label))
++	return
++}
++
++type randWindow struct {
++	batch  seedBatch
++	hashes map[string][8]uint32
++}
++
++func (w *randWindow) reseed(sim *Simulation, i int32) {
++	seed := sim.Options.RandomSeed + int64(i)
++	if !sim.auctionSamples || !sim.isTest || !vectorAvailable {
++		sim.reseedRands(int64(i))
++		return
++	}
++	lane := seed - w.batch.first
++	if w.hashes == nil || lane < 0 || lane >= 8 {
++		if !w.batch.prepare(seed, int(sim.Options.Iterations-i), true) {
++			sim.reseedRands(int64(i))
++			return
++		}
++		if w.hashes == nil {
++			w.hashes = make(map[string][8]uint32, len(sim.testRands))
++		} else {
++			clear(w.hashes)
++		}
++		lane = 0
++	}
++	sim.currentSeed = seed
++	sim.rand.Seed(seed)
++	sim.deathRand.Seed(deathRandSeed(seed))
++	sim.addDebuffRand.Seed(addDebuffRandSeed(seed))
++	for label, rng := range sim.testRands {
++		row, ok := w.hashes[label]
++		if !ok {
++			row = w.batch.hashLabel(label)
++			w.hashes[label] = row
++		}
++		rng.Seed(int64(row[lane]))
++	}
++}
+--- /dev/null
++++ b/sim/core/lanes_amd64.s
+@@ -0,0 +1,18 @@
++#include "textflag.h"
++TEXT ·laneHash(SB),NOSPLIT,$0-28
++ MOVQ out+0(FP), AX
++ MOVQ digits+8(FP), BX
++ MOVQ n+16(FP), CX
++ MOVL $16777619, DX
++ MOVD DX, X0
++ VPBROADCASTD X0, Y0
++ VPBROADCASTD prefix+24(FP), Y1
++loop:
++ VPXOR (BX), Y1, Y1
++ VPMULLD Y0, Y1, Y1
++ ADDQ $32, BX
++ DECQ CX
++ JNZ loop
++ VMOVDQU Y1, (AX)
++ VZEROUPPER
++ RET

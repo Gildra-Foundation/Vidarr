@@ -1,0 +1,35 @@
+Gildra
+Copyright (c) 2026 Gildra contributors
+
+The MIT License in LICENSE applies only to original source code and
+documentation in this repository.
+
+Third-party boundary
+--------------------
+
+World of Warcraft, Warcraft, Battle.net, Blizzard Entertainment, their names,
+logos, characters, artwork, icons, screenshots, game data, and related marks
+are the property of Blizzard Entertainment, Inc. or their respective rights
+holders. They are not licensed under this repository's MIT License.
+
+Files under public/assets, public/bg.jpg, and portfolio screenshots may depict
+or incorporate third-party game material. Their inclusion does not grant a
+license to reuse those materials independently of the project. Remove or
+replace them before any use that is not permitted by the applicable rights
+holder.
+
+Names and marks belonging to Wowhead, Raidbots, Archon, wow.gg, Icy Veins,
+Cloudflare, OVHcloud, and other referenced services remain the property of
+their respective owners.
+
+Gildra is an independent portfolio and fan project. It is not affiliated with,
+sponsored by, or endorsed by Blizzard Entertainment or the other referenced
+services.
+
+Bundled third-party software
+----------------------------
+
+The backend uses github.com/zeozeozeo/dxt at revision f47a38b8bbfc to decode
+DXT-compressed BLP2 interface textures. That package is Copyright (c) 2022
+Soma Rádóczi and is distributed under the MIT License. Its license text is
+available in the module source and dependency metadata.

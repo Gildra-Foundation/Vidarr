@@ -1,0 +1,384 @@
+{
+  "classes": {
+    "ClassDruid": {
+      "armor": [
+        2,
+        1
+      ],
+      "id": 11,
+      "races": [
+        "RaceNightElf",
+        "RaceHighOrderSkyborne",
+        "RaceTauren",
+        "RaceWindshaperSkyborne"
+      ],
+      "ranged": [
+        6
+      ],
+      "weapons": {
+        "2": false,
+        "3": false,
+        "4": true,
+        "5": false,
+        "6": true,
+        "8": true
+      }
+    },
+    "ClassHunter": {
+      "armor": [
+        3,
+        2,
+        1
+      ],
+      "id": 3,
+      "races": [
+        "RaceHuman",
+        "RaceDwarf",
+        "RaceNightElf",
+        "RaceHighOrderSkyborne",
+        "RaceOrc",
+        "RaceTauren",
+        "RaceTroll",
+        "RaceWindshaperSkyborne"
+      ],
+      "ranged": [
+        1,
+        2,
+        3
+      ],
+      "weapons": {
+        "1": true,
+        "2": false,
+        "3": false,
+        "6": true,
+        "8": true,
+        "9": true
+      }
+    },
+    "ClassMage": {
+      "armor": [
+        1
+      ],
+      "id": 8,
+      "races": [
+        "RaceHuman",
+        "RaceGnome",
+        "RaceHighOrderSkyborne",
+        "RaceOrc",
+        "RaceUndead",
+        "RaceTroll"
+      ],
+      "ranged": [
+        5
+      ],
+      "weapons": {
+        "2": false,
+        "5": false,
+        "8": true,
+        "9": false
+      }
+    },
+    "ClassPaladin": {
+      "armor": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "id": 2,
+      "races": [
+        "RaceHuman",
+        "RaceDwarf",
+        "RaceUndead"
+      ],
+      "ranged": [
+        7
+      ],
+      "weapons": {
+        "1": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "9": true
+      }
+    },
+    "ClassPriest": {
+      "armor": [
+        1
+      ],
+      "id": 5,
+      "races": [
+        "RaceHuman",
+        "RaceDwarf",
+        "RaceNightElf",
+        "RaceGnome",
+        "RaceUndead",
+        "RaceTroll"
+      ],
+      "ranged": [
+        5
+      ],
+      "weapons": {
+        "2": false,
+        "4": false,
+        "5": false,
+        "8": true
+      }
+    },
+    "ClassRogue": {
+      "armor": [
+        2,
+        1
+      ],
+      "id": 4,
+      "races": [
+        "RaceHuman",
+        "RaceDwarf",
+        "RaceNightElf",
+        "RaceGnome",
+        "RaceHighOrderSkyborne",
+        "RaceOrc",
+        "RaceUndead",
+        "RaceTroll",
+        "RaceWindshaperSkyborne"
+      ],
+      "ranged": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "weapons": {
+        "1": false,
+        "2": false,
+        "3": false,
+        "4": false,
+        "5": false,
+        "9": false
+      }
+    },
+    "ClassShaman": {
+      "armor": [
+        3,
+        2,
+        1
+      ],
+      "id": 7,
+      "races": [
+        "RaceDwarf",
+        "RaceOrc",
+        "RaceTauren",
+        "RaceTroll",
+        "RaceWindshaperSkyborne"
+      ],
+      "ranged": [
+        8
+      ],
+      "weapons": {
+        "1": true,
+        "2": false,
+        "3": false,
+        "4": true,
+        "5": false,
+        "7": false,
+        "8": true
+      }
+    },
+    "ClassWarlock": {
+      "armor": [
+        1
+      ],
+      "id": 9,
+      "races": [
+        "RaceHuman",
+        "RaceGnome",
+        "RaceOrc",
+        "RaceUndead",
+        "RaceTroll"
+      ],
+      "ranged": [
+        5
+      ],
+      "weapons": {
+        "2": false,
+        "5": false,
+        "8": true,
+        "9": false
+      }
+    },
+    "ClassWarrior": {
+      "armor": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "id": 1,
+      "races": [
+        "RaceHuman",
+        "RaceDwarf",
+        "RaceNightElf",
+        "RaceGnome",
+        "RaceHighOrderSkyborne",
+        "RaceOrc",
+        "RaceUndead",
+        "RaceTauren",
+        "RaceTroll",
+        "RaceWindshaperSkyborne"
+      ],
+      "ranged": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "weapons": {
+        "1": true,
+        "2": false,
+        "3": false,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "8": true,
+        "9": true
+      }
+    }
+  },
+  "factions": {
+    "RaceBloodElf": 2,
+    "RaceDwarf": 1,
+    "RaceGnome": 1,
+    "RaceHighOrderSkyborne": 1,
+    "RaceHuman": 1,
+    "RaceNightElf": 1,
+    "RaceOrc": 2,
+    "RaceTauren": 2,
+    "RaceTroll": 2,
+    "RaceUndead": 2,
+    "RaceUnknown": 0,
+    "RaceWindshaperSkyborne": 2
+  },
+  "professions": {
+    "Alchemy": 1,
+    "Blacksmithing": 2,
+    "Enchanting": 3,
+    "Engineering": 4,
+    "Herbalism": 5,
+    "Inscription": 6,
+    "Leatherworking": 8,
+    "Mining": 9,
+    "ProfessionUnknown": 0,
+    "Skinning": 10,
+    "Tailoring": 11
+  },
+  "races": {
+    "RaceBloodElf": 1,
+    "RaceDwarf": 2,
+    "RaceGnome": 3,
+    "RaceHighOrderSkyborne": 10,
+    "RaceHuman": 4,
+    "RaceNightElf": 5,
+    "RaceOrc": 6,
+    "RaceTauren": 7,
+    "RaceTroll": 8,
+    "RaceUndead": 9,
+    "RaceUnknown": 0,
+    "RaceWindshaperSkyborne": 11
+  },
+  "revision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "slots": {
+    "ItemSlotBack": 3,
+    "ItemSlotChest": 4,
+    "ItemSlotFeet": 9,
+    "ItemSlotFinger1": 10,
+    "ItemSlotFinger2": 11,
+    "ItemSlotHands": 6,
+    "ItemSlotHead": 0,
+    "ItemSlotLegs": 8,
+    "ItemSlotMainHand": 14,
+    "ItemSlotNeck": 1,
+    "ItemSlotOffHand": 15,
+    "ItemSlotRanged": 16,
+    "ItemSlotShoulder": 2,
+    "ItemSlotTrinket1": 12,
+    "ItemSlotTrinket2": 13,
+    "ItemSlotWaist": 7,
+    "ItemSlotWrist": 5
+  },
+  "specs": {
+    "balanceDruid": {
+      "className": "ClassDruid",
+      "dualWield": false
+    },
+    "dpsPriest": {
+      "className": "ClassPriest",
+      "dualWield": false
+    },
+    "dpsWarrior": {
+      "className": "ClassWarrior",
+      "dualWield": true
+    },
+    "elementalShaman": {
+      "className": "ClassShaman",
+      "dualWield": false
+    },
+    "enhancementShaman": {
+      "className": "ClassShaman",
+      "dualWield": false
+    },
+    "feralBearDruid": {
+      "className": "ClassDruid",
+      "dualWield": false
+    },
+    "feralCatDruid": {
+      "className": "ClassDruid",
+      "dualWield": false
+    },
+    "healerPriest": {
+      "className": "ClassPriest",
+      "dualWield": false
+    },
+    "holyPaladin": {
+      "className": "ClassPaladin",
+      "dualWield": false
+    },
+    "hunter": {
+      "className": "ClassHunter",
+      "dualWield": true
+    },
+    "mage": {
+      "className": "ClassMage",
+      "dualWield": false
+    },
+    "protectionPaladin": {
+      "className": "ClassPaladin",
+      "dualWield": false
+    },
+    "protectionWarrior": {
+      "className": "ClassWarrior",
+      "dualWield": true
+    },
+    "restorationDruid": {
+      "className": "ClassDruid",
+      "dualWield": false
+    },
+    "restorationShaman": {
+      "className": "ClassShaman",
+      "dualWield": false
+    },
+    "retributionPaladin": {
+      "className": "ClassPaladin",
+      "dualWield": false
+    },
+    "rogue": {
+      "className": "ClassRogue",
+      "dualWield": true
+    },
+    "warlock": {
+      "className": "ClassWarlock",
+      "dualWield": false
+    }
+  }
+}

@@ -1,0 +1,66 @@
+--- a/engine/sim/sim.cpp
++++ b/engine/sim/sim.cpp
+@@ -1806,0 +1807,51 @@
++// Measurement experiment only. Replay an ordered raw DPS sample prefix,
++// then compare every subsequent RNG seed and score to a fresh native run.
++static thread_local uint64_t auction_seed;
++static thread_local int auction_index;
++static std::string trial_actor( const sim_t& sim )
++{
++  const auto name = sim.profileset_name.empty() ? std::string( "base" ) : std::string( sim.profileset_name );
++  if ( name.size() > 40 || name.find_first_not_of( "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_" ) != std::string::npos )
++    throw std::runtime_error( "unsafe test actor" );
++  return name;
++}
++static void trial_resume( sim_t& sim )
++{
++  auction_index = 0;
++  if ( !std::getenv( "GILDRA_SIMC_LOAD" ) ) return;
++  auto f = std::fopen( ( std::string( "saved-" ) + trial_actor( sim ) ).c_str(), "rb" );
++  if ( !f ) throw std::runtime_error( "missing prefix" );
++  uint64_t next;
++  double value;
++  auto& dps = sim.player_no_pet_list[ 0 ]->collected_data.dps;
++  while ( std::fread( &value, sizeof( value ), 1, f ) == 1 )
++  {
++    if ( std::fread( &next, sizeof( next ), 1, f ) != 1 ) throw std::runtime_error( "truncated" );
++    ++auction_index;
++    if ( auction_index > 1 )
++    {
++      dps.add( value );
++      ++sim.current_iteration;
++      ++sim.work_done;
++      sim.work_queue->pop();
++    }
++  }
++  std::fclose( f );
++  if ( auction_index != 16 && auction_index != 32 && auction_index != 100 ) throw std::runtime_error( "wrong prefix" );
++  auction_seed = next;
++}
++static void trial_save( sim_t& sim )
++{
++  if ( !std::getenv( "GILDRA_SIMC_SAVE" ) ) return;
++  auto f = std::fopen( ( std::string( "saved-" ) + trial_actor( sim ) ).c_str(), "wb" );
++  if ( !f ) throw std::runtime_error( "write failed" );
++  const auto& dps = sim.player_no_pet_list[ 0 ]->collected_data.dps;
++  for ( size_t i = 0; i <= dps.size(); ++i )
++  {
++    double value = i ? dps.data()[ i - 1 ] : 0.;
++    std::fwrite( &value, sizeof( value ), 1, f );
++    std::fwrite( &sim.seed, sizeof( sim.seed ), 1, f );
++  }
++  std::fclose( f );
++}
++
+@@ -1813,0 +1865,7 @@
++  if ( auction_index > 0 && current_iteration == auction_index )
++  {
++    seed = auction_seed;
++    rng().seed( seed );
++    rng().reset();
++    auction_index = 0;
++  }
+@@ -3180,0 +3239 @@
++      if ( !current_iteration ) trial_resume( *this );
+@@ -3232,0 +3292 @@
++  trial_save( *this );

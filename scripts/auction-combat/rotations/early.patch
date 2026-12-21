@@ -1,0 +1,53 @@
+--- a/sim/core/apl_action.go
++++ b/sim/core/apl_action.go
+@@ -9,0 +10 @@
++	pure      bool
+@@ -31,0 +33,3 @@
++	if action.pure && action.blockedCast(sim) {
++		return false
++	}
+@@ -343,0 +348 @@
++	action.pure = pureCondition(action.condition)
+@@ -363,0 +369,42 @@
++}
++
++func (action *APLAction) blockedCast(sim *Simulation) bool {
++	cast, ok := action.impl.(*APLActionCastSpell)
++	if !ok || cast.spell == nil {
++		return false
++	}
++	spell := cast.spell
++	if spell.ExtraCastCondition != nil || spell.hasCastRequirement {
++		return false
++	}
++	/*checks*/
++	if spell.TimeToReady(sim) > MaxSpellQueueWindow { /*skip*/
++		return true
++	}
++	return false
++}
++
++func pureCondition(v APLValue) bool {
++	switch p := v.(type) {
++	case nil, *APLValueConst, *APLValueActionGroupUsed, *APLValueNumberTargets, *APLValueRemainingTime, *APLValueCurrentRage:
++		return true
++	case *APLValueNot:
++		return pureCondition(p.val)
++	case *APLValueCompare:
++		return pureCondition(p.lhs) && pureCondition(p.rhs)
++	case *APLValueAnd:
++		for _, c := range p.vals {
++			if !pureCondition(c) {
++				return false
++			}
++		}
++		return true
++	case *APLValueOr:
++		for _, c := range p.vals {
++			if !pureCondition(c) {
++				return false
++			}
++		}
++		return true
++	}
++	return false

@@ -1,0 +1,39 @@
+{
+  "baseline": 240.86617160919147,
+  "changes": {
+    "shoulders": 3748
+  },
+  "controlLimitations": {
+    "effects": [
+      {
+        "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)",
+        "item": "Weakness Analyzer"
+      }
+    ],
+    "sets": [],
+    "stats": null
+  },
+  "dps": 245.16940880869507,
+  "duration": 120,
+  "emptySlots": [
+    "shoulders"
+  ],
+  "engine": "ForeverSims",
+  "gain": 4.303237199503594,
+  "iterations": 750,
+  "preset": "mage-fire",
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "seed": 3241701,
+  "standardError": 0.13660108657774853,
+  "trialLimitations": {
+    "effects": [
+      {
+        "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)",
+        "item": "Weakness Analyzer"
+      }
+    ],
+    "sets": [],
+    "stats": null
+  },
+  "unmodeledUtilitySpell": 1292150
+}

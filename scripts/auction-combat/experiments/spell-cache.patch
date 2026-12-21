@@ -1,0 +1,14 @@
+--- a/engine/dbc/spell_data.cpp
++++ b/engine/dbc/spell_data.cpp
+@@ -751,0 +752,6 @@
++  // Only the static DBC is addressed here. Check collisions against the
++  // immutable spell ID and keep PTR and live data in separate banks.
++  static thread_local const spell_data_t* recent[ 2 ][ 4096 ] = {};
++  auto& slot = recent[ ptr ][ spell_id & 4095u ];
++  if ( slot && slot->id() == spell_id )
++    return slot;
+@@ -755 +761,4 @@
++  {
++    slot = &*it;
+     return &*it;
++  }

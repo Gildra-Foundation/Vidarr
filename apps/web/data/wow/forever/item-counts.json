@@ -1,0 +1,21 @@
+{
+  "uldaman": {
+    "6906/9400": {
+      "seen": 315,
+      "kills": 766,
+      "href": "https://azeroth.wiki/forever/items/baelog-s-shortbow"
+    },
+    "6906/9401": {
+      "seen": 371,
+      "kills": 766,
+      "href": "https://azeroth.wiki/forever/items/nordic-longshank"
+    }
+  },
+  "stratholme": {
+    "10440/13505": {
+      "seen": 2,
+      "kills": 1977,
+      "href": "https://azeroth.wiki/forever/items/runeblade-of-baron-rivendare"
+    }
+  }
+}

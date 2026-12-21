@@ -1,0 +1,225 @@
+{
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "item": "df3f3fce760426a744fbdd88355790ad95c4fc7ad3d9d72799696a29cfdcde25",
+  "rows": [
+    {
+      "spec": "rogue-combat",
+      "target": 1,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 13
+      },
+      "row": "0def0102f50f66612ce191c8ebc62e853a5e00465d9f09ee7e95cb6dbb6fe4d6",
+      "trial": "79b61de94eb80dbc9146ba1a8e6c843fe38997058cd70bcea7fad652961ad66d",
+      "control": "97b73203d97e6fc0c8d311bc1873ee555ad226e91ae0151cbd7c5207c379b0cb",
+      "before": "8496bc9058f2e1066753359110c08fd3c8925c1ca9ca6dbf9e3adbbafd190ce4",
+      "after": "16df4d703b11b2c33312c9106ec071bfc38a739b7caec61b171af2eb5c6b80a8",
+      "restored": "16df4d703b11b2c33312c9106ec071bfc38a739b7caec61b171af2eb5c6b80a8",
+      "passive": "16df4d703b11b2c33312c9106ec071bfc38a739b7caec61b171af2eb5c6b80a8",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 2.134887938964823
+    },
+    {
+      "spec": "warrior-fury",
+      "target": 1,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 13
+      },
+      "row": "0def0102f50f66612ce191c8ebc62e853a5e00465d9f09ee7e95cb6dbb6fe4d6",
+      "trial": "0b53048ceda9832af3898b0f7e008d3a8b0e2bf90d9493cdd38cae8bc638c465",
+      "control": "5e869a03249fa8e24e8c870a46e6434c003d0515d6370ba8eaead562f156255d",
+      "before": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+      "after": "230a9b2cd64f6c29012cefd1cb5fd8f42b7521ea5b519b2d167e28a9f83e5ae9",
+      "restored": "230a9b2cd64f6c29012cefd1cb5fd8f42b7521ea5b519b2d167e28a9f83e5ae9",
+      "passive": "230a9b2cd64f6c29012cefd1cb5fd8f42b7521ea5b519b2d167e28a9f83e5ae9",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 1.8751914975399586
+    },
+    {
+      "spec": "rogue-combat",
+      "target": 2,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 4
+      },
+      "row": "a56a778f558576b4fdc2a6d5a2bad9ce3f620a0ce2d6f0e7e4728702c5568164",
+      "trial": "205cae842858fd314520fa4ac48083821c7c85b0734f86348d918ceb4e6e1a4b",
+      "control": "a3aecb1f0a616f6ec5c73e091417ff3ba5bf1d692a9976e8d23348969672e6ad",
+      "before": "8496bc9058f2e1066753359110c08fd3c8925c1ca9ca6dbf9e3adbbafd190ce4",
+      "after": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "restored": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "passive": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 0.6568885966045741
+    },
+    {
+      "spec": "rogue-combat",
+      "target": 3,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 4
+      },
+      "row": "a56a778f558576b4fdc2a6d5a2bad9ce3f620a0ce2d6f0e7e4728702c5568164",
+      "trial": "7725c71e1a3d2d6a6c97bc7bb1fde160b614405d353e959e3ffed09fef233092",
+      "control": "52436e07824215134275d5b0bc4321338d5e06d227951df346cebdab48666050",
+      "before": "8496bc9058f2e1066753359110c08fd3c8925c1ca9ca6dbf9e3adbbafd190ce4",
+      "after": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "restored": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "passive": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 0.6568885966045741
+    },
+    {
+      "spec": "rogue-combat",
+      "target": 4,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 4
+      },
+      "row": "a56a778f558576b4fdc2a6d5a2bad9ce3f620a0ce2d6f0e7e4728702c5568164",
+      "trial": "9d5557b98dbcccf16775299aeaf09b3f6ca465efece23ec021399294e5babd92",
+      "control": "20aeb2c3356e8b17dfed9dd9d97616bf50aa7fd5c00f64b98d96adb5f03d4302",
+      "before": "8496bc9058f2e1066753359110c08fd3c8925c1ca9ca6dbf9e3adbbafd190ce4",
+      "after": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "restored": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "passive": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 0.6568885966045741
+    },
+    {
+      "spec": "rogue-combat",
+      "target": 6,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 4
+      },
+      "row": "a56a778f558576b4fdc2a6d5a2bad9ce3f620a0ce2d6f0e7e4728702c5568164",
+      "trial": "45cef7431e35d2a8b6b4cce7d74e58e15bff91eefcbae5cfeddfa3d4c288c9c1",
+      "control": "059d1c3aba5f1f0be5d7b6075787b4a8eaa921db75796d5a981b58cb9c331dc5",
+      "before": "8496bc9058f2e1066753359110c08fd3c8925c1ca9ca6dbf9e3adbbafd190ce4",
+      "after": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "restored": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "passive": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 0.6568885966045741
+    },
+    {
+      "spec": "rogue-combat",
+      "target": 8,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 4
+      },
+      "row": "a56a778f558576b4fdc2a6d5a2bad9ce3f620a0ce2d6f0e7e4728702c5568164",
+      "trial": "9753650aa752618ae0398014ddaf4d73ede05b9b5893057bbb8cc5885bcb338d",
+      "control": "6ef1deb44642806e97917d8e4983feafa0dbf68bbd4afe815864c71f0d2c9bb0",
+      "before": "8496bc9058f2e1066753359110c08fd3c8925c1ca9ca6dbf9e3adbbafd190ce4",
+      "after": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "restored": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "passive": "5517731419a337dc5cb71f383a933b5a0129eec871ebd55e4e76ecee1819e454",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 0.6568885966045741
+    },
+    {
+      "spec": "warrior-fury",
+      "target": 2,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 4
+      },
+      "row": "a56a778f558576b4fdc2a6d5a2bad9ce3f620a0ce2d6f0e7e4728702c5568164",
+      "trial": "046bb2bc4d9c918ebf419e589ecc8010002a1035f122edebd001cbf5cf69ceb9",
+      "control": "56705b7ef069e215102772242fe80036036e751c1c817877a70d0c12ea0418e2",
+      "before": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+      "after": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "restored": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "passive": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 0.5769819992431167
+    },
+    {
+      "spec": "warrior-fury",
+      "target": 3,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 4
+      },
+      "row": "a56a778f558576b4fdc2a6d5a2bad9ce3f620a0ce2d6f0e7e4728702c5568164",
+      "trial": "79e350cf783ef9bfbb21a74b51979f1f0f91141bac520cdd6b5bfdc9995b6015",
+      "control": "c897cee41c230cf91bcded50ec61bba413eea8dbfbcdd534c023746a9df059af",
+      "before": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+      "after": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "restored": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "passive": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 0.5769819992431167
+    },
+    {
+      "spec": "warrior-fury",
+      "target": 4,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 4
+      },
+      "row": "a56a778f558576b4fdc2a6d5a2bad9ce3f620a0ce2d6f0e7e4728702c5568164",
+      "trial": "3aac99684b9ba49966d182c7361d99a8cc65c882c6794321ccda8df2163333c8",
+      "control": "e03390acbbc9e341ff68855432310d6d5a9d6d4e6107cff92c703871b2d3d35d",
+      "before": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+      "after": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "restored": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "passive": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 0.5769819992431167
+    },
+    {
+      "spec": "warrior-fury",
+      "target": 6,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 4
+      },
+      "row": "a56a778f558576b4fdc2a6d5a2bad9ce3f620a0ce2d6f0e7e4728702c5568164",
+      "trial": "4d26a274bfba9f47a1aaae8770670379accebd402ad35daf558a29231a070b68",
+      "control": "4e4a2e8b47d78ed59f586831c708cce9fc0267fb23fccea02e9e5cc679eec8e5",
+      "before": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+      "after": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "restored": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "passive": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 0.5769819992431167
+    },
+    {
+      "spec": "warrior-fury",
+      "target": 8,
+      "stats": {
+        "stamina": 4,
+        "attackPower": 4
+      },
+      "row": "a56a778f558576b4fdc2a6d5a2bad9ce3f620a0ce2d6f0e7e4728702c5568164",
+      "trial": "55e6e9ddf92bea3ce5e49de64bfc59242840bdab4a07236e5f6d73ef964bd0f1",
+      "control": "155ea779d5d3ffc41781ea6dcf1b6cf5d35bb88d87fd2298d5997abbb07838ae",
+      "before": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+      "after": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "restored": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "passive": "fda10b524faaee3b63ba690576340dcc509c0b2dbf38b9be1be664c6bc344d61",
+      "starts": 750,
+      "attempts": 0,
+      "gain": 0.5769819992431167
+    }
+  ]
+}

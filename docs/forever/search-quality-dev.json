@@ -1,0 +1,2142 @@
+{
+  "scope": "dev only",
+  "date": "2026-12-13",
+  "retail": {
+    "simulations": {
+      "blood-death-knight": 79901,
+      "frost-death-knight": 154773,
+      "unholy-death-knight": 49453,
+      "havoc-demon-hunter": 217187,
+      "vengeance-demon-hunter": 86877,
+      "devourer-demon-hunter": 4437,
+      "balance-druid": 13516,
+      "feral-druid": 28439,
+      "guardian-druid": 37521,
+      "augmentation-evoker": 17422,
+      "devastation-evoker": 20702,
+      "beast-mastery-hunter": 98024,
+      "marksmanship-hunter": 241605,
+      "survival-hunter": 100544,
+      "arcane-mage": 11778,
+      "fire-mage": 90852,
+      "frost-mage": 224219,
+      "brewmaster-monk": 106451,
+      "windwalker-monk": 191670,
+      "protection-paladin": 134557,
+      "retribution-paladin": 225809,
+      "shadow-priest": 165628,
+      "assassination-rogue": 114148,
+      "outlaw-rogue": 57511,
+      "subtlety-rogue": 60129,
+      "elemental-shaman": 240235,
+      "enhancement-shaman": 191186,
+      "affliction-warlock": 21223,
+      "demonology-warlock": 76386,
+      "destruction-warlock": 182651,
+      "arms-warrior": 150630,
+      "fury-warrior": 251852,
+      "protection-warrior": 98000
+    },
+    "market": [
+      {
+        "spec": "balance-druid",
+        "beforePercent": 0.27608439400952195,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "feral-druid",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "devastation-evoker",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "shadow-priest",
+        "beforePercent": 0.13281603001059342,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "frost-death-knight",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "unholy-death-knight",
+        "beforePercent": 0.527416204084341,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "beast-mastery-hunter",
+        "beforePercent": 1.3353041764938907,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "marksmanship-hunter",
+        "beforePercent": 0.3711641885827418,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "survival-hunter",
+        "beforePercent": 0.07085042311816983,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "assassination-rogue",
+        "beforePercent": 0.17680753946728328,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "outlaw-rogue",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "subtlety-rogue",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "elemental-shaman",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "enhancement-shaman",
+        "beforePercent": 0.9161743831289617,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "retribution-paladin",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "arcane-mage",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "fire-mage",
+        "beforePercent": 1.229939267238112,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "frost-mage",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "arms-warrior",
+        "beforePercent": 0.2573467938577658,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "fury-warrior",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "affliction-warlock",
+        "beforePercent": 0.21633010981594475,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "demonology-warlock",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "destruction-warlock",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "windwalker-monk",
+        "beforePercent": 0,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "havoc-demon-hunter",
+        "beforePercent": 1.3957738055786126,
+        "afterPercent": 0,
+        "exhaustivePercent": 0
+      },
+      {
+        "spec": "devourer-demon-hunter",
+        "beforePercent": 0,
+        "afterPercent": 0.0024594701787348677,
+        "exhaustivePercent": 0
+      }
+    ],
+    "farm": [
+      {
+        "mode": "initial",
+        "seconds": [
+          26.187983716,
+          5.247999895
+        ],
+        "dps": 22262.143809194833,
+        "baseline": 20222.08300902952,
+        "costCopper": 0,
+        "gear": [
+          {
+            "slot": "FEET",
+            "item": 251091
+          },
+          {
+            "slot": "TRINKET_1",
+            "item": 250227
+          },
+          {
+            "slot": "HEAD",
+            "item": 251098
+          },
+          {
+            "slot": "TRINKET_2",
+            "item": 250256
+          },
+          {
+            "slot": "OFF_HAND",
+            "item": 251078
+          },
+          {
+            "slot": "MAIN_HAND",
+            "item": 251078
+          }
+        ],
+        "coverage": {
+          "moreSets": true,
+          "checkedSets": 16,
+          "executions": 35,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 9,
+          "lootItemsChecked": 242,
+          "exactVariants": 9,
+          "simulations": 35,
+          "sets": 16,
+          "searchLimited": true,
+          "unsupportedSources": []
+        }
+      },
+      {
+        "mode": "expanded",
+        "seconds": [
+          157.888965363
+        ],
+        "dps": 22641.109725033475,
+        "baseline": 20222.08300902952,
+        "costCopper": 0,
+        "gear": [
+          {
+            "slot": "TRINKET_1",
+            "item": 250256
+          },
+          {
+            "slot": "TRINKET_2",
+            "item": 250227
+          },
+          {
+            "slot": "HEAD",
+            "item": 251098
+          },
+          {
+            "slot": "OFF_HAND",
+            "item": 251078
+          },
+          {
+            "slot": "HANDS",
+            "item": 251081
+          },
+          {
+            "slot": "MAIN_HAND",
+            "item": 251078
+          },
+          {
+            "slot": "FEET",
+            "item": 251091
+          },
+          {
+            "slot": "WAIST",
+            "item": 251086
+          }
+        ],
+        "coverage": {
+          "moreSets": true,
+          "checkedSets": 64,
+          "executions": 81,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 9,
+          "lootItemsChecked": 242,
+          "exactVariants": 9,
+          "simulations": 81,
+          "sets": 64,
+          "searchLimited": true,
+          "unsupportedSources": []
+        }
+      },
+      {
+        "mode": "quick",
+        "seconds": [
+          31.659596673999996,
+          0.970731998000003
+        ],
+        "dps": 22622.569831254958,
+        "baseline": 20222.08300902952,
+        "costCopper": 0,
+        "gear": [
+          {
+            "slot": "TRINKET_1",
+            "item": 250227
+          },
+          {
+            "slot": "HEAD",
+            "item": 251098
+          },
+          {
+            "slot": "TRINKET_2",
+            "item": 250256
+          },
+          {
+            "slot": "OFF_HAND",
+            "item": 251078
+          },
+          {
+            "slot": "MAIN_HAND",
+            "item": 251078
+          },
+          {
+            "slot": "HANDS",
+            "item": 251081
+          },
+          {
+            "slot": "FEET",
+            "item": 251091
+          },
+          {
+            "slot": "WAIST",
+            "item": 251086
+          }
+        ],
+        "coverage": {
+          "moreSets": true,
+          "checkedSets": 16,
+          "executions": 35,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 9,
+          "lootItemsChecked": 242,
+          "exactVariants": 9,
+          "simulations": 35,
+          "sets": 16,
+          "searchLimited": true,
+          "unsupportedSources": []
+        }
+      },
+      {
+        "mode": "mixed",
+        "seconds": [
+          61.028291356000004,
+          1.6595987840000017
+        ],
+        "dps": 20857.131780862994,
+        "baseline": 20222.08300902952,
+        "costCopper": 4999700,
+        "gear": [
+          {
+            "slot": "WRIST",
+            "item": 237923
+          }
+        ],
+        "coverage": {
+          "moreSets": true,
+          "checkedSets": 16,
+          "executions": 54,
+          "cacheHits": 1,
+          "moreMarket": true,
+          "remaining": 16,
+          "weighted": 31,
+          "instancesChecked": 9,
+          "lootItemsChecked": 242,
+          "exactVariants": 0,
+          "simulations": 55,
+          "sets": 16,
+          "searchLimited": true,
+          "unsupportedSources": []
+        }
+      },
+      {
+        "mode": "quickRerun",
+        "seconds": [
+          38.962639025,
+          1.2202175979999956
+        ],
+        "dps": 22622.569831254958,
+        "baseline": 20222.08300902952,
+        "costCopper": 0,
+        "gear": [
+          {
+            "slot": "TRINKET_1",
+            "item": 250227
+          },
+          {
+            "slot": "HEAD",
+            "item": 251098
+          },
+          {
+            "slot": "TRINKET_2",
+            "item": 250256
+          },
+          {
+            "slot": "OFF_HAND",
+            "item": 251078
+          },
+          {
+            "slot": "MAIN_HAND",
+            "item": 251078
+          },
+          {
+            "slot": "HANDS",
+            "item": 251081
+          },
+          {
+            "slot": "FEET",
+            "item": 251091
+          },
+          {
+            "slot": "WAIST",
+            "item": 251086
+          }
+        ],
+        "coverage": {
+          "moreSets": true,
+          "checkedSets": 16,
+          "executions": 35,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 9,
+          "lootItemsChecked": 242,
+          "exactVariants": 9,
+          "simulations": 35,
+          "sets": 16,
+          "searchLimited": true,
+          "unsupportedSources": []
+        }
+      },
+      {
+        "mode": "expandedRerun",
+        "seconds": [
+          139.31509164,
+          2.8246444769999943
+        ],
+        "dps": 22641.109725033475,
+        "baseline": 20222.08300902952,
+        "costCopper": 0,
+        "gear": [
+          {
+            "slot": "TRINKET_1",
+            "item": 250256
+          },
+          {
+            "slot": "TRINKET_2",
+            "item": 250227
+          },
+          {
+            "slot": "HEAD",
+            "item": 251098
+          },
+          {
+            "slot": "OFF_HAND",
+            "item": 251078
+          },
+          {
+            "slot": "HANDS",
+            "item": 251081
+          },
+          {
+            "slot": "MAIN_HAND",
+            "item": 251078
+          },
+          {
+            "slot": "FEET",
+            "item": 251091
+          },
+          {
+            "slot": "WAIST",
+            "item": 251086
+          }
+        ],
+        "coverage": {
+          "moreSets": true,
+          "checkedSets": 64,
+          "executions": 81,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 9,
+          "lootItemsChecked": 242,
+          "exactVariants": 9,
+          "simulations": 81,
+          "sets": 64,
+          "searchLimited": true,
+          "unsupportedSources": []
+        }
+      },
+      {
+        "mode": "mixedRerun",
+        "seconds": [
+          55.25507868100001,
+          1.0376432849999984
+        ],
+        "dps": 20857.131780862994,
+        "baseline": 20222.08300902952,
+        "costCopper": 4999700,
+        "gear": [
+          {
+            "slot": "WRIST",
+            "item": 237923
+          }
+        ],
+        "coverage": {
+          "moreSets": true,
+          "checkedSets": 16,
+          "executions": 54,
+          "cacheHits": 1,
+          "moreMarket": true,
+          "remaining": 16,
+          "weighted": 32,
+          "instancesChecked": 9,
+          "lootItemsChecked": 242,
+          "exactVariants": 0,
+          "simulations": 55,
+          "sets": 16,
+          "searchLimited": true,
+          "unsupportedSources": []
+        }
+      }
+    ],
+    "repeatTank": [
+      {
+        "id": "66",
+        "seconds": 44.845487474,
+        "coverage": {
+          "executions": 14,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 3,
+          "simulations": 14,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "tank",
+        "verified": 2
+      },
+      {
+        "id": "66",
+        "seconds": 2.7506727549999996,
+        "coverage": {
+          "executions": 1,
+          "cacheHits": 13,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 3,
+          "simulations": 14,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "tank",
+        "verified": 2
+      }
+    ],
+    "initialRoleErrors": [
+      {
+        "id": "65",
+        "error": "variant_resolution_unavailable"
+      },
+      {
+        "id": "256",
+        "error": "variant_resolution_unavailable"
+      },
+      {
+        "id": "257",
+        "error": "variant_resolution_unavailable"
+      },
+      {
+        "id": "270",
+        "error": "variant_resolution_unavailable"
+      },
+      {
+        "id": "104",
+        "error": "simulation_busy"
+      },
+      {
+        "id": "250",
+        "error": "variant_resolution_unavailable"
+      },
+      {
+        "id": "268",
+        "error": "simulation_busy"
+      }
+    ],
+    "roles": [
+      {
+        "id": "105",
+        "seconds": 13.843154499999999,
+        "coverage": {
+          "executions": 0,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 11,
+          "simulations": 0,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "healer",
+        "verified": 10
+      },
+      {
+        "id": "65",
+        "seconds": 4.232751746999998,
+        "coverage": {
+          "executions": 0,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 11,
+          "simulations": 0,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "healer",
+        "verified": 11
+      },
+      {
+        "id": "1468",
+        "seconds": 4.564863346999998,
+        "coverage": {
+          "executions": 0,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 13,
+          "simulations": 0,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "healer",
+        "verified": 7
+      },
+      {
+        "id": "256",
+        "seconds": 3.661760223999998,
+        "coverage": {
+          "executions": 0,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 13,
+          "simulations": 0,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "healer",
+        "verified": 12
+      },
+      {
+        "id": "257",
+        "seconds": 0.8430858819999995,
+        "coverage": {
+          "executions": 0,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 13,
+          "simulations": 0,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "healer",
+        "verified": 11
+      },
+      {
+        "id": "264",
+        "seconds": 3.142388476000004,
+        "coverage": {
+          "executions": 0,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 13,
+          "simulations": 0,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "healer",
+        "verified": 11
+      },
+      {
+        "id": "270",
+        "seconds": 3.8684736950000005,
+        "coverage": {
+          "executions": 0,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 11,
+          "simulations": 0,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "healer",
+        "verified": 10
+      },
+      {
+        "id": "66",
+        "seconds": 74.594583274,
+        "coverage": {
+          "executions": 21,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 11,
+          "simulations": 21,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "tank",
+        "verified": 5,
+        "targetsWithThreeProfiles": 2
+      },
+      {
+        "id": "73",
+        "seconds": 59.34619986099999,
+        "coverage": {
+          "executions": 21,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 11,
+          "simulations": 21,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "tank",
+        "verified": 4,
+        "targetsWithThreeProfiles": 2
+      },
+      {
+        "id": "581",
+        "seconds": 182.78969602799998,
+        "coverage": {
+          "executions": 30,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 11,
+          "simulations": 30,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "tank",
+        "verified": 6,
+        "targetsWithThreeProfiles": 3
+      },
+      {
+        "id": "104",
+        "seconds": 94.414285729,
+        "coverage": {
+          "executions": 32,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 11,
+          "simulations": 32,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "tank",
+        "verified": 7,
+        "targetsWithThreeProfiles": 3
+      },
+      {
+        "id": "250",
+        "seconds": 79.09112447599999,
+        "coverage": {
+          "executions": 21,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 11,
+          "simulations": 21,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "tank",
+        "verified": 7,
+        "targetsWithThreeProfiles": 2
+      },
+      {
+        "id": "268",
+        "seconds": 125.07868588399998,
+        "coverage": {
+          "executions": 28,
+          "cacheHits": 0,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 11,
+          "simulations": 28,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        },
+        "role": "tank",
+        "verified": 6,
+        "targetsWithThreeProfiles": 3
+      }
+    ],
+    "burstWithStub": [
+      {
+        "users": 20,
+        "peak": 2,
+        "completed": 20,
+        "refusals": 64
+      }
+    ],
+    "spells": {
+      "version": "SimulationCraft 1210-01 8845492",
+      "source": "spell_query",
+      "files": 20,
+      "rows": [
+        {
+          "spec": "65",
+          "id": 20473,
+          "effect": 25914,
+          "cost": 2,
+          "cast": 0,
+          "direct": 11.17,
+          "cd": 6
+        },
+        {
+          "spec": "65",
+          "id": 82326,
+          "cost": 7,
+          "cast": 2,
+          "direct": 32.5,
+          "urgent": true
+        },
+        {
+          "spec": "65",
+          "id": 19750,
+          "cost": 0.6,
+          "cast": 1.5,
+          "direct": 3.156
+        },
+        {
+          "spec": "105",
+          "id": 774,
+          "cost": 1.89,
+          "cast": 0,
+          "direct": 0,
+          "periodic": [
+            0.924,
+            3,
+            12
+          ]
+        },
+        {
+          "spec": "105",
+          "id": 8936,
+          "cost": 2.52,
+          "cast": 1.5,
+          "direct": 5.9,
+          "periodic": [
+            0.2475,
+            2,
+            6
+          ]
+        },
+        {
+          "spec": "256",
+          "id": 194509,
+          "cost": 5.4,
+          "cast": 2,
+          "direct": 5.75,
+          "cd": 18,
+          "group": true
+        },
+        {
+          "spec": "256",
+          "id": 17,
+          "cost": 2.6,
+          "cast": 0,
+          "direct": 0,
+          "shield": 4.638,
+          "cd": 7.5
+        },
+        {
+          "spec": "256",
+          "id": 2061,
+          "cost": 3.6,
+          "cast": 1.5,
+          "direct": 6.82
+        },
+        {
+          "spec": "257",
+          "id": 17,
+          "cost": 3.1,
+          "cast": 0,
+          "direct": 0,
+          "shield": 4.638,
+          "cd": 7.5
+        },
+        {
+          "spec": "257",
+          "id": 2061,
+          "cost": 2.61,
+          "cast": 1.5,
+          "direct": 6.82,
+          "urgent": true
+        },
+        {
+          "spec": "257",
+          "id": 2060,
+          "cost": 2.28,
+          "cast": 2.5,
+          "direct": 9.72861
+        },
+        {
+          "spec": "264",
+          "id": 61295,
+          "cost": 1.52,
+          "cast": 0,
+          "direct": 6,
+          "periodic": [
+            0.797,
+            3,
+            18
+          ],
+          "cd": 6
+        },
+        {
+          "spec": "264",
+          "id": 8004,
+          "cost": 4.4,
+          "cast": 1.5,
+          "direct": 11,
+          "urgent": true
+        },
+        {
+          "spec": "264",
+          "id": 77472,
+          "cost": 2.38,
+          "cast": 2,
+          "direct": 15.01
+        },
+        {
+          "spec": "270",
+          "id": 115151,
+          "effect": 119611,
+          "cost": 1.8,
+          "cast": 0,
+          "direct": 0,
+          "periodic": [
+            0.19665,
+            2,
+            20
+          ],
+          "cd": 9,
+          "charges": 2
+        },
+        {
+          "spec": "270",
+          "id": 124682,
+          "cost": 3.6,
+          "cast": 2,
+          "direct": 0,
+          "periodic": [
+            1.4352,
+            1,
+            6
+          ]
+        },
+        {
+          "spec": "270",
+          "id": 116670,
+          "cost": 3,
+          "cast": 1.5,
+          "direct": 2.58
+        },
+        {
+          "spec": "1468",
+          "id": 366155,
+          "cost": 2.2,
+          "cast": 0,
+          "direct": 0,
+          "periodic": [
+            0.4275,
+            2,
+            12
+          ],
+          "cd": 9,
+          "charges": 2
+        },
+        {
+          "spec": "1468",
+          "id": 361469,
+          "effect": 361509,
+          "cost": 2.2,
+          "cast": 2,
+          "direct": 7.8
+        }
+      ]
+    },
+    "tankControls": [
+      {
+        "control": "66",
+        "spec": 66,
+        "profile": "magic",
+        "iterations": 750,
+        "dtps": 13192.13789524473,
+        "healing": 8804.393905521887,
+        "absorption": 10641.037388125316,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "66",
+        "spec": 66,
+        "profile": "melee",
+        "iterations": 750,
+        "dtps": 4457.860566309798,
+        "healing": 3067.4177857902996,
+        "absorption": 10431.823445523467,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "73",
+        "spec": 73,
+        "profile": "magic",
+        "iterations": 750,
+        "dtps": 19056.658725704438,
+        "healing": 7845.66938579799,
+        "absorption": 13066.861179450065,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "73",
+        "spec": 73,
+        "profile": "melee",
+        "iterations": 750,
+        "dtps": 6155.549026308238,
+        "healing": 5627.574257946667,
+        "absorption": 5169.266138296889,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "104",
+        "spec": 104,
+        "profile": "magic",
+        "iterations": 750,
+        "dtps": 11318.119730739534,
+        "healing": 6897.374949354045,
+        "absorption": 14936.14373007252,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "104",
+        "spec": 104,
+        "profile": "melee",
+        "iterations": 750,
+        "dtps": 13516.20914847675,
+        "healing": 7028.552361272512,
+        "absorption": 18279.99472247422,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "250",
+        "spec": 250,
+        "profile": "magic",
+        "iterations": 750,
+        "dtps": 41073.28186450947,
+        "healing": 41013.71629739751,
+        "absorption": 3721.3972191180833,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "250",
+        "spec": 250,
+        "profile": "melee",
+        "iterations": 750,
+        "dtps": 0.0,
+        "healing": 0.0,
+        "absorption": 24705.103608025864,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "268",
+        "spec": 268,
+        "profile": "magic",
+        "iterations": 750,
+        "dtps": 19755.245667584044,
+        "healing": 19515.144193703833,
+        "absorption": 6550.750475299595,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "268",
+        "spec": 268,
+        "profile": "melee",
+        "iterations": 750,
+        "dtps": 8168.287643427274,
+        "healing": 8791.112166923787,
+        "absorption": 2780.8104442498125,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "581",
+        "spec": 581,
+        "profile": "magic",
+        "iterations": 750,
+        "dtps": 25925.50355514021,
+        "healing": 25618.8190698351,
+        "absorption": 0.0,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "581",
+        "spec": 581,
+        "profile": "melee",
+        "iterations": 750,
+        "dtps": 16818.596024527684,
+        "healing": 16741.437192809335,
+        "absorption": 0.0,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "extended9",
+        "spec": 66,
+        "profile": "magic",
+        "iterations": 750,
+        "dtps": 4856.6033609433325,
+        "healing": 4119.555030743274,
+        "absorption": 13782.279388936075,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "extended9",
+        "spec": 66,
+        "profile": "melee",
+        "iterations": 750,
+        "dtps": 1798.6428795044128,
+        "healing": 1644.0055014967334,
+        "absorption": 7020.8493417398295,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "extended10",
+        "spec": 104,
+        "profile": "magic",
+        "iterations": 750,
+        "dtps": 10051.99904744334,
+        "healing": 15808.039729175356,
+        "absorption": 17013.52126145624,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "extended10",
+        "spec": 104,
+        "profile": "melee",
+        "iterations": 750,
+        "dtps": 0.0,
+        "healing": 10657.21647226712,
+        "absorption": 8408.172512445086,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "extended11",
+        "spec": 581,
+        "profile": "magic",
+        "iterations": 750,
+        "dtps": 24122.972807630886,
+        "healing": 23156.963688078013,
+        "absorption": 0.0,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "extended11",
+        "spec": 581,
+        "profile": "melee",
+        "iterations": 750,
+        "dtps": 7421.943207393402,
+        "healing": 7329.825341563494,
+        "absorption": 0.0,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "extended13",
+        "spec": 268,
+        "profile": "magic",
+        "iterations": 750,
+        "dtps": 25429.953050370746,
+        "healing": 26510.779450662878,
+        "absorption": 4780.797830769504,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "extended13",
+        "spec": 268,
+        "profile": "melee",
+        "iterations": 750,
+        "dtps": 8656.965636232868,
+        "healing": 9924.249381020332,
+        "absorption": 1941.3704841511737,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "extended17",
+        "spec": 250,
+        "profile": "magic",
+        "iterations": 750,
+        "dtps": 41317.05218105514,
+        "healing": 44847.45414824209,
+        "absorption": 2382.8233759061886,
+        "deaths": 0,
+        "sampleCount": 749
+      },
+      {
+        "control": "extended17",
+        "spec": 250,
+        "profile": "melee",
+        "iterations": 750,
+        "dtps": 80.45674512646269,
+        "healing": 4699.570402997637,
+        "absorption": 13115.149971383622,
+        "deaths": 0,
+        "sampleCount": 749
+      }
+    ]
+  },
+  "forever": {
+    "queue": [
+      {
+        "batch": 1,
+        "profile": "druid-balance",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 9.056355000209805,
+        "gap": 0.0,
+        "seconds": 4.686,
+        "repeat": 0.004,
+        "nativeGain": 3.544650589140535
+      },
+      {
+        "batch": 5,
+        "profile": "hunter-marksmanship",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 0.20583982959988134,
+        "gap": 0.0,
+        "seconds": 6.142,
+        "repeat": 0.004,
+        "nativeGain": 1.7896891047102144
+      },
+      {
+        "batch": 5,
+        "profile": "mage-fire",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 22.0119407538956,
+        "gap": 0.0,
+        "seconds": 10.949,
+        "repeat": 0.002,
+        "nativeGain": 12.410246714403527
+      },
+      {
+        "batch": 5,
+        "profile": "druid-balance",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 9.056355000209805,
+        "gap": 0.0,
+        "seconds": 15.341,
+        "repeat": 0.005,
+        "nativeGain": 3.544650589140535
+      },
+      {
+        "batch": 5,
+        "profile": "priest-shadow",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 6.017629039678695,
+        "gap": 0.0,
+        "seconds": 19.024,
+        "repeat": 0.004,
+        "nativeGain": 4.438572743968094
+      },
+      {
+        "batch": 5,
+        "profile": "paladin-retribution",
+        "slots": [
+          5
+        ],
+        "domain": "3",
+        "gain": 10.478745722646977,
+        "gap": 0.0,
+        "seconds": 26.724,
+        "repeat": 0.005,
+        "nativeGain": 8.078198245142186
+      },
+      {
+        "batch": 10,
+        "profile": "mage-fire",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 22.0119407538956,
+        "gap": 0.0,
+        "seconds": 5.229,
+        "repeat": 0.003,
+        "nativeGain": 12.410246714403527
+      },
+      {
+        "batch": 10,
+        "profile": "druid-balance",
+        "slots": [
+          9
+        ],
+        "domain": "1",
+        "gain": 0,
+        "gap": 0.0,
+        "seconds": 7.982,
+        "repeat": 0.004,
+        "nativeGain": null
+      },
+      {
+        "batch": 10,
+        "profile": "priest-shadow",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 6.017629039678695,
+        "gap": 0.0,
+        "seconds": 12.45,
+        "repeat": 0.004,
+        "nativeGain": 4.438572743968094
+      },
+      {
+        "batch": 10,
+        "profile": "warrior-fury",
+        "slots": [
+          5
+        ],
+        "domain": "3",
+        "gain": 8.304538748376501,
+        "gap": 0.0,
+        "seconds": 26.734,
+        "repeat": 0.005,
+        "nativeGain": 6.291558393520209
+      },
+      {
+        "batch": 10,
+        "profile": "warlock-destruction",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 25.65558012683391,
+        "gap": 0.0,
+        "seconds": 45.77,
+        "repeat": 0.005,
+        "nativeGain": 12.858023951130185
+      },
+      {
+        "batch": 10,
+        "profile": "paladin-retribution",
+        "slots": [
+          5
+        ],
+        "domain": "3",
+        "gain": 10.478745722646977,
+        "gap": 0.0,
+        "seconds": 53.662,
+        "repeat": 0.004,
+        "nativeGain": 8.078198245142186
+      },
+      {
+        "batch": 10,
+        "profile": "rogue-combat",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 2.0613725468300004,
+        "gap": 0.0,
+        "seconds": 68.737,
+        "repeat": 0.005,
+        "nativeGain": 2.120694233015922
+      },
+      {
+        "batch": 10,
+        "profile": "hunter-marksmanship",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 0.20583982959988134,
+        "gap": 0.0,
+        "seconds": 76.621,
+        "repeat": 0.005,
+        "nativeGain": 1.7896891047102144
+      },
+      {
+        "batch": 10,
+        "profile": "druid-balance",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 9.056355000209805,
+        "gap": 0.0,
+        "seconds": 81.281,
+        "repeat": 0.004,
+        "nativeGain": 3.544650589140535
+      },
+      {
+        "batch": 10,
+        "profile": "shaman-elemental",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 9.961416901250573,
+        "gap": 0.0,
+        "seconds": 85.409,
+        "repeat": 0.004,
+        "nativeGain": 3.286634045122827
+      },
+      {
+        "batch": 20,
+        "profile": "hunter-marksmanship",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 0.20583982959988134,
+        "gap": 0.0,
+        "seconds": 11.156,
+        "repeat": 0.012,
+        "nativeGain": 1.7896891047102144
+      },
+      {
+        "batch": 20,
+        "profile": "priest-shadow",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 6.017629039678695,
+        "gap": 0.0,
+        "seconds": 16.982,
+        "repeat": 0.005,
+        "nativeGain": 4.438572743968094
+      },
+      {
+        "batch": 20,
+        "profile": "mage-fire",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 22.0119407538956,
+        "gap": 0.0,
+        "seconds": 47.501,
+        "repeat": 0.012,
+        "nativeGain": 12.410246714403527
+      },
+      {
+        "batch": 20,
+        "profile": "priest-shadow",
+        "slots": [
+          9
+        ],
+        "domain": "1",
+        "gain": 0,
+        "gap": 0.0,
+        "seconds": 93.512,
+        "repeat": 0.004,
+        "nativeGain": null
+      },
+      {
+        "batch": 20,
+        "profile": "warlock-destruction",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 25.65558012683391,
+        "gap": 0.0,
+        "seconds": 81.912,
+        "repeat": 0.011,
+        "nativeGain": 12.858023951130185
+      },
+      {
+        "batch": 20,
+        "profile": "warrior-fury",
+        "slots": [
+          9
+        ],
+        "domain": "1",
+        "gain": 0,
+        "gap": 0.0,
+        "seconds": 107.074,
+        "repeat": 0.007,
+        "nativeGain": null
+      },
+      {
+        "batch": 20,
+        "profile": "paladin-retribution",
+        "slots": [
+          9
+        ],
+        "domain": "1",
+        "gain": 0,
+        "gap": 0.0,
+        "seconds": 99.684,
+        "repeat": 0.005,
+        "nativeGain": null
+      },
+      {
+        "batch": 20,
+        "profile": "warrior-fury",
+        "slots": [
+          5
+        ],
+        "domain": "3",
+        "gain": 8.304538748376501,
+        "gap": 0.0,
+        "seconds": 39.349,
+        "repeat": 0.007,
+        "nativeGain": 6.291558393520209
+      },
+      {
+        "batch": 20,
+        "profile": "mage-fire",
+        "slots": [
+          9
+        ],
+        "domain": "1",
+        "gain": 0,
+        "gap": 0.0,
+        "seconds": 166.342,
+        "repeat": 0.004,
+        "nativeGain": null
+      },
+      {
+        "batch": 20,
+        "profile": "hunter-marksmanship",
+        "slots": [
+          9
+        ],
+        "domain": "1",
+        "gain": 0,
+        "gap": 0.0,
+        "seconds": 20.082,
+        "repeat": 0.004,
+        "nativeGain": null
+      },
+      {
+        "batch": 20,
+        "profile": "druid-balance",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 9.056355000209805,
+        "gap": 0.0,
+        "seconds": 90.135,
+        "repeat": 0.005,
+        "nativeGain": 3.544650589140535
+      },
+      {
+        "batch": 20,
+        "profile": "druid-balance",
+        "slots": [
+          9
+        ],
+        "domain": "1",
+        "gain": 0,
+        "gap": 0.0,
+        "seconds": 50.68,
+        "repeat": 0.004,
+        "nativeGain": null
+      },
+      {
+        "batch": 20,
+        "profile": "shaman-elemental",
+        "slots": [
+          9
+        ],
+        "domain": "1",
+        "gain": 0,
+        "gap": 0.0,
+        "seconds": 174.756,
+        "repeat": 0.004,
+        "nativeGain": null
+      },
+      {
+        "batch": 20,
+        "profile": "rogue-combat",
+        "slots": [
+          9
+        ],
+        "domain": "1",
+        "gain": 0,
+        "gap": 0.0,
+        "seconds": 118.318,
+        "repeat": 0.005,
+        "nativeGain": null
+      },
+      {
+        "batch": 20,
+        "profile": "rogue-combat",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 2.0613725468300004,
+        "gap": 0.0,
+        "seconds": 157.349,
+        "repeat": 0.008,
+        "nativeGain": 2.120694233015922
+      },
+      {
+        "batch": 20,
+        "profile": "druid-balance",
+        "slots": [
+          5,
+          9
+        ],
+        "domain": "2",
+        "gain": 8.131998096457778,
+        "gap": 0.0,
+        "seconds": 189.89,
+        "repeat": 0.005,
+        "nativeGain": 3.544650589140535
+      },
+      {
+        "batch": 20,
+        "profile": "warlock-destruction",
+        "slots": [
+          9
+        ],
+        "domain": "1",
+        "gain": 0,
+        "gap": 0.0,
+        "seconds": 239.468,
+        "repeat": 0.009,
+        "nativeGain": null
+      },
+      {
+        "batch": 20,
+        "profile": "hunter-marksmanship",
+        "slots": [
+          5,
+          9
+        ],
+        "domain": "2",
+        "gain": 9.348522953999804,
+        "gap": 0.0,
+        "seconds": 294.315,
+        "repeat": 0.011,
+        "nativeGain": 1.7896891047102144
+      },
+      {
+        "batch": 20,
+        "profile": "shaman-elemental",
+        "slots": [
+          5
+        ],
+        "domain": "2",
+        "gain": 9.961416901250573,
+        "gap": 0.0,
+        "seconds": 302.558,
+        "repeat": 0.01,
+        "nativeGain": 3.286634045122827
+      },
+      {
+        "batch": 20,
+        "profile": "paladin-retribution",
+        "slots": [
+          5
+        ],
+        "domain": "3",
+        "gain": 10.478745722646977,
+        "gap": 0.0,
+        "seconds": 313.097,
+        "repeat": 0.007,
+        "nativeGain": 8.078198245142186
+      }
+    ],
+    "pairs": [
+      {
+        "profile": "druid-balance",
+        "slots": [
+          12,
+          15
+        ],
+        "domain": 28,
+        "gap": 0.0,
+        "quickSeconds": 3.779,
+        "fullAfterQuick": 0.066,
+        "gain": 3.88828303096534,
+        "scored": 6,
+        "fullScored": 6
+      },
+      {
+        "profile": "hunter-marksmanship",
+        "slots": [
+          12,
+          16
+        ],
+        "domain": 21,
+        "gap": 0.0,
+        "quickSeconds": 9.513,
+        "fullAfterQuick": 0.038,
+        "gain": 20.14403291677445,
+        "scored": 18,
+        "fullScored": 18
+      },
+      {
+        "profile": "mage-fire",
+        "slots": [
+          0,
+          15
+        ],
+        "domain": 36,
+        "gap": 0.0,
+        "quickSeconds": 2.233,
+        "fullAfterQuick": 3.509,
+        "gain": 0,
+        "scored": 3,
+        "fullScored": 9
+      },
+      {
+        "profile": "paladin-retribution",
+        "slots": [
+          12,
+          16
+        ],
+        "domain": 21,
+        "gap": 0.0,
+        "quickSeconds": 33.038,
+        "fullAfterQuick": 0.074,
+        "gain": 0,
+        "scored": 18,
+        "fullScored": 18
+      },
+      {
+        "profile": "priest-shadow",
+        "slots": [
+          6,
+          16
+        ],
+        "domain": 25,
+        "gap": 0.0,
+        "quickSeconds": 10.18,
+        "fullAfterQuick": 0.134,
+        "gain": 0.40342225944698384,
+        "scored": 25,
+        "fullScored": 25
+      },
+      {
+        "profile": "rogue-combat",
+        "slots": [
+          12,
+          16
+        ],
+        "domain": 35,
+        "gap": 0.0,
+        "quickSeconds": 87.26,
+        "fullAfterQuick": 0.12,
+        "gain": 4.436009491399432,
+        "scored": 30,
+        "fullScored": 30
+      },
+      {
+        "profile": "shaman-elemental",
+        "slots": [
+          12,
+          16
+        ],
+        "domain": 21,
+        "gap": 0.0,
+        "quickSeconds": 6.036,
+        "fullAfterQuick": 0.061,
+        "gain": 6.69769079509615,
+        "scored": 18,
+        "fullScored": 18
+      },
+      {
+        "profile": "warlock-destruction",
+        "slots": [
+          5,
+          15
+        ],
+        "domain": 28,
+        "gap": 0.0,
+        "quickSeconds": 48.345,
+        "fullAfterQuick": 0.034,
+        "gain": 0,
+        "scored": 7,
+        "fullScored": 7
+      },
+      {
+        "profile": "warrior-fury",
+        "slots": [
+          12,
+          16
+        ],
+        "domain": 35,
+        "gap": 0.0,
+        "quickSeconds": 42.151,
+        "fullAfterQuick": 44.649,
+        "gain": 2.7134132563965636,
+        "scored": 13,
+        "fullScored": 30
+      }
+    ],
+    "summary": [
+      {
+        "count": 1,
+        "median": 4.686,
+        "max": 4.686,
+        "maxRepeat": 0.004
+      },
+      {
+        "count": 5,
+        "median": 15.341,
+        "max": 26.724,
+        "maxRepeat": 0.005
+      },
+      {
+        "count": 10,
+        "median": 49.716,
+        "max": 85.409,
+        "maxRepeat": 0.005
+      },
+      {
+        "count": 20,
+        "median": 103.379,
+        "max": 313.097,
+        "maxRepeat": 0.012
+      }
+    ],
+    "wide": [
+      {
+        "profile": "priest-shadow",
+        "seconds": 33.353,
+        "repeat": 0.008,
+        "first": 14.392,
+        "domain": "88885278720000",
+        "gain": 15.355742626583265,
+        "scored": 72,
+        "exhaustive": false
+      },
+      {
+        "profile": "druid-balance",
+        "seconds": 40.458,
+        "repeat": 0.005,
+        "first": 19.072,
+        "domain": "15888243571200000",
+        "gain": 3.88828303096534,
+        "scored": 62,
+        "exhaustive": false
+      },
+      {
+        "profile": "hunter-marksmanship",
+        "seconds": 55.056,
+        "repeat": 0.008,
+        "first": 22.529,
+        "domain": "4470975814032000000",
+        "gain": 36.0815934296553,
+        "scored": 67,
+        "exhaustive": false
+      },
+      {
+        "profile": "mage-fire",
+        "seconds": 28.914,
+        "repeat": 0.005,
+        "first": 17.167,
+        "domain": "97773806592000",
+        "gain": 20.747236709512663,
+        "scored": 60,
+        "exhaustive": false
+      },
+      {
+        "profile": "paladin-retribution",
+        "seconds": 56.81,
+        "repeat": 0.008,
+        "first": 31.285,
+        "domain": "9743304676976640000",
+        "gain": 15.622988180994412,
+        "scored": 29,
+        "exhaustive": false
+      },
+      {
+        "profile": "rogue-combat",
+        "seconds": 202.406,
+        "repeat": 0.006,
+        "first": 78.131,
+        "domain": "375139084320000000",
+        "gain": 3.8244086487293885,
+        "scored": 70,
+        "exhaustive": false
+      },
+      {
+        "profile": "shaman-elemental",
+        "seconds": 25.061,
+        "repeat": 0.008,
+        "first": 11.498,
+        "domain": "1846707401448000000",
+        "gain": 16.136788313198736,
+        "scored": 68,
+        "exhaustive": false
+      },
+      {
+        "profile": "warlock-destruction",
+        "elapsed": 357.04,
+        "roundDone": 50,
+        "roundTotal": 70,
+        "fights": 40510,
+        "provisionalGain": 20.67075944893554,
+        "status": "timeout",
+        "limitSeconds": 360
+      },
+      {
+        "profile": "warrior-fury",
+        "seconds": 137.596,
+        "repeat": 0.007,
+        "first": 50.901,
+        "domain": "144430163446947840000",
+        "gain": 5.275360391345316,
+        "scored": 64,
+        "exhaustive": false
+      }
+    ],
+    "benchmarkRevision": "7e2f76cc6f630d6e201dac681eaac6be15b3e744"
+  },
+  "dev": {
+    "checkedAt": "2026-12-13T13:08:00.334926+00:00",
+    "origin": "https://dev.wowarcana.com",
+    "status": {
+      "/ru/wow/characters": 200,
+      "/wow/characters": 200,
+      "/ru/wow/forever/auction": 200,
+      "/wow/forever/auction": 200,
+      "/api/wow/gear-progress anonymous": 401,
+      "/api/wow/gear-progress cross origin": 403,
+      "/api/wow/gear-inventory?character=qa anonymous": 401,
+      "/api/wow/gear-inventory?character=qa cross origin": 403
+    },
+    "guestSaved": 0,
+    "locations": 31,
+    "unverifiedRaidRequest": 400,
+    "web": "healthy",
+    "webImage": "wowarcana-dev-web:f9b5fd9ce",
+    "simulation": "healthy",
+    "simulationImage": "wowarcana-dev-sim:d08acef09",
+    "forever-market": "healthy",
+    "api": "healthy",
+    "postgres": "healthy",
+    "edge": "healthy",
+    "foreverWorker": "a96772849a7d24988cbc3690bcf6691777e6db98"
+  },
+  "browser": {
+    "wrist": 4,
+    "set": 4,
+    "unknown": 4
+  },
+  "checks": {
+    "completion": 543,
+    "web": [
+      "0 test-gear-farm-api.mjs",
+      "0 test-gear-farm-coverage.mjs",
+      "0 test-gear-farm-recovery.mjs",
+      "0 test-gear-farm-reward-generation.mjs",
+      "0 test-gear-farm-settings.mjs",
+      "0 test-gear-farm-upgrades.mjs",
+      "0 test-gear-farm.mjs",
+      "0 test-farm-archive.mjs",
+      "0 test-farm-burst.mjs",
+      "0 test-farm-depth.mjs",
+      "0 test-farm-dps-format.mjs",
+      "0 test-farm-drops.mjs",
+      "0 test-farm-editions.mjs",
+      "0 test-farm-effects.mjs",
+      "0 test-farm-frequency.mjs",
+      "0 test-farm-healing.mjs",
+      "0 test-farm-import.mjs",
+      "0 test-farm-library.mjs",
+      "0 test-farm-load.mjs",
+      "0 test-farm-mastery.mjs",
+      "0 test-farm-measurements.mjs",
+      "0 test-farm-next.mjs",
+      "0 test-farm-npc.mjs",
+      "0 test-farm-outcomes.mjs",
+      "0 test-farm-owned-ranking.mjs",
+      "0 test-farm-picker-media.mjs",
+      "0 test-farm-progress.mjs",
+      "0 test-farm-queue.mjs",
+      "0 test-farm-routes.mjs",
+      "0 test-farm-run-report.mjs",
+      "0 test-farm-season.mjs",
+      "0 test-farm-speed.mjs",
+      "0 test-farm-storage.mjs",
+      "0 test-farm-tank-queue.mjs",
+      "0 test-farm-tank.mjs",
+      "0 test-farm-tier.mjs",
+      "0 test-auction-gear-api.mjs",
+      "0 test-auction-gear-enhancements.mjs",
+      "0 test-auction-gear-equipment.mjs",
+      "0 test-auction-gear-exhaustive.mjs",
+      "0 test-auction-gear-quality.mjs",
+      "0 test-auction-gear-recommendations.mjs",
+      "0 test-auction-gear-result.mjs",
+      "0 test-auction-gear-review-fixes.mjs",
+      "0 test-auction-gear-search-store.mjs",
+      "0 test-auction-gear.mjs",
+      "0 test-auction-discovery.mjs"
+    ],
+    "forever": "371",
+    "acceptance": 53
+  }
+}

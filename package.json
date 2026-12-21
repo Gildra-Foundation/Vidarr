@@ -1,0 +1,11 @@
+{
+  "name": "vidarr",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/game-data"
+  ],
+  "scripts": {
+    "test": "sh packages/gear-core/check.sh"
+  }
+}

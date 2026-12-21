@@ -1,0 +1,33 @@
+package main
+
+import (
+	"reflect"
+
+	"github.com/wowsims/forever/sim/core"
+	"github.com/wowsims/forever/sim/core/proto"
+	pb "google.golang.org/protobuf/proto"
+)
+
+// Offline structural check for a pinned, no-swap, static Fury control.
+// The caller must separately exclude ID-dependent class code and APLs.
+func passivePair(a, b core.Item) bool {
+	for _, v := range []core.Item{a, b} {
+		if v.ID <= 0 || v.Type != proto.ItemType_ItemTypeNeck || v.SetID != 0 || v.SetName != "" ||
+			v.Enchant.EffectID != 0 || v.TempEnchant != 0 || v.WeaponImbue != 0 ||
+			len(v.ItemEffects) != 0 || core.HasItemEffect(v.ID) || len(v.PseudoStats) != 0 ||
+			len(v.ScalingOptions) != 1 || v.ScalingOptions[0] == nil {
+			return false
+		}
+		p := v.ScalingOptions[0]
+		if !pb.Equal(p, &proto.ScalingItemProperties{RandPropPoints: p.RandPropPoints, Ilvl: p.Ilvl}) {
+			return false
+		}
+	}
+	if core.ItemEquipmentBaseStats(a) != core.ItemEquipmentBaseStats(b) {
+		return false
+	}
+	a.ScalingOptions, b.ScalingOptions = nil, nil
+	a.ID, b.ID = 0, 0
+	a.Name, b.Name = "", ""
+	return reflect.DeepEqual(a, b)
+}

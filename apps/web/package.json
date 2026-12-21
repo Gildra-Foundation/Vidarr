@@ -1,0 +1,33 @@
+{
+  "name": "@gildra/web",
+  "private": true,
+  "scripts": {
+    "test:gear-candidates": "node --experimental-strip-types --no-warnings --import ./tests/atlas/resolve.mjs scripts/test-gear-candidates.mjs",
+    "test:gear-simulation": "node --experimental-strip-types --no-warnings --import ./tests/atlas/resolve.mjs scripts/test-gear-simulation.mjs",
+    "test:auction-gear": "node --experimental-strip-types --no-warnings --import ./tests/atlas/resolve.mjs scripts/test-auction-gear.mjs && node --experimental-strip-types --no-warnings --import ./tests/auction/resolve.mjs scripts/test-auction-services.mjs && node --experimental-strip-types --no-warnings --import ./tests/auction/resolve.mjs scripts/test-auction-variants.mjs && node --experimental-strip-types --no-warnings --import ./tests/auction/resolve.mjs scripts/test-auction-discovery.mjs",
+    "qa:gear-simulation-live": "node --env-file-if-exists=.env.local scripts/qa-gear-simulation-live.mjs",
+    "qa:character-gear-optimizer": "node scripts/qa-character-gear-optimizer.mjs",
+    "audit:wow:gear-candidates": "node scripts/audit-wow-gear-candidates.mjs",
+    "test:auction-reliability": "node scripts/test-auction-reliability.mjs",
+    "qa:auction-reliability-ui": "node scripts/qa-auction-reliability-ui.mjs",
+    "test:gear-planner": "node scripts/test-gear-planner.mjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "next": "16.3.8",
+    "next-auth": "^5.0.0-beta.32",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "pixelmatch": "^7.2.0",
+    "playwright": "^1.62.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "17064": {
+    "en": "A qualifying Dragonkin kill restores 235 mana, once per 10 s. Scale of the Gods · 2 pieces give +10 to all resistances and +53 spell damage against Dragonkin.",
+    "ru": "Убийство дракона с получением опыта восполняет 235 маны раз в 10 с. Чешуя богов · 2 вещи дают +10 ко всем сопротивлениям и +53 к урону заклинаний против драконов."
+  },
+  "17067": {
+    "en": "Summons a skeleton for 60 s. Cooldown 15 min.",
+    "ru": "Призывает скелета на 60 с. Восстановление 15 мин."
+  },
+  "17068": {
+    "en": "Hits can deal 105–175 Shadow damage.",
+    "ru": "При попадании может нанести 105–175 ед. урона от тёмной магии."
+  },
+  "17075": {
+    "en": "Hits can deal 197–275 physical damage, increased by 75% below 25% target health.",
+    "ru": "При попадании возможны 197–275 ед. физического урона. Если у цели меньше 25% здоровья, этот урон выше на 75%."
+  },
+  "18202": {
+    "en": "Hits can slow the enemy by 60% and inflict 105 bleed damage over 5 s. Eskhandar · 2 pieces give +30 attack power against Humanoids. 3 give +1% crit (+2% at night). 4 can summon the spirit for 2 min.",
+    "ru": "При попадании возможно замедление на 60% и кровотечение на 105 ед. за 5 с. Эскхандар · 2 вещи дают +30 к силе атаки против гуманоидов. 3 дают +1% к шансу критического удара (+2% ночью). 4 могут призвать духа на 2 мин."
+  },
+  "18203": {
+    "en": "Hits can increase attack speed by 10% for 6 s. Eskhandar · 2 pieces give +30 attack power against Humanoids. 3 give +1% crit (+2% at night). 4 can summon the spirit for 2 min.",
+    "ru": "При попадании скорость атаки может вырасти на 10% на 6 с. Эскхандар · 2 вещи дают +30 к силе атаки против гуманоидов. 3 дают +1% к шансу критического удара (+2% ночью). 4 могут призвать духа на 2 мин."
+  },
+  "18204": {
+    "en": "Eskhandar · 2 pieces give +30 attack power against Humanoids. 3 give +1% crit (+2% at night). 4 can summon the spirit for 2 min.",
+    "ru": "Эскхандар · 2 вещи дают +30 к силе атаки против гуманоидов. 3 дают +1% к шансу критического удара (+2% ночью). 4 могут призвать духа на 2 мин."
+  },
+  "18205": {
+    "en": "Eskhandar · 2 pieces give +30 attack power against Humanoids. 3 give +1% crit (+2% at night). 4 can summon the spirit for 2 min.",
+    "ru": "Эскхандар · 2 вещи дают +30 к силе атаки против гуманоидов. 3 дают +1% к шансу критического удара (+2% ночью). 4 могут призвать духа на 2 мин."
+  },
+  "228162": {
+    "en": "A decoy attracts nearby enemies for 15 s. Cooldown 10 min.",
+    "ru": "Двойник отвлекает ближайших противников на 15 с. Восстановление 10 мин."
+  },
+  "278202": {
+    "en": "Hits can remove one magic effect from the enemy.",
+    "ru": "При попадании может рассеять один магический эффект противника."
+  },
+  "278208": {
+    "en": "Up to 252 more healing received for 20 s. Cooldown 6 min.",
+    "ru": "Повышает получаемое исцеление на величину до 252 ед. на 20 с. Восстановление 6 мин."
+  },
+  "278211": {
+    "en": "Move 5% faster in forests and grasslands.",
+    "ru": "Скорость бега в лесах и на лугах выше на 5%."
+  },
+  "278216": {
+    "en": "Blocks return seasonal damage. The season determines its school and range.",
+    "ru": "При блокировании наносит ответный урон. Школа и величина урона зависят от сезона."
+  },
+  "278217": {
+    "en": "+30 attack power against Elementals. Hits can deal 105–147 Nature damage to two enemies, tripled against Plants and Undead.",
+    "ru": "+30 к силе атаки против элементалей. При попадании возможны 105–147 ед. урона от сил природы по двум целям. По растениям и нежити урон втрое выше."
+  },
+  "278218": {
+    "en": "50% chance to retry a miss with this sword, once per 6 s.",
+    "ru": "После промаха этим мечом вероятность повторной атаки составляет 50%. Не чаще раза в 6 с."
+  },
+  "278219": {
+    "en": "Ranged hits can deal 85–125 extra Nature damage.",
+    "ru": "При попадании из лука возможны дополнительные 85–125 ед. урона от сил природы."
+  },
+  "278224": {
+    "en": "Hits can deal 84 Frost damage plus 1–167 Fire damage in snowy areas.",
+    "ru": "При попадании возможны 84 ед. урона от магии льда. В снежной местности добавляется 1–167 ед. урона от огня."
+  },
+  "278229": {
+    "en": "Harmful spells can deal 82–114 Shadow damage, tripled against Undead. Mana drain requires a target with mana.",
+    "ru": "Атакующие заклинания могут нанести 82–114 ед. урона от тёмной магии. По нежити урон втрое выше. Похищение маны требует цели с маной."
+  },
+  "278236": {
+    "en": "15% lower chance to be rooted or slowed.",
+    "ru": "Вероятность обездвиживания и замедления ниже на 15%."
+  },
+  "278237": {
+    "en": "Diseases expire 15% sooner.",
+    "ru": "Длительность болезней меньше на 15%."
+  },
+  "278238": {
+    "en": "Spells cost 1% less mana.",
+    "ru": "Затраты маны на заклинания ниже на 1%."
+  },
+  "278250": {
+    "en": "Restores 30 health every 5 s in swamps.",
+    "ru": "В болотах восстанавливает 30 здоровья раз в 5 с."
+  },
+  "278258": {
+    "en": "Melee reach increases by 1 yd.",
+    "ru": "Дальность ближнего боя больше на 1 м."
+  },
+  "278259": {
+    "en": "5% lower chance to suffer fear.",
+    "ru": "Вероятность попасть под страх ниже на 5%."
+  },
+  "278264": {
+    "en": "+33 attack power against Demons and +2% off-hand hit chance.",
+    "ru": "+33 к силе атаки против демонов и +2% к меткости левой руки."
+  },
+  "278278": {
+    "en": "Judging a Beast shortens Holy Strike’s remaining cooldown by 1 s.",
+    "ru": "Правосудие по зверю сокращает восстановление «Святого удара» на 1 с."
+  },
+  "278298": {
+    "en": "Take 12 less damage from ranged attacks.",
+    "ru": "Получаемый урон от дальних атак меньше на 12 ед."
+  },
+  "278299": {
+    "en": "Generates 4% less threat.",
+    "ru": "Создаваемая угроза ниже на 4%."
+  },
+  "278304": {
+    "en": "Harmful spells can deal 123–185 Arcane or Nature damage, tripled against Elves.",
+    "ru": "Атакующие заклинания могут нанести 123–185 ед. урона от тайной магии или сил природы. По эльфам урон втрое выше."
+  },
+  "278316": {
+    "en": "Move 3% faster in snowy areas.",
+    "ru": "Скорость бега в снежной местности выше на 3%."
+  },
+  "278419": {
+    "en": "+35 spell damage against Elementals. Use grants +4 stealth detection levels for 10 s.",
+    "ru": "+35 к урону заклинаний против элементалей. При использовании обнаружение скрытности повышается на 4 уровня на 10 с."
+  },
+  "278436": {
+    "en": "5% lower chance to be charmed.",
+    "ru": "Вероятность попасть под очарование ниже на 5%."
+  },
+  "278440": {
+    "en": "Shocks against Undead shorten Stormstrike’s remaining cooldown by 0.5 s.",
+    "ru": "Шоки по нежити сокращают восстановление «Удара бури» на 0,5 с."
+  },
+  "278456": {
+    "en": "For 10 s, the first melee attacker is rooted for 10 s.",
+    "ru": "В течение 10 с первый ударивший вас в ближнем бою противник обездвиживается на 10 с."
+  },
+  "278461": {
+    "en": "Hits can deal 51–71 Nature damage, tripled against Dragonkin and winged enemies.",
+    "ru": "При попадании возможны 51–71 ед. урона от сил природы. По драконам и крылатым врагам урон втрое выше."
+  },
+  "278476": {
+    "en": "A qualifying Dragonkin kill restores 235 health, once per 10 s. Scale of the Gods · 2 pieces give +10 to all resistances and +53 spell damage against Dragonkin.",
+    "ru": "Убийство дракона с получением опыта восполняет 235 здоровья раз в 10 с. Чешуя богов · 2 вещи дают +10 ко всем сопротивлениям и +53 к урону заклинаний против драконов."
+  },
+  "278480": {
+    "en": "+1 stealth level in forests and grasslands.",
+    "ru": "+1 к уровню скрытности в лесах и на лугах."
+  },
+  "278501": {
+    "en": "+6% critical chance for damage and healing below 25% target health.",
+    "ru": "Если у цели меньше 25% здоровья, шанс критического удара или исцеления выше на 6%."
+  },
+  "278503": {
+    "en": "+2 stealth levels.",
+    "ru": "+2 к уровню скрытности."
+  },
+  "278504": {
+    "en": "Against Undead, +42 attack power and +23 spell damage. 10% lower chance to be charmed.",
+    "ru": "Против нежити +42 к силе атаки и +23 к урону заклинаний. Вероятность очарования ниже на 10%."
+  },
+  "278506": {
+    "en": "Incoming hits return 3 Nature and 3 Arcane damage.",
+    "ru": "Получая удар, наносите в ответ по 3 ед. урона от сил природы и тайной магии."
+  },
+  "278551": {
+    "en": "Heals can summon a whelpling for 15 s, at most once per 45 s.",
+    "ru": "Исцеление может призвать дракончика на 15 с. Не чаще раза в 45 с."
+  },
+  "278661": {
+    "en": "Hits can boost spell damage and healing by up to 50 for 10 s.",
+    "ru": "При попадании урон и исцеление заклинаний могут вырасти на величину до 50 ед. на 10 с."
+  },
+  "278929": {
+    "en": "Generates 2% less threat.",
+    "ru": "Создаваемая угроза ниже на 2%."
+  },
+  "278936": {
+    "en": "Poisons expire 10% sooner.",
+    "ru": "Длительность ядов меньше на 10%."
+  },
+  "278938": {
+    "en": "Healing spells have a 7% chance to cleanse a poison.",
+    "ru": "Исцеляющие заклинания с вероятностью 7% снимают один яд."
+  },
+  "278939": {
+    "en": "Blocks the next knockback for 10 s but disables jumping.",
+    "ru": "В течение 10 с предотвращает одно отбрасывание и запрещает прыжки."
+  },
+  "278963": {
+    "en": "Fire Nova hits extend Flame Shock by 1 s, or 3 s against Beasts.",
+    "ru": "Урон от «Кольца огня» продлевает «Огненный шок» на 1 с, по зверям на 3 с."
+  },
+  "279488": {
+    "en": "+1 stealth level by day and +2 at night.",
+    "ru": "+1 к уровню скрытности днём и +2 ночью."
+  },
+  "279493": {
+    "en": "Generates 2% more threat.",
+    "ru": "Создаваемая угроза выше на 2%."
+  },
+  "280206": {
+    "en": "+33 attack power against Undead. Hits can deal 151–185 Holy damage, tripled against Undead and Demons.",
+    "ru": "+33 к силе атаки против нежити. При попадании возможны 151–185 ед. урона от Света. По нежити и демонам урон втрое выше."
+  },
+  "280213": {
+    "en": "5% lower chance to suffer fear.",
+    "ru": "Вероятность попасть под страх ниже на 5%."
+  }
+}

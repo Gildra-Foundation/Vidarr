@@ -1,0 +1,42 @@
+--- a/sim/core/apl_action.go
++++ b/sim/core/apl_action.go
+@@ -319 +319 @@
+-	value   APLValue
++	value   interface{ GetBool(*Simulation) bool }
+@@ -338 +338 @@
+-		action.branches = append(action.branches, auctionBranch{expr, yes, no})
++		action.branches = append(action.branches, auctionBranch{bindMemo(expr), yes, no})
+@@ -363,0 +364,33 @@
++}
++
++type targetMemo struct {
++	test          *APLValueCompare
++	known, values uint64
++}
++
++func (m *targetMemo) GetBool(sim *Simulation) bool {
++	n := sim.ActiveTargetCount()
++	if uint32(n) >= 64 {
++		return m.test.GetBool(sim)
++	}
++	bit := uint64(1) << n
++	if m.known&bit != 0 { /*hit*/
++		return m.values&bit != 0
++	}
++	/*miss*/
++	result := m.test.GetBool(sim)
++	m.known |= bit
++	if result {
++		m.values |= bit
++	}
++	return result
++}
++func bindMemo(expr APLValue) interface{ GetBool(*Simulation) bool } {
++	if c, ok := expr.(*APLValueCompare); ok {
++		if _, ok := c.lhs.(*APLValueNumberTargets); ok {
++			if _, ok := c.rhs.(*APLValueConst); ok {
++				return &targetMemo{test: c}
++			}
++		}
++	}
++	return expr
