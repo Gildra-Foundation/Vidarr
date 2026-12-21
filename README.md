@@ -1,11 +1,12 @@
 # Vidarr · Gear Picker
 
-Подбор экипировки для WoW Retail и Forever. Исходная версия — [Gildra, ветка dev, 21 декабря 2026 года](https://github.com/Gildra-Foundation/Gildra/tree/6e524e5a0ba2daeeb239a4442e778c38b4ac0d64). История Vidarr начинается с выделения функции в отдельный репозиторий.
+Подбор экипировки для WoW Retail и Forever. Основа — [Gildra master за 21 декабря 2026 года](https://github.com/Gildra-Foundation/Gildra/tree/f65e491d19790a21199a5501722d1d8be1df0347). [Сверка веток и истории](reports/history/README.md) · [Ротации и измерения](docs/gildra-engine/2026-12-21-rotations.md) · [Архив исходников](https://github.com/Gildra-Foundation/Vidarr/tree/history/gear-picker).
 
 ## С чего начать
 
 | Задача | Код |
 | --- | --- |
+| Изменить ротации и сравнение | [Редактор](apps/web/components/wow/shared/combat) · [Профили](apps/web/lib/wow/gear/combatStore.ts) · [Повтор расчёта](apps/web/lib/wow/gear/rotationReplay.ts) |
 | Изменить правила перебора, стоимость и ранжирование | [Ядро Rust](packages/gear-core/README.md) · [Forever](packages/gear-core/forever.rs) · [Retail](packages/gear-core/retail.rs) |
 | Проверить, как выбирается лучший комплект | [DPS и погрешность Forever](packages/gear-core/fights.rs) · [Рекомендации Retail](packages/gear-core/results.rs) |
 | Изменить очередь, калибровку или поиск Forever | [market_jobs.py](scripts/forever-auction/market_jobs.py) · [market_search.py](scripts/forever-auction/market_search.py) · [gear_core.py](scripts/forever-auction/gear_core.py) |
@@ -33,13 +34,14 @@ sh packages/gear-core/build.sh "$PWD/.artifacts/gear"
 export GILDRA_GEAR_LIBRARY="$PWD/.artifacts/gear/libgear.so"
 export GILDRA_GEAR_WASM="$PWD/.artifacts/gear/gear.wasm"
 npm run test:gear-planner -w @gildra/web
+npm run test:rotations
 ```
 
 Расширенная проверка восстановления заданий и очередей запускается через `sh packages/gear-core/check.sh --reliability`. Отдельная проверка [названий источников](apps/web/scripts/test-farm-frequency.mjs#L63) в исходной ревизии ожидает английское имя Lyn the Ignored для русского интерфейса. В словаре уже есть перевод «Лин Забытый». Расхождение воспроизводится в обоих репозиториях.
 
 ## Бенчмарки и отчёты
 
-- [Сверка файлов с Gildra](reports/source-audit.md) · [План движка](docs/gildra-engine) · [Замеры страницы подбора](docs/performance) · [Выпуски](docs/gear-releases.md)
+- [Первоначальная сверка с dev](reports/source-audit.md) · [План движка](docs/gildra-engine) · [Замеры страницы подбора](docs/performance) · [Выпуски](docs/gear-releases.md)
 
 - [Сводка переноса на Rust](docs/reports/rust-gear/2026-12-20.md), [проверки боевых расчётов](docs/reports/auction-combat), [история замеров](docs/reports), [качество и скорость Forever](docs/forever).
 - [Бенчмарки ядра](packages/gear-core/benchmarks), [прогоны Forever](scripts/forever-auction/benchmarks), [производительность Retail](apps/web/tests/auction/performance), [эксперименты по симуляции](scripts/auction-combat).
