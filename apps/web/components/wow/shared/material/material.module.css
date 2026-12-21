@@ -1,0 +1,209 @@
+/* atlas:strict — the painted material of one kit around live HTML (gildra-wow-material-design design.md §0, §4):
+   a nine-slice plaque, a nine-slice button and an icon frame. Geometry comes from the kit manifests
+   (materialKit.ts); colours from the kit accent (data) and the atlas tokens (shell). Shared by every area. */
+
+/* ---------- Plaque (design.md §4.2) ---------- */
+.plaque {
+  --material-light: color-mix(in srgb, var(--material-accent, var(--atlas-accent)) 65%, var(--atlas-text-strong));
+  --material-base: color-mix(in srgb, var(--material-accent, var(--atlas-accent)) 12%, var(--atlas-bg));
+  --material-line: color-mix(in srgb, var(--material-accent, var(--atlas-accent)) 28%, transparent);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 36px 40px 40px;
+  color: var(--atlas-text);
+}
+.plaque::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 28px solid transparent;
+  border-image-source: var(--mythic-panel-image);
+  border-image-slice: var(--mythic-panel-slice) fill;
+  border-width: var(--mythic-panel-width);
+  border-image-width: 1;
+  border-image-repeat: stretch;
+  filter: contrast(.88) saturate(.84) brightness(.92);
+  background: var(--material-base);
+  background-clip: padding-box;
+  content: "";
+  pointer-events: none;
+}
+.plaqueTitle {
+  margin: 0 0 var(--atlas-space-4);
+  color: var(--atlas-text-strong);
+  font: var(--atlas-weight-display) var(--atlas-text-h3) / var(--atlas-leading-snug) var(--atlas-font-display);
+  text-shadow: 0 1px 3px var(--atlas-bg);
+}
+.plaqueText { margin: 0; color: var(--atlas-text-muted); font-size: var(--atlas-text-body); line-height: var(--atlas-leading-body); }
+
+@media (max-width: 760px) {
+  .plaque { padding: 28px; }
+  .plaque::before { border-width: var(--mythic-panel-width-mobile); }
+}
+@media (max-width: 360px) { .plaque { padding-inline: 20px; } }
+
+/* ---------- Painted button (design.md §4.1) ---------- */
+.slot { display: inline-flex; min-width: 0; max-width: 100%; }
+.slot .button:global(.ui-button) {
+  --_bg: transparent;
+  --_bg-hover: transparent;
+  --_bg-active: transparent;
+  --_fg: var(--atlas-text-strong);
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  min-height: 68px;
+  min-width: min(100%, 240px);
+  padding: var(--mythic-button-pad-top) var(--mythic-button-inset) var(--mythic-button-pad-bottom);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--atlas-text-strong);
+  box-shadow: none;
+  font-size: var(--atlas-text-small);
+  line-height: var(--atlas-leading-snug);
+  text-decoration: none;
+  text-shadow: 0 1px 3px var(--atlas-bg);
+  transition: transform var(--atlas-duration-fast) var(--atlas-ease);
+}
+.slot[data-block] { display: flex; width: 100%; }
+.slot[data-block] .button:global(.ui-button) { width: 100%; }
+.button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 20px solid transparent;
+  border-image-source: var(--mythic-button-image);
+  border-image-slice: var(--mythic-button-slice) fill;
+  border-width: var(--mythic-button-width);
+  border-image-width: 1;
+  filter: contrast(.88) saturate(.84) brightness(.92);
+  background: var(--atlas-bg);
+  background-clip: padding-box;
+  content: "";
+  pointer-events: none;
+}
+.button::after {
+  position: absolute;
+  z-index: 0;
+  inset: var(--mythic-button-top) var(--mythic-button-right) var(--mythic-button-bottom) var(--mythic-button-left);
+  border-radius: 40%;
+  background: linear-gradient(110deg, transparent, color-mix(in srgb, var(--atlas-text-strong) 15%, transparent), transparent);
+  opacity: 0;
+  content: "";
+  pointer-events: none;
+}
+.button :global(.ui-button__label), .button :global(.ui-button__icon) { position: relative; z-index: 1; }
+.button :global(.ui-button__label) { white-space: normal; text-align: center; }
+/* A word of the label never splits ("Показат/ь"): it may lean a few pixels onto the painted caps instead. */
+.slot .button :global(.ui-button__label) { overflow-wrap: normal; }
+.button :global(.ui-button__icon), .button svg { flex: none; width: 18px; height: 18px; }
+/* Focus follows the painted silhouette (docs/design/reference): a light rim through drop-shadow on
+   the art layer; the transparent outline becomes the system ring in forced colors. */
+.slot .button:global(.ui-button):focus-visible { outline: 2px solid transparent; outline-offset: 4px; }
+.slot .button:global(.ui-button):focus-visible::before { filter: contrast(.88) saturate(.84) brightness(1) drop-shadow(0 0 1px var(--atlas-text-strong)) drop-shadow(0 0 1px var(--atlas-text-strong)) drop-shadow(0 0 6px var(--material-light, var(--atlas-accent))); }
+.slot .button:global(.ui-button):active { transform: translateY(1px) scale(.98); }
+.slot .button:global(.ui-button):disabled { opacity: .55; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .slot .button:global(.ui-button):not(:disabled):hover { color: var(--atlas-text-strong); transform: translateY(-2px); }
+  .button:not(:disabled):hover::after { animation: materialGlint var(--atlas-duration-sweep) var(--atlas-ease) both; }
+}
+@keyframes materialGlint { from { opacity: 0; transform: translateX(-12px); } 45% { opacity: .8; } to { opacity: 0; transform: translateX(12px); } }
+@media (max-width: 600px) {
+  .slot[data-stack] { flex: 1 1 100%; width: 100%; }
+  .slot[data-stack] .button:global(.ui-button) { width: 100%; }
+}
+/* The painted caps keep their width on the narrowest phones, so the decorative
+   icon gives its room to the label: "Открыть" stays one word instead of "Открыт/ь". */
+@media (max-width: 360px) {
+  .button:has(:global(.ui-button__label)) :global(.ui-button__icon), .button:has(:global(.ui-button__label)) > svg { display: none; }
+}
+
+/* ---------- Icon frame (game icon inside the kit's painted square frame) ---------- */
+.iconFrame { position: relative; display: block; flex: none; width: var(--material-icon-size, 52px); height: var(--material-icon-size, 52px); }
+.iconFrame::before {
+  position: absolute;
+  inset: var(--material-frame-top) var(--material-frame-right) var(--material-frame-bottom) var(--material-frame-left);
+  border-radius: 3px;
+  background: var(--atlas-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--material-icon-edge, var(--atlas-line));
+  content: "";
+}
+.iconFrame > img, .iconFrame > svg {
+  position: absolute;
+  z-index: 1;
+  inset: var(--material-frame-top) var(--material-frame-right) var(--material-frame-bottom) var(--material-frame-left);
+  width: calc(100% - var(--material-frame-left) - var(--material-frame-right));
+  height: calc(100% - var(--material-frame-top) - var(--material-frame-bottom));
+  clip-path: var(--material-frame-clip);
+}
+.iconFrame > img { display: block; object-fit: cover; }
+.iconFrame::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: var(--material-frame-image) center / contain no-repeat;
+  filter: contrast(.9) saturate(.8);
+  content: "";
+  pointer-events: none;
+}
+
+/* ---------- Picture in the kit's frame (design.md §4.3) ---------- */
+.frame { position: relative; isolation: isolate; width: 100%; aspect-ratio: 3 / 2; }
+.frameWindow {
+  position: absolute;
+  inset: var(--frame-top) var(--frame-right) var(--frame-bottom) var(--frame-left);
+  overflow: hidden;
+  clip-path: var(--mythic-frame-clip);
+  background: color-mix(in srgb, var(--material-accent, var(--atlas-accent)) 15%, var(--atlas-bg));
+}
+.frameScene { object-fit: cover; filter: contrast(.94) saturate(.9); transition: transform var(--atlas-duration-art) var(--atlas-ease); }
+.frameArt { z-index: 1; object-fit: contain; pointer-events: none; user-select: none; filter: contrast(.88) saturate(.84) brightness(.95); }
+/* Live content (3D, maps) fills the window and keeps its own pointer events; the frame art stays above it. */
+.frame[data-live] .frameWindow > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- "Picture + plaque" card (design.md §3.2) ---------- */
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; color: var(--atlas-text); }
+.cardArt { display: block; min-width: 0; border-radius: 12px; }
+.cardBody { display: flex; flex: 1; flex-direction: column; gap: var(--atlas-space-3); margin: -8px 12px 0; padding: 32px 40px 36px; }
+.cardBody > :last-child { margin-top: auto; padding-top: var(--atlas-space-2); }
+.cardEyebrow { margin: 0; color: var(--material-light); font-size: var(--atlas-text-meta); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 3px var(--atlas-bg); }
+.cardTitle { margin: 0; font: var(--atlas-weight-display) var(--atlas-text-h3) / var(--atlas-leading-snug) var(--atlas-font-display); text-shadow: 0 1px 3px var(--atlas-bg); }
+.cardTitle a { display: inline-flex; align-items: center; min-height: 44px; color: var(--atlas-text-strong); text-decoration: none; }
+.cardTitle a:hover { color: var(--material-light); }
+.card a:focus-visible { outline: 2px solid var(--material-light); outline-offset: 3px; }
+.card .plaqueText { flex: 1; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .card:hover .frameScene { transform: scale(1.025); } }
+.card:focus-within .frameScene { transform: scale(1.018); }
+@media (max-width: 760px) { .cardBody { margin-inline: 0; padding: 28px 28px 32px; } }
+@media (max-width: 360px) { .cardBody { padding-inline: 20px; } }
+
+/* ---------- Preferences (design.md §5) ---------- */
+@media (prefers-reduced-motion: reduce) { .frameScene { transition: none; transform: none !important; } }
+:global([data-motion="reduced"]) .frameScene,
+:global([data-ui-motion="reduce"]) .frameScene { transition: none; transform: none !important; }
+@media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce) {
+  .slot .button:global(.ui-button) { transform: none; transition: none; }
+  .button::after { animation: none; opacity: 0; }
+}
+:global([data-motion="reduced"]) .slot .button:global(.ui-button),
+:global([data-ui-motion="reduce"]) .slot .button:global(.ui-button),
+:global([data-transparency="reduced"]) .slot .button:global(.ui-button) { transform: none; transition: none; }
+:global([data-motion="reduced"]) .button::after,
+:global([data-ui-motion="reduce"]) .button::after,
+:global([data-transparency="reduced"]) .button::after { animation: none; opacity: 0; }
+@media (forced-colors: active) {
+  .plaque::before, .button::before, .button::after, .iconFrame::after, .frameArt { display: none; }
+  .frameWindow { clip-path: none; border: 1px solid CanvasText; background: Canvas; }
+  .plaque { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+  .slot .button:global(.ui-button) { border: 2px solid ButtonText; background: ButtonFace; color: ButtonText; text-shadow: none; }
+  .iconFrame::before { border: 1px solid CanvasText; }
+}
+
+/* Touch: a plaque title that is a link gets a 44 px tall target without moving the line. */
+@media (pointer: coarse) {
+  .plaqueTitle > a { position: relative; }
+  .plaqueTitle > a::after { position: absolute; inset: 50% 0 auto; height: 44px; content: ""; translate: 0 -50%; }
+}

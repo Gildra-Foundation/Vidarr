@@ -1,0 +1,104 @@
+.section {
+  margin-top: var(--atlas-section-gap, var(--atlas-space-7));
+  scroll-margin-top: calc(var(--atlas-sticky-top) + 64px);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--atlas-space-3) var(--atlas-space-5);
+  margin-bottom: var(--atlas-space-5);
+  view-timeline: --atlas-section block;
+}
+
+/* Chapter rule: an engraved line under the whole heading row, lit at its start. */
+.header::after {
+  flex: 0 0 100%;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, var(--atlas-accent) 0, color-mix(in srgb, var(--atlas-accent) 35%, transparent) 22%, var(--atlas-line-soft) 60%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--atlas-bg) 60%, transparent);
+  transform-origin: left center;
+}
+
+.headingCopy { flex: 1 1 auto; min-width: 0; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--atlas-accent);
+  font-size: var(--atlas-text-label);
+  font-weight: 650;
+  letter-spacing: var(--atlas-tracking-label);
+  text-transform: uppercase;
+}
+
+.eyebrow svg { width: 14px; height: 14px; }
+
+.title {
+  margin: 0;
+  color: var(--atlas-text-strong);
+  font-family: var(--atlas-font-display);
+  font-size: var(--atlas-text-h2);
+  font-weight: var(--atlas-weight-display);
+  letter-spacing: var(--atlas-tracking-display);
+  line-height: var(--atlas-leading-snug);
+  text-wrap: balance;
+}
+
+/* The Gildra sigil before every chapter title: a gilded gem with a soft glow,
+   the same mark as the top bar and its rune. */
+.title::before {
+  display: inline-block;
+  width: .3em;
+  height: .3em;
+  margin: 0 .5em .16em .08em;
+  content: "";
+  vertical-align: middle;
+  rotate: 45deg;
+  background: var(--atlas-accent-strong);
+  box-shadow: 0 0 0 3px var(--atlas-accent-wash-strong), 0 0 12px var(--atlas-accent);
+}
+
+.titleSmall { font-size: var(--atlas-text-h3); }
+
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .header::after {
+      animation: atlas-flourish linear both;
+      animation-timeline: --atlas-section;
+      animation-range: entry 30% cover 45%;
+    }
+  }
+}
+
+@keyframes atlas-flourish {
+  from { opacity: 0; transform: scaleX(.04); }
+  to { opacity: 1; transform: none; }
+}
+
+.description {
+  max-width: var(--atlas-measure-wide);
+  margin: 6px 0 0;
+  color: var(--atlas-text-muted);
+  font-size: var(--atlas-text-body);
+  line-height: var(--atlas-leading-body);
+}
+
+.aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--atlas-space-2);
+  color: var(--atlas-text-subtle);
+  font-size: var(--atlas-text-small);
+}
+
+@media (max-width: 720px) {
+  .section { margin-top: var(--atlas-space-6); }
+  .header { margin-bottom: var(--atlas-space-4); }
+}

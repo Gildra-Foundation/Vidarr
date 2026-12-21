@@ -45,11 +45,14 @@ class LiveMarket:
     def __init__(self,state):
         self.state = Path(state)
         self.lock = threading.Lock()
+        self.local_file = os.environ.get("VIDARR_FOREVER_MARKET") if os.environ.get("VIDARR_LOCAL") == "1" else None
         self.token = ""
         self.token_expires = self.directory_expires = 0
 
     def get(self,path,since=None):
         if time.time() >= self.token_expires:
+            if not os.environ.get("BATTLENET_CLIENT_ID") or not os.environ.get("BATTLENET_CLIENT_SECRET"):
+                raise RuntimeError("Missing Blizzard credentials")
             key = os.environ["BATTLENET_CLIENT_ID"] + ":" + os.environ["BATTLENET_CLIENT_SECRET"]
             auth = base64.b64encode(key.encode()).decode()
             result,_ = fetch("https://oauth.battle.net/token",{"Authorization":"Basic "+auth},
@@ -63,6 +66,11 @@ class LiveMarket:
                      f"?namespace=dynamic-forever-{REGION}&locale=en_US",headers)
 
     def houses(self):
+        if self.local_file:
+            house = int(os.environ["VIDARR_HOUSE"])
+            self.directory_expires = time.time() + 900
+            self.directory = {house: dict(id=house, faction=int(os.environ["VIDARR_FACTION"]), name="Local")}
+            return self.directory
         with self.lock:
             if time.time()>=self.directory_expires:
                 result,_ = self.get("")
@@ -78,6 +86,9 @@ class LiveMarket:
         return self.state/f"eu-normal-{house}{suffix}.json.gz"
 
     def recent_digest(self,house,enhanced):
+        if self.local_file:
+            with open(self.local_file, "rb") as f:
+                return hashlib.file_digest(f, "sha256").hexdigest()
         try:
             with self.snapshot_path(house,enhanced).open("rb") as f:
                 if 0<=time.time()-os.fstat(f.fileno()).st_mtime<CHECK_INTERVAL:
@@ -104,6 +115,17 @@ class LiveMarket:
             return None
 
     def snapshot(self,house,enhanced=False):
+        if self.local_file:
+            packed = Path(self.local_file).read_bytes()
+            snap = json.loads(gzip.decompress(packed) if packed.startswith(b"\x1f\x8b") else packed)
+            if (house not in self.houses() or snap.get("house", house) != house
+                    or snap.get("region", REGION) != REGION or snap.get("ruleset", RULESET) != RULESET
+                    or not isinstance(snap.get("auctions"), list)
+                    or (enhanced and not isinstance(snap.get("commodities"), list))):
+                raise ValueError("Invalid local auction snapshot")
+            self.price_digest = hashlib.sha256(packed).hexdigest()
+            # Keep original price dates visible. Limit only the local test session.
+            return dict(snap, searchExpiry=time.time()+86400, house=house, region=REGION, ruleset=RULESET)
         if house not in self.houses():
             raise ValueError("Unknown EU Normal auction house")
         path=self.snapshot_path(house,enhanced)

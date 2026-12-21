@@ -1,0 +1,132 @@
+/* atlas:strict — one layer of inlaid metal, lit by each catalog's scene.
+   All geometry stays on the surface; the text and focus rings are not clipped. */
+.catalog[data-forever] {
+  --hall-light: var(--forever-tone);
+  --hall-metal: color-mix(in srgb, var(--hall-light) 68%, var(--atlas-caution));
+  --hall-glint: color-mix(in srgb, var(--hall-metal) 58%, var(--atlas-text-strong));
+  --hall-depth: color-mix(in srgb, var(--hall-light) 8%, var(--atlas-bg));
+  --hall-rim: linear-gradient(115deg, var(--hall-glint), var(--hall-metal) 14%, var(--hall-depth) 38%, var(--hall-metal) 82%, var(--hall-glint));
+  --hall-rule: linear-gradient(90deg, transparent, var(--hall-metal), transparent);
+  --hall-face: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--hall-light) 19%, transparent), transparent 75%),
+    linear-gradient(var(--hall-depth), var(--atlas-bg));
+  --hall-edge: inset 0 1px 0 color-mix(in srgb, var(--hall-glint) 25%, transparent), inset 0 -3px 6px var(--atlas-bg), 0 4px 10px color-mix(in srgb, var(--atlas-bg) 55%, transparent);
+}
+.catalog[data-forever="dungeons"] { --hall-light: var(--atlas-caution); }
+.catalog[data-forever="raids"] { --hall-light: var(--atlas-accent-strong); }
+.catalog[data-forever="classes"] { --hall-light: color-mix(in srgb, var(--atlas-caution) 70%, var(--atlas-text-strong)); }
+.catalog[data-forever="tierLists"] { --hall-light: color-mix(in srgb, var(--atlas-caution) 72%, var(--atlas-negative)); }
+.catalog[data-forever="library"] { --hall-light: color-mix(in srgb, var(--atlas-accent-strong) 75%, var(--atlas-positive)); }
+.catalog[data-forever="professions"] { --hall-light: color-mix(in srgb, var(--atlas-positive) 80%, var(--atlas-caution)); }
+
+.catalog[data-forever] header h1 {
+  color: color-mix(in srgb, var(--hall-glint) 40%, var(--atlas-text-strong));
+  text-shadow: 0 2px 3px var(--atlas-bg), 0 6px 24px var(--atlas-bg);
+  text-wrap: balance;
+}
+.catalog[data-forever] header h1::after {
+  content: "";
+  display: block;
+  width: min(300px, 85%);
+  height: 12px;
+  margin-top: var(--atlas-space-3);
+  background:
+    conic-gradient(from 45deg, var(--hall-glint), var(--hall-metal), var(--hall-depth), var(--hall-glint)) center / 4% 12px no-repeat,
+    linear-gradient(90deg, var(--hall-metal), transparent) right center / 46% 1px no-repeat,
+    linear-gradient(90deg, transparent, var(--hall-metal)) left center / 46% 1px no-repeat;
+  clip-path: polygon(0 46%, 48% 46%, 50% 0, 52% 46%, 100% 46%, 100% 54%, 52% 54%, 50% 100%, 48% 54%, 0 54%);
+}
+.catalog[data-forever] :is(label, [role="listitem"] strong) { color: var(--hall-glint); }
+.catalog[data-forever] :global(.ui-text-input):has(input:is([type="search"],[type="number"])) {
+  min-height: 48px;
+  border-radius: var(--atlas-radius-control);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(100deg, var(--hall-depth), var(--atlas-bg) 70%) padding-box,
+    var(--hall-rim) border-box;
+  box-shadow: inset 0 3px 10px var(--atlas-bg), 0 1px 1px color-mix(in srgb, var(--hall-glint) 22%, transparent);
+  padding-inline: var(--atlas-space-4);
+}
+.catalog[data-forever] :global(.ui-text-input):has(input:focus) {
+  border-color: var(--hall-glint);
+  box-shadow: inset 0 0 16px color-mix(in srgb, var(--hall-light) 11%, transparent), 0 0 16px color-mix(in srgb, var(--hall-light) 24%, transparent);
+}
+.catalog[data-forever] :global(.ui-text-input) svg { color: var(--hall-glint); }
+.catalog[data-forever] :is(select, summary:has(svg), button:global(.ui-button)[type="submit"], [aria-controls^="catalog-"], [aria-controls^="raid-"]) {
+  border: 1px solid transparent;
+  border-radius: var(--atlas-radius-control);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hall-light) 17%, var(--atlas-bg)), var(--hall-depth) 52%, var(--atlas-bg)) padding-box,
+    var(--hall-rim) border-box;
+  box-shadow: var(--hall-edge);
+  color: var(--hall-glint);
+}
+.catalog[data-forever] :is(select, summary, button:global(.ui-button)[type="submit"], [aria-controls^="catalog-"], [aria-controls^="raid-"]):is(:hover, :focus-visible, [aria-expanded=true]) {
+  border-color: var(--hall-glint);
+  color: var(--atlas-text-strong);
+}
+.catalog[data-forever] select option { background: var(--hall-depth); color: var(--atlas-text); }
+@media (max-width: 430px) {
+  .catalog[data-forever] header [role="list"] {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    width: 100%;
+    gap: var(--atlas-space-2);
+  }
+  .catalog[data-forever] header [role="listitem"] { min-width: 0; padding-inline: 0; border: 0; }
+}
+.catalog[data-forever="dungeons"] [role="search"] button[aria-pressed] {
+  background: linear-gradient(var(--hall-depth), var(--atlas-bg)) padding-box, var(--hall-rim) border-box;
+  color: var(--hall-glint);
+  border-color: transparent;
+  box-shadow: var(--hall-edge);
+}
+.catalog[data-forever="dungeons"] [role="search"] button[aria-pressed=true] {
+  background: var(--hall-metal);
+  color: var(--atlas-bg);
+}
+.catalog[data-forever] header [role="listitem"] { text-shadow: 0 2px 6px var(--atlas-bg); }
+
+/* One response for keyboard, mouse and touch throughout the six catalogs. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :global(html:not([data-motion="reduced"])) .catalog[data-forever] {
+    & header h1::after {
+      transform-origin: left center;
+      animation: traceRule var(--atlas-duration-art) var(--atlas-ease) backwards;
+    }
+    & :is(button:enabled, summary, select, a[href]):not([role="radio"]) {
+      transition: color var(--atlas-duration) var(--atlas-ease),
+        border-color var(--atlas-duration) var(--atlas-ease),
+        background-color var(--atlas-duration) var(--atlas-ease),
+        box-shadow var(--atlas-duration) var(--atlas-ease),
+        translate var(--atlas-duration) var(--atlas-ease),
+        scale var(--atlas-duration-fast) var(--atlas-ease);
+    }
+    & :is(button:enabled, summary):not([role="radio"]):active { scale: .98; }
+    & :is([aria-controls^="catalog-"], [aria-controls^="raid-"], summary, a[href]) svg {
+      transition: transform var(--atlas-duration) var(--atlas-ease), rotate var(--atlas-duration) var(--atlas-ease),
+        translate var(--atlas-duration) var(--atlas-ease), color var(--atlas-duration) var(--atlas-ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      & :is([aria-controls^="catalog-"], [aria-controls^="raid-"], summary:has(svg), button[type="submit"], select):hover {
+        filter: none;
+        box-shadow: var(--hall-edge), inset 0 0 18px color-mix(in srgb, var(--hall-light) 14%, transparent);
+      }
+      & :is([aria-controls^="catalog-"], [aria-controls^="raid-"], button[type="submit"]):hover:not(:active) {
+        translate: 0 -1px;
+      }
+    }
+  }
+}
+@keyframes traceRule {
+  from { opacity: .35; scale: .65 1; }
+  to { opacity: 1; scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog[data-forever] :is(button, summary, select, a, svg, [data-forever-cascade] > *) {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+:global(html[data-motion="reduced"]) .catalog[data-forever] :is(button, summary, select, a, svg, [data-forever-cascade] > *) {
+  transition: none !important;
+  animation: none !important;
+}

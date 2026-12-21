@@ -8,7 +8,12 @@
   "scripts": {
     "test": "sh packages/gear-core/check.sh",
     "test:rotations": "cd apps/web && node --no-warnings --experimental-transform-types --import ./tests/auction/resolve.mjs --test scripts/test-combat-*.mjs scripts/test-gear-replay.mjs scripts/test-gear-farm-journal.mjs scripts/test-replay-uncertainty.mjs scripts/test-retail-rotation-talents.mjs",
-    "start": "node --no-warnings --experimental-transform-types --import ./apps/web/tests/auction/resolve.mjs standalone/server.mjs",
-    "test:local": "node --no-warnings --experimental-transform-types --import ./apps/web/tests/auction/resolve.mjs --test standalone/test.mjs"
+    "start": "node --env-file-if-exists=.env.local local/start.mjs",
+    "test:local": "node local/build.mjs && node --test local/test.mjs",
+    "dev": "node local/dev.mjs",
+    "setup": "sh local/setup.sh"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
   }
 }

@@ -1,0 +1,3 @@
+/* atlas:strict — Valyro owns the portaled surface and its motion. */
+.anchor { display: inline-flex; }
+.anchor:focus-visible { outline: 2px solid var(--atlas-accent-strong); outline-offset: 2px; }

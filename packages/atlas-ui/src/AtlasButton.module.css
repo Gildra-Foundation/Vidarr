@@ -1,0 +1,25 @@
+/* atlas:strict — Valyro owns button interaction and variants; atlas supplies
+   typography and readable wrapping for long translated action labels. */
+.button:global(.ui-button) {
+  height: auto;
+  min-height: var(--atlas-control-height);
+  max-width: 100%;
+  padding: var(--atlas-space-3) var(--atlas-space-5);
+  font-family: var(--atlas-font-ui);
+  white-space: normal;
+  text-align: center;
+}
+.button:global(.ui-button[data-size="sm"]) { min-height: 36px; padding: var(--atlas-space-2) var(--atlas-space-3); }
+.button:global(.ui-button[data-variant="ghost"]) { padding-inline: 0; }
+.button:global(.ui-button[data-variant="ghost"]):hover { background: transparent; color: var(--atlas-accent-strong); }
+/* Labels wrap between words; a word is split only when it cannot fit at all
+   ("anywhere" let a narrow painted button print "Открыт / ь"), and never
+   hyphenated by the browser (automatic hyphens cut words inside painted buttons). */
+.button :global(.ui-button__label) { overflow: visible; min-width: min(100%, min-content); overflow-wrap: break-word; hyphens: manual; }
+.button svg { width: 16px; height: 16px; flex: none; }
+@media (max-width: 720px) {
+  .button:global(.ui-button[data-size="sm"]) { min-height: var(--atlas-control-height); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button:global(.ui-button) { transition: none; }
+}

@@ -8,3 +8,7 @@ __pycache__/
 *.so
 *.wasm
 .artifacts/
+/scripts/forever-auction/engine/
+/scripts/forever-auction/reference-engine/
+/scripts/forever-auction/raid-engine/
+/scripts/forever-auction/REVISION

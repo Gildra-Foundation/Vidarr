@@ -1,0 +1,31 @@
+/* atlas:strict — Valyro states and shimmer on the shared Characters material. */
+.state.state[data-size] {
+  align-items: flex-start;
+  gap: var(--atlas-space-3);
+  padding: var(--atlas-space-5);
+  border: 1px solid var(--atlas-glass-edge);
+  background: var(--atlas-glass-sheen), var(--atlas-glass-fill);
+  -webkit-backdrop-filter: var(--atlas-glass-filter);
+  backdrop-filter: var(--atlas-glass-filter);
+  box-shadow: var(--atlas-shadow-card);
+  text-align: left;
+}
+.state :global(.ui-empty-state__text) { max-width: var(--atlas-measure); }
+.state :global(.ui-empty-state__title) { color: var(--atlas-text-strong); font-family: var(--atlas-font-display); font-size: var(--atlas-text-title); }
+.state :global(.ui-empty-state__description) { color: var(--atlas-text-muted); font-size: var(--atlas-text-body); line-height: var(--atlas-leading-body); text-wrap: pretty; }
+.state :global(.ui-empty-state__actions) { justify-content: flex-start; }
+.mark { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--atlas-negative); box-shadow: 0 0 12px var(--atlas-negative); }
+.state.error[data-size] { border-color: color-mix(in srgb, var(--atlas-negative) 45%, transparent); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--atlas-space-2); }
+.code { display: block; margin-top: var(--atlas-space-2); color: var(--atlas-text-subtle); font-family: var(--atlas-font-mono); font-size: var(--atlas-text-meta); }
+.skeleton { display: grid; gap: var(--atlas-space-3); }
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.shape.shape { border: 1px solid var(--atlas-line-soft); border-radius: var(--atlas-radius); }
+.lines .shape { border: 0; }
+.lines .shape:nth-child(3n) { width: 72% !important; }
+.lines .shape:nth-child(3n + 2) { width: 88% !important; }
+.cards .shape { aspect-ratio: 16 / 11; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .state > *, .shape, .shape::after { animation: none; }
+}

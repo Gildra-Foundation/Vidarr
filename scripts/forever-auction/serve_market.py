@@ -134,7 +134,8 @@ def main():
     revision=Path(__file__).with_name("REVISION").read_text().strip()
     jobs=Jobs(state,revision)
     jobs.initialize()
-    server = MarketServer(("0.0.0.0",8192),Handler)
+    local = os.environ.get("VIDARR_LOCAL") == "1"
+    server = MarketServer(("127.0.0.1",0) if local else ("0.0.0.0",8192),Handler)
     server.gear_core = native.gear_version()
     server.revision=revision
     server.catalog=MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
@@ -142,6 +143,8 @@ def main():
     server.jobs, server.market = jobs,LiveMarket(state)
     server.worker=threading.Thread(target=supervise,args=(jobs,),daemon=True)
     server.worker.start()
+    if local:
+        print(server.server_port, flush=True)
     with server:
         server.serve_forever()
 

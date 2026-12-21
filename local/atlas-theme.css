@@ -1,0 +1,463 @@
+/* =============================================================================
+   Gildra Atlas theme — the single source of truth for every inner page.
+
+   The landing scene and the contents book keep their own materials; every
+   other route is wrapped in `.gildra-atlas` (components/motion/RouteTransitionGate)
+   and reads its look from the variables below, declared once on the document
+   root (and on portaled theme scopes, `[data-atlas-scope][data-theme]`).
+
+   To change the look of the whole atlas, edit THIS file only:
+     - colours ............ "Surfaces", "Text", "Accent", "Lines", "Status"
+     - fonts .............. "Typography" (families come from app/layout.tsx)
+     - density ............ "Layout" and "Spacing"
+   Components in components/atlas/ and page modules must use these tokens and
+   never hardcode colours or font families (checked by
+   `npm run atlas:check`). Catalogue and recipes: docs/llm/atlas-theme.md.
+   ============================================================================= */
+:root,
+[data-atlas-scope]:where([data-theme]) {
+  /* Surfaces — page → panel → raised → selected */
+  --atlas-bg: #070b10;
+  --atlas-surface: #0d131a;
+  --atlas-surface-raised: #151d27;
+  --atlas-surface-selected: #16212b;
+  --atlas-surface-sunken: #05080c;
+  --atlas-scrim: rgba(7, 11, 16, .92);
+
+  /* Forever dungeon paintings, parchment markers and the 3D stage. */
+  --atlas-font-dungeon-pin: Georgia, serif;
+  --atlas-dungeon-floor-duration: 260ms;
+  --atlas-dungeon-modal-duration: 280ms;
+  --atlas-dungeon-title-shadow: #050708;
+  --atlas-dungeon-night: #030509;
+  --atlas-dungeon-guide-base: #0a0c11;
+  --atlas-dungeon-icon-shadow: #0009;
+  --atlas-dungeon-model-control: #080e17cc;
+  --atlas-dungeon-deep-shadow: #000b;
+  --atlas-dungeon-backdrop: #020409d9;
+  --atlas-dungeon-model-heading: #04081099;
+  --atlas-dungeon-stage-light: #05091222;
+  --atlas-dungeon-stage-dark: #020409b8;
+  --atlas-dungeon-model-toolbar: #060b12c9;
+  --atlas-dungeon-model-menu: #111820;
+  --atlas-dungeon-model-haze: #060910ab;
+  --atlas-dungeon-model-shade: #050711da;
+  --atlas-dungeon-pedestal-core: #030509ed;
+  --atlas-dungeon-pedestal-edge: #090b12;
+  --atlas-dungeon-stats-wash: #070a1066;
+  --atlas-dungeon-danger-text: #ffda9d;
+  --atlas-dungeon-danger-wash: #48261180;
+  --atlas-dungeon-danger-line: #e8a44759;
+  --atlas-dungeon-route-ink: #462509;
+  --atlas-dungeon-pin-text: #fff6df;
+  --atlas-dungeon-pin-shadow: #090706;
+  --atlas-dungeon-pin-top: #242126;
+  --atlas-dungeon-pin-bottom: #09080a;
+  --atlas-dungeon-pin-glow-base: #070506;
+  --atlas-dungeon-pin-outline: #0e0a09;
+  --atlas-dungeon-pin-ink: #100e12;
+  --atlas-dungeon-pull-base: #06080c;
+  --atlas-dungeon-pin-warning: #ffce75;
+  --atlas-dungeon-entrance-base: #080d14;
+  --atlas-dungeon-panel-base: #06080e;
+  --atlas-dungeon-panel-shadow: #040609;
+  --atlas-dungeon-panel-edge: #06090d;
+  --atlas-dungeon-soft-shadow: #0006;
+  --atlas-dungeon-scene-base: #020306;
+  --atlas-dungeon-scene-top: #03050a45;
+  --atlas-dungeon-scene-bottom: #03050965;
+  --atlas-dungeon-mobile-night: #030509db;
+  --atlas-dungeon-mobile-haze: #03050960;
+
+  /* Shared Characters material. Page artwork stays behind a readable dark veil;
+     these surfaces reveal it without changing game/status colours. */
+  /* Denser than a frosted pane: no backdrop blur (see --atlas-glass-filter), so over
+     the artwork the fill alone keeps the surface calm; over the solid body the
+     difference is not visible. */
+  --atlas-glass-fill: color-mix(in srgb, var(--atlas-surface) 75%, transparent);
+  --atlas-glass-raised: color-mix(in srgb, var(--atlas-surface-raised) 65%, transparent);
+  /* Fine grain of worn vellum on every glass surface: a static 160 px tile, painted once. */
+  --atlas-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .075 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* Ornament masks (alpha only; paint them with a background in the accent):
+     the seal of runes around the Gildra diamond (foot of every page, the route
+     veil) and a vertical strip of rune marks (the edge of the route veil).
+     Files, not data URIs: fetched only when a layer that uses them is shown. */
+  --atlas-seal: url("/brand/gildra-seal.svg");
+  --atlas-rune-strip: url("/brand/gildra-rune-strip.svg");
+  --atlas-glass-sheen: linear-gradient(135deg, color-mix(in srgb, var(--atlas-text-strong) 7%, transparent), transparent 55%), var(--atlas-grain);
+  /* Gilded corner brackets of a framed picture (cards, the bar's portals): four L-shaped
+     strokes drawn as background layers in the scope's accent; fade them with opacity. */
+  --atlas-filigree:
+    linear-gradient(var(--atlas-accent-strong) 0 0) top left / 18px 1px no-repeat,
+    linear-gradient(var(--atlas-accent-strong) 0 0) top left / 1px 18px no-repeat,
+    linear-gradient(var(--atlas-accent-strong) 0 0) top right / 18px 1px no-repeat,
+    linear-gradient(var(--atlas-accent-strong) 0 0) top right / 1px 18px no-repeat,
+    linear-gradient(var(--atlas-accent-strong) 0 0) bottom left / 18px 1px no-repeat,
+    linear-gradient(var(--atlas-accent-strong) 0 0) bottom left / 1px 18px no-repeat,
+    linear-gradient(var(--atlas-accent-strong) 0 0) bottom right / 18px 1px no-repeat,
+    linear-gradient(var(--atlas-accent-strong) 0 0) bottom right / 1px 18px no-repeat;
+  /* Section rhythm: more air between chapters on wide screens. */
+  --atlas-section-gap: clamp(var(--atlas-space-6), 2.4rem + 2vw, var(--atlas-space-8));
+  --atlas-glass-edge: color-mix(in srgb, var(--atlas-accent) 38%, transparent);
+  --atlas-glass-inset: inset 0 1px 0 color-mix(in srgb, var(--atlas-text-strong) 12%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--atlas-text-strong) 4%, transparent);
+  --atlas-glass-depth: 0 16px 40px color-mix(in srgb, var(--atlas-bg) 34%, transparent);
+  /* No backdrop blur on glass: over the solid body it changes no pixel, and over the
+     drifting artwork it re-filtered every frame (A/B on prod, 2026-10-23). */
+  --atlas-glass-filter: none;
+
+  /* "Frostforged" defaults; the selected character theme (site-theme.css) maps its
+     own values onto these names. */
+  /* Text — contrast on --atlas-surface: strong 17.6, text 13.6, muted 8.6, subtle 5.9 (AA ≥ 4.5 on every surface) */
+  --atlas-text-strong: #f2f6fa;
+  --atlas-text: #d2dce5;
+  --atlas-text-muted: #a2b2c1;
+  --atlas-text-subtle: #8496a8;
+
+  /* Accent — the one ice blue of chrome and active states */
+  --atlas-accent: #7cc8ee;
+  --atlas-accent-strong: #b8e5fa;
+  --atlas-accent-ink: #031019;
+  --atlas-accent-wash: rgba(124, 200, 238, .09);
+  --atlas-accent-wash-strong: rgba(124, 200, 238, .16);
+  --atlas-accent-glow: rgba(124, 200, 238, .16);
+  /* Second accent — crest gold, only for the brand mark and the account */
+  --atlas-accent-2: #e2b25a;
+  /* Frost motes over page artwork (AtlasFrame) */
+  --atlas-ember: #b8e5fa;
+  --atlas-ember-halo: rgba(124, 200, 238, .2);
+
+  /* Lines — neutral steel; the accent marks only what is active */
+  --atlas-line: rgba(150, 190, 220, .24);
+  --atlas-line-soft: rgba(150, 190, 220, .13);
+  --atlas-line-strong: rgba(124, 200, 238, .6);
+
+  /* Status — data meaning only (trends, availability), never chrome */
+  --atlas-positive: #8fc47a;
+  --atlas-negative: #e2735f;
+  --atlas-caution: #e3b25a;
+  --atlas-info: #93b3d8;
+
+  /* Typography */
+  /* "… Local" faces (end of file) keep the metric-matched fallback where
+     Times New Roman / Arial are not installed, so the web fonts swap in place. */
+  --atlas-font-display: var(--font-atlas-display), "Alegreya Fallback Local", Georgia, "Times New Roman", serif;
+  --atlas-font-ui: var(--font-ui), "Inter Fallback Local", "Segoe UI", Roboto, Arial, sans-serif;
+  /* The Warcraft title face; signs it lacks (dashes, quotes) come from the display face. */
+  --atlas-font-title: "Gildra Azeroth", var(--font-atlas-display), "Alegreya Fallback Local", Georgia, serif;
+  /* The wordmark of the top bar: Latin capitals only. */
+  --atlas-font-brand: var(--font-atlas-brand), var(--font-atlas-display), "Alegreya Fallback Local", Georgia, serif;
+  --atlas-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --atlas-weight-display: 600;
+  --atlas-weight-display-hero: 500;
+  --atlas-text-hero: clamp(2.5rem, 1.6rem + 3.4vw, 4.75rem);
+  --atlas-text-h2: clamp(1.625rem, 1.25rem + 1.3vw, 2.375rem);
+  --atlas-text-h3: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
+  --atlas-text-title: 1.125rem;
+  --atlas-text-lead: 1rem;
+  --atlas-text-body: .9375rem;
+  --atlas-text-small: .8125rem;
+  --atlas-text-meta: .75rem;
+  --atlas-text-label: .6875rem;
+  --atlas-text-stat: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --atlas-leading-tight: 1.04;
+  --atlas-leading-snug: 1.25;
+  --atlas-leading-body: 1.6;
+  --atlas-tracking-display: -.015em;
+  --atlas-tracking-label: .14em;
+
+  /* Layout */
+  --atlas-container: 1540px;
+  --atlas-gutter: clamp(14px, 2.2vw, 26px);
+  --atlas-radius: 2px;
+  /* Softer corners of the command bar: search field, menus, picks, controls. */
+  --atlas-radius-control: 10px;
+  --atlas-control-height: 44px;
+  /* Reading width: one comfortable line of body text, and of longer notes */
+  --atlas-measure: 68ch;
+  --atlas-measure-wide: 72ch;
+  /* Height of the stuck top bar: on wide screens its brand row scrolls away and the
+     46 px tab row + rule stays; below 1180 px one 56 px row + rule. Sticky page
+     navigation sits under it. */
+  --atlas-sticky-top: 47px;
+
+  /* Spacing scale */
+  --atlas-space-1: 4px;
+  --atlas-space-2: 8px;
+  --atlas-space-3: 12px;
+  --atlas-space-4: 16px;
+  --atlas-space-5: 24px;
+  --atlas-space-6: 32px;
+  --atlas-space-7: 48px;
+  --atlas-space-8: 72px;
+
+  /* Depth */
+  --atlas-shadow-panel: var(--atlas-glass-inset), var(--atlas-glass-depth);
+  --atlas-shadow-card: var(--atlas-glass-inset), var(--atlas-glass-depth);
+  --atlas-shadow-lift: var(--atlas-glass-inset), var(--atlas-glass-depth), var(--atlas-glow-sm);
+  /* Glows and rings — light that belongs to the amber, not decoration */
+  --atlas-glow-sm: 0 0 12px var(--atlas-accent-glow);
+  --atlas-glow: 0 0 18px var(--atlas-accent-glow);
+  --atlas-glow-lg: 0 0 28px var(--atlas-accent-glow);
+  --atlas-ring-focus: 0 0 0 3px var(--atlas-accent-wash-strong);
+  /* Text set directly on artwork */
+  --atlas-text-shadow-art: 0 1px 2px #000, 0 0 18px rgba(0, 0, 0, .6);
+  --atlas-text-shadow-hero: 0 2px 2px #000, 0 0 24px var(--atlas-accent-glow);
+  /* Small text over artwork (eyebrow, lede, breadcrumbs): a dark halo keeps AA on bright paintings */
+  --atlas-text-halo: 0 0 2px #000, 0 0 6px rgba(0, 0, 0, .95), 0 0 14px rgba(0, 0, 0, .8), 0 0 24px rgba(0, 0, 0, .5);
+  --atlas-art-shade: linear-gradient(0deg, rgba(6, 7, 8, .94), rgba(6, 7, 8, .2) 62%, transparent), linear-gradient(90deg, rgba(0, 0, 0, .38), transparent 46%);
+
+  /* Motion — one tempo for the whole atlas (reduced motion turns it off per component) */
+  --atlas-ease: cubic-bezier(.2, .7, .2, 1);
+  --atlas-ease-ambient: ease-in-out;    /* slow loops: torchlight, drift, embers */
+  --atlas-duration-fast: .15s;          /* tooltips, small state flips */
+  --atlas-duration: .2s;                /* hover, focus, colour changes */
+  --atlas-duration-slow: .35s;          /* torchlight fades, glows */
+  --atlas-duration-art: .55s;           /* artwork zoom on hover */
+  --atlas-duration-enter: .62s;         /* arrival of a page: hero and sections */
+  --atlas-stagger: 60ms;                /* step of an arrival cascade */
+  --atlas-duration-sweep: .9s;          /* one pass of light over a material on hover/focus */
+  --atlas-duration-draw: 1.2s;          /* a route or a glow drawing itself in */
+  --atlas-duration-pulse: 1.4s;         /* one beat of a loading skeleton or busy pulse */
+  --atlas-duration-spin: .9s;           /* one turn of a busy spinner */
+  /* Scene loops (mist, sway, breathing art) keep their own slow tempo of 2 s and more. */
+  /* Press: every control answers a press the same way (roadmap item 47) */
+  --atlas-press-scale: .97;             /* buttons and small controls */
+  --atlas-press-scale-card: .99;        /* cards, tiles, path steps */
+  /* Scroll reveal of cards and section flourishes (CSS scroll-driven, no JS) */
+  --atlas-reveal-shift: 14px;          /* a short rise reads as settling, not jumping */
+
+  /* Personal tools (character folios) — dark panels, no parchment textures. */
+  --folio-ink: var(--atlas-text);
+  --folio-muted: var(--atlas-text-muted);
+  --folio-line: var(--atlas-line);
+  --folio-rubric: var(--atlas-accent);
+  --folio-paper: linear-gradient(var(--atlas-surface), var(--atlas-surface));
+  --folio-panel-paper: var(--folio-paper);
+  --folio-title: var(--atlas-font-display);
+  --folio-body: var(--atlas-font-ui);
+  --folio-medallion: none;
+  --folio-divider-image: none;
+  --folio-control-image: none;
+  --book-gutter: 24px;
+}
+
+/* The root carries the tokens, not the theme's look: <html> keeps the browser's
+   colour scheme (Valyro's data-theme on it would set dark), body and layers outside
+   the scopes stay as they were. */
+:root:root[data-theme] { color-scheme: normal; }
+
+/* The scopes' own look. Tokens live on the document root above (one declaration
+   for the whole page: an element that declares any custom property copies every
+   token declared below the root); `.gildra-atlas` / `[data-atlas-scope]` mark the
+   atlas and portaled layers. */
+.gildra-atlas,
+[data-atlas-scope] {
+  /* ---------------------------------------------------------------------------
+     Bridge for legacy block styles (they predate the atlas and read the old
+     short names). Declared on each scope, not the root: they share names
+     with the legacy :root tokens (tokens.css) that pages outside the atlas read.
+     They follow the tokens above, so editing a token restyles
+     those blocks too. New code uses the --atlas-* names only; the old
+     --atlas-* aliases are gone and `npm run atlas:check` rejects them.
+     ------------------------------------------------------------------------- */
+  --bg: var(--atlas-bg);
+  --panel: var(--atlas-surface);
+  --panel-2: var(--atlas-surface-raised);
+  --raise: var(--atlas-surface-raised);
+  --line: var(--atlas-line);
+  --line-soft: var(--atlas-line-soft);
+  --ink: var(--atlas-text);
+  --ink-2: var(--atlas-text-muted);
+  --ink-3: var(--atlas-text-subtle);
+  --gold: var(--atlas-accent);
+  --gold-2: var(--atlas-accent-strong);
+  --gold-dim: var(--atlas-line);
+  --display: var(--atlas-font-display);
+  --ui: var(--atlas-font-ui);
+  --wow-title: var(--atlas-font-display);
+  --wow-ui: var(--atlas-font-ui);
+  color-scheme: dark;
+  /* Alegreya defaults to old-style figures; counters and dates read better lining.
+     Rules that use the `font:` shorthand reset this, so they repeat it. */
+  font-variant-numeric: lining-nums;
+}
+
+@media (max-width: 1179px) {
+  :root,
+  [data-atlas-scope]:where([data-theme]) { --atlas-sticky-top: 57px; }
+}
+
+/* A control reached with Tab scrolls into view below the sticky bar, not under it.
+   Zero specificity: a component's own scroll margin still wins. */
+:where(.gildra-atlas, [data-atlas-scope]) :where(:focus-visible) { scroll-margin-block: calc(var(--atlas-sticky-top) + var(--atlas-space-3)) var(--atlas-space-3); }
+
+/* Forced colours drop box-shadows, and several search fields draw their focus
+   only as a glow on the wrapper: give the focused text field a system outline. */
+@media (forced-colors: active) {
+  :where(.gildra-atlas, [data-atlas-scope]) :is(input, textarea, select):focus-visible { outline: 2px solid Highlight !important; outline-offset: 2px; }
+}
+
+/* Links of the atlas wear the theme accent. Without this a link that sets no
+   colour of its own fell back to the legacy rule `a { color: var(--blue-2) }`
+   (base.css), which the WoW skin paints gold. Zero-specificity scope: any
+   component class still decides its own link colour. */
+:where(.gildra-atlas, [data-atlas-scope]) a { color: var(--atlas-accent); }
+:where(.gildra-atlas, [data-atlas-scope]) a:hover { color: var(--atlas-accent-strong); }
+
+/* More contrast when the reader asks the system for it: brighter secondary text,
+   firmer lines, a darker shade under text set on artwork. */
+@media (prefers-contrast: more) {
+  :root,
+  [data-atlas-scope]:where([data-theme]) {
+    --atlas-text: #e6edf3;
+    --atlas-text-muted: #d2dce5;
+    --atlas-text-subtle: #a2b2c1;
+    --atlas-line: rgba(150, 190, 220, .5);
+    --atlas-line-soft: rgba(150, 190, 220, .32);
+    --atlas-art-shade: linear-gradient(0deg, rgba(6, 7, 8, .97), rgba(6, 7, 8, .55) 62%, rgba(6, 7, 8, .3)), linear-gradient(90deg, rgba(0, 0, 0, .55), transparent 52%);
+  }
+}
+
+/* Metric-matched fallbacks beyond Windows/macOS. next/font derives its fallback
+   faces from local("Times New Roman") and local("Arial") only; on Linux,
+   ChromeOS and Android neither exists, headings first drew in an unrelated
+   serif and jumped when Alegreya arrived (CLS ≈0.09 on /tier-lists). The same
+   overrides (from next/font's generated "Alegreya Fallback" / "Inter Fallback")
+   applied to the metric-compatible clones keep the swap in place; on Android the
+   ascent/descent overrides still hold the line boxes. Re-copy the numbers from
+   the built CSS if the font versions change. */
+@font-face {
+  font-family: "Alegreya Fallback Local";
+  src: local("Liberation Serif"), local("Tinos"), local("Noto Serif"), local("DejaVu Serif");
+  ascent-override: 100.67%;
+  descent-override: 34.18%;
+  line-gap-override: 0%;
+  size-adjust: 100.92%;
+}
+
+@font-face {
+  font-family: "Inter Fallback Local";
+  src: local("Liberation Sans"), local("Arimo"), local("Roboto"), local("DejaVu Sans");
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+/* Keep glass readable in browsers without backdrop support, and honour readers
+   who prefer opaque surfaces. The same tokens cover every component and portal. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root, [data-atlas-scope]:where([data-theme]) {
+    --atlas-glass-fill: var(--atlas-surface);
+    --atlas-glass-raised: var(--atlas-surface-raised);
+    --atlas-glass-filter: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root, [data-atlas-scope]:where([data-theme]) {
+    --atlas-glass-fill: var(--atlas-surface);
+    --atlas-glass-raised: var(--atlas-surface-raised);
+    --atlas-glass-sheen: linear-gradient(transparent, transparent);
+    --atlas-glass-filter: none;
+  }
+}
+
+/* Ruby Life Pools sanctuary palette; consumed only by the scoped dungeon theme. */
+:root {
+  --atlas-ruby-bg: #100f14;
+  --atlas-ruby-surface: #17141b;
+  --atlas-ruby-raised: #1b171e;
+  --atlas-ruby-sunken: #0c0d11;
+  --atlas-ruby-selected: #35202b;
+  --atlas-ruby-text: #e8e2d9;
+  --atlas-ruby-strong: #fff0d7;
+  --atlas-ruby-muted: #bcb6bd;
+  --atlas-ruby-subtle: #a29ca5;
+  --atlas-ruby-accent: #df9872;
+  --atlas-ruby-accent-strong: #f1b88b;
+  --atlas-ruby-red-light: #9a2c3d;
+  --atlas-ruby-red-deep: #4b1422;
+  --atlas-ruby-selection-edge: #ed9c78;
+  --atlas-ruby-gold: #c99a58;
+}
+
+/* Individual Mythic+ materials, isolated through dungeonSceneThemes. */
+:root {
+  --atlas-dungeon-altar-bg: #0e1412;
+  --atlas-dungeon-altar-surface: #141c17;
+  --atlas-dungeon-altar-raised: #1b241d;
+  --atlas-dungeon-altar-sunken: #0a100e;
+  --atlas-dungeon-altar-selected: #293522;
+  --atlas-dungeon-altar-accent: #bdcf9e;
+  --atlas-dungeon-altar-accent-strong: #d3dfb7;
+  --atlas-dungeon-altar-red-light: #496037;
+  --atlas-dungeon-altar-red-deep: #26361f;
+  --atlas-dungeon-altar-selection-edge: #b8ca8c;
+  --atlas-dungeon-altar-gold: #9b9868;
+  --atlas-dungeon-murder-bg: #141018;
+  --atlas-dungeon-murder-surface: #1d151f;
+  --atlas-dungeon-murder-raised: #261c2a;
+  --atlas-dungeon-murder-sunken: #0f0c14;
+  --atlas-dungeon-murder-selected: #392536;
+  --atlas-dungeon-murder-accent: #d9adc1;
+  --atlas-dungeon-murder-accent-strong: #f0c9d8;
+  --atlas-dungeon-murder-red-light: #734457;
+  --atlas-dungeon-murder-red-deep: #3b2035;
+  --atlas-dungeon-murder-selection-edge: #dbb4c7;
+  --atlas-dungeon-murder-gold: #bb996f;
+  --atlas-dungeon-nalorakk-bg: #0d1319;
+  --atlas-dungeon-nalorakk-surface: #151d24;
+  --atlas-dungeon-nalorakk-raised: #1d2730;
+  --atlas-dungeon-nalorakk-sunken: #090e14;
+  --atlas-dungeon-nalorakk-selected: #233846;
+  --atlas-dungeon-nalorakk-accent: #a9cbd8;
+  --atlas-dungeon-nalorakk-accent-strong: #d0e5eb;
+  --atlas-dungeon-nalorakk-red-light: #355c70;
+  --atlas-dungeon-nalorakk-red-deep: #1d3446;
+  --atlas-dungeon-nalorakk-selection-edge: #a9ceda;
+  --atlas-dungeon-nalorakk-gold: #a8ac9a;
+  --atlas-dungeon-vale-bg: #11160f;
+  --atlas-dungeon-vale-surface: #192017;
+  --atlas-dungeon-vale-raised: #222b1d;
+  --atlas-dungeon-vale-sunken: #0c100b;
+  --atlas-dungeon-vale-selected: #303d23;
+  --atlas-dungeon-vale-accent: #c6d6a0;
+  --atlas-dungeon-vale-accent-strong: #e2e9bc;
+  --atlas-dungeon-vale-red-light: #4e6133;
+  --atlas-dungeon-vale-red-deep: #2b391f;
+  --atlas-dungeon-vale-selection-edge: #d5d9a2;
+  --atlas-dungeon-vale-gold: #bdad73;
+  --atlas-dungeon-void-bg: #101019;
+  --atlas-dungeon-void-surface: #191824;
+  --atlas-dungeon-void-raised: #222030;
+  --atlas-dungeon-void-sunken: #0b0a12;
+  --atlas-dungeon-void-selected: #302640;
+  --atlas-dungeon-void-accent: #c2b3e4;
+  --atlas-dungeon-void-accent-strong: #e1d4f5;
+  --atlas-dungeon-void-red-light: #55406f;
+  --atlas-dungeon-void-red-deep: #2e2144;
+  --atlas-dungeon-void-selection-edge: #b9a2d6;
+  --atlas-dungeon-void-gold: #b3a1a6;
+  --atlas-dungeon-kings-bg: #131511;
+  --atlas-dungeon-kings-surface: #1b1d17;
+  --atlas-dungeon-kings-raised: #25261d;
+  --atlas-dungeon-kings-sunken: #0d100c;
+  --atlas-dungeon-kings-selected: #3b3524;
+  --atlas-dungeon-kings-accent: #d9c294;
+  --atlas-dungeon-kings-accent-strong: #f0dfb9;
+  --atlas-dungeon-kings-red-light: #76613a;
+  --atlas-dungeon-kings-red-deep: #40321d;
+  --atlas-dungeon-kings-selection-edge: #dfc182;
+  --atlas-dungeon-kings-gold: #bb994e;
+  --atlas-dungeon-temple-bg: #101717;
+  --atlas-dungeon-temple-surface: #172020;
+  --atlas-dungeon-temple-raised: #1e2b29;
+  --atlas-dungeon-temple-sunken: #0a1112;
+  --atlas-dungeon-temple-selected: #253e3b;
+  --atlas-dungeon-temple-accent: #a6d1c9;
+  --atlas-dungeon-temple-accent-strong: #cfebe0;
+  --atlas-dungeon-temple-red-light: #396a63;
+  --atlas-dungeon-temple-red-deep: #203e3d;
+  --atlas-dungeon-temple-selection-edge: #a7d6ca;
+  --atlas-dungeon-temple-gold: #ba9e72;
+}

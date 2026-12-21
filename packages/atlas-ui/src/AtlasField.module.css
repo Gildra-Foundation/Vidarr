@@ -1,0 +1,70 @@
+.field { display: grid; gap: 6px; min-width: 0; }
+
+.label {
+  color: var(--atlas-text-subtle);
+  font-size: var(--atlas-text-label);
+  font-weight: 650;
+  letter-spacing: var(--atlas-tracking-label);
+  text-transform: uppercase;
+}
+
+.hint,
+.error { margin: 0; font-size: var(--atlas-text-meta); line-height: 1.4; }
+.hint { color: var(--atlas-text-subtle); }
+.error { color: var(--atlas-negative); }
+
+.inputWrap,
+.selectWrap { position: relative; display: flex; min-width: 0; }
+
+.input,
+.select {
+  width: 100%;
+  min-height: var(--atlas-control-height);
+  padding: 0 var(--atlas-space-3);
+  color: var(--atlas-text-strong);
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-radius);
+  background: var(--atlas-glass-sheen), var(--atlas-glass-fill);
+  -webkit-backdrop-filter: var(--atlas-glass-filter);
+  backdrop-filter: var(--atlas-glass-filter);
+  font: inherit;
+  font-size: var(--atlas-text-body);
+  transition: border-color var(--atlas-duration) var(--atlas-ease), box-shadow var(--atlas-duration) var(--atlas-ease);
+}
+
+.input::placeholder { color: var(--atlas-text-subtle); }
+.input:hover,
+.select:hover { border-color: var(--atlas-line-strong); }
+.input:focus-visible,
+.select:focus-visible { border-color: var(--atlas-accent-strong); outline: none; box-shadow: var(--atlas-ring-focus); }
+.invalid .input,
+.invalid .select { border-color: var(--atlas-negative); }
+
+.withIcon .input { padding-left: 40px; }
+.icon { position: absolute; top: 50%; left: 13px; display: grid; color: var(--atlas-accent); translate: 0 -50%; pointer-events: none; }
+.icon svg { width: 17px; height: 17px; }
+
+.select option { color: var(--atlas-text); background: var(--atlas-surface); }
+
+.select { padding-right: 36px; appearance: none; cursor: pointer; }
+.selectWrap::after {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  content: "";
+  border-right: 1.5px solid var(--atlas-accent);
+  border-bottom: 1.5px solid var(--atlas-accent);
+  rotate: 45deg;
+  translate: 0 -70%;
+  pointer-events: none;
+}
+
+
+.range { width: 100%; min-height: var(--atlas-control-height); accent-color: var(--atlas-accent); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .select { transition: none; }
+}
