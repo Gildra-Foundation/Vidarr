@@ -187,3 +187,23 @@ const combined=await measureFarmSets({...setsInput,options:marginal,settings:{mo
   simulate:async p=>measurement(p.changes.length===2?10125:10001)});
 assert.equal(combined.winner.plan.deltaDps,125);
 assert(marginal.every(o=>o.target.verification==="not_upgrade"));
+
+// A single visit has the same cost for all rows, so every quick objective
+// chooses the first row. The wider set must survive for an independent run.
+const closeRows=[10150,10149,10148,10147,10010].map((dps,i)=>{
+  const row=structuredClone(both.winner);
+  if(i!==3)row.options.pop();
+  Object.assign(row.plan,{dps,deltaDps:dps-10000,deltaPercent:(dps-10000)/100,marginPercent:0.1,route:["dungeon"]});
+  Object.assign(row.measurement,{iterations:100,dps,dpsError:10});
+  prepared.set(row.measurement,{changes:row.options,index:i});
+  return row;
+});
+const retested=[];
+const noisy=await verifyFinalists(closeRows,setsInput.settings,base100,prepared,async p=>{
+  if(!p.changes.length)return measurement(10000);
+  retested.push(p.index);
+  return measurement(p.index===3?10300:10100);
+},input.signal);
+assert.deepEqual(retested.sort(),[0,1,3]);
+assert.equal(Math.max(...noisy.pool.map(row=>row.plan.dps)),10300);
+assert.ok(noisy.pool.every(row=>row.measurement.iterations===750));
