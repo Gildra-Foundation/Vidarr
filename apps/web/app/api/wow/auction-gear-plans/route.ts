@@ -1,3 +1,4 @@
+import { missingGenerator } from "@/lib/wow/gear/combatPolicy";
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
@@ -300,6 +301,7 @@ async function postPlan(request: Request) {
   let encounter, compareScenarios;
   try { encounter = parseAuctionGearEncounter(body); compareScenarios = parseAuctionGearCompareScenarios(body.compareScenarios); }
   catch { return reply({ error: "invalid_plan_request" }, 400); }
+  if (missingGenerator(encounter.combatPolicy)) return reply({ error: "invalid_plan_request" }, 400);
   let budgetCopper: number;
   try {
     budgetCopper = goldToCopper(body.budgetGold);

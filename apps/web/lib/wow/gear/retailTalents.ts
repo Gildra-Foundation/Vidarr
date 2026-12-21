@@ -1,6 +1,6 @@
 import { getTalentSpecTheme } from "@/lib/talentSpecThemes";
 import { decodeMythicTalentImport, talentImportSnapshot } from "@/components/wow/mythic/mythicTalentImport";
-import { retailControls, type CombatPolicy } from "./combatPolicy";
+import { missingGenerator, retailControls, type CombatPolicy } from "./combatPolicy";
 
 // SimC trait_data.inc, specialization 72. These are learned buttons, not
 // buffs: a passive effect may still trigger a buff without its active button.
@@ -29,6 +29,7 @@ export function missingRetailButtons(spec: string, code?: string): string[] | un
 
 export function conflictsWithRetailBuild(policy: CombatPolicy | undefined, code: string) {
   if (!policy) return false;
+  if (missingGenerator(policy)) return true;
   const missing = missingRetailButtons(policy.spec, code);
   return !!missing && policy.rules.some(rule => missing.includes(rule.ability));
 }

@@ -1,3 +1,4 @@
+import { missingGenerator } from "@/lib/wow/gear/combatPolicy";
 import { farmLibrary } from "@/lib/wow/gearFarm/library";
 import {resourceKeys} from "@/lib/wow/gearFarm/resources";
 import {gearOwner} from "@/lib/wow/gear/owner";
@@ -174,6 +175,7 @@ export async function POST(request: Request) {
       library.save(job,body.label,body.choice);
       return reply({saved:library.list()},201);
     }
+    if (missingGenerator(scope.combatPolicy)) throw new Error("invalid_plan_request");
     if (!isFarmRequestId(body.clientRequestId)) throw new Error("invalid_plan_request");
     const { profileKey: _profileKey, ...input } = scope;
     return reply(enqueueGearFarmJob(user.id, (signal, progress, reserveTank) => runGearFarmPlan(input, user.token, signal, progress,user.id,reserveTank),

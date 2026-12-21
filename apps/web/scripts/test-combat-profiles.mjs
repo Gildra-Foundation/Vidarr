@@ -17,6 +17,13 @@ try {
   assert.throws(()=>parseCombatPolicy({...policy,edition:"retail",spec:"fury-warrior",reactionMs:500},"retail"));
   const encounter={scenario:"aoe",fightLengthSeconds:90,targets:4};
   const payload={action:"save",revision:"",name:"Fury",combatPolicy:policy,encounter};
+  const incomplete={version:1,edition:"retail",spec:"devourer-demon-hunter",mode:"set",rules:[{ability:"void-ray",conditions:[]}],trinkets:false,consumables:false,buffs:[]};
+  assert.deepEqual(parseCombatPolicy(incomplete,"retail"),incomplete);
+  const devourer=combatStore("b","retail","other",incomplete.spec);
+  assert.throws(()=>devourer.change({...payload,combatPolicy:incomplete}),/invalid_profile/);
+  const fixed={...incomplete,rules:[...incomplete.rules,{ability:"consume",conditions:[]}]};
+  devourer.change({...payload,combatPolicy:fixed});
+  assert.deepEqual(devourer.read().profiles[0].combatPolicy,fixed);
   assert.throws(()=>store().change({...payload,encounter:{...encounter,combatPolicy:policy}}));
   const first=store().change(payload);
   assert.deepEqual(store().read(),first);

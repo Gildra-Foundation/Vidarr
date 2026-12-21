@@ -94,6 +94,7 @@ try {
   await expectError("POST", "{".repeat(4 * 1024 * 1024 + 1), 413, "request_too_large", { raw: true });
   for (const invalid of [null, [], "not an object"]) await expectError("POST", invalid, 400, "invalid_plan_request");
   await expectError("POST", "{", 400, "invalid_plan_request", { raw: true });
+  await expectError("POST", { ...searchBody, combatPolicy:{version:1,edition:"retail",spec:"devourer-demon-hunter",mode:"set",rules:[{ability:"void-ray",conditions:[]}],trinkets:false,consumables:false,buffs:[]} }, 400, "invalid_plan_request");
   await expectError("POST", { ...searchBody, action: "replace" }, 400, "invalid_plan_request");
   await expectError("POST", { ...searchBody, stats: { strength: 999999 } }, 400, "invalid_plan_request");
   await expectError("POST", { ...searchBody, prices: [1] }, 400, "invalid_plan_request");

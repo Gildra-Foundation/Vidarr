@@ -2,7 +2,7 @@ import "server-only";
 import {randomUUID} from "node:crypto";
 import {farmArchive} from "../gearFarm/archive";
 import {parseAuctionGearEncounter} from "../auctionGearScenarios";
-import {parseCombatPolicy,supportedPolicy,type CombatLibrary,type CombatProfile} from "./combatPolicy";
+import {missingGenerator,parseCombatPolicy,supportedPolicy,type CombatLibrary,type CombatProfile} from "./combatPolicy";
 
 function invalid():never {throw new Error("invalid_profile");}
 
@@ -34,7 +34,7 @@ export function combatStore(owner:string, edition:unknown, character:unknown, sp
             profiles.some((p,i)=>i!==index && p.name===String(input.name).trim()))invalid();
           const item:CombatProfile={id:profiles[index]?.id??randomUUID(), name:input.name.trim()};
           if(input.combatPolicy!==undefined)item.combatPolicy=parseCombatPolicy(input.combatPolicy,edition);
-          if(item.combatPolicy&&item.combatPolicy.spec!==spec)invalid();
+          if(item.combatPolicy&&(item.combatPolicy.spec!==spec||missingGenerator(item.combatPolicy)))invalid();
           if(input.encounter!==undefined){
             if(!input.encounter || typeof input.encounter!=="object" || Array.isArray(input.encounter) || "combatPolicy" in input.encounter)invalid();
             item.encounter=parseAuctionGearEncounter(input.encounter);

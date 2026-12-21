@@ -37,6 +37,7 @@ try {
   state.session=null;assert.equal((await send(method,method==='POST'?{}:undefined)).status,401);state.session={battleNetAccessToken:'synthetic-owner-a'};
  }
  assert.equal((await send('POST',{characterSlug:scope.characterSlug,locale:'en'})).status,400);
+ assert.equal((await send('POST',{...scope,clientRequestId:nonce(),combatPolicy:{version:1,edition:"retail",spec:"devourer-demon-hunter",mode:"set",rules:[{ability:"void-ray",conditions:[]}],trinkets:false,consumables:false,buffs:[]}})).status,400);
  assert.equal((await send('POST',{...scope,clientRequestId:nonce(),dungeonDifficulty:'invented'})).payload.error,'invalid_farm_settings');
  assert.equal((await send('POST',{...scope,clientRequestId:nonce(),dungeonDifficulty:'mythic-plus',mythicKeyLevel:1})).status,400);
  assert.equal((await send('POST',{...scope,clientRequestId:nonce(),mythicKeyLevel:2})).status,400);

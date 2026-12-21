@@ -1,6 +1,6 @@
 import retailCatalog from "../../../../../backend/internal/rotationlab/gear_actions.json";
 import {foreverControls} from "./foreverControls";
-export const retailControls:Record<string,{key:string;spell:number;talentNode?:number;baseSpell?:number;en:string;ru:string;icon:string}[]>=retailCatalog;
+export const retailControls:Record<string,{key:string;spell:number;talentNode?:number;baseSpell?:number;generator?:string;en:string;ru:string;icon:string}[]>=retailCatalog;
 /** Persist semantic choices, never engine expressions or untrusted spell IDs.
  * An absent policy preserves the engine/imported rotation and its preparation. */
 export type CombatCondition =
@@ -52,6 +52,15 @@ export function availableAuras(edition:Edition,talents?:string){
   const tree=talents.split("-")[1]??"";
   return policyAuras.forever.filter(key=>key==="flurry"?Number(tree[16])>0:tree[12]==="1");
 }
+// Incomplete drafts must remain readable so editing a saved rotation can
+// restore its resource source without an implicit change of priorities.
+export function missingGenerator(policy?:CombatPolicy) {
+  if(policy?.edition!=="retail" || !Object.hasOwn(retailControls,policy.spec))return;
+  const catalog=retailControls[policy.spec];
+  const selected=new Set(policy.rules.map(r=>r.ability));
+  return catalog.find(b=>b.generator && selected.has(b.key) && !selected.has(b.generator))?.generator;
+}
+
 export function incompatibleTalents(policy?:CombatPolicy,talents?:string,unavailable?:readonly string[]){
   if(policy?.edition==="retail")return policy.rules.some(r=>unavailable?.includes(r.ability));
   if(!policy||policy.spec!=="warrior-fury"||!talents)return false;
