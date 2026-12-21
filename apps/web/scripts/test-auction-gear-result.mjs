@@ -1,6 +1,6 @@
 /** All prices, gear and simulations here are isolated synthetic fixtures. */
 import assert from 'node:assert/strict';
-import { auctionGearResults, recommendedAuctionGearResult, auctionGearResultMatchesIntent } from '../lib/wow/auctionGearResult.ts';
+import { auctionRotationReading, auctionGearResults, recommendedAuctionGearResult, auctionGearResultMatchesIntent } from '../lib/wow/auctionGearResult.ts';
 const comparison = (gain, significant = true) => ({baselineDps:1000,candidateDps:1000+gain,deltaDps:gain,deltaPercent:gain/10,uncertainty:{significant,marginDps:5}});
 const purchase = id => ({auctionId:id,itemId:id,name:`Synthetic ${id}`,slotType:'HEAD',variantKey:'exact',itemLevel:1,lotCostCopper:100,quantity:1});
 const enhanced = (key,gain,itemsCopper,gemsCopper,extra={}) => ({label:key,configuration:{key,slots:[],consumables:[{itemId:10,kind:'gem',quantity:2,quotedCopper:gemsCopper}],itemsCopper,totalCopper:gemsCopper===null?null:itemsCopper+gemsCopper,fullyEnhanced:true,status:'priced',...extra},comparison:comparison(gain),purchases:[purchase(Number(key))],consumableNames:{}});
@@ -40,3 +40,9 @@ const intent={budgetGold:'1',objective:'value',selectedSlots:['HEAD','NECK'],sce
 const recovered={budgetCopper:10000,objective:'value',selectedSlots:['NECK','HEAD'],scenario:'single-target',fightLengthSeconds:120,targets:1};
 assert(auctionGearResultMatchesIntent(intent,recovered));assert(!auctionGearResultMatchesIntent(intent,{...recovered,objective:'dps'}));assert(!auctionGearResultMatchesIntent(intent,{...recovered,objective:undefined}));assert(auctionGearResultMatchesIntent({...intent,objective:'dps'},{...recovered,objective:undefined}));assert(!auctionGearResultMatchesIntent(intent,{...recovered,budgetCopper:20000}));assert(!auctionGearResultMatchesIntent(intent,{...recovered,selectedSlots:['HEAD']}));assert(!auctionGearResultMatchesIntent(intent,{...recovered,targets:2}));
 console.log('Auction selected-result cost, objective, uncertainty and recovery contracts passed.');
+
+const reading = auctionRotationReading({...assembly, objective:"value"});
+assert.equal(reading.cost,300);
+assert.equal(reading.dps,1060);
+assert.deepEqual(reading.changes,["HEAD · Synthetic 2 (1)","2 × #10"]);
+assert.equal(auctionRotationReading({...assembly, objective:"dps"}).dps,1100);

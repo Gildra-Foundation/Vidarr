@@ -153,3 +153,25 @@ export function auctionGearLoadoutComparison(results: readonly AuctionGearResult
   ]);
   return loadout(value) === loadout(dps) ? null : { value, dps };
 }
+
+// Compare the same recommendation as the shopping list, including improvements on owned gear.
+export function auctionRotationReading(assembly: AuctionGearAssemblyResult) {
+  const winner = recommendedAuctionGearResult(auctionGearResults(assembly), assembly.objective ?? "dps");
+  const baseline = winner?.comparison.baselineDps ?? assembly.comparison.baselineDps;
+  const enhancement = winner?.enhancement;
+  return {
+    baseline,
+    dps: winner?.comparison.candidateDps ?? baseline,
+    cost: winner?.totalCopper ?? 0,
+    margin: winner?.comparison.uncertainty.marginDps,
+    confidence: winner?.comparison.confidence,
+    changes: winner ? [
+      ...winner.purchases.map(p => p.slotType+" · "+p.name+" ("+p.itemLevel+")"),
+      ...winner.removedSlots.map(s => s+" —"),
+      ...enhancement?.configuration.consumables.map(c =>
+        c.quantity+" × "+(enhancement.consumableNames[c.itemId] || "#"+c.itemId)) ?? [],
+      ...enhancement?.configuration.slots.filter(s => s.enchantId || s.gemIds.some(Boolean)).map(s =>
+        [s.slotType, ...[s.enchantId, ...s.gemIds].filter(Boolean).map(id => "#"+id)].join(" · ")) ?? [],
+    ] : [],
+  };
+}

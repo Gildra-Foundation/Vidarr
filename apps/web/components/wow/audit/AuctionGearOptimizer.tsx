@@ -30,7 +30,7 @@ import { GearPlannerItem, gearPlannerItemStatDescription } from "./GearPlannerIt
 import { AuctionGearSuggestions } from "./AuctionGearSuggestions";
 import { AuctionGearResult } from "./AuctionGearResult";
 import { advanceAuctionGearRunPolicy, createAuctionGearRunPolicy, auctionGearSearchRunPhase, type AuctionGearRunPolicy } from "@/lib/wow/auctionGearRunPolicy";
-import { auctionGearResultMatchesIntent as intentMatchesSearch } from "@/lib/wow/auctionGearResult";
+import { auctionRotationReading, auctionGearResultMatchesIntent as intentMatchesSearch } from "@/lib/wow/auctionGearResult";
 import { AtlasSegmented } from "@gildra/atlas-ui/AtlasSegmented";
 import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import { AlertTriangle, Search } from "lucide-react";
@@ -1098,9 +1098,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
       scope:JSON.stringify([assembly.profileFingerprint,assembly.engine,assembly.budgetCopper,assembly.selectedSlots,assembly.objective,assembly.enhancementMode,
         [...excluded].sort(),[...excludedVariantKeys].sort()]),market:assembly.market.snapshotId,
       policy:assembly.combatPolicy,encounter:parseAuctionGearEncounter({...assembly,combatPolicy:undefined}),
-      baseline:assembly.comparison.baselineDps,dps:assembly.comparison.candidateDps,cost:assembly.spentCopper,
-      margin:assembly.comparison.uncertainty.marginDps,confidence:assembly.comparison.confidence,
-      changes:[...assembly.purchases.map(p=>p.slotType+" · "+p.name+" ("+p.itemLevel+")"),...assembly.removedSlots.map(s=>s+" —")]
+      ...auctionRotationReading(assembly)
     }:undefined}/>}
     {search ? <div className={styles.searchResult} data-auction-search-result data-auction-market={search.market.realm}>
       {marketStale && !assembly ? <p className={tools.status}><AlertTriangle aria-hidden="true" />{t("Цены могли измениться — запустите новый поиск.", "Prices may have changed — run a new search.")}</p> : null}
