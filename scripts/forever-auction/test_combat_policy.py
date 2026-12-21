@@ -199,3 +199,36 @@ class ActualCombat(unittest.TestCase):
             self.assertGreater(row["se"], 0)
             self.assertAlmostEqual(row["dps"][1]-row["dps"][0], row["delta"])
         print("cross", result)
+
+    def test_equal_cost_trinket_winner_changes(self):
+        # Synthetic lots, real database and effects. These are not live tradability claims.
+        from auctions import Buyouts
+        from market_jobs import CombatPool, score_rotation_pair
+        from market_search import run
+        items = [19406, 23041]
+        book = Buyouts([dict(id=i, item=dict(id=i), quantity=1, buyout=10000) for i in items],
+                       self.catalog.resolve)
+        primary = dict(scenario="single-target", fightLengthSeconds=60, targets=1)
+        original = profile()
+        original["raid"]["parties"][0]["players"][0]["equipment"]["items"][13] = {}
+        pair = []
+        with CombatPool(Path(os.environ["GILDRA_ROTATION_SCORE"])) as engine:
+            for enabled, expected in zip((False, True), items, strict=True):
+                config = policy("bloodthirst", "whirlwind", trinkets=enabled)
+                request = import_request(original)
+                compile_policy(request, config)
+                quick, full = [run(engine, request, self.catalog, book, 3, 10000, [13], mode,
+                                   750, direct_small=True, primary=primary) for mode in ("quick", "full")]
+                self.assertTrue(full["domainExhausted"])
+                self.assertEqual(full["visited"], int(full["domainSize"]))
+                for key in ("bestDps", "bestValue"):
+                    self.assertEqual(quick[key], full[key])
+                    self.assertEqual(full[key]["purchases"][0]["id"], expected)
+                    self.assertEqual(full[key]["copper"], 10000)
+                print("equal cost", enabled, expected, full["baselineDps"], full["bestDps"]["dps"])
+                pair.append(dict(policy=config, primary=primary, changes=full["bestDps"]["changes"]))
+            replay = score_rotation_pair(engine, self.catalog, dict(profile=original, rotationPair=pair), None)
+            print("equal cost replay", replay)
+            first, second = replay["rows"]
+            self.assertLess(first["delta"], -1.96 * first["se"])
+            self.assertGreater(second["delta"], 1.96 * second["se"])
