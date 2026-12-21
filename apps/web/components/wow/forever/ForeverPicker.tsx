@@ -1,7 +1,7 @@
 "use client";
 import {foreverControls} from "@/lib/wow/gear/foreverControls";
 import {rotationSwap} from "@/lib/wow/gear/rotationSwaps";
-import {CombatComparison,type CrossResult} from "../shared/combat/CombatComparison";
+import {CombatComparison,type CrossResult,type ReplayGoals} from "../shared/combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
 import {incompatibleTalents,parseCombatPolicy,type CombatPolicy} from "@/lib/wow/gear/combatPolicy";
 import { defaultHouse, foreverCalibration, foreverEndpoint as endpoint, foreverFaction } from "@/lib/wow/gear/characterCalibration";
@@ -136,9 +136,18 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
   return result;
 }
 
+function comparisonGear(winner:Winner){
+  return {
+      dps:winner.dps,cost:winner.copper,gainSE:winner.gainStandardError,
+      changes:winner.changes.map(c=>rotationSwap(c.slot,[c.name??"—",c.enchantName,c.item?.randomSuffix].filter(Boolean).join(" · "),
+        c.item?.id??c.name,c.item?.randomSuffix,c.item?.enchant??c.enchantName))
+  };
+}
+
 // Keep the original export in this mounted picker only. The worker clears it on completion.
-function rotationReplay(input:object){
-  return async (compareRotations:[string,string])=>{
+export function rotationReplay(input:object){
+  return async (ids:[string,string],goals:ReplayGoals)=>{
+    const compareRotations=ids.map((id,i)=>goals[i]==="bestValue"?{id,goal:goals[i]}:id);
     type ReplayJob=Job & CrossResult;
     let task=await api<ReplayJob>(endpoint,"POST",{...input,compareRotations});
     const deadline=Date.now()+10*60*1000;
@@ -826,9 +835,8 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
       jobId:job.id,replay:submitted?.id===job.id?submitted.replay:undefined,
       scope:JSON.stringify([job.comparisonKey,job.engineRevision,job.effectRevision]),market:job.marketUpdated,
       policy:job.combatPolicy,encounter:job.rotationEncounter,baseline:job.baselineDps,se:job.baselineSE,
-      dps:job.bestDps.dps,cost:job.bestDps.copper,gainSE:job.bestDps.gainStandardError,
-      changes:job.bestDps.changes.map(c=>rotationSwap(c.slot,[c.name??"—",c.enchantName,c.item?.randomSuffix].filter(Boolean).join(" · "),
-        c.item?.id??c.name,c.item?.randomSuffix,c.item?.enchant??c.enchantName))
+      ...comparisonGear(job.bestDps),
+      valueSet:job.source!=="loot"&&bestValue?comparisonGear(bestValue):undefined,
     }:undefined}/>
     {options?.saved&&<ForeverLibrary initial={options.saved} job={job} ru={ru} open={setJobId}/>}
   </div>;

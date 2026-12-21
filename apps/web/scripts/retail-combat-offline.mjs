@@ -5,11 +5,11 @@ import {join,resolve,sep} from "node:path";
 import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
 
-export function offlinePicker(binary){
+export function offlinePicker(binary,fixtureSource){
   const root=fileURLToPath(new URL("../",import.meta.url));
   const folder=mkdtempSync(join(tmpdir(),"gildra-picker-"));
   const clean=()=>rmSync(folder,{recursive:true,force:true});
-  const fixture=readFileSync(new URL("./retail-combat-fixture.tsx.txt",import.meta.url),"utf8");
+  const fixture=fixtureSource??readFileSync(new URL("./retail-combat-fixture.tsx.txt",import.meta.url),"utf8");
   try{
     execFileSync(binary,["--bundle","--loader=tsx","--jsx=automatic","--alias:@=.",
       "--external:/brand/*","--external:/assets/*","--external:/fonts/*","--external:/images/*","--define:process.env.NODE_ENV=\"production\"","--define:process.env={}",

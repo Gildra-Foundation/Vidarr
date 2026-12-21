@@ -1,0 +1,58 @@
+import {offlinePicker} from "./retail-combat-offline.mjs";
+import {chromium} from "playwright-core";
+import assert from "node:assert/strict";
+
+const id="a".repeat(32);
+const origin="http://127.0.0.1:3281";
+const offline=offlinePicker(process.env.QA_ESBUILD,`
+  import {CombatComparison} from "@/components/wow/shared/combat/CombatComparison";
+  import {rotationReplay} from "@/components/wow/forever/ForeverPicker";
+  export default async function Page({searchParams}){
+    const {lang,same}=await searchParams;
+    const set=(key,dps,cost)=>({changes:[{key,slot:"trinket",description:key}],dps,cost,gainSE:1});
+    return <CombatComparison ru={lang==="ru"} edition="forever" slotName={s=>s} result={{
+      jobId:"${id}",replay:rotationReplay({demo:"warrior-fury"}),scope:"Fury",
+      encounter:{scenario:"single-target",fightLengthSeconds:60,targets:1},
+      baseline:230,...set("23041",273,100000),valueSet:same?set("23041",273,100000):set("19406",259,10000)
+    }}/>;
+  }
+`);
+let browser;
+try{
+  browser=await chromium.launch();
+  for(const [lang,width] of [["ru",390],["en",1440]]){
+    const page=await browser.newPage({viewport:{width,height:900},hasTouch:width===390});
+    page.setDefaultTimeout(6000);
+    const errors=[];
+    page.on("pageerror",error=>errors.push(error.message));
+    await offline.serve(page,origin);
+    const requests=[];
+    await page.route("**/api/wow/forever/auction",route=>{
+      requests.push(route.request().postDataJSON());
+      const row={dps:[259,273],delta:14,se:0.53};
+      return route.fulfill({json:{state:"done",iterations:750,rows:[row,row]}});
+    });
+    const panel=page.locator("[data-combat-comparison]");
+    await page.goto(origin+"?lang="+lang);
+    await panel.locator("summary").click();
+    await panel.getByRole("button",{name:/Прирост за золото|Gain per gold/}).click();
+    await panel.getByRole("button",{name:/Максимум DPS|Maximum DPS/}).click();
+    const rows=panel.locator("section");
+    assert.match(await rows.first().innerText(),/19406/);
+    assert.match(await rows.first().innerText(),/29 DPS/);
+    assert.match(await rows.last().innerText(),/23041/);
+    await panel.getByRole("button",{name:/Проверить оба комплекта|Test both sets/}).click();
+    await panel.locator("[data-cross-result]").getByText(/750/).waitFor();
+    assert.deepEqual(requests,[{demo:"warrior-fury",compareRotations:[{id,goal:"bestValue"},id]}]);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.goto(origin+"?lang="+lang+"&same=1");
+    await panel.locator("summary").click();
+    assert.equal(await panel.getByRole("button").count(),1);
+    assert.deepEqual(errors,[]);
+    await page.close();
+    console.log(lang,width,"value + DPS, receipt order, duplicate suppression OK");
+  }
+}finally{
+  await browser?.close();
+  offline.clean();
+}

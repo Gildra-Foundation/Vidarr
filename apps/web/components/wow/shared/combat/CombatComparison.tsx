@@ -19,15 +19,18 @@ async function retailReplay(ids:[string,string]):Promise<CrossResult>{
   return response.json();
 }
 
-type Reading={
+export type ReplayGoals=["bestDps"|"bestValue","bestDps"|"bestValue"];
+type Gear={dps:number;cost:number;changes:RotationSwap[];gainSE?:number};
+type Reading=Gear & {
+  valueSet?:Gear;
   jobId?:string;
-  replay?:(ids:[string,string])=>Promise<CrossResult>;
+  replay?:(ids:[string,string],goals:ReplayGoals)=>Promise<CrossResult>;
   scope:string; market?:string; policy?:CombatPolicy;
   encounter:{scenario:string;fightLengthSeconds:number;targets:number};
-  baseline:number; se?:number; dps:number; cost:number; changes:RotationSwap[];
-  gainSE?:number; margin?:number; confidence?:number;
+  baseline:number; se?:number;
+  margin?:number; confidence?:number;
 };
-type Entry=Reading & {name:string};
+type Entry=Reading & {name:string;goal:ReplayGoals[0]};
 
 // Keep only explicit pins in this mounted picker. Never attribute a recovered result to the current form.
 export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:string)=>string;edition:CombatPolicy["edition"];result?:Reading;ru:boolean}) {
@@ -40,7 +43,7 @@ export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:st
     wait(true);
     show(undefined);
     try {
-      show({a,b,result:await replay([a.jobId,b.jobId])});
+      show({a,b,result:await replay([a.jobId,b.jobId],[a.goal,b.goal])});
     } catch {
       show({a,b});
     } finally {wait(false);}
@@ -52,9 +55,12 @@ export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:st
   const swapLabel=(s:RotationSwap)=>s.slot?slotName(s.slot)+" · "+s.description:s.description;
   const reference=rows[0];
   const mode=(r:Reading)=>r.policy?r.policy.mode==="priority"?t("Priorities","Приоритеты"):t("Ability set","Набор способностей"):t("Standard","Стандартная");
-  function pin(){
+  const value=result?.valueSet;
+  const distinct=value&&result&&rotationDifferences(result.changes,value.changes,swapLabel,"").length>0;
+  const objective=(goal:ReplayGoals[0])=>goal==="bestValue"?t("Gain per gold","Прирост за золото"):t("Maximum DPS","Максимум DPS");
+  function pin(goal:ReplayGoals[0]){
     if(!result||rows.length>=8)return;
-    const entry={...result,replay:edition==="retail"?retailReplay:result.replay,name:name.trim()||mode(result)};
+    const entry={...result,...(goal==="bestValue"?value:{}),goal,replay:edition==="retail"?retailReplay:result.replay,name:name.trim()||mode(result)};
     store([...rows,entry]);rename("");
   }
   return <details className={styles.editor} data-combat-comparison>
@@ -64,7 +70,8 @@ export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:st
         "Закрепите результат, выберите другой профиль и повторите подбор. Первая строка служит для сравнения. Результаты хранятся до выхода из подбора.")}</small>
       {result&&<div className={styles.bar}>
         <AtlasInput aria-label={t("Result name","Название результата")} maxLength={48} placeholder={mode(result)} value={name} onChange={e=>rename(e.target.value)}/>
-        <AtlasButton size="sm" onClick={pin} disabled={rows.length>=8}>{t("Pin result","Закрепить результат")} · {format(result.dps)} DPS</AtlasButton>
+        <AtlasButton size="sm" onClick={()=>pin("bestDps")} disabled={rows.length>=8}>{distinct?objective("bestDps"):t("Pin result","Закрепить результат")} · {format(result.dps)} DPS</AtlasButton>
+        {distinct&&value&&<AtlasButton size="sm" onClick={()=>pin("bestValue")} disabled={rows.length>=8}>{objective("bestValue")} · {format(value.dps)} DPS</AtlasButton>}
       </div>}
       {rows.map((r,i)=>{
         const same=r.scope===reference.scope;
@@ -78,7 +85,7 @@ export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:st
           <div className={styles.bar}><strong>{i+1}. {r.name}</strong>
             {i>0&&<AtlasButton size="sm" variant="ghost" onClick={()=>store([r,...rows.filter(x=>x!==r)])}>{t("Use as reference","Взять за основу")}</AtlasButton>}
             <AtlasButton size="sm" variant="ghost" onClick={()=>store(rows.filter(x=>x!==r))}>{t("Remove","Убрать")}</AtlasButton></div>
-          <small>{mode(r)} · {scenario} · {e.fightLengthSeconds} {t("s","с")} · {t("Targets","Целей")} {e.targets}{r.policy?.reactionMs&&" · "+t("Reaction ","Реакция ")+r.policy.reactionMs+t(" ms"," мс")}</small>
+          <small>{mode(r)}{r.valueSet&&" · "+objective(r.goal)} · {scenario} · {e.fightLengthSeconds} {t("s","с")} · {t("Targets","Целей")} {e.targets}{r.policy?.reactionMs&&" · "+t("Reaction ","Реакция ")+r.policy.reactionMs+t(" ms"," мс")}</small>
           {r.policy&&<>
             <small>{r.policy.rules.map(rule=>{
               const name=catalog?.find(b=>b.key===rule.ability)?.name[ru?"ru":"en"]??rule.ability;
@@ -100,9 +107,9 @@ export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:st
           <small>{r.changes.map(swapLabel).join(" · ")||t("No swaps","Без замен")}</small>
           {same&&i>0&&<small>{t("Change in gear gain","Разница в приросте")} · {format(gain-reference.dps+reference.baseline,true)} DPS
             {" · "+t("Different swaps","Различия в заменах")+" · "+(rotationDifferences(reference.changes,r.changes,swapLabel,t("different variant","другой вариант")).join(" · ")||"—")}</small>}
-          {i>0&&same&&reference.jobId&&r.jobId&&reference.jobId!==r.jobId&&(reference.replay||r.replay)&&
+          {i>0&&same&&reference.jobId&&r.jobId&&(reference.jobId!==r.jobId||reference.goal!==r.goal)&&(reference.replay||r.replay)&&
             <AtlasButton disabled={pending} size="sm" onClick={()=>void measure(reference,r)}>
-              {pending?t("Simulating…","Идёт расчёт…"):t("Test both sets with both rotations","Проверить оба комплекта с обеими ротациями")}
+              {pending?t("Simulating…","Идёт расчёт…"):reference.jobId===r.jobId?t("Test both sets","Проверить оба комплекта"):t("Test both sets with both rotations","Проверить оба комплекта с обеими ротациями")}
             </AtlasButton>}
           {cross&&cross.a===reference&&cross.b===r&&<div role="status" className={styles.stack} data-cross-result>
             {cross.result?<><strong>{t("Sets","Комплекты")} 1 → {i+1} · {cross.result.iterations} {t("fights per set","боёв на комплект")}</strong>
