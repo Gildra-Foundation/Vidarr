@@ -225,3 +225,44 @@ func TestLongGearEncounter(t *testing.T) {
 	}
 	t.Fatal("missing or early Bloodthirst")
 }
+
+func TestMaxGearScenarios(t *testing.T) {
+	binary, dir := os.Getenv("GILDRA_ROTATION_SIMC"), os.Getenv("GILDRA_MID2_DIR")
+	if binary == "" || dir == "" {
+		t.Skip("requires real SimC and control profiles")
+	}
+	actions := map[string][]string{"fury-warrior": {"bloodthirst", "raging-blow", "rampage", "whirlwind", "recklessness", "avatar", "execute"}}
+	for spec, buttons := range builds {
+		for _, button := range buttons {
+			actions[spec] = append(actions[spec], button.Key)
+		}
+	}
+	for spec, buttons := range actions {
+		t.Run(spec, func(t *testing.T) {
+			input := furyInput(buttons...)
+			input.Spec, input.CombatPolicy.Spec = spec, spec
+			input.Scenario, input.Targets, input.FightLengthSeconds = "aoe", 8, 600
+			input.CombatPolicy.Mode = "set"
+			input.CombatPolicy.Trinkets = true
+			if err := ValidateInput(input); err != nil {
+				t.Fatal(err)
+			}
+			input.Armory, input.TalentLoadout, input.Precision = nil, "", ""
+			engine := SimCEngine{binary: binary, auctionBinary: binary, profileDir: dir, iterations: 30, timeout: 45 * time.Second}
+			if spec == "fury-warrior" {
+				engine.profileDir = "profiles"
+				engine.iterations = 750
+			}
+			start := time.Now()
+			report, err := engine.run(context.Background(), input)
+			if err != nil {
+				t.Fatal(err)
+			}
+			dps := report.Sim.Players[0].CollectedData.DPS.Mean
+			if !(dps > 0) {
+				t.Fatal("empty run")
+			}
+			t.Logf("max-encounter %s %d %.3f %.3f", spec, engine.iterations, dps, time.Since(start).Seconds())
+		})
+	}
+}
