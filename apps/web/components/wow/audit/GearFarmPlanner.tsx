@@ -1,5 +1,6 @@
 "use client";
 
+import {supportedPolicy} from "@/lib/wow/gear/combatPolicy";
 import {CombatComparison} from "../shared/combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
 import {parseAuctionGearEncounter} from "@/lib/wow/auctionGearScenarios";
@@ -334,7 +335,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
         <AtlasValyroSelect native value={String(targets)} options={Array.from({length:8},(_,i)=>({label:String(i+1),value:String(i+1)}))}
           onValueChange={value=>changeSettings({...settings,targets:Number(value)})}/></label>}
     </fieldset>}
-    {snapshot?.specialization.slug==="fury-warrior"&&<CombatEditor key={preferenceKey} edition="retail" signedIn character={characterSlug}
+    {supportedPolicy("retail",snapshot?.specialization.slug)&&<CombatEditor spec={snapshot?.specialization.slug} key={preferenceKey} edition="retail" signedIn character={characterSlug}
       ru={ru} locked={canCancel} encounter={{scenario,fightLengthSeconds,targets}} combatPolicy={settings.combatPolicy}
       onChange={next=>changeSettings({...settings,...next.encounter,combatPolicy:next.combatPolicy})}/>}
     <FarmImport key={preferenceKey} character={characterSlug} importId={settings.importId} ru={ru} disabled={canCancel}
@@ -350,7 +351,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       }}/>
     <FarmFilters settings={settings} ru={ru} change={changeSettings} disabled={canCancel}/>
     {noSources && <span className={tools.status}>{ru?"Выбери локацию":"Select a location"}</span>}
-    {snapshot?.specialization.slug==="fury-warrior"&&<CombatComparison ru={ru} result={completed?.baselineDps!==undefined&&completed.settings&&!invalidBudget?{
+    {supportedPolicy("retail",snapshot?.specialization.slug)&&<CombatComparison ru={ru} result={completed?.baselineDps!==undefined&&completed.settings&&!invalidBudget?{
       scope:JSON.stringify([completed.profileFingerprint,completed.engine,{...completed.settings,combatPolicy:undefined,scenario:undefined,
         fightLengthSeconds:undefined,targets:undefined},choice]),market:completed.market?.updatedAt,policy:completed.settings.combatPolicy,
       encounter:parseAuctionGearEncounter({...completed.settings,combatPolicy:undefined}),baseline:completed.baselineDps,

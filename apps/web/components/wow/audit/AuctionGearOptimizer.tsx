@@ -1,4 +1,5 @@
 "use client";
+import {supportedPolicy} from "@/lib/wow/gear/combatPolicy";
 import {CombatComparison} from "../shared/combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
 import type {CombatPolicy} from "@/lib/wow/gear/combatPolicy";
@@ -1065,7 +1066,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           setSelectedSlots(next);
           invalidate({ selectedSlots: next });
         }} />
-      {specializationSlug==="fury-warrior"&&<CombatEditor edition="retail" character={characterSlug} signedIn ru={ru} locked={formLocked}
+      {supportedPolicy("retail",specializationSlug)&&<CombatEditor spec={specializationSlug} edition="retail" character={characterSlug} signedIn ru={ru} locked={formLocked}
         combatPolicy={combatPolicy} encounter={{scenario:scenario as AuctionGearEncounter["scenario"],fightLengthSeconds,targets}}
         onChange={next=>{
           setCombatPolicy(next.combatPolicy);
@@ -1093,7 +1094,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     </form>}
     {feedback("search")}
     {!search ? feedback("assembly") : null}
-    {specializationSlug==="fury-warrior"&&<CombatComparison ru={ru} result={assembly&&!running&&!assemblyStale?{
+    {supportedPolicy("retail",specializationSlug)&&<CombatComparison ru={ru} result={assembly&&!running&&!assemblyStale?{
       scope:JSON.stringify([assembly.profileFingerprint,assembly.engine,assembly.budgetCopper,assembly.selectedSlots,assembly.objective,assembly.enhancementMode,
         [...excluded].sort(),[...excludedVariantKeys].sort()]),market:assembly.market.snapshotId,
       policy:assembly.combatPolicy,encounter:parseAuctionGearEncounter({...assembly,combatPolicy:undefined}),

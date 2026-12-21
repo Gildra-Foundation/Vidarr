@@ -85,7 +85,7 @@ function Profiles({edition,spec=policySpec[edition],character,ru,combatPolicy,en
 
 function Conditions({value,ru,edition,spec,set}:{spec:string;value:CombatCondition[];ru:boolean;edition:Edition;set:(v:CombatCondition[])=>void}) {
   const t=(en:string,r:string)=>ru?r:en;
-  const kinds=spec!==policySpec[edition]?["targets","seconds","remaining","phase"]:["rage","targets","seconds","remaining","buff",...(edition==="forever"?["stacks","phase"]:["health"])];
+  const kinds=spec!==policySpec[edition]?["targets","seconds","remaining",edition==="forever"?"phase":"health"]:["rage","targets","seconds","remaining","buff",...(edition==="forever"?["stacks","phase"]:["health"])];
   function initial(kind:CombatCondition["kind"]):CombatCondition{
     if(kind==="buff")return {kind,aura:policyAuras[edition][0],active:true};
     if(kind==="phase")return {kind,value:"execute"};

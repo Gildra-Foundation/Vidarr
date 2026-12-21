@@ -1,7 +1,7 @@
 import {foreverControls} from "@/lib/wow/gear/foreverControls";
 import { abilityIcon, foreverFuryIcons } from "@/lib/games/wow/assets";
 import { resolveRotationAbilitySpellId } from "@/lib/platform/rotation/spellIds";
-import { policyAbilities, type CombatAbility, type Edition } from "@/lib/wow/gear/combatPolicy";
+import { retailControls, policyAbilities, type CombatAbility, type Edition } from "@/lib/wow/gear/combatPolicy";
 
 type Pair = [string,string];
 const buttons:Record<string,[string,string,string,string]> = {
@@ -21,6 +21,8 @@ const buttons:Record<string,[string,string,string,string]> = {
 const foreverSpells:Record<string,number>={bloodrage:2687,"death-wish":12328,whirlwind:1680,execute:20662,
   cleave:20569,"heroic-strike":11567,"sunder-armor":11597,bloodthirst:23894};
 export function abilities(edition:Edition,spec?:string):CombatAbility[]{
+  if(edition==="retail"&&spec&&Object.hasOwn(retailControls,spec))
+    return retailControls[spec].map(({key,spell,en,ru,icon})=>({key,spell,name:{en,ru},icon:"/assets/wow/ui/rotation/"+icon+".webp"}));
   if(edition==="forever"&&spec&&Object.hasOwn(foreverControls,spec))
     return Object.entries(foreverControls[spec].actions).map(([key,[spell,en,ru,,,icon]])=>({key,spell,icon,name:{en,ru}}));
   return policyAbilities[edition].map(key=>({
@@ -31,6 +33,17 @@ export function abilities(edition:Edition,spec?:string):CombatAbility[]{
   }));
 }
 export function hint(key:string,ru:boolean,spec?:string){
+  if(spec&&Object.hasOwn(retailControls,spec)){
+    const index=retailControls[spec].findIndex(b=>b.key===key);
+    const name=retailControls[spec][index][ru?"ru":"en"];
+    const group=(...keys:string[])=>keys.includes(key);
+    const hint=group("dispatch","envenom","eviscerate","ferocious-bite")?["Spend combo points. In ability set mode, wait for five.","Приём завершения серии. В режиме набора ждёт пять приёмов."]:
+      group("moonfire","agony","shadow-word-pain","flame-shock")?["Refresh periodic damage when it is about to expire.","Обновляет периодический урон перед окончанием эффекта."]:
+      group("arcane-barrage")?["Spend four Arcane Charges in ability set mode.","В режиме набора расходует четыре чародейских заряда."]:
+      group("pyroblast","ice-lance")?["Uses a proc when the basic cast is also selected in ability set mode.","В режиме набора вместе с базовой атакой ждёт срабатывания эффекта."]:
+      ["Ability set priority "+(index+1)+". Requires available resources and cooldown.","Приоритет в наборе "+(index+1)+". Нужны ресурс и готовность способности."];
+    return name+" · "+hint[ru?1:0];
+  }
   if(spec&&Object.hasOwn(foreverControls,spec))return foreverControls[spec].actions[key][ru?4:3];
   return buttons[key][ru?3:2];}
 const labels:Record<string,Pair>={

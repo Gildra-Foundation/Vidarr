@@ -19,3 +19,18 @@ for(const mutation of [{combatPolicy:undefined},{targets:3},{fightLengthSeconds:
 }
 for(const edit of [{edition:"forever"},{spec:"arms-warrior"},{rules:[]},{actions:"execute"}])
   assert.equal(parseAuctionClientFormIntent({...intent,combatPolicy:{...policy,...edit}}),null);
+
+const {retailControls,parseCombatPolicy}=await import("../lib/wow/gear/combatPolicy.ts");
+const {abilities,hint}=await import("../components/wow/shared/combat/combatCopy.ts");
+const {existsSync}=await import("node:fs");
+for(const slug of [spec,...Object.keys(retailControls)]){
+  const buttons=abilities("retail",slug);
+  const rules=buttons.map(b=>({ability:b.key,conditions:[]}));
+  for(const button of buttons){
+    assert.ok(button.spell>0 && existsSync("public"+button.icon),button.key);
+    for(const ru of [true,false])assert.ok(hint(button.key,ru,slug).length>10);
+  }
+  const p={...policy,spec:slug,rules};
+  assert.deepEqual(parseCombatPolicy(p,"retail"),p);
+  if(slug!==spec)assert.throws(()=>parseCombatPolicy({...p,rules:policy.rules},"retail"));
+}

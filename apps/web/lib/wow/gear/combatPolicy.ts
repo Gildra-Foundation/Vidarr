@@ -1,3 +1,5 @@
+import retailCatalog from "../../../../../backend/internal/rotationlab/gear_actions.json";
+export const retailControls:Record<string,{key:string;spell:number;en:string;ru:string;icon:string}[]>=retailCatalog;
 import {foreverControls} from "./foreverControls";
 /** Persist semantic choices, never engine expressions or untrusted spell IDs.
  * An absent policy preserves the engine/imported rotation and its preparation. */
@@ -41,7 +43,7 @@ export const policyAuras = {
 export const policySpec = { forever: "warrior-fury", retail: "fury-warrior" };
 export type Edition = keyof typeof policySpec;
 export function supportedPolicy(edition:Edition,spec:unknown):spec is string {
-  return typeof spec==="string"&&(spec===policySpec[edition] || (edition==="forever" && Object.hasOwn(foreverControls,spec)));
+  return typeof spec==="string"&&(spec===policySpec[edition] || Object.hasOwn(edition==="forever"?foreverControls:retailControls,spec));
 }
 export type CombatSetup = {
   combatPolicy?: CombatPolicy;
@@ -84,7 +86,8 @@ export function parseCombatPolicy(raw:unknown, edition:Edition):CombatPolicy {
   fields(raw,"version edition spec mode rules trinkets consumables buffs");
   check(supportedPolicy(edition,raw.spec));
   const control=edition==="forever"?foreverControls[raw.spec]:undefined;
-  const abilities=control?Object.keys(control.actions):policyAbilities[edition];
+  const additional=raw.spec!==policySpec[edition];
+  const abilities=control?Object.keys(control.actions):additional?retailControls[raw.spec].map(b=>b.key):policyAbilities[edition];
   check(raw.version===1 && raw.edition===edition &&
     (raw.mode==="priority" || raw.mode==="set") && typeof raw.trinkets==="boolean" && typeof raw.consumables==="boolean");
   check(Array.isArray(raw.buffs) && raw.buffs.length<=policyBuffs[edition].length &&
@@ -95,7 +98,7 @@ export function parseCombatPolicy(raw:unknown, edition:Edition):CombatPolicy {
     check(typeof rule.ability==="string" && abilities.includes(rule.ability) &&
       Array.isArray(rule.conditions) && rule.conditions.length<=8);
     const conditions=rule.conditions.map(c=>condition(c,edition));
-    if(control)check(conditions.every(c=>["targets","seconds","remaining","phase"].includes(c.kind)));
+    if(additional)check(conditions.every(c=>["targets","seconds","remaining",edition==="forever"?"phase":"health"].includes(c.kind)));
     return {ability:rule.ability,conditions};
   });
   check(new Set(rules.map(r=>r.ability)).size===rules.length);
