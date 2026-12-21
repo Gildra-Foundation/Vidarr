@@ -39,6 +39,8 @@ npm run test:gear-planner -w @gildra/web
 
 ## Бенчмарки и отчёты
 
+- [Сверка файлов с Gildra](reports/source-audit.md) · [План движка](docs/gildra-engine) · [Замеры страницы подбора](docs/performance) · [Выпуски](docs/gear-releases.md)
+
 - [Сводка переноса на Rust](docs/reports/rust-gear/2026-12-20.md), [проверки боевых расчётов](docs/reports/auction-combat), [история замеров](docs/reports), [качество и скорость Forever](docs/forever).
 - [Бенчмарки ядра](packages/gear-core/benchmarks), [прогоны Forever](scripts/forever-auction/benchmarks), [производительность Retail](apps/web/tests/auction/performance), [эксперименты по симуляции](scripts/auction-combat).
 - [Архив результатов вне исходного репозитория](reports/README.md) с таблицами, замерами и протоколами проверок.

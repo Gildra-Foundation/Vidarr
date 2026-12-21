@@ -1,0 +1,7 @@
+port,i,path,width,auth,lcp,ttfb,fcp,load,tbt,bytes,js,css,requests,count,roster
+3240,0,/ru/wow/forever/auction,390,False,548,46.4,304,537.3,63,692868,286190,84762,76,0,0
+3240,0,/ru/wow/forever/auction,1440,False,1212,35.4,560,890.2,285,790045,286190,84762,76,0,0
+3240,1,/ru/wow/forever/auction,390,False,252,33.6,252,389,66,692868,286190,84762,76,0,0
+3240,1,/ru/wow/forever/auction,1440,False,508,35.4,508,691.8,103,785828,282879,83856,74,0,0
+3240,2,/ru/wow/forever/auction,390,False,280,31,280,437.9,64,692867,286190,84762,76,0,0
+3240,2,/ru/wow/forever/auction,1440,False,488,30.2,488,790.6,231,790045,286190,84762,76,0,0

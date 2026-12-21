@@ -1,0 +1,13 @@
+path,width,phase,run,status,lcp,load,bytes,cards
+/wow/forever/auction,1440,before,0,200,3888,3291.1,762896,
+/wow/forever/auction,1440,after,0,200,3024,1954.3,641386,
+/ru/wow/forever/auction,390,before,0,200,564,484.6,694563,
+/ru/wow/forever/auction,390,after,0,200,532,453.3,697164,
+/wow/forever/auction,1440,after,1,200,564,1032.2,769727,
+/wow/forever/auction,1440,before,1,200,692,1270.2,767112,
+/ru/wow/forever/auction,390,after,1,200,688,572,697163,
+/ru/wow/forever/auction,390,before,1,200,300,432.5,694564,
+/wow/forever/auction,1440,before,2,200,564,879.8,767113,
+/wow/forever/auction,1440,after,2,200,1536,1041.1,769729,
+/ru/wow/forever/auction,390,before,2,200,764,634.9,694562,
+/ru/wow/forever/auction,390,after,2,200,248,363.6,697163,

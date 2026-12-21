@@ -1,0 +1,108 @@
+.item {
+  display:flex; align-items:center; gap:.9rem; min-height:5rem; min-width:0;
+  padding:.85rem; text-align:start; font:inherit; color:var(--atlas-text);
+  background:var(--atlas-glass-sheen),var(--atlas-surface);
+  border:1px solid var(--atlas-line); border-radius:var(--atlas-radius-control);
+}
+button.item { cursor:pointer; }
+button.item:is(:hover,:focus-visible,[aria-expanded="true"]) { border-color:var(--atlas-accent); box-shadow:var(--atlas-glow); }
+.art {
+  display:grid; place-items:center; width:44px; height:44px; flex:none; overflow:hidden;
+  border-radius:var(--atlas-radius-control); border:1px solid var(--atlas-line); box-shadow:var(--atlas-glass-depth);
+}
+.art img { width:100%; height:100%; object-fit:cover; }
+.copy,.tip { display:grid; gap:.25rem; min-width:0; overflow-wrap:anywhere; }
+.item small { color:var(--atlas-text-muted); font-size:var(--atlas-text-small); }
+.item strong { font-size:var(--atlas-text-body); line-height:var(--atlas-leading-snug); }
+.tip { padding-inline-end:1.75rem; }
+.tip strong { font-size:var(--atlas-text-title); font-family:var(--atlas-font-display); }
+.tip b,.tip a { color:var(--atlas-accent-2); }
+.tip a { padding-block:.65rem; }
+@media (prefers-reduced-motion:no-preference) {
+  :global(html:not([data-motion="reduced"])) .art img { transition:transform var(--atlas-duration) var(--atlas-ease); }
+  button.item:hover img { transform:scale(1.09); }
+}
+
+.inventory {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.28fr) minmax(0,1fr);
+  gap:1rem clamp(.8rem,2vw,2rem); margin-block:1.5rem 3rem;
+}
+.column { display:grid; gap:.55rem; min-width:0; align-content:space-between; }
+.inventory .item { width:100%; min-height:4.4rem; padding:.65rem; }
+.stage {
+  position:relative; isolation:isolate; min-width:0;
+  background:radial-gradient(ellipse at 50% 46%,var(--atlas-accent-glow),transparent 70%);
+}
+.stage::before {
+  content:""; position:absolute; inset:0; z-index:-1; opacity:.34;
+  background:url("/assets/wow/loading/transmog-wardrobe-20261106-portrait.webp") center / cover;
+  mask-image:radial-gradient(ellipse closest-side,black 45%,transparent);
+}
+.caption { position:absolute; bottom:.5rem; inset-inline:0; display:grid; text-align:center; pointer-events:none; }
+.caption strong { color:var(--atlas-accent-2); font:400 1.4rem var(--atlas-font-display); }
+.caption small,.preview small { color:var(--atlas-text-muted); }
+.weapons,.preview { grid-column:1/-1; display:flex; align-items:center; justify-content:center; gap:1rem; }
+.weapons > * { flex:0 1 23rem; min-width:0; }
+.preview { flex-wrap:wrap; }
+@media (max-width:980px) {
+  .inventory { grid-template-columns: minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr); gap:.7rem; }
+  .inventory .item { gap:.45rem; padding:.4rem; }
+  .inventory .item strong { font-size:.84rem; }
+}
+@media (max-width:760px) {
+  .inventory { grid-template-columns:3.25rem minmax(0,1fr) 3.25rem; gap:.5rem; }
+  .inventory .item { padding:.2rem; justify-content:center; min-height:3.25rem; }
+  .inventory .copy,.inventory .item > small {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  .column { gap:.35rem; }
+  .weapons > * { flex:0 0 3.25rem; }
+  .caption strong { font-size:1.06rem; }
+  .preview { font-size:.875rem; gap:.45rem; text-align:center; }
+  .art { width:40px; height:40px; }
+}
+
+.stage::after {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(ellipse 42% 5% at 50% 80%,var(--fire),transparent),
+    radial-gradient(ellipse 46% 52% at 50% 50%,var(--fire),transparent);
+}
+.switcher {
+  position:absolute; top:.6rem; left:.35rem; z-index:3; display:flex; padding:3px;
+  background:var(--atlas-glass-fill); border:1px solid var(--fire); border-radius:2rem;
+}
+.switcher::before {
+  content:""; position:absolute; inset:3px auto 3px 3px; width:calc(50% - 3px); border-radius:inherit;
+  background:linear-gradient(var(--fire),transparent),var(--atlas-surface-selected);
+  box-shadow:inset 0 0 0 1px var(--atlas-accent-2),0 0 14px var(--fire); transform:translateX(100%);
+}
+.switcher[data-flat=true]::before { transform:none; }
+.switcher button { position:relative; border:none; background:none; color:var(--atlas-text); padding:0; min-height:40px; width:3rem; font:inherit; font-weight:600; cursor:pointer; border-radius:inherit; }
+.switcher button[aria-pressed=true] { color:var(--atlas-accent-2); }
+.still,.waiting { position:absolute; inset:0 0 56px; overflow:hidden; pointer-events:none; container-type:size; }
+.still img { width:100%; height:100%; object-fit:contain; }
+.still[data-official=true] img {
+  --window:min(100cqw,69.444cqh);
+  position:absolute; top:calc(50cqh - var(--window) * 1.3); left:calc(50cqw - var(--window) * 1.54);
+  max-width:none; width:calc(var(--window) * 3.2); height:auto;
+}
+.waiting { inset:16% 12% 20%; background:radial-gradient(ellipse,var(--fire),transparent 70%); }
+.failed { position:absolute; bottom:3.3rem; width:100%; text-align:center; }
+@keyframes breathe { 50% {opacity:.35; transform:scale(.88);} }
+@media(prefers-reduced-motion:no-preference) {
+  :global(html:not([data-motion="reduced"])) .switcher::before { transition:transform .28s var(--atlas-ease); }
+  :global(html:not([data-motion="reduced"])) .waiting { animation:breathe 1.8s ease-in-out infinite; }
+}
+@media(max-width:400px) {
+  .switcher { top:.6rem; left:0; }
+  .switcher button { width:2.6rem; }
+}
+.badge {
+  position:absolute; inset:0 0 2rem; display:grid; place-content:center;
+  justify-items:center; gap:1rem; pointer-events:none; color:var(--atlas-accent-2);
+  font:400 1.5rem var(--atlas-font-display);
+}
+.badge img {
+  border-radius:50%; border:2px solid var(--atlas-accent-2);
+  box-shadow:0 0 0 5px var(--atlas-glass-fill),0 0 0 6px var(--fire),0 0 48px var(--fire);
+}

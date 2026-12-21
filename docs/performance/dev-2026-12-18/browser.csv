@@ -1,0 +1,3 @@
+profile,path,repeat,before_bytes,before_requests,before_fcp,before_lcp,before_load,before_ttfb,after_bytes,after_requests,after_fcp,after_lcp,after_load,after_ttfb
+mobile,/wow/forever/auction,0,889555,81,352,512,556,48,705968,72,216,216,356,29
+mobile,/wow/forever/auction,1,889553,81,360,432,426,52,78238,4,188,188,104,31

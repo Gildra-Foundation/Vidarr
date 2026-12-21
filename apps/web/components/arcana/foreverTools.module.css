@@ -1,0 +1,114 @@
+.tools {
+  --material-line: var(--atlas-glass-edge);
+  --material-base: var(--atlas-surface);
+  --material-light: var(--atlas-accent-2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  min-width: 0;
+}
+.switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  position: relative; isolation: isolate;
+  width: min(100%, 32rem); padding: .3rem;
+  border: 1px solid var(--atlas-glass-edge); border-radius: 1rem;
+  background: var(--atlas-glass-fill);
+}
+.switcher::before {
+  content: ""; position: absolute; inset: .3rem auto .3rem .3rem;
+  width: calc(50% - .3rem); z-index: -1;
+}
+.switcher[data-finder=true]::before { transform: translateX(100%); }
+.tools .switcher a {
+  display: flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 46px; padding: .35rem; border-radius: .8rem;
+  text-align: center; text-decoration: none; font-weight: 600; color: var(--atlas-text);
+}
+.switcher svg { flex: none; }
+.tools .switcher a[aria-current], .tools .switcher a:hover { color: var(--atlas-accent-2); }
+.surface {
+  min-width: 0; padding: clamp(.8rem, 1.8vw, 1.7rem);
+  background: radial-gradient(ellipse 75% 16rem at top left, var(--fire), transparent), var(--atlas-glass-fill);
+  border: 1px solid var(--atlas-glass-edge); border-radius: 1.25rem;
+  box-shadow: var(--atlas-glass-inset);
+}
+.tools .surface > h3 { margin-bottom: 1.2rem; overflow-wrap: anywhere; }
+.surface form { padding: 0; border: 0; background: none; }
+.surface :is(input:not([type=checkbox]),select,textarea) {
+  border-radius: .8rem; border-color: var(--atlas-glass-edge);
+  color: var(--atlas-text-strong); background-color: var(--atlas-surface-sunken);
+}
+.tools .surface :global(.ui-button) {
+  min-height: 44px; min-width: 0; border-radius: .8rem;
+  padding: .6rem .9rem; border: 1px solid var(--atlas-glass-edge); background: var(--atlas-glass-fill);
+}
+.tools .surface :global(.ui-button[data-variant=primary])::before { content: none; }
+.tools .surface :global(.ui-button[data-variant=primary]):enabled,
+.switcher::before, .surface :global(.ui-segmented-control__thumb) {
+  border-radius: .8rem; color: var(--atlas-accent-2);
+  background: linear-gradient(var(--fire),transparent),var(--atlas-surface-selected);
+  box-shadow: inset 0 0 0 1px var(--fire),var(--atlas-glass-inset);
+}
+.surface :global(.ui-segmented-control) {
+  grid-column: 1 / -1; border-radius: 1rem; border: 1px solid var(--atlas-glass-edge);
+  background: var(--atlas-glass-fill);
+}
+.surface form :global(.ui-segmented-control) { height: auto; }
+.surface :global(.ui-segmented-control__item) {
+  white-space: normal; text-wrap: balance; min-height: 48px; padding: .4rem; line-height: 1.2;
+}
+.surface :global(.ui-segmented-control__item[data-active]) { color: var(--atlas-accent-2); }
+.tools .surface fieldset label { border-radius: .8rem; }
+.surface fieldset label[data-state=checked] {
+  border-color: var(--atlas-accent-2); background: var(--fire);
+}
+@media (max-width: 600px) {
+  .tools .switcher a { font-size: .9rem; }
+  .tools .surface form :global(.ui-segmented-control__item) { min-width: 0; white-space: normal; padding-inline: .15rem; font-size: .8rem; }
+  .surface form :global(.ui-segmented-control__viewport) {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :global(html:not([data-motion=reduced])) .switcher::before { transition: transform .28s var(--atlas-ease); }
+  :global(html:not([data-motion=reduced])) .surface { animation: reveal .25s var(--atlas-ease); }
+  :global(html:not([data-motion=reduced])) .surface fieldset label { transition: background-color .18s, border-color .18s; }
+}
+@keyframes reveal { from { opacity:0; transform:translateY(5px); } }
+.tools .surface form :global(.ui-segmented-control__label) {
+  white-space: normal; line-height: 1.25; overflow-wrap: anywhere;
+}
+.tools .surface form :global(.ui-field) { border-radius: .8rem; }
+.tools .surface form > details:first-child { grid-column: 1 / -1; }
+.tools .surface form > :global(.ui-segmented-control) { grid-row: 1; }
+@media (min-width: 1151px) {
+  .surface form > div:is(:has([id=fa-budget]),:has([id=fa-market])) { grid-column: span 2; }
+}
+.surface [data-atlas-section]:first-child { margin-block: 0; padding-block: 0; }
+
+.saved, .saved > div { display: flex; align-items: stretch; min-width: 0; }
+.saved { flex-wrap: wrap; gap: .55rem; }
+.saved button {
+  min-height: 44px; padding: .5rem .85rem;
+  border: 1px solid var(--atlas-glass-edge); border-radius: .8rem;
+  background: var(--atlas-glass-fill); color: var(--atlas-text);
+  font: inherit; overflow-wrap: anywhere; cursor: pointer;
+}
+.saved > div button:first-child { border-radius: .8rem 0 0 .8rem; }
+.saved > div button:last-child { border-radius: 0 .8rem .8rem 0; font-size: 1.25rem; min-width: 44px; }
+.saved button:is(:hover,[aria-pressed=true]) {
+  color: var(--atlas-accent-2); background: var(--fire); border-color: var(--atlas-accent-2);
+}
+.surface[data-forever-calculator] :is(section[id^=tree-],aside) {
+  border-radius: 1rem; border: 1px solid var(--fire); box-shadow: var(--atlas-glass-inset);
+}
+.surface[data-forever-calculator] h2 {
+  font: 600 var(--atlas-text-title)/1.2 var(--atlas-font-display); margin: 0; color: var(--atlas-accent-2);
+}
+.surface[data-forever-calculator] aside h3 { font-size: var(--atlas-text-small); }
+.tools .surface[data-forever-calculator] :global(.ui-button) { padding: .45rem .65rem; }
+@media (max-width: 700px) {
+  .surface[data-forever-calculator] { padding-inline: .5rem; }
+  .surface[data-forever-calculator] :global(.ui-segmented-control__item) { min-width: 0; padding-inline: .1rem; }
+}

@@ -1,0 +1,3 @@
+path,width,n_before,n_after,lcp_before,lcp_after,fcp_before,fcp_after,ttfb_before,ttfb_after,load_before,load_after,tbt_before,tbt_after,requests_before,requests_after,bytes_before,bytes_after,js_before,js_after,css_before,css_after,images_before,images_after
+/ru/wow/forever/auction,390,3,3,300,276,288,276,32,32,415,444,47,65,73,76,690191,692792,285952,286111,82517,84762,143597,143597
+/ru/wow/forever/auction,1440,3,3,1640,516,656,516,48,34,923,782,261,174,73,76,787369,789970,285952,286111,82517,84762,240775,240775
