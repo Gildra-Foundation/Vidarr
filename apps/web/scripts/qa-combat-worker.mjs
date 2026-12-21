@@ -37,3 +37,16 @@ for(const precision of ["auction-quick-32","auction-candidate","auction-finalist
   }
   assert.notEqual(batch.results[0].dpsMean,batch.results[1].dpsMean);
 }
+
+// Hold gear fixed across policies. A change in the gear delta is not a significance test.
+const precision="auction-finalist";
+const rows=[];
+for(const profile of [{...common,actionListMode:"native"},base]){
+  const batch=await run({base:{...profile,precision},candidates});
+  const means=batch.results.map(x=>x.dpsMean);
+  assert.equal(means.length,2);
+  assert.ok(means.every(n=>Number.isFinite(n)&&n>0));
+  rows.push(means[1]-means[0]);
+}
+assert.notEqual(rows[0],rows[1]);
+console.log("B minus A DPS, standard and custom",rows);
