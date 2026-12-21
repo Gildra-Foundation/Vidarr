@@ -1,5 +1,7 @@
 "use client";
 
+import {CombatEditor,DurationPresets} from "../combat/CombatEditor";
+import {parseAuctionGearEncounter} from "@/lib/wow/auctionGearScenarios";
 import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import { waitLabel } from "@/lib/wow/gearFarm/wait";
 import Image from "next/image";
@@ -225,6 +227,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const [picked, pick] = useState<{scope:string; key:"cheap"|"fast"|"dps"}>();
   const [opened,setOpened] = useState<SavedFarm>();
   const intent = useRef("");
+  const {scenario,fightLengthSeconds,targets}=parseAuctionGearEncounter(settings);
   const changeSettings = (next: GearFarmSettings) => {
     setOpened(undefined);
     pick(undefined);
@@ -319,6 +322,20 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     <UpgradeOverview request={request} snapshot={snapshot} selected={selected} disabled={!preferencesHydrated || canCancel} ru={ru} farm={invalidBudget ? null : completed}
       onChange={next => changeSettings({ ...settings, selectedSlots: next.length ? next : undefined })} />
     <FarmOptions roleStats={roleStats} settings={settings} change={changeSettings} ru={ru} invalid={invalidBudget} setInvalid={setInvalidBudget} />
+    {!roleStats && <fieldset className={tools.fields} disabled={canCancel}>
+      <legend>{ru?"Параметры боя":"Encounter settings"}</legend>
+      <DurationPresets ru={ru} value={fightLengthSeconds} set={value=>changeSettings({...settings,fightLengthSeconds:value})}/>
+      <label className={tools.field}>{ru?"Длительность, с":"Duration, seconds"}
+        <input key={fightLengthSeconds} type="number" min={30} max={300} step={1} required defaultValue={fightLengthSeconds}
+          onBlur={e=>{if(e.target.validity.valid)changeSettings({...settings,fightLengthSeconds:e.target.valueAsNumber});
+            else e.target.value=String(fightLengthSeconds);}}/></label>
+      {scenario==="aoe"&&<label className={tools.field}>{ru?"Цели":"Targets"}
+        <AtlasValyroSelect native value={String(targets)} options={Array.from({length:8},(_,i)=>({label:String(i+1),value:String(i+1)}))}
+          onValueChange={value=>changeSettings({...settings,targets:Number(value)})}/></label>}
+    </fieldset>}
+    {snapshot?.specialization.slug==="fury-warrior"&&<CombatEditor key={preferenceKey} edition="retail" signedIn character={characterSlug}
+      ru={ru} locked={canCancel} encounter={{scenario,fightLengthSeconds,targets}} combatPolicy={settings.combatPolicy}
+      onChange={next=>changeSettings({...settings,...next.encounter,combatPolicy:next.combatPolicy})}/>}
     <FarmImport key={preferenceKey} character={characterSlug} importId={settings.importId} ru={ru} disabled={canCancel}
       change={snapshot=>changeSettings(replaceImportedBudget(JSON.parse(readPreferences()),snapshot))}/>
     <FarmResources settings={settings} change={changeSettings} ru={ru} disabled={canCancel}/>

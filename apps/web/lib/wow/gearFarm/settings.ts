@@ -1,3 +1,4 @@
+import {parseAuctionGearEncounter} from "../auctionGearScenarios";
 import { auctionGearSlots, parseAuctionGearSlots } from "../auctionGearSelection";
 import {resourceKeys} from "./resources";
 import type { GearFarmSettings } from "./types";
@@ -12,6 +13,7 @@ export const farmMythicKeyBounds = { min: 2, max: 99 } as const;
  * Omitted settings preserve the original Normal/LFR scope. Coercion, unknown
  * difficulties and keys attached to another mode are rejected, never ignored. */
 export function normalizeFarmSettings(input: Partial<Record<typeof resourceKeys[number],unknown>> & {
+  combatPolicy?: unknown; fightLengthSeconds?: unknown; targets?: unknown;
   importId?:unknown; mode?: unknown; scenario?: unknown; objective?: unknown;
   sources?: unknown; enhancementMode?: unknown; budgetGold?: unknown;
   depth?: unknown; excludedSources?: unknown; excludedItems?: unknown; excludedBosses?: unknown;
@@ -35,6 +37,10 @@ export function normalizeFarmSettings(input: Partial<Record<typeof resourceKeys[
     catch { throw new Error("invalid_farm_settings"); }
   }
   const extra: Partial<GearFarmSettings> = {};
+  if(input.combatPolicy!==undefined || input.fightLengthSeconds!==undefined || input.targets!==undefined) {
+    const {fightLengthSeconds,targets,combatPolicy}=parseAuctionGearEncounter(input);
+    Object.assign(extra,{fightLengthSeconds,targets,...(combatPolicy?{combatPolicy}:{})});
+  }
   if(input.importId!==undefined) {
     if(typeof input.importId!=="string"||!/^([a-f0-9]{8})-([a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(input.importId))throw new Error("invalid_farm_settings");
     extra.importId=input.importId;

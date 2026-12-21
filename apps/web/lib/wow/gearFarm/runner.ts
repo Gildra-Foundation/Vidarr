@@ -75,7 +75,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const equippedItemLevel = Number(armory.profile.equipped_item_level);
   if (!Number.isInteger(equippedItemLevel) || equippedItemLevel <= 0) throw new Error("equipment_constraints_unverified");
   const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
-  if (!theme) throw new Error("specialization_unresolved");
+  if (!theme || (settings.combatPolicy && settings.combatPolicy.spec!==theme.slug)) throw new Error("specialization_unresolved");
   if (theme.role==="tank" && !settings.selectedSlots && reserveTank) {
     await reserveTank();
     signal.throwIfAborted();
@@ -238,7 +238,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
           signal: AbortSignal.any([simSignal, AbortSignal.timeout(50_000)]),
           body: JSON.stringify({
             spec: theme.slug, ...encounter, precision,
-            actionListMode: "native", talentLoadout: armory.activeTalentLoadout,
+            actionListMode: encounter.combatPolicy?"gear-policy":"native", talentLoadout: armory.activeTalentLoadout,
             armory: { profile: armory.profile, specializations: armory.specializations, equipment: prepared.equipment },
             ...(prepared.changes.length ? { gearChanges: prepared.changes } : {}),
           }),
@@ -326,7 +326,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   const valid = verified?.plans ?? pool;
   const ranked = valid.length ? selectFarmPlans(valid,settings) : undefined;
   const extra=ranked?.finalists && confirmation.baseline ? await compareEncounters(ranked.finalists,preparedByResult,confirmation.baseline,
-    settings.scenario,scenario=>finalMeasurements(parseAuctionGearEncounter({scenario})),signal) : {executions:0,cacheHits:0};
+    settings.scenario,scenario=>finalMeasurements(parseAuctionGearEncounter({scenario,combatPolicy:settings.combatPolicy})),signal) : {executions:0,cacheHits:0};
   if(ranked?.finalists&&confirmation.baseline&&character.level===90) {
     const control=finalMeasurements(encounter,true);
     try {

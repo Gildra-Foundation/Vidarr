@@ -6,6 +6,8 @@ export type GearFarmSettings = import("./resources").Resources & {
   importId?:string; depth?: number; excludedSources?: string[]; excludedItems?: number[]; excludedBosses?: number[];
   thisWeek?: boolean; vault?: boolean;
   mode?: "quick" | "full";
+  combatPolicy?: import("../gear/combatPolicy").CombatPolicy;
+  fightLengthSeconds?: number; targets?: number;
   scenario?: import("../gearSimulation").GearSimulationScenario;
   objective?: "efficient" | "dps";
   sources?: "loot" | "combined";

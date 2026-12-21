@@ -55,7 +55,7 @@ export function FarmOptions({settings, ru, change, invalid, setInvalid, roleStat
         <AtlasValyroSelect native id={id+"-scenario"} value={settings.scenario ?? "single-target"} options={[
           {value:"single-target",label:ru ? "Одна цель" : "Single target"}, {value:"aoe",label:ru ? "AoE · 5 целей" : "AoE · 5 targets"},
           {value:"execute",label:ru ? "Добивание" : "Execute"},
-        ]} onValueChange={value => change({...settings,scenario:value as GearFarmSettings["scenario"]})} /></div>
+        ]} onValueChange={value => change({...settings,targets:undefined,fightLengthSeconds:undefined,scenario:value as GearFarmSettings["scenario"]})} /></div>
       <div className={tools.field}><label htmlFor={id+"-mode"}>{ru ? "Подбор" : "Search"}</label>
         <AtlasValyroSelect native id={id+"-mode"} value={settings.mode ?? "quick"} options={[
           {value:"quick",label:ru ? "Быстрый" : "Quick"}, {value:"full",label:ru ? "Полный" : "Full"},
