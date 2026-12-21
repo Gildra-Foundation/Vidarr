@@ -32,7 +32,7 @@ CONTROLS = {
 BUFFS = {"leaderOfThePack", "trueshotAura", "markOfTheWild", "windfuryTotem"}
 AURAS = {"flurry": 12966, "death-wish": 12328}
 NUMERIC = {"rage": ("currentRage", 0, 100), "targets": ("numberTargets", 1, 8),
-           "seconds": ("currentTime", 0, 300), "remaining": ("remainingTime", 0, 300),
+           "seconds": ("currentTime", 0, 600), "remaining": ("remainingTime", 0, 600),
            "stacks": ("auraNumStacks", 0, 3)}
 
 

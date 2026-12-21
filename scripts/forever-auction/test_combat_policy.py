@@ -135,3 +135,10 @@ class ActualCombat(unittest.TestCase):
         self.assertNotIn("spell_id:23894", one)
         self.assertGreater(three["spell_id:23894"], 0)
         self.assertGreaterEqual(float(re.search(r"^\[([\d.]+)\].*Casting \{SpellID: 23894", logs, re.M)[1]), 10)
+
+    def test_long_encounter(self):
+        p = policy("bloodthirst", "whirlwind")
+        p["rules"][0]["conditions"] = [dict(kind="seconds", op="gte", value=550)]
+        _, casts, logs = self.measure("long", p, 600)
+        self.assertGreater(casts["spell_id:23894"], 0)
+        self.assertGreaterEqual(float(re.search(r"^\[([\d.]+)\].*Casting \{SpellID: 23894", logs, re.M)[1]), 550)

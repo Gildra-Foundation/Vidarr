@@ -42,7 +42,7 @@ export function CombatComparison({result,ru}:{result?:Reading;ru:boolean}) {
         const gain=r.dps-r.baseline;
         const delta=(n:number,base:number)=>format(n-base,true)+" DPS"+(base>0?" ("+format((n/base-1)*100,true)+"%)":"");
         const e=r.encounter;
-        const scenario=e.scenario==="aoe"?t("Multiple targets","Несколько целей"):e.scenario==="execute"?t("Execute","Добивание"):
+        const scenario=e.scenario==="aoe"?t("Multiple targets","Несколько целей"):e.scenario==="execute"?(r.gainSE!==undefined?t("Execute","Добивание"):t("Bloodlust at 20%","Жажда крови при 20%")):
           e.scenario==="profile"?t("Imported","Из профиля"):t("Single target","Одна цель");
         const catalog=r.policy&&abilities(r.policy.edition,r.policy.spec);
         return <section className={styles.stack} key={i}>

@@ -705,7 +705,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
           </AtlasSelect>
         </AtlasField>
         {scenario!=="profile" && <AtlasField htmlFor="fa-seconds" label={t("Duration in seconds","Длительность в секундах")}>
-          <AtlasInput id="fa-seconds" type="number" required min={30} max={300} value={seconds} onChange={e=>setSeconds(e.target.value)}/>
+          <AtlasInput id="fa-seconds" type="number" required min={30} max={600} value={seconds} onChange={e=>setSeconds(e.target.value)}/>
         </AtlasField>}
         {scenario==="aoe" && <AtlasField htmlFor="fa-targets" label={t("Targets","Число целей")}>
           <AtlasInput id="fa-targets" type="number" required min={1} max={8} value={targets} onChange={e=>setTargets(e.target.value)}/>

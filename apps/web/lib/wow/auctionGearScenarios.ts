@@ -8,7 +8,7 @@ export function parseAuctionGearEncounter(value: { combatPolicy?: unknown; scena
   if (scenario !== "single-target" && scenario !== "aoe" && scenario !== "execute") throw new Error("invalid_plan_request");
   const fightLengthSeconds = value.fightLengthSeconds ?? (scenario === "aoe" ? 60 : scenario === "execute" ? 90 : 120);
   const targets = value.targets ?? (scenario === "aoe" ? 5 : 1);
-  if (!Number.isInteger(fightLengthSeconds) || Number(fightLengthSeconds) < 30 || Number(fightLengthSeconds) > 300 ||
+  if (!Number.isInteger(fightLengthSeconds) || Number(fightLengthSeconds) < 30 || Number(fightLengthSeconds) > 600 ||
       !Number.isInteger(targets) || Number(targets) < 1 || Number(targets) > 8 || (scenario !== "aoe" && targets !== 1)) throw new Error("invalid_plan_request");
   return { ...(value.combatPolicy!==undefined?{combatPolicy:parseCombatPolicy(value.combatPolicy,"retail")}:{}), scenario, fightLengthSeconds: Number(fightLengthSeconds), targets: Number(targets) };
 }

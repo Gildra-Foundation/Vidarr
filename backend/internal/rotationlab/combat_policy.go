@@ -81,9 +81,9 @@ func (c CombatCondition) expression() (string, error) {
 	case "targets":
 		field, lo, hi = "active_enemies", 1, 8
 	case "seconds":
-		field, hi = "time", 300
+		field, hi = "time", 600
 	case "remaining":
-		field, hi = "fight_remains", 300
+		field, hi = "fight_remains", 600
 	case "health":
 		field = "target.health.pct"
 	default:

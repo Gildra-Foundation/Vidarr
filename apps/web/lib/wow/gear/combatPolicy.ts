@@ -76,7 +76,7 @@ function condition(raw:unknown, edition:Edition): CombatCondition {
   fields(value,"kind op value");
   check(kind==="rage" || kind==="targets" || kind==="seconds" || kind==="remaining" ||
     (kind==="health" && edition==="retail") || (kind==="stacks" && edition==="forever"));
-  const max={rage:100, targets:8, seconds:300, remaining:300, health:100, stacks:3}[kind];
+  const max={rage:100, targets:8, seconds:600, remaining:600, health:100, stacks:3}[kind];
   check((value.op==="gte" || value.op==="lte") && typeof value.value==="number" &&
     Number.isInteger(value.value) && value.value >= (kind==="targets"?1:0) && value.value<=max);
   return {kind,op:value.op,value:value.value};

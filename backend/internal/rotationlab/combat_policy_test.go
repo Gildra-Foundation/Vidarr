@@ -193,3 +193,35 @@ func TestRetailBuilds(t *testing.T) {
 		})
 	}
 }
+
+func TestLongGearEncounter(t *testing.T) {
+	i := furyInput("bloodthirst", "raging-blow")
+	i.FightLengthSeconds = 601
+	if ValidateInput(i) == nil {
+		t.Fatal("unbounded duration")
+	}
+	i.FightLengthSeconds = 600
+	i.CombatPolicy.Rules[0].Conditions = []CombatCondition{{Kind: "seconds", Op: "gte", Value: json.RawMessage("550")}}
+	if err := ValidateInput(i); err != nil {
+		t.Fatal(err)
+	}
+	binary := os.Getenv("GILDRA_ROTATION_SIMC")
+	if binary == "" {
+		t.Skip("requires SimC")
+	}
+	e := SimCEngine{binary: binary, auctionBinary: binary, profileDir: "profiles", iterations: 100, timeout: 30 * time.Second}
+	i.Armory = nil
+	i.TalentLoadout = ""
+	i.Precision = ""
+	report, err := e.run(context.Background(), i)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range report.Sim.Players[0].Stats {
+		if s.Name == "bloodthirst" && s.NumExecutes.Mean > 0 && s.NumExecutes.Mean < 35 {
+			t.Log(s.NumExecutes.Mean)
+			return
+		}
+	}
+	t.Fatal("missing or early Bloodthirst")
+}

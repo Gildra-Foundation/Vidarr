@@ -1024,7 +1024,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
             options={[
               { value: "single-target", label: t("Одна цель", "Single target") },
               { value: "aoe", label: t("Несколько целей", "Multiple targets") },
-              { value: "execute", label: t("Короткий бой", "Short fight") },
+              { value: "execute", label: t("Жажда крови при 20% здоровья цели", "Bloodlust at 20% health") },
             ]}
             onValueChange={value => {
               const { fightLengthSeconds, targets } = parseAuctionGearEncounter({ scenario: value });
@@ -1079,7 +1079,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           <DurationPresets ru={ru} value={fightLengthSeconds} set={n=>{setFightLengthSeconds(n);invalidate({fightLengthSeconds:n});}}/>
         </fieldset>
         <div className={tools.fields}>
-        <label className={tools.field}>{t("Длительность, с", "Duration, seconds")}<input type="number" min={30} max={300} step={1} value={fightLengthSeconds} disabled={formLocked} onChange={event => { setFightLengthSeconds(Number(event.target.value)); invalidate({ fightLengthSeconds: Number(event.target.value) }); }} required /></label>
+        <label className={tools.field}>{t("Длительность, с", "Duration, seconds")}<input type="number" min={30} max={600} step={1} value={fightLengthSeconds} disabled={formLocked} onChange={event => { setFightLengthSeconds(Number(event.target.value)); invalidate({ fightLengthSeconds: Number(event.target.value) }); }} required /></label>
         <label className={tools.field}>{t("Цели", "Targets")}<input type="number" min={1} max={scenario === "aoe" ? 8 : 1} step={1} value={targets} disabled={formLocked || scenario !== "aoe"} onChange={event => { setTargets(Number(event.target.value)); invalidate({ targets: Number(event.target.value) }); }} required /></label>
         </div>
       <fieldset className={styles.slotFieldset} disabled={formLocked}><legend>{t("Сравнить комплект в других боях", "Compare the loadout in other encounters")}</legend>

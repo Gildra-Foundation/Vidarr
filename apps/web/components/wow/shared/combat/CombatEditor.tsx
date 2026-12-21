@@ -21,7 +21,7 @@ function move<T>(rows:T[],from:number,to:number) {
   return next;
 }
 export function DurationPresets({ru,value,set}:{ru:boolean;value?:number;set:(value:number)=>void}) {
-  return <div className={styles.bar}>{[30,60,120,180,300].map(n=>
+  return <div className={styles.bar}>{[30,60,120,180,300,600].map(n=>
     <AtlasButton key={n} size="sm" aria-pressed={value===n} variant={value===n?"secondary":"ghost"}
       onClick={()=>set(n)}>{n===30?editorCopy[ru?"ru":"en"].short:(n/60)+editorCopy[ru?"ru":"en"].minutes}</AtlasButton>)}</div>;
 }
@@ -109,7 +109,7 @@ function Conditions({value,ru,edition,spec,set}:{spec:string;value:CombatConditi
           <AtlasSelect aria-label={t("Comparison","Сравнение")} value={c.op} onChange={e=>change({...c,op:e.target.value==="lte"?"lte":"gte"})}>
             <option value="gte">≥</option><option value="lte">≤</option></AtlasSelect>
           <AtlasInput aria-label={label(c.kind,ru)} type="number" step={1} required min={c.kind==="targets"?1:0}
-            max={{targets:8,stacks:3,seconds:300,remaining:300,health:100,rage:100}[c.kind]}
+            max={{targets:8,stacks:3,seconds:600,remaining:600,health:100,rage:100}[c.kind]}
             value={c.value} onChange={e=>{if(e.target.validity.valid)change({...c,value:e.target.valueAsNumber});}}/></>}
         <AtlasButton size="sm" aria-label={t("Move condition up","Условие выше")} disabled={!i} onClick={()=>set(move(value,i,i-1))}><ArrowUp/></AtlasButton>
         <AtlasButton size="sm" aria-label={t("Move condition down","Условие ниже")} disabled={i===value.length-1} onClick={()=>set(move(value,i,i+1))}><ArrowDown/></AtlasButton>

@@ -328,7 +328,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       <legend>{ru?"Параметры боя":"Encounter settings"}</legend>
       <DurationPresets ru={ru} value={fightLengthSeconds} set={value=>changeSettings({...settings,fightLengthSeconds:value})}/>
       <label className={tools.field}>{ru?"Длительность, с":"Duration, seconds"}
-        <input key={fightLengthSeconds} type="number" min={30} max={300} step={1} required defaultValue={fightLengthSeconds}
+        <input key={fightLengthSeconds} type="number" min={30} max={600} step={1} required defaultValue={fightLengthSeconds}
           onBlur={e=>{if(e.target.validity.valid)changeSettings({...settings,fightLengthSeconds:e.target.valueAsNumber});
             else e.target.value=String(fightLengthSeconds);}}/></label>
       {scenario==="aoe"&&<label className={tools.field}>{ru?"Цели":"Targets"}
