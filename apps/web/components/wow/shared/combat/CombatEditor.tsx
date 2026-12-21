@@ -5,7 +5,7 @@ import {AtlasCheckbox,AtlasInput,AtlasSelect} from "@gildra/atlas-ui/AtlasField"
 import {AtlasTooltip} from "@gildra/atlas-ui/AtlasTooltip";
 import {ArrowDown,ArrowUp,Check,GripVertical,Plus,X} from "lucide-react";
 import {ResilientImage} from "@/components/media/ResilientImage";
-import {availableAuras,incompatibleTalents,missingGenerator,policyBuffs,policySpec,type CombatCondition,type CombatLibrary,type CombatPolicy,
+import {availableAuras,conflictingConditions,incompatibleTalents,missingGenerator,policyBuffs,policySpec,type CombatCondition,type CombatLibrary,type CombatPolicy,
   type CombatProfile,type CombatRule,type CombatSetup,type Edition} from "@/lib/wow/gear/combatPolicy";
 import {conditionSummary,abilities,hint,label,editorCopy} from "./combatCopy";
 import styles from "./combat.module.css";
@@ -190,6 +190,10 @@ export function CombatEditor(props:Props) {
           <AtlasButton size="sm" aria-label={name+t(" down"," ниже")} disabled={index===p.rules.length-1} onClick={()=>update({rules:move(p.rules,index,index+1)})}><ArrowDown/></AtlasButton></>}
         <AtlasButton size="sm" variant="ghost" disabled={p?.rules.length===1} aria-label={t("Remove ","Убрать ")+name} onClick={()=>toggle(r.ability)}><X/></AtlasButton>
       </div>
+      {conflictingConditions(r.conditions)&&<small role="alert" data-rule-conflict>
+        {t("These conditions cannot all be met. This ability will never be used by this rule.",
+          "Эти условия не могут выполниться одновременно. По этому правилу способность не применится.")}
+      </small>}
       <details className={styles.conditions}><summary>{r.conditions.length?conditionSummary(r.conditions,ru):t("When ready","По готовности")}</summary>
         <Conditions talents={talents} spec={spec} value={r.conditions} ru={ru} edition={edition} set={conditions=>update({rules:p?.rules.map(x=>x===r?{...x,conditions}:x)})}/>
       </details>

@@ -8,6 +8,17 @@ export type CombatCondition =
   | { kind: "phase"; value: "execute" | "normal" }
   | { kind: "buff"; aura: string; active: boolean };
 
+// Adapters AND the conditions of one action. Only flag contradictions that
+// hold for every encounter. A target count or time gate may be intentional.
+export function conflictingConditions(conditions: readonly CombatCondition[]) {
+  return conditions.some((left,i)=>conditions.slice(i+1).some(right=>{
+    if(left.kind==="buff")return right.kind==="buff"&&left.aura===right.aura&&left.active!==right.active;
+    if(left.kind==="phase")return right.kind==="phase"&&left.value!==right.value;
+    if(!("op" in right)||right.kind!==left.kind||right.op===left.op)return false;
+    return left.op==="gte"?left.value>right.value:right.value>left.value;
+  }));
+}
+
 export type CombatRule = { ability: string; conditions: CombatCondition[] };
 export type CombatPolicy = {
   version: 1;
