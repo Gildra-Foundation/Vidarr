@@ -1,0 +1,282 @@
+// Public Battle.net QA witness. No account login, inventory, personal token or shared jobs.
+import assert from "node:assert/strict";
+import { createHash, randomUUID } from "node:crypto";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { getBattleNetSimulationSnapshot } from "../lib/wow/battleNetCharacterDetails.ts";
+import { runGearFarmFromSnapshot } from "../lib/wow/gearFarm/runner.ts";
+import { getAuctionGearSearch } from "../lib/wow/auctionGearSearchStore.ts";
+import {
+  assembleAuctionGearSearch,
+  continueAuctionGearSearch,
+  startAuctionGearSearchFromSnapshot,
+  verifyAuctionGearSearch,
+} from "../lib/wow/auctionGearRunner.ts";
+import {
+  readReplays,
+  replayRotations,
+} from "../lib/wow/gear/rotationReplay.ts";
+import { parseCombatPolicy } from "../lib/wow/gear/combatPolicy.ts";
+const mode = process.argv[2] ?? "loot";
+assert.ok(["loot", "auction", "combined"].includes(mode));
+const fullMarket = process.argv.includes("--full-market");
+const worker = new URL(process.env.ROTATION_WORKER_URL);
+assert.ok(["localhost", "127.0.0.1"].includes(worker.hostname));
+const signal = AbortSignal.timeout(600000);
+const credentials = Buffer.from(
+  process.env.BATTLENET_CLIENT_ID + ":" + process.env.BATTLENET_CLIENT_SECRET,
+).toString("base64");
+const auth = await fetch("https://oauth.battle.net/token", {
+  method: "POST",
+  signal,
+  headers: {
+    Authorization: "Basic " + credentials,
+    "Content-Type": "application/x-www-form-urlencoded",
+  },
+  body: "grant_type=client_credentials",
+});
+assert.equal(auth.status, 200);
+const token = (await auth.json()).access_token;
+const owner = createHash("sha256")
+  .update("battle-net:" + token)
+  .digest("hex");
+const response = await fetch(
+  "https://eu.api.blizzard.com/profile/wow/character/eversong/" +
+    encodeURIComponent("элкардия") +
+    "?namespace=profile-eu&locale=en_GB",
+  { signal, headers: { Authorization: "Bearer " + token } },
+);
+assert.equal(response.status, 200);
+const p = await response.json();
+const character = {
+  id: p.id,
+  name: p.name,
+  level: p.level,
+  realm: p.realm,
+  playableClass: p.character_class,
+  playableRace: p.race,
+  faction: p.faction,
+  region: "eu",
+  accountId: 0,
+  armoryUrl: "",
+};
+const armory = await getBattleNetSimulationSnapshot(token, character, signal, {
+  professions: mode === "auction",
+});
+assert.equal(armory.activeSpecializationId, 72);
+const custom = parseCombatPolicy(
+  {
+    version: 1,
+    edition: "retail",
+    mode: "priority",
+    spec: "fury-warrior",
+    trinkets: false,
+    consumables: false,
+    buffs: [],
+    rules: ["bloodthirst", "raging-blow"].map((ability) => ({
+      ability,
+      conditions: [],
+    })),
+  },
+  "retail",
+);
+const temp = mkdtempSync(join(tmpdir(), "live-rotation-"));
+process.env.GILDRA_AUCTION_STATE_DIR = temp;
+process.env.AUTH_SECRET = randomUUID();
+const original = globalThis.fetch;
+let policy;
+const calls = [];
+globalThis.fetch = async (input, init) => {
+  const url = new URL(
+    typeof input === "string" || input instanceof URL
+      ? String(input)
+      : input.url,
+  );
+  if (
+    url.origin === worker.origin &&
+    url.pathname.startsWith("/v1/wow/rotation/simulations")
+  ) {
+    const payload = JSON.parse(init.body);
+    const base = payload.base ?? payload;
+    calls.push({
+      scenario: base.scenario,
+      mode: base.actionListMode,
+      policy: base.combatPolicy,
+      seconds: base.fightLengthSeconds,
+      targets: base.targets,
+      precision: base.precision,
+    });
+  }
+  const reply = await original(input, init);
+  if (reply.status >= 400 && url.origin !== worker.origin)
+    console.log(
+      "external",
+      url.pathname.split("/").slice(1, 4).join("/"),
+      reply.status,
+    );
+  if (!reply.ok && url.origin === worker.origin)
+    console.log("worker", url.pathname, reply.status);
+  return reply;
+};
+let previous = "";
+const progress = ({ phase }) => {
+  if (phase !== previous) {
+    console.log(mode, phase);
+    previous = phase;
+  }
+};
+const common = {
+  characterSlug: "eu--eversong--элкардия",
+  locale: "en",
+  scenario: "single-target",
+  fightLengthSeconds: 60,
+  targets: 1,
+  objective: "dps",
+};
+async function search() {
+  const input = { ...common, combatPolicy: policy };
+  if (mode !== "auction") {
+    const result = await runGearFarmFromSnapshot(
+      {
+        ...input,
+        sources: mode,
+        ...(mode === "combined"
+          ? { budgetGold: 10000, selectedSlots: ["NECK"] }
+          : {}),
+      },
+      character,
+      armory,
+      token,
+      signal,
+      progress,
+      undefined,
+      owner,
+    );
+    console.log(
+      "farm",
+      result.engine,
+      result.baselineDps,
+      result.plan?.dps,
+      result.coverage.simulations,
+      result.market?.status,
+    );
+    console.log(
+      "loot items",
+      result.coverage.lootItemsChecked,
+      "instances",
+      result.coverage.instancesChecked,
+    );
+    if (mode === "loot")
+      assert.ok(
+        result.coverage.lootItemsChecked > 0,
+        "No accessible loot in the published catalog",
+      );
+    if (mode === "combined") assert.equal(result.market?.status, "available");
+    assert.deepEqual(result.settings.combatPolicy, policy);
+    return result;
+  }
+  let result = await startAuctionGearSearchFromSnapshot(
+    {
+      ...input,
+      selectedSlots: ["NECK"],
+      enhancementMode: "equipment",
+      budgetCopper: 100000000,
+    },
+    character,
+    armory,
+    owner,
+    token,
+    signal,
+    progress,
+    undefined,
+    undefined,
+    fullMarket,
+  );
+  const entry = getAuctionGearSearch(owner, result.searchId);
+  for (let turn = 0; !result.searchComplete && turn < 100; turn++) {
+    await verifyAuctionGearSearch(entry, token, signal, false);
+    result = await continueAuctionGearSearch(
+      entry,
+      signal,
+      progress,
+      token,
+      undefined,
+      fullMarket,
+    );
+  }
+  console.log("offers", result.items.length, result.searchComplete);
+  assert.ok(result.items.length && result.searchComplete);
+  for (let turn = 0; turn < 100; turn++) {
+    await verifyAuctionGearSearch(entry, token, signal, false);
+    const assembly = await assembleAuctionGearSearch(
+      entry,
+      undefined,
+      signal,
+      progress,
+      token,
+      undefined,
+      fullMarket,
+      true,
+    );
+    if (!assembly.exhaustiveComplete) continue;
+    assert.deepEqual(assembly.combatPolicy, policy);
+    assert.ok(assembly.spentCopper <= assembly.budgetCopper);
+    console.log(
+      "auction",
+      assembly.engine,
+      assembly.comparison.baselineDps,
+      assembly.comparison.candidateDps,
+      assembly.spentCopper,
+    );
+    return assembly;
+  }
+  throw Error("assembly_timeout");
+}
+try {
+  const ids = [];
+  for (policy of [custom, undefined]) {
+    calls.length = 0;
+    const start = Date.now();
+    const result = await search();
+    console.log(
+      "simulator calls",
+      calls.length,
+      "ms",
+      Date.now() - start,
+      "precisions",
+      [...new Set(calls.map((c) => c.precision))],
+    );
+    assert.ok(calls.some((c) => c.scenario === "single-target"));
+    for (const c of calls) {
+      assert.deepEqual(c.policy, policy);
+      assert.equal(c.mode, policy ? "gear-policy" : "native");
+      assert.equal(c.seconds, 60);
+      if (mode !== "auction" && c.scenario === "aoe") {
+        assert.equal(c.targets, 5);
+        assert.equal(c.precision, "auction-finalist");
+      } else {
+        assert.equal(c.scenario, "single-target");
+        assert.equal(c.targets, 1);
+      }
+    }
+    if (fullMarket && mode === "auction")
+      assert.ok(calls.some((c) => c.precision === "auction-finalist"));
+    assert.ok(result.replayId, "missing receipt");
+    ids.push(result.replayId);
+  }
+  calls.length = 0;
+  const matrix = await replayRotations(readReplays(owner, ids), armory, signal);
+  assert.equal(calls.length, 4);
+  for (const [i, c] of calls.entries()) {
+    assert.deepEqual(c.policy, i < 2 ? custom : undefined);
+    assert.equal(c.precision, "auction-finalist");
+    assert.equal(c.targets, 1);
+    assert.equal(c.seconds, 60);
+  }
+  assert.notDeepEqual(matrix.rows[0].dps, matrix.rows[1].dps);
+  console.log("replayed", JSON.stringify(matrix));
+} finally {
+  globalThis.fetch = original;
+  rmSync(temp, { recursive: true, force: true });
+}
