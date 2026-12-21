@@ -1,3 +1,5 @@
+import {saveReplay} from "./gear/rotationReplay";
+import {auctionGearResults,recommendedAuctionGearResult} from "./auctionGearResult";
 import {snapshotLoadout} from "./snapshotLoadout";
 import "server-only";
 import { createHash } from "node:crypto";
@@ -649,6 +651,32 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       setAuctionGearPhase(entry, "nextAssemblyPhase", "discovery");
     }
     const available = selectedAuctionGearAssemblyOptions(entry, selection);
+    const withReplay = (result:AuctionGearAssemblyResult & AuctionGearRunMetadata)=>{
+      if(!process.env.GILDRA_AUCTION_STATE_DIR||!process.env.AUTH_SECRET)return result;
+      try{
+        const winner=recommendedAuctionGearResult(auctionGearResults(result),result.objective);
+        const selected=winner?.purchases.map(p=>available.find(o=>o.auctionId===p.auctionId&&
+          o.variantKey===p.variantKey&&o.candidate.slotType===p.slotType&&o.candidate.itemId===p.itemId))??[];
+        if(!selected.every((o):o is AuctionGearOption=>!!o))return result;
+        const config=winner?.enhancement?.configuration;
+        const selections=config?customizedAuctionGearOptions(selected,config):selected;
+        const prepared=prepareGearLoadout({selections,equipment:context.armory.equipment,
+          loadout:context.loadout,specId:context.specId});
+        const equipment=config?applyOwnedAuctionGearChanges(prepared.equipment,ownedAuctionGearChanges(config)):prepared.equipment;
+        const replayId=saveReplay(entry.owner,{source:"auction",characterSlug:context.input.characterSlug,
+          spec:context.specSlug,engine:result.engine,fingerprint:context.profileFingerprint,
+          encounter:parseAuctionGearEncounter(result),equipment,changes:prepared.changes});
+        if(replayId){
+          const saved={...result,replayId};
+          entry.latestAssemblyResult=saved;
+          scheduleAuctionGearSearchSave(entry);
+          return saved;
+        }
+      }catch{
+        // A legacy or incomplete recommendation must never be replayed as a bare set.
+      }
+      return result;
+    };
     const scanning = collecting && !context.coverage.discoveryComplete;
     if (scanning && context.discovery.records?.length)
       stopPrefetch = prefetchAuctionDetails(context.discovery.records, context.input.locale === "en" ? "en_US" : "ru_RU", signal);
@@ -772,7 +800,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       scheduleAuctionGearSearchSave(entry);
       await flushPendingAuctionGearSearch(entry);
       signal.throwIfAborted();
-      return published;
+      return withReplay(published);
     }
     if (!advanceTogether && fullMarket && context.input.enhancementMode === "enhanced" && !published.exhaustiveComplete) {
       const priorResult = entry.enhancementPreview?.result;
@@ -797,9 +825,9 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
     }
     if (!shouldYield()) setAuctionGearPhase(entry, "nextAssemblyPhase", "discovery");
     const encounters = parseAuctionGearCompareScenarios(context.input.compareScenarios).map(e=>context.input.combatPolicy?{...e,combatPolicy:context.input.combatPolicy}:e);
-    if (proposal || scanning) return published;
+    if (proposal || scanning) return withReplay(published);
     if (advanceTogether && entry.enhancementLeaders?.stage.recommendations.some(row => row.simulation.iterations === 100)) {
-      if (shouldYield()) return published;
+      if (shouldYield()) return withReplay(published);
       const leaders = entry.enhancementLeaders;
       entry.enhancementLeaders = await diagnostics.measureStage("enhancements", () =>
         refineEnhancementLeaders(leaders,context,available,signal));
@@ -811,7 +839,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       await flushPendingAuctionGearSearch(entry);
       signal.throwIfAborted();
       publishResult?.(published);
-      return published;
+      return withReplay(published);
     }
     if (published.exhaustiveComplete || advanceTogether) {
       // Publications are snapshots. Do not mutate the result already held by a job.
@@ -936,7 +964,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
         // changed state. Other exits still require a durable publication. The
         // enclosing catch marks mutations from failed/aborted stage calls.
         if (enhanced.result !== lastPublishedEnhancement) await publishEnhancement(enhanced.result);
-        if (!enhanced.result.complete || !published.exhaustiveComplete) return published;
+        if (!enhanced.result.complete || !published.exhaustiveComplete) return withReplay(published);
         if (enhanced.result.recommendations.length) {
           finalists.clear();
           for (const recommendation of auctionEnhancementScenarioFinalists(enhanced.result.recommendations, context.input.objective ?? "dps")) {
@@ -967,7 +995,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
         await metricsFor(entry.context.armory ?? entry.context).measureStage("checkpoint", () => flushAuctionGearSearch(entry));
         signal.throwIfAborted();
         publishResult?.(published);
-        if (!enhanced.complete) return published;
+        if (!enhanced.complete) return withReplay(published);
         if(enhanced.recommendations.length) {
           finalists.clear();
           for(const recommendation of auctionEnhancementScenarioFinalists(enhanced.recommendations, context.input.objective ?? "dps")) {
@@ -1036,7 +1064,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
         scheduleAuctionGearSearchSave(entry);
       }
     }
-    return published;
+    return withReplay(published);
   } catch (error) {
     // Cached/incompatible traversal can mutate an existing cursor between
     // planner callbacks. Preserve that progress even if the next yield aborts.
