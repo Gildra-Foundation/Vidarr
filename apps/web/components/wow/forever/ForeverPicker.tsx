@@ -1,7 +1,7 @@
 "use client";
 import {foreverControls} from "@/lib/wow/gear/foreverControls";
-import {CombatComparison} from "../combat/CombatComparison";
-import {CombatEditor,DurationPresets} from "../combat/CombatEditor";
+import {CombatComparison} from "../shared/combat/CombatComparison";
+import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
 import {parseCombatPolicy,type CombatPolicy} from "@/lib/wow/gear/combatPolicy";
 import { defaultHouse, foreverCalibration, foreverEndpoint as endpoint, foreverFaction } from "@/lib/wow/gear/characterCalibration";
 import { useAuctionCalibration } from "@/lib/wow/gear/useAuctionCalibration";
@@ -604,7 +604,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
             {t("Awaiting verified drops","Ждём подтверждения добычи")} · {options.locations.filter(x=>!x.count).map(x=>instanceName(x.name,lang)).join(", ")}
           </p>}
         </fieldset>}
-  </>,[source,locations,available,groups,lang,hasRolls,randomProperties,options,copy,t]);
+  </>,[source,locations,available,groups,lang,hasRolls,randomProperties,options,copy,t,setLocations,setRandomProperties]);
   const slotGrid=useMemo(()=>
         <fieldset className={styles.pick} id="fa-slots">
           <legend>{t("Slots","Слоты")} · {selected.length}/{slots.length}</legend>
@@ -618,7 +618,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
             </AtlasButton>
           </div>
         </fieldset>
-  ,[ru,selected,t]);
+  ,[ru,selected,t,setSelected]);
   const action=!options ? t("Loading…","Загрузка…") : busy||pending ? t("Searching…","Идёт поиск…")
     : !demo&&!file ? t("Choose a file","Выберите файл")
     : !demo&&storage&&!confirmedBags ? t("Confirm inventory","Подтвердите вещи")

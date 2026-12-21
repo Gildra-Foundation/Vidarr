@@ -1,7 +1,7 @@
 "use client";
 
-import {CombatComparison} from "../combat/CombatComparison";
-import {CombatEditor,DurationPresets} from "../combat/CombatEditor";
+import {CombatComparison} from "../shared/combat/CombatComparison";
+import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
 import {parseAuctionGearEncounter} from "@/lib/wow/auctionGearScenarios";
 import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import { waitLabel } from "@/lib/wow/gearFarm/wait";

@@ -1,6 +1,6 @@
 "use client";
-import {CombatComparison} from "../combat/CombatComparison";
-import {CombatEditor,DurationPresets} from "../combat/CombatEditor";
+import {CombatComparison} from "../shared/combat/CombatComparison";
+import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
 import type {CombatPolicy} from "@/lib/wow/gear/combatPolicy";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
