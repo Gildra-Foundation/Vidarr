@@ -39,7 +39,7 @@ export function hint(key:string,ru:boolean,spec?:string){
     const group=(...keys:string[])=>keys.includes(key);
     const hint=group("dispatch","envenom","eviscerate","ferocious-bite")?["Spend combo points. In ability set mode, wait for five.","Приём завершения серии. В режиме набора ждёт пять приёмов."]:
       group("moonfire","agony","shadow-word-pain","flame-shock")?["Refresh periodic damage when it is about to expire.","Обновляет периодический урон перед окончанием эффекта."]:
-      group("arcane-barrage")?["Spend four Arcane Charges in ability set mode.","В режиме набора расходует четыре чародейских заряда."]:
+      group("arcane-barrage")?["In ability set mode, wait for four Arcane Charges if Arcane Blast or Arcane Orb is selected.","В режиме набора ждёт четыре заряда, если выбрана «Чародейская вспышка» или «Чародейский шар»."]:
       group("pyroblast","ice-lance")?["Uses a proc when the basic cast is also selected in ability set mode.","В режиме набора вместе с базовой атакой ждёт срабатывания эффекта."]:
       ["Ability set priority "+(index+1)+". Requires available resources and cooldown.","Приоритет в наборе "+(index+1)+". Нужны ресурс и готовность способности."];
     return name+" · "+hint[ru?1:0];

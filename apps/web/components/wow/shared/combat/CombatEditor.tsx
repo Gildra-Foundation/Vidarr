@@ -5,7 +5,7 @@ import {AtlasCheckbox,AtlasInput,AtlasSelect} from "@gildra/atlas-ui/AtlasField"
 import {AtlasTooltip} from "@gildra/atlas-ui/AtlasTooltip";
 import {ArrowDown,ArrowUp,Check,GripVertical,Plus,X} from "lucide-react";
 import {ResilientImage} from "@/components/media/ResilientImage";
-import {availableAuras,incompatibleTalents,policyBuffs,policySpec,type CombatCondition,type CombatLibrary,type CombatPolicy,
+import {availableAuras,incompatibleTalents,missingGenerator,policyBuffs,policySpec,type CombatCondition,type CombatLibrary,type CombatPolicy,
   type CombatProfile,type CombatRule,type CombatSetup,type Edition} from "@/lib/wow/gear/combatPolicy";
 import {conditionSummary,abilities,hint,label,editorCopy} from "./combatCopy";
 import styles from "./combat.module.css";
@@ -40,12 +40,13 @@ function Profiles({edition,spec=policySpec[edition],talents,unavailable,characte
       .catch(()=>{if(!controller.signal.aborted)notify(editorCopy[ru?"ru":"en"].loadError);});
     return ()=>controller.abort();
   },[edition,spec,character,ru,attempt]);
+  const invalid=!!missingGenerator(combatPolicy)||combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,talents,unavailable);
   function choose(p?:CombatProfile) {
     select(p?.id??"");rename(p?.name??"");notify("");
     if(p)onChange({combatPolicy:p.combatPolicy,encounter:p.encounter});
   }
   async function save(action:"save"|"delete",copy=false) {
-    if(!book || pending || (action==="save"&&incompatibleTalents(combatPolicy,talents,unavailable)))return;
+    if(!book || pending || (action==="save"&&invalid))return;
     const newName=copy?name.slice(0,37)+t(" (copy)"," (копия)"):name.trim();
     if(action==="delete"&&!window.confirm(t("Delete this profile?","Удалить профиль?")))return;
     wait(true);notify("");
@@ -76,8 +77,8 @@ function Profiles({edition,spec=policySpec[edition],talents,unavailable,characte
     </AtlasSelect>
     <AtlasInput aria-label={t("Profile name","Название профиля")} placeholder={t("Profile name","Название профиля")}
       value={name} onChange={e=>rename(e.target.value)} maxLength={48} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();if(name.trim())void save("save");}}}/>
-    <AtlasButton size="sm" disabled={!name.trim()||combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,talents,unavailable)} onClick={()=>void save("save")}>{t("Save","Сохранить")}</AtlasButton>
-    {id&&<><AtlasButton size="sm" disabled={!name.trim()||combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,talents,unavailable)} onClick={()=>void save("save",true)}>{t("Duplicate","Дублировать")}</AtlasButton>
+    <AtlasButton size="sm" disabled={!name.trim()||invalid} onClick={()=>void save("save")}>{t("Save","Сохранить")}</AtlasButton>
+    {id&&<><AtlasButton size="sm" disabled={!name.trim()||invalid} onClick={()=>void save("save",true)}>{t("Duplicate","Дублировать")}</AtlasButton>
       <AtlasButton size="sm" variant="ghost" onClick={()=>void save("delete")}>{t("Delete","Удалить")}</AtlasButton></>}
     <span role="status">{message}</span>
   </fieldset>;
@@ -135,6 +136,8 @@ export function CombatEditor(props:Props) {
   const buttons=catalog.filter(a=>!props.unavailable?.includes(a.key)&&
     (!a.talent||!talents||talents.split("-")[a.talent.tree]?.[a.talent.index]==="1"));
   const conflict=incompatibleTalents(p,talents,props.unavailable);
+  const requiredKey=missingGenerator(p);
+  const generator=requiredKey&&buttons.find(b=>b.key===requiredKey);
   const mode=p?.mode??"default";
   const set=(combatPolicy?:CombatPolicy)=>onChange({encounter,combatPolicy});
   const update=(patch:Partial<CombatPolicy>)=>{if(p)set({...p,...patch});};
@@ -179,7 +182,7 @@ export function CombatEditor(props:Props) {
     </li>;
   }
   return <details className={styles.editor} onToggle={e=>expand(e.currentTarget.open)}>
-    <summary>{t("Rotation","Ротация")} · {p?mode==="set"?t("My abilities","Мои способности"):t("My priorities","Мои приоритеты"):t("Default","Стандартная")}{conflict&&t(" · Check talents"," · Проверьте таланты")}</summary>
+    <summary>{t("Rotation","Ротация")} · {p?mode==="set"?t("My abilities","Мои способности"):t("My priorities","Мои приоритеты"):t("Default","Стандартная")}{conflict&&t(" · Check talents"," · Проверьте таланты")}{generator&&t(" · Missing resource"," · Нужен ресурс")}</summary>
     {open&&<fieldset className={styles.stack} disabled={props.locked}>
       {signedIn&&<Profiles {...props}/>}
       <div className={styles.bar}>{(["default","set","priority"] as const).map((value,i)=>
@@ -187,6 +190,12 @@ export function CombatEditor(props:Props) {
           {[t("Default","Стандартная"),t("Abilities","Способности"),t("Priorities","Приоритеты")][i]}</AtlasButton>)}</div>
       {!buttons.length&&<span role="status">{t("No supported abilities for these talents. Use the default rotation.","Для этих талантов нет доступных способностей в редакторе. Выберите стандартную ротацию.")}</span>}
       {conflict&&!!buttons.length&&<span role="alert">{t("Remove unavailable talents or their conditions before running.","Уберите недоступные таланты или условия с ними перед расчётом.")}</span>}
+      {generator&&<div className={styles.bar} role="alert">
+        {p?.spec==="devourer-demon-hunter"
+          ?t("Void Ray needs Fury. Add a Fury generator.","Для «Луча Бездны» нужна ярость. Добавьте способность, которая её восполняет.")
+          :t("This finisher needs combo points. Add a builder.","Для завершения серии нужны очки приёма. Добавьте способность, которая их накапливает.")}
+        <AtlasButton size="sm" onClick={()=>toggle(generator.key)}>{t("Add ","Добавить ")+generator.name[ru?"ru":"en"]}</AtlasButton>
+      </div>}
       {p&&<>
         <div className={styles.buttons}>{buttons.map(b=>{
           const selected=p.rules.some(r=>r.ability===b.key);

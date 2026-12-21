@@ -1,6 +1,6 @@
 "use client";
 
-import {incompatibleTalents,supportedPolicy} from "@/lib/wow/gear/combatPolicy";
+import {incompatibleTalents,missingGenerator,supportedPolicy} from "@/lib/wow/gear/combatPolicy";
 import {farmRotationSwaps} from "@/lib/wow/gear/rotationSwaps";
 import {CombatComparison} from "../shared/combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
@@ -221,7 +221,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
     if (restored.combatPolicy && restored.combatPolicy.spec !== activeSpec) delete restored.combatPolicy;
     return restored;
   }, [rawPreferences, activeSpec]);
-  const invalidRotation = incompatibleTalents(settings.combatPolicy,undefined,snapshot?.unavailableRotationButtons);
+  const invalidRotation = !!missingGenerator(settings.combatPolicy) || incompatibleTalents(settings.combatPolicy,undefined,snapshot?.unavailableRotationButtons);
   const [previous,setPrevious] = useState<ReturnType<typeof parseFarmScope>>();
   const [invalidBudget, setInvalidBudget] = useState(false);
   const selected = settings.selectedSlots ?? [];
@@ -268,7 +268,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const choice = original?.alternatives && picked?.scope === scope ? picked.key : undefined;
   const completed = original && original.alternatives && choice ? {...original,plan:original.alternatives[choice]} : original;
   const search = (next: GearFarmSettings) => {
-    if (incompatibleTalents(next.combatPolicy,undefined,snapshot?.unavailableRotationButtons)) return;
+    if (!!missingGenerator(next.combatPolicy) || incompatibleTalents(next.combatPolicy,undefined,snapshot?.unavailableRotationButtons)) return;
     setOpened(undefined);
     const updated = parseFarmScope({...next,characterSlug,profileKey:snapshotKey,locale:ru?"ru":"en"});
     intent.current = farmScopeKey(updated);

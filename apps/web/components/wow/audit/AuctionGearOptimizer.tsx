@@ -1,5 +1,5 @@
 "use client";
-import {incompatibleTalents,supportedPolicy} from "@/lib/wow/gear/combatPolicy";
+import {incompatibleTalents,missingGenerator,supportedPolicy} from "@/lib/wow/gear/combatPolicy";
 import {CombatComparison} from "../shared/combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
 import type {CombatPolicy} from "@/lib/wow/gear/combatPolicy";
@@ -128,7 +128,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
   const theme = getTalentSpecTheme(specializationSlug);
   const supported = theme && ["melee", "ranged"].includes(theme.role);
   const running = transport?.status === "starting" || transport?.status === "queued" || transport?.status === "running";
-  const invalidRotation = combatPolicy?.rules.length===0 || incompatibleTalents(combatPolicy,undefined,snapshot?.unavailableRotationButtons);
+  const invalidRotation = combatPolicy?.rules.length===0 || !!missingGenerator(combatPolicy) || incompatibleTalents(combatPolicy,undefined,snapshot?.unavailableRotationButtons);
   const formLocked = initializing || running || Boolean(cancellation || discovered?.activeJob || ownerLookupFailed);
   useAuctionCalibration(retailEndpoint, initializing ? undefined : supported && !formLocked && !search && !assembly
     ? invalidRotation?null:retailCalibration(snapshot,locale,{scenario, fightLengthSeconds, targets,combatPolicy}) : null);
