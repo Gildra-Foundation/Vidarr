@@ -236,6 +236,7 @@ class ActualCombat(unittest.TestCase):
             measured = score_rotation_pair(engine, self.catalog, json.loads(payload), None)
             first, second = measured["rows"]
             self.assertEqual(first, second)
+            self.assertEqual(measured["simulationFights"], 1500)
             self.assertGreater(first["delta"], 1.96 * first["se"])
             print("value replay", first)
 

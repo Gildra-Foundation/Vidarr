@@ -610,7 +610,12 @@ def score_rotation_pair(engine, catalog, body, cache):
     iterations = 750
     counts = dict(batches=0, simulationFights=0, cacheHits=0)
     rows = []
+    first = body["rotationPair"][0]
     for entry in body["rotationPair"]:
+        # Same seed, input profile and ordered gear pair for both rows.
+        if rows and entry["policy"] == first["policy"] and entry["primary"] == first["primary"]:
+            rows.append(rows[0])
+            continue
         profile = import_request(body["profile"])
         if entry["policy"] is not None:
             compile_policy(profile, entry["policy"])

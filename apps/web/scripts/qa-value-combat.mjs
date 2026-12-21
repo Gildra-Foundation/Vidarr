@@ -43,6 +43,7 @@ try{
     assert.match(await rows.last().innerText(),/23041/);
     await panel.getByRole("button",{name:/Проверить оба комплекта|Test both sets/}).click();
     await panel.locator("[data-cross-result]").getByText(/750/).waitFor();
+    assert.equal(await panel.locator("[data-cross-result] > div").count(),1);
     assert.deepEqual(requests,[{demo:"warrior-fury",compareRotations:[{id,goal:"bestValue"},id]}]);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.goto(origin+"?lang="+lang+"&same=1");

@@ -113,12 +113,12 @@ export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:st
             </AtlasButton>}
           {cross&&cross.a===reference&&cross.b===r&&<div role="status" className={styles.stack} data-cross-result>
             {cross.result?<><strong>{t("Sets","Комплекты")} 1 → {i+1} · {cross.result.iterations} {t("fights per set","боёв на комплект")}</strong>
-              {cross.result.rows.map((row,index)=><div key={index}>
+              {cross.result.rows.slice(0,reference.jobId===r.jobId?1:2).map((row,index)=><div key={index}>
                 {index?i+1:1}. {index?r.name:reference.name} · {format(row.dps[0])}{row.errors&&" ± "+format(row.errors[0])+" SE"}
                 {" → "}{format(row.dps[1])}{row.errors&&" ± "+format(row.errors[1])+" SE"} DPS
                 {" · Δ "+delta(row.dps[1],row.dps[0])}{row.se!==undefined&&" ± "+format(row.se)+" DPS SE"}
               </div>)}
-              <small>{t("Each row uses its own rotation and encounter. These new estimates can differ from the search.",
+              <small>{reference.jobId===r.jobId?t("Both sets use the same rotation and encounter.","Оба комплекта проверены с одной ротацией и в одинаковых условиях."):t("Each row uses its own rotation and encounter. These new estimates can differ from the search.",
                 "Каждая строка использует свою ротацию и условия боя. Новые оценки могут отличаться от результатов поиска.")}</small>
             </>:t("Could not replay these searches. Retry after the active search finishes or run both searches again.",
               "Не удалось повторить расчёты. Дождитесь окончания поиска или заново подберите оба комплекта.")}
