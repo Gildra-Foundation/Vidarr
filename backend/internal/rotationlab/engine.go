@@ -45,7 +45,7 @@ func ValidateInput(input SimulationInput) error {
 		return errors.New("invalid native simulation precision")
 	}
 	if input.ActionListMode == ActionListModePolicy {
-		if input.Spec != "fury-warrior" || input.tankProfile != "" {
+		if input.CombatPolicy == nil || input.Spec != input.CombatPolicy.Spec || input.tankProfile != "" {
 			return errCombatPolicy
 		}
 		if _, err := input.CombatPolicy.compile(); err != nil {

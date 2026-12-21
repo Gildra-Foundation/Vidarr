@@ -1,11 +1,31 @@
 package rotationlab
 
 import (
+	_ "embed"
 	"encoding/json"
 	"errors"
+	"slices"
 	"strconv"
 	"strings"
 )
+
+// Only this embedded catalog can introduce SimC action names. The editor reads the same file.
+//
+//go:embed gear_actions.json
+var gearCatalog []byte
+
+type gearButton struct {
+	Key   string
+	Spell int
+}
+
+var builds = func() map[string][]gearButton {
+	var b map[string][]gearButton
+	if err := json.Unmarshal(gearCatalog, &b); err != nil {
+		panic(err)
+	}
+	return b
+}()
 
 // Separate transport mode so older workers cannot silently run a default APL.
 const ActionListModePolicy ActionListMode = "gear-policy"
@@ -78,23 +98,33 @@ func (c CombatCondition) expression() (string, error) {
 }
 
 func (p *CombatPolicy) compile() ([]string, error) {
-	if p == nil || p.Version != 1 || p.Edition != "retail" || p.Spec != "fury-warrior" ||
+	if p == nil || p.Version != 1 || p.Edition != "retail" || (p.Spec != "fury-warrior" && len(builds[p.Spec]) == 0) ||
 		(p.Mode != "priority" && p.Mode != "set") || len(p.Rules) < 1 || len(p.Rules) > 7 ||
 		len(p.Buffs) > 1 || (len(p.Buffs) == 1 && p.Buffs[0] != "raid") {
 		return nil, errCombatPolicy
 	}
+	buttons := builds[p.Spec]
 	selected := map[string][]string{}
 	for _, r := range p.Rules {
-		switch r.Ability {
-		case "recklessness", "avatar", "bloodthirst", "raging-blow", "rampage", "whirlwind", "execute":
-		default:
-			return nil, errCombatPolicy
+		if len(buttons) > 0 {
+			if !slices.ContainsFunc(buttons, func(b gearButton) bool { return r.Ability == b.Key }) {
+				return nil, errCombatPolicy
+			}
+		} else {
+			switch r.Ability {
+			case "recklessness", "avatar", "bloodthirst", "raging-blow", "rampage", "whirlwind", "execute":
+			default:
+				return nil, errCombatPolicy
+			}
 		}
 		if _, ok := selected[r.Ability]; ok || len(r.Conditions) > 8 {
 			return nil, errCombatPolicy
 		}
 		selected[r.Ability] = nil
 		for _, c := range r.Conditions {
+			if len(buttons) > 0 && (c.Kind == "buff" || c.Kind == "rage") {
+				return nil, errCombatPolicy
+			}
 			condition, err := c.expression()
 			if err != nil {
 				return nil, err
@@ -103,12 +133,34 @@ func (p *CombatPolicy) compile() ([]string, error) {
 		}
 	}
 	args := []string{"default_actions=0", "optimal_raid=" + strconv.Itoa(len(p.Buffs)),
-		"actions.precombat=snapshot_stats", "actions.precombat+=/berserker_stance,toggle=on", "actions=auto_attack"}
+		"actions.precombat=snapshot_stats"}
+	ref := supportedSpecs[p.Spec]
+	switch p.Spec {
+	case "fury-warrior":
+		args = append(args, "actions.precombat+=/berserker_stance,toggle=on")
+	case "shadow-priest":
+		args = append(args, "actions.precombat+=/shadowform,if=!buff.shadowform.up")
+	case "feral-druid":
+		args = append(args, "actions.precombat+=/cat_form,if=!buff.cat_form.up")
+	}
+	if ref.Class == "warlock" || p.Spec == "beast-mastery-hunter" || p.Spec == "survival-hunter" {
+		args = append(args, "actions.precombat+=/summon_pet")
+	}
+	first := len(args)
+	if ref.Class == "hunter" && p.Spec != "survival-hunter" {
+		args = append(args, "actions+=/auto_shot")
+	} else if ref.Role == "attack" {
+		args = append(args, "actions+=/auto_attack")
+	}
 	if p.Trinkets {
 		args = append(args, "actions+=/use_item,slot=trinket1", "actions+=/use_item,slot=trinket2")
 	}
 	if p.Consumables {
-		args = append(args, "potion=lights_potential_2", "actions+=/potion,if=buff.recklessness.up|fight_remains<25")
+		potion := "actions+=/potion"
+		if p.Spec == "fury-warrior" {
+			potion += ",if=buff.recklessness.up|fight_remains<25"
+		}
+		args = append(args, "potion=lights_potential_2", potion)
 	} else {
 		args = append(args, "potion=disabled", "flask=disabled", "food=disabled", "augmentation=disabled")
 	}
@@ -127,6 +179,33 @@ func (p *CombatPolicy) compile() ([]string, error) {
 		for _, r := range p.Rules {
 			add(r.Ability)
 		}
+	} else if len(buttons) > 0 {
+		// The catalog follows class priorities. Optional guards prevent refreshing a DoT
+		// every GCD or spending a finisher on the first resource point.
+		for _, b := range buttons {
+			switch b.Key {
+			case "moonfire", "shadow-word-pain", "agony", "flame-shock":
+				add(b.Key, "dot."+strings.ReplaceAll(b.Key, "-", "_")+".refreshable")
+			case "pyroblast":
+				if _, ok := selected["fireball"]; ok {
+					add(b.Key, "buff.hot_streak.react")
+				} else {
+					add(b.Key)
+				}
+			case "ice-lance":
+				if _, ok := selected["frostbolt"]; ok {
+					add(b.Key, "buff.fingers_of_frost.react")
+				} else {
+					add(b.Key)
+				}
+			case "dispatch", "eviscerate", "envenom", "ferocious-bite":
+				add(b.Key, "combo_points>=5")
+			case "arcane-barrage":
+				add(b.Key, "buff.arcane_charge.stack>=4")
+			default:
+				add(b.Key)
+			}
+		}
 	} else {
 		// Common decisions in the MID2 Slayer and Thane lists, restricted to
 		// selected buttons. No run_action_list can resurrect unselected actions.
@@ -140,6 +219,12 @@ func (p *CombatPolicy) compile() ([]string, error) {
 		add("bloodthirst")
 		add("raging-blow")
 		add("whirlwind")
+	}
+	for n := first; n < len(args); n++ {
+		if strings.HasPrefix(args[n], "actions+=/") {
+			args[n] = "actions=" + strings.TrimPrefix(args[n], "actions+=/")
+			break
+		}
 	}
 	return args, nil
 }

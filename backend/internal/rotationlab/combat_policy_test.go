@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -130,5 +131,65 @@ func TestGearPolicySimC(t *testing.T) {
 	}
 	if means["bloodthirst"] == means["raging-blow"] {
 		t.Fatal("priority ignored")
+	}
+}
+
+func TestRetailBuilds(t *testing.T) {
+	binary, dir := os.Getenv("GILDRA_ROTATION_SIMC"), os.Getenv("GILDRA_MID2_DIR")
+	for spec, buttons := range builds {
+		t.Run(spec, func(t *testing.T) {
+			if len(buttons) < 2 || supportedSpecs[spec].Class == "" {
+				t.Fatal("unverified catalog")
+			}
+			keys := []string{}
+			for _, b := range buttons {
+				if b.Spell <= 0 || !abilityIDPattern.MatchString(b.Key) {
+					t.Fatal(b)
+				}
+				keys = append(keys, b.Key)
+			}
+			i := furyInput(keys...)
+			i.Spec = spec
+			i.CombatPolicy.Spec = spec
+			if err := ValidateInput(i); err != nil {
+				t.Fatal(err)
+			}
+			if binary == "" || dir == "" {
+				t.Skip("set GILDRA_ROTATION_SIMC and GILDRA_MID2_DIR")
+			}
+			e := SimCEngine{binary: binary, auctionBinary: binary, profileDir: dir, iterations: 30, timeout: 25 * time.Second}
+			i.Armory = nil
+			i.TalentLoadout = ""
+			i.Precision = ""
+			i.FightLengthSeconds = 60
+			seen := map[string]bool{}
+			for _, mode := range []string{"set", "priority"} {
+				i.CombatPolicy.Mode = mode
+				i.CombatPolicy.Trinkets = mode == "set"
+				i.CombatPolicy.Consumables = mode == "set"
+				if mode == "priority" {
+					slices.Reverse(i.CombatPolicy.Rules)
+				}
+				report, err := e.run(context.Background(), i)
+				if err != nil {
+					t.Fatal(mode, err)
+				}
+				player := report.Sim.Players[0]
+				if player.CollectedData.DPS.Mean <= 0 {
+					t.Fatal("empty run", mode)
+				}
+				for _, s := range player.Stats {
+					if s.NumExecutes.Mean > 0 {
+						seen[strings.ReplaceAll(s.Name, "_", "-")] = true
+					}
+				}
+				t.Logf("%s %.2f", mode, player.CollectedData.DPS.Mean)
+			}
+			for _, key := range keys {
+				if !seen[key] {
+					t.Errorf("unobserved %s", key)
+				}
+			}
+		})
 	}
 }
