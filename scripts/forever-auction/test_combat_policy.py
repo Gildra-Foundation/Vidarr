@@ -132,6 +132,10 @@ class ActualCombat(unittest.TestCase):
             actions = re.findall(r"^\[([\d.]+)\].*?Casting \{SpellID: (23894|1680).*?APL:", logs, re.M)
             self.assertEqual(actions[0][1], expected)
             self.assertGreater(len(actions), 10)
+            for spell, cooldown in (("23894", 6), ("1680", 8)):
+                times = [float(t) for t, key in actions if key == spell]
+                self.assertGreater(len(times), 1)
+                self.assertTrue(all(y - x >= cooldown - 0.01 for x, y in zip(times, times[1:])), times)
             self.assertTrue(all(float(y[0])-float(x[0]) >= 1.49 for x, y in zip(actions, actions[1:])))
             self.assertNotIn("spell_id:11597", casts)
             self.assertNotIn("spell_id:2687", casts)
