@@ -1,6 +1,6 @@
 import retailCatalog from "../../../../../backend/internal/rotationlab/gear_actions.json";
-export const retailControls:Record<string,{key:string;spell:number;en:string;ru:string;icon:string}[]>=retailCatalog;
 import {foreverControls} from "./foreverControls";
+export const retailControls:Record<string,{key:string;spell:number;en:string;ru:string;icon:string}[]>=retailCatalog;
 /** Persist semantic choices, never engine expressions or untrusted spell IDs.
  * An absent policy preserves the engine/imported rotation and its preparation. */
 export type CombatCondition =
@@ -44,6 +44,18 @@ export const policySpec = { forever: "warrior-fury", retail: "fury-warrior" };
 export type Edition = keyof typeof policySpec;
 export function supportedPolicy(edition:Edition,spec:unknown):spec is string {
   return typeof spec==="string"&&(spec===policySpec[edition] || Object.hasOwn(edition==="forever"?foreverControls:retailControls,spec));
+}
+// Only the Forever Fury tree encodes these two talents in a fixed position.
+export function availableAuras(edition:Edition,talents?:string){
+  if(edition!=="forever"||!talents)return policyAuras[edition];
+  const tree=talents.split("-")[1]??"";
+  return policyAuras.forever.filter(key=>key==="flurry"?Number(tree[16])>0:tree[12]==="1");
+}
+export function incompatibleTalents(policy?:CombatPolicy,talents?:string){
+  if(!policy||policy.spec!=="warrior-fury"||!talents)return false;
+  const auras=availableAuras("forever",talents);
+  return policy.rules.some(r=>r.ability==="death-wish"&&!auras.includes("death-wish") ||
+    r.conditions.some(c=>c.kind==="buff"&&!auras.includes(c.aura) || c.kind==="stacks"&&!auras.includes("flurry")));
 }
 export type CombatSetup = {
   combatPolicy?: CombatPolicy;

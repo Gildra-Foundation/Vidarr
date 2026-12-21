@@ -5,7 +5,7 @@ import {AtlasCheckbox,AtlasInput,AtlasSelect} from "@gildra/atlas-ui/AtlasField"
 import {AtlasTooltip} from "@gildra/atlas-ui/AtlasTooltip";
 import {ArrowDown,ArrowUp,Check,GripVertical,Plus,X} from "lucide-react";
 import {ResilientImage} from "@/components/media/ResilientImage";
-import {policyAuras,policyBuffs,policySpec,type CombatCondition,type CombatLibrary,type CombatPolicy,
+import {availableAuras,incompatibleTalents,policyBuffs,policySpec,type CombatCondition,type CombatLibrary,type CombatPolicy,
   type CombatProfile,type CombatRule,type CombatSetup,type Edition} from "@/lib/wow/gear/combatPolicy";
 import {abilities,hint,label,editorCopy} from "./combatCopy";
 import styles from "./combat.module.css";
@@ -26,7 +26,7 @@ export function DurationPresets({ru,value,set}:{ru:boolean;value?:number;set:(va
       onClick={()=>set(n)}>{n===30?editorCopy[ru?"ru":"en"].short:(n/60)+editorCopy[ru?"ru":"en"].minutes}</AtlasButton>)}</div>;
 }
 
-function Profiles({edition,spec=policySpec[edition],character,ru,combatPolicy,encounter,onChange}:Props) {
+function Profiles({edition,spec=policySpec[edition],talents,character,ru,combatPolicy,encounter,onChange}:Props) {
   const [book,setBook]=useState<CombatLibrary>();
   const [id,select]=useState(""),[name,rename]=useState("");
   const [message,notify]=useState(""),[pending,wait]=useState(false);
@@ -45,7 +45,7 @@ function Profiles({edition,spec=policySpec[edition],character,ru,combatPolicy,en
     if(p)onChange({combatPolicy:p.combatPolicy,encounter:p.encounter});
   }
   async function save(action:"save"|"delete",copy=false) {
-    if(!book || pending)return;
+    if(!book || pending || (action==="save"&&incompatibleTalents(combatPolicy,talents)))return;
     const newName=copy?name.slice(0,37)+t(" (copy)"," (копия)"):name.trim();
     if(action==="delete"&&!window.confirm(t("Delete this profile?","Удалить профиль?")))return;
     wait(true);notify("");
@@ -76,18 +76,19 @@ function Profiles({edition,spec=policySpec[edition],character,ru,combatPolicy,en
     </AtlasSelect>
     <AtlasInput aria-label={t("Profile name","Название профиля")} placeholder={t("Profile name","Название профиля")}
       value={name} onChange={e=>rename(e.target.value)} maxLength={48} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();if(name.trim())void save("save");}}}/>
-    <AtlasButton size="sm" disabled={!name.trim()||combatPolicy?.rules.length===0} onClick={()=>void save("save")}>{t("Save","Сохранить")}</AtlasButton>
-    {id&&<><AtlasButton size="sm" disabled={!name.trim()||combatPolicy?.rules.length===0} onClick={()=>void save("save",true)}>{t("Duplicate","Дублировать")}</AtlasButton>
+    <AtlasButton size="sm" disabled={!name.trim()||combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,talents)} onClick={()=>void save("save")}>{t("Save","Сохранить")}</AtlasButton>
+    {id&&<><AtlasButton size="sm" disabled={!name.trim()||combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,talents)} onClick={()=>void save("save",true)}>{t("Duplicate","Дублировать")}</AtlasButton>
       <AtlasButton size="sm" variant="ghost" onClick={()=>void save("delete")}>{t("Delete","Удалить")}</AtlasButton></>}
     <span role="status">{message}</span>
   </fieldset>;
 }
 
-function Conditions({value,ru,edition,spec,set}:{spec:string;value:CombatCondition[];ru:boolean;edition:Edition;set:(v:CombatCondition[])=>void}) {
+function Conditions({value,ru,edition,spec,talents,set}:{talents?:string;spec:string;value:CombatCondition[];ru:boolean;edition:Edition;set:(v:CombatCondition[])=>void}) {
   const t=(en:string,r:string)=>ru?r:en;
-  const kinds=spec!==policySpec[edition]?["targets","seconds","remaining",edition==="forever"?"phase":"health"]:["rage","targets","seconds","remaining","buff",...(edition==="forever"?["stacks","phase"]:["health"])];
+  const auras=availableAuras(edition,talents);
+  const kinds=spec!==policySpec[edition]?["targets","seconds","remaining",edition==="forever"?"phase":"health"]:["rage","targets","seconds","remaining",...(auras.length?["buff"]:[]),...(auras.includes("flurry")?["stacks"]:[]),edition==="forever"?"phase":"health"];
   function initial(kind:CombatCondition["kind"]):CombatCondition{
-    if(kind==="buff")return {kind,aura:policyAuras[edition][0],active:true};
+    if(kind==="buff")return {kind,aura:auras[0],active:true};
     if(kind==="phase")return {kind,value:"execute"};
     return {kind,op:kind==="remaining"||kind==="health"?"lte":"gte",value:kind==="targets"?2:kind==="stacks"?1:30};
   }
@@ -102,7 +103,7 @@ function Conditions({value,ru,edition,spec,set}:{spec:string;value:CombatConditi
           <option value="normal">{t("Before Execute","До казни")}</option><option value="execute">{t("Execute","Казнь")}</option></AtlasSelect>
         :c.kind==="buff"?<>
           <AtlasSelect aria-label={label("buff",ru)} value={c.aura} onChange={e=>change({...c,aura:e.target.value})}>
-            {policyAuras[edition].map(k=><option key={k} value={k}>{label(k,ru)}</option>)}</AtlasSelect>
+            {auras.map(k=><option key={k} value={k}>{label(k,ru)}</option>)}</AtlasSelect>
           <AtlasSelect aria-label={t("State","Состояние")} value={String(c.active)} onChange={e=>change({...c,active:e.target.value==="true"})}>
             <option value="true">{t("Active","Есть")}</option><option value="false">{t("Absent","Нет")}</option></AtlasSelect></>
         :<>
@@ -165,13 +166,13 @@ export function CombatEditor(props:Props) {
         {p&&mode==="priority"&&<>
           <AtlasButton size="sm" aria-label={name+t(" up"," выше")} disabled={!index} onClick={()=>update({rules:move(p.rules,index,index-1)})}><ArrowUp/></AtlasButton>
           <AtlasButton size="sm" aria-label={name+t(" down"," ниже")} disabled={index===p.rules.length-1} onClick={()=>update({rules:move(p.rules,index,index+1)})}><ArrowDown/></AtlasButton></>}
-        <AtlasButton size="sm" variant="ghost" disabled={p?.rules.length===1} aria-label={t("Remove ","Убрать ")+name} onClick={()=>toggle(r.ability)}><X/></AtlasButton>
+        <AtlasButton size="sm" variant="ghost" disabled={p?.rules.length===1&&!!button} aria-label={t("Remove ","Убрать ")+name} onClick={()=>toggle(r.ability)}><X/></AtlasButton>
       </div>
       <details className={styles.conditions}><summary>{r.conditions.length?r.conditions.map(c=>
         c.kind==="buff"?label(c.aura,ru)+(c.active?t(" active"," есть"):t(" absent"," нет")):
         c.kind==="phase"?(c.value==="execute"?t("Execute","Казнь"):t("Before Execute","До казни")):
         label(c.kind,ru)+(c.op==="gte"?" ≥ ":" ≤ ")+c.value).join(t(" and "," и ")):t("When ready","По готовности")}</summary>
-        <Conditions spec={spec} value={r.conditions} ru={ru} edition={edition} set={conditions=>update({rules:p?.rules.map(x=>x===r?{...x,conditions}:x)})}/>
+        <Conditions talents={talents} spec={spec} value={r.conditions} ru={ru} edition={edition} set={conditions=>update({rules:p?.rules.map(x=>x===r?{...x,conditions}:x)})}/>
       </details>
     </li>;
   }
@@ -182,6 +183,7 @@ export function CombatEditor(props:Props) {
       <div className={styles.bar}>{(["default","set","priority"] as const).map((value,i)=>
         <AtlasButton key={value} aria-pressed={mode===value} variant={mode===value?"secondary":"ghost"} onClick={()=>switchMode(value)}>
           {[t("Default","Стандартная"),t("Abilities","Способности"),t("Priorities","Приоритеты")][i]}</AtlasButton>)}</div>
+      {incompatibleTalents(p,talents)&&<span role="alert">{t("Remove unavailable talents or their conditions before running.","Уберите недоступные таланты или условия с ними перед расчётом.")}</span>}
       {p&&<>
         <div className={styles.buttons}>{buttons.map(b=>{
           const selected=p.rules.some(r=>r.ability===b.key);

@@ -37,3 +37,8 @@ try {
   assert.throws(()=>combatStore("a","retail","main","warrior-fury"));
   console.log("Combat profiles: ownership, CRUD, revision conflicts, normalization and mutations passed");
 } finally {rmSync(tmp,{recursive:true,force:true});}
+
+const {incompatibleTalents}=await import("../lib/wow/gear/combatPolicy.ts");
+const stackRule={spec:"warrior-fury",rules:[{ability:"bloodthirst",conditions:[{kind:"stacks",op:"gte",value:2}]}]};
+assert.equal(incompatibleTalents(stackRule,"30303213002-050530045122100231"),false);
+assert.equal(incompatibleTalents(stackRule,"30303213002-050530045122100201"),true);

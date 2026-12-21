@@ -2,7 +2,7 @@
 import {foreverControls} from "@/lib/wow/gear/foreverControls";
 import {CombatComparison} from "../shared/combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
-import {parseCombatPolicy,type CombatPolicy} from "@/lib/wow/gear/combatPolicy";
+import {incompatibleTalents,parseCombatPolicy,type CombatPolicy} from "@/lib/wow/gear/combatPolicy";
 import { defaultHouse, foreverCalibration, foreverEndpoint as endpoint, foreverFaction } from "@/lib/wow/gear/characterCalibration";
 import { useAuctionCalibration } from "@/lib/wow/gear/useAuctionCalibration";
 import type { Hero } from "@/lib/arcana/model";
@@ -373,7 +373,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
   const scope=JSON.stringify([character,rotationSpec,demo?null:actor?.talentsString]);
   const [rotation,changeRotation]=useState<{scope:string;policy?:CombatPolicy}>();
   const combatPolicy=rotationSpec&&rotation?.scope===scope?rotation.policy:undefined;
-  const invalidPolicy=combatPolicy&&(!combatPolicy.rules.length||(!demo&&combatPolicy.rules.some(r=>r.ability==="death-wish")&&actor?.talentsString?.split("-")[1]?.[12]!=="1"));
+  const invalidPolicy=combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,demo?undefined:actor?.talentsString);
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState({openCurrent:false});
   const stopWaiting=useRef<(()=>void)|null>(null);
