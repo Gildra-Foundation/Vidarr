@@ -39,7 +39,7 @@ func main() {
 				}
 			}
 		}
-		if err := out.Encode(map[string]any{"scores": raid.Dps.AllValues, "casts": casts}); err != nil {
+		if err := out.Encode(map[string]any{"scores": raid.Dps.AllValues, "casts": casts, "logs": result.GetLogs()}); err != nil {
 			panic(err)
 		}
 	}

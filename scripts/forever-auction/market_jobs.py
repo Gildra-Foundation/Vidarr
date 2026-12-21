@@ -20,6 +20,7 @@ import threading
 
 from auctions import COPPER_PER_GOLD
 from combat_batches import CombatPool
+from combat_policy import compile_policy
 from gear_core import pin_catalog,require_library
 from encounters import settings
 from improvements import market_book
@@ -82,6 +83,8 @@ def validate(body,catalog,houses):
         raise ValueError("Expected a WoWSims JSON profile")
     try:
         req = import_request(profile)
+        if "combatPolicy" in body:
+            compile_policy(req, body["combatPolicy"])
         player = PlayerGear(req,catalog)
         owned,skipped = inventory(body.get("inventory"),player)
         p = player.player
@@ -95,6 +98,7 @@ def validate(body,catalog,houses):
         raise ValueError("Incomplete WoWSims player, equipment or encounter") from e
     inventory_format=(body.get("inventory") or {}).get("format")
     return dict(owned=owned,skipped=skipped,manualBags=inventory_format=="wowsims-bags",bankImport=inventory_format==BANK_FORMAT,
+                **({"combatPolicy":body["combatPolicy"]} if "combatPolicy" in body else {}),
                 demo=demo,randomProperties=rolls,source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
                 enhanced=enhanced,primary=primary,comparisons=comparisons)
 
@@ -712,7 +716,7 @@ def native_profile(player,*,allow_creature=False):
 
 
 def native_checks(body,catalog,book,result):
-    if body.get("source","market")=="market" or body.get("primary"):
+    if body.get("source","market")=="market" or body.get("primary") or "combatPolicy" in body:
         return {}
     from native_loot import compare
     player = PlayerGear(body["profile"],catalog)

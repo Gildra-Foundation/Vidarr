@@ -1,0 +1,124 @@
+"""Public controls only. GILDRA_ROTATION_* opt into paired real-binary checks."""
+import json
+import os
+from pathlib import Path
+import re
+from statistics import mean, stdev
+import subprocess
+import time
+import unittest
+
+from combat_policy import FURY, compile_policy
+from market_jobs import demos, import_request, validate
+from precalibration import weight_key
+from variants import MarketCatalog
+
+
+def policy(*keys, mode="priority", **options):
+    return dict(dict(version=1, edition="forever", spec="warrior-fury", mode=mode,
+                     rules=[dict(ability=a, conditions=[]) for a in keys],
+                     trinkets=False, consumables=False, buffs=[]), **options)
+
+
+def profile():
+    return import_request(demos()["warrior-fury"])
+
+
+def fingerprint(config):
+    req = profile()
+    req["simOptions"] = {}
+    compile_policy(req, config)
+    return weight_key(req, "test", [], [], [], 100)
+
+
+class PolicyTest(unittest.TestCase):
+    def test_bad_inputs(self):
+        for config in [None, {}, policy(), policy("bloodrage", "bloodrage"),
+                       policy("execute", version=True), policy("rampage"), policy("execute", edition="retail"),
+                       policy("bloodrage", trinkets=1), policy("execute", buffs=["windfuryTotem"] * 2),
+                       policy("execute", mode="sequence"), policy("execute", actions="foo")]:
+            with self.subTest(config=config), self.assertRaises(ValueError):
+                compile_policy(profile(), config)
+        req = profile()
+        req["raid"]["parties"][0]["players"][0]["talentsString"] = "30303213002-05053004512210023"
+        with self.assertRaises(ValueError):
+            compile_policy(req, policy("bloodthirst"))
+        with self.assertRaises(ValueError):
+            compile_policy(import_request(demos()["mage-fire"]), policy("bloodrage"))
+
+    def test_conditions(self):
+        for condition in [dict(kind="rage", op="gte", value=True), dict(kind="seconds", op="gte", value=-1),
+                          dict(kind="phase", value="any"), dict(kind="targets", op="lte", value=9),
+                          dict(kind="buff", aura="untrusted", active=True), dict(kind="stacks", op="gte", value=4)]:
+            p = policy("execute")
+            p["rules"][0]["conditions"].append(condition)
+            with self.subTest(condition=condition), self.assertRaises(ValueError):
+                compile_policy(profile(), p)
+
+    def test_calibration_identity(self):
+        a, b = "whirlwind", "bloodthirst"
+        self.assertEqual(fingerprint(policy(a, b, mode="set")), fingerprint(policy(b, a, mode="set")))
+        base = fingerprint(policy(a, b))
+        for mutation in [policy(b, a), policy(a), policy(a, b, trinkets=True),
+                         policy(a, b, buffs=["leaderOfThePack"]), policy(a, b, consumables=True)]:
+            self.assertNotEqual(base, fingerprint(mutation))
+
+
+@unittest.skipUnless(os.getenv("GILDRA_ROTATION_SCORE"), "real WoWSims binaries not specified")
+class ActualCombat(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = MarketCatalog.load(Path(os.environ["GILDRA_ROTATION_DB"]))
+
+    def measure(self, name, config=None, seconds=120, targets=1):
+        body = dict(demo="warrior-fury", house=111, mode="quick", budgetGold=10000)
+        if config is not None:
+            body["combatPolicy"] = config
+        req = validate(body, self.catalog, {111: {"faction": 3}})["profile"]
+        if config is None:
+            self.assertEqual(req, profile())
+        req["encounter"].update(duration=seconds, targets=req["encounter"]["targets"][:1] * targets)
+        req["simOptions"] = dict(iterations=100, randomSeed="3241701", useLabeledRands=True)
+
+        def run(binary):
+            return json.loads(subprocess.check_output([os.environ["GILDRA_ROTATION_"+binary]],
+                input=json.dumps(req).encode()+b"\n", timeout=30))
+
+        start = time.monotonic()
+        scores = run("SCORE")["scores"]
+        elapsed = time.monotonic() - start
+        req["simOptions"]["debugFirstIteration"] = True
+        result = run("CASTS")
+        self.assertEqual(result["scores"], scores)
+        self.assertEqual(len(scores), 100)
+        casts = {k.split()[0]: v for k, v in result["casts"].items()}
+        self.assertTrue(any("OtherActionAttack" in k for k in casts))
+        print(name, round(mean(scores), 3), round(stdev(scores)/10, 3), round(elapsed, 3), casts)
+        return scores, casts, result["logs"]
+
+    def test_priority(self):
+        self.measure("standard")
+        first, second = "bloodthirst", "whirlwind"
+        a, b = [self.measure(x, policy(x, y)) for x, y in ((first, second), (second, first))]
+        self.assertNotEqual(mean(a[0]), mean(b[0]))
+        for (_, casts, logs), expected in zip((a, b), ("23894", "1680")):
+            actions = re.findall(r"^\[([\d.]+)\].*?Casting \{SpellID: (23894|1680).*?APL:", logs, re.M)
+            self.assertEqual(actions[0][1], expected)
+            self.assertGreater(len(actions), 10)
+            self.assertTrue(all(float(y[0])-float(x[0]) >= 1.49 for x, y in zip(actions, actions[1:])))
+            self.assertNotIn("spell_id:11597", casts)
+            self.assertNotIn("spell_id:2687", casts)
+            self.assertNotIn("item_id:13965", casts)
+
+    def test_set_and_conditions(self):
+        _, casts, _ = self.measure("set", policy(*FURY, mode="set", trinkets=True))
+        self.assertGreater(casts["item_id:13965"], 0)
+        self.assertGreater(casts["spell_id:23894"], 0)
+        p = policy("bloodthirst", "whirlwind")
+        p["rules"][0]["conditions"] = [dict(kind="targets", op="gte", value=3),
+            dict(kind="seconds", op="gte", value=10), dict(kind="rage", op="gte", value=30)]
+        _, one, _ = self.measure("one", p, 30)
+        _, three, logs = self.measure("three", p, 60, 3)
+        self.assertNotIn("spell_id:23894", one)
+        self.assertGreater(three["spell_id:23894"], 0)
+        self.assertGreaterEqual(float(re.search(r"^\[([\d.]+)\].*Casting \{SpellID: 23894", logs, re.M)[1]), 10)

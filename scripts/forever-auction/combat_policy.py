@@ -1,0 +1,134 @@
+"""Compile a closed policy into WoWSims APL before calibration or search.
+
+Spell ranks and tags come from the pinned level-60 warrior control. Queue
+actions (tag 1) are distinct from the actual weapon strikes in the report.
+"""
+import re
+
+FURY = {
+    "death-wish": (12328, 0), "bloodrage": (2687, 0),
+    "execute": (20662, 0), "whirlwind": (1680, 14),
+    "cleave": (20569, 1), "bloodthirst": (23894, 0),
+    "heroic-strike": (11567, 1), "sunder-armor": (11597, 0),
+}
+BUFFS = {"leaderOfThePack", "trueshotAura", "markOfTheWild", "windfuryTotem"}
+AURAS = {"flurry": 12966, "death-wish": 12328}
+NUMERIC = {"rage": ("currentRage", 0, 100), "targets": ("numberTargets", 1, 8),
+           "seconds": ("currentTime", 0, 300), "remaining": ("remainingTime", 0, 300),
+           "stacks": ("auraNumStacks", 0, 3)}
+
+
+def require(valid):
+    if not valid:
+        raise ValueError("Invalid or incompatible Forever combat policy")
+
+
+def compare(lhs, op, value):
+    return {"cmp": {"lhs": lhs, "op": op, "rhs": {"const": {"val": str(value)}}}}
+
+
+def predicate(c, fury):
+    require(isinstance(c, dict) and isinstance(c.get("kind"), str))
+    kind = c["kind"]
+    if kind == "phase":
+        require(set(c) == {"kind", "value"} and c["value"] in ("execute", "normal"))
+        execute = {"isExecutePhase": {"threshold": "E20"}}
+        return execute if c["value"] == "execute" else {"not": {"val": execute}}
+    if kind == "buff":
+        require(set(c) == {"kind", "aura", "active"} and type(c["active"]) is bool
+                and isinstance(c["aura"], str) and c["aura"] in AURAS)
+        require(fury[16 if c["aura"] == "flurry" else 12] != "0")
+        return {"auraIsActive" if c["active"] else "auraIsInactive":
+                {"auraId": {"spellId": AURAS[c["aura"]]}}}
+    require(kind in NUMERIC and set(c) == {"kind", "op", "value"})
+    name, low, high = NUMERIC[kind]
+    require(c["op"] in ("gte", "lte") and type(c["value"]) is int and low <= c["value"] <= high)
+    args = {}
+    if kind == "stacks":
+        require(fury[16] != "0")
+        args = {"auraId": {"spellId": AURAS["flurry"]}}
+    unit = "s" if kind in ("seconds", "remaining") else ""
+    return compare({name: args}, "OpGe" if c["op"] == "gte" else "OpLe", str(c["value"]) + unit)
+
+
+def cast(action_id, conditions=()):
+    action = {"castSpell": {"spellId": action_id}}
+    if conditions:
+        action["condition"] = conditions[0] if len(conditions) == 1 else {"and": {"vals": conditions}}
+    return {"action": action}
+
+
+def compile_policy(request, policy):
+    """Only modify the private copy returned by import_request."""
+    require(isinstance(policy, dict) and set(policy) == {
+        "version", "edition", "spec", "mode", "rules", "trinkets", "consumables", "buffs"})
+    require(type(policy["version"]) is int and policy["version"] == 1 and
+            policy["edition"] == "forever" and policy["spec"] == "warrior-fury"
+            and policy["mode"] in ("set", "priority"))
+    require(type(policy["trinkets"]) is bool and type(policy["consumables"]) is bool)
+    buffs = policy["buffs"]
+    require(isinstance(buffs, list) and len(buffs) <= len(BUFFS)
+            and all(isinstance(b, str) and b in BUFFS for b in buffs) and len(set(buffs)) == len(buffs))
+    raid = request["raid"]
+    player = raid["parties"][0]["players"][0]
+    talents = player.get("talentsString")
+    require("dpsWarrior" in player and isinstance(talents, str)
+            and re.fullmatch(r"[0-5]*-[0-5]{17}1(?:-[0-5]*)?", talents))
+    fury = talents.split("-")[1]
+    rules = policy["rules"]
+    require(isinstance(rules, list) and 1 <= len(rules) <= len(FURY))
+    selected = {}
+    for rule in rules:
+        require(isinstance(rule, dict) and set(rule) == {"ability", "conditions"})
+        key, conditions = rule["ability"], rule["conditions"]
+        require(isinstance(key, str) and key in FURY and key not in selected
+                and isinstance(conditions, list) and len(conditions) <= 8)
+        require(key != "death-wish" or fury[12] == "1")
+        selected[key] = [predicate(c, fury) for c in conditions]
+
+    # Rebuild from scratch. No imported groups, sequences, pre-pull casts,
+    # automatic major cooldowns or secondary APL may re-enable excluded actions.
+    priority = []
+    if policy["trinkets"]:
+        # Explicit item actions, including when a candidate replaces a slot.
+        # A broad castAllStatBuffCooldowns can fire excluded class abilities.
+        priority.extend(cast({"itemId": item}) for item in
+                        (13965, 18370, 19341, 21670, 23041, 22954, 274760))
+    if policy["consumables"]:
+        priority.extend(cast({"otherId": item}) for item in
+                        ("OtherActionResourcePotion", "OtherActionOffensivePotion"))
+    else:
+        player.pop("consumables", None)
+    for buff in BUFFS:
+        if buff in buffs:
+            raid.setdefault("buffs", {})[buff] = True
+        else:
+            raid.get("buffs", {}).pop(buff, None)
+
+    def add(key, *guards):
+        if key in selected:
+            spell, tag = FURY[key]
+            action_id = {"spellId": spell}
+            if tag:
+                action_id["tag"] = tag
+            priority.append(cast(action_id, [*guards, *selected[key]]))
+
+    if policy["mode"] == "priority":
+        for key in selected:
+            add(key)
+    else:
+        # Project the public Fury control onto the selected techniques.
+        # Do not gate a filler on cooldowns of abilities no longer selected.
+        multi = compare({"numberTargets": {}}, "OpGt", 1)
+        add("sunder-armor", compare({"auraNumStacks": {"auraId": {"spellId": 11597},
+            "sourceUnit": {"type": "CurrentTarget"}}}, "OpLt", 5))
+        add("death-wish", {"multipleCdUsages": {"alignCdEnd": True,
+            "offset": {"const": {"val": "0ms"}}, "targetSpellId": {"spellId": 12328}}})
+        add("whirlwind", multi)
+        add("execute", {"isExecutePhase": {"threshold": "E20"}})
+        add("whirlwind")
+        add("cleave", multi, compare({"currentRage": {}}, "OpGe", 25))
+        add("bloodthirst")
+        add("heroic-strike", compare({"currentRage": {}}, "OpGe", 40))
+        add("bloodrage", compare({"currentRage": {}}, "OpLt", 90))
+    player["rotation"] = {"type": "TypeAPL", "priorityList": priority}
