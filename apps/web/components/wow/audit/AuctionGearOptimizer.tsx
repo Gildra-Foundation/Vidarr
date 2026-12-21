@@ -1,5 +1,5 @@
 "use client";
-import {supportedPolicy} from "@/lib/wow/gear/combatPolicy";
+import {incompatibleTalents,supportedPolicy} from "@/lib/wow/gear/combatPolicy";
 import {CombatComparison} from "../shared/combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
 import type {CombatPolicy} from "@/lib/wow/gear/combatPolicy";
@@ -128,9 +128,10 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
   const theme = getTalentSpecTheme(specializationSlug);
   const supported = theme && ["melee", "ranged"].includes(theme.role);
   const running = transport?.status === "starting" || transport?.status === "queued" || transport?.status === "running";
+  const invalidRotation = combatPolicy?.rules.length===0 || incompatibleTalents(combatPolicy,undefined,snapshot?.unavailableRotationButtons);
   const formLocked = initializing || running || Boolean(cancellation || discovered?.activeJob || ownerLookupFailed);
   useAuctionCalibration(retailEndpoint, initializing ? undefined : supported && !formLocked && !search && !assembly
-    ? combatPolicy?.rules.length===0?null:retailCalibration(snapshot,locale,{scenario, fightLengthSeconds, targets,combatPolicy}) : null);
+    ? invalidRotation?null:retailCalibration(snapshot,locale,{scenario, fightLengthSeconds, targets,combatPolicy}) : null);
   useEffect(() => {
     if (!formLocked && editFocusRequested.current) {
       editFocusRequested.current = false;
@@ -211,7 +212,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     search_not_ready: t("Дождитесь первого результата поиска, затем продолжите расчёт.", "Wait for the first search result before continuing."),
     auction_market_changed: t("Лоты или цены на рынке изменились. Запустите новый поиск.", "Auction lots or prices changed. Start a new search."),
     invalid_auction_selection: t("Выбранные варианты больше недоступны. Запустите новый поиск.", "The selected options are no longer available. Start a new search."),
-    character_snapshot_changed: t("Экипировка персонажа изменилась. Запустите новый поиск.", "Your character equipment changed. Start a new search."),
+    character_snapshot_changed: t("Экипировка или таланты изменились. Обновите персонажа и проверьте ротацию.", "Gear or talents changed. Refresh your character and check your rotation."),
     simulation_version_changed: t("Расчёт обновился. Запустите новый поиск.", "Calculations were updated. Start a new search."),
   };
   const failureText = (error: string | null) => error ? auctionGearServiceMessage(error, ru) ?? messages[error] ?? t("Не удалось завершить расчёт. Повторите попытку.", "The calculation could not finish. Try again.") : "";
@@ -804,7 +805,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     for (let details = field?.closest("details"); details; details = details.parentElement?.closest("details") ?? null) details.open = true;
   }
   async function startSearch(kind: AuctionGearRunPolicy["kind"] = buildMode === "quick" ? "quick" : "full") {
-    if (!validBudget || initializing || active.current || discovered?.activeJob || ownerLookupFailed || cache.current?.cancellationRequested) return;
+    if (invalidRotation || !validBudget || initializing || active.current || discovered?.activeJob || ownerLookupFailed || cache.current?.cancellationRequested) return;
     try {
       const budgetGold = normalizeAuctionBudgetGold(budget, locale);
       const slots = parseAuctionGearSlots(selectedSlots);
@@ -1037,7 +1038,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
         <div className={tools.actions}>
           {running && !cancellation ? <button className={tools.quiet} type="button" onClick={() => void editParameters()}>{t("Изменить параметры", "Change parameters")}</button> : null}
           {!cancellation && running && (transport?.mode === "search" || !search) ? <button className={tools.quiet} type="button" onClick={cancel}>{transport?.mode === "assembly" ? t("Отменить сборку", "Cancel assembly") : t("Отменить поиск", "Cancel search")}</button> : null}
-          <AtlasButton className={tools.findGear} variant="primary" type="submit" disabled={formLocked || !validBudget || !selectedSlots.length || combatPolicy?.rules.length===0} icon={<Search aria-hidden="true" />}>{running ? t("Подбираем улучшения…", "Finding upgrades…") : buildMode === "quick" ? t("Найти вещи", "Find gear") : buildMode === "full" ? t("Запустить полный поиск", "Run full search") : t("Подобрать комплект", "Find a loadout")}</AtlasButton>
+          <AtlasButton className={tools.findGear} variant="primary" type="submit" disabled={formLocked || !validBudget || !selectedSlots.length || invalidRotation} icon={<Search aria-hidden="true" />}>{running ? t("Подбираем улучшения…", "Finding upgrades…") : buildMode === "quick" ? t("Найти вещи", "Find gear") : buildMode === "full" ? t("Запустить полный поиск", "Run full search") : t("Подобрать комплект", "Find a loadout")}</AtlasButton>
         </div>
       </div>
       {running && <AuctionProgress label={stageLabel} counted={counted} locale={locale}
@@ -1066,7 +1067,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           setSelectedSlots(next);
           invalidate({ selectedSlots: next });
         }} />
-      {supportedPolicy("retail",specializationSlug)&&<CombatEditor spec={specializationSlug} edition="retail" character={characterSlug} signedIn ru={ru} locked={formLocked}
+      {supportedPolicy("retail",specializationSlug)&&<CombatEditor unavailable={snapshot?.unavailableRotationButtons} spec={specializationSlug} edition="retail" character={characterSlug} signedIn ru={ru} locked={formLocked}
         combatPolicy={combatPolicy} encounter={{scenario:scenario as AuctionGearEncounter["scenario"],fightLengthSeconds,targets}}
         onChange={next=>{
           setCombatPolicy(next.combatPolicy);

@@ -52,7 +52,8 @@ export function availableAuras(edition:Edition,talents?:string){
   const tree=talents.split("-")[1]??"";
   return policyAuras.forever.filter(key=>key==="flurry"?Number(tree[16])>0:tree[12]==="1");
 }
-export function incompatibleTalents(policy?:CombatPolicy,talents?:string){
+export function incompatibleTalents(policy?:CombatPolicy,talents?:string,unavailable?:readonly string[]){
+  if(policy?.edition==="retail")return policy.rules.some(r=>unavailable?.includes(r.ability));
   if(!policy||policy.spec!=="warrior-fury"||!talents)return false;
   const auras=availableAuras("forever",talents);
   return policy.rules.some(r=>r.ability==="death-wish"&&!auras.includes("death-wish") ||

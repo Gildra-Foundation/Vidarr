@@ -13,7 +13,7 @@ import styles from "./combat.module.css";
 type Props=CombatSetup & {
   spec?:string;
   edition:Edition; character:string; ru:boolean; signedIn:boolean; locked?:boolean;
-  talents?:string; onChange:(next:CombatSetup)=>void;
+  unavailable?:readonly string[]; talents?:string; onChange:(next:CombatSetup)=>void;
 };
 function move<T>(rows:T[],from:number,to:number) {
   const next=rows.slice();
@@ -26,7 +26,7 @@ export function DurationPresets({ru,value,set}:{ru:boolean;value?:number;set:(va
       onClick={()=>set(n)}>{n===30?editorCopy[ru?"ru":"en"].short:(n/60)+editorCopy[ru?"ru":"en"].minutes}</AtlasButton>)}</div>;
 }
 
-function Profiles({edition,spec=policySpec[edition],talents,character,ru,combatPolicy,encounter,onChange}:Props) {
+function Profiles({edition,spec=policySpec[edition],talents,unavailable,character,ru,combatPolicy,encounter,onChange}:Props) {
   const [book,setBook]=useState<CombatLibrary>();
   const [id,select]=useState(""),[name,rename]=useState("");
   const [message,notify]=useState(""),[pending,wait]=useState(false);
@@ -45,7 +45,7 @@ function Profiles({edition,spec=policySpec[edition],talents,character,ru,combatP
     if(p)onChange({combatPolicy:p.combatPolicy,encounter:p.encounter});
   }
   async function save(action:"save"|"delete",copy=false) {
-    if(!book || pending || (action==="save"&&incompatibleTalents(combatPolicy,talents)))return;
+    if(!book || pending || (action==="save"&&incompatibleTalents(combatPolicy,talents,unavailable)))return;
     const newName=copy?name.slice(0,37)+t(" (copy)"," (копия)"):name.trim();
     if(action==="delete"&&!window.confirm(t("Delete this profile?","Удалить профиль?")))return;
     wait(true);notify("");
@@ -76,8 +76,8 @@ function Profiles({edition,spec=policySpec[edition],talents,character,ru,combatP
     </AtlasSelect>
     <AtlasInput aria-label={t("Profile name","Название профиля")} placeholder={t("Profile name","Название профиля")}
       value={name} onChange={e=>rename(e.target.value)} maxLength={48} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();if(name.trim())void save("save");}}}/>
-    <AtlasButton size="sm" disabled={!name.trim()||combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,talents)} onClick={()=>void save("save")}>{t("Save","Сохранить")}</AtlasButton>
-    {id&&<><AtlasButton size="sm" disabled={!name.trim()||combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,talents)} onClick={()=>void save("save",true)}>{t("Duplicate","Дублировать")}</AtlasButton>
+    <AtlasButton size="sm" disabled={!name.trim()||combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,talents,unavailable)} onClick={()=>void save("save")}>{t("Save","Сохранить")}</AtlasButton>
+    {id&&<><AtlasButton size="sm" disabled={!name.trim()||combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,talents,unavailable)} onClick={()=>void save("save",true)}>{t("Duplicate","Дублировать")}</AtlasButton>
       <AtlasButton size="sm" variant="ghost" onClick={()=>void save("delete")}>{t("Delete","Удалить")}</AtlasButton></>}
     <span role="status">{message}</span>
   </fieldset>;
@@ -131,7 +131,10 @@ export function CombatEditor(props:Props) {
   const [open,expand]=useState(false);
   const [drag,dragging]=useState<string>();
   const grip=useRef<number|null>(null);
-  const buttons=abilities(edition,spec).filter(a=>!a.talent||!talents||talents.split("-")[a.talent.tree]?.[a.talent.index]==="1");
+  const catalog=abilities(edition,spec);
+  const buttons=catalog.filter(a=>!props.unavailable?.includes(a.key)&&
+    (!a.talent||!talents||talents.split("-")[a.talent.tree]?.[a.talent.index]==="1"));
+  const conflict=incompatibleTalents(p,talents,props.unavailable);
   const mode=p?.mode??"default";
   const set=(combatPolicy?:CombatPolicy)=>onChange({encounter,combatPolicy});
   const update=(patch:Partial<CombatPolicy>)=>{if(p)set({...p,...patch});};
@@ -148,7 +151,8 @@ export function CombatEditor(props:Props) {
   }
   function row(r:CombatRule,index:number) {
     const button=buttons.find(b=>b.key===r.ability);
-    const name=button?.name[ru?"ru":"en"]??t("Talent unavailable","Нет таланта");
+    const original=catalog.find(b=>b.key===r.ability);
+    const name=(original?.name[ru?"ru":"en"]??r.ability)+(button?"":t(" (talent unavailable)"," (нет таланта)"));
     return <li key={r.ability} data-ability={r.ability} data-dragging={drag===r.ability}>
       <div className={styles.top}>
         {mode==="priority"&&<button type="button" className={styles.handle} aria-label={t("Drag","Переместить")+" "+name}
@@ -166,7 +170,7 @@ export function CombatEditor(props:Props) {
         {p&&mode==="priority"&&<>
           <AtlasButton size="sm" aria-label={name+t(" up"," выше")} disabled={!index} onClick={()=>update({rules:move(p.rules,index,index-1)})}><ArrowUp/></AtlasButton>
           <AtlasButton size="sm" aria-label={name+t(" down"," ниже")} disabled={index===p.rules.length-1} onClick={()=>update({rules:move(p.rules,index,index+1)})}><ArrowDown/></AtlasButton></>}
-        <AtlasButton size="sm" variant="ghost" disabled={p?.rules.length===1&&!!button} aria-label={t("Remove ","Убрать ")+name} onClick={()=>toggle(r.ability)}><X/></AtlasButton>
+        <AtlasButton size="sm" variant="ghost" disabled={p?.rules.length===1} aria-label={t("Remove ","Убрать ")+name} onClick={()=>toggle(r.ability)}><X/></AtlasButton>
       </div>
       <details className={styles.conditions}><summary>{r.conditions.length?conditionSummary(r.conditions,ru):t("When ready","По готовности")}</summary>
         <Conditions talents={talents} spec={spec} value={r.conditions} ru={ru} edition={edition} set={conditions=>update({rules:p?.rules.map(x=>x===r?{...x,conditions}:x)})}/>
@@ -174,13 +178,13 @@ export function CombatEditor(props:Props) {
     </li>;
   }
   return <details className={styles.editor} onToggle={e=>expand(e.currentTarget.open)}>
-    <summary>{t("Rotation","Ротация")} · {p?mode==="set"?t("My abilities","Мои способности"):t("My priorities","Мои приоритеты"):t("Default","Стандартная")}</summary>
+    <summary>{t("Rotation","Ротация")} · {p?mode==="set"?t("My abilities","Мои способности"):t("My priorities","Мои приоритеты"):t("Default","Стандартная")}{conflict&&t(" · Check talents"," · Проверьте таланты")}</summary>
     {open&&<fieldset className={styles.stack} disabled={props.locked}>
       {signedIn&&<Profiles {...props}/>}
       <div className={styles.bar}>{(["default","set","priority"] as const).map((value,i)=>
         <AtlasButton key={value} aria-pressed={mode===value} variant={mode===value?"secondary":"ghost"} onClick={()=>switchMode(value)}>
           {[t("Default","Стандартная"),t("Abilities","Способности"),t("Priorities","Приоритеты")][i]}</AtlasButton>)}</div>
-      {incompatibleTalents(p,talents)&&<span role="alert">{t("Remove unavailable talents or their conditions before running.","Уберите недоступные таланты или условия с ними перед расчётом.")}</span>}
+      {conflict&&<span role="alert">{t("Remove unavailable talents or their conditions before running.","Уберите недоступные таланты или условия с ними перед расчётом.")}</span>}
       {p&&<>
         <div className={styles.buttons}>{buttons.map(b=>{
           const selected=p.rules.some(r=>r.ability===b.key);
@@ -189,7 +193,7 @@ export function CombatEditor(props:Props) {
           </button></AtlasTooltip>;
         })}</div>
         {!p.rules.length&&<span role="alert">{t("Select at least one ability.","Выберите хотя бы одну способность.")}</span>}
-        <details open={mode==="priority"}><summary>{mode==="priority"?t("Priority and conditions","Приоритет и условия"):t("Ability conditions","Условия применения")}</summary>
+        <details open={mode==="priority"||conflict}><summary>{mode==="priority"?t("Priority and conditions","Приоритет и условия"):t("Ability conditions","Условия применения")}</summary>
         <ol className={styles.rows}>{p.rules.map(row)}</ol></details>
         {edition==="forever"&&<label className={styles.bar}>{t("Reaction time","Время реакции")}
           <AtlasSelect value={p.reactionMs??""} onChange={event=>{

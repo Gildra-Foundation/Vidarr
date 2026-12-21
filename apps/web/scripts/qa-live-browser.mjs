@@ -141,11 +141,39 @@ async function exercise() {
       localStorage.setItem("gildra-consent", "declined"),
     );
     await page.goto(base + path);
+    // A profile saved before the character switched away from Avatar.
+    const prior = await context.request.post(base + "/api/wow/gear-profiles", {
+      data: {
+        action: "save", name: "Old talents", revision: "",
+        character: "eu--eversong--элкардия", edition: "retail", spec: "fury-warrior",
+        encounter: { scenario: "single-target", targets: 1, fightLengthSeconds: 60 },
+        combatPolicy: {
+          version: 1, edition: "retail", spec: "fury-warrior", mode: "set",
+          trinkets: false, consumables: false, buffs: [],
+          rules: [{ ability: "avatar", conditions: [] }],
+        },
+      },
+    });
+    assert.equal(prior.status(), 200);
     await editor.locator("summary").first().click();
     await editor
       .getByRole("textbox", { name: ru ? "Название профиля" : "Profile name" })
       .waitFor();
     await page.locator('[data-upgrade-slot="HEAD"] label').first().click();
+    const profiles = editor.getByRole("combobox", {
+      name: ru ? "Профиль" : "Profile", exact: true,
+    });
+    await profiles.selectOption({ label: "Old talents" });
+    await editor.getByRole("alert").waitFor();
+    assert.equal(await btn(page, ru ? "Проверить добычу" : "Check the loot").isDisabled(), true);
+    assert.equal(await btn(editor, ru ? "Сохранить" : "Save").isDisabled(), true);
+    const stale = editor.locator('[data-ability="avatar"]');
+    assert.match(await stale.innerText(), ru ? /нет таланта/ : /talent unavailable/);
+    await btn(editor, ru ? "Кровожадность" : "Bloodthirst").click();
+    await btn(stale, ru ? /^Убрать / : /^Remove /).click();
+    assert.equal(await editor.getByRole("alert").count(), 0);
+    await btn(editor, ru ? "Стандартная" : "Default").click();
+    await profiles.selectOption({ label: ru ? "Новый профиль" : "New profile" });
     const duration = page.getByRole("spinbutton", {
       name: ru ? "Длительность, с" : "Duration, seconds",
     });
@@ -154,6 +182,7 @@ async function exercise() {
     await run(undefined);
     await btn(editor, ru ? "Приоритеты" : "Priorities").click();
 
+    assert.equal(await stale.count(), 0);
     for (const ability of await editor
       .locator("li[data-ability]")
       .evaluateAll((rows) => rows.map((row) => row.dataset.ability))) {
@@ -285,7 +314,7 @@ async function launch() {
   try {
     writeFileSync(
       pageFile,
-      template.replace(
+      template.replace("gear:[]", 'unavailableRotationButtons:["avatar"],gear:[]').replace(
         'characterSlug:"fixture"',
         'characterSlug:"eu--eversong--элкардия"',
       ),

@@ -1,6 +1,6 @@
 "use client";
 
-import {supportedPolicy} from "@/lib/wow/gear/combatPolicy";
+import {incompatibleTalents,supportedPolicy} from "@/lib/wow/gear/combatPolicy";
 import {farmRotationSwaps} from "@/lib/wow/gear/rotationSwaps";
 import {CombatComparison} from "../shared/combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
@@ -214,6 +214,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const rawPreferences = useSyncExternalStore(subscribeFarmPreferences, readPreferences, () => defaultFarmPreferences);
   const preferencesHydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
   const settings = useMemo(() => JSON.parse(rawPreferences) as GearFarmSettings, [rawPreferences]);
+  const invalidRotation = incompatibleTalents(settings.combatPolicy,undefined,snapshot?.unavailableRotationButtons);
   const [previous,setPrevious] = useState<ReturnType<typeof parseFarmScope>>();
   const [invalidBudget, setInvalidBudget] = useState(false);
   const selected = settings.selectedSlots ?? [];
@@ -260,6 +261,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const choice = original?.alternatives && picked?.scope === scope ? picked.key : undefined;
   const completed = original && original.alternatives && choice ? {...original,plan:original.alternatives[choice]} : original;
   const search = (next: GearFarmSettings) => {
+    if (incompatibleTalents(next.combatPolicy,undefined,snapshot?.unavailableRotationButtons)) return;
     setOpened(undefined);
     const updated = parseFarmScope({...next,characterSlug,profileKey:snapshotKey,locale:ru?"ru":"en"});
     intent.current = farmScopeKey(updated);
@@ -306,7 +308,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
             writeFarmPreferences(preferenceKey,{...previous,selectedSlots:previous.selectedSlots ?? [...auctionGearSlots]});
           }}>{ru?"Последний подбор":"Last search"}</button>}
         {canCancel ? <button type="button" className={tools.quiet} disabled={current?.cancelling} onClick={() => void active.current?.cancel()}>{current?.cancelling ? c.cancelling : c.cancel}</button> : null}
-        <AtlasButton className={tools.findGear} variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || !selected.length || invalidBudget || noSources} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</AtlasButton>
+        <AtlasButton className={tools.findGear} variant="primary" type="button" onClick={() => void (current?.recoverable ? active.current?.recover() : active.current?.start())} disabled={running || invalidRotation || !selected.length || invalidBudget || noSources} icon={running ? <LoaderCircle className={tools.spin} aria-hidden="true" /> : <Search aria-hidden="true" />}>{running ? current?.initializing ? c.recovering : c.searching : current?.recoverable ? c.retry : c.start}</AtlasButton>
       </div>
     </div>
     {running && <div className={tools.status}>
@@ -336,7 +338,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
         <AtlasValyroSelect native value={String(targets)} options={Array.from({length:8},(_,i)=>({label:String(i+1),value:String(i+1)}))}
           onValueChange={value=>changeSettings({...settings,targets:Number(value)})}/></label>}
     </fieldset>}
-    {supportedPolicy("retail",snapshot?.specialization.slug)&&<CombatEditor spec={snapshot?.specialization.slug} key={"rotation:"+preferenceKey} edition="retail" signedIn character={characterSlug}
+    {supportedPolicy("retail",snapshot?.specialization.slug)&&<CombatEditor unavailable={snapshot?.unavailableRotationButtons} spec={snapshot?.specialization.slug} key={"rotation:"+preferenceKey} edition="retail" signedIn character={characterSlug}
       ru={ru} locked={canCancel} encounter={{scenario,fightLengthSeconds,targets}} combatPolicy={settings.combatPolicy}
       onChange={next=>changeSettings({...settings,...next.encounter,combatPolicy:next.combatPolicy})}/>}
     <FarmImport key={preferenceKey} character={characterSlug} importId={settings.importId} ru={ru} disabled={canCancel}
