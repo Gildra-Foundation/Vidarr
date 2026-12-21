@@ -1,0 +1,24 @@
+--- a/sim/expressions.cpp
++++ b/sim/expressions.cpp
+@@ -1473,0 +1474,18 @@
++#include "logic.hpp"
++struct compiled_rotation_t final : expr_t {
++  std::unique_ptr<expr_t> source;
++  rotation_program<expr_t> plan;
++  static int classify(expr_t* n) {
++    if(dynamic_cast<expression::logical_and_t*>(n))return 1;
++    if(dynamic_cast<expression::logical_or_t*>(n))return 2;
++    return 0;
++  }
++  explicit compiled_rotation_t(std::unique_ptr<expr_t> root)
++    : expr_t("compiled rotation"),source(std::move(root)) {
++    plan.compile(source.get(),classify,
++      [](expr_t* n){return static_cast<expression::binary_base_t*>(n)->left.get();},
++      [](expr_t* n){return static_cast<expression::binary_base_t*>(n)->right.get();});
++  }
++  double evaluate() override {return plan.run();}
++};
++
+@@ -1490,0 +1509,2 @@
++  if (!analyze_further && expression && compiled_rotation_t::classify(expression.get()))
++    expression=std::make_unique<compiled_rotation_t>(std::move(expression));

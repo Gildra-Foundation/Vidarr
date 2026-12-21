@@ -26,7 +26,8 @@ def digest(obj):
 class Meter(CombatPool):
     """Keep CombatPool's seed offsets, sample reuse, odd batch splitting and pipe count."""
 
-    def __init__(self, binary):
+    def __init__(self, binary, ledger=None):
+        self.ledger = ledger
         super().__init__(binary)
         self.records = []
         self.calls = Counter()
@@ -42,6 +43,9 @@ class Meter(CombatPool):
         start = time.perf_counter()
         answers = super().score_many(requests)
         self.elapsed[self.stage] += time.perf_counter() - start
+        if self.ledger is not None:
+            for request, values in zip(requests, answers, strict=True):
+                self.ledger.record(request, values)
         self.fights[self.stage] += sum(map(len, answers))
         self.calls.update(map(len, answers))
         self.records.append((key, digest(answers)))
@@ -75,12 +79,12 @@ def combat_cpu():
     return usage.ru_utime+usage.ru_stime
 
 
-def trial(args, profile, catalog, snapshot, cache, trace=None):
+def trial(args, profile, catalog, snapshot, cache, trace=None, ledger=None):
     before = combat_cpu()
     start = time.perf_counter()
     book = market_book(snapshot, catalog, args.enhanced, encoded=args.encoded)
     ready = time.perf_counter()
-    with Meter(args.binary) as engine:
+    with Meter(args.binary, ledger) as engine:
         result = run(engine, profile, catalog, book, house_faction={111: 1, 113: 2}[snapshot["house"]],
                      budget=args.gold * 10_000, direct_small=True, mode=args.mode, weight_cache=cache,
                      slots=args.slots, publish=engine.update)
@@ -91,7 +95,10 @@ def trial(args, profile, catalog, snapshot, cache, trace=None):
             "domainExhausted", "candidatesPerSlot", "cut32", "cut100")
     leaders = {key: {k: row[k] for k in ("dps","copper","gain","gainStandardError","gainPerGold")}
                for key in ("bestDps","bestValue") if (row:=result.get(key))}
-    return dict(combatCpu=round(combat_cpu()-before,4),leaders=leaders,result=digest([result[k] for k in keys]), samples=digest(engine.records),
+    if args.mode == "full" and not result["domainExhausted"]:
+        raise ValueError("Incomplete full search")
+    return dict(domainSize=result["domainSize"], exhausted=result["domainExhausted"],
+                visited=result["visited"], scored=result["scored"], combatCpu=round(combat_cpu()-before,4),leaders=leaders,result=digest([result[k] for k in keys]), samples=digest(engine.records),
                 batches=len(engine.records), series={str(n):count for n,count in engine.calls.items()},
                 marketSeconds=round(ready-start, 4), totalSeconds=round(end-start, 4),
                 stages={k: round(v, 4) for k, v in engine.elapsed.items()},

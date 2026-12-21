@@ -1,0 +1,101 @@
+--- a/sim/core/apl_action.go
++++ b/sim/core/apl_action.go
+@@ -319 +319 @@
+-	value   APLValue
++	value   interface{ GetBool(*Simulation) bool }
+@@ -338 +338 @@
+-		action.branches = append(action.branches, auctionBranch{expr, yes, no})
++		action.branches = append(action.branches, auctionBranch{bindLeaf(expr), yes, no})
+@@ -363,0 +364,92 @@
++}
++
++type boundCheck func(*Simulation) bool
++
++func (f boundCheck) GetBool(sim *Simulation) bool { return f(sim) }
++func bindLeaf(v APLValue) interface{ GetBool(*Simulation) bool } {
++	c, ok := v.(*APLValueCompare)
++	if !ok {
++		return v
++	}
++	rhs, ok := c.rhs.(*APLValueConst)
++	if !ok {
++		return v
++	}
++	switch lhs := c.lhs.(type) {
++	case *APLValueNumberTargets:
++		switch c.op {
++		case proto.APLValueCompare_OpEq:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) == rhs.GetInt(sim) })
++		case proto.APLValueCompare_OpNe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) != rhs.GetInt(sim) })
++		case proto.APLValueCompare_OpLt:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) < rhs.GetInt(sim) })
++		case proto.APLValueCompare_OpLe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) <= rhs.GetInt(sim) })
++		case proto.APLValueCompare_OpGt:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) > rhs.GetInt(sim) })
++		case proto.APLValueCompare_OpGe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) >= rhs.GetInt(sim) })
++		}
++	case *APLValueCurrentRage:
++		switch c.op {
++		case proto.APLValueCompare_OpEq:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetFloat(sim) == rhs.GetFloat(sim) })
++		case proto.APLValueCompare_OpNe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetFloat(sim) != rhs.GetFloat(sim) })
++		case proto.APLValueCompare_OpLt:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetFloat(sim) < rhs.GetFloat(sim) })
++		case proto.APLValueCompare_OpLe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetFloat(sim) <= rhs.GetFloat(sim) })
++		case proto.APLValueCompare_OpGt:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetFloat(sim) > rhs.GetFloat(sim) })
++		case proto.APLValueCompare_OpGe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetFloat(sim) >= rhs.GetFloat(sim) })
++		}
++	case *APLValueRemainingTime:
++		switch c.op {
++		case proto.APLValueCompare_OpEq:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) == rhs.GetDuration(sim) })
++		case proto.APLValueCompare_OpNe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) != rhs.GetDuration(sim) })
++		case proto.APLValueCompare_OpLt:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) < rhs.GetDuration(sim) })
++		case proto.APLValueCompare_OpLe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) <= rhs.GetDuration(sim) })
++		case proto.APLValueCompare_OpGt:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) > rhs.GetDuration(sim) })
++		case proto.APLValueCompare_OpGe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) >= rhs.GetDuration(sim) })
++		}
++	case *APLValueAuraRemainingTime:
++		switch c.op {
++		case proto.APLValueCompare_OpEq:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) == rhs.GetDuration(sim) })
++		case proto.APLValueCompare_OpNe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) != rhs.GetDuration(sim) })
++		case proto.APLValueCompare_OpLt:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) < rhs.GetDuration(sim) })
++		case proto.APLValueCompare_OpLe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) <= rhs.GetDuration(sim) })
++		case proto.APLValueCompare_OpGt:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) > rhs.GetDuration(sim) })
++		case proto.APLValueCompare_OpGe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetDuration(sim) >= rhs.GetDuration(sim) })
++		}
++	case *APLValueAuraNumStacks:
++		switch c.op {
++		case proto.APLValueCompare_OpEq:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) == rhs.GetInt(sim) })
++		case proto.APLValueCompare_OpNe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) != rhs.GetInt(sim) })
++		case proto.APLValueCompare_OpLt:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) < rhs.GetInt(sim) })
++		case proto.APLValueCompare_OpLe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) <= rhs.GetInt(sim) })
++		case proto.APLValueCompare_OpGt:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) > rhs.GetInt(sim) })
++		case proto.APLValueCompare_OpGe:
++			return boundCheck(func(sim *Simulation) bool { return lhs.GetInt(sim) >= rhs.GetInt(sim) })
++		}
++	}
++	return v

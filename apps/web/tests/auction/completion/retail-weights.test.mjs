@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import { gearNumbers } from "../../../lib/wow/auctionGearCore.ts";
 import { directRatingHint } from "../../../lib/wow/auctionEnhancementCatalog.ts";
 import { talentSpecThemes } from "../../../lib/talentSpecThemes.ts";
 import { auctionWeightEstimator, orderWeightedOffers } from "../../../lib/wow/auctionGearWeights.ts";
@@ -259,4 +260,44 @@ test("direct component hints use the pinned scaling cap and separate gem and enc
   assert.deepEqual(directRatingHint("enchant", 8020), [0, 22, 0, 0]);
   assert.equal(directRatingHint("gem", 8020), undefined);
   assert.equal(directRatingHint("enchant", 0), undefined);
+});
+
+test("level 90 Fury uses measured DBC knees without the unstable pair correction",()=>{
+  const slopes={strength:[1,1],crit_rating:[1,1],haste_rating:[1,.9],mastery_rating:[1,1],versatility_rating:[1,1]};
+  const rows=[[0,75,-75,0,0],[0,0,300,0,0],[0,75,75,0,0]];
+  const spec=themes.find(s=>s.slug==="fury-warrior");
+  const {options,weightContext,auctionWeightsV1}=fixture(spec,"strength",slopes,rows);
+  const pairResiduals=Object.fromEntries(axes.flatMap((a,i)=>axes.slice(i+1).map(b=>[a+"+"+b,i===0&&b==="haste_rating"?20:0])));
+  Object.assign(auctionWeightsV1,{pairResiduals,ratingOrigin90V1:[1000,1320,1000,1000]});
+  const wire={...measurement(1000),dpsMean:1000,auctionWeightsV1};
+  const estimator=(w=wire)=>auctionWeightEstimator(nativeGearSimulationMeasurement(w),weightContext);
+  const score=estimator();
+  // Verify the alternate signed estimator independently from rollout policy.
+  const signed=score.model.slice();
+  signed[18]=20;
+  assert.equal(gearNumbers(14,score.encode([options[0]]),signed,1)[0],995);
+  [1000,1270,1142.5].forEach((want,i)=>assert.ok(Math.abs(score(options[i])-want)<1e-9));
+  assert.equal(score.withRatings([options[0]],[0,75,0,0]),1075);
+  assert.equal(score.withRatings([options[1]],[0,21,0,0]),undefined);
+  const crossing=estimator({...wire,auctionWeightsV1:{...auctionWeightsV1,ratingOrigin90V1:[1000,1250,1000,1000]}});
+  assert.ok(Math.abs(crossing(options[1])-(1000+135*277/142))<1e-9);
+  for(const origin of [undefined,[],[1,2,-1,4],[1,2,3,NaN],[1,2,3,"4"]]){
+    const legacy=estimator({...wire,auctionWeightsV1:{...auctionWeightsV1,ratingOrigin90V1:origin}});
+    assert.deepEqual(options.map(legacy),[1000,1135,1152.5]);
+  }
+  assert.equal(estimator({...wire,engine:"SimulationCraft different"}).model.length,24);
+});
+
+test("level 90 Fire and Shadow retain signed pair corrections only on verified snapshots",()=>{
+  for (const slug of ["fire-mage","shadow-priest","outlaw-rogue"]) {
+    const spec=themes.find(s=>s.slug===slug);
+    const primary=slug==="outlaw-rogue"?"agility":"intellect";
+    const slopes=Object.fromEntries([primary,...axes].map(key=>[key,[1,1]]));
+    const {options,weightContext,auctionWeightsV1}=fixture(spec,primary,slopes,[[0,75,-75,0,0]]);
+    auctionWeightsV1.pairResiduals=Object.fromEntries(pairIndices.map(([, ,key])=>[key,20]));
+    auctionWeightsV1.ratingOrigin90V1=[1000,1000,1000,1000];
+    const wire={...measurement(1000),dpsMean:1000,auctionWeightsV1};
+    const estimate=auctionWeightEstimator(nativeGearSimulationMeasurement(wire),weightContext);
+    assert.ok(Math.abs(estimate(options)-(slug==="outlaw-rogue"?1000:995))<1e-9);
+  }
 });

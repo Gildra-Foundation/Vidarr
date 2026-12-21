@@ -1,0 +1,61 @@
+package core
+
+import (
+	"github.com/wowsims/forever/sim/core/proto"
+	"testing"
+)
+
+type sideCondition struct {
+	DefaultAPLValueImpl
+	calls  *[]int
+	id     int
+	result bool
+}
+
+func (v *sideCondition) GetBool(*Simulation) bool {
+	*v.calls = append(*v.calls, v.id)
+	return v.result
+}
+
+func TestCompiledLeaf(t *testing.T) {
+	sim := &Simulation{Environment: &Environment{}}
+	for _, op := range []proto.APLValueCompare_ComparisonOperator{
+		proto.APLValueCompare_OpEq, proto.APLValueCompare_OpNe, proto.APLValueCompare_OpLt,
+		proto.APLValueCompare_OpLe, proto.APLValueCompare_OpGe, proto.APLValueCompare_OpGt,
+	} {
+		for k := int32(-2); k < 12; k++ {
+			cmp := &APLValueCompare{op: op, lhs: &APLValueNumberTargets{}, rhs: &APLValueConst{intVal: k}}
+			a := APLAction{condition: &APLValueNot{val: cmp}}
+			a.compileBranches()
+			for _, n := range []int{0, 1, 3, 7, 10, 3, 2, 1, 0} {
+				sim.Encounter.ActiveTargets = make([]*Target, n)
+				if a.evaluateBranches(sim) == cmp.GetBool(sim) {
+					t.Fatal(op, k, n)
+				}
+			}
+			calls := []int{}
+			one := &sideCondition{calls: &calls, id: 1, result: true}
+			two := &sideCondition{calls: &calls, id: 2, result: false}
+			a.condition = &APLValueAnd{vals: []APLValue{one, cmp, two, one}}
+			a.compileBranches()
+			if a.evaluateBranches(sim) || len(calls) != 1+btoiTrace(cmp.GetBool(sim)) || calls[0] != 1 || (len(calls) > 1 && calls[1] != 2) {
+				t.Fatal(calls)
+			}
+		}
+	}
+}
+func btoiTrace(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
+}
+func BenchmarkCompileLeaf(b *testing.B) {
+	a := APLAction{condition: &APLValueNot{val: &APLValueCompare{op: proto.APLValueCompare_OpEq, lhs: &APLValueNumberTargets{}, rhs: &APLValueConst{intVal: 1}}}}
+	b.ReportAllocs()
+	for i := 0; i < b.N; i++ {
+		a.compileBranches()
+	}
+}
+func (*sideCondition) String() string           { return "side" }
+func (*sideCondition) Type() proto.APLValueType { return proto.APLValueType_ValueTypeBool }

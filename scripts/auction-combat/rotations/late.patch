@@ -1,0 +1,25 @@
+--- a/sim/core/apl_action.go
++++ b/sim/core/apl_action.go
+@@ -33 +33 @@
+-		return action.evaluateBranches(sim) && action.impl.IsReady(sim)
++		return action.evaluateBranches(sim) && !action.blockedCast(sim) && action.impl.IsReady(sim)
+@@ -35 +35 @@
+-	return (action.condition == nil || action.condition.GetBool(sim)) && action.impl.IsReady(sim)
++	return (action.condition == nil || action.condition.GetBool(sim)) && !action.blockedCast(sim) && action.impl.IsReady(sim)
+@@ -363,0 +364,16 @@
++}
++
++func (action *APLAction) blockedCast(sim *Simulation) bool {
++	cast, ok := action.impl.(*APLActionCastSpell)
++	if !ok || cast.spell == nil {
++		return false
++	}
++	spell := cast.spell
++	if spell.ExtraCastCondition != nil || spell.hasCastRequirement {
++		return false
++	}
++	/*checks*/
++	if (spell.MaxCharges != 0 && spell.charges <= 0) || spell.TimeToReady(sim) > MaxSpellQueueWindow { /*skip*/
++		return true
++	}
++	return false

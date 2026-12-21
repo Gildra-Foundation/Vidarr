@@ -19,6 +19,9 @@ type baselineKey [32]byte
 type auctionWarmup struct {
 	mu      sync.Mutex
 	cancel  context.CancelFunc
+	active  baselineKey
+	done    chan struct{}
+	joined  bool
 	next    time.Time
 	key     baselineKey
 	expires time.Time
@@ -51,6 +54,30 @@ func (w *auctionWarmup) read(key baselineKey) (batchMeasurement, *auctionStatWei
 	return batchMeasurement{}, nil
 }
 
+// Allow one foreground request to reuse its own already-running calibration.
+// The computation already holds a permit and is bounded by the preparation
+// timeout. All unrelated requests retain normal foreground preemption.
+func (w *auctionWarmup) readOrJoin(ctx context.Context, key baselineKey) (batchMeasurement, *auctionStatWeights) {
+	w.mu.Lock()
+	if w.key == key && time.Now().Before(w.expires) {
+		defer w.mu.Unlock()
+		return w.result, w.weights
+	}
+	done := w.done
+	if done == nil || w.active != key || w.joined || ctx.Err() != nil {
+		w.mu.Unlock()
+		return batchMeasurement{}, nil
+	}
+	w.joined = true
+	w.mu.Unlock()
+	select {
+	case <-done:
+		return w.read(key)
+	case <-ctx.Done():
+		return batchMeasurement{}, nil
+	}
+}
+
 // Admission is serialized with the foreground fast path. No speculative waiter
 // or extra engine process is allowed. All roles share these same permits.
 func (e *SimCEngine) prepareBaseline(ctx context.Context, key baselineKey, input SimulationInput) bool {
@@ -72,12 +99,15 @@ func (e *SimCEngine) prepareBaseline(ctx context.Context, key baselineKey, input
 	}
 	ctx, cancel := context.WithTimeout(ctx, 12*time.Second)
 	w.cancel = cancel
+	w.active, w.done, w.joined = key, make(chan struct{}), false
 	w.next = now.Add(30 * time.Second)
 	w.mu.Unlock()
 	defer func() {
 		w.mu.Lock()
 		cancel()
 		w.cancel = nil
+		close(w.done)
+		w.done = nil
 		e.release()
 		w.mu.Unlock()
 	}()
@@ -101,7 +131,7 @@ func handleAuctionWarmup(w http.ResponseWriter, r *http.Request, engine Simulati
 				if native.prepareBaseline(r.Context(), key, input) {
 					w.Header().Set("X-Gildra-Auction-Ready", "1")
 				}
-			} else if m, weights := native.warmup.read(key); weights != nil {
+			} else if m, weights := native.warmup.readOrJoin(r.Context(), key); weights != nil {
 				w.Header().Set("X-Gildra-Auction-Reused", "1")
 				w.Header().Set("X-Gildra-Engine", "simulationcraft")
 				httpjson.Write(w, http.StatusCreated, httpjson.PrivateNoStore, measurementResult(input, m, weights, nil))

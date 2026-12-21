@@ -16,7 +16,7 @@ def measure(binary, profile, n, capture, lean):
         return native_run(binary, profile, n, capture, lean, work)
 
 
-def native_run(binary, profile, n, capture, lean, work, *, experiment=None, skip=0, seed=None):
+def native_run(binary, profile, n, capture, lean, work, *, experiment=None, skip=0, seed=None, targets=1):
     report = Path(work)/"result.json"
     trace = Path(work)/"samples"
     trace.unlink(missing_ok=True)
@@ -29,7 +29,7 @@ def native_run(binary, profile, n, capture, lean, work, *, experiment=None, skip
         env["GILDRA_SIMC_CAPTURE"] = str(trace)
     args = [str(binary.resolve()), str(profile.resolve()), "threads=1", "profileset_work_threads=0",
             "profileset_init_threads=1", f"iterations={n}", "fixed_time=1", "vary_combat_length=0",
-            "desired_targets=1", "max_time=120", "deterministic=1", "calculate_scale_factors=0",
+            f"desired_targets={targets}", "max_time=120", "deterministic=1", "calculate_scale_factors=0",
             "report_details=0", "fight_style=Patchwerk", f"json={report},version=2,full_states=0"]
     if seed:
         args.append(f"seed={seed}")

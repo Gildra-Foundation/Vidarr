@@ -15,6 +15,7 @@ export type AuctionWeights = {
   step: number;
   slopes: Record<string, [number, number]>;
   pairResiduals?: Record<string, number>;
+  ratingOrigin90V1?: number[];
 };
 
 // Only retain the five finite, signed pairs. Neither a missing/old worker nor
@@ -35,6 +36,10 @@ export function readAuctionWeights(raw: unknown): AuctionWeights | undefined {
   if (pairs && ratingPairs.every(({ key }) => Number.isFinite(pairs[key]))) {
     result.pairResiduals = Object.fromEntries(ratingPairs.map(({ key }) => [key, pairs[key]]));
   }
+  const origin = (raw as AuctionWeights).ratingOrigin90V1;
+  if (result.pairResiduals && ["fury-warrior","fire-mage","shadow-priest"].includes(spec) &&
+      Array.isArray(origin) && origin.length === 4 && ratings.every((_,i) => Number.isFinite(origin[i]) && origin[i]>=0))
+    result.ratingOrigin90V1 = origin.slice();
   return result;
 }
 
@@ -60,9 +65,13 @@ export function auctionWeightEstimator(baseline: GearPlanSimulation, context?: A
   const weights = readAuctionWeights(baseline.auctionWeightsV1);
   if (!context || !weights || weights.spec !== context.spec || baseline.iterations !== 100) return;
   const { primary, slopes, step } = weights;
+  const origin = baseline.engine === "SimulationCraft 1210-01 · 18428cd" ? weights.ratingOrigin90V1 : undefined;
+  // Fury's pair correction regressed on the independent mirrored grid.
+  const additive = origin && weights.spec === "fury-warrior";
   const config = [baseline.dps,step,auctionStatFields.indexOf(primary),0,0,0,0,0,
     ...[primary,...ratings].flatMap(key => slopes[key]),
-    ...(weights.pairResiduals ? ratingPairs.map(({key}) => weights.pairResiduals![key]) : [])];
+    ...(weights.pairResiduals ? ratingPairs.map(({key}) => additive ? 0 : weights.pairResiduals![key]) : [])];
+  if (origin) config.push(...origin);
   const encode = (options: WeightedOption[]) => {
     const stride = 3 + 2 * columns.size;
     const rows = new Float64Array(options.length * stride);

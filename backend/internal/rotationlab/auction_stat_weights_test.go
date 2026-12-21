@@ -83,7 +83,7 @@ func TestAuctionWeightsNativeArmory(t *testing.T) {
 	for _, encounter := range []struct {
 		scenario        string
 		length, targets int
-	}{{"single-target", 60, 1}, {"aoe", 60, 5}, {"execute", 90, 1}, {"single-target", 300, 1}} {
+	}{{"single-target", 120, 1}, {"single-target", 60, 1}, {"aoe", 60, 5}, {"execute", 90, 1}, {"single-target", 300, 1}} {
 		input.Scenario, input.FightLengthSeconds, input.Targets = encounter.scenario, encounter.length, encounter.targets
 		input.auctionWeights = false
 		plain, err := engine.Simulate(context.Background(), input)
@@ -97,6 +97,12 @@ func TestAuctionWeightsNativeArmory(t *testing.T) {
 		}
 		if measured.AuctionWeights == nil || len(measured.AuctionWeights.PairResiduals) != 6 || len(measured.AuctionWeights.Slopes) != 5 || plain.DPSMean != measured.DPSMean || plain.DPSError != measured.DPSError || plain.AuctionWeights != nil {
 			t.Fatal("calibration missing or baseline changed")
+		}
+		if encounter.length != 120 && measured.AuctionWeights.RatingOrigin != nil {
+			t.Fatal("unvalidated encounter returned a rating curve")
+		}
+		if encounter.length == 120 && os.Getenv("GILDRA_EXPECT_RATINGS") == "1" && measured.AuctionWeights.RatingOrigin == nil {
+			t.Fatal("missing verified rating origin")
 		}
 		t.Logf("%s %v %v", input.Spec, encounter, measured.AuctionWeights.Slopes)
 	}
@@ -113,5 +119,31 @@ func TestAuctionWeightsNativeArmory(t *testing.T) {
 		if err != nil || leader.AuctionWeights == nil || leader.DPSMean != plain.DPSMean || leader.DPSError != plain.DPSError {
 			t.Fatalf("leader calibration changed the measured swap: %v", err)
 		}
+	}
+}
+
+func TestAuctionRatingOrigin(t *testing.T) {
+	input := SimulationInput{Spec: "fury-warrior", Scenario: "single-target", Targets: 1, FightLengthSeconds: 120}
+	raw := `{"version":"1210-01","git_revision":"18428cd","sim":{"players":[{"level":90,"collected_data":{"buffed_stats":{"stats":{"crit_rating":1007,"haste_rating":1167,"mastery_rating":1183,"versatility_rating":262}}}}]}}`
+	want := [4]float64{1007, 1167, 1183, 262}
+	for _, spec := range []string{"fury-warrior", "fire-mage", "shadow-priest"} {
+		input.Spec = spec
+		if got := auctionRatingOrigin(input, []byte(raw)); got == nil || *got != want {
+			t.Fatalf("%s origin %v", spec, got)
+		}
+	}
+	for _, bad := range []string{"{}", strings.Replace(raw, "18428cd", "different", 1), strings.Replace(raw, "90", "89", 1), strings.Replace(raw, "1183", "-1", 1), strings.Replace(raw, "crit_rating", "crit_pct", 1)} {
+		if auctionRatingOrigin(input, []byte(bad)) != nil {
+			t.Fatal("unverified rating origin")
+		}
+	}
+	input.Spec = "outlaw-rogue"
+	if auctionRatingOrigin(input, []byte(raw)) != nil {
+		t.Fatal("untested specialization")
+	}
+	input.Spec = "fury-warrior"
+	input.Targets = 3
+	if auctionRatingOrigin(input, []byte(raw)) != nil {
+		t.Fatal("different encounter")
 	}
 }

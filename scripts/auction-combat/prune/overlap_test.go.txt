@@ -1,0 +1,88 @@
+package rotationlab
+
+import (
+	"bytes"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+)
+
+func TestOverlap(t *testing.T) {
+	root := os.Getenv("P")
+	data, err := os.ReadFile(filepath.Join(root, "r-paid"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rows []struct{ Body json.RawMessage }
+	if err = json.Unmarshal(data, &rows); err != nil {
+		t.Fatal(err)
+	}
+	trace := filepath.Join(t.TempDir(), "iterations")
+	t.Setenv("GILDRA_SIMC_CAPTURE", trace)
+	t.Setenv("SIMC_CONCURRENCY", "2")
+	exe := os.Getenv("D") + "/baseline-trace"
+	engine, err := NewSimCEngine(exe, "", 750)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = engine.ConfigureAuctionBinary(exe); err != nil {
+		t.Fatal(err)
+	}
+	mux := http.NewServeMux()
+	NewWorkerHandler(engine).Register(mux)
+	call := func(warm bool) *httptest.ResponseRecorder {
+		r := httptest.NewRequest("POST", "/v1/wow/rotation/simulations", bytes.NewReader(rows[0].Body))
+		r.Header.Set("X-Gildra-Auction-Owner", strings.Repeat("a", 64))
+		r.Header.Set("X-Gildra-Auction-Weights", "1")
+		r.Header.Set("X-Gildra-Auction-Search", "1")
+		if warm {
+			r.Header.Set("X-Gildra-Auction-Prepare", "1")
+		}
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, r)
+		return w
+	}
+	fights := func() int { b, _ := os.ReadFile(trace); return bytes.Count(b, []byte("\n")) }
+	var wg sync.WaitGroup
+	wg.Add(1)
+	go func() { defer wg.Done(); call(true) }()
+	start := time.Now()
+	for fights() < 800 && time.Since(start) < 12*time.Second {
+		time.Sleep(10 * time.Millisecond)
+	}
+	before := fights()
+	if before < 800 || before >= 1700 {
+		wg.Wait()
+		t.Fatal("no overlap", before)
+	}
+	click := time.Now()
+	w := call(false)
+	wg.Wait()
+	var result SimulationResult
+	if w.Code != 201 || json.Unmarshal(w.Body.Bytes(), &result) != nil || result.AuctionWeights == nil {
+		t.Fatal(w.Code, "missing score")
+	}
+	result.ID = ""
+	out, _ := json.Marshal(result)
+	file := filepath.Join(root, "overlap-ref")
+	if raw, err := os.ReadFile(file); err == nil {
+		var ref SimulationResult
+		if json.Unmarshal(raw, &ref) != nil || !reflect.DeepEqual(ref, result) {
+			t.Fatal("changed measurement")
+		}
+	} else if os.IsNotExist(err) {
+		if err = os.WriteFile(file, out, 0600); err != nil {
+			t.Fatal(err)
+		}
+	} else {
+		t.Fatal(err)
+	}
+	t.Log("OVERLAP", before, fights(), time.Since(start).Seconds(), time.Since(click).Seconds(), w.Header().Get("X-Gildra-Auction-Reused"))
+}

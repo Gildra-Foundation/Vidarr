@@ -70,3 +70,35 @@ class PaymentTests(TestCase):
             winner=result[key]
             self.assertEqual(sum(x["copper"] for x in winner["purchases"]),winner["copper"])
             self.assertEqual([x.get("enhancement") for x in winner["purchases"]],[True])
+
+    def test_all_enchant_combinations_after_price_and_supply_changes(self):
+        from itertools import product
+        player,book,_ = market(1,100,True)
+        slots = [4,6]
+        player.owned.update([Worn(6),Worn(3,0,8491)])
+        checked = 0
+        for prices in ([(3,600,1),(6,601,1)], [(5,600,1)], [(1,602,2)]):
+            book.improvements.prices[252488] = prices
+            for budget in (3,8,9,100):
+                with gear_core.prepare(player,book,slots,budget) as job:
+                    samples = []
+                    for values in product(*(job.options[s] for s in slots)):
+                        gear = list(player.original)
+                        for s,w in zip(slots,values):
+                            gear[s] = w
+                        samples.append(tuple(gear))
+                    approved = set()
+                    for gear,invoice in zip(samples,job.receipts(samples),strict=True):
+                        self.assertEqual(invoice.valid,player.valid(gear))
+                        want = player.receipt(gear,book,budget) if invoice.valid else None
+                        if want is None:
+                            self.assertIsNone(invoice.price)
+                        else:
+                            approved.add(gear)
+                            self.assertEqual(want,(invoice.price,invoice.ids))
+                            self.assertEqual(book.improvements.payment(player,gear,book,budget,details=True),
+                                             invoice.enhancements())
+                            if len(invoice.lines) > 1:
+                                checked += 1
+                    self.assertEqual(set(job.small(job.options)),approved)
+        self.assertGreater(checked,0)

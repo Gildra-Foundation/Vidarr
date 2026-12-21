@@ -279,8 +279,8 @@ def calibration_key(player,fields):
                       WEIGHT_SEEDS,WEIGHT_STEPS,WEIGHT_ITERATIONS)
 
 
-def probe_engine(scorer,cache,key,fields,*,writing=False):
-    return Probes(scorer,cache,key,fields,WEIGHT_SEEDS,WEIGHT_STEPS,WEIGHT_ITERATIONS,writing=writing)
+def probe_engine(scorer,cache,key,fields,*,writing=False,bases=None):
+    return Probes(scorer,cache,key,fields,WEIGHT_SEEDS,WEIGHT_STEPS,WEIGHT_ITERATIONS,writing=writing,bases=bases)
 
 
 def precalculate(scorer,document,catalog,primary,cache,weapons):
@@ -291,9 +291,10 @@ def precalculate(scorer,document,catalog,primary,cache,weapons):
     if weapons:
         groups.append((digest+":weapon-dps-v1",WEAPON_FIELDS,weapon_perturb))
     executed = 0
+    bases = {}
     for key,fields,add in groups:
         if cache.get_weights(key) is None:
-            measured = probe_engine(scorer,cache,key,fields,writing=True)
+            measured = probe_engine(scorer,cache,key,fields,writing=True,bases=bases)
             _,details = slopes(measured,player.request,fields=fields,add=add)
             cache.put_weights(key,details)
             executed += measured.executed
@@ -377,8 +378,9 @@ def _search(scorer, document, request, player, book, budget, native, options, st
         details = weight_cache.get_weights(digest) if weight_cache else None
         status["weightsReused"] = details is not None
         status["weightFightsReplayed"] = 0
+        bases = {}
         if details is None:
-            measured = probe_engine(scorer,weight_cache,digest,fields)
+            measured = probe_engine(scorer,weight_cache,digest,fields,bases=bases)
             if native:
                 weights,details,errors = (slopes(measured,player.request,weight_progress,fields,with_errors=True)
                                          if fields else ({},[],{}))
@@ -403,7 +405,7 @@ def _search(scorer, document, request, player, book, budget, native, options, st
             status["weaponWeightsReused"] = hand_rows is not None
             if hand_rows is None:
                 event("weaponWeights")
-                hands = probe_engine(scorer,weight_cache,key,WEAPON_FIELDS)
+                hands = probe_engine(scorer,weight_cache,key,WEAPON_FIELDS,bases=bases)
                 hand_weights,hand_rows = slopes(hands,player.request,fields=WEAPON_FIELDS,add=weapon_perturb)
                 status["weightFightsReplayed"] += hands.reused
                 if weight_cache:
@@ -425,8 +427,8 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                 completed = 0 if status["weightsReused"] else len(fields)*len(WEIGHT_STEPS)*len(WEIGHT_SEEDS)
                 status.update(weightsDone=completed+done,weightsTotal=completed+total)
                 event("weights")
-            model,key,reused = stat_corners.calibrate(
-                scorer,player.request,axes,digest,weight_cache,corner_progress)
+            model,key,reused,corner_cost = stat_corners.calibrate(
+                scorer,player.request,axes,digest,weight_cache,corner_progress,with_cost=True)
             def curve_progress(done,total):
                 corner_progress(len(model.means)+done,len(model.means)+total)
             curves,curve_key,curve_reused,cost = stat_curves.calibrate(
@@ -442,7 +444,7 @@ def _search(scorer, document, request, player, book, budget, native, options, st
                           statCurves=[dict(c.record(),stat=stat_corners.NAMES[c.stat],applied=active,
                                            observedBreakpoints=knots) for c,(active,knots) in zip(curves,labels,strict=True)])
             status.update(cornerProfile=key,cornersReused=reused,
-                          cornerFights=0 if reused else len(model.means)*stat_corners.CORNER_FIGHTS,
+                          cornerFights=corner_cost,
                           cornerWeights=[dict(stat=stat_corners.NAMES[i],low=lo,high=hi,dpsPerUnit=fitted[i])
                                          for i,lo,hi in axes])
 

@@ -1,0 +1,47 @@
+package core
+
+import (
+	"testing"
+	"time"
+)
+
+func TestCompiledLeafSkip(t *testing.T) {
+	sim := &Simulation{Environment: &Environment{}}
+	unit := &Unit{}
+	var cd, shared Timer
+	spell := &Spell{Unit: unit}
+	spell.CD.Timer = &cd
+	spell.SharedCD.Timer = &shared
+	a := APLAction{impl: &APLActionCastSpell{spell: spell}, spell: spell}
+	a.compileBranches()
+	for _, now := range []time.Duration{0, time.Minute, -time.Second, 0} {
+		sim.CurrentTime = now
+		for _, x := range []time.Duration{0, MaxSpellQueueWindow, MaxSpellQueueWindow + 1, MaxSpellQueueWindow - 1, 0} {
+			for _, y := range []time.Duration{0, MaxSpellQueueWindow + 1, 0} {
+				cd = Timer(now + x)
+				shared = Timer(now + y)
+				expected := x > MaxSpellQueueWindow || y > MaxSpellQueueWindow
+				if a.blockedCast(sim) != expected {
+					t.Fatal(now, x, y)
+				}
+				spell.hasCastRequirement = true
+				if a.blockedCast(sim) {
+					t.Fatal("requirement")
+				}
+				spell.hasCastRequirement = false
+				spell.ExtraCastCondition = func(*Simulation, *Unit) bool { return false }
+				if a.blockedCast(sim) {
+					t.Fatal("class hook")
+				}
+				spell.ExtraCastCondition = nil
+			}
+		}
+	}
+	calls := []int{}
+	a.condition = &sideCondition{calls: &calls, id: 7, result: false}
+	a.compileBranches()
+	cd = Timer(MaxSpellQueueWindow + 1)
+	if a.IsReady(sim) || len(calls) != 1 {
+		t.Fatal("side effect")
+	}
+}

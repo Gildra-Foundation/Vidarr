@@ -1,0 +1,44 @@
+--- a/sim/core/apl_action.go
++++ b/sim/core/apl_action.go
+@@ -319,2 +319,3 @@
+-	value   APLValue
+-	yes, no int
++	value           APLValue
++	yes, no         int
++	onTrue, onFalse *auctionBranch
+@@ -338 +339 @@
+-		action.branches = append(action.branches, auctionBranch{expr, yes, no})
++		action.branches = append(action.branches, auctionBranch{value: expr, yes: yes, no: no})
+@@ -342,0 +344,11 @@
++var auctionSuccess auctionBranch
++
++func (action *APLAction) edge(i int) *auctionBranch {
++	if i == -1 {
++		return &auctionSuccess
++	}
++	if i == -2 {
++		return nil
++	}
++	return &action.branches[i]
++}
+@@ -349,0 +362,5 @@
++		for i := range action.branches {
++			b := &action.branches[i]
++			b.onTrue = action.edge(b.yes)
++			b.onFalse = action.edge(b.no)
++		}
+@@ -354,3 +371,2 @@
+-	i := len(action.branches) - 1
+-	for i >= 0 {
+-		op := &action.branches[i]
++	op := &action.branches[len(action.branches)-1]
++	for op != nil && op != &auctionSuccess {
+@@ -358 +374 @@
+-			i = op.yes
++			op = op.onTrue
+@@ -360 +376 @@
+-			i = op.no
++			op = op.onFalse
+@@ -363 +379 @@
+-	return i == -1
++	return op != nil

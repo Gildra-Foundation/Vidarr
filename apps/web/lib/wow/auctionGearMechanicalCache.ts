@@ -9,6 +9,9 @@ import { auctionMissiveComparison, auctionNativeItemOptions, ignoresItemContext 
 import { auctionMeasurementContract, type SimcGearChange } from "./gearSimulation";
 
 const ttlMs = 15 * 60_000;
+// Cover an hourly auction refresh with some scheduling margin. Price
+// and stock checks have their own freshness contract outside this LRU.
+const privateScoreTtlMs = 90 * 60_000;
 const maximum = 4096;
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical);
@@ -541,7 +544,8 @@ export function auctionGearMechanicalKey(profileFingerprint: string, request: {
     ownedMidnightGems90: midnight?.signature, mixedJewelryGemColors90: jewelry?.gemColors, actionListMode: "native", version: 2, measurementContract: auctionMeasurementContract }))).digest("hex");
 }
 
-export function createAuctionGearMechanicalCache(now = Date.now, capacity = maximum, lifetime = ttlMs) {
+export function createAuctionGearMechanicalCache(now = Date.now, capacity = maximum, lifetime?: number) {
+  let anonymous = 0;
   const entries = new Map<string, { expiresAt: number; simulation: GearPlanSimulation }>();
   return {
     get(key: string, verifiedEngine: string) {
@@ -557,8 +561,20 @@ export function createAuctionGearMechanicalCache(now = Date.now, capacity = maxi
           !Number.isFinite(simulation.dpsError) || simulation.dpsError < 0 || simulation.confidence !== 95 ||
           !Number.isSafeInteger(simulation.iterations) || simulation.iterations <= 0) return;
       const id = `${simulation.engine}:${key}`;
-      entries.delete(id); entries.set(id, { expiresAt: now() + lifetime, simulation: { ...simulation } });
+      const pinned = key.startsWith("owner:") && simulation.engine === "SimulationCraft 1210-01 · 18428cd" &&
+        [32,100,750].includes(simulation.iterations);
+      const ttl = lifetime ?? (pinned ? privateScoreTtlMs : ttlMs);
+      entries.delete(id); entries.set(id, { expiresAt: now() + ttl, simulation: { ...simulation } });
       while (entries.size > capacity) entries.delete(entries.keys().next().value!);
+    },
+    // Keep a single bounded LRU. A context without verified ownership
+    // (including a restored checkpoint) may only reuse its own measurements.
+    scoped(owner?: string) {
+      const prefix = owner ? "owner:" + createHash("sha256").update(owner).digest("hex") + ":" : "local:" + (++anonymous) + ":";
+      return {
+        get: (key: string, engine: string) => this.get(prefix + key, engine),
+        set: (key: string, result: GearPlanSimulation) => this.set(prefix + key, result),
+      };
     },
     clear() { entries.clear(); },
   };

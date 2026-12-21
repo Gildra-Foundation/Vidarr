@@ -36,7 +36,7 @@ def main():
     args = parser.parse_args()
     mismatch = False
     for i, profile in enumerate(args.profiles):
-        for start,end,seed in [(32,100,None),(32,100,816227),(100,750,None)]:
+        for start,end,seed in [(16,32,None),(16,32,816227),(32,100,None),(32,100,816227),(100,750,None)]:
             if args.quick_only and end==750:
                 continue
             for row in evaluate(args.binary,profile,start,end,seed):

@@ -11,6 +11,9 @@ const root=fileURLToPath(new URL("../",import.meta.url));
 const web=join(root,"../../apps/web");
 const work=mkdtempSync(join(tmpdir(),"retail-gear-"));
 const cases=[
+  ["weights","fraction.min(1.).copysign(x)","fraction.min(1.)","completion/retail-weights"],
+  ["weights","(40., 39.)","(40., 40.)","completion/retail-weights"],
+  ["weights","x.abs() > 320.","x.abs() > 420.","completion/retail-weights"],
   ["enhancements","v.total_cmp(&offsets[low])","v.total_cmp(&offsets[high])","rust/pruning-order"],
   ["jewelry","new_left == left","new_left != left","rust/jewelry-permutations"],
   ["retail","if x > y && y > 0.","if x >= y && y > 0.","rust/traversal"],

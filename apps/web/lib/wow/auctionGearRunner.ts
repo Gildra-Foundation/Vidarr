@@ -1196,6 +1196,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
   const fingerprint = auctionGearProfileFingerprint(armory);
   const metrics = metricsFor(armory);
   const transport = createAuctionNativeTransport(metrics, owner);
+  const scoreCache = auctionGearMechanicalCache.scoped(owner);
   const pending = new Set<{ engine: string; cacheKey: string; equivalentKey?: string; armorKey?: string; signal: AbortSignal; result: Promise<GearPlanSimulation> }>();
   const prepareScore = (selections: AuctionGearOption[], ownedChanges?: readonly OwnedAuctionGearChange[], mode?: "finalist" | "certified-candidate" | "quick-probe", physicalScore = false, furyLeechEngine?: string) => {
     const prepared = prepareGearLoadout({ selections, equipment: armory.equipment, loadout, specId });
@@ -1231,7 +1232,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
     // breaking. Only the physical simulation cache can share this extra proof.
     const { prepared, verifiedEngine, scoreChanges, request, cacheKey } = prepareScore(selections, ownedChanges, mode, true, furyLeechEngine);
     const equipment = ownedChanges?.length ? applyOwnedAuctionGearChanges(prepared.equipment, ownedChanges) : prepared.equipment;
-    const exact = verified ? auctionGearMechanicalCache.get(cacheKey, verifiedEngine) : undefined;
+    const exact = verified ? scoreCache.get(cacheKey, verifiedEngine) : undefined;
     let equivalentKey: string | undefined;
     // A bare substitution can span different socket or suffix programs only
     // while all the purchased items are bare. Keep the native precision in
@@ -1257,14 +1258,14 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
         equivalentKey = auctionGearMechanicalKey(fingerprint, { ...request, gearChanges: [{ appliedStats: proof }, ...customized] });
       }
     }
-    if (exact && equivalentKey) auctionGearMechanicalCache.set(equivalentKey, exact);
-    const cached = exact ?? (verified && equivalentKey ? auctionGearMechanicalCache.get(equivalentKey, verifiedEngine) : undefined);
+    if (exact && equivalentKey) scoreCache.set(equivalentKey, exact);
+    const cached = exact ?? (verified && equivalentKey ? scoreCache.get(equivalentKey, verifiedEngine) : undefined);
     if (cached) { metrics.cacheHit(); return cached; }
     const armorScore = () => {
       if (verified && mode === "finalist" && ownedChanges?.length) {
         for (const mask of observedArmorMasks) {
           const key = armorScoreKey(selections, ownedChanges, mask, cacheKey);
-          const measured = key && auctionGearMechanicalCache.get(key, verifiedEngine);
+          const measured = key && scoreCache.get(key, verifiedEngine);
           if (measured) return measured;
         }
       }
@@ -1321,15 +1322,15 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
       if ((catalogEngine && simulation.engine !== catalogEngine) ||
           (measuredEngine && simulation.engine !== measuredEngine) ||
           (share && simulation.engine !== verifiedEngine)) throw new Error("simulation_version_changed");
-      auctionGearMechanicalCache.set(cacheKey, simulation);
-      if (equivalentKey && simulation.engine === verifiedEngine) auctionGearMechanicalCache.set(equivalentKey, simulation);
+      scoreCache.set(cacheKey, simulation);
+      if (equivalentKey && simulation.engine === verifiedEngine) scoreCache.set(equivalentKey, simulation);
       if (mode === "finalist" && ownedBatch && verifiedEngine === simulation.engine && result && typeof result === "object") {
         if ("unreadArmorRatingsV1" in result) {
           const mask = result.unreadArmorRatingsV1;
           if (typeof mask === "number" && Number.isInteger(mask) && mask > 0 && mask <= 7 && ignoresItemContext(verifiedEngine)) {
             const key = armorScoreKey(selections, ownedBatch.changes, mask);
             if (key) {
-              auctionGearMechanicalCache.set(key, simulation);
+              scoreCache.set(key, simulation);
               observedArmorMasks.add(mask);
             }
           }
@@ -1337,7 +1338,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
           const boot = ownedBatch.changes.find(edit => edit.slotType === "FEET");
           for (const enchantId of equivalentBootEnchants(boot?.enchantId, result.equivalentBootRatingsV1, verifiedEngine)) {
             const other = ownedBatch.changes.map(edit => edit === boot ? { ...edit, enchantId } : edit);
-            auctionGearMechanicalCache.set(finalistKey(selections, other), simulation);
+            scoreCache.set(finalistKey(selections, other), simulation);
           }
         }
       }

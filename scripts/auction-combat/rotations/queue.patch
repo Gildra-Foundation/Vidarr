@@ -1,0 +1,14 @@
+--- a/action/action.cpp
++++ b/action/action.cpp
+@@ -22,0 +23 @@
++#include "available.hpp"
+@@ -2634,4 +2635,5 @@
+-  if ( !cooldown->is_ready() )
+-    return false;
+-
+-  if ( internal_cooldown->down() )
++  if (&cooldown->sim!=sim || &internal_cooldown->sim!=sim) {
++    if (!cooldown->is_ready() || internal_cooldown->down()) return false;
++  } else if (!available(sim->current_time(),cooldown->ready,internal_cooldown->ready,
++                 cooldown->action && cooldown->player,
++                 [this] {return cooldown->player->cooldown_tolerance();}))

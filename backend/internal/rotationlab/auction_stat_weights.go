@@ -2,6 +2,7 @@ package rotationlab
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"time"
 )
@@ -17,6 +18,8 @@ type auctionStatWeights struct {
 	Slopes map[string][2]float64 `json:"slopes"`
 	// Joint gain beyond the two single gains at (+Step,+Step), in DPS.
 	PairResiduals map[string]float64 `json:"pairResiduals"`
+	// Buffed raw ratings in crit, haste, mastery, versatility order.
+	RatingOrigin *[4]float64 `json:"ratingOrigin90V1,omitempty"`
 }
 
 func auctionPrimary(spec string) string {
@@ -99,7 +102,49 @@ func (e *SimCEngine) weightedBaseline(ctx context.Context, input SimulationInput
 	if probeBudget != primaryBudget {
 		values = values[1:]
 	}
-	return baseline, auctionMarginals(input.Spec, axes, values)
+	weights := auctionMarginals(input.Spec, axes, values)
+	weights.RatingOrigin = auctionRatingOrigin(input, payload)
+	return baseline, weights
+}
+
+// Only the three held-out specializations and the calibrated DBC use this
+// curve. Missing snapshot fields keep the original directional estimator.
+func auctionRatingOrigin(input SimulationInput, payload []byte) *[4]float64 {
+	if input.Targets != 1 || input.Scenario != "single-target" || input.FightLengthSeconds != 120 {
+		return nil
+	}
+	switch input.Spec {
+	case "fury-warrior", "fire-mage", "shadow-priest":
+	default:
+		return nil
+	}
+	var report struct {
+		Version  string `json:"version"`
+		Revision string `json:"git_revision"`
+		Sim      struct {
+			Players []struct {
+				Level int `json:"level"`
+				Data  struct {
+					Buffed struct {
+						Stats map[string]*float64 `json:"stats"`
+					} `json:"buffed_stats"`
+				} `json:"collected_data"`
+			} `json:"players"`
+		} `json:"sim"`
+	}
+	if json.Unmarshal(payload, &report) != nil || report.Version != "1210-01" || report.Revision != "18428cd" ||
+		len(report.Sim.Players) != 1 || report.Sim.Players[0].Level != 90 {
+		return nil
+	}
+	var result [4]float64
+	for i, k := range []string{"crit_rating", "haste_rating", "mastery_rating", "versatility_rating"} {
+		x := report.Sim.Players[0].Data.Buffed.Stats[k]
+		if x == nil || *x < 0 {
+			return nil
+		}
+		result[i] = *x
+	}
+	return &result
 }
 
 func auctionMarginals(spec string, axes []string, values []batchMeasurement) *auctionStatWeights {

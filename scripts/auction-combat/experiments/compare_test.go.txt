@@ -1,0 +1,31 @@
+package core
+
+import (
+	"github.com/wowsims/forever/sim/core/proto"
+	"testing"
+)
+
+func TestAuctionCompare(t *testing.T) {
+	var rot APLRotation
+	for _, xs := range [][]string{{"false", "true"}, {"-3", "0", "12"}, {"NaN", "-0.1", "0.1"}, {"-1s", "0s", "2s"}, {"abc", "def"}} {
+		for i, a := range xs {
+			for j, b := range xs {
+				l := rot.newValueConst(&proto.APLValueConst{Val: a}, nil)
+				r := rot.newValueConst(&proto.APLValueConst{Val: b}, nil)
+				for op := 0; op < 8; op++ {
+					v := APLValueCompare{lhs: l, rhs: r, op: proto.APLValueCompare_ComparisonOperator(op)}
+					want := []bool{false, i == j, i != j, i < j, i <= j, i > j, i >= j, false}[op]
+					if a == "NaN" || b == "NaN" {
+						want = op == 2
+					}
+					if l.Type() == proto.APLValueType_ValueTypeBool && op > 2 {
+						want = false
+					}
+					if v.GetBool(nil) != want {
+						t.Fatalf("%s %d %s want %t", a, op, b, want)
+					}
+				}
+			}
+		}
+	}
+}

@@ -9,6 +9,12 @@ import tempfile
 CORE = Path(__file__).resolve().parents[1]
 SUITE = CORE.parents[1] / "scripts" / "forever-auction"
 CASES = (
+    ("forever.rs", "scrolls[k] = count - owned;", "scrolls[k] = count;",
+     "test_rust_payments.PaymentTests.test_all_enchant_combinations_after_price_and_supply_changes"),
+    ("forever.rs", "goods[pos].1 += count;", "goods[pos].1 = count;",
+     "test_rust_payments.PaymentTests.test_all_enchant_combinations_after_price_and_supply_changes"),
+    ("forever.rs", "upgrades.saturating_sub(spare)", "upgrades",
+     "test_rust_payments.PaymentTests.test_all_enchant_combinations_after_price_and_supply_changes"),
     ("forever.rs", "if total > self.budget {", "if total >= self.budget {",
      "test_retail_features.Parity.test_enhancements_on_owned_and_bought_gear_share_stock_and_budget"),
     ("forever.rs", "if g[15] != 0 &&", "if false &&",
