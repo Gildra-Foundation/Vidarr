@@ -2,6 +2,12 @@
 
 Подбор экипировки для WoW Retail и Forever. Основа — [Gildra master за 21 декабря 2026 года](https://github.com/Gildra-Foundation/Gildra/tree/f65e491d19790a21199a5501722d1d8be1df0347). [Сверка веток и истории](reports/history/README.md) · [Ротации и измерения](docs/gildra-engine/2026-12-21-rotations.md) · [Архив исходников](https://github.com/Gildra-Foundation/Vidarr/tree/history/gear-picker).
 
+## Лицензия
+
+Проект в целом и новые авторские изменения распространяются по [GNU AGPLv3](LICENSE) (только версия 3). Если вы изменили программу и пользователи взаимодействуют с ней по сети, предложите им заметную бесплатную ссылку на полный соответствующий исходный код вашей версии (§ 13). При распространении копий соблюдайте §§ 4–6.
+
+Прежние права MIT сохраняются для ранее опубликованного под MIT кода. Условия для сторонних компонентов и игровых материалов указаны в [NOTICE](NOTICE).
+
 ## Автономный запуск
 
 Vidarr запускает [родные формы Retail](apps/web/components/wow/audit/CharacterUpgrades.tsx) и [Forever](apps/web/components/wow/forever/ForeverPicker.tsx) на [localhost](http://127.0.0.1:4173). Сборка не требует Next.js-сервера, учётной записи Gildra, базы сайта или деплоя. Клиент и маршруты собираются из исходников этого репозитория.

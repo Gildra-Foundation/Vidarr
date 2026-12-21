@@ -1,8 +1,40 @@
-Gildra
+Vidarr
 Copyright (c) 2026 Gildra contributors
 
-The MIT License in LICENSE applies only to original source code and
-documentation in this repository.
+Project license
+---------------
+
+Beginning with this change, Vidarr as a whole and new original contributions
+to its source code and documentation are licensed under the GNU Affero
+General Public License, version 3 only (SPDX: AGPL-3.0-only). See LICENSE.
+Separately licensed materials retain their own terms.
+
+This change does not revoke previous grants. The preceding MIT revision is
+https://github.com/Gildra-Foundation/Vidarr/tree/c307907e0c5bd2279cb2e64220c239cc9fc1031e
+The MIT notice for material received under those terms is preserved below.
+It does not grant MIT rights to new AGPL-only contributions.
+
+MIT License
+
+Copyright (c) 2026 Gildra contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 Third-party boundary
 --------------------
@@ -10,9 +42,9 @@ Third-party boundary
 World of Warcraft, Warcraft, Battle.net, Blizzard Entertainment, their names,
 logos, characters, artwork, icons, screenshots, game data, and related marks
 are the property of Blizzard Entertainment, Inc. or their respective rights
-holders. They are not licensed under this repository's MIT License.
+holders. They are not licensed under the project license.
 
-Files under public/assets, public/bg.jpg, and portfolio screenshots may depict
+Files under apps/web/public/assets, apps/web/public/bg.jpg, and portfolio screenshots may depict
 or incorporate third-party game material. Their inclusion does not grant a
 license to reuse those materials independently of the project. Remove or
 replace them before any use that is not permitted by the applicable rights
