@@ -148,7 +148,8 @@ export function CombatEditor(props:Props) {
   const uid=useId();
   const [open,expand]=useState<boolean>();
   const [drag,dragging]=useState<string>();
-  const grip=useRef<number|null>(null);
+  const grip=useRef<{pointer:number;ability:string;list:HTMLOListElement;x:number;y:number;moved:boolean}|null>(null);
+  const [announcement,announce]=useState("");
   const catalog=abilities(edition,spec);
   const buttons=catalog.filter(a=>!props.unavailable?.includes(a.key)&&
     (!a.talent||!talents||talents.split("-")[a.talent.tree]?.[a.talent.index]==="1"));
@@ -170,6 +171,46 @@ export function CombatEditor(props:Props) {
     const rules=p.rules.some(r=>r.ability===ability)?p.rules.filter(r=>r.ability!==ability):[...p.rules,{ability,conditions:[]}];
     update({rules});
   }
+  function reorder(ability:string,to:number) {
+    if(!p||mode!=="priority"||props.locked||to<0||to>=p.rules.length)return;
+    const from=p.rules.findIndex(rule=>rule.ability===ability);
+    if(from<0||to===from)return;
+    update({rules:move(p.rules,from,to)});
+    const name=catalog.find(b=>b.key===ability)?.name[ru?"ru":"en"]??ability;
+    announce(name+" · "+t("Priority ","Приоритет ")+(to+1)+t(" of "," из ")+p.rules.length);
+  }
+  function moveAtPointer(){
+    const current=grip.current;
+    if(!current||!p)return;
+    const target=document.elementFromPoint(current.x,current.y)?.closest<HTMLElement>("[data-ability]");
+    if(target?.parentElement!==current.list)return;
+    reorder(current.ability,p.rules.findIndex(r=>r.ability===target.dataset.ability));
+  }
+  const scrollAtEdge=useEffectEvent(()=>{
+    const current=grip.current;
+    if(!current)return false;
+    if(!current.list.isConnected||props.locked||mode!=="priority"||!open){
+      grip.current=null;
+      dragging(undefined);
+      return false;
+    }
+    if(!current.moved)return true;
+    const rect=current.list.getBoundingClientRect();
+    const dy=current.y<48&&rect.top<0?-8:current.y>innerHeight-48&&rect.bottom>innerHeight?8:0;
+    if(dy){
+      window.scrollBy({top:dy,behavior:"instant"});
+      moveAtPointer();
+    }
+    return true;
+  });
+  useEffect(()=>{
+    if(!drag)return;
+    let frame=requestAnimationFrame(tick);
+    function tick(){
+      if(scrollAtEdge())frame=requestAnimationFrame(tick);
+    }
+    return ()=>cancelAnimationFrame(frame);
+  },[drag]);
   function row(r:CombatRule,index:number) {
     const button=buttons.find(b=>b.key===r.ability);
     const original=catalog.find(b=>b.key===r.ability);
@@ -177,20 +218,28 @@ export function CombatEditor(props:Props) {
     return <li key={r.ability} data-ability={r.ability} data-dragging={drag===r.ability}>
       <div className={styles.top}>
         {mode==="priority"&&<button type="button" className={styles.handle} aria-label={t("Drag","Переместить")+" "+name}
-          onPointerDown={e=>{if(e.button!==0)return;e.currentTarget.setPointerCapture(e.pointerId);grip.current=index;dragging(r.ability);}}
-          onPointerMove={e=>{
-            if(!p||drag!==r.ability||grip.current===null)return;
-            const target=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLElement>("[data-ability]");
-            if(!target||target.parentElement!==e.currentTarget.closest("li")?.parentElement)return;
-            const to=p.rules.findIndex(v=>v.ability===target.dataset.ability);
-            if(to>=0&&to!==grip.current){update({rules:move(p.rules,grip.current,to)});grip.current=to;}
+          aria-keyshortcuts="ArrowUp ArrowDown"
+          onKeyDown={e=>{
+            if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")return;
+            e.preventDefault();
+            const handle=e.currentTarget;
+            reorder(r.ability,index+(e.key==="ArrowUp"?-1:1));
+            requestAnimationFrame(()=>handle.focus());
           }}
-          onLostPointerCapture={()=>{grip.current=null;dragging(undefined);}}><GripVertical/>{index+1}</button>}
+          onPointerDown={e=>{
+            if(e.button!==0||!e.isPrimary||grip.current)return;
+            // Keep capture on the stable list while React moves the keyed row.
+            const list=e.currentTarget.closest("ol");
+            if(!list)return;
+            list.setPointerCapture(e.pointerId);
+            grip.current={pointer:e.pointerId,ability:r.ability,list,x:e.clientX,y:e.clientY,moved:false};
+            dragging(r.ability);
+          }}><GripVertical/>{index+1}</button>}
         <AtlasTooltip content={button?hint(r.ability,ru,spec):name} focusable><span className={styles.spell}>
           {button&&<ResilientImage width={32} height={32} src={button.icon} alt="" draggable={false}/>}{name}</span></AtlasTooltip>
         {p&&mode==="priority"&&<>
-          <AtlasButton size="sm" aria-label={name+t(" up"," выше")} disabled={!index} onClick={()=>update({rules:move(p.rules,index,index-1)})}><ArrowUp/></AtlasButton>
-          <AtlasButton size="sm" aria-label={name+t(" down"," ниже")} disabled={index===p.rules.length-1} onClick={()=>update({rules:move(p.rules,index,index+1)})}><ArrowDown/></AtlasButton></>}
+          <AtlasButton size="sm" aria-label={name+t(" up"," выше")} disabled={!index} onClick={()=>reorder(r.ability,index-1)}><ArrowUp/></AtlasButton>
+          <AtlasButton size="sm" aria-label={name+t(" down"," ниже")} disabled={index===p.rules.length-1} onClick={()=>reorder(r.ability,index+1)}><ArrowDown/></AtlasButton></>}
         <AtlasButton size="sm" variant="ghost" disabled={p?.rules.length===1} aria-label={t("Remove ","Убрать ")+name} onClick={()=>toggle(r.ability)}><X/></AtlasButton>
       </div>
       {conflictingConditions(r.conditions)&&<small role="alert" data-rule-conflict>
@@ -226,7 +275,21 @@ export function CombatEditor(props:Props) {
         })}</div>
         {!p.rules.length&&<span role="alert">{t("Select at least one ability.","Выберите хотя бы одну способность.")}</span>}
         <details open={mode==="priority"||conflict}><summary>{mode==="priority"?t("Priority and conditions","Приоритет и условия"):t("Ability conditions","Условия применения")}</summary>
-        <ol className={styles.rows}>{p.rules.map(row)}</ol></details>
+        <span className={styles.announcement} role="status">{announcement}</span>
+        <ol className={styles.rows}
+          onPointerMove={e=>{
+            const current=grip.current;
+            if(current?.pointer!==e.pointerId)return;
+            current.moved=true;
+            current.x=e.clientX;
+            current.y=e.clientY;
+            moveAtPointer();
+          }}
+          onLostPointerCapture={e=>{
+            if(e.target!==e.currentTarget||grip.current?.pointer!==e.pointerId)return;
+            grip.current=null;
+            dragging(undefined);
+          }}>{p.rules.map(row)}</ol></details>
         {edition==="forever"&&<label className={styles.bar}>{t("Reaction time","Время реакции")}
           <AtlasSelect value={p.reactionMs??""} onChange={event=>{
             const next={...p};

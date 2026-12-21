@@ -16,6 +16,7 @@
 .editor img {border-radius:.35rem;flex-shrink:0}
 .editor :focus-visible {outline:2px solid var(--atlas-accent);outline-offset:.15rem}
 .editor button:disabled {cursor:default;opacity:.5}
+.announcement {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rows {display:grid;gap:.5rem;padding:0;margin:.5rem 0;list-style:none}
 .rows li {min-width:0;background:var(--atlas-surface-raised);border:1px solid var(--atlas-line-soft);border-radius:.55rem;padding:.6rem}
 .top {flex-wrap:wrap}
