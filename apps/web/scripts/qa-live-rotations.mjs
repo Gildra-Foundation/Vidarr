@@ -281,7 +281,94 @@ async function search() {
   }
   throw Error("assembly_timeout");
 }
-try {
+// Exercise actual HTTP handlers, client backoff, private jobs and native
+// simulation. The harness supplies only test identities and a trusted snapshot.
+async function queueCheck() {
+  const { burst } = await import("./qa-farm-burst.mjs");
+  const { AsyncLocalStorage } = await import("node:async_hooks");
+  const context = new AsyncLocalStorage();
+  const results = new Map();
+  const settings = (i) => ({
+    scenario: "single-target",
+    fightLengthSeconds: 60,
+    targets: 1,
+    objective: "dps",
+    selectedSlots: ["HEAD"],
+    excludedSources: requestedFarmRules()
+      .filter((r) => r.slug !== "windrunner-spire")
+      .map((r) => r.slug),
+    ...(i % 2 ? { combatPolicy: custom } : {}),
+  });
+  const send = globalThis.fetch;
+  globalThis.fetch = async (input, init) => {
+    const address = new URL(
+      typeof input === "string" || input instanceof URL
+        ? String(input)
+        : input.url,
+    );
+    if (
+      address.origin === worker.origin &&
+      address.pathname.startsWith("/v1/wow/rotation/simulations")
+    ) {
+      const task = context.getStore();
+      assert.ok(task);
+      const body = JSON.parse(init.body);
+      const base = body.base ?? body;
+      assert.deepEqual(base.combatPolicy, settings(task.index).combatPolicy);
+      assert.equal(
+        base.actionListMode,
+        task.index % 2 ? "gear-policy" : "native",
+      );
+      task.count++;
+    }
+    return send(input, init);
+  };
+  try {
+    await burst({
+      users: 12,
+      settings,
+      run: async (input, index, jobSignal, progress) => {
+        const task = { index, count: 0 };
+        assert.deepEqual(input.combatPolicy, settings(index).combatPolicy);
+        const result = await context.run(task, () =>
+          runGearFarmFromSnapshot(
+            input,
+            character,
+            armory,
+            token,
+            AbortSignal.any([signal, jobSignal]),
+            progress,
+            undefined,
+            "qa-" + index,
+          ),
+        );
+        assert.ok(
+          task.count >= 2 &&
+            result.coverage.exactVariants > 0 &&
+            result.baselineDps > 0,
+        );
+        assert.deepEqual(result.settings.combatPolicy, input.combatPolicy);
+        const key = index % 2;
+        if (results.has(key))
+          assert.equal(result.baselineDps, results.get(key));
+        results.set(key, result.baselineDps);
+        return result;
+      },
+    });
+    assert.equal(results.size, 2);
+    assert.notEqual(results.get(0), results.get(1));
+    console.log(
+      "PASS isolated policy jobs",
+      calls.length,
+      "native / custom",
+      results.get(0),
+      results.get(1),
+    );
+  } finally {
+    globalThis.fetch = send;
+  }
+}
+async function paired() {
   const ids = [];
   for (policy of [custom, undefined]) {
     calls.length = 0;
@@ -324,6 +411,10 @@ try {
   }
   assert.notDeepEqual(matrix.rows[0].dps, matrix.rows[1].dps);
   console.log("replayed", JSON.stringify(matrix));
+}
+try {
+  if (process.argv.includes("--burst")) await queueCheck();
+  else await paired();
 } finally {
   globalThis.fetch = original;
   rmSync(temp, { recursive: true, force: true });

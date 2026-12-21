@@ -36,7 +36,7 @@ export async function burst({users=16,run,settings={},fast=false}) {
   try {
     const route=await import("../app/api/wow/gear-farm-plans/route.ts");
     await Promise.all(rows.map(row=>context.run(row,async()=>{
-      const scope=parseFarmScope({characterSlug:"sample-"+row.index,profileKey:"test",locale:"en",...settings});
+      const scope=parseFarmScope({characterSlug:"sample-"+row.index,profileKey:"test",locale:"en",...(typeof settings==="function"?settings(row.index):settings)});
       let final,nonce;
       const client=new GearFarmClient(scope,state=>{
         final=state;
