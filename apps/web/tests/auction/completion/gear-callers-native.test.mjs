@@ -1,3 +1,4 @@
+import { conflictsWithRetailBuild } from "../../../lib/wow/gear/retailTalents.ts";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -44,16 +45,16 @@ function assertNative(request) {
   assert.deepEqual(request.armory.profile, armory.profile);
   assert.deepEqual(request.armory.specializations, armory.specializations);
 }
-function routeFixture() {
+function routeFixture(snapshot = armory) {
   const captured = [], fingerprints = [];
   let presetRequests = 0;
   const bindings = {
-    createHash, ...gear, process, AbortSignal, Number, Error, JSON, Map, Set, Date, Boolean, String, URL,
+    createHash, conflictsWithRetailBuild, parseAuctionGearEncounter, ...gear, process, AbortSignal, Number, Error, JSON, Map, Set, Date, Boolean, String, URL,
     NextResponse: { json: (body, init) => ({ body, ...init }) },
     auth: async () => ({ battleNetAccessToken: "synthetic-never-sent-to-worker" }),
     getBattleNetCharacterBySlug: async () => character,
     getBattleNetCharacterDetails: async () => ({ activeSpec: "Fury", equipment: [{ id: 1001, slotType: "HEAD", name: "Old", itemLevel: 100 }] }),
-    getBattleNetSimulationSnapshot: async () => armory,
+    getBattleNetSimulationSnapshot: async () => snapshot,
     getGearCandidatesForEquippedItem: async () => ({ candidates: [candidate] }),
     lookupGearEntities: async () => [{ externalId: 1001 }],
     catalogLoadoutItem: () => loadoutItem, gearSlotCategoryPaths: { HEAD: [] }, talentSpecThemes: [theme],
@@ -80,7 +81,7 @@ test("farm baseline and independent reward use native APL without an editor pres
     normalizeFarmSettings, requestedFarmRules, farmAccess, farmLootDifficultyMembership, farmSourceCoverageComplete, sourceTargets,
     // Loot/icon transports stay offline; current settings and source-selection
     // rules execute unchanged before the native APL contract below is checked.
-    getFarmLoot: async () => ({ instance: null, loot: [] }), journalInstanceIcon: () => undefined, getBoss: () => undefined,
+    publishedJournalLoot: async () => null, getFarmLoot: async () => ({ instance: null, loot: [] }), journalInstanceIcon: () => undefined, getBoss: () => undefined,
     resolveFarmRewards: async () => ({ options: [{}], exactVariants: 1, searchLimited: false }),
     getRotationPreset: async () => { presetRequests++; return { defaultRules: rules }; },
     confirmFarmImprovements: async input => {
@@ -88,7 +89,7 @@ test("farm baseline and independent reward use native APL without an editor pres
       assert.equal((await input.simulate(gear.prepareGearLoadout({ selections: [{ candidate, variantKey: "exact" }], equipment, loadout: [loadoutItem], specId: 72 }), input.signal)).dps, 10000.125);
       return { engine, baselineDps: 10000, simulations: 2, searchLimited: false };
     },
-    farmMeasurements, parseAuctionGearEncounter, sortFarmActivities: activities => activities, addPlannerItemIcons: async () => {},
+    farmMeasurements, conflictsWithRetailBuild, parseAuctionGearEncounter, sortFarmActivities: activities => activities, addPlannerItemIcons: async () => {},
     fetch: transport(captured),
   }, "runGearFarmFromSnapshot");
   await runGearFarmFromSnapshot({ locale: "en" }, character, armory, "synthetic-private-token", new AbortController().signal, () => {});
@@ -135,4 +136,24 @@ test("native gear cache is versioned and cannot reuse a legacy custom-priority e
   assert.notEqual(gear.gearComparisonFingerprint(native), gear.gearComparisonFingerprint({ ...native, change: expectedChange }));
   const oldKey = createHash("sha256").update(JSON.stringify(legacy)).digest("hex");
   assert.equal(gear.gearComparisonFingerprint(legacy), oldKey, "custom/editor fingerprint behavior remains compatible");
+});
+
+test("single-item comparison rejects a stale Fury talent before sending either simulation", async () => {
+  const snapshot = { ...armory, activeTalentLoadout: "CgEASWsDSHNyPDXnbxuIhH3ZdDAAAAAAgGDzMmZ2MzMzMDjZmZGzMzsMzMmZmZzYmBAAixy2ALgJYGmAzwGwMDjNAAYmhxYYMYM" };
+  const { route, request, captured } = routeFixture(snapshot);
+  const input = request(), body = await input.json();
+  const combatPolicy = { version: 1, edition: "retail", spec: "fury-warrior", mode: "priority",
+    buffs: [], consumables: false, trinkets: false, rules: [{ ability: "avatar", conditions: [] }] };
+  const compare = () => route.POST({ ...input, json: async () => ({ ...body, combatPolicy }) });
+  const result = await compare();
+  assert.equal(result.status, 422);
+  assert.equal(result.body.error, "character_snapshot_changed");
+  assert.equal(captured.length, 0);
+  combatPolicy.rules[0].ability = "bloodthirst";
+  assert.equal((await compare()).status, 200);
+  assert.equal(captured.length, 2);
+  for (const payload of captured) {
+    assert.equal(payload.actionListMode, "gear-policy");
+    assert.deepEqual(payload.combatPolicy, combatPolicy);
+  }
 });

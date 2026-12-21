@@ -141,7 +141,7 @@ export async function evaluateAuctionEnhancementStage(input: {
     // Only real auction lots enter the purchase receipt and price calculation.
     const drops = (selection.drops ?? []).map(drop => {
       const { candidate, variantKey } = drop;
-      if (candidate.source.type !== "encounter" || candidate.source.evidence !== "catalog" ||
+      if (candidate.source.type !== "encounter" || (candidate.source.evidence !== "catalog" && candidate.source.evidence !== "battle-net-journal") ||
           !candidate.variants.some(v => v.key === variantKey && v.sourceArtifactId && v.resolution?.engine === input.engine))
         throw new Error("farm_reward_unverified");
       return { candidate, variantKey, id: JSON.stringify(["drop", candidate.slotType, variantKey]),

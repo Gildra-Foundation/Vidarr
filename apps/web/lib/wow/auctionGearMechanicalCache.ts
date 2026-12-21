@@ -6,7 +6,7 @@ import { combinedRingRatings90, isDirectRingEnchant, purchasedRingScrollRating90
 import { midnightGemRating90, ownedMidnightGemScore } from "./auctionMidnightGemRatings";
 import { auctionAppliedStatsKey, auctionSocketedRingCurve, bareJewelrySuffixIdentity, bareWeaponCurveIdentity, bareArmorConstantCurveIdentity, armorMissiveInputs, indestructibleItemIdentity } from "./auctionGearEffects";
 import { auctionMissiveComparison, auctionNativeItemOptions, ignoresItemContext } from "./gearItemModifiers";
-import { auctionMeasurementContract, type SimcGearChange } from "./gearSimulation";
+import { gearPolicyCompiler, auctionMeasurementContract, type SimcGearChange } from "./gearSimulation";
 
 const ttlMs = 15 * 60_000;
 // Cover an hourly auction refresh with some scheduling margin. Price
@@ -341,7 +341,7 @@ export function isPlainScrollWeapon90(option: AuctionGearOption, variant: Auctio
 
 /** No credentials, localized presentation, prices or character names are retained. */
 export function auctionGearMechanicalKey(profileFingerprint: string, request: {
-  spec: string; scenario: string; fightLengthSeconds: number; targets: number; gearChanges?: unknown[]; removedSlots?: readonly string[]; ownedChanges?: readonly OwnedAuctionGearChange[]; precision?: "finalist";
+  combatPolicy?: import("./gear/combatPolicy").CombatPolicy; spec: string; scenario: string; fightLengthSeconds: number; targets: number; gearChanges?: unknown[]; removedSlots?: readonly string[]; ownedChanges?: readonly OwnedAuctionGearChange[]; precision?: "finalist";
 }, native?: { changes: SimcGearChange[]; options?: AuctionGearOption[]; engine: string; playerLevel?: number; unenchantedHandsId?: number; wornRings?: readonly [WornRing, WornRing]; wornPrismatic?: ReadonlyMap<string, number>; barePrismaticRings?: ReadonlySet<string>; physicalFinalist?: boolean; furyLeechHosts?: ReadonlyMap<string, number> }) {
   const reuseCandidateInputs = !!native && !request.precision && ignoresItemContext(native.engine);
   // Presence certifies this actor's healing mode. The map records which owned
@@ -541,7 +541,7 @@ export function auctionGearMechanicalKey(profileFingerprint: string, request: {
   const changes = (normalizedGear ?? request.gearChanges ?? []).map(canonical)
     .sort((left, right) => JSON.stringify(left).localeCompare(JSON.stringify(right)));
   return createHash("sha256").update(JSON.stringify(canonical({ profileFingerprint, ...request, ownedChanges, purchasedWeaponSpellPower90, purchasedScrollTotal90: purchasedScrollTotal || undefined, explicitJewelryRatings90: jewelry?.ratings, ringEnchants: ringEnchants?.length ? ringEnchants : undefined, gearChanges: changes,
-    ownedMidnightGems90: midnight?.signature, mixedJewelryGemColors90: jewelry?.gemColors, actionListMode: "native", version: 2, measurementContract: auctionMeasurementContract }))).digest("hex");
+    ownedMidnightGems90: midnight?.signature, mixedJewelryGemColors90: jewelry?.gemColors, ...(request.combatPolicy ? { compiler: gearPolicyCompiler } : {}), actionListMode: request.combatPolicy?"gear-policy":"native", version: 2, measurementContract: auctionMeasurementContract }))).digest("hex");
 }
 
 export function createAuctionGearMechanicalCache(now = Date.now, capacity = maximum, lifetime?: number) {

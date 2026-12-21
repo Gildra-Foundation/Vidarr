@@ -21,7 +21,7 @@ export function parseFarmScope(input: Record<string, unknown>): GearFarmScope {
 import {resourceKeys} from "./resources";
 const planFields = [...resourceKeys,"importId","depth", "vault", "thisWeek", "mode", "scenario", "objective", "sources", "enhancementMode", "budgetGold"] as const;
 export function farmScopeKey(scope: GearFarmScope) {
-  return JSON.stringify([scope.characterSlug, scope.profileKey, scope.locale, scope.dungeonDifficulty, scope.raidDifficulty, scope.mythicKeyLevel ?? null, scope.excludedSources ?? null, scope.excludedItems ?? null, scope.excludedBosses ?? null, ...planFields.map(key => scope[key] ?? null), ...(scope.selectedSlots ? [scope.selectedSlots] : [])]);
+  return JSON.stringify([scope.characterSlug, scope.profileKey, scope.locale, scope.dungeonDifficulty, scope.raidDifficulty, scope.mythicKeyLevel ?? null, scope.excludedSources ?? null, scope.excludedItems ?? null, scope.excludedBosses ?? null, ...planFields.map(key => scope[key] ?? null), ...(scope.fightLengthSeconds!==undefined?[{duration:scope.fightLengthSeconds,targets:scope.targets,policy:scope.combatPolicy}]:[]), ...(scope.selectedSlots ? [scope.selectedSlots] : [])]);
 }
 export function sameFarmScope(a: GearFarmScope, b: GearFarmScope) { return farmScopeKey(a) === farmScopeKey(b); }
 export function isFarmRequestId(value: unknown): value is string {
@@ -37,6 +37,12 @@ export function farmJobActive(job?: GearFarmJob | null) { return job?.status ===
 export function farmRecoveryUrl(scope: GearFarmScope, identity?: { id?: string; clientRequestId?: string }) {
   const query = new URLSearchParams({ characterSlug: scope.characterSlug, profileKey: scope.profileKey, locale: scope.locale,
     dungeonDifficulty: scope.dungeonDifficulty, raidDifficulty: scope.raidDifficulty });
+  if(scope.fightLengthSeconds!==undefined) {
+    query.set("fightLengthSeconds",String(scope.fightLengthSeconds));
+    query.set("targets",String(scope.targets));
+  }
+  // The validated vocabulary is ASCII. Base64 keeps the largest profile within the request line limit.
+  if(scope.combatPolicy)query.set("combatPolicy",btoa(JSON.stringify(scope.combatPolicy)));
   if (scope.mythicKeyLevel !== undefined) query.set("mythicKeyLevel", String(scope.mythicKeyLevel));
   for (const key of planFields) if (scope[key] !== undefined) query.set(key, String(scope[key]));
   for (const key of ["excludedSources", "excludedItems", "excludedBosses"] as const) {

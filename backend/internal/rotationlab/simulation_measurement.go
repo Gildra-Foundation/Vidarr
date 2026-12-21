@@ -8,7 +8,7 @@ import (
 )
 
 func isAuctionMeasurement(input SimulationInput) bool {
-	return input.ActionListMode == ActionListModeNative &&
+	return input.gearMode() &&
 		(input.Precision == auctionQuickProbePrecision || input.Precision == auctionCandidatePrecision || input.Precision == auctionFinalistPrecision)
 }
 
@@ -46,13 +46,17 @@ func (e *SimCEngine) simulateMeasurement(ctx context.Context, input SimulationIn
 
 func measurementResult(input SimulationInput, m batchMeasurement, weights *auctionStatWeights, tank *TankMetrics) SimulationResult {
 	baselineIncluded := false
+	source, notice := "simulationcraft-default-apl", "SimulationCraft measured the character gear with its maintained default action priority list."
+	if input.CombatPolicy != nil {
+		source, notice = "user-priority-model", "SimulationCraft measured the character gear with the selected combat policy."
+	}
 	return SimulationResult{
 		Tank: tank, AuctionWeights: weights, ID: uuid.NewString(), Status: "completed", Engine: m.Engine,
 		Scenario: input.Scenario, FightLengthSeconds: input.FightLengthSeconds, Targets: input.Targets,
 		DPS: m.DPS, DPSMean: m.DPSMean, DPSError: m.DPSError, Iterations: m.Iterations, Confidence: m.Confidence,
 		FuryWithoutLeechHealing: input.Armory != nil && input.GearChange == nil && len(input.GearChanges) == 0 && m.furyWithoutLeechHealing,
 		BaselineIncluded:        &baselineIncluded,
-		ModelNotice:             "SimulationCraft measured the character gear with its maintained default action priority list.",
-		Accuracy:                Accuracy{Mode: "simulationcraft-armory", RotationSource: "simulationcraft-default-apl"},
+		ModelNotice:             notice,
+		Accuracy:                Accuracy{Mode: "simulationcraft-armory", RotationSource: source},
 	}
 }

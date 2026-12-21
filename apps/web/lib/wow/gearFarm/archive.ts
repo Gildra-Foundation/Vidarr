@@ -23,11 +23,11 @@ async function trim(dir: string) {
 }
 // The session signing secret never leaves this process. Authenticate each
 // file against its owner and scope. No token, profile or task is serialized.
-export function farmArchive(identity: string) {
+export function farmArchive(identity: string, namespace: "gear-farm-v3" | "combat-profiles-v1" = "gear-farm-v3") {
   const root = process.env.GILDRA_AUCTION_STATE_DIR, secret = process.env.AUTH_SECRET;
   if (!root || !secret) return;
-  const dir = join(root,"gear-farm-v3");
-  const key = createHash("sha256").update(JSON.stringify(["gear-farm-v3",secret,identity])).digest();
+  const dir = join(root,namespace);
+  const key = createHash("sha256").update(JSON.stringify([namespace,secret,identity])).digest();
   const path = join(dir,createHash("sha256").update(key).digest("hex"));
   return {
     exclusive<T>(work:()=>T) {
@@ -47,7 +47,13 @@ export function farmArchive(identity: string) {
         cipher.setAuthTag(bytes.subarray(12,28));
         const payload = Buffer.concat([cipher.update(bytes.subarray(28)),cipher.final()]);
         return JSON.parse(gunzipSync(payload,{maxOutputLength: 8*1024*1024}).toString());
-      } catch { return undefined; }
+      } catch (error) {
+        // A missing archive is a first visit. A failed read of persistent profiles
+        // must block writes, otherwise saving one character can erase every other one.
+        if (namespace === "combat-profiles-v1" && (error as NodeJS.ErrnoException)?.code !== "ENOENT")
+          throw new Error("storage_unavailable");
+        return undefined;
+      }
     },
     save(value: unknown) {
       try {
@@ -59,7 +65,7 @@ export function farmArchive(identity: string) {
         const tmp = path + ".tmp-" + iv.toString("hex");
         writeFileSync(tmp,Buffer.concat([iv,cipher.getAuthTag(),encrypted]),{mode:0o600,flag:"wx"});
         renameSync(tmp,path);
-        if (Date.now() >= nextSweep) {
+        if (namespace === "gear-farm-v3" && Date.now() >= nextSweep) {
           nextSweep = Date.now() + 600000;
           void trim(dir).catch(() => {});
         }

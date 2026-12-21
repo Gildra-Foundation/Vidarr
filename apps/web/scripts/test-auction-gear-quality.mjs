@@ -10,7 +10,8 @@ assert.equal(auctionGearCostBreakdown([], [{itemId:1, quantity:1, kind:'gem'}], 
 assert.equal(auctionGearCostBreakdown([], [{itemId:1, quantity:2, kind:'gem'}, {itemId:1, quantity:2, kind:'gem'}], {'1':{ladder:[[100, 3]]}}, 1000).enhancements[0].quotedCopper, null);
 assert.equal(auctionGearCostBreakdown([], [], {}, 0).budgetCertified, true);
 assert.throws(() => parseAuctionGearEncounter({scenario:'execute', targets:5}));
-assert.throws(() => parseAuctionGearEncounter({fightLengthSeconds:301}));
+assert.throws(() => parseAuctionGearEncounter({fightLengthSeconds:601}));
+assert.equal(parseAuctionGearEncounter({fightLengthSeconds:600}).fightLengthSeconds,600);
 assert.deepEqual(parseAuctionGearEncounter({scenario:'aoe'}), {scenario:'aoe', fightLengthSeconds:60, targets:5});
 let calls = 0;
 const results = await evaluateAuctionGearScenarios(['a', 'b'], [parseAuctionGearEncounter({}), parseAuctionGearEncounter({scenario:'aoe'})], new AbortController().signal, async (selection, encounter) => {

@@ -131,6 +131,7 @@ function copyWork(work: AuctionGearWork | undefined): AuctionGearWork | undefine
     return { ...execution, action: "search", input: { characterSlug, budgetCopper, scenario, locale,
       ...(work.input.enhancementMode !== undefined ? { enhancementMode } : {}),
       ...(work.input.compareScenarios !== undefined ? { compareScenarios } : {}),
+      ...(encounter.combatPolicy ? {combatPolicy:encounter.combatPolicy} : {}),
       ...(custom.fightLengthSeconds !== undefined ? { fightLengthSeconds: encounter.fightLengthSeconds } : {}),
       ...(custom.targets !== undefined ? { targets: encounter.targets } : {}), ...(objective ? { objective } : {}),
       ...(selectedSlots !== undefined ? { selectedSlots: parseAuctionGearSlots(selectedSlots) } : {}) } };

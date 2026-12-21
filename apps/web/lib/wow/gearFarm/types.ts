@@ -6,6 +6,8 @@ export type GearFarmSettings = import("./resources").Resources & {
   importId?:string; depth?: number; excludedSources?: string[]; excludedItems?: number[]; excludedBosses?: number[];
   thisWeek?: boolean; vault?: boolean;
   mode?: "quick" | "full";
+  combatPolicy?: import("../gear/combatPolicy").CombatPolicy;
+  fightLengthSeconds?: number; targets?: number;
   scenario?: import("../gearSimulation").GearSimulationScenario;
   objective?: "efficient" | "dps";
   sources?: "loot" | "combined";
@@ -60,6 +62,7 @@ export type FarmActivity = {
   name: string;
   slug: string;
   instanceEntityId?: string;
+  lootSource?: "battle-net-journal";
   journalInstanceId?: number;
   imageUrl?: string;
   difficulty: FarmDungeonDifficulty | FarmRaidDifficulty | "world";
@@ -90,6 +93,8 @@ export type FarmLoadout = {
   items: { activityId: string; target: FarmTarget; auctionId?: number; priceCopper?: number; quantity?: number; variantKey?: string }[];
 };
 export type GearFarmResult = {
+  replayId?: string;
+  alternativeReplays?: Partial<Record<"fast"|"cheap"|"dps",string>>;
   inventory?:{verified:number;skipped:number;vault:boolean};
   removedPlans?: number;
   role?: "tank" | "healer";

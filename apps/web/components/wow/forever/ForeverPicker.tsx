@@ -1,4 +1,10 @@
 "use client";
+import {foreverControls} from "@/lib/wow/gear/foreverControls";
+import {rotationSwap} from "@/lib/wow/gear/rotationSwaps";
+import {CombatComparison,type CrossResult,type ReplayGoals} from "../shared/combat/CombatComparison";
+import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
+import {parseAuctionGearEncounter} from "@/lib/wow/auctionGearScenarios";
+import {incompatibleTalents,parseCombatPolicy,type CombatPolicy,type CombatSetup} from "@/lib/wow/gear/combatPolicy";
 import { defaultHouse, foreverCalibration, foreverEndpoint as endpoint, foreverFaction } from "@/lib/wow/gear/characterCalibration";
 import { useAuctionCalibration } from "@/lib/wow/gear/useAuctionCalibration";
 import type { Hero } from "@/lib/arcana/model";
@@ -87,6 +93,9 @@ const slotIcons = [
   "jewelry_ring_08.png","jewelry_ring_09.png","misc_monsterscales_15.png","misc_monsterscales_15.png",
   "sword_13.png","shield_1h_raidbarrowc60_d_01.jpg","bow_1h_raidbarrowc60_d_01.jpg",
 ] as const satisfies readonly string[] & { length: typeof foreverWireSlots.length };
+function foreverSlotLabel(slot:string,ru:boolean) {
+  return ru?slotRu[slots.indexOf(slot)]??slot:slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2");
+}
 const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
 type Location = {id:string;name:string;kind:"dungeon"|"raid";count:number;randomCount?:number};
 type Options = { saved?:Saved[];signedIn?:boolean;locations?:Location[]; houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
@@ -110,7 +119,7 @@ type SetThreshold = { name:string; id:number; count:number };
 type SetEffect = {unavailable:true}|{unavailable?:false; gained:SetThreshold[]; lost:SetThreshold[];
   gain:number; standardError:number; withoutGain:number; iterations:number};
 type NativeCheck = {unsupported:true;unavailable?:boolean}|{unsupported?:false;noIncomingMelee?:boolean;targetType?:1|2|3|4|6|8;bonusActive?:boolean;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = {locations?:string[];randomProperties?:boolean;waitSeconds?:number;setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;effectRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = {comparisonKey?:string;rotationEncounter?:Encounter|{scenario:"profile";fightLengthSeconds:number;targets:number};combatPolicy?:CombatPolicy;baselineSE?:number;locations?:string[];randomProperties?:boolean;waitSeconds?:number;setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;effectRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -126,6 +135,42 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
   if (res.status===429 && result.error==="Search queue is full") throw new QueueFull(result.error);
   if (!res.ok) throw new Error(result.error ?? String(res.status));
   return result;
+}
+
+// Jobs may belong to a different character. Copy only an explicit, compatible
+// policy and preset, never the previous character, equipment or imported JSON.
+function previousSetup(job:Job|null) {
+  const encounter=job?.rotationEncounter;
+  if(!job?.combatPolicy||job.state!=="done"||!encounter)return;
+  try {
+    const combatPolicy=parseCombatPolicy(job.combatPolicy,"forever");
+    if(encounter.scenario==="profile")return {combatPolicy,encounter:undefined};
+    return {combatPolicy,encounter:parseAuctionGearEncounter(encounter)};
+  } catch {return;}
+}
+
+function comparisonGear(winner:Winner){
+  return {
+      dps:winner.dps,cost:winner.copper,gainSE:winner.gainStandardError,
+      changes:winner.changes.map(c=>rotationSwap(c.slot,[c.name??"—",c.enchantName,c.item?.randomSuffix].filter(Boolean).join(" · "),
+        c.item?.id??c.name,c.item?.randomSuffix,c.item?.enchant??c.enchantName))
+  };
+}
+
+// Keep the original export in this mounted picker only. The worker clears it on completion.
+export function rotationReplay(input:object){
+  return async (ids:[string,string],goals:ReplayGoals)=>{
+    const compareRotations=ids.map((id,i)=>goals[i]==="bestValue"?{id,goal:goals[i]}:id);
+    type ReplayJob=Job & CrossResult;
+    let task=await api<ReplayJob>(endpoint,"POST",{...input,compareRotations});
+    const deadline=Date.now()+10*60*1000;
+    while(active(task)&&Date.now()<deadline){
+      await new Promise(resolve=>setTimeout(resolve,1500));
+      task=await api<ReplayJob>(endpoint+"?id="+task.id);
+    }
+    if(task.state!=="done"||task.rows?.length!==2)throw new Error("Replay unavailable");
+    return task;
+  };
 }
 
 type Saved=Pick<Job,"id"|"manualBags"|"bankImport"|"engineRevision"|"effectRevision"|"scenarioKey"|"baselineDps"|"profileKey"|"bestDps"|"marketUpdated"|"slots"|"budgetCopper">&{label:string;created:number};
@@ -216,7 +261,7 @@ function Recommendation({ emptyMessage, engineRevision, effectRevision, row, fre
   const signed=(n:number)=>(n>0?"+":"")+formatDps(n,lang);
   const [minutes,setMinutes]=useState<Record<string,string>>({});
   const {attempts,estimates}=farmTimes(observedRates,finished&&row?row.changes:[],minutes,checks?.done??[]);
-  const slotLabel=(slot:string)=>ru?slotRu[slots.indexOf(slot)]??slot:slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2");
+  const slotLabel=(slot:string)=>foreverSlotLabel(slot,ru);
   const content = !row ? <p>{finished ? emptyMessage ?? copy.noGain :
       copy.waiting}</p> : <>
       <strong>{value ? formatDps(row.gainPerGold ?? 0,lang,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
@@ -350,6 +395,33 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
   const [upload,setFile]=useState<File|null>(null),
  [selected,setSelected]=useState<number[]>([]), [mode,setMode]=useState("quick");
   const file = useMemo(()=>useMain && forever ? new File([JSON.stringify(forever.profile)],"profile.json",{type:"application/json"}) : upload,[useMain,forever,upload]);
+  const [loaded,setLoaded]=useState<{file:File; profile:unknown}>();
+  useEffect(()=>{
+    if(!upload||upload.size>250*1024)return;
+    let active=true;
+    void upload.text().then(text=>{if(active)setLoaded({file:upload,profile:JSON.parse(text)});}).catch(()=>{});
+    return ()=>{active=false;};
+  },[upload]);
+  type Warrior={name?:string;dpsWarrior?:object;talentsString?:string};
+  const sourceProfile=(useMain?forever?.profile:loaded?.file===upload?loaded?.profile:undefined) as
+    {player?:Warrior;raid?:{parties?:{players?:Warrior[]}[]}}|undefined;
+  const actor=sourceProfile?.raid?.parties?.[0]?.players?.[0]??sourceProfile?.player;
+  const fury=demo==="warrior-fury"||(!demo&&actor?.dpsWarrior&&typeof actor.talentsString==="string"&&
+    /^[0-5]*-[0-5]{17}1(?:-[0-5]*)?$/.test(actor.talentsString));
+  const rotationSpec=fury?"warrior-fury":demo?(Object.hasOwn(foreverControls,demo)?demo:undefined):
+    Object.keys(foreverControls).find(id=>actor&&foreverControls[id].actor in actor&&foreverControls[id].talents===actor.talentsString);
+  const character=demo?"demo:"+demo:useMain?"hero:"+forever?.id:"file:"+(actor?.name||upload?.name);
+  const scope=JSON.stringify([character,rotationSpec,demo?null:actor?.talentsString]);
+  const [rotation,changeRotation]=useState<{scope:string;policy?:CombatPolicy}>();
+  const combatPolicy=rotationSpec&&rotation?.scope===scope?rotation.policy:undefined;
+  const invalidPolicy=combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,demo?undefined:actor?.talentsString);
+  const [editorVersion,resetEditor]=useState(0);
+  function applySetup(next:CombatSetup){
+    changeRotation({scope,policy:next.combatPolicy});
+    setScenario(next.encounter?.scenario??"profile");
+    if(next.encounter){setSeconds(String(next.encounter.fightLengthSeconds));setTargets(String(next.encounter.targets));}
+  }
+  const [submitted,setSubmitted]=useState<{id:string;replay:ReturnType<typeof rotationReplay>}>();
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState({openCurrent:false});
   const stopWaiting=useRef<(()=>void)|null>(null);
@@ -419,10 +491,10 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
   // inventory remain in the browser until the player submits the search.
   const prepareProfile = useMain && options?.signedIn ? forever?.profile : undefined;
   const prepareDemo = demo && choice === demo ? demo : undefined;
-  const eligible = options && house && source==="market" && Number(budget)>0 && !busy && !pollId &&
+  const eligible = !invalidPolicy && options && house && source==="market" && Number(budget)>0 && !busy && !pollId &&
     (prepareProfile || prepareDemo);
   useAuctionCalibration(endpoint, !options && !error ? undefined : eligible ? foreverCalibration({
-    profile:prepareProfile, demo:prepareDemo, house, budgetGold:Number(budget), encounter:primary,
+    profile:prepareProfile, demo:prepareDemo, house, budgetGold:Number(budget), encounter:primary, combatPolicy,
   }) : null);
   useEffect(()=>{
     if(!pollId) return;
@@ -468,7 +540,8 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
           }else owned={format:"wowsims-bags",edition:"forever",name,confirmed:true,export:storage.data};
         } else owned=parseSimcExport(inventory,"forever");
       }
-      const body={source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
+      if(invalidPolicy)throw new Error(t("Check your selected abilities.","Проверьте выбранные способности."));
+      const body={combatPolicy:combatPolicy?parseCombatPolicy(combatPolicy,"forever"):undefined,source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
         ...(hasRolls&&randomProperties?{randomProperties:true}:{}),enhanced:mode==="enhanced",slots:selected,encounter:primary,compareScenarios:compare.filter(x=>!sameAsPrimary(x)).map(preset),
         ...(demo?{demo}:{profile,inventory:owned})};
       const j=await admit(()=>api<Job>(endpoint,"POST",body),ms=>new Promise<boolean>(resolve=>{
@@ -484,6 +557,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
         stopWaiting.current=()=>finish(false);
       }));
       if(!j)return;
+      setSubmitted({id:j.id,replay:rotationReplay({...body,combatPolicy:undefined})});
       rememberSearch(dungeon && body.locations.includes(dungeon) ? dungeon : "",j.id,selected,heroKey);
       setJob(j); setJobId(j.id);
     } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
@@ -538,6 +612,9 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
       return checkForeverResult(row,job?.slots??[],job?.budgetCopper??0) ? row : null;
     } catch { return null; }
   }
+  const previous=previousSetup(job);
+  const reusable=previous&&previous.combatPolicy.spec===rotationSpec&&
+    !incompatibleTalents(previous.combatPolicy,demo?undefined:actor?.talentsString)?previous:undefined;
   const bestDps=accepted(job?.bestDps), bestValue=accepted(job?.bestValue);
   const checks=useProgress("forever",options?.signedIn?job?.profileKey??"":"");
   const destinations=new Map<string,Destination>();
@@ -579,7 +656,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
             {t("Awaiting verified drops","Ждём подтверждения добычи")} · {options.locations.filter(x=>!x.count).map(x=>instanceName(x.name,lang)).join(", ")}
           </p>}
         </fieldset>}
-  </>,[source,locations,available,groups,lang,hasRolls,randomProperties,options,copy,t]);
+  </>,[source,locations,available,groups,lang,hasRolls,randomProperties,options,copy,t,setLocations,setRandomProperties]);
   const slotGrid=useMemo(()=>
         <fieldset className={styles.pick} id="fa-slots">
           <legend>{t("Slots","Слоты")} · {selected.length}/{slots.length}</legend>
@@ -593,7 +670,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
             </AtlasButton>
           </div>
         </fieldset>
-  ,[ru,selected,t]);
+  ,[ru,selected,t,setSelected]);
   const action=!options ? t("Loading…","Загрузка…") : busy||pending ? t("Searching…","Идёт поиск…")
     : !demo&&!file ? t("Choose a file","Выберите файл")
     : !demo&&storage&&!confirmedBags ? t("Confirm inventory","Подтвердите вещи")
@@ -680,18 +757,24 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
           </AtlasSelect>
         </AtlasField>
         {scenario!=="profile" && <AtlasField htmlFor="fa-seconds" label={t("Duration in seconds","Длительность в секундах")}>
-          <AtlasInput id="fa-seconds" type="number" required min={30} max={300} value={seconds} onChange={e=>setSeconds(e.target.value)}/>
+          <AtlasInput id="fa-seconds" type="number" required min={30} max={600} value={seconds} onChange={e=>setSeconds(e.target.value)}/>
         </AtlasField>}
         {scenario==="aoe" && <AtlasField htmlFor="fa-targets" label={t("Targets","Число целей")}>
           <AtlasInput id="fa-targets" type="number" required min={1} max={8} value={targets} onChange={e=>setTargets(e.target.value)}/>
         </AtlasField>}
+        <div className={styles.wide}><DurationPresets ru={ru} value={primary?.fightLengthSeconds} set={n=>{
+          if(scenario==="profile"){setScenario("single-target");setTargets("1");}setSeconds(String(n));
+        }}/></div>
+        {rotationSpec&&<CombatEditor spec={rotationSpec} key={scope+":"+editorVersion} character={character} edition="forever" ru={ru} talents={demo?undefined:actor?.talentsString}
+          signedIn={!!options?.signedIn} locked={busy||pending} combatPolicy={combatPolicy} encounter={primary}
+          onChange={applySetup}/>}
         <details className={styles.compare}>
           <summary>{t("Compare encounters","Сравнить бои")}</summary>
           <div>{scenarios.filter(x=>!sameAsPrimary(x)).map(name=>
             <AtlasCheckbox key={name} id={"fa-compare-"+name} label={encounterName(preset(name))} checked={compare.includes(name)}
               onCheckedChange={checked=>setCompare(old=>checked?[...old,name]:old.filter(x=>x!==name))}/>)}</div>
         </details>
-        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={(!demo&&(!file||!!storage&&!confirmedBags))||!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{action}</AtlasButton></div>
+        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={!!invalidPolicy||(!demo&&(!file||!!storage&&!confirmedBags))||!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{action}</AtlasButton></div>
       </form>
       {waiting && <div className={styles.action} data-admission>
         <span role="status">{t("Queue full. Retrying automatically…","Очередь заполнена. Повторим автоматически…")}</span>
@@ -712,6 +795,21 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
           : job.reason}</p>}
       {!pending && job.canResume && <AtlasButton variant="secondary" disabled={busy} onClick={resume}>
         {t("Resume search","Продолжить подбор")}</AtlasButton>}
+      {job.state==="done"&&job.rotationEncounter&&<div data-result-rotation>
+        <p>{t("Rotation used","Ротация в расчёте")} · {job.combatPolicy
+          ?!previous?t("Unsupported configuration","Настройки не поддерживаются"):
+            previous.combatPolicy.mode==="priority"?t("My priorities","Мои приоритеты"):t("My abilities","Мои способности")
+          :t("Default","Стандартная")}
+          {job.rotationEncounter.scenario==="profile"&&" · "+t("Imported encounter","Бой из профиля")+" · "+job.rotationEncounter.fightLengthSeconds+t(" s"," с")+" × "+job.rotationEncounter.targets}</p>
+        {previous&&(reusable?<AtlasButton size="sm" disabled={busy||pending} onClick={()=>{
+          applySetup(reusable);
+          resetEditor(v=>v+1);
+          document.getElementById("fa-scenario")?.focus();
+        }}>{reusable.encounter?t("Copy rotation and encounter to form","Перенести ротацию и бой в форму"):
+          t("Copy rotation and use current profile encounter","Перенести ротацию и взять бой из текущего профиля")}</AtlasButton>:
+          <small>{t("Select a compatible specialization and talents to reuse this rotation.",
+            "Для переноса ротации выберите совместимую специализацию и таланты.")}</small>)}
+      </div>}
       {job.primary && <p>{t("Main encounter","Основной бой")} · {encounterName(job.primary)}</p>}
       {job.mode==="full" && job.domainSize && <p>{t("Combinations visited","Просмотрено сочетаний")} · {(job.visited??0).toLocaleString(lang)} / {BigInt(job.domainSize).toLocaleString(lang)}</p>}
       {job.bankImport&&<p data-bank-import>{copy.bankResult}</p>}
@@ -766,6 +864,13 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
       </details>}
       {!!unresolved && <p className={styles.note}>{t("Listings excluded because their exact item variant is unknown","Пропущено лотов, у которых не удалось определить точную версию предмета")} · {unresolved.toLocaleString(lang)}</p>}
     </AtlasSection>}
+    <CombatComparison slotName={slot=>foreverSlotLabel(slot,ru)} edition="forever" ru={ru} result={job?.state==="done"&&(!job.combatPolicy||previous)&&job.comparisonKey&&job.rotationEncounter&&job.bestDps&&job.baselineDps!==undefined?{
+      jobId:job.id,replay:submitted?.id===job.id?submitted.replay:undefined,
+      scope:JSON.stringify([job.comparisonKey,job.engineRevision,job.effectRevision]),market:job.marketUpdated,
+      policy:previous?.combatPolicy,encounter:job.rotationEncounter,baseline:job.baselineDps,se:job.baselineSE,
+      ...comparisonGear(job.bestDps),
+      valueSet:job.source!=="loot"&&bestValue?comparisonGear(bestValue):undefined,
+    }:undefined}/>
     {options?.saved&&<ForeverLibrary initial={options.saved} job={job} ru={ru} open={setJobId}/>}
   </div>;
 }

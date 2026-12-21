@@ -124,6 +124,7 @@ export type AuctionGearPruningCounts = {
   equipConflictAssignments: string;
 };
 export type AuctionGearAssemblyResult = AuctionGearPlan & {
+  replayId?: string;
   /** Response-only card indices for DPS, value and the two paid comparisons. */
   displayRanks?: [number,number,number,number];
   marketFinalized?: true;

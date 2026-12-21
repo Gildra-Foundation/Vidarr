@@ -11,11 +11,11 @@ export function accountCharacterTab(tab: string) {
 // The server resolves this slug against the current Battle.net session. Never send
 // gear, talents or cached scores from the account page to the Retail endpoint.
 export function retailCalibration(snapshot: CharacterAuditSnapshot | null | undefined, locale: "ru" | "en",
-  encounter: {scenario:string;fightLengthSeconds:number;targets:number} = parseAuctionGearEncounter({})) {
+  encounter: {scenario:string;fightLengthSeconds:number;targets:number;combatPolicy?:import("./combatPolicy").CombatPolicy} = parseAuctionGearEncounter({})) {
   if (!snapshot?.slug || !snapshot.activeTalentLoadout ||
     !["melee","ranged"].includes(snapshot.specialization.role)) return null;
   return JSON.stringify({characterSlug:snapshot.slug, locale, scenario:encounter.scenario,
-    fightLengthSeconds:encounter.fightLengthSeconds, targets:encounter.targets});
+    fightLengthSeconds:encounter.fightLengthSeconds, targets:encounter.targets,combatPolicy:encounter.combatPolicy});
 }
 
 // An unopened or still-initializing picker inherits the profile's default.
@@ -42,11 +42,12 @@ export function defaultHouse(faction?: number) {
   return faction === 2 ? 113 : 111;
 }
 
-export function foreverCalibration({profile, demo, house, budgetGold, encounter}: {
+export function foreverCalibration({profile, demo, house, budgetGold, encounter, combatPolicy}: {
+  combatPolicy?:import("./combatPolicy").CombatPolicy;
   profile?: Profile; demo?: string; house: number; budgetGold: number;
   encounter?: {scenario:string;fightLengthSeconds:number;targets:number};
 }) {
-  return JSON.stringify({profile, demo, source:"market", house, mode:"quick", budgetGold, encounter});
+  return JSON.stringify({profile, demo, source:"market", house, mode:"quick", budgetGold, encounter, combatPolicy});
 }
 
 export function savedCalibration(profile?: Profile) {

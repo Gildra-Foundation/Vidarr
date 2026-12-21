@@ -1,3 +1,6 @@
+import { conflictsWithRetailBuild } from "./gear/retailTalents";
+import {saveReplay} from "./gear/rotationReplay";
+import {auctionGearResults,recommendedAuctionGearResult} from "./auctionGearResult";
 import {snapshotLoadout} from "./snapshotLoadout";
 import "server-only";
 import { createHash } from "node:crypto";
@@ -42,7 +45,7 @@ import { auctionGearSlots, parseAuctionGearSlots, type AuctionGearSlot } from ".
 import { currentGearSeason, lookupGearEntities, prefetchAuctionDetails } from "./gearCandidateRepository";
 import { catalogLoadoutItem, gearSlotCategoryPaths } from "./gearCandidates";
 import { ignoresItemContext } from "./gearItemModifiers";
-import { prepareGearLoadout, nativeGearSimulationMeasurement, type GearSimulationScenario } from "./gearSimulation";
+import { gearPolicyCompiler, prepareGearLoadout, nativeGearSimulationMeasurement, type GearSimulationScenario } from "./gearSimulation";
 import { planAuctionGear, singleEnhancementProposals, searchAuctionGearOptions, assembleAuctionGear, auctionEquipmentWinners, captureAuctionGearIncumbents, type AuctionEquippedItem, type AuctionGearOption, type AuctionPlanProgress, type GearPlanSimulation } from "./auctionGearPlanner";
 import type { AuctionGearSearchResult, AuctionGearAssemblyResult } from "./auctionGearTypes";
 import { createAuctionGearSearch, deleteAuctionGearSearch, scheduleAuctionGearSearchSave, flushAuctionGearSearch, flushPendingAuctionGearSearch, type AuctionGearSearchEntry } from "./auctionGearSearchStore";
@@ -57,11 +60,11 @@ export type AuctionGearRunInput = {
   locale: "ru" | "en";
   selectedSlots?: AuctionGearSlot[];
   objective?: "value" | "dps";
-  fightLengthSeconds?: number;
+  combatPolicy?: import("./gear/combatPolicy").CombatPolicy; fightLengthSeconds?: number;
   targets?: number;
   compareScenarios?: AuctionGearEncounter[];
 };
-export type AuctionGearRunMetadata = { enhancementMode?: AuctionGearEnhancementMode; fightLengthSeconds?: number; targets?: number; compareScenarios?: AuctionGearEncounter[]; market: AuctionGearContext["publicMarket"]; profileFingerprint: string; scenario: GearSimulationScenario; objective: "value" | "dps"; coverage: AuctionGearContext["coverage"] };
+export type AuctionGearRunMetadata = { enhancementMode?: AuctionGearEnhancementMode; combatPolicy?: import("./gear/combatPolicy").CombatPolicy; fightLengthSeconds?: number; targets?: number; compareScenarios?: AuctionGearEncounter[]; market: AuctionGearContext["publicMarket"]; profileFingerprint: string; scenario: GearSimulationScenario; objective: "value" | "dps"; coverage: AuctionGearContext["coverage"] };
 export type AuctionGearRunResult = (AuctionGearSearchResult | AuctionGearAssemblyResult) & AuctionGearRunMetadata;
 export async function runAuctionGearPlan(input: AuctionGearRunInput, token: string, signal: AbortSignal, progress: (p: AuctionPlanProgress) => void) {
   const check = () => signal.throwIfAborted();
@@ -86,7 +89,8 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
   const diagnostics = metricsFor(armory);
   check();
   const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
-  if (!theme) throw new Error("specialization_unresolved");
+  if (!theme || (input.combatPolicy && input.combatPolicy.spec!==theme.slug)) throw new Error("specialization_unresolved");
+  if (conflictsWithRetailBuild(input.combatPolicy, armory.activeTalentLoadout)) throw new Error("character_snapshot_changed");
   if (!["melee", "ranged"].includes(theme.role)) throw new Error("damage_specialization_required");
   const selectedSlots = parseAuctionGearSlots(input.selectedSlots ?? [...auctionGearSlots]);
   check();
@@ -152,9 +156,9 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
     currentItemLevel: 0, anchorItemClassId: -1, anchorItemSubclassId: -1, season,
     acquisition: { type: "auction" as const, evidence: "auction" as const },
   });
-  const { fightLengthSeconds, targets } = parseAuctionGearEncounter(input);
+  const { fightLengthSeconds, targets, combatPolicy } = parseAuctionGearEncounter(input);
   parseAuctionGearCompareScenarios(input.compareScenarios);
-  const encounter = { fightLengthSeconds, targets };
+  const encounter = { fightLengthSeconds, targets, ...(combatPolicy?{combatPolicy}:{}) };
   const retainedMarket = { ...market, offers: [] };
   const simulate = createAuctionSimulator({ armory, loadout, specId: theme.specId, specSlug: theme.slug,
     scenario: input.scenario, encounter, market: retainedMarket, engine: () => discovery.engine,
@@ -182,6 +186,7 @@ function publicAuctionResult(context: AuctionGearContext, result: AuctionGearSea
   const metadata: AuctionGearRunMetadata = { market: context.publicMarket,
     profileFingerprint: context.profileFingerprint, scenario: context.input.scenario,
     ...(context.input.enhancementMode !== undefined ? { enhancementMode: context.input.enhancementMode } : {}),
+    ...(context.input.combatPolicy ? {combatPolicy:context.input.combatPolicy} : {}),
     ...(context.input.fightLengthSeconds !== undefined ? { fightLengthSeconds: context.input.fightLengthSeconds } : {}),
     ...(context.input.targets !== undefined ? { targets: context.input.targets } : {}),
     ...(context.input.compareScenarios ? { compareScenarios: context.input.compareScenarios } : {}), objective: context.input.objective ?? "dps", coverage: context.coverage };
@@ -648,6 +653,32 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       setAuctionGearPhase(entry, "nextAssemblyPhase", "discovery");
     }
     const available = selectedAuctionGearAssemblyOptions(entry, selection);
+    const withReplay = (result:AuctionGearAssemblyResult & AuctionGearRunMetadata)=>{
+      if(!process.env.GILDRA_AUCTION_STATE_DIR||!process.env.AUTH_SECRET)return result;
+      try{
+        const winner=recommendedAuctionGearResult(auctionGearResults(result),result.objective);
+        const selected=winner?.purchases.map(p=>available.find(o=>o.auctionId===p.auctionId&&
+          o.variantKey===p.variantKey&&o.candidate.slotType===p.slotType&&o.candidate.itemId===p.itemId))??[];
+        if(!selected.every((o):o is AuctionGearOption=>!!o))return result;
+        const config=winner?.enhancement?.configuration;
+        const selections=config?customizedAuctionGearOptions(selected,config):selected;
+        const prepared=prepareGearLoadout({selections,equipment:context.armory.equipment,
+          loadout:context.loadout,specId:context.specId});
+        const equipment=config?applyOwnedAuctionGearChanges(prepared.equipment,ownedAuctionGearChanges(config)):prepared.equipment;
+        const replayId=saveReplay(entry.owner,{source:"auction",characterSlug:context.input.characterSlug,
+          spec:context.specSlug,engine:result.engine,fingerprint:context.profileFingerprint,
+          encounter:parseAuctionGearEncounter(result),equipment,changes:prepared.changes});
+        if(replayId){
+          const saved={...result,replayId};
+          entry.latestAssemblyResult=saved;
+          scheduleAuctionGearSearchSave(entry);
+          return saved;
+        }
+      }catch{
+        // A legacy or incomplete recommendation must never be replayed as a bare set.
+      }
+      return result;
+    };
     const scanning = collecting && !context.coverage.discoveryComplete;
     if (scanning && context.discovery.records?.length)
       stopPrefetch = prefetchAuctionDetails(context.discovery.records, context.input.locale === "en" ? "en_US" : "ru_RU", signal);
@@ -771,7 +802,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       scheduleAuctionGearSearchSave(entry);
       await flushPendingAuctionGearSearch(entry);
       signal.throwIfAborted();
-      return published;
+      return withReplay(published);
     }
     if (!advanceTogether && fullMarket && context.input.enhancementMode === "enhanced" && !published.exhaustiveComplete) {
       const priorResult = entry.enhancementPreview?.result;
@@ -795,10 +826,10 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       ({ checkpoint, published, poolComplete } = await advanceAssembly());
     }
     if (!shouldYield()) setAuctionGearPhase(entry, "nextAssemblyPhase", "discovery");
-    const encounters = parseAuctionGearCompareScenarios(context.input.compareScenarios);
-    if (proposal || scanning) return published;
+    const encounters = parseAuctionGearCompareScenarios(context.input.compareScenarios).map(e=>context.input.combatPolicy?{...e,combatPolicy:context.input.combatPolicy}:e);
+    if (proposal || scanning) return withReplay(published);
     if (advanceTogether && entry.enhancementLeaders?.stage.recommendations.some(row => row.simulation.iterations === 100)) {
-      if (shouldYield()) return published;
+      if (shouldYield()) return withReplay(published);
       const leaders = entry.enhancementLeaders;
       entry.enhancementLeaders = await diagnostics.measureStage("enhancements", () =>
         refineEnhancementLeaders(leaders,context,available,signal));
@@ -810,7 +841,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       await flushPendingAuctionGearSearch(entry);
       signal.throwIfAborted();
       publishResult?.(published);
-      return published;
+      return withReplay(published);
     }
     if (published.exhaustiveComplete || advanceTogether) {
       // Publications are snapshots. Do not mutate the result already held by a job.
@@ -935,7 +966,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
         // changed state. Other exits still require a durable publication. The
         // enclosing catch marks mutations from failed/aborted stage calls.
         if (enhanced.result !== lastPublishedEnhancement) await publishEnhancement(enhanced.result);
-        if (!enhanced.result.complete || !published.exhaustiveComplete) return published;
+        if (!enhanced.result.complete || !published.exhaustiveComplete) return withReplay(published);
         if (enhanced.result.recommendations.length) {
           finalists.clear();
           for (const recommendation of auctionEnhancementScenarioFinalists(enhanced.result.recommendations, context.input.objective ?? "dps")) {
@@ -966,7 +997,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
         await metricsFor(entry.context.armory ?? entry.context).measureStage("checkpoint", () => flushAuctionGearSearch(entry));
         signal.throwIfAborted();
         publishResult?.(published);
-        if (!enhanced.complete) return published;
+        if (!enhanced.complete) return withReplay(published);
         if(enhanced.recommendations.length) {
           finalists.clear();
           for(const recommendation of auctionEnhancementScenarioFinalists(enhanced.recommendations, context.input.objective ?? "dps")) {
@@ -1035,7 +1066,7 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
         scheduleAuctionGearSearchSave(entry);
       }
     }
-    return published;
+    return withReplay(published);
   } catch (error) {
     // Cached/incompatible traversal can mutate an existing cursor between
     // planner callbacks. Preserve that progress even if the next yield aborts.
@@ -1077,6 +1108,7 @@ export function snapshotAuctionGearContext(context: AuctionGearContext) {
     input: context.input, character: context.character, armory: context.armory,
     loadout: context.loadout, specId: context.specId, specSlug: context.specSlug, market: context.market,
     currentBySlot: context.currentBySlot, discovery: context.discovery, discoverySeason: context.discoverySeason,
+    ...(context.encounter.combatPolicy ? { compiler: gearPolicyCompiler } : {}),
     encounter: context.encounter, coverage: context.coverage, searchLimited: context.searchLimited,
     publicMarket: context.publicMarket, profileFingerprint: context.profileFingerprint,
     scenario: context.scenario, marketChange: context.marketChange,
@@ -1091,7 +1123,9 @@ export function restoreAuctionGearContext(data: ReturnType<typeof snapshotAuctio
   const expectedEncounter = parseAuctionGearEncounter(data.input);
   parseAuctionGearEnhancementMode(data.input.enhancementMode);
   parseAuctionGearCompareScenarios(data.input.compareScenarios);
-  if (data.encounter.fightLengthSeconds !== expectedEncounter.fightLengthSeconds || data.encounter.targets !== expectedEncounter.targets)
+  if ((expectedEncounter.combatPolicy && data.compiler !== gearPolicyCompiler) ||
+      data.encounter.fightLengthSeconds !== expectedEncounter.fightLengthSeconds || data.encounter.targets !== expectedEncounter.targets ||
+      JSON.stringify(data.encounter.combatPolicy)!==JSON.stringify(expectedEncounter.combatPolicy))
     throw new Error("invalid_auction_checkpoint");
   // A pre-v3 complete cursor can include former socket decoding rejections.
   // Rediscover the saved market rather than trust either accepted or rejected variants.
@@ -1130,7 +1164,7 @@ export function restoreAuctionGearContext(data: ReturnType<typeof snapshotAuctio
 
 function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, encounter, market, engine, owner, freshMetadata = true }: {
   armory: BattleNetSimulationSnapshot; loadout: GearLoadoutItem[]; specId: number; specSlug: string;
-  scenario: GearSimulationScenario; encounter: { fightLengthSeconds: number; targets: number };
+  scenario: GearSimulationScenario; encounter: Omit<AuctionGearEncounter,"scenario">;
   market: Pick<AuctionSnapshot, "sourceUpdatedAt">; engine: () => string; owner?: string; freshMetadata?: boolean;
 }) {
   // Discovery in a fresh context obtains current native metadata over HTTP.
@@ -1201,16 +1235,16 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
   const prepareScore = (selections: AuctionGearOption[], ownedChanges?: readonly OwnedAuctionGearChange[], mode?: "finalist" | "certified-candidate" | "quick-probe", physicalScore = false, furyLeechEngine?: string) => {
     const prepared = prepareGearLoadout({ selections, equipment: armory.equipment, loadout, specId });
     const verifiedEngine = engine() || measuredEngine;
-    const jewelryScore = mode && mode !== "quick-probe" && selections.length
+    const jewelryScore = !encounter.combatPolicy && mode && mode !== "quick-probe" && selections.length
       ? purchasedJewelryScoreChanges(prepared.changes, selections, verifiedEngine, ownedChanges, wornRings, mode === "finalist" ? mode : undefined) : undefined;
     const scoreChanges = jewelryScore?.changes ?? prepared.changes;
     const scoreOwned = jewelryScore?.ownedChanges ?? ownedChanges;
     const request = { spec: specSlug, scenario, ...encounter, ...(prepared.removedSlots?.length ? { removedSlots: prepared.removedSlots } : {}),
       ...(scoreOwned?.length ? { ownedChanges: scoreOwned } : {}), ...(mode === "finalist" ? { precision: mode } : {}) };
-    const keyRequest = mode === "finalist" && physicalScore && scoreOwned?.length &&
+    const keyRequest = !encounter.combatPolicy && mode === "finalist" && physicalScore && scoreOwned?.length &&
       wornPrismatic.size && ignoresItemContext(verifiedEngine)
       ? { ...request, ownedChanges: fixedEagleGemEdits(scoreOwned, wornPrismatic, installedRingEnchants, prepared.changes, prepared.removedSlots) } : request;
-    const cacheKey = auctionGearMechanicalKey(fingerprint, keyRequest, { changes: scoreChanges, options: selections, engine: verifiedEngine, playerLevel: mode && armory.profile?.level === 90 ? 90 : undefined, unenchantedHandsId, wornRings, wornPrismatic,
+    const cacheKey = encounter.combatPolicy ? auctionGearMechanicalKey(fingerprint,{...request,gearChanges:prepared.changes}) : auctionGearMechanicalKey(fingerprint, keyRequest, { changes: scoreChanges, options: selections, engine: verifiedEngine, playerLevel: mode && armory.profile?.level === 90 ? 90 : undefined, unenchantedHandsId, wornRings, wornPrismatic,
       barePrismaticRings: physicalScore ? barePrismaticRings : undefined, physicalFinalist: physicalScore && mode === "finalist",
       furyLeechHosts: verified && furyLeechEngine === verifiedEngine && specId === 72 ? bareLeechHosts : undefined });
     return { prepared, verifiedEngine, scoreChanges, request, cacheKey: mode === "quick-probe" ? "quick32:" + cacheKey : cacheKey };
@@ -1239,10 +1273,10 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
     // the cache key so each independent measurement still runs once.
     const barePurchase = mode && mode !== "quick-probe" && selections.length > 0 && !ownedChanges?.length &&
       selections.every(option => !option.customization);
-    if (barePurchase) {
+    if (!encounter.combatPolicy && barePurchase) {
       const proof = auctionAppliedStatsKey(selections, verifiedEngine, true);
       if (proof) equivalentKey = auctionGearMechanicalKey(fingerprint, { ...request, gearChanges: [{ appliedStats: proof }] });
-    } else if (mode === "certified-candidate" && selections.length) {
+    } else if (!encounter.combatPolicy && mode === "certified-candidate" && selections.length) {
       const bare = selections.map(({ customization: _customization, ...option }) => option);
       const chest = selections.findIndex(o => o.candidate.slotType === "CHEST" && o.customization?.enchantId);
       const withChest = chest >= 0 && !ownedChanges?.some(change => change.slotType === "CHEST")
@@ -1298,7 +1332,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
     }
     metrics.simulation();
     const measurement = metrics.measure("simulation", async () => {
-      const base = { spec: specSlug, scenario, ...encounter, actionListMode: "native", talentLoadout: armory.activeTalentLoadout,
+      const base = { spec: specSlug, scenario, ...encounter, actionListMode: encounter.combatPolicy ? "gear-policy" : "native", talentLoadout: armory.activeTalentLoadout,
         armory: { profile: armory.profile, specializations: armory.specializations, equipment },
         precision: mode === "finalist" ? "auction-finalist" : mode === "quick-probe" ? "auction-quick-32" : "auction-candidate" };
       const ownedBatch = transport.ownedBatch && ownedChanges?.length
@@ -1357,7 +1391,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
   const calibrateLeader = async (selections: AuctionGearOption[], signal: AbortSignal) => {
     assertFreshMarket(market);
     const { equipment, changes } = prepareGearLoadout({ selections, equipment: armory.equipment, loadout, specId });
-    const base = { spec: specSlug, scenario, ...encounter, actionListMode: "native", talentLoadout: armory.activeTalentLoadout,
+    const base = { spec: specSlug, scenario, ...encounter, actionListMode: encounter.combatPolicy ? "gear-policy" : "native", talentLoadout: armory.activeTalentLoadout,
       armory: { profile: armory.profile, specializations: armory.specializations, equipment }, precision: "auction-candidate" };
     metrics.simulation();
     return nativeGearSimulationMeasurement(await transport.submit({ base, changes, calibrate: true, signal }));

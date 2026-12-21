@@ -40,7 +40,7 @@ type SimulationEngine interface {
 type DeterministicEngine struct{}
 
 func (DeterministicEngine) Simulate(_ context.Context, input SimulationInput) (SimulationResult, error) {
-	if input.ActionListMode == ActionListModeNative {
+	if input.gearMode() {
 		return SimulationResult{}, fmt.Errorf("%w: native action lists require SimulationCraft", ErrUnsupportedCombatModel)
 	}
 	return Calculate(input), nil
@@ -245,6 +245,9 @@ func (e *SimCEngine) runReportWithArmorReads(ctx context.Context, input Simulati
 		return nil, err
 	}
 	args := e.arguments(input, reportPath, profilePath)
+	if args == nil {
+		return nil, errCombatPolicy
+	}
 	if len(candidates) > 0 {
 		args = append(args, candidates[0].ownedLines...)
 	}
@@ -751,9 +754,13 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 		fmt.Sprintf("max_time=%d", input.FightLengthSeconds),
 		fmt.Sprintf("desired_targets=%d", input.Targets),
 		"vary_combat_length=0", "fixed_time=1", "threads=1", "deterministic=1",
-		"calculate_scale_factors=0", fmt.Sprintf("report_details=%d", details), "fight_style=Patchwerk",
-		fmt.Sprintf("json=%s,version=2,full_states=%d", reportPath, fullStates),
+		"calculate_scale_factors=0", fmt.Sprintf("report_details=%d", details),
 	}
+	// Explicit Patchwerk clears raid_events during SimC initialization.
+	if input.ActionListMode != ActionListModePolicy || input.CombatPolicy == nil || (input.CombatPolicy.MovementYards == nil && input.CombatPolicy.InvulnerableSeconds == nil) {
+		args = append(args, "fight_style=Patchwerk")
+	}
+	args = append(args, fmt.Sprintf("json=%s,version=2,full_states=%d", reportPath, fullStates))
 	if input.withoutSeasonSet {
 		args = append(args, "set_bonus=midnight_season_2_2pc=0/midnight_season_2_4pc=0")
 	}
@@ -764,7 +771,13 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 	// Gear ranking needs that complete list: it retains item activation, native
 	// conditions, cooldown alignment and precombat setup for the actual talents.
 	// https://github.com/simulationcraft/simc/wiki/ActionLists#default
-	if input.ActionListMode != ActionListModeNative {
+	if input.ActionListMode == ActionListModePolicy {
+		policyArgs, err := input.CombatPolicy.compile()
+		if err != nil {
+			return nil
+		}
+		args = append(args, policyArgs...)
+	} else if input.ActionListMode != ActionListModeNative {
 		// A SimulationCraft action list is a priority list: the engine scans from
 		// the first action until it finds one that is currently usable. The UI rules
 		// are restricted to registered ability IDs, so they can safely become the
@@ -948,7 +961,7 @@ func resultFromSimC(input SimulationInput, report simcReport, baselineDPS int) (
 	}
 	player := report.Sim.Players[0]
 	var result SimulationResult
-	if input.ActionListMode == ActionListModeNative {
+	if input.gearMode() {
 		result = SimulationResult{ID: uuid.NewString(), Status: "completed", Scenario: input.Scenario,
 			FightLengthSeconds: input.FightLengthSeconds, Targets: input.Targets}
 	} else {
