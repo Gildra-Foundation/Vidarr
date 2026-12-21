@@ -3,13 +3,14 @@ import {useState} from "react";
 import {AtlasButton} from "@gildra/atlas-ui/AtlasButton";
 import {AtlasInput} from "@gildra/atlas-ui/AtlasField";
 import type {CombatPolicy} from "@/lib/wow/gear/combatPolicy";
+import {replayUncertainty,type ReplayRow} from "@/lib/wow/gear/replayUncertainty";
 import {rotationDifferences,type RotationSwap} from "@/lib/wow/gear/rotationSwaps";
 import {abilities,label,conditionSummary} from "./combatCopy";
 import styles from "./combat.module.css";
 
 export type CrossResult = {
   iterations:number;
-  rows:{dps:[number,number];delta:number;se?:number;errors?:[number,number]}[];
+  rows:ReplayRow[];
 };
 
 async function retailReplay(ids:[string,string]):Promise<CrossResult>{
@@ -113,11 +114,19 @@ export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:st
             </AtlasButton>}
           {cross&&cross.a===reference&&cross.b===r&&<div role="status" className={styles.stack} data-cross-result>
             {cross.result?<><strong>{t("Sets","Комплекты")} 1 → {i+1} · {cross.result.iterations} {t("fights per set","боёв на комплект")}</strong>
-              {cross.result.rows.slice(0,reference.jobId===r.jobId?1:2).map((row,index)=><div key={index}>
+              {cross.result.rows.slice(0,reference.jobId===r.jobId?1:2).map((row,index)=>{
+                const uncertainty=replayUncertainty(row);
+                return <div key={index}>
                 {index?i+1:1}. {index?r.name:reference.name} · {format(row.dps[0])}{row.errors&&" ± "+format(row.errors[0])+" SE"}
                 {" → "}{format(row.dps[1])}{row.errors&&" ± "+format(row.errors[1])+" SE"} DPS
                 {" · Δ "+delta(row.dps[1],row.dps[0])}{row.se!==undefined&&" ± "+format(row.se)+" DPS SE"}
-              </div>)}
+                {uncertainty&&<div data-replay-margin>
+                  <small>{uncertainty.paired?t("Approx. 95% margin","Погрешность при ≈95%"):
+                    t("Conservative 95% margin (unknown correlation)","Оценка погрешности при ≈95% с запасом (корреляция неизвестна)")}
+                    {" ± "+format(uncertainty.margin)+" DPS"}</small>
+                  {uncertainty.uncertain&&<div data-replay-uncertain>{t("The difference is within the margin of error.","Разница в пределах погрешности.")}</div>}
+                </div>}
+              </div>})}
               <small>{reference.jobId===r.jobId?t("Both sets use the same rotation and encounter.","Оба комплекта проверены с одной ротацией и в одинаковых условиях."):t("Each row uses its own rotation and encounter. These new estimates can differ from the search.",
                 "Каждая строка использует свою ротацию и условия боя. Новые оценки могут отличаться от результатов поиска.")}</small>
             </>:t("Could not replay these searches. Retry after the active search finishes or run both searches again.",

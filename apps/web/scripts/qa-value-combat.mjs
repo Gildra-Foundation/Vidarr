@@ -5,11 +5,25 @@ import assert from "node:assert/strict";
 const id="a".repeat(32);
 const origin="http://127.0.0.1:3281";
 const offline=offlinePicker(process.env.QA_ESBUILD,`
+  import {useState} from "react";
   import {CombatComparison} from "@/components/wow/shared/combat/CombatComparison";
   import {rotationReplay} from "@/components/wow/forever/ForeverPicker";
   export default async function Page({searchParams}){
-    const {lang,same}=await searchParams;
+    const {lang,same,retail}=await searchParams;
     const set=(key,dps,cost)=>({changes:[{key,slot:"trinket",description:key}],dps,cost,gainSE:1});
+    if(retail){
+      const Replay=()=>{
+        const [other,select]=useState(false);
+        return <><button id="switch" onClick={()=>select(true)}>Switch</button>
+          <CombatComparison ru={lang==="ru"} edition="retail" slotName={s=>s} result={{
+            jobId:(other?"b":"a").repeat(32),scope:"Fury",
+            encounter:{scenario:"single-target",fightLengthSeconds:60,targets:1},
+            baseline:230,...set(other?"B":"A",other?267:259,10000)
+          }}/>
+        </>;
+      };
+      return <Replay/>;
+    }
     return <CombatComparison ru={lang==="ru"} edition="forever" slotName={s=>s} result={{
       jobId:"${id}",replay:rotationReplay({demo:"warrior-fury"}),scope:"Fury",
       encounter:{scenario:"single-target",fightLengthSeconds:60,targets:1},
@@ -44,14 +58,34 @@ try{
     await panel.getByRole("button",{name:/Проверить оба комплекта|Test both sets/}).click();
     await panel.locator("[data-cross-result]").getByText(/750/).waitFor();
     assert.equal(await panel.locator("[data-cross-result] > div").count(),1);
+    assert.match(await panel.locator("[data-replay-margin]").innerText(),/1[.,]04 DPS/);
+    assert.equal(await panel.locator("[data-replay-uncertain]").count(),0);
     assert.deepEqual(requests,[{demo:"warrior-fury",compareRotations:[{id,goal:"bestValue"},id]}]);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.goto(origin+"?lang="+lang+"&same=1");
     await panel.locator("summary").click();
     assert.equal(await panel.getByRole("button").count(),1);
+    await page.route("**/api/wow/gear-replay",route=>route.fulfill({json:{iterations:750,rows:[
+      {dps:[259,267],delta:8,errors:[3,2]},
+      {dps:[270,260],delta:-10,errors:[2,3]}
+    ]}}));
+    await page.goto(origin+"?lang="+lang+"&retail=1");
+    await panel.locator("summary").click();
+    const pin=panel.getByRole("button",{name:/Закрепить результат|Pin result/});
+    await pin.click();
+    await page.locator("#switch").click();
+    await pin.click();
+    await panel.getByRole("button",{name:/Проверить оба комплекта|Test both sets/}).click();
+    const bounds=panel.locator("[data-replay-margin]");
+    await bounds.last().waitFor();
+    assert.equal(await bounds.count(),2);
+    assert.match(await bounds.first().innerText(),/9[.,]8 DPS/);
+    assert.match(await bounds.first().innerText(),lang==="ru"?/в пределах погрешности/:/within the margin/);
+    assert.equal(await bounds.last().locator("[data-replay-uncertain]").count(),0);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(errors,[]);
     await page.close();
-    console.log(lang,width,"value + DPS, receipt order, duplicate suppression OK");
+    console.log(lang,width,"value + DPS, receipt order, duplicate suppression, paired and conservative bounds OK");
   }
 }finally{
   await browser?.close();
