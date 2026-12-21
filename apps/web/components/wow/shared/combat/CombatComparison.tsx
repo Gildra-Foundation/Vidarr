@@ -8,8 +8,15 @@ import styles from "./combat.module.css";
 
 export type CrossResult = {
   iterations:number;
-  rows:{dps:[number,number];delta:number;se?:number}[];
+  rows:{dps:[number,number];delta:number;se?:number;errors?:[number,number]}[];
 };
+
+async function retailReplay(ids:[string,string]):Promise<CrossResult>{
+  const response=await fetch("/api/wow/gear-replay",{method:"POST",cache:"no-store",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify(ids),signal:AbortSignal.timeout(210000)});
+  if(!response.ok)throw new Error("Simulation unavailable");
+  return response.json();
+}
 
 type Reading={
   jobId?:string;
@@ -45,7 +52,7 @@ export function CombatComparison({result,ru,edition}:{edition:CombatPolicy["edit
   const mode=(r:Reading)=>r.policy?r.policy.mode==="priority"?t("Priorities","Приоритеты"):t("Ability set","Набор способностей"):t("Standard","Стандартная");
   function pin(){
     if(!result||rows.length>=8)return;
-    const entry={...result,name:name.trim()||mode(result)};
+    const entry={...result,replay:edition==="retail"?retailReplay:result.replay,name:name.trim()||mode(result)};
     store([...rows,entry]);rename("");
   }
   return <details className={styles.editor} data-combat-comparison>
@@ -99,7 +106,8 @@ export function CombatComparison({result,ru,edition}:{edition:CombatPolicy["edit
           {cross&&cross.a===reference&&cross.b===r&&<div role="status" className={styles.stack} data-cross-result>
             {cross.result?<><strong>{t("Sets","Комплекты")} 1 → {i+1} · {cross.result.iterations} {t("fights per set","боёв на комплект")}</strong>
               {cross.result.rows.map((row,index)=><div key={index}>
-                {index?i+1:1}. {index?r.name:reference.name} · {format(row.dps[0])} → {format(row.dps[1])} DPS
+                {index?i+1:1}. {index?r.name:reference.name} · {format(row.dps[0])}{row.errors&&" ± "+format(row.errors[0])+" SE"}
+                {" → "}{format(row.dps[1])}{row.errors&&" ± "+format(row.errors[1])+" SE"} DPS
                 {" · Δ "+delta(row.dps[1],row.dps[0])}{row.se!==undefined&&" ± "+format(row.se)+" DPS SE"}
               </div>)}
               <small>{t("Each row uses its own rotation and encounter. These new estimates can differ from the search.",
