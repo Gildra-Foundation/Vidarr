@@ -44,7 +44,7 @@ export function CombatComparison({result,ru}:{result?:Reading;ru:boolean}) {
         const e=r.encounter;
         const scenario=e.scenario==="aoe"?t("Multiple targets","Несколько целей"):e.scenario==="execute"?t("Execute","Добивание"):
           e.scenario==="profile"?t("Imported","Из профиля"):t("Single target","Одна цель");
-        const catalog=r.policy&&abilities(r.policy.edition);
+        const catalog=r.policy&&abilities(r.policy.edition,r.policy.spec);
         return <section className={styles.stack} key={i}>
           <div className={styles.bar}><strong>{i+1}. {r.name}</strong>
             {i>0&&<AtlasButton size="sm" variant="ghost" onClick={()=>store([r,...rows.filter(x=>x!==r)])}>{t("Use as reference","Взять за основу")}</AtlasButton>}

@@ -1,4 +1,5 @@
 "use client";
+import {foreverControls} from "@/lib/wow/gear/foreverControls";
 import {CombatComparison} from "../combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../combat/CombatEditor";
 import {parseCombatPolicy,type CombatPolicy} from "@/lib/wow/gear/combatPolicy";
@@ -366,10 +367,12 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
   const actor=sourceProfile?.raid?.parties?.[0]?.players?.[0]??sourceProfile?.player;
   const fury=demo==="warrior-fury"||(!demo&&actor?.dpsWarrior&&typeof actor.talentsString==="string"&&
     /^[0-5]*-[0-5]{17}1(?:-[0-5]*)?$/.test(actor.talentsString));
+  const rotationSpec=fury?"warrior-fury":demo?(Object.hasOwn(foreverControls,demo)?demo:undefined):
+    Object.keys(foreverControls).find(id=>actor&&foreverControls[id].actor in actor&&foreverControls[id].talents===actor.talentsString);
   const character=demo?"demo:"+demo:useMain?"hero:"+forever?.id:"file:"+(actor?.name||upload?.name);
-  const scope=JSON.stringify([character,demo?null:actor?.talentsString]);
+  const scope=JSON.stringify([character,rotationSpec,demo?null:actor?.talentsString]);
   const [rotation,changeRotation]=useState<{scope:string;policy?:CombatPolicy}>();
-  const combatPolicy=fury&&rotation?.scope===scope?rotation.policy:undefined;
+  const combatPolicy=rotationSpec&&rotation?.scope===scope?rotation.policy:undefined;
   const invalidPolicy=combatPolicy&&(!combatPolicy.rules.length||(!demo&&combatPolicy.rules.some(r=>r.ability==="death-wish")&&actor?.talentsString?.split("-")[1]?.[12]!=="1"));
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState({openCurrent:false});
@@ -710,7 +713,7 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
         <div className={styles.wide}><DurationPresets ru={ru} value={primary?.fightLengthSeconds} set={n=>{
           if(scenario==="profile"){setScenario("single-target");setTargets("1");}setSeconds(String(n));
         }}/></div>
-        {fury&&<CombatEditor key={scope} character={character} edition="forever" ru={ru} talents={demo?undefined:actor?.talentsString}
+        {rotationSpec&&<CombatEditor spec={rotationSpec} key={scope} character={character} edition="forever" ru={ru} talents={demo?undefined:actor?.talentsString}
           signedIn={!!options?.signedIn} locked={busy||pending} combatPolicy={combatPolicy} encounter={primary}
           onChange={next=>{
             changeRotation({scope,policy:next.combatPolicy});

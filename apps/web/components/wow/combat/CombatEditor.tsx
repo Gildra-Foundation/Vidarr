@@ -11,6 +11,7 @@ import {abilities,hint,label,editorCopy} from "./combatCopy";
 import styles from "./combat.module.css";
 
 type Props=CombatSetup & {
+  spec?:string;
   edition:Edition; character:string; ru:boolean; signedIn:boolean; locked?:boolean;
   talents?:string; onChange:(next:CombatSetup)=>void;
 };
@@ -25,7 +26,7 @@ export function DurationPresets({ru,value,set}:{ru:boolean;value?:number;set:(va
       onClick={()=>set(n)}>{n===30?editorCopy[ru?"ru":"en"].short:(n/60)+editorCopy[ru?"ru":"en"].minutes}</AtlasButton>)}</div>;
 }
 
-function Profiles({edition,character,ru,combatPolicy,encounter,onChange}:Props) {
+function Profiles({edition,spec=policySpec[edition],character,ru,combatPolicy,encounter,onChange}:Props) {
   const [book,setBook]=useState<CombatLibrary>();
   const [id,select]=useState(""),[name,rename]=useState("");
   const [message,notify]=useState(""),[pending,wait]=useState(false);
@@ -34,11 +35,11 @@ function Profiles({edition,character,ru,combatPolicy,encounter,onChange}:Props) 
   useEffect(()=>{
     const controller=new AbortController();
     fetch("/api/wow/gear-profiles",{method:"POST",headers:{"Content-Type":"application/json"},
-      signal:controller.signal,body:JSON.stringify({edition,character,spec:policySpec[edition],action:"list"})})
+      signal:controller.signal,body:JSON.stringify({edition,character,spec,action:"list"})})
       .then(async r=>{if(!r.ok)throw Error();const data=await r.json();if(!controller.signal.aborted)setBook(data);})
       .catch(()=>{if(!controller.signal.aborted)notify(editorCopy[ru?"ru":"en"].loadError);});
     return ()=>controller.abort();
-  },[edition,character,ru,attempt]);
+  },[edition,spec,character,ru,attempt]);
   function choose(p?:CombatProfile) {
     select(p?.id??"");rename(p?.name??"");notify("");
     if(p)onChange({combatPolicy:p.combatPolicy,encounter:p.encounter});
@@ -50,7 +51,7 @@ function Profiles({edition,character,ru,combatPolicy,encounter,onChange}:Props) 
     wait(true);notify("");
     try {
       const r=await fetch("/api/wow/gear-profiles",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({edition,character,spec:policySpec[edition],revision:book.revision,action,
+        body:JSON.stringify({edition,character,spec,revision:book.revision,action,
           id:copy?undefined:id||undefined,name:newName,encounter,combatPolicy})});
       if(r.status===409){
         setBook(await r.json());select("");notify(t("Profiles changed in another tab. Select one again.","Профили изменены в другой вкладке. Выберите профиль заново."));return;
@@ -82,9 +83,9 @@ function Profiles({edition,character,ru,combatPolicy,encounter,onChange}:Props) 
   </fieldset>;
 }
 
-function Conditions({value,ru,edition,set}:{value:CombatCondition[];ru:boolean;edition:Edition;set:(v:CombatCondition[])=>void}) {
+function Conditions({value,ru,edition,spec,set}:{spec:string;value:CombatCondition[];ru:boolean;edition:Edition;set:(v:CombatCondition[])=>void}) {
   const t=(en:string,r:string)=>ru?r:en;
-  const kinds=["rage","targets","seconds","remaining","buff",...(edition==="forever"?["stacks","phase"]:["health"])];
+  const kinds=spec!==policySpec[edition]?["targets","seconds","remaining","phase"]:["rage","targets","seconds","remaining","buff",...(edition==="forever"?["stacks","phase"]:["health"])];
   function initial(kind:CombatCondition["kind"]):CombatCondition{
     if(kind==="buff")return {kind,aura:policyAuras[edition][0],active:true};
     if(kind==="phase")return {kind,value:"execute"};
@@ -116,27 +117,27 @@ function Conditions({value,ru,edition,set}:{value:CombatCondition[];ru:boolean;e
       </div>;
     })}
     <div className={styles.bar}>
-      <AtlasButton size="sm" disabled={value.length>=8} onClick={()=>set([...value,initial("rage")])}>{t("Add condition","Добавить условие")}</AtlasButton>
+      <AtlasButton size="sm" disabled={value.length>=8} onClick={()=>set([...value,initial(spec===policySpec[edition]?"rage":"targets")])}>{t("Add condition","Добавить условие")}</AtlasButton>
       {!!value.length&&<AtlasButton size="sm" variant="ghost" onClick={()=>set([])}>{t("Clear conditions","Сбросить условия")}</AtlasButton>}
     </div>
   </div>;
 }
 
 export function CombatEditor(props:Props) {
-  const {edition,ru,signedIn,combatPolicy:p,encounter,talents,onChange}=props;
+  const {edition,spec=policySpec[edition],ru,signedIn,combatPolicy:p,encounter,talents,onChange}=props;
   const t=(en:string,r:string)=>ru?r:en;
   const uid=useId();
   const [open,expand]=useState(false);
   const [drag,dragging]=useState<string>();
   const grip=useRef<number|null>(null);
-  const buttons=abilities(edition).filter(a=>!a.talent||!talents||talents.split("-")[a.talent.tree]?.[a.talent.index]==="1");
+  const buttons=abilities(edition,spec).filter(a=>!a.talent||!talents||talents.split("-")[a.talent.tree]?.[a.talent.index]==="1");
   const mode=p?.mode??"default";
   const set=(combatPolicy?:CombatPolicy)=>onChange({encounter,combatPolicy});
   const update=(patch:Partial<CombatPolicy>)=>{if(p)set({...p,...patch});};
   function switchMode(next:string){
     if(next==="default"){set();return;}
     const mode=next==="priority"?"priority":"set";
-    set(p?{...p,mode}:{version:1,edition,spec:policySpec[edition],mode,trinkets:true,consumables:true,
+    set(p?{...p,mode}:{version:1,edition,spec,mode,trinkets:true,consumables:true,
       buffs:edition==="retail"?["raid"]:[],rules:buttons.map(b=>({ability:b.key,conditions:[]}))});
   }
   function toggle(ability:string){
@@ -159,7 +160,7 @@ export function CombatEditor(props:Props) {
             if(to>=0&&to!==grip.current){update({rules:move(p.rules,grip.current,to)});grip.current=to;}
           }}
           onLostPointerCapture={()=>{grip.current=null;dragging(undefined);}}><GripVertical/>{index+1}</button>}
-        <AtlasTooltip content={button?hint(r.ability,ru):name} focusable><span className={styles.spell}>
+        <AtlasTooltip content={button?hint(r.ability,ru,spec):name} focusable><span className={styles.spell}>
           {button&&<ResilientImage width={32} height={32} src={button.icon} alt="" draggable={false}/>}{name}</span></AtlasTooltip>
         {p&&mode==="priority"&&<>
           <AtlasButton size="sm" aria-label={name+t(" up"," выше")} disabled={!index} onClick={()=>update({rules:move(p.rules,index,index-1)})}><ArrowUp/></AtlasButton>
@@ -170,7 +171,7 @@ export function CombatEditor(props:Props) {
         c.kind==="buff"?label(c.aura,ru)+(c.active?t(" active"," есть"):t(" absent"," нет")):
         c.kind==="phase"?(c.value==="execute"?t("Execute","Казнь"):t("Before Execute","До казни")):
         label(c.kind,ru)+(c.op==="gte"?" ≥ ":" ≤ ")+c.value).join(t(" and "," и ")):t("When ready","По готовности")}</summary>
-        <Conditions value={r.conditions} ru={ru} edition={edition} set={conditions=>update({rules:p?.rules.map(x=>x===r?{...x,conditions}:x)})}/>
+        <Conditions spec={spec} value={r.conditions} ru={ru} edition={edition} set={conditions=>update({rules:p?.rules.map(x=>x===r?{...x,conditions}:x)})}/>
       </details>
     </li>;
   }
@@ -184,7 +185,7 @@ export function CombatEditor(props:Props) {
       {p&&<>
         <div className={styles.buttons}>{buttons.map(b=>{
           const selected=p.rules.some(r=>r.ability===b.key);
-          return <AtlasTooltip key={b.key} content={hint(b.key,ru)}><button type="button" disabled={selected&&p.rules.length===1} aria-pressed={selected} onClick={()=>toggle(b.key)}>
+          return <AtlasTooltip key={b.key} content={hint(b.key,ru,spec)}><button type="button" disabled={selected&&p.rules.length===1} aria-pressed={selected} onClick={()=>toggle(b.key)}>
             <ResilientImage width={36} height={36} src={b.icon} alt=""/>{b.name[ru?"ru":"en"]}{selected?<Check/>:<Plus/>}
           </button></AtlasTooltip>;
         })}</div>

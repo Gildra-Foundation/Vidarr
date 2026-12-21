@@ -1,3 +1,4 @@
+import {foreverControls} from "@/lib/wow/gear/foreverControls";
 import { abilityIcon, foreverFuryIcons } from "@/lib/games/wow/assets";
 import { resolveRotationAbilitySpellId } from "@/lib/platform/rotation/spellIds";
 import { policyAbilities, type CombatAbility, type Edition } from "@/lib/wow/gear/combatPolicy";
@@ -19,7 +20,9 @@ const buttons:Record<string,[string,string,string,string]> = {
 };
 const foreverSpells:Record<string,number>={bloodrage:2687,"death-wish":12328,whirlwind:1680,execute:20662,
   cleave:20569,"heroic-strike":11567,"sunder-armor":11597,bloodthirst:23894};
-export function abilities(edition:Edition):CombatAbility[]{
+export function abilities(edition:Edition,spec?:string):CombatAbility[]{
+  if(edition==="forever"&&spec&&Object.hasOwn(foreverControls,spec))
+    return Object.entries(foreverControls[spec].actions).map(([key,[spell,en,ru,,,icon]])=>({key,spell,icon,name:{en,ru}}));
   return policyAbilities[edition].map(key=>({
     key, name:{en:buttons[key][0],ru:buttons[key][1]},
     icon:edition==="forever"?foreverFuryIcons[key]:abilityIcon(key)!,
@@ -27,7 +30,9 @@ export function abilities(edition:Edition):CombatAbility[]{
     ...(key==="death-wish"?{talent:{tree:1,index:12}}:{}),
   }));
 }
-export function hint(key:string,ru:boolean){return buttons[key][ru?3:2];}
+export function hint(key:string,ru:boolean,spec?:string){
+  if(spec&&Object.hasOwn(foreverControls,spec))return foreverControls[spec].actions[key][ru?4:3];
+  return buttons[key][ru?3:2];}
 const labels:Record<string,Pair>={
   rage:["Rage","Ярость"],targets:["Targets","Целей"],seconds:["Elapsed, s","Прошло, с"],
   remaining:["Remaining, s","Осталось, с"],stacks:["Flurry stacks","Заряды «Шквала»"],
