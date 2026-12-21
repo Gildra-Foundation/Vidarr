@@ -15,8 +15,10 @@ import (
 var gearCatalog []byte
 
 type gearButton struct {
-	Key   string
-	Spell int
+	Key        string
+	Spell      int
+	TalentNode int
+	BaseSpell  int
 }
 
 var builds = func() map[string][]gearButton {

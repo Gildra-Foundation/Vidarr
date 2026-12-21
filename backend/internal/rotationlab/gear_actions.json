@@ -12,26 +12,26 @@
     {"key": "living-flame", "spell": 361469, "en": "Living Flame", "ru": "Живой жар", "icon": "ability_evoker_livingflame"}
   ],
   "augmentation-evoker": [
-    {"key": "eruption", "spell": 395160, "en": "Eruption", "ru": "Извержение", "icon": "ability_evoker_eruption"},
+    {"key": "eruption", "spell": 395160, "talentNode": 93200, "en": "Eruption", "ru": "Извержение", "icon": "ability_evoker_eruption"},
     {"key": "living-flame", "spell": 361469, "en": "Living Flame", "ru": "Живой жар", "icon": "ability_evoker_livingflame"}
   ],
   "arms-warrior": [
-    {"key": "mortal-strike", "spell": 12294, "en": "Mortal Strike", "ru": "Смертельный удар", "icon": "ability_warrior_savageblow"},
-    {"key": "overpower", "spell": 7384, "en": "Overpower", "ru": "Превосходство", "icon": "ability_meleedamage"},
+    {"key": "mortal-strike", "spell": 12294, "talentNode": 90270, "en": "Mortal Strike", "ru": "Смертельный удар", "icon": "ability_warrior_savageblow"},
+    {"key": "overpower", "spell": 7384, "talentNode": 90271, "en": "Overpower", "ru": "Превосходство", "icon": "ability_meleedamage"},
     {"key": "slam", "spell": 1464, "en": "Slam", "ru": "Мощный удар", "icon": "ability_warrior_decisivestrike"}
   ],
   "fire-mage": [
-    {"key": "fire-blast", "spell": 108853, "en": "Fire Blast", "ru": "Огненный взрыв", "icon": "spell_fire_fireball"},
-    {"key": "pyroblast", "spell": 11366, "en": "Pyroblast", "ru": "Огненная глыба", "icon": "spell_fire_fireball02"},
+    {"key": "fire-blast", "spell": 108853, "talentNode": 100989, "baseSpell": 319836, "en": "Fire Blast", "ru": "Огненный взрыв", "icon": "spell_fire_fireball"},
+    {"key": "pyroblast", "spell": 11366, "talentNode": 100998, "en": "Pyroblast", "ru": "Огненная глыба", "icon": "spell_fire_fireball02"},
     {"key": "fireball", "spell": 133, "en": "Fireball", "ru": "Огненный шар", "icon": "spell_fire_flamebolt"}
   ],
   "frost-mage": [
-    {"key": "frozen-orb", "spell": 84714, "en": "Frozen Orb", "ru": "Ледяной шар", "icon": "spell_frost_frozenorb"},
-    {"key": "ice-lance", "spell": 30455, "en": "Ice Lance", "ru": "Ледяное копье", "icon": "spell_frost_frostblast"},
+    {"key": "frozen-orb", "spell": 84714, "talentNode": 62177, "en": "Frozen Orb", "ru": "Ледяной шар", "icon": "spell_frost_frozenorb"},
+    {"key": "ice-lance", "spell": 30455, "talentNode": 62176, "en": "Ice Lance", "ru": "Ледяное копье", "icon": "spell_frost_frostblast"},
     {"key": "frostbolt", "spell": 116, "en": "Frostbolt", "ru": "Ледяная стрела", "icon": "spell_frost_frostbolt02"}
   ],
   "arcane-mage": [
-    {"key": "arcane-orb", "spell": 153626, "en": "Arcane Orb", "ru": "Чародейский шар", "icon": "spell_mage_arcaneorb"},
+    {"key": "arcane-orb", "spell": 153626, "talentNode": 104113, "en": "Arcane Orb", "ru": "Чародейский шар", "icon": "spell_mage_arcaneorb"},
     {"key": "arcane-barrage", "spell": 44425, "en": "Arcane Barrage", "ru": "Чародейский обстрел", "icon": "ability_mage_arcanebarrage"},
     {"key": "arcane-blast", "spell": 30451, "en": "Arcane Blast", "ru": "Чародейская вспышка", "icon": "spell_arcane_blast"}
   ],
@@ -55,30 +55,30 @@
     {"key": "tiger-palm", "spell": 100780, "en": "Tiger Palm", "ru": "Лапа тигра", "icon": "ability_monk_tigerpalm"}
   ],
   "beast-mastery-hunter": [
-    {"key": "kill-command", "spell": 34026, "en": "Kill Command", "ru": "Команда \"Взять!\"", "icon": "ability_hunter_killcommand"},
-    {"key": "barbed-shot", "spell": 217200, "en": "Barbed Shot", "ru": "Разрывающий выстрел", "icon": "ability_hunter_barbedshot"},
-    {"key": "cobra-shot", "spell": 193455, "en": "Cobra Shot", "ru": "Выстрел кобры", "icon": "ability_hunter_cobrashot"}
+    {"key": "kill-command", "spell": 34026, "talentNode": 102346, "en": "Kill Command", "ru": "Команда \"Взять!\"", "icon": "ability_hunter_killcommand"},
+    {"key": "barbed-shot", "spell": 217200, "talentNode": 102377, "en": "Barbed Shot", "ru": "Разрывающий выстрел", "icon": "ability_hunter_barbedshot"},
+    {"key": "cobra-shot", "spell": 193455, "talentNode": 102354, "en": "Cobra Shot", "ru": "Выстрел кобры", "icon": "ability_hunter_cobrashot"}
   ],
   "marksmanship-hunter": [
-    {"key": "aimed-shot", "spell": 19434, "en": "Aimed Shot", "ru": "Прицельный выстрел", "icon": "8026692"},
+    {"key": "aimed-shot", "spell": 19434, "talentNode": 103982, "en": "Aimed Shot", "ru": "Прицельный выстрел", "icon": "8026692"},
     {"key": "arcane-shot", "spell": 185358, "en": "Arcane Shot", "ru": "Чародейский выстрел", "icon": "ability_impalingbolt"},
     {"key": "steady-shot", "spell": 56641, "en": "Steady Shot", "ru": "Верный выстрел", "icon": "ability_hunter_steadyshot"}
   ],
   "survival-hunter": [
-    {"key": "wildfire-bomb", "spell": 259495, "en": "Wildfire Bomb", "ru": "Огнебомба", "icon": "inv_wildfirebomb"},
-    {"key": "kill-command", "spell": 259489, "en": "Kill Command", "ru": "Команда \"Взять!\"", "icon": "ability_hunter_killcommand"},
-    {"key": "raptor-strike", "spell": 186270, "en": "Raptor Strike", "ru": "Удар ящера", "icon": "ability_hunter_raptorstrike"}
+    {"key": "wildfire-bomb", "spell": 259495, "talentNode": 102264, "en": "Wildfire Bomb", "ru": "Огнебомба", "icon": "inv_wildfirebomb"},
+    {"key": "kill-command", "spell": 259489, "talentNode": 102255, "en": "Kill Command", "ru": "Команда \"Взять!\"", "icon": "ability_hunter_killcommand"},
+    {"key": "raptor-strike", "spell": 186270, "talentNode": 102262, "en": "Raptor Strike", "ru": "Удар ящера", "icon": "ability_hunter_raptorstrike"}
   ],
   "retribution-paladin": [
-    {"key": "blade-of-justice", "spell": 184575, "en": "Blade of Justice", "ru": "Клинок справедливости", "icon": "ability_paladin_bladeofjustice"},
+    {"key": "blade-of-justice", "spell": 184575, "talentNode": 81526, "en": "Blade of Justice", "ru": "Клинок справедливости", "icon": "ability_paladin_bladeofjustice"},
     {"key": "judgment", "spell": 20271, "en": "Judgment", "ru": "Правосудие", "icon": "spell_holy_righteousfury"}
   ],
   "destruction-warlock": [
-    {"key": "chaos-bolt", "spell": 116858, "en": "Chaos Bolt", "ru": "Стрела Хаоса", "icon": "ability_warlock_chaosbolt"},
+    {"key": "chaos-bolt", "spell": 116858, "talentNode": 110282, "en": "Chaos Bolt", "ru": "Стрела Хаоса", "icon": "ability_warlock_chaosbolt"},
     {"key": "incinerate", "spell": 29722, "en": "Incinerate", "ru": "Испепеление", "icon": "spell_fire_burnout"}
   ],
   "affliction-warlock": [
-    {"key": "agony", "spell": 980, "en": "Agony", "ru": "Агония", "icon": "spell_shadow_curseofsargeras"},
+    {"key": "agony", "spell": 980, "talentNode": 72049, "en": "Agony", "ru": "Агония", "icon": "spell_shadow_curseofsargeras"},
     {"key": "drain-soul", "spell": 198590, "en": "Drain Soul", "ru": "Похищение души", "icon": "spell_shadow_haunting"}
   ],
   "demonology-warlock": [
@@ -90,17 +90,17 @@
     {"key": "chaos-strike", "spell": 162794, "en": "Chaos Strike", "ru": "Удар Хаоса", "icon": "ability_demonhunter_chaosstrike"}
   ],
   "devourer-demon-hunter": [
-    {"key": "void-ray", "spell": 473728, "en": "Void Ray", "ru": "Луч Бездны", "icon": "inv_12_dh_void_ability_voidray"},
+    {"key": "void-ray", "spell": 473728, "talentNode": 107336, "en": "Void Ray", "ru": "Луч Бездны", "icon": "inv_12_dh_void_ability_voidray"},
     {"key": "consume", "spell": 473662, "en": "Consume", "ru": "Поглощение", "icon": "inv_12_dh_void_ability_consume"}
   ],
   "frost-death-knight": [
-    {"key": "frost-strike", "spell": 49143, "en": "Frost Strike", "ru": "Ледяной удар", "icon": "spell_deathknight_empowerruneblade2"},
-    {"key": "obliterate", "spell": 49020, "en": "Obliterate", "ru": "Уничтожение", "icon": "spell_deathknight_classicon"},
-    {"key": "howling-blast", "spell": 49184, "en": "Howling Blast", "ru": "Воющий ветер", "icon": "spell_frost_arcticwinds"}
+    {"key": "frost-strike", "spell": 49143, "talentNode": 76115, "en": "Frost Strike", "ru": "Ледяной удар", "icon": "spell_deathknight_empowerruneblade2"},
+    {"key": "obliterate", "spell": 49020, "talentNode": 76116, "en": "Obliterate", "ru": "Уничтожение", "icon": "spell_deathknight_classicon"},
+    {"key": "howling-blast", "spell": 49184, "talentNode": 76114, "en": "Howling Blast", "ru": "Воющий ветер", "icon": "spell_frost_arcticwinds"}
   ],
   "unholy-death-knight": [
     {"key": "death-coil", "spell": 47541, "en": "Death Coil", "ru": "Лик смерти", "icon": "spell_shadow_deathcoil"},
-    {"key": "scourge-strike", "spell": 55090, "en": "Scourge Strike", "ru": "Удар Плети", "icon": "spell_deathknight_scourgestrike"},
+    {"key": "scourge-strike", "spell": 55090, "talentNode": 76190, "en": "Scourge Strike", "ru": "Удар Плети", "icon": "spell_deathknight_scourgestrike"},
     {"key": "festering-strike", "spell": 85948, "en": "Festering Strike", "ru": "Удар разложения", "icon": "spell_deathknight_festering_strike"}
   ],
   "outlaw-rogue": [
