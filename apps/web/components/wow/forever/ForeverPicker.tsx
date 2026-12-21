@@ -1,5 +1,6 @@
 "use client";
 import {foreverControls} from "@/lib/wow/gear/foreverControls";
+import {rotationSwap} from "@/lib/wow/gear/rotationSwaps";
 import {CombatComparison,type CrossResult} from "../shared/combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
 import {incompatibleTalents,parseCombatPolicy,type CombatPolicy} from "@/lib/wow/gear/combatPolicy";
@@ -91,6 +92,9 @@ const slotIcons = [
   "jewelry_ring_08.png","jewelry_ring_09.png","misc_monsterscales_15.png","misc_monsterscales_15.png",
   "sword_13.png","shield_1h_raidbarrowc60_d_01.jpg","bow_1h_raidbarrowc60_d_01.jpg",
 ] as const satisfies readonly string[] & { length: typeof foreverWireSlots.length };
+function foreverSlotLabel(slot:string,ru:boolean) {
+  return ru?slotRu[slots.indexOf(slot)]??slot:slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2");
+}
 const slotRu = ["Голова","Шея","Плечи","Спина","Грудь","Запястья","Кисти рук","Пояс","Ноги","Ступни","Кольцо 1","Кольцо 2","Аксессуар 1","Аксессуар 2","Правая рука","Левая рука","Дальний бой"];
 type Location = {id:string;name:string;kind:"dungeon"|"raid";count:number;randomCount?:number};
 type Options = { saved?:Saved[];signedIn?:boolean;locations?:Location[]; houses: {id:number; faction:number; name:string}[]; profiles: {id:string; faction:number}[]; latest?: string };
@@ -235,7 +239,7 @@ function Recommendation({ emptyMessage, engineRevision, effectRevision, row, fre
   const signed=(n:number)=>(n>0?"+":"")+formatDps(n,lang);
   const [minutes,setMinutes]=useState<Record<string,string>>({});
   const {attempts,estimates}=farmTimes(observedRates,finished&&row?row.changes:[],minutes,checks?.done??[]);
-  const slotLabel=(slot:string)=>ru?slotRu[slots.indexOf(slot)]??slot:slot.replace(/([a-z])([A-Z0-9])/g,"$1 $2");
+  const slotLabel=(slot:string)=>foreverSlotLabel(slot,ru);
   const content = !row ? <p>{finished ? emptyMessage ?? copy.noGain :
       copy.waiting}</p> : <>
       <strong>{value ? formatDps(row.gainPerGold ?? 0,lang,4)+copy.dpsPerGold : fmt(row.dps)+" DPS"}</strong>
@@ -818,12 +822,13 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
       </details>}
       {!!unresolved && <p className={styles.note}>{t("Listings excluded because their exact item variant is unknown","Пропущено лотов, у которых не удалось определить точную версию предмета")} · {unresolved.toLocaleString(lang)}</p>}
     </AtlasSection>}
-    <CombatComparison edition="forever" ru={ru} result={job?.state==="done"&&job.comparisonKey&&job.rotationEncounter&&job.bestDps&&job.baselineDps!==undefined?{
+    <CombatComparison slotName={slot=>foreverSlotLabel(slot,ru)} edition="forever" ru={ru} result={job?.state==="done"&&job.comparisonKey&&job.rotationEncounter&&job.bestDps&&job.baselineDps!==undefined?{
       jobId:job.id,replay:submitted?.id===job.id?submitted.replay:undefined,
       scope:JSON.stringify([job.comparisonKey,job.engineRevision,job.effectRevision]),market:job.marketUpdated,
       policy:job.combatPolicy,encounter:job.rotationEncounter,baseline:job.baselineDps,se:job.baselineSE,
       dps:job.bestDps.dps,cost:job.bestDps.copper,gainSE:job.bestDps.gainStandardError,
-      changes:job.bestDps.changes.map(c=>[c.slot,c.name??"—",c.enchantName,c.item?.randomSuffix].filter(Boolean).join(" · "))
+      changes:job.bestDps.changes.map(c=>rotationSwap(c.slot,[c.name??"—",c.enchantName,c.item?.randomSuffix].filter(Boolean).join(" · "),
+        c.item?.id??c.name,c.item?.randomSuffix,c.item?.enchant??c.enchantName))
     }:undefined}/>
     {options?.saved&&<ForeverLibrary initial={options.saved} job={job} ru={ru} open={setJobId}/>}
   </div>;

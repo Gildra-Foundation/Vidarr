@@ -3,6 +3,7 @@ import {useState} from "react";
 import {AtlasButton} from "@gildra/atlas-ui/AtlasButton";
 import {AtlasInput} from "@gildra/atlas-ui/AtlasField";
 import type {CombatPolicy} from "@/lib/wow/gear/combatPolicy";
+import {rotationDifferences,type RotationSwap} from "@/lib/wow/gear/rotationSwaps";
 import {abilities,label,conditionSummary} from "./combatCopy";
 import styles from "./combat.module.css";
 
@@ -23,13 +24,13 @@ type Reading={
   replay?:(ids:[string,string])=>Promise<CrossResult>;
   scope:string; market?:string; policy?:CombatPolicy;
   encounter:{scenario:string;fightLengthSeconds:number;targets:number};
-  baseline:number; se?:number; dps:number; cost:number; changes:string[];
+  baseline:number; se?:number; dps:number; cost:number; changes:RotationSwap[];
   gainSE?:number; margin?:number; confidence?:number;
 };
 type Entry=Reading & {name:string};
 
 // Keep only explicit pins in this mounted picker. Never attribute a recovered result to the current form.
-export function CombatComparison({result,ru,edition}:{edition:CombatPolicy["edition"];result?:Reading;ru:boolean}) {
+export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:string)=>string;edition:CombatPolicy["edition"];result?:Reading;ru:boolean}) {
   const [rows,store]=useState<Entry[]>([]);
   const [pending,wait]=useState(false);
   const [cross,show]=useState<{a:Entry;b:Entry;result?:CrossResult}>();
@@ -48,6 +49,7 @@ export function CombatComparison({result,ru,edition}:{edition:CombatPolicy["edit
   const t=(en:string,r:string)=>ru?r:en;
   if(!result&&!rows.length)return null;
   const format=(n:number,signed=false)=>n.toLocaleString(ru?"ru":"en",{maximumFractionDigits:2,signDisplay:signed?"exceptZero":"auto"});
+  const swapLabel=(s:RotationSwap)=>s.slot?slotName(s.slot)+" · "+s.description:s.description;
   const reference=rows[0];
   const mode=(r:Reading)=>r.policy?r.policy.mode==="priority"?t("Priorities","Приоритеты"):t("Ability set","Набор способностей"):t("Standard","Стандартная");
   function pin(){
@@ -95,10 +97,9 @@ export function CombatComparison({result,ru,edition}:{edition:CombatPolicy["edit
           <div>{t("Gear gain","Прирост от вещей")} · {format(gain,true)} DPS {r.gainSE!==undefined&&"± "+format(r.gainSE)+" SE"}
             {r.margin!==undefined&&"± "+format(r.margin)+(r.confidence?" ("+r.confidence+"%)":"")}
             {r.cost>0&&" · "+format(gain*10000/r.cost)+" DPS / "+t("gold","зол.")}</div>
-          <small>{r.changes.join(" · ")||t("No swaps","Без замен")}</small>
+          <small>{r.changes.map(swapLabel).join(" · ")||t("No swaps","Без замен")}</small>
           {same&&i>0&&<small>{t("Change in gear gain","Разница в приросте")} · {format(gain-reference.dps+reference.baseline,true)} DPS
-            {" · "+t("Different swaps","Различия в заменах")+" · "+([...reference.changes.filter(x=>!r.changes.includes(x)).map(x=>"− "+x),
-              ...r.changes.filter(x=>!reference.changes.includes(x)).map(x=>"+ "+x)].join(" · ")||"—")}</small>}
+            {" · "+t("Different swaps","Различия в заменах")+" · "+(rotationDifferences(reference.changes,r.changes,swapLabel,t("different variant","другой вариант")).join(" · ")||"—")}</small>}
           {i>0&&same&&reference.jobId&&r.jobId&&reference.jobId!==r.jobId&&(reference.replay||r.replay)&&
             <AtlasButton disabled={pending} size="sm" onClick={()=>void measure(reference,r)}>
               {pending?t("Simulating…","Идёт расчёт…"):t("Test both sets with both rotations","Проверить оба комплекта с обеими ротациями")}

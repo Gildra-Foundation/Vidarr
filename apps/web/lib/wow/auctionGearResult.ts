@@ -1,3 +1,4 @@
+import {rotationSwap} from "./gear/rotationSwaps";
 import { gearNumbers } from "./auctionGearCore";
 import type { AuctionEnhancedRecommendation } from "./auctionGearEnhancementStage";
 import type { AuctionGearAssemblyResult, AuctionGearComparison, AuctionGearObjective, AuctionGearPurchase } from "./auctionGearTypes";
@@ -166,12 +167,15 @@ export function auctionRotationReading(assembly: AuctionGearAssemblyResult) {
     margin: winner?.comparison.uncertainty.marginDps,
     confidence: winner?.comparison.confidence,
     changes: winner ? [
-      ...winner.purchases.map(p => p.slotType+" · "+p.name+" ("+p.itemLevel+")"),
-      ...winner.removedSlots.map(s => s+" —"),
+      ...winner.purchases.map(p => rotationSwap(p.slotType,p.name+" ("+p.itemLevel+")","item",p.itemId,p.variantKey,p.itemLevel)),
+      ...winner.removedSlots.map(s => rotationSwap(s,"—","removed")),
       ...enhancement?.configuration.consumables.map(c =>
-        c.quantity+" × "+(enhancement.consumableNames[c.itemId] || "#"+c.itemId)) ?? [],
+        rotationSwap("",c.quantity+" × "+(enhancement.consumableNames[c.itemId] || "#"+c.itemId),"supply",c.itemId,c.quantity)) ?? [],
       ...enhancement?.configuration.slots.filter(s => s.enchantId || s.gemIds.some(Boolean)).map(s =>
-        [s.slotType, ...[s.enchantId, ...s.gemIds].filter(Boolean).map(id => "#"+id)].join(" · ")) ?? [],
+        rotationSwap(s.slotType,[
+          s.enchantId && (enhancement.enhancementNames?.enchants[s.enchantId] || "#"+s.enchantId),
+          ...s.gemIds.filter(Boolean).map(id=>enhancement.enhancementNames?.gems[id] || "#"+id)
+        ].filter(Boolean).join(" · "),"enhancement",s.enchantId,s.gemIds)) ?? [],
     ] : [],
   };
 }

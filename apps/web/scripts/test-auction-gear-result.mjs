@@ -1,4 +1,5 @@
 /** All prices, gear and simulations here are isolated synthetic fixtures. */
+import {farmRotationSwaps,rotationDifferences,rotationSwap} from "../lib/wow/gear/rotationSwaps.ts";
 import assert from 'node:assert/strict';
 import { auctionRotationReading, auctionGearResults, recommendedAuctionGearResult, auctionGearResultMatchesIntent } from '../lib/wow/auctionGearResult.ts';
 const comparison = (gain, significant = true) => ({baselineDps:1000,candidateDps:1000+gain,deltaDps:gain,deltaPercent:gain/10,uncertainty:{significant,marginDps:5}});
@@ -44,5 +45,20 @@ console.log('Auction selected-result cost, objective, uncertainty and recovery c
 const reading = auctionRotationReading({...assembly, objective:"value"});
 assert.equal(reading.cost,300);
 assert.equal(reading.dps,1060);
-assert.deepEqual(reading.changes,["HEAD · Synthetic 2 (1)","2 × #10"]);
+const label=s=>s.slot?"Head · "+s.description:s.description;
+assert.deepEqual(reading.changes.map(label),["Head · Synthetic 2 (1)","2 × #10"]);
+const other=structuredClone(assembly);
+other.enhancementOptimization.recommendations[0].purchases[0].variantKey="other";
+const variants=auctionRotationReading({...other,objective:"value"}).changes;
+assert.deepEqual(rotationDifferences(reading.changes,variants,label,"different variant"),["Head · Synthetic 2 (1) (different variant)"]);
+const renamed=reading.changes.map(s=>({...s,description:"another translation"}));
+assert.deepEqual(rotationDifferences(reading.changes,renamed,label,"variant"),[]);
+const target={slotType:"HEAD",itemId:2,itemLevel:100,name:"Synthetic"};
+const farm=opts=>farmRotationSwaps({items:[{target,...opts}]});
+assert.notEqual(farm({variantKey:"a"})[0].key,farm({variantKey:"b"})[0].key);
+assert.equal(farm({auctionId:4})[0].key,farm({auctionId:5})[0].key);
+assert.notEqual(farm({target:{...target,imported:{gemIds:[8]}}})[0].key,farm({target:{...target,imported:{gemIds:[9]}}})[0].key);
+assert.equal(farm({target:{...target,bonusIds:[9,10]}})[0].key,farm({target:{...target,bonusIds:[10,9]}})[0].key);
+const identical=rotationSwap("HEAD","Test",1);
+assert.deepEqual(rotationDifferences([identical,identical],[identical],label,"variant"),["− Head · Test"]);
 assert.equal(auctionRotationReading({...assembly, objective:"dps"}).dps,1100);
