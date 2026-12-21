@@ -305,18 +305,27 @@ export function CombatEditor(props:Props) {
           </label>
           {p.queueLagMs&&<small>{t("Only affects queued actions. The delay varies from one action to the next.",
             "Только для действий в очереди. Задержка меняется от применения к применению.")}</small>}
-          <label className={styles.bar}>{t("Movement at 10 s","Движение на 10-й секунде")}
-            <AtlasSelect value={p.movementYards??""} onChange={event=>{
+          <label className={styles.bar}>{t("Event at 10 s","Событие на 10-й секунде")}
+            <AtlasSelect value={p.invulnerableSeconds?"immune-"+p.invulnerableSeconds:p.movementYards??""} onChange={event=>{
               const next={...p};
-              const yards=Number(event.target.value);
+              delete next.movementYards;
+              delete next.invulnerableSeconds;
+              const value=event.target.value;
+              const yards=Number(value);
               if(yards===14||yards===28||yards===42)next.movementYards=yards;
-              else delete next.movementYards;
+              if(value.startsWith("immune-")){
+                const seconds=Number(value.slice(7));
+                if(seconds===3||seconds===6||seconds===10)next.invulnerableSeconds=seconds;
+              }
               set(next);
             }}>
-              <option value="">{t("No forced movement","Без вынужденного движения")}</option>
+              <option value="">{t("No event","Без события")}</option>
               {[14,28,42].map(n=><option key={n} value={n}>{n+t(" yd away and back"," ярд. от цели и обратно")}</option>)}
+              {[3,6,10].map(n=><option key={n} value={"immune-"+n}>{t("Main target immune for ","Неуязвимость цели на ")+n+t(" s"," с")}</option>)}
             </AtlasSelect>
           </label>
+          {p.invulnerableSeconds&&<small>{t("The main target loses debuffs. Your cast is interrupted and you wait for that target, even when other enemies are present.",
+            "Основная цель сбрасывает отрицательные эффекты. Применение прерывается. Персонаж ждёт эту цель, даже если рядом есть другие противники.")}</small>}
           {p.movementYards&&<small>{t("One trip. Speed affects travel time. Some attacks can still be used while moving.",
             "Одна пробежка. Время зависит от скорости передвижения. Некоторые атаки доступны на ходу.")}</small>}
         </div>}

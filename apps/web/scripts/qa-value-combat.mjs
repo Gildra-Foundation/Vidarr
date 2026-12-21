@@ -17,7 +17,7 @@ const offline=offlinePicker(process.env.QA_ESBUILD,`
         return <><button id="switch" onClick={()=>select(true)}>Switch</button>
           <CombatComparison ru={lang==="ru"} edition="retail" slotName={s=>s} result={{
             policy:{version:1,edition:"retail",spec:"fury-warrior",mode:"priority",trinkets:true,
-              consumables:false,buffs:[],rules:[{ability:"bloodthirst",conditions:[]}],queueLagMs:other?300:50},
+              consumables:false,buffs:[],rules:[{ability:"bloodthirst",conditions:[]}],queueLagMs:other?300:50,invulnerableSeconds:other?6:undefined},
             jobId:(other?"b":"a").repeat(32),scope:"Fury",
             encounter:{scenario:"single-target",fightLengthSeconds:60,targets:1},
             baseline:230,...set(other?"B":"A",other?267:259,10000)
@@ -83,6 +83,7 @@ try{
     await pin.click();
     assert.match(await rows.first().innerText(),lang==="ru"?/50 мс/:/50 ms/);
     assert.match(await rows.last().innerText(),lang==="ru"?/300 мс/:/300 ms/);
+    assert.match(await rows.last().innerText(),/10–16 [сs]/);
     assert.equal(await panel.locator("[data-combat-different]").count(),1);
     await panel.getByRole("button",{name:/Проверить оба комплекта|Test both sets/}).click();
     const bounds=panel.locator("[data-replay-margin]");

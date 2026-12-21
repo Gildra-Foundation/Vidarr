@@ -40,7 +40,7 @@ function differentConditions(a:Reading,b:Reading) {
   return a.market!==b.market||a.encounter.scenario!==b.encounter.scenario||
     a.encounter.targets!==b.encounter.targets||a.encounter.fightLengthSeconds!==b.encounter.fightLengthSeconds||
     x?.reactionMs!==y?.reactionMs||x?.queueLagMs!==y?.queueLagMs||x?.movementYards!==y?.movementYards||
-    x?.trinkets!==y?.trinkets||x?.consumables!==y?.consumables||x?.buffs.join(",")!==y?.buffs.join(",");
+    x?.invulnerableSeconds!==y?.invulnerableSeconds||x?.trinkets!==y?.trinkets||x?.consumables!==y?.consumables||x?.buffs.join(",")!==y?.buffs.join(",");
 }
 
 // Keep only explicit pins in this mounted picker. Never attribute a recovered result to the current form.
@@ -98,6 +98,7 @@ export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:st
             <AtlasButton size="sm" variant="ghost" onClick={()=>store(rows.filter(x=>x!==r))}>{t("Remove","Убрать")}</AtlasButton></div>
           <small>{mode(r)}{r.valueSet&&" · "+objective(r.goal)} · {scenario} · {e.fightLengthSeconds} {t("s","с")} · {t("Targets","Целей")} {e.targets}{r.policy?.reactionMs&&" · "+t("Reaction ","Реакция ")+r.policy.reactionMs+t(" ms"," мс")}</small>
           {r.policy?.queueLagMs&&<small>{t("Mean queue delay","Средняя задержка очереди")} · {r.policy.queueLagMs}{t(" ms"," мс")}</small>}
+          {r.policy?.invulnerableSeconds&&<small>{t("Main target immune, no switch","Неуязвимость основной цели без смены цели")} · 10–{10+r.policy.invulnerableSeconds}{t(" s"," с")}</small>}
           {r.policy?.movementYards&&<small>{t("Movement at 10 s","Движение на 10-й секунде")} · {r.policy.movementYards}{t(" yd away and back"," ярд. от цели и обратно")}</small>}
           {r.policy&&<>
             <small>{r.policy.rules.map(rule=>{

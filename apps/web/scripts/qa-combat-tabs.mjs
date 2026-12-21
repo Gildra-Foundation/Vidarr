@@ -68,7 +68,7 @@ try{
   const delay=a.page.getByRole("combobox",{name:/Mean queue delay/});
   assert.equal(await delay.inputValue(),"");
   await delay.selectOption("150");
-  const travel=a.page.getByRole("combobox",{name:/Movement at 10 s/});
+  const travel=a.page.getByRole("combobox",{name:/Event at 10 s/});
   assert.equal(await travel.inputValue(),"");
   await travel.selectOption("28");
   await a.name.fill("Fury");
@@ -79,8 +79,10 @@ try{
   await b.profile.selectOption(id);
   const restoredLag=b.page.getByRole("combobox",{name:/Средняя задержка очереди/});
   assert.equal(await restoredLag.inputValue(),"150");
-  const restoredMovement=b.page.getByRole("combobox",{name:/Движение на 10-й секунде/});
+  const restoredMovement=b.page.getByRole("combobox",{name:/Событие на 10-й секунде/});
   assert.equal(await restoredMovement.inputValue(),"28");
+  await restoredMovement.selectOption("immune-6");
+  await b.page.getByText(/Персонаж ждёт эту цель/).waitFor();
   await b.name.fill("Черновик");
   await b.toggle.click();
   await b.name.waitFor({state:"hidden"});
@@ -112,6 +114,8 @@ try{
   await a.page.reload();
   await a.toggle.click();
   await a.profile.selectOption({label:"Черновик"});
+  assert.equal(await travel.inputValue(),"immune-6");
+  await a.page.getByText(/you wait for that target/).waitFor();
   await a.name.fill("Newer");
   await a.save();
   await b.toggle.click();
@@ -120,6 +124,8 @@ try{
   assert.equal(await b.name.inputValue(),"Ещё один черновик");
   await b.profile.selectOption({label:"Newer"});
   assert.equal(await b.name.inputValue(),"Newer");
+  assert.equal(await restoredMovement.inputValue(),"immune-6");
+  await restoredMovement.selectOption("28");
   assert.equal(await restoredMovement.inputValue(),"28");
   assert.equal(await restoredLag.inputValue(),"150");
   await restoredLag.selectOption("");
