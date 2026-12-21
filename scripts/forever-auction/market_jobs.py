@@ -19,18 +19,18 @@ import time
 import threading
 
 from auctions import COPPER_PER_GOLD
-from combat_batches import CombatPool
+from combat_batches import Battles, CombatPool
 from combat_policy import compile_policy
 from gear_core import pin_catalog,require_library
 from encounters import settings
 from improvements import market_book
 from live_market import CHECK_INTERVAL, LiveMarket, price_expiry
 from loot_sources import add_drops, selection
-from market_search import import_request, permitted_market, run, precalculate
+from market_search import combat_player, import_request, permitted_market, run, precalculate
 from precalibration import IdleCalibration
 from owned_items import BANK_FORMAT, inventory
 from pair_release import auction_executable, effect_revision
-from player_gear import PlayerGear
+from player_gear import PlayerGear, SLOTS, Worn
 from reference_calibrate import CONTROLS
 from variants import MarketCatalog
 import raid_engine
@@ -375,6 +375,32 @@ class Jobs:
         self.wake.set()
         return job
 
+    def compare_rotations(self, owner, body, ids):
+        # Finished jobs deliberately discard the profile. Revalidate the submitted
+        # original, and take gear and policy exclusively from this owner's receipts.
+        if (not isinstance(ids, list) or len(ids) != 2 or ids[0] == ids[1] or
+                not all(isinstance(i, str) and len(i) == 32 for i in ids) or "combatPolicy" in body):
+            raise ValueError("Invalid pair")
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            self.check_queue(db, owner)
+            pair = []
+            for key in ids:
+                row = db.execute("""SELECT result FROM jobs WHERE id=? AND owner=?
+                    AND state='done' AND json_extract(result,'$.rotationComparison') IS NULL AND created>?""", (key, owner, time.time()-7*86400)).fetchone()
+                result = json.loads(row[0]) if row else {}
+                if (not body.get("comparisonKey") or result.get("comparisonKey") != body["comparisonKey"]
+                        or result.get("revision") != self.revision or not result.get("bestDps")):
+                    raise ValueError("Incompatible searches")
+                pair.append(dict(policy=result.get("combatPolicy"), primary=result.get("primary"),
+                                 changes=result["bestDps"]["changes"]))
+            job = secrets.token_hex(16)
+            db.execute("INSERT INTO jobs VALUES (?,?,?,'queued',?,?,NULL)",
+                       (job, owner, time.time(), json.dumps(dict(body, rotationPair=pair), allow_nan=False),
+                        json.dumps(dict(rotationComparison=True))))
+        self.wake.set()
+        return job
+
     def library(self,owner,job=None,label=None):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -383,7 +409,7 @@ class Jobs:
                      WHERE owner=? AND created>? ORDER BY created DESC"""
             if job is not None:
                 if not isinstance(job,str) or not db.execute(
-                        "SELECT 1 FROM jobs WHERE id=? AND owner=? AND state='done' AND created>?",
+                        "SELECT 1 FROM jobs WHERE id=? AND owner=? AND state='done' AND json_extract(result,'$.rotationComparison') IS NULL AND created>?",
                         (job,owner,cutoff)).fetchone():
                     raise ValueError("Search not found")
                 if label is None:
@@ -404,7 +430,7 @@ class Jobs:
 
     def latest(self,owner):
         with self.connect() as db:
-            row=db.execute("SELECT id FROM jobs WHERE owner=? AND created>? ORDER BY created DESC LIMIT 1",
+            row=db.execute("SELECT id FROM jobs WHERE owner=? AND json_extract(result,'$.rotationComparison') IS NULL AND created>? ORDER BY created DESC LIMIT 1",
                            (owner,time.time()-7*86400)).fetchone()
             return row[0] if row else None
 
@@ -569,6 +595,31 @@ def work(job,prepared=None,shelf=None):
         search_turn(job,prepared,None)
 
 
+def score_rotation_pair(engine, catalog, body, cache):
+    # A fresh seed avoids selecting winners and assessing them on the same samples.
+    iterations = 750
+    counts = dict(batches=0, simulationFights=0, cacheHits=0)
+    rows = []
+    for entry in body["rotationPair"]:
+        profile = import_request(body["profile"])
+        if entry["policy"] is not None:
+            compile_policy(profile, entry["policy"])
+        _, player = combat_player(profile, catalog, entry["primary"], iterations, 7641293)
+        gears = []
+        for candidate in body["rotationPair"]:
+            items = list(player.original)
+            for change in candidate["changes"]:
+                items[SLOTS.index(change["slot"])] = Worn.from_item(change["item"])
+            gears.append(tuple(items))
+        samples = Battles(engine, player, cache, counts).measure(gears, iterations)
+        delta = [b-a for a,b in zip(*samples, strict=True)]
+        if len(delta) != iterations:
+            raise ValueError("Incomplete simulation samples")
+        rows.append(dict(dps=list(map(statistics.mean, samples)), delta=statistics.mean(delta),
+                         se=statistics.stdev(delta)/math.sqrt(iterations)))
+    return dict(rotationComparison=True, rows=rows, iterations=iterations, **counts)
+
+
 def search_turn(job,prepared,shelf):
     state = Path(os.environ["FOREVER_STATE"])
     revision = (HERE/"REVISION").read_text().strip()
@@ -580,6 +631,22 @@ def search_turn(job,prepared,shelf):
     try:
         body = json.loads(row["input"])
         previous = json.loads(row["result"])
+        if "rotationPair" in body:
+            raid = raid_engine.required(body)
+            bundle = raid_engine.BUNDLE if raid else HERE/"reference-engine"
+            if prepared:
+                catalog = prepared[int(raid)]
+            else:
+                catalog = MarketCatalog.load(Path(os.environ["FOREVER_DATABASE"]))
+                if raid:
+                    catalog = raid_engine.combat_catalog(bundle, catalog)
+                else:
+                    ordinary_catalog(catalog)
+            binary, cache = combat_source(bundle, body["source"] == "market", row["owner"], jobs)
+            with CombatPool(binary) as engine:
+                jobs.checkpoint(job, score_rotation_pair(engine, catalog, body, cache))
+            jobs.finish(job, "done")
+            return
         house = body["house"]
         enhanced = body.get("enhanced",False)
         prices=ready=None

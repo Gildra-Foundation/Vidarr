@@ -272,3 +272,35 @@ class Dispatch(unittest.TestCase):
             self.assertEqual(q.take(),big)
             self.assertEqual(q.get(big,"a")["cursor"],"108")
             self.assertEqual(q.pinned(big),{"faction":3})
+
+
+class RotationPair(unittest.TestCase):
+    def test_receipt_ownership_revision_and_latest(self):
+        with TemporaryDirectory() as path:
+            jobs = Jobs(path, "v1")
+            jobs.initialize()
+            body = dict(comparisonKey="Fury", source="loot")
+            pair = []
+            for key in ["Fury", "Fury", "Fire"]:
+                job = jobs.add("owner", dict(body, comparisonKey=key, index=len(pair)))
+                self.assertEqual(jobs.take(), job)
+                jobs.checkpoint(job, dict(comparisonKey=key, revision="v1", bestDps=dict(changes=[])))
+                jobs.finish(job, "done")
+                pair.append(job)
+            for ids in [[], pair, pair[1:], [pair[0]]*2]:
+                with self.assertRaises(ValueError):
+                    jobs.compare_rotations("owner", body, ids)
+            with self.assertRaises(ValueError):
+                jobs.compare_rotations("other", body, pair[:2])
+            with self.assertRaises(ValueError):
+                Jobs(path, "v2").compare_rotations("owner", body, pair[:2])
+            replay = jobs.compare_rotations("owner", body, pair[:2])
+            with self.assertRaises(OverflowError):
+                jobs.compare_rotations("owner", body, pair[:2])
+            self.assertEqual(jobs.take(), replay)
+            self.assertEqual(jobs.latest("owner"), pair[-1])
+            jobs.finish(replay, "done")
+            self.assertIsNone(jobs.get(replay, "other"))
+            self.assertEqual(jobs.latest("owner"), pair[-1])
+            with self.assertRaises(ValueError):
+                jobs.library("owner", replay, "Not a search")

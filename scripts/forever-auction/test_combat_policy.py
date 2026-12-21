@@ -184,3 +184,18 @@ class ActualCombat(unittest.TestCase):
         a = self.measure("reaction-100", fast)
         b = self.measure("reaction-1500", slow)
         self.assertNotEqual(a[0], b[0])
+
+    def test_crossed_loadouts(self):
+        from market_jobs import score_rotation_pair, CombatPool, SLOTS
+        a = dict(policy=None, primary=None, changes=[])
+        b = dict(policy=policy("bloodthirst", "whirlwind", trinkets=True),
+                 primary=None, changes=[dict(slot=SLOTS[13], item=dict(id=22954))])
+        with CombatPool(Path(os.environ["GILDRA_ROTATION_SCORE"])) as engine:
+            result = score_rotation_pair(engine, self.catalog, dict(profile=profile(), rotationPair=[a,b]), None)
+        first, second = result["rows"]
+        self.assertEqual(result["simulationFights"], 3000)
+        self.assertNotEqual(first["delta"], second["delta"])
+        for row in result["rows"]:
+            self.assertGreater(row["se"], 0)
+            self.assertAlmostEqual(row["dps"][1]-row["dps"][0], row["delta"])
+        print("cross", result)
