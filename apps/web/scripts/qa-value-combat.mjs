@@ -16,6 +16,8 @@ const offline=offlinePicker(process.env.QA_ESBUILD,`
         const [other,select]=useState(false);
         return <><button id="switch" onClick={()=>select(true)}>Switch</button>
           <CombatComparison ru={lang==="ru"} edition="retail" slotName={s=>s} result={{
+            policy:{version:1,edition:"retail",spec:"fury-warrior",mode:"priority",trinkets:true,
+              consumables:false,buffs:[],rules:[{ability:"bloodthirst",conditions:[]}],queueLagMs:other?300:50},
             jobId:(other?"b":"a").repeat(32),scope:"Fury",
             encounter:{scenario:"single-target",fightLengthSeconds:60,targets:1},
             baseline:230,...set(other?"B":"A",other?267:259,10000)
@@ -52,6 +54,7 @@ try{
     await panel.getByRole("button",{name:/Прирост за золото|Gain per gold/}).click();
     await panel.getByRole("button",{name:/Максимум DPS|Maximum DPS/}).click();
     const rows=panel.locator("section");
+    assert.equal(await panel.locator("[data-combat-different]").count(),0);
     assert.match(await rows.first().innerText(),/19406/);
     assert.match(await rows.first().innerText(),/29 DPS/);
     assert.match(await rows.last().innerText(),/23041/);
@@ -78,6 +81,9 @@ try{
     await pin.click();
     await page.locator("#switch").click();
     await pin.click();
+    assert.match(await rows.first().innerText(),lang==="ru"?/50 мс/:/50 ms/);
+    assert.match(await rows.last().innerText(),lang==="ru"?/300 мс/:/300 ms/);
+    assert.equal(await panel.locator("[data-combat-different]").count(),1);
     await panel.getByRole("button",{name:/Проверить оба комплекта|Test both sets/}).click();
     const bounds=panel.locator("[data-replay-margin]");
     await bounds.last().waitFor();

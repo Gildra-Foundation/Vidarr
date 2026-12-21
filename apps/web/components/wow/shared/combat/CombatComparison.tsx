@@ -33,6 +33,16 @@ type Reading=Gear & {
 };
 type Entry=Reading & {name:string;goal:ReplayGoals[0]};
 
+function differentConditions(a:Reading,b:Reading) {
+  const x=a.policy,y=b.policy;
+  // Standard preparation depends on the imported profile and native APL.
+  // We cannot assume its consumables and buffs match an explicit selection.
+  return a.market!==b.market||a.encounter.scenario!==b.encounter.scenario||
+    a.encounter.targets!==b.encounter.targets||a.encounter.fightLengthSeconds!==b.encounter.fightLengthSeconds||
+    x?.reactionMs!==y?.reactionMs||x?.queueLagMs!==y?.queueLagMs||x?.movementYards!==y?.movementYards||
+    x?.trinkets!==y?.trinkets||x?.consumables!==y?.consumables||x?.buffs.join(",")!==y?.buffs.join(",");
+}
+
 // Keep only explicit pins in this mounted picker. Never attribute a recovered result to the current form.
 export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:string)=>string;edition:CombatPolicy["edition"];result?:Reading;ru:boolean}) {
   const [rows,store]=useState<Entry[]>([]);
@@ -87,6 +97,7 @@ export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:st
             {i>0&&<AtlasButton size="sm" variant="ghost" onClick={()=>store([r,...rows.filter(x=>x!==r)])}>{t("Use as reference","Взять за основу")}</AtlasButton>}
             <AtlasButton size="sm" variant="ghost" onClick={()=>store(rows.filter(x=>x!==r))}>{t("Remove","Убрать")}</AtlasButton></div>
           <small>{mode(r)}{r.valueSet&&" · "+objective(r.goal)} · {scenario} · {e.fightLengthSeconds} {t("s","с")} · {t("Targets","Целей")} {e.targets}{r.policy?.reactionMs&&" · "+t("Reaction ","Реакция ")+r.policy.reactionMs+t(" ms"," мс")}</small>
+          {r.policy?.queueLagMs&&<small>{t("Mean queue delay","Средняя задержка очереди")} · {r.policy.queueLagMs}{t(" ms"," мс")}</small>}
           {r.policy?.movementYards&&<small>{t("Movement at 10 s","Движение на 10-й секунде")} · {r.policy.movementYards}{t(" yd away and back"," ярд. от цели и обратно")}</small>}
           {r.policy&&<>
             <small>{r.policy.rules.map(rule=>{
@@ -98,8 +109,9 @@ export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:st
               ...r.policy.buffs.map(key=>label(key,ru))].join(" · ")}</small>
           </>}
           {!same?<strong>{t("Different character, gear or search settings. Deltas hidden.","Другой персонаж, экипировка или настройки поиска. Разницы скрыты.")}</strong>
-            :i>0&&(reference.market!==r.market||JSON.stringify(e)!==JSON.stringify(reference.encounter)||reference.policy?.movementYards!==r.policy?.movementYards)?
-              <strong>{t("Market or encounter changed. These differences include other effects.","Изменился рынок или бой. На разницу повлияла не только ротация.")}</strong>:null}
+            :i>0&&differentConditions(reference,r)?
+              <strong data-combat-different>{t("Market or combat settings may differ. The DPS difference may have several causes.",
+                "Рынок или условия боя могут отличаться. У разницы в DPS может быть несколько причин.")}</strong>:null}
           <div>{t("Equipped","Надето")} · {format(r.baseline)} DPS {r.se!==undefined&&"± "+format(r.se)+" SE"}
             {same&&i>0&&" · Δ "+delta(r.baseline,reference.baseline)}</div>
           <div>{t("Recommended","Рекомендация")} · {format(r.dps)} DPS {same&&i>0&&" · Δ "+delta(r.dps,reference.dps)}</div>
