@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useId,useRef,useState} from "react";
+import {useEffect,useEffectEvent,useId,useRef,useState} from "react";
 import {AtlasButton} from "@gildra/atlas-ui/AtlasButton";
 import {AtlasCheckbox,AtlasInput,AtlasSelect} from "@gildra/atlas-ui/AtlasField";
 import {AtlasTooltip} from "@gildra/atlas-ui/AtlasTooltip";
@@ -26,20 +26,33 @@ export function DurationPresets({ru,value,set}:{ru:boolean;value?:number;set:(va
       onClick={()=>set(n)}>{n===30?editorCopy[ru?"ru":"en"].short:(n/60)+editorCopy[ru?"ru":"en"].minutes}</AtlasButton>)}</div>;
 }
 
-function Profiles({edition,spec=policySpec[edition],talents,unavailable,character,ru,combatPolicy,encounter,onChange}:Props) {
+function Profiles({open,edition,spec=policySpec[edition],talents,unavailable,character,ru,combatPolicy,encounter,onChange}:Props & {open:boolean}) {
   const [book,setBook]=useState<CombatLibrary>();
   const [id,select]=useState(""),[name,rename]=useState("");
   const [message,notify]=useState(""),[pending,wait]=useState(false);
   const t=(en:string,ruText:string)=>ru?ruText:en;
   const [attempt,retry]=useState(0);
+  const listing=useRef<AbortController|null>(null);
+  const conflictText=t("Profiles changed in another tab. Select one again or save this draft under a new name.",
+    "Профили изменены в другой вкладке. Выберите профиль заново или сохраните черновик под новым именем.");
+  const refresh=useEffectEvent((data:CombatLibrary)=>{
+    if(id&&book?.revision!==data.revision){
+      select("");
+      notify(conflictText);
+    }
+    setBook(data);
+  });
+  const writing=useEffectEvent(()=>pending);
   useEffect(()=>{
+    if(!open||writing())return;
     const controller=new AbortController();
+    listing.current=controller;
     fetch("/api/wow/gear-profiles",{method:"POST",headers:{"Content-Type":"application/json"},
       signal:controller.signal,body:JSON.stringify({edition,character,spec,action:"list"})})
-      .then(async r=>{if(!r.ok)throw Error();const data=await r.json();if(!controller.signal.aborted)setBook(data);})
+      .then(async r=>{if(!r.ok)throw Error();const data=await r.json();if(!controller.signal.aborted)refresh(data);})
       .catch(()=>{if(!controller.signal.aborted)notify(editorCopy[ru?"ru":"en"].loadError);});
     return ()=>controller.abort();
-  },[edition,spec,character,ru,attempt]);
+  },[edition,spec,character,ru,attempt,open]);
   const invalid=!!missingGenerator(combatPolicy)||combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,talents,unavailable);
   function choose(p?:CombatProfile) {
     select(p?.id??"");rename(p?.name??"");notify("");
@@ -49,13 +62,14 @@ function Profiles({edition,spec=policySpec[edition],talents,unavailable,characte
     if(!book || pending || (action==="save"&&invalid))return;
     const newName=copy?name.slice(0,37)+t(" (copy)"," (копия)"):name.trim();
     if(action==="delete"&&!window.confirm(t("Delete this profile?","Удалить профиль?")))return;
+    listing.current?.abort();
     wait(true);notify("");
     try {
       const r=await fetch("/api/wow/gear-profiles",{method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify({edition,character,spec,revision:book.revision,action,
           id:copy?undefined:id||undefined,name:newName,encounter,combatPolicy})});
       if(r.status===409){
-        setBook(await r.json());select("");notify(t("Profiles changed in another tab. Select one again.","Профили изменены в другой вкладке. Выберите профиль заново."));return;
+        setBook(await r.json());select("");notify(conflictText);return;
       }
       if(!r.ok)throw Error();
       const updated:CombatLibrary=await r.json();
@@ -129,7 +143,7 @@ export function CombatEditor(props:Props) {
   const {edition,spec=policySpec[edition],ru,signedIn,combatPolicy:p,encounter,talents,onChange}=props;
   const t=(en:string,r:string)=>ru?r:en;
   const uid=useId();
-  const [open,expand]=useState(false);
+  const [open,expand]=useState<boolean>();
   const [drag,dragging]=useState<string>();
   const grip=useRef<number|null>(null);
   const catalog=abilities(edition,spec);
@@ -181,10 +195,10 @@ export function CombatEditor(props:Props) {
       </details>
     </li>;
   }
-  return <details className={styles.editor} onToggle={e=>expand(e.currentTarget.open)}>
+  return <details className={styles.editor} onToggle={e=>{if(e.target===e.currentTarget)expand(e.currentTarget.open);}}>
     <summary>{t("Rotation","Ротация")} · {p?mode==="set"?t("My abilities","Мои способности"):t("My priorities","Мои приоритеты"):t("Default","Стандартная")}{conflict&&t(" · Check talents"," · Проверьте таланты")}{generator&&t(" · Missing resource"," · Нужен ресурс")}</summary>
-    {open&&<fieldset className={styles.stack} disabled={props.locked}>
-      {signedIn&&<Profiles {...props}/>}
+    {open!==undefined&&<fieldset className={styles.stack} disabled={!open||props.locked}>
+      {signedIn&&<Profiles key={JSON.stringify([edition,props.character,spec])} open={open} {...props}/>}
       <div className={styles.bar}>{(["default","set","priority"] as const).map((value,i)=>
         <AtlasButton key={value} disabled={value!=="default"&&!buttons.length} aria-pressed={mode===value} variant={mode===value?"secondary":"ghost"} onClick={()=>switchMode(value)}>
           {[t("Default","Стандартная"),t("Abilities","Способности"),t("Priorities","Приоритеты")][i]}</AtlasButton>)}</div>
