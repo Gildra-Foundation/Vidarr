@@ -156,3 +156,17 @@ class ActualCombat(unittest.TestCase):
         _, casts, logs = self.measure("long", p, 600)
         self.assertGreater(casts["spell_id:23894"], 0)
         self.assertGreaterEqual(float(re.search(r"^\[([\d.]+)\].*Casting \{SpellID: 23894", logs, re.M)[1]), 550)
+
+    def test_buff_stack_and_execute_gates(self):
+        p = policy("death-wish", "bloodthirst", "whirlwind")
+        p["rules"][1]["conditions"] = [dict(kind="buff", aura="death-wish", active=True),
+                                        dict(kind="stacks", op="gte", value=1)]
+        _, active, _ = self.measure("flurry-during-wish", p)
+        self.assertGreater(active["spell_id:23894"], 0)
+        p["rules"].pop(0)
+        _, inactive, _ = self.measure("no-wish", p)
+        self.assertNotIn("spell_id:23894", inactive)
+        p["rules"][0]["conditions"] = [dict(kind="phase", value="execute")]
+        _, execute, logs = self.measure("execute-only", p)
+        self.assertGreater(execute["spell_id:23894"], 0)
+        self.assertGreaterEqual(float(re.search(r"^\[([\d.]+)\].*Casting \{SpellID: 23894", logs, re.M)[1]), 96)
