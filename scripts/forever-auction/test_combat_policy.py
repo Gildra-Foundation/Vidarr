@@ -200,6 +200,45 @@ class ActualCombat(unittest.TestCase):
             self.assertAlmostEqual(row["dps"][1]-row["dps"][0], row["delta"])
         print("cross", result)
 
+    def test_value_receipt_replay(self):
+        import json
+        from tempfile import TemporaryDirectory
+        from auctions import Buyouts
+        from market_jobs import CombatPool, Jobs, score_rotation_pair
+        from market_search import run
+
+        prices = {19406: 10000, 23041: 100000}
+        book = Buyouts([dict(id=i, item=dict(id=i), quantity=1, buyout=price)
+                        for i, price in prices.items()], self.catalog.resolve)
+        primary = dict(scenario="single-target", fightLengthSeconds=60, targets=1)
+        original = profile()
+        original["raid"]["parties"][0]["players"][0]["equipment"]["items"][13] = {}
+        config = policy("bloodthirst", "whirlwind", trinkets=True)
+        request = import_request(original)
+        compile_policy(request, config)
+        with TemporaryDirectory() as path, CombatPool(Path(os.environ["GILDRA_ROTATION_SCORE"])) as engine:
+            result = run(engine, request, self.catalog, book, 3, 100000, [13], "full",
+                         750, direct_small=True, primary=primary)
+            self.assertEqual(result["bestDps"]["purchases"][0]["id"], 23041)
+            self.assertEqual(result["bestValue"]["purchases"][0]["id"], 19406)
+            jobs = Jobs(path, "v1")
+            jobs.initialize()
+            body = dict(comparisonKey="Fury", profile=original, source="market")
+            job = jobs.add("owner", body)
+            self.assertEqual(jobs.take(), job)
+            result.update(comparisonKey="Fury", revision="v1", primary=primary, combatPolicy=config)
+            jobs.checkpoint(job, result)
+            jobs.finish(job, "done")
+            replay = jobs.compare_rotations("owner", body, [dict(id=job, goal="bestValue"), job])
+            self.assertEqual(jobs.take(), replay)
+            with jobs.connect() as db:
+                payload = db.execute("SELECT input FROM jobs WHERE id=?", (replay,)).fetchone()[0]
+            measured = score_rotation_pair(engine, self.catalog, json.loads(payload), None)
+            first, second = measured["rows"]
+            self.assertEqual(first, second)
+            self.assertGreater(first["delta"], 1.96 * first["se"])
+            print("value replay", first)
+
     def test_equal_cost_trinket_winner_changes(self):
         # Synthetic lots, real database and effects. These are not live tradability claims.
         from auctions import Buyouts
