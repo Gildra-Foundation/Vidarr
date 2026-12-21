@@ -27,6 +27,7 @@ export type CombatPolicy = {
   mode: "set" | "priority";
   rules: CombatRule[];
   reactionMs?: number;
+  queueLagMs?: 50 | 150 | 300;
   movementYards?: 14 | 28 | 42;
   trinkets: boolean;
   consumables: boolean;
@@ -117,18 +118,21 @@ function condition(raw:unknown, edition:Edition): CombatCondition {
   return {kind,op:value.op,value:value.value};
 }
 
-export function supportsMovement(edition:Edition,spec:string) {
+export function supportsRaidTiming(edition:Edition,spec:string) {
   return edition==="retail"&&(spec==="fury-warrior"||spec==="fire-mage");
 }
 
 export function parseCombatPolicy(raw:unknown, edition:Edition):CombatPolicy {
   const delay=raw&&typeof raw==="object"&&Object.hasOwn(raw,"reactionMs");
+  const queued=raw&&typeof raw==="object"&&Object.hasOwn(raw,"queueLagMs");
   const moving=raw&&typeof raw==="object"&&Object.hasOwn(raw,"movementYards");
-  fields(raw,"version edition spec mode rules trinkets consumables buffs"+(delay?" reactionMs":"")+(moving?" movementYards":""));
+  fields(raw,"version edition spec mode rules trinkets consumables buffs"+(delay?" reactionMs":"")+(moving?" movementYards":"")+(queued?" queueLagMs":""));
   if(delay)check(edition==="forever" && typeof raw.reactionMs==="number"&&Number.isInteger(raw.reactionMs)&&raw.reactionMs>=10&&raw.reactionMs<=1500);
   check(supportedPolicy(edition,raw.spec));
+  const lag=raw.queueLagMs;
+  if(queued)check(supportsRaidTiming(edition,raw.spec)&&(lag===50||lag===150||lag===300));
   const yards=raw.movementYards;
-  if(moving)check(supportsMovement(edition,raw.spec)&&(yards===14||yards===28||yards===42));
+  if(moving)check(supportsRaidTiming(edition,raw.spec)&&(yards===14||yards===28||yards===42));
   const control=edition==="forever"?foreverControls[raw.spec]:undefined;
   const additional=raw.spec!==policySpec[edition];
   const abilities=control?Object.keys(control.actions):additional?retailControls[raw.spec].map(b=>b.key):policyAbilities[edition];
@@ -147,6 +151,7 @@ export function parseCombatPolicy(raw:unknown, edition:Edition):CombatPolicy {
   });
   check(new Set(rules.map(r=>r.ability)).size===rules.length);
   if(raw.mode==="set")rules.sort((a,b)=>abilities.indexOf(a.ability)-abilities.indexOf(b.ability));
-  return {...(moving?{movementYards:yards as CombatPolicy["movementYards"]}:{}),...(delay?{reactionMs:Number(raw.reactionMs)}:{}),version:1,edition,spec:raw.spec,mode:raw.mode,rules,trinkets:raw.trinkets,
+  return {...(queued?{queueLagMs:lag as CombatPolicy["queueLagMs"]}:{}),
+    ...(moving?{movementYards:yards as CombatPolicy["movementYards"]}:{}),...(delay?{reactionMs:Number(raw.reactionMs)}:{}),version:1,edition,spec:raw.spec,mode:raw.mode,rules,trinkets:raw.trinkets,
     consumables:raw.consumables,buffs:[...raw.buffs].sort()};
 }

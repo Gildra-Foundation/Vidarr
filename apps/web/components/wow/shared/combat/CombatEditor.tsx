@@ -5,7 +5,7 @@ import {AtlasCheckbox,AtlasInput,AtlasSelect} from "@gildra/atlas-ui/AtlasField"
 import {AtlasTooltip} from "@gildra/atlas-ui/AtlasTooltip";
 import {ArrowDown,ArrowUp,Check,GripVertical,Plus,X} from "lucide-react";
 import {ResilientImage} from "@/components/media/ResilientImage";
-import {supportsMovement,availableAuras,conflictingConditions,incompatibleTalents,missingGenerator,policyBuffs,policySpec,type CombatCondition,type CombatLibrary,type CombatPolicy,
+import {supportsRaidTiming,availableAuras,conflictingConditions,incompatibleTalents,missingGenerator,policyBuffs,policySpec,type CombatCondition,type CombatLibrary,type CombatPolicy,
   type CombatProfile,type CombatRule,type CombatSetup,type Edition} from "@/lib/wow/gear/combatPolicy";
 import {conditionSummary,abilities,hint,label,editorCopy} from "./combatCopy";
 import styles from "./combat.module.css";
@@ -290,7 +290,21 @@ export function CombatEditor(props:Props) {
             grip.current=null;
             dragging(undefined);
           }}>{p.rules.map(row)}</ol></details>
-        {supportsMovement(edition,spec)&&<div className={styles.stack}>
+        {supportsRaidTiming(edition,spec)&&<div className={styles.stack}>
+          <label className={styles.bar}>{t("Mean queue delay","Средняя задержка очереди")}
+            <AtlasSelect value={p.queueLagMs??""} onChange={event=>{
+              const next={...p};
+              const ms=Number(event.target.value);
+              if(ms===50||ms===150||ms===300)next.queueLagMs=ms;
+              else delete next.queueLagMs;
+              set(next);
+            }}>
+              <option value="">{t("Engine default","По умолчанию")}</option>
+              {[50,150,300].map(n=><option key={n} value={n}>{n+t(" ms"," мс")}</option>)}
+            </AtlasSelect>
+          </label>
+          {p.queueLagMs&&<small>{t("Only affects queued actions. The delay varies from one action to the next.",
+            "Только для действий в очереди. Задержка меняется от применения к применению.")}</small>}
           <label className={styles.bar}>{t("Movement at 10 s","Движение на 10-й секунде")}
             <AtlasSelect value={p.movementYards??""} onChange={event=>{
               const next={...p};

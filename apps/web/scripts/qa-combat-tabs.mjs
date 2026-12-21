@@ -65,6 +65,9 @@ try{
   }
   const a=await tab(false);
   await a.page.getByRole("button",{name:"Priorities",exact:true}).click();
+  const delay=a.page.getByRole("combobox",{name:/Mean queue delay/});
+  assert.equal(await delay.inputValue(),"");
+  await delay.selectOption("150");
   const travel=a.page.getByRole("combobox",{name:/Movement at 10 s/});
   assert.equal(await travel.inputValue(),"");
   await travel.selectOption("28");
@@ -74,6 +77,8 @@ try{
   assert.ok(id);
   const b=await tab(true);
   await b.profile.selectOption(id);
+  const restoredLag=b.page.getByRole("combobox",{name:/Средняя задержка очереди/});
+  assert.equal(await restoredLag.inputValue(),"150");
   const restoredMovement=b.page.getByRole("combobox",{name:/Движение на 10-й секунде/});
   assert.equal(await restoredMovement.inputValue(),"28");
   await b.name.fill("Черновик");
@@ -116,6 +121,9 @@ try{
   await b.profile.selectOption({label:"Newer"});
   assert.equal(await b.name.inputValue(),"Newer");
   assert.equal(await restoredMovement.inputValue(),"28");
+  assert.equal(await restoredLag.inputValue(),"150");
+  await restoredLag.selectOption("");
+  assert.equal(await restoredLag.inputValue(),"");
   await restoredMovement.selectOption("");
   assert.equal(await restoredMovement.inputValue(),"");
   assert.ok(await b.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
