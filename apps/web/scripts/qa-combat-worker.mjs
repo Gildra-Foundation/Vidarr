@@ -50,3 +50,33 @@ for(const profile of [{...common,actionListMode:"native"},base]){
 }
 assert.notEqual(rows[0],rows[1]);
 console.log("B minus A DPS, standard and custom",rows);
+
+// Exercise the exact server replay path with encrypted receipts, not user-supplied gear.
+const {mkdtempSync,rmSync}=await import("node:fs");
+const {tmpdir}=await import("node:os");
+const {join}=await import("node:path");
+const {randomUUID}=await import("node:crypto");
+const {readReplays,saveReplay,replayRotations}=await import("../lib/wow/gear/rotationReplay.ts");
+const {auctionGearProfileFingerprint}=await import("../lib/wow/auctionGearFingerprint.ts");
+const dir=mkdtempSync(join(tmpdir(),"rotation-pair-"));
+process.env.GILDRA_AUCTION_STATE_DIR=dir;
+process.env.AUTH_SECRET=randomUUID();
+process.env.ROTATION_WORKER_URL=url.origin;
+try{
+  const snapshot={...armory,activeTalentLoadout:talentLoadout};
+  const fingerprint=auctionGearProfileFingerprint(snapshot);
+  const receipts=candidates.map(({gearChanges},i)=>({
+    source:"auction",characterSlug:"fixture",spec,engine:standard.engine,fingerprint,equipment:armory.equipment,
+    changes:gearChanges,encounter:{scenario:"single-target",fightLengthSeconds:120,targets:1,...(i?{combatPolicy}:{})},
+  }));
+  const ids=receipts.map(row=>saveReplay("owner",row));
+  assert.throws(()=>readReplays("different",ids));
+  assert.throws(()=>readReplays("owner",[ids[0],ids[0]]));
+  assert.throws(()=>readReplays("owner",[ids[0],saveReplay("owner",{...receipts[1],fingerprint:"changed"})]));
+  const pair=readReplays("owner",ids);
+  const signal=AbortSignal.timeout(90000);
+  await assert.rejects(replayRotations(pair,{...snapshot,activeTalentLoadout:"changed"},signal),/snapshot_changed/);
+  const result=await replayRotations(pair,snapshot,signal);
+  assert.deepEqual(result.rows.map(row=>row.delta),rows);
+  console.log("Encrypted replay verified",result.rows.map(row=>row.errors));
+}finally{rmSync(dir,{recursive:true,force:true});}
