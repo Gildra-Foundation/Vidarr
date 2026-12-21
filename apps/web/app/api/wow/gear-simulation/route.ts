@@ -1,3 +1,4 @@
+import { conflictsWithRetailBuild } from "@/lib/wow/gear/retailTalents";
 import {parseAuctionGearEncounter,type AuctionGearEncounter} from "@/lib/wow/auctionGearScenarios";
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
@@ -91,6 +92,7 @@ export async function POST(request: Request) {
       && [entry.specName.toLowerCase(), entry.specNameRu.toLocaleLowerCase("ru-RU")].includes(active));
     const {fightLengthSeconds,targets,combatPolicy}=parseAuctionGearEncounter(body);
     if (!theme || (combatPolicy && theme.slug!==combatPolicy.spec) || theme.specId !== armory.activeSpecializationId) return reply({ error: "specialization_unresolved" }, 422);
+    if (conflictsWithRetailBuild(combatPolicy, armory.activeTalentLoadout)) return reply({ error: "character_snapshot_changed" }, 422);
     const pool = await getGearCandidatesForEquippedItem({
       itemId: equipped.id, itemName: equipped.name, itemLevel: equipped.itemLevel, slotType,
       classId: character.playableClass.id, specId: theme.specId, characterLevel: character.level, raceId:character.playableRace.id, faction:character.faction.type,

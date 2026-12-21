@@ -1,3 +1,4 @@
+import { conflictsWithRetailBuild } from "../gear/retailTalents";
 import {saveReplay} from "../gear/rotationReplay";
 import {auctionGearProfileFingerprint} from "../auctionGearFingerprint";
 import {measureTanks} from "./tank";
@@ -79,6 +80,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   if (!Number.isInteger(equippedItemLevel) || equippedItemLevel <= 0) throw new Error("equipment_constraints_unverified");
   const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
   if (!theme || (settings.combatPolicy && settings.combatPolicy.spec!==theme.slug)) throw new Error("specialization_unresolved");
+  if (conflictsWithRetailBuild(settings.combatPolicy, armory.activeTalentLoadout)) throw new Error("character_snapshot_changed");
   if (theme.role==="tank" && !settings.selectedSlots && reserveTank) {
     await reserveTank();
     signal.throwIfAborted();

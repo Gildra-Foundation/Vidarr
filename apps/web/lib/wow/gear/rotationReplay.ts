@@ -1,3 +1,4 @@
+import { conflictsWithRetailBuild } from "./retailTalents";
 import "server-only";
 import {createHash} from "node:crypto";
 import {farmArchive} from "../gearFarm/archive";
@@ -43,6 +44,7 @@ export function readReplays(owner:string,ids:unknown){
 export async function replayRotations(pair:Receipt[],armory:BattleNetSimulationSnapshot,signal:AbortSignal){
   if(auctionGearProfileFingerprint(armory)!==pair[0].fingerprint)throw new Error("snapshot_changed");
   const url=(process.env.ROTATION_WORKER_URL??"http://127.0.0.1:58082").replace(/\/$/,"")+"/v1/wow/rotation/simulations";
+  if (pair.some(entry => conflictsWithRetailBuild(entry.encounter.combatPolicy, armory.activeTalentLoadout))) throw new Error("snapshot_changed");
   const rows=[];
   // The two prepared equipment vectors may differ, e.g. offhand removal or an owned enchant.
   // Never apply both sets as changes against just one vector.

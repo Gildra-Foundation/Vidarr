@@ -1,3 +1,4 @@
+import { conflictsWithRetailBuild } from "./gear/retailTalents";
 import "server-only";
 import { getCharacterAuctionMarket } from "./auctionMarketProvider";
 import { auctionApplicationToken, prepareRegionalPrices } from "./auctionBrowserData";
@@ -67,6 +68,7 @@ export async function prepareAuctionWeights(user: { id: string; token: string },
       .catch(() => {});
     const armory = await getBattleNetSimulationSnapshot(user.token, character, s, { professions: true });
     const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
+    if (conflictsWithRetailBuild(encounter.combatPolicy, armory.activeTalentLoadout)) return false;
     if (!theme || (encounter.combatPolicy && theme.slug!==encounter.combatPolicy.spec) || !["melee", "ranged"].includes(theme.role) || busy()) return false;
     return warmNativeBaseline(worker, user.id, theme.slug, encounter, armory, s);
   });
