@@ -1,5 +1,6 @@
 "use client";
 
+import {CombatComparison} from "../combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../combat/CombatEditor";
 import {parseAuctionGearEncounter} from "@/lib/wow/auctionGearScenarios";
 import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
@@ -349,6 +350,15 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       }}/>
     <FarmFilters settings={settings} ru={ru} change={changeSettings} disabled={canCancel}/>
     {noSources && <span className={tools.status}>{ru?"Выбери локацию":"Select a location"}</span>}
+    {snapshot?.specialization.slug==="fury-warrior"&&<CombatComparison ru={ru} result={completed?.baselineDps!==undefined&&completed.settings&&!invalidBudget?{
+      scope:JSON.stringify([completed.profileFingerprint,completed.engine,{...completed.settings,combatPolicy:undefined,scenario:undefined,
+        fightLengthSeconds:undefined,targets:undefined},choice]),market:completed.market?.updatedAt,policy:completed.settings.combatPolicy,
+      encounter:parseAuctionGearEncounter({...completed.settings,combatPolicy:undefined}),baseline:completed.baselineDps,
+      dps:completed.plan?.dps??completed.baselineDps,cost:completed.plan?.costCopper??0,
+      margin:completed.plan?completed.baselineDps*completed.plan.marginPercent/100:undefined,
+      changes:[...completed.plan?.items.map(i=>i.target.slotType+" · "+i.target.name)??[],
+        ...completed.plan?.enhancements?.map(i=>[i.slotType,i.enchant,...i.gems].filter(Boolean).join(" · "))??[]]
+    }:undefined}/>}
     {completed?.inventory && <span className={tools.status}>{ru?"Импорт проверен":"Verified import"} · {completed.inventory.verified} / {ru?"Пропущено":"Skipped"} · {completed.inventory.skipped}</span>}
     {reset && <span role="status" data-week-reset className={tools.status}>{result?.inventory?.vault
       ? c.refreshVault : c.refreshWeek}</span>}

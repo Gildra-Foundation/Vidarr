@@ -1,4 +1,5 @@
 "use client";
+import {CombatComparison} from "../combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../combat/CombatEditor";
 import {parseCombatPolicy,type CombatPolicy} from "@/lib/wow/gear/combatPolicy";
 import { defaultHouse, foreverCalibration, foreverEndpoint as endpoint, foreverFaction } from "@/lib/wow/gear/characterCalibration";
@@ -112,7 +113,7 @@ type SetThreshold = { name:string; id:number; count:number };
 type SetEffect = {unavailable:true}|{unavailable?:false; gained:SetThreshold[]; lost:SetThreshold[];
   gain:number; standardError:number; withoutGain:number; iterations:number};
 type NativeCheck = {unsupported:true;unavailable?:boolean}|{unsupported?:false;noIncomingMelee?:boolean;targetType?:1|2|3|4|6|8;bonusActive?:boolean;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = {locations?:string[];randomProperties?:boolean;waitSeconds?:number;setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;effectRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = {comparisonKey?:string;rotationEncounter?:Encounter;combatPolicy?:CombatPolicy;baselineSE?:number;locations?:string[];randomProperties?:boolean;waitSeconds?:number;setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;effectRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -797,6 +798,12 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
       </details>}
       {!!unresolved && <p className={styles.note}>{t("Listings excluded because their exact item variant is unknown","Пропущено лотов, у которых не удалось определить точную версию предмета")} · {unresolved.toLocaleString(lang)}</p>}
     </AtlasSection>}
+    <CombatComparison ru={ru} result={job?.state==="done"&&job.comparisonKey&&job.rotationEncounter&&job.bestDps&&job.baselineDps!==undefined?{
+      scope:JSON.stringify([job.comparisonKey,job.engineRevision,job.effectRevision]),market:job.marketUpdated,
+      policy:job.combatPolicy,encounter:job.rotationEncounter,baseline:job.baselineDps,se:job.baselineSE,
+      dps:job.bestDps.dps,cost:job.bestDps.copper,gainSE:job.bestDps.gainStandardError,
+      changes:job.bestDps.changes.map(c=>[c.slot,c.name??"—",c.enchantName,c.item?.randomSuffix].filter(Boolean).join(" · "))
+    }:undefined}/>
     {options?.saved&&<ForeverLibrary initial={options.saved} job={job} ru={ru} open={setJobId}/>}
   </div>;
 }

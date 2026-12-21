@@ -1,4 +1,5 @@
 "use client";
+import {CombatComparison} from "../combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../combat/CombatEditor";
 import type {CombatPolicy} from "@/lib/wow/gear/combatPolicy";
 
@@ -1092,6 +1093,14 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     </form>}
     {feedback("search")}
     {!search ? feedback("assembly") : null}
+    {specializationSlug==="fury-warrior"&&<CombatComparison ru={ru} result={assembly&&!running&&!assemblyStale?{
+      scope:JSON.stringify([assembly.profileFingerprint,assembly.engine,assembly.budgetCopper,assembly.selectedSlots,assembly.objective,assembly.enhancementMode,
+        [...excluded].sort(),[...excludedVariantKeys].sort()]),market:assembly.market.snapshotId,
+      policy:assembly.combatPolicy,encounter:parseAuctionGearEncounter({...assembly,combatPolicy:undefined}),
+      baseline:assembly.comparison.baselineDps,dps:assembly.comparison.candidateDps,cost:assembly.spentCopper,
+      margin:assembly.comparison.uncertainty.marginDps,confidence:assembly.comparison.confidence,
+      changes:[...assembly.purchases.map(p=>p.slotType+" · "+p.name+" ("+p.itemLevel+")"),...assembly.removedSlots.map(s=>s+" —")]
+    }:undefined}/>}
     {search ? <div className={styles.searchResult} data-auction-search-result data-auction-market={search.market.realm}>
       {marketStale && !assembly ? <p className={tools.status}><AlertTriangle aria-hidden="true" />{t("Цены могли измениться — запустите новый поиск.", "Prices may have changed — run a new search.")}</p> : null}
         <section id="auction-assembly" tabIndex={-1} className={styles.assembly} aria-label={t("Результат подбора", "Selection result")} data-auction-assembly>
