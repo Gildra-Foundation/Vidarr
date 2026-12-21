@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {mkdtempSync,rmSync} from "node:fs";
+import {mkdtempSync,rmSync,readdirSync,readFileSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {combatStore} from "../lib/wow/gear/combatStore.ts";
@@ -30,6 +30,17 @@ try {
   assert.equal(store("b").read().profiles.length,0);
   assert.equal(store("a","alt").read().profiles.length,0);
   assert.equal(store().change(payload).conflict,true);
+  // A read failure must never turn an existing library into a new empty one.
+  const dir=join(tmp,"combat-profiles-v1");
+  const files=readdirSync(dir).map(entry=>join(dir,entry));
+  const originals=files.map(file=>readFileSync(file));
+  try {
+    for(const file of files)writeFileSync(file,"incomplete");
+    assert.throws(()=>store().read(),/storage_unavailable/);
+    assert.throws(()=>store().change(payload),/storage_unavailable/);
+    for(const file of files)assert.equal(readFileSync(file,"utf8"),"incomplete");
+  } finally {files.forEach((file,i)=>writeFileSync(file,originals[i]));}
+  assert.deepEqual(store().read(),first);
   const second=store().change({...payload,revision:first.revision,name:"Copy"});
   assert.equal(second.profiles.length,2);
   assert.notEqual(second.profiles[0].id,second.profiles[1].id);

@@ -47,7 +47,13 @@ export function farmArchive(identity: string, namespace: "gear-farm-v3" | "comba
         cipher.setAuthTag(bytes.subarray(12,28));
         const payload = Buffer.concat([cipher.update(bytes.subarray(28)),cipher.final()]);
         return JSON.parse(gunzipSync(payload,{maxOutputLength: 8*1024*1024}).toString());
-      } catch { return undefined; }
+      } catch (error) {
+        // A missing archive is a first visit. A failed read of persistent profiles
+        // must block writes, otherwise saving one character can erase every other one.
+        if (namespace === "combat-profiles-v1" && (error as NodeJS.ErrnoException)?.code !== "ENOENT")
+          throw new Error("storage_unavailable");
+        return undefined;
+      }
     },
     save(value: unknown) {
       try {
