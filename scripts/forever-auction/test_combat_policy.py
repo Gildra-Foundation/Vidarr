@@ -170,3 +170,13 @@ class ActualCombat(unittest.TestCase):
         _, execute, logs = self.measure("execute-only", p)
         self.assertGreater(execute["spell_id:23894"], 0)
         self.assertGreaterEqual(float(re.search(r"^\[([\d.]+)\].*Casting \{SpellID: 23894", logs, re.M)[1]), 96)
+
+    def test_reaction(self):
+        for value in (True, 0, 1501, "100"):
+            with self.assertRaises(ValueError):
+                compile_policy(profile(), policy("bloodrage", reactionMs=value))
+        fast, slow = [policy("bloodthirst", "whirlwind", reactionMs=n) for n in (100, 1500)]
+        self.assertNotEqual(fingerprint(fast), fingerprint(slow))
+        a = self.measure("reaction-100", fast)
+        b = self.measure("reaction-1500", slow)
+        self.assertNotEqual(a[0], b[0])

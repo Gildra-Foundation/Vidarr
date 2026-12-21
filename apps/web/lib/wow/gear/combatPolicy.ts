@@ -15,6 +15,7 @@ export type CombatPolicy = {
   spec: string;
   mode: "set" | "priority";
   rules: CombatRule[];
+  reactionMs?: number;
   trinkets: boolean;
   consumables: boolean;
   buffs: string[];
@@ -95,7 +96,9 @@ function condition(raw:unknown, edition:Edition): CombatCondition {
 }
 
 export function parseCombatPolicy(raw:unknown, edition:Edition):CombatPolicy {
-  fields(raw,"version edition spec mode rules trinkets consumables buffs");
+  const delay=raw&&typeof raw==="object"&&Object.hasOwn(raw,"reactionMs");
+  fields(raw,"version edition spec mode rules trinkets consumables buffs"+(delay?" reactionMs":""));
+  if(delay)check(edition==="forever" && typeof raw.reactionMs==="number"&&Number.isInteger(raw.reactionMs)&&raw.reactionMs>=10&&raw.reactionMs<=1500);
   check(supportedPolicy(edition,raw.spec));
   const control=edition==="forever"?foreverControls[raw.spec]:undefined;
   const additional=raw.spec!==policySpec[edition];
@@ -115,6 +118,6 @@ export function parseCombatPolicy(raw:unknown, edition:Edition):CombatPolicy {
   });
   check(new Set(rules.map(r=>r.ability)).size===rules.length);
   if(raw.mode==="set")rules.sort((a,b)=>abilities.indexOf(a.ability)-abilities.indexOf(b.ability));
-  return {version:1,edition,spec:raw.spec,mode:raw.mode,rules,trinkets:raw.trinkets,
+  return {...(delay?{reactionMs:Number(raw.reactionMs)}:{}),version:1,edition,spec:raw.spec,mode:raw.mode,rules,trinkets:raw.trinkets,
     consumables:raw.consumables,buffs:[...raw.buffs].sort()};
 }

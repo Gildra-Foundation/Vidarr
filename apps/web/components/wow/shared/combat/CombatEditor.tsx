@@ -194,6 +194,17 @@ export function CombatEditor(props:Props) {
         {!p.rules.length&&<span role="alert">{t("Select at least one ability.","Выберите хотя бы одну способность.")}</span>}
         <details open={mode==="priority"}><summary>{mode==="priority"?t("Priority and conditions","Приоритет и условия"):t("Ability conditions","Условия применения")}</summary>
         <ol className={styles.rows}>{p.rules.map(row)}</ol></details>
+        {edition==="forever"&&<label className={styles.bar}>{t("Reaction time","Время реакции")}
+          <AtlasSelect value={p.reactionMs??""} onChange={event=>{
+            const next={...p};
+            if(event.target.value)next.reactionMs=Number(event.target.value);
+            else delete next.reactionMs;
+            set(next);
+          }}>
+            <option value="">{t("From profile","Из профиля")}</option>
+            {[...new Set([50,100,150,200,250,300,500,750,1000,1500,...(p.reactionMs?[p.reactionMs]:[])])].sort((a,b)=>a-b).map(n=>
+              <option key={n} value={n}>{n} {t("ms","мс")}</option>)}
+          </AtlasSelect></label>}
         <details><summary>{t("Trinkets, consumables and buffs","Аксессуары, расходники и усиления")}</summary>
           <div className={styles.stack}>
             <AtlasCheckbox id={uid+"-trinkets"} checked={p.trinkets} onCheckedChange={trinkets=>update({trinkets})} label={t("Use active trinkets","Использовать активные аксессуары")}/>

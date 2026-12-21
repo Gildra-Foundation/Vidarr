@@ -79,7 +79,7 @@ def cast(action_id, conditions=()):
 
 def compile_policy(request, policy):
     """Only modify the private copy returned by import_request."""
-    require(isinstance(policy, dict) and set(policy) == {
+    require(isinstance(policy, dict) and set(policy) - {"reactionMs"} == {
         "version", "edition", "spec", "mode", "rules", "trinkets", "consumables", "buffs"})
     require(type(policy["version"]) is int and policy["version"] == 1 and
             policy["edition"] == "forever" and isinstance(policy["spec"], str)
@@ -90,6 +90,10 @@ def compile_policy(request, policy):
             and all(isinstance(b, str) and b in BUFFS for b in buffs) and len(set(buffs)) == len(buffs))
     raid = request["raid"]
     player = raid["parties"][0]["players"][0]
+    if "reactionMs" in policy:
+        delay = policy["reactionMs"]
+        require(type(delay) is int and 10 <= delay <= 1500)
+        player.update(reactionTimeMs=delay, reactionTimeMaxMs=delay)
     talents = player.get("talentsString")
     warrior = policy["spec"] == "warrior-fury"
     if warrior:

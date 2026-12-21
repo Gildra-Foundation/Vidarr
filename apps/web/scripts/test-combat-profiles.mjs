@@ -12,6 +12,9 @@ try {
   const store=(owner="a",name="main")=>combatStore(owner,"forever",name,"warrior-fury");
   const policy={version:1,edition:"forever",spec:"warrior-fury",mode:"set",trinkets:true,consumables:false,buffs:[],
     rules:["whirlwind","bloodthirst"].map(ability=>({ability,conditions:[]}))};
+  assert.equal(parseCombatPolicy({...policy,reactionMs:500},"forever").reactionMs,500);
+  for(const reactionMs of [null,0,1.5,1501,"100"])assert.throws(()=>parseCombatPolicy({...policy,reactionMs},"forever"));
+  assert.throws(()=>parseCombatPolicy({...policy,edition:"retail",spec:"fury-warrior",reactionMs:500},"retail"));
   const encounter={scenario:"aoe",fightLengthSeconds:90,targets:4};
   const payload={action:"save",revision:"",name:"Fury",combatPolicy:policy,encounter};
   assert.throws(()=>store().change({...payload,encounter:{...encounter,combatPolicy:policy}}));

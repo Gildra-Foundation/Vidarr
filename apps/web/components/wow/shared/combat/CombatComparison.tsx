@@ -49,7 +49,7 @@ export function CombatComparison({result,ru}:{result?:Reading;ru:boolean}) {
           <div className={styles.bar}><strong>{i+1}. {r.name}</strong>
             {i>0&&<AtlasButton size="sm" variant="ghost" onClick={()=>store([r,...rows.filter(x=>x!==r)])}>{t("Use as reference","Взять за основу")}</AtlasButton>}
             <AtlasButton size="sm" variant="ghost" onClick={()=>store(rows.filter(x=>x!==r))}>{t("Remove","Убрать")}</AtlasButton></div>
-          <small>{mode(r)} · {scenario} · {e.fightLengthSeconds} {t("s","с")} · {t("Targets","Целей")} {e.targets}</small>
+          <small>{mode(r)} · {scenario} · {e.fightLengthSeconds} {t("s","с")} · {t("Targets","Целей")} {e.targets}{r.policy?.reactionMs&&" · "+t("Reaction ","Реакция ")+r.policy.reactionMs+t(" ms"," мс")}</small>
           {r.policy&&<small>{r.policy.rules.map(rule=>catalog?.find(b=>b.key===rule.ability)?.name[ru?"ru":"en"]).join(" · ")}</small>}
           {!same?<strong>{t("Different character, gear or search settings. Deltas hidden.","Другой персонаж, экипировка или настройки поиска. Разницы скрыты.")}</strong>
             :i>0&&(reference.market!==r.market||JSON.stringify(e)!==JSON.stringify(reference.encounter))?
