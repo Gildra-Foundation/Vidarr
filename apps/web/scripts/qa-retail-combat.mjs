@@ -4,7 +4,8 @@ import {copyFileSync,mkdirSync,rmdirSync,unlinkSync} from "node:fs";
 import assert from "node:assert/strict";
 const base=new URL(process.env.GILDRA_TEST_WEB??"http://127.0.0.1:3281");
 assert.ok(["localhost","127.0.0.1"].includes(base.hostname));
-const route=new URL("../app/(site)/dev/rotation-fixture/",import.meta.url);
+const fixture="rotation-fixture-"+process.pid;
+const route=new URL("../app/(site)/dev/"+fixture+"/",import.meta.url);
 const file=new URL("page.tsx",route);
 mkdirSync(route);
 const browser=await chromium.launch();
@@ -19,7 +20,7 @@ try{
     await page.route("**/api/wow/**",route=>route.request().url().endsWith("/gear-profiles")
       ?route.fulfill({json:{revision:"",profiles:[]}})
       :route.fulfill({status:404,json:{error:"not_found"}}));
-    await page.goto(new URL("/dev/rotation-fixture?picker="+picker+"&lang="+(ru?"ru":"en"),base).href);
+    await page.goto(new URL("/dev/"+fixture+"?picker="+picker+"&lang="+(ru?"ru":"en"),base).href);
     const editor=page.locator("details").filter({has:page.locator(">summary",{hasText:ru?/^Ротация ·/:/^Rotation ·/})}).first();
     await editor.locator("summary").first().click();
     await editor.getByRole("button",{name:ru?"Приоритеты":"Priorities",exact:true}).click();
@@ -30,6 +31,22 @@ try{
     assert.equal(await images.count(),14);
     assert.ok(await editor.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    for (const tree of ["one","none","fire"]) {
+      await page.goto(new URL("/dev/"+fixture+"?picker="+picker+"&lang="+(ru?"ru":"en")+"&tree="+tree,base).href);
+      await editor.locator("summary").first().click();
+      const priority=editor.getByRole("button",{name:ru?"Приоритеты":"Priorities",exact:true});
+      if (tree==="none") {
+        await editor.getByText(ru?/Для этих талантов/:/No supported abilities/).waitFor();
+        assert.ok(await priority.isDisabled());
+        assert.ok(await editor.getByRole("button",{name:ru?"Стандартная":"Default",exact:true}).isEnabled());
+      } else {
+        await priority.click();
+        await editor.locator("li[data-ability]").first().waitFor();
+        const keys=await editor.locator("li[data-ability]").evaluateAll(rows=>rows.map(r=>r.dataset.ability));
+        assert.deepEqual(keys,tree==="one"?["kill-command"]:["fire-blast","fireball"]);
+      }
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
     assert.deepEqual(errors,[]);
     console.log("PASS",picker,ru?"ru":"en",width);
     await page.close();

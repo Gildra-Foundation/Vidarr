@@ -213,7 +213,14 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
   const readPreferences = useCallback(() => readFarmPreferences(preferenceKey), [preferenceKey]);
   const rawPreferences = useSyncExternalStore(subscribeFarmPreferences, readPreferences, () => defaultFarmPreferences);
   const preferencesHydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
-  const settings = useMemo(() => JSON.parse(rawPreferences) as GearFarmSettings, [rawPreferences]);
+  const activeSpec = snapshot?.specialization.slug;
+  const settings = useMemo(() => {
+    const restored = JSON.parse(rawPreferences) as GearFarmSettings;
+    // The fallback snapshot key can survive a specialization change. Keep the
+    // encounter and loot filters, but never submit another spec's buttons.
+    if (restored.combatPolicy && restored.combatPolicy.spec !== activeSpec) delete restored.combatPolicy;
+    return restored;
+  }, [rawPreferences, activeSpec]);
   const invalidRotation = incompatibleTalents(settings.combatPolicy,undefined,snapshot?.unavailableRotationButtons);
   const [previous,setPrevious] = useState<ReturnType<typeof parseFarmScope>>();
   const [invalidBudget, setInvalidBudget] = useState(false);
