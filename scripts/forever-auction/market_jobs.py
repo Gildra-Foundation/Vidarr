@@ -83,6 +83,10 @@ def validate(body,catalog,houses):
         raise ValueError("Expected a WoWSims JSON profile")
     try:
         req = import_request(profile)
+        # Only the rotation and explicit encounter may differ in a side-by-side comparison.
+        comparison_key = hashlib.sha256(json.dumps(
+            [req,source,locations,house,budget,mode,slots,enhanced,rolls,body.get("inventory")],
+            sort_keys=True,separators=(",",":")).encode()).hexdigest()
         if "combatPolicy" in body:
             compile_policy(req, body["combatPolicy"])
         player = PlayerGear(req,catalog)
@@ -97,7 +101,7 @@ def validate(body,catalog,houses):
     except (IndexError,KeyError,AttributeError,TypeError) as e:
         raise ValueError("Incomplete WoWSims player, equipment or encounter") from e
     inventory_format=(body.get("inventory") or {}).get("format")
-    return dict(owned=owned,skipped=skipped,manualBags=inventory_format=="wowsims-bags",bankImport=inventory_format==BANK_FORMAT,
+    return dict(comparisonKey=comparison_key,owned=owned,skipped=skipped,manualBags=inventory_format=="wowsims-bags",bankImport=inventory_format==BANK_FORMAT,
                 **({"combatPolicy":body["combatPolicy"]} if "combatPolicy" in body else {}),
                 demo=demo,randomProperties=rolls,source=source,locations=locations,house=house,budget=budget*COPPER_PER_GOLD,mode=mode,slots=slots,profile=req,
                 enhanced=enhanced,primary=primary,comparisons=comparisons)
@@ -626,6 +630,8 @@ def search_turn(job,prepared,shelf):
                     region=snap.get("region"),ruleset=snap.get("ruleset"),marketUpdated=snap.get("updated"),
                     commodityUpdated=snap.get("commodityUpdated"),enhanced=enhanced,expiresAt=expires,
                     totalListings=ready.count if ready else len(snap["auctions"]),marketIndexReused=bool(ready),revision=revision)
+        if body.get("comparisonKey"):
+            meta.update(comparisonKey=body["comparisonKey"],combatPolicy=body.get("combatPolicy"))
         if bundle != raid_engine.BUNDLE and (rates := effect_revision(bundle)):
             meta["effectRevision"] = rates
         del snap
