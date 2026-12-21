@@ -3,7 +3,7 @@ import {useState} from "react";
 import {AtlasButton} from "@gildra/atlas-ui/AtlasButton";
 import {AtlasInput} from "@gildra/atlas-ui/AtlasField";
 import type {CombatPolicy} from "@/lib/wow/gear/combatPolicy";
-import {abilities} from "./combatCopy";
+import {abilities,label,conditionSummary} from "./combatCopy";
 import styles from "./combat.module.css";
 
 type Reading={
@@ -15,7 +15,7 @@ type Reading={
 type Entry=Reading & {name:string};
 
 // Keep only explicit pins in this mounted picker. Never attribute a recovered result to the current form.
-export function CombatComparison({result,ru}:{result?:Reading;ru:boolean}) {
+export function CombatComparison({result,ru,edition}:{edition:CombatPolicy["edition"];result?:Reading;ru:boolean}) {
   const [rows,store]=useState<Entry[]>([]);
   const [name,rename]=useState("");
   const t=(en:string,r:string)=>ru?r:en;
@@ -42,7 +42,7 @@ export function CombatComparison({result,ru}:{result?:Reading;ru:boolean}) {
         const gain=r.dps-r.baseline;
         const delta=(n:number,base:number)=>format(n-base,true)+" DPS"+(base>0?" ("+format((n/base-1)*100,true)+"%)":"");
         const e=r.encounter;
-        const scenario=e.scenario==="aoe"?t("Multiple targets","Несколько целей"):e.scenario==="execute"?(r.gainSE!==undefined?t("Execute","Добивание"):t("Bloodlust at 20%","Жажда крови при 20%")):
+        const scenario=e.scenario==="aoe"?t("Multiple targets","Несколько целей"):e.scenario==="execute"?(edition==="forever"?t("Execute","Добивание"):t("Bloodlust at 20%","Жажда крови при 20%")):
           e.scenario==="profile"?t("Imported","Из профиля"):t("Single target","Одна цель");
         const catalog=r.policy&&abilities(r.policy.edition,r.policy.spec);
         return <section className={styles.stack} key={i}>
@@ -50,7 +50,15 @@ export function CombatComparison({result,ru}:{result?:Reading;ru:boolean}) {
             {i>0&&<AtlasButton size="sm" variant="ghost" onClick={()=>store([r,...rows.filter(x=>x!==r)])}>{t("Use as reference","Взять за основу")}</AtlasButton>}
             <AtlasButton size="sm" variant="ghost" onClick={()=>store(rows.filter(x=>x!==r))}>{t("Remove","Убрать")}</AtlasButton></div>
           <small>{mode(r)} · {scenario} · {e.fightLengthSeconds} {t("s","с")} · {t("Targets","Целей")} {e.targets}{r.policy?.reactionMs&&" · "+t("Reaction ","Реакция ")+r.policy.reactionMs+t(" ms"," мс")}</small>
-          {r.policy&&<small>{r.policy.rules.map(rule=>catalog?.find(b=>b.key===rule.ability)?.name[ru?"ru":"en"]).join(" · ")}</small>}
+          {r.policy&&<>
+            <small>{r.policy.rules.map(rule=>{
+              const name=catalog?.find(b=>b.key===rule.ability)?.name[ru?"ru":"en"]??rule.ability;
+              return rule.conditions.length?name+" ("+conditionSummary(rule.conditions,ru)+")":name;
+            }).join(" · ")}</small>
+            <small>{[r.policy.trinkets?t("Active trinkets","Аксессуары включены"):t("Trinkets off","Аксессуары выключены"),
+              r.policy.consumables?t("Consumables on","Расходники включены"):t("Consumables off","Расходники выключены"),
+              ...r.policy.buffs.map(key=>label(key,ru))].join(" · ")}</small>
+          </>}
           {!same?<strong>{t("Different character, gear or search settings. Deltas hidden.","Другой персонаж, экипировка или настройки поиска. Разницы скрыты.")}</strong>
             :i>0&&(reference.market!==r.market||JSON.stringify(e)!==JSON.stringify(reference.encounter))?
               <strong>{t("Market or encounter changed. These differences include other effects.","Изменился рынок или бой. На разницу повлияла не только ротация.")}</strong>:null}

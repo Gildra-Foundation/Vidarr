@@ -57,6 +57,7 @@ try {
       await run.click();
       await comparison.getByRole("button",{name:/Pin result/}).waitFor({state:"hidden"});
       await pin.click({timeout:150000});
+      assert.match(await comparison.innerText(),/Bloodrage \(Rage ≥ 45\)/);
       assert.match(await comparison.innerText(),/Δ [+-]/);
       console.log(await comparison.innerText());
     }

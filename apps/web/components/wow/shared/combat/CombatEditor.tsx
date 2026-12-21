@@ -7,7 +7,7 @@ import {ArrowDown,ArrowUp,Check,GripVertical,Plus,X} from "lucide-react";
 import {ResilientImage} from "@/components/media/ResilientImage";
 import {availableAuras,incompatibleTalents,policyBuffs,policySpec,type CombatCondition,type CombatLibrary,type CombatPolicy,
   type CombatProfile,type CombatRule,type CombatSetup,type Edition} from "@/lib/wow/gear/combatPolicy";
-import {abilities,hint,label,editorCopy} from "./combatCopy";
+import {conditionSummary,abilities,hint,label,editorCopy} from "./combatCopy";
 import styles from "./combat.module.css";
 
 type Props=CombatSetup & {
@@ -168,10 +168,7 @@ export function CombatEditor(props:Props) {
           <AtlasButton size="sm" aria-label={name+t(" down"," ниже")} disabled={index===p.rules.length-1} onClick={()=>update({rules:move(p.rules,index,index+1)})}><ArrowDown/></AtlasButton></>}
         <AtlasButton size="sm" variant="ghost" disabled={p?.rules.length===1&&!!button} aria-label={t("Remove ","Убрать ")+name} onClick={()=>toggle(r.ability)}><X/></AtlasButton>
       </div>
-      <details className={styles.conditions}><summary>{r.conditions.length?r.conditions.map(c=>
-        c.kind==="buff"?label(c.aura,ru)+(c.active?t(" active"," есть"):t(" absent"," нет")):
-        c.kind==="phase"?(c.value==="execute"?t("Execute","Казнь"):t("Before Execute","До казни")):
-        label(c.kind,ru)+(c.op==="gte"?" ≥ ":" ≤ ")+c.value).join(t(" and "," и ")):t("When ready","По готовности")}</summary>
+      <details className={styles.conditions}><summary>{r.conditions.length?conditionSummary(r.conditions,ru):t("When ready","По готовности")}</summary>
         <Conditions talents={talents} spec={spec} value={r.conditions} ru={ru} edition={edition} set={conditions=>update({rules:p?.rules.map(x=>x===r?{...x,conditions}:x)})}/>
       </details>
     </li>;

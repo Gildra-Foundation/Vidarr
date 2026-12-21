@@ -351,7 +351,7 @@ export function GearFarmPlanner({ characterSlug, snapshotKey, localePrefix = "/r
       }}/>
     <FarmFilters settings={settings} ru={ru} change={changeSettings} disabled={canCancel}/>
     {noSources && <span className={tools.status}>{ru?"Выбери локацию":"Select a location"}</span>}
-    {supportedPolicy("retail",snapshot?.specialization.slug)&&<CombatComparison ru={ru} result={completed?.baselineDps!==undefined&&completed.settings&&!invalidBudget?{
+    {supportedPolicy("retail",snapshot?.specialization.slug)&&<CombatComparison edition="retail" ru={ru} result={completed?.baselineDps!==undefined&&completed.settings&&!invalidBudget?{
       scope:JSON.stringify([completed.profileFingerprint,completed.engine,{...completed.settings,combatPolicy:undefined,scenario:undefined,
         fightLengthSeconds:undefined,targets:undefined},choice]),market:completed.market?.updatedAt,policy:completed.settings.combatPolicy,
       encounter:parseAuctionGearEncounter({...completed.settings,combatPolicy:undefined}),baseline:completed.baselineDps,

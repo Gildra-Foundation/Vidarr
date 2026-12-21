@@ -1094,7 +1094,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     </form>}
     {feedback("search")}
     {!search ? feedback("assembly") : null}
-    {supportedPolicy("retail",specializationSlug)&&<CombatComparison ru={ru} result={assembly&&!running&&!assemblyStale?{
+    {supportedPolicy("retail",specializationSlug)&&<CombatComparison edition="retail" ru={ru} result={assembly&&!running&&!assemblyStale?{
       scope:JSON.stringify([assembly.profileFingerprint,assembly.engine,assembly.budgetCopper,assembly.selectedSlots,assembly.objective,assembly.enhancementMode,
         [...excluded].sort(),[...excludedVariantKeys].sort()]),market:assembly.market.snapshotId,
       policy:assembly.combatPolicy,encounter:parseAuctionGearEncounter({...assembly,combatPolicy:undefined}),

@@ -1,7 +1,7 @@
 import {foreverControls} from "@/lib/wow/gear/foreverControls";
 import { abilityIcon, foreverFuryIcons } from "@/lib/games/wow/assets";
 import { resolveRotationAbilitySpellId } from "@/lib/platform/rotation/spellIds";
-import { retailControls, policyAbilities, type CombatAbility, type Edition } from "@/lib/wow/gear/combatPolicy";
+import { retailControls, policyAbilities, type CombatCondition, type CombatAbility, type Edition } from "@/lib/wow/gear/combatPolicy";
 
 type Pair = [string,string];
 const buttons:Record<string,[string,string,string,string]> = {
@@ -62,3 +62,11 @@ export const editorCopy={
   en:{short:"30 s",minutes:" min",loadError:"Could not load profiles"},
   ru:{short:"30 с",minutes:" мин",loadError:"Не удалось загрузить профили"},
 };
+
+export function conditionSummary(conditions: CombatCondition[],ru:boolean) {
+  const t=(en:string,r:string)=>ru?r:en;
+  return conditions.map(c=>
+        c.kind==="buff"?label(c.aura,ru)+(c.active?t(" active"," есть"):t(" absent"," нет")):
+        c.kind==="phase"?(c.value==="execute"?t("Execute","Казнь"):t("Before Execute","До казни")):
+        label(c.kind,ru)+(c.op==="gte"?" ≥ ":" ≤ ")+c.value).join(t(" and "," и "));
+}
