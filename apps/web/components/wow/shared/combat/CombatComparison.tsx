@@ -120,12 +120,12 @@ export function CombatComparison({result,ru,edition,slotName}:{slotName:(slot:st
                 {index?i+1:1}. {index?r.name:reference.name} · {format(row.dps[0])}{row.errors&&" ± "+format(row.errors[0])+" SE"}
                 {" → "}{format(row.dps[1])}{row.errors&&" ± "+format(row.errors[1])+" SE"} DPS
                 {" · Δ "+delta(row.dps[1],row.dps[0])}{row.se!==undefined&&" ± "+format(row.se)+" DPS SE"}
-                {uncertainty&&<div data-replay-margin>
+                {uncertainty?<div data-replay-margin>
                   <small>{uncertainty.paired?t("Approx. 95% margin","Погрешность при ≈95%"):
                     t("Conservative 95% margin (unknown correlation)","Оценка погрешности при ≈95% с запасом (корреляция неизвестна)")}
                     {" ± "+format(uncertainty.margin)+" DPS"}</small>
                   {uncertainty.uncertain&&<div data-replay-uncertain>{t("The difference is within the margin of error.","Разница в пределах погрешности.")}</div>}
-                </div>}
+                </div>:<div data-replay-unknown>{t("No error estimate for this difference.","Погрешность разницы неизвестна.")}</div>}
               </div>})}
               <small>{reference.jobId===r.jobId?t("Both sets use the same rotation and encounter.","Оба комплекта проверены с одной ротацией и в одинаковых условиях."):t("Each row uses its own rotation and encounter. These new estimates can differ from the search.",
                 "Каждая строка использует свою ротацию и условия боя. Новые оценки могут отличаться от результатов поиска.")}</small>

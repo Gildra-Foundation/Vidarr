@@ -65,7 +65,10 @@ try{
     await page.goto(origin+"?lang="+lang+"&same=1");
     await panel.locator("summary").click();
     assert.equal(await panel.getByRole("button").count(),1);
-    await page.route("**/api/wow/gear-replay",route=>route.fulfill({json:{iterations:750,rows:[
+    let missing=false;
+    await page.route("**/api/wow/gear-replay",route=>route.fulfill({json:{iterations:750,rows:missing?[
+      {dps:[259,267],delta:8},{dps:[270,260],delta:-10}
+    ]:[
       {dps:[259,267],delta:8,errors:[3,2]},
       {dps:[270,260],delta:-10,errors:[2,3]}
     ]}}));
@@ -83,6 +86,10 @@ try{
     assert.match(await bounds.first().innerText(),lang==="ru"?/в пределах погрешности/:/within the margin/);
     assert.equal(await bounds.last().locator("[data-replay-uncertain]").count(),0);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    missing=true;
+    await panel.getByRole("button",{name:/Проверить оба комплекта|Test both sets/}).click();
+    await panel.locator("[data-replay-unknown]").first().waitFor();
+    assert.equal(await bounds.count(),0);
     assert.deepEqual(errors,[]);
     await page.close();
     console.log(lang,width,"value + DPS, receipt order, duplicate suppression, paired and conservative bounds OK");
