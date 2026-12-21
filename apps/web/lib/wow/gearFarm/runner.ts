@@ -1,3 +1,5 @@
+import {saveReplay} from "../gear/rotationReplay";
+import {auctionGearProfileFingerprint} from "../auctionGearFingerprint";
 import {measureTanks} from "./tank";
 import {measureTier,tierId} from "./setBonus";
 import {getFarmSeason} from "./season";
@@ -342,7 +344,27 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   extra.cacheHits+=finalStats.cacheHits;
   sets?.save(ranked?.finalists ?? []);
   if (enhanced?.plans.length && !valid.some(p=>p.plan.consumables?.length)) enhanced.status = "unavailable";
+  const replays=new Map<GearPlanSimulation,string>();
+  if(confirmation.engine&&token&&!role&&confirmation.baseline){
+    const ownerKey=createHash("sha256").update("battle-net:"+token).digest("hex");
+    const fingerprint=auctionGearProfileFingerprint(armory);
+    for(const measurement of ranked?.finalists?.map(row=>row.measurement)??[confirmation.baseline]){
+      const prepared=preparedByResult.get(measurement);
+      if(!prepared)continue;
+      const id=saveReplay(ownerKey,{source:"farm",characterSlug:input.characterSlug,spec:theme.slug,
+        engine:confirmation.engine,fingerprint,encounter,equipment:prepared.equipment,changes:prepared.changes});
+      if(id)replays.set(measurement,id);
+    }
+  }
+  const main=ranked?.winner?.measurement??confirmation.baseline;
+  const replayId=main&&replays.get(main);
+  const alternativeReplays=ranked?.alternatives&&Object.fromEntries(
+    Object.entries(ranked.alternatives).map(([key,plan])=>{
+      const match=ranked.finalists?.find(row=>row.plan===plan);
+      return [key,match&&replays.get(match.measurement)];
+    }));
   return {
+    ...(replayId?{replayId,alternativeReplays}:{}),
     inventory:owned?{verified:new Set(owned.options.map(o=>o.copy)).size,skipped:owned.skipped,vault:personalVault}:undefined,
     removedPlans: verified?.removed,
     character: {

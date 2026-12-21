@@ -92,6 +92,8 @@ export type FarmLoadout = {
   items: { activityId: string; target: FarmTarget; auctionId?: number; priceCopper?: number; quantity?: number; variantKey?: string }[];
 };
 export type GearFarmResult = {
+  replayId?: string;
+  alternativeReplays?: Partial<Record<"fast"|"cheap"|"dps",string>>;
   inventory?:{verified:number;skipped:number;vault:boolean};
   removedPlans?: number;
   role?: "tank" | "healer";
