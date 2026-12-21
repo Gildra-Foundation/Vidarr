@@ -65,12 +65,17 @@ try{
   }
   const a=await tab(false);
   await a.page.getByRole("button",{name:"Priorities",exact:true}).click();
+  const travel=a.page.getByRole("combobox",{name:/Movement at 10 s/});
+  assert.equal(await travel.inputValue(),"");
+  await travel.selectOption("28");
   await a.name.fill("Fury");
   await a.save();
   const id=await a.profile.inputValue();
   assert.ok(id);
   const b=await tab(true);
   await b.profile.selectOption(id);
+  const restoredMovement=b.page.getByRole("combobox",{name:/Движение на 10-й секунде/});
+  assert.equal(await restoredMovement.inputValue(),"28");
   await b.name.fill("Черновик");
   await b.toggle.click();
   await b.name.waitFor({state:"hidden"});
@@ -110,6 +115,9 @@ try{
   assert.equal(await b.name.inputValue(),"Ещё один черновик");
   await b.profile.selectOption({label:"Newer"});
   assert.equal(await b.name.inputValue(),"Newer");
+  assert.equal(await restoredMovement.inputValue(),"28");
+  await restoredMovement.selectOption("");
+  assert.equal(await restoredMovement.inputValue(),"");
   assert.ok(await b.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);
   console.log("RU/EN draft, collapse, conflicting update, separate save and character switch OK");

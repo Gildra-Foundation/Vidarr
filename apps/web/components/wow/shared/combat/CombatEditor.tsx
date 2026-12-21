@@ -5,7 +5,7 @@ import {AtlasCheckbox,AtlasInput,AtlasSelect} from "@gildra/atlas-ui/AtlasField"
 import {AtlasTooltip} from "@gildra/atlas-ui/AtlasTooltip";
 import {ArrowDown,ArrowUp,Check,GripVertical,Plus,X} from "lucide-react";
 import {ResilientImage} from "@/components/media/ResilientImage";
-import {availableAuras,conflictingConditions,incompatibleTalents,missingGenerator,policyBuffs,policySpec,type CombatCondition,type CombatLibrary,type CombatPolicy,
+import {supportsMovement,availableAuras,conflictingConditions,incompatibleTalents,missingGenerator,policyBuffs,policySpec,type CombatCondition,type CombatLibrary,type CombatPolicy,
   type CombatProfile,type CombatRule,type CombatSetup,type Edition} from "@/lib/wow/gear/combatPolicy";
 import {conditionSummary,abilities,hint,label,editorCopy} from "./combatCopy";
 import styles from "./combat.module.css";
@@ -290,6 +290,22 @@ export function CombatEditor(props:Props) {
             grip.current=null;
             dragging(undefined);
           }}>{p.rules.map(row)}</ol></details>
+        {supportsMovement(edition,spec)&&<div className={styles.stack}>
+          <label className={styles.bar}>{t("Movement at 10 s","Движение на 10-й секунде")}
+            <AtlasSelect value={p.movementYards??""} onChange={event=>{
+              const next={...p};
+              const yards=Number(event.target.value);
+              if(yards===14||yards===28||yards===42)next.movementYards=yards;
+              else delete next.movementYards;
+              set(next);
+            }}>
+              <option value="">{t("No forced movement","Без вынужденного движения")}</option>
+              {[14,28,42].map(n=><option key={n} value={n}>{n+t(" yd away and back"," ярд. от цели и обратно")}</option>)}
+            </AtlasSelect>
+          </label>
+          {p.movementYards&&<small>{t("One trip. Speed affects travel time. Some attacks can still be used while moving.",
+            "Одна пробежка. Время зависит от скорости передвижения. Некоторые атаки доступны на ходу.")}</small>}
+        </div>}
         {edition==="forever"&&<label className={styles.bar}>{t("Reaction time","Время реакции")}
           <AtlasSelect value={p.reactionMs??""} onChange={event=>{
             const next={...p};
