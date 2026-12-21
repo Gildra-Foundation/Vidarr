@@ -207,3 +207,21 @@ const noisy=await verifyFinalists(closeRows,setsInput.settings,base100,prepared,
 assert.deepEqual(retested.sort(),[0,1,3]);
 assert.equal(Math.max(...noisy.pool.map(row=>row.plan.dps)),10300);
 assert.ok(noisy.pool.every(row=>row.measurement.iterations===750));
+
+// A trinket swap wins only alongside a third replacement. Scoring standalone
+// pairs or inferring the second slot from the first would miss this case.
+const ordered=[left,right,left,right,left].map(o=>structuredClone(o));
+for(const [i,o] of ordered.entries()){
+  o.candidate.slotType=o.target.slotType=["TRINKET_1","TRINKET_2","TRINKET_2","TRINKET_1","HEAD"][i];
+  o.target.deltaDps=100-i;
+}
+const helm=ordered[4];
+helm.candidate.itemId=helm.target.itemId=999012;
+helm.candidate.inventoryType=1;
+helm.candidate.itemSubclassId=4;
+const head={itemId:97,slotType:"HEAD",inventoryType:1,itemSubclassId:4};
+const mirrorRun=await measureFarmSets({...setsInput,options:ordered,loadout:[...setsInput.loadout,head],
+  equipment:{equipped_items:[...setsInput.equipment.equipped_items,{item:{id:97},slot:{type:"HEAD"}}]},
+  simulate:async p=>measurement(p.changes.length===3&&p.changes.some(c=>c.slot==="trinket1"&&c.itemId===right.candidate.itemId)?10700:10100)});
+assert.equal(mirrorRun.winner.plan.dps,10700);
+assert.ok(mirrorRun.simulations<=16);
