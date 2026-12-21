@@ -6,7 +6,7 @@ import { combinedRingRatings90, isDirectRingEnchant, purchasedRingScrollRating90
 import { midnightGemRating90, ownedMidnightGemScore } from "./auctionMidnightGemRatings";
 import { auctionAppliedStatsKey, auctionSocketedRingCurve, bareJewelrySuffixIdentity, bareWeaponCurveIdentity, bareArmorConstantCurveIdentity, armorMissiveInputs, indestructibleItemIdentity } from "./auctionGearEffects";
 import { auctionMissiveComparison, auctionNativeItemOptions, ignoresItemContext } from "./gearItemModifiers";
-import { auctionMeasurementContract, type SimcGearChange } from "./gearSimulation";
+import { gearPolicyCompiler, auctionMeasurementContract, type SimcGearChange } from "./gearSimulation";
 
 const ttlMs = 15 * 60_000;
 // Cover an hourly auction refresh with some scheduling margin. Price
@@ -541,7 +541,7 @@ export function auctionGearMechanicalKey(profileFingerprint: string, request: {
   const changes = (normalizedGear ?? request.gearChanges ?? []).map(canonical)
     .sort((left, right) => JSON.stringify(left).localeCompare(JSON.stringify(right)));
   return createHash("sha256").update(JSON.stringify(canonical({ profileFingerprint, ...request, ownedChanges, purchasedWeaponSpellPower90, purchasedScrollTotal90: purchasedScrollTotal || undefined, explicitJewelryRatings90: jewelry?.ratings, ringEnchants: ringEnchants?.length ? ringEnchants : undefined, gearChanges: changes,
-    ownedMidnightGems90: midnight?.signature, mixedJewelryGemColors90: jewelry?.gemColors, actionListMode: request.combatPolicy?"gear-policy":"native", version: 2, measurementContract: auctionMeasurementContract }))).digest("hex");
+    ownedMidnightGems90: midnight?.signature, mixedJewelryGemColors90: jewelry?.gemColors, ...(request.combatPolicy ? { compiler: gearPolicyCompiler } : {}), actionListMode: request.combatPolicy?"gear-policy":"native", version: 2, measurementContract: auctionMeasurementContract }))).digest("hex");
 }
 
 export function createAuctionGearMechanicalCache(now = Date.now, capacity = maximum, lifetime?: number) {

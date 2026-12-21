@@ -40,7 +40,7 @@ import { farmMeasurements, weightedControl } from "./measurement";
 import { parseAuctionGearEncounter } from "../auctionGearScenarios";
 import { confirmFarmImprovements, type FarmSimulationOption } from "./confirmation";
 import type { GearPlanSimulation } from "../auctionGearPlanner";
-import { nativeGearSimulationMeasurement } from "../gearSimulation";
+import { gearPolicyCompiler, nativeGearSimulationMeasurement } from "../gearSimulation";
 import type { FarmActivity, FarmProgress, GearFarmInput, GearFarmResult } from "./types";
 export async function runGearFarmPlan(input: GearFarmInput, token: string, signal: AbortSignal, progress: (p: FarmProgress) => void,owner?:string,reserveTank?:()=>Promise<void>): Promise<GearFarmResult> {
   signal.throwIfAborted();
@@ -245,7 +245,8 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
   // Weights rank the shortlist only. When every option will be simulated
   // there is no selection decision for the extra stat probes to inform.
   const limit=settings.mode==="full"?128:32;
-  const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>,withoutTier=false, precision=initialPrecision, verifiedEngine="") => farmMeasurements(JSON.stringify([profileFingerprint,withoutTier, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL]),
+  const compilerScope = (fight: ReturnType<typeof parseAuctionGearEncounter>) => fight.combatPolicy ? [gearPolicyCompiler] : [];
+  const createMeasurements = (encounter:ReturnType<typeof parseAuctionGearEncounter>,withoutTier=false, precision=initialPrecision, verifiedEngine="") => farmMeasurements(JSON.stringify([profileFingerprint,withoutTier, theme.slug, encounter, precision, process.env.ROTATION_WORKER_URL, ...compilerScope(encounter)]),
     async (prepared, simSignal): Promise<GearPlanSimulation> => {
       const run=async(weights:boolean)=>{
         const response = await fetch(`${(process.env.ROTATION_WORKER_URL ?? "http://127.0.0.1:58082").replace(/\/$/, "")}/v1/wow/rotation/simulations`, {
@@ -265,7 +266,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
         return nativeGearSimulationMeasurement(await response.json());
       };
       if (rewards.options.length>limit && !withoutTier && !prepared.changes.length && precision === "auction-candidate")
-        return weightedControl(JSON.stringify([profileFingerprint,theme.slug,encounter,process.env.ROTATION_WORKER_URL]),run);
+        return weightedControl(JSON.stringify([profileFingerprint,theme.slug,encounter,process.env.ROTATION_WORKER_URL,...compilerScope(encounter)]),run);
       return run(false);
     },verifiedEngine);
   const measurements=createMeasurements(encounter);

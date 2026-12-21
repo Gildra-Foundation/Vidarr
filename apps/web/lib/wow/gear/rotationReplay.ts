@@ -3,7 +3,7 @@ import {createHash} from "node:crypto";
 import {farmArchive} from "../gearFarm/archive";
 import {auctionGearProfileFingerprint} from "../auctionGearFingerprint";
 import {parseAuctionGearEncounter, type AuctionGearEncounter} from "../auctionGearScenarios";
-import {nativeGearSimulationMeasurement, type SimcGearChange} from "../gearSimulation";
+import {gearPolicyCompiler,nativeGearSimulationMeasurement, type SimcGearChange} from "../gearSimulation";
 import type {BattleNetSimulationSnapshot} from "../battleNetCharacterDetails";
 import {supportedPolicy} from "./combatPolicy";
 
@@ -23,7 +23,7 @@ const archive=(owner:string,id:string)=>farmArchive(JSON.stringify(["rotation-re
 export function saveReplay(owner:string,receipt:Receipt){
   if(!owner||!supportedPolicy("retail",receipt.spec))return;
   const id=createHash("sha256").update(JSON.stringify([owner,receipt])).digest("hex");
-  if(archive(owner,id)?.save({...receipt,until:Date.now()+3600000}))return id;
+  if(archive(owner,id)?.save({...receipt,compiler:gearPolicyCompiler,until:Date.now()+3600000}))return id;
 }
 
 export function readReplays(owner:string,ids:unknown){
@@ -31,7 +31,7 @@ export function readReplays(owner:string,ids:unknown){
       !ids.every(key=>typeof key==="string"&&/^[a-f0-9]{64}$/.test(key)))throw new Error("invalid_pair");
   const pair=ids.map((key):Receipt=>{
     const row=archive(owner,key)?.read();
-    if(!(row?.until>Date.now()))throw new Error("expired_pair");
+    if(!(row?.until>Date.now()) || (row.encounter?.combatPolicy && row.compiler!==gearPolicyCompiler))throw new Error("expired_pair");
     return {...row,encounter:parseAuctionGearEncounter(row.encounter)};
   });
   const [a,b]=pair;

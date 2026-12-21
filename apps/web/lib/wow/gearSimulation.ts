@@ -6,6 +6,8 @@ import { isTwoHandWeapon, supportsTitanGrip, validateGearLoadout, preparedEquipm
 import type { GearCandidate, GearCandidateVariant } from "./gearCandidates";
 
 export type GearSimulationScenario = "single-target" | "aoe" | "execute";
+// Independent of the stored editor schema. Bump when compiled action semantics change.
+export const gearPolicyCompiler = "simc-policy-v2";
 export const nativeGearSimulationContract = "native-apl-v1";
 export const nativeGearMeasurementContract = "native-dps-mean-v1";
 export const auctionMeasurementContract = `${nativeGearMeasurementContract}:auction-100-750`;
@@ -140,7 +142,7 @@ export function gearComparisonFingerprint(input: {
   engineVersion?: string;
 } & ({ actionListMode: "native"; rules?: never } | {actionListMode:"gear-policy"; combatPolicy:import("./gear/combatPolicy").CombatPolicy} | { actionListMode?: "custom"; rules: string[] })) {
   const contract = input.actionListMode === "native" || input.actionListMode==="gear-policy" ? { ...input, simulationContract: nativeGearSimulationContract,
-    measurementContract: nativeGearMeasurementContract } : input;
+    measurementContract: nativeGearMeasurementContract, ...(input.actionListMode==="gear-policy"?{compiler:gearPolicyCompiler}:{}) } : input;
   return createHash("sha256").update(JSON.stringify(contract)).digest("hex");
 }
 

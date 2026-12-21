@@ -44,7 +44,7 @@ import { auctionGearSlots, parseAuctionGearSlots, type AuctionGearSlot } from ".
 import { currentGearSeason, lookupGearEntities, prefetchAuctionDetails } from "./gearCandidateRepository";
 import { catalogLoadoutItem, gearSlotCategoryPaths } from "./gearCandidates";
 import { ignoresItemContext } from "./gearItemModifiers";
-import { prepareGearLoadout, nativeGearSimulationMeasurement, type GearSimulationScenario } from "./gearSimulation";
+import { gearPolicyCompiler, prepareGearLoadout, nativeGearSimulationMeasurement, type GearSimulationScenario } from "./gearSimulation";
 import { planAuctionGear, singleEnhancementProposals, searchAuctionGearOptions, assembleAuctionGear, auctionEquipmentWinners, captureAuctionGearIncumbents, type AuctionEquippedItem, type AuctionGearOption, type AuctionPlanProgress, type GearPlanSimulation } from "./auctionGearPlanner";
 import type { AuctionGearSearchResult, AuctionGearAssemblyResult } from "./auctionGearTypes";
 import { createAuctionGearSearch, deleteAuctionGearSearch, scheduleAuctionGearSearchSave, flushAuctionGearSearch, flushPendingAuctionGearSearch, type AuctionGearSearchEntry } from "./auctionGearSearchStore";
@@ -1106,6 +1106,7 @@ export function snapshotAuctionGearContext(context: AuctionGearContext) {
     input: context.input, character: context.character, armory: context.armory,
     loadout: context.loadout, specId: context.specId, specSlug: context.specSlug, market: context.market,
     currentBySlot: context.currentBySlot, discovery: context.discovery, discoverySeason: context.discoverySeason,
+    ...(context.encounter.combatPolicy ? { compiler: gearPolicyCompiler } : {}),
     encounter: context.encounter, coverage: context.coverage, searchLimited: context.searchLimited,
     publicMarket: context.publicMarket, profileFingerprint: context.profileFingerprint,
     scenario: context.scenario, marketChange: context.marketChange,
@@ -1120,7 +1121,8 @@ export function restoreAuctionGearContext(data: ReturnType<typeof snapshotAuctio
   const expectedEncounter = parseAuctionGearEncounter(data.input);
   parseAuctionGearEnhancementMode(data.input.enhancementMode);
   parseAuctionGearCompareScenarios(data.input.compareScenarios);
-  if (data.encounter.fightLengthSeconds !== expectedEncounter.fightLengthSeconds || data.encounter.targets !== expectedEncounter.targets ||
+  if ((expectedEncounter.combatPolicy && data.compiler !== gearPolicyCompiler) ||
+      data.encounter.fightLengthSeconds !== expectedEncounter.fightLengthSeconds || data.encounter.targets !== expectedEncounter.targets ||
       JSON.stringify(data.encounter.combatPolicy)!==JSON.stringify(expectedEncounter.combatPolicy))
     throw new Error("invalid_auction_checkpoint");
   // A pre-v3 complete cursor can include former socket decoding rejections.

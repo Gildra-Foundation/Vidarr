@@ -10,6 +10,9 @@ const fight={scenario:"aoe",fightLengthSeconds:60,targets:4,combatPolicy:policy}
 const intent=parseAuctionClientFormIntent({...fight,characterSlug:"test",locale:"ru",objective:"dps",budgetGold:"5",selectedSlots:["NECK"]});
 assert.deepEqual(intent?.combatPolicy,policy);
 const key=f=>auctionGearMechanicalKey("character",{spec,...parseAuctionGearEncounter(f)});
+// The previous compiler omitted Reckless Abandon replacements. Keep native scores reusable.
+assert.notEqual(key(fight),"81aec04c3a1e40e7c99144846742b1c4f150c109a9666f86cc3a7a3509e608f8");
+assert.equal(key({...fight,combatPolicy:undefined}),"c93f8d74fa32a58c6b98ca8802ede04656912b53a04bf4f095665637a0085bcf");
 for(const mutation of [{combatPolicy:undefined},{targets:3},{fightLengthSeconds:59},
     ...[{mode:"set"},{rules:[...policy.rules].reverse()},{trinkets:false},{consumables:true},{buffs:[]},
     {rules:[{ability:"bloodthirst",conditions:[{kind:"rage",op:"lte",value:50}]}]}].map(edit=>({combatPolicy:{...policy,...edit}}))]){
