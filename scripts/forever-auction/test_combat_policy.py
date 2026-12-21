@@ -8,7 +8,7 @@ import subprocess
 import time
 import unittest
 
-from combat_policy import FURY, CONTROLS, compile_policy
+from combat_policy import FURY, CONTROLS, bind_trinkets, compile_policy
 from market_jobs import demos, import_request, validate
 from precalibration import weight_key
 from variants import MarketCatalog
@@ -97,6 +97,20 @@ class ActualCombat(unittest.TestCase):
             self.assertTrue(any("OtherActionAttack" in k for k in casts))
         print(name, round(mean(scores), 3), round(stdev(scores)/10, 3), round(elapsed, 3), casts)
         return scores, casts, result["logs"]
+
+    def test_replaced_trinket(self):
+        req = profile()
+        compile_policy(req, policy("bloodthirst", trinkets=True))
+        actor = req["raid"]["parties"][0]["players"][0]
+        actor["equipment"]["items"][13] = {"id": 22954}
+        bind_trinkets(actor)
+        req["simOptions"] = dict(iterations=10, randomSeed="3241701", useLabeledRands=True)
+        result = json.loads(subprocess.check_output([os.environ["GILDRA_ROTATION_CASTS"]],
+            input=json.dumps(req).encode()+b"\n", timeout=30))
+        casts = {k.split()[0]: v for k,v in result["casts"].items()}
+        self.assertNotIn("item_id:13965",casts)
+        self.assertGreater(casts["item_id:22954"],0)
+        self.assertNotIn("spell_id:12328",casts)
 
     def test_control_builds(self):
         for spec, (_, _, spells) in CONTROLS.items():

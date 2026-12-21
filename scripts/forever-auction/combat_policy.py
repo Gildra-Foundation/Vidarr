@@ -120,11 +120,6 @@ def compile_policy(request, policy):
     # Rebuild from scratch. No imported groups, sequences, pre-pull casts,
     # automatic major cooldowns or secondary APL may re-enable excluded actions.
     priority = []
-    if policy["trinkets"]:
-        # Explicit item actions, including when a candidate replaces a slot.
-        # A broad castAllStatBuffCooldowns can fire excluded class abilities.
-        priority.extend(cast({"itemId": item}) for item in
-                        (13965, 18370, 19341, 21670, 23041, 22954, 274760))
     if policy["consumables"]:
         priority.extend(cast({"otherId": item}) for item in
                         ("OtherActionResourcePotion", "OtherActionOffensivePotion"))
@@ -176,3 +171,27 @@ def compile_policy(request, policy):
         add("heroic-strike", compare({"currentRage": {}}, "OpGe", 40))
         add("bloodrage", compare({"currentRage": {}}, "OpLt", 90))
     player["rotation"] = {"type": "TypeAPL", "priorityList": priority}
+    if policy["trinkets"]:
+        priority[0]["notes"] = TRINKET_POLICY
+        bind_trinkets(player)
+
+
+TRINKET_POLICY = "Gildra Gear v1: use equipped trinkets"
+TRINKET_ACTION = "Gildra Gear v1: equipped item"
+
+
+def bind_trinkets(player):
+    """Bind the two actual slots after each gear substitution. Never automate class cooldowns."""
+    rotation = player.get("rotation") or {}
+    rows = rotation.get("priorityList") or []
+    if not rows or rows[0].get("notes") not in (TRINKET_ACTION, TRINKET_POLICY):
+        return
+    start = 0
+    while start < len(rows) and rows[start].get("notes") == TRINKET_ACTION:
+        start += 1
+    if start >= len(rows) or rows[start].get("notes") != TRINKET_POLICY:
+        return
+    # A passive item has no APL action. WoWSims skips unknown item casts.
+    ids = dict.fromkeys((item or {}).get("id") for item in player["equipment"]["items"][12:14])
+    actions = [dict(cast({"itemId": item}), notes=TRINKET_ACTION) for item in ids if item]
+    player["rotation"] = dict(rotation, priorityList=actions + rows[start:])
