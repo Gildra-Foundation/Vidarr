@@ -8,7 +8,7 @@ import subprocess
 import time
 import unittest
 
-from combat_policy import FURY, compile_policy
+from combat_policy import FURY, CONTROLS, compile_policy
 from market_jobs import demos, import_request, validate
 from precalibration import weight_key
 from variants import MarketCatalog
@@ -71,7 +71,8 @@ class ActualCombat(unittest.TestCase):
         cls.catalog = MarketCatalog.load(Path(os.environ["GILDRA_ROTATION_DB"]))
 
     def measure(self, name, config=None, seconds=120, targets=1):
-        body = dict(demo="warrior-fury", house=111, mode="quick", budgetGold=10000)
+        spec = config["spec"] if config else "warrior-fury"
+        body = dict(demo=spec, house=111, mode="quick", budgetGold=10000)
         if config is not None:
             body["combatPolicy"] = config
         req = validate(body, self.catalog, {111: {"faction": 3}})["profile"]
@@ -92,9 +93,21 @@ class ActualCombat(unittest.TestCase):
         self.assertEqual(result["scores"], scores)
         self.assertEqual(len(scores), 100)
         casts = {k.split()[0]: v for k, v in result["casts"].items()}
-        self.assertTrue(any("OtherActionAttack" in k for k in casts))
+        if spec == "warrior-fury":
+            self.assertTrue(any("OtherActionAttack" in k for k in casts))
         print(name, round(mean(scores), 3), round(stdev(scores)/10, 3), round(elapsed, 3), casts)
         return scores, casts, result["logs"]
+
+    def test_control_builds(self):
+        for spec, (_, _, spells) in CONTROLS.items():
+            with self.subTest(spec=spec):
+                _, casts, _ = self.measure(spec, policy(*spells, spec=spec, mode="set"), 60, 3)
+                _, single, _ = self.measure(spec+"-priority", policy(*reversed(spells), spec=spec), 60)
+                used = set(casts) | set(single)
+                # The passive Judgement wrapper records the active seal rank in the damage report.
+                self.assertTrue(all(f"spell_id:{20968 if sid == 20271 else sid}" in used for sid in spells.values()), used)
+                with self.assertRaises(ValueError):
+                    compile_policy(profile(), policy(*spells, spec=spec))
 
     def test_priority(self):
         self.measure("standard")
