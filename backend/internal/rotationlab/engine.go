@@ -32,19 +32,29 @@ func ValidateInput(input SimulationInput) error {
 	if input.FightLengthSeconds < 30 || input.FightLengthSeconds > 300 || input.Targets < 1 || input.Targets > 8 {
 		return errors.New("simulation bounds exceeded")
 	}
-	if input.ActionListMode != "" && input.ActionListMode != ActionListModeCustom && input.ActionListMode != ActionListModeNative {
+	if input.ActionListMode != "" && input.ActionListMode != ActionListModeCustom && !input.gearMode() {
 		return errors.New("invalid action list mode")
 	}
 	switch input.Precision {
 	case "":
 	case "finalist", auctionQuickProbePrecision, auctionCandidatePrecision, auctionFinalistPrecision:
-		if input.ActionListMode != ActionListModeNative {
+		if !input.gearMode() {
 			return errors.New("invalid native simulation precision")
 		}
 	default:
 		return errors.New("invalid native simulation precision")
 	}
-	if input.ActionListMode == ActionListModeNative {
+	if input.ActionListMode == ActionListModePolicy {
+		if input.Spec != "fury-warrior" || input.tankProfile != "" {
+			return errCombatPolicy
+		}
+		if _, err := input.CombatPolicy.compile(); err != nil {
+			return err
+		}
+	} else if input.CombatPolicy != nil {
+		return errCombatPolicy
+	}
+	if input.gearMode() {
 		if input.Armory == nil || len(input.Rules) != 0 || len(input.APLRules) != 0 {
 			return errors.New("native action list requires an armory snapshot and no custom priority")
 		}

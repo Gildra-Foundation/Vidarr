@@ -55,7 +55,7 @@ func (b simulationBatch) validate() error {
 	if len(b.Candidates) < 1 || len(b.Candidates) > maxSimulationBatch {
 		return errors.New("invalid batch candidate count")
 	}
-	if b.Base.ActionListMode != ActionListModeNative ||
+	if !b.Base.gearMode() ||
 		(b.Base.Precision != auctionCandidatePrecision && b.Base.Precision != auctionQuickProbePrecision && b.Base.Precision != auctionFinalistPrecision) ||
 		b.Base.GearChange != nil || len(b.Base.GearChanges) > 0 {
 		return errors.New("expected native auction simulation base without gear overrides")
@@ -110,7 +110,7 @@ func (e *SimCEngine) SimulateBatch(ctx context.Context, b simulationBatch) ([]ba
 		return nil, err
 	}
 	defer e.release()
-	if owned && (len(b.Candidates) > 1 || b.Base.Precision == auctionFinalistPrecision) && (b.Base.Spec == "fury-warrior" || b.Base.Spec == "fire-mage") {
+	if b.Base.CombatPolicy == nil && owned && (len(b.Candidates) > 1 || b.Base.Precision == auctionFinalistPrecision) && (b.Base.Spec == "fury-warrior" || b.Base.Spec == "fire-mage") {
 		return simulateArmorBatch(b.Candidates, b.Base.Precision == auctionFinalistPrecision, func(candidates []batchCandidate, reads *byte) ([]batchMeasurement, error) {
 			subset := b
 			subset.Candidates = candidates

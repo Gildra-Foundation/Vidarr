@@ -37,7 +37,8 @@ const (
 )
 
 type SimulationInput struct {
-	marketCombat       bool // Internal auction picker, independent of precision.
+	CombatPolicy       *CombatPolicy `json:"combatPolicy,omitempty"`
+	marketCombat       bool          // Internal auction picker, independent of precision.
 	tankProfile        string
 	tankSeed           string
 	withoutSeasonSet   bool            // Only the private native worker may request this counterfactual.
