@@ -35,7 +35,7 @@ def import_request(document):
         request = deepcopy(document)
     elif "player" in document and "encounter" in document:
         raid = dict(parties=[dict(players=[deepcopy(document["player"])],buffs=document.get("partyBuffs",{}))],
-                    buffs=document.get("raidBuffs",{}),debuffs=document.get("debuffs",{}),
+                    buffs=deepcopy(document.get("raidBuffs",{})),debuffs=document.get("debuffs",{}),
                     tanks=document.get("tanks",[]),targetDummies=document.get("targetDummies",0))
         request = dict(raid=raid,encounter=document["encounter"])
     else:
