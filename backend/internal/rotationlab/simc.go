@@ -757,7 +757,7 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 		"calculate_scale_factors=0", fmt.Sprintf("report_details=%d", details),
 	}
 	// Explicit Patchwerk clears raid_events during SimC initialization.
-	if input.ActionListMode != ActionListModePolicy || input.CombatPolicy == nil || input.CombatPolicy.MovementYards == nil {
+	if input.ActionListMode != ActionListModePolicy || input.CombatPolicy == nil || (input.CombatPolicy.MovementYards == nil && input.CombatPolicy.InvulnerableSeconds == nil) {
 		args = append(args, "fight_style=Patchwerk")
 	}
 	args = append(args, fmt.Sprintf("json=%s,version=2,full_states=%d", reportPath, fullStates))

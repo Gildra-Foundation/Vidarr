@@ -198,24 +198,29 @@ func TestGearTimingBatchSimC(t *testing.T) {
 		ms, yards := 150, 28
 		i.CombatPolicy.QueueLagMs = &ms
 		i.CombatPolicy.MovementYards = &yards
-		neck := GearChange{Slot: "neck", ItemID: 268265, BonusIDs: []int{13335, 13848, 13987}}
-		rows, err := e.runPreparedBatch(context.Background(), simulationBatch{
-			Base: i, Candidates: []batchCandidate{{}, {GearChanges: []GearChange{neck}}},
-		}, nil)
-		if err != nil {
-			t.Fatal(err)
-		}
-		// MID2 fixture files do not use the Armory-only gear override path.
-		// Apply the same serialized line to one standalone actor for comparison.
-		direct, err := e.runPreparedBatch(context.Background(), simulationBatch{
-			Base: i, Candidates: []batchCandidate{{ownedLines: []string{serializeGearChange(neck)}}},
-		}, nil)
-		if err != nil {
-			t.Fatal(err)
-		}
-		t.Logf("%s equipped %.3f candidate %.3f single %.3f", i.Spec, rows[0].DPSMean, rows[1].DPSMean, direct[0].DPSMean)
-		if rows[0].DPSMean == rows[1].DPSMean || rows[1].DPSMean != direct[0].DPSMean {
-			t.Errorf("profileset timing or gear mismatch for %s", i.Spec)
-		}
+		verifyTimingBatch(t, e, i)
 	})
+}
+
+func verifyTimingBatch(t *testing.T, e *SimCEngine, i SimulationInput) {
+	t.Helper()
+	neck := GearChange{Slot: "neck", ItemID: 268265, BonusIDs: []int{13335, 13848, 13987}}
+	rows, err := e.runPreparedBatch(context.Background(), simulationBatch{
+		Base: i, Candidates: []batchCandidate{{}, {GearChanges: []GearChange{neck}}},
+	}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// MID2 fixture files do not use the Armory-only gear override path.
+	// Apply the same serialized line to one standalone actor for comparison.
+	direct, err := e.runPreparedBatch(context.Background(), simulationBatch{
+		Base: i, Candidates: []batchCandidate{{ownedLines: []string{serializeGearChange(neck)}}},
+	}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("%s equipped %.3f candidate %.3f single %.3f", i.Spec, rows[0].DPSMean, rows[1].DPSMean, direct[0].DPSMean)
+	if rows[0].DPSMean == rows[1].DPSMean || rows[1].DPSMean != direct[0].DPSMean {
+		t.Errorf("profileset timing or gear mismatch for %s", i.Spec)
+	}
 }

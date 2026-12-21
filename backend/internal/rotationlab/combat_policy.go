@@ -38,16 +38,17 @@ func (input SimulationInput) gearMode() bool {
 }
 
 type CombatPolicy struct {
-	QueueLagMs    *int         `json:"queueLagMs,omitempty"`
-	MovementYards *int         `json:"movementYards,omitempty"`
-	Version       int          `json:"version"`
-	Edition       string       `json:"edition"`
-	Spec          string       `json:"spec"`
-	Mode          string       `json:"mode"`
-	Rules         []CombatRule `json:"rules"`
-	Trinkets      bool         `json:"trinkets"`
-	Consumables   bool         `json:"consumables"`
-	Buffs         []string     `json:"buffs"`
+	QueueLagMs          *int         `json:"queueLagMs,omitempty"`
+	InvulnerableSeconds *int         `json:"invulnerableSeconds,omitempty"`
+	MovementYards       *int         `json:"movementYards,omitempty"`
+	Version             int          `json:"version"`
+	Edition             string       `json:"edition"`
+	Spec                string       `json:"spec"`
+	Mode                string       `json:"mode"`
+	Rules               []CombatRule `json:"rules"`
+	Trinkets            bool         `json:"trinkets"`
+	Consumables         bool         `json:"consumables"`
+	Buffs               []string     `json:"buffs"`
 }
 
 type CombatRule struct {
@@ -156,7 +157,7 @@ func (p *CombatPolicy) compile() ([]string, error) {
 	}
 	args := []string{"default_actions=0", "optimal_raid=" + strconv.Itoa(len(p.Buffs)),
 		"actions.precombat=snapshot_stats"}
-	if p.QueueLagMs != nil || p.MovementYards != nil {
+	if p.QueueLagMs != nil || p.MovementYards != nil || p.InvulnerableSeconds != nil {
 		if p.Spec != "fury-warrior" && p.Spec != "fire-mage" {
 			return nil, errCombatPolicy
 		}
@@ -167,6 +168,15 @@ func (p *CombatPolicy) compile() ([]string, error) {
 			return nil, errCombatPolicy
 		}
 		args = append(args, "queue_lag="+strconv.FormatFloat(float64(ms)/1000, 'f', 3, 64))
+	}
+	// One event per fight. Keep the primary target selected, including in
+	// multi-target fights. SimC clears debuffs when invulnerability starts.
+	if p.InvulnerableSeconds != nil {
+		seconds := *p.InvulnerableSeconds
+		if p.MovementYards != nil || (seconds != 3 && seconds != 6 && seconds != 10) {
+			return nil, errCombatPolicy
+		}
+		args = append(args, "raid_events=invulnerable,first=10,cooldown=900,retarget=0,duration="+strconv.Itoa(seconds))
 	}
 	// One forced movement event at 10s, inside the shortest gear encounter.
 	// SimC computes actual travel and return times from each candidate's speed.
