@@ -1,49 +1,62 @@
 # Vidarr · Gear Picker
 
-Подбор экипировки для WoW Retail и Forever. Основа — [Gildra master за 21 декабря 2026 года](https://github.com/Gildra-Foundation/Gildra/tree/f65e491d19790a21199a5501722d1d8be1df0347). [Сверка веток и истории](reports/history/README.md) · [Ротации и измерения](docs/gildra-engine/2026-12-21-rotations.md) · [Архив исходников](https://github.com/Gildra-Foundation/Vidarr/tree/history/gear-picker).
+Vidarr runs Gildra’s World of Warcraft gear picker on your machine. Import a character, select gear slots, set a budget and compare upgrades using local combat simulations. You can edit the UI, scoring rules or rotations and test them without deploying Gildra.
 
-## Лицензия
+[Quick start](#quick-start) · [Data sources](#data-sources) · [Development](#development) · [Tests](#tests) · [Benchmarks](#benchmarks-and-history) · [License](#license)
 
-Проект в целом и новые авторские изменения распространяются по [GNU AGPLv3](LICENSE) (только версия 3). Если вы изменили программу и пользователи взаимодействуют с ней по сети, предложите им заметную бесплатную ссылку на полный соответствующий исходный код вашей версии (§ 13). При распространении копий соблюдайте §§ 4–6.
+| | Retail | Forever |
+| --- | --- | --- |
+| Character | Public Battle.net profile or exported Vidarr JSON | WoWSims JSON profile |
+| Gear sources | Connected-realm auctions, dungeons and raids | Bags, bank, EU Normal auctions and loot |
+| Simulation | Patched SimulationCraft builds | WoWSims Forever and ForeverSims |
+| First useful run | Compare one slot on a DPS specialization | Compare loot with an imported profile, no Blizzard keys required |
 
-Прежние права MIT сохраняются для ранее опубликованного под MIT кода. Условия для сторонних компонентов и игровых материалов указаны в [NOTICE](NOTICE).
+The local app uses the original [Retail](apps/web/components/wow/audit/CharacterUpgrades.tsx) and [Forever](apps/web/components/wow/forever/ForeverPicker.tsx) forms. A local session replaces site login. You do not need a Next.js server, a Gildra account or the website database.
 
-## Автономный запуск
+## Quick start
 
-Vidarr запускает [родные формы Retail](apps/web/components/wow/audit/CharacterUpgrades.tsx) и [Forever](apps/web/components/wow/forever/ForeverPicker.tsx) на [localhost](http://127.0.0.1:4173). Сборка не требует Next.js-сервера, учётной записи Gildra, базы сайта или деплоя. Клиент и маршруты собираются из исходников этого репозитория.
-
-Для полной сборки используйте Linux x86_64, Node.js 22.18+, npm, Python 3.11+, Go 1.27 с автоматическим выбором toolchain, Rust с Cargo, Git, Make, g++ и системные заголовочные файлы. Нужен интернет для загрузки зависимостей. Из корня репозитория один раз выполните
+Use **Linux x86-64** with Node.js 22.18+, npm, Python 3.11+, Go 1.27 with automatic toolchain selection, Rust and Cargo, Git, Make, g++ and system development headers. The first build downloads pinned sources and compiles the simulators. Allow time for the C++ builds.
 
 ```sh
+git clone https://github.com/Gildra-Foundation/Vidarr.git
+cd Vidarr
 npm ci
 npm run setup
-```
-
-[Сборка](local/setup.sh) скачивает закреплённые версии SimulationCraft, WoWSims Forever и ForeverSims. Первый запуск компилирует C++, Go и Rust и может занять много времени. Для одной версии игры есть `npm run setup -- retail` и `npm run setup -- forever`. Переменная JOBS задаёт число параллельных задач Make. Если бинарники SimulationCraft уже собраны с нужными патчами, достаточно `npm run setup -- core` и путей SIMC_BINARY, SIMC_ROLE_BINARY, SIMC_PROFILE_DIR в .env.local. В каталоге профилей нужен MID2_Warrior_Fury.simc.
-
-```sh
 npm run dev
 ```
 
-Откройте [Retail](http://127.0.0.1:4173/#retail) или [Forever](http://127.0.0.1:4173/#forever). После изменения компонентов дождитесь сообщения о сборке и обновите страницу. При изменении серверного кода процесс перезапускается, поэтому активный расчёт может прерваться. После изменения Go или нативного ядра остановите сервер и запустите `npm run setup -- core`. Для запуска без отслеживания изменений есть `npm start`.
+Open [Retail](http://127.0.0.1:4173/#retail) or [Forever](http://127.0.0.1:4173/#forever). For live imports and auctions, configure [Blizzard access](#live-blizzard-data) and restart the server.
 
-## Импорт и цены
+**To build just one edition**, replace `npm run setup` with `npm run setup -- retail` or `npm run setup -- forever`. Set `JOBS=2` before the setup command to limit parallel Make jobs. The [setup script](local/setup.sh) also supports `core` for the Go worker and native Rust library.
 
-На машине с запущенным dev-контейнером Gildra `wowarcana-dev-forever-market-1` достаточно добавить в приватный `.env.local` строку `VIDARR_GILDRA_DEV=1` и перезапустить `npm run dev`. Нужен доступ к Docker. В этом режиме Vidarr получает временный токен приложения Blizzard через `docker exec` и обновляет его по истечении срока действия. Секрет приложения остаётся в контейнере. Локальные запросы расходуют квоту приложения Gildra. Уберите `VIDARR_CHARACTER`, `VIDARR_MARKET` и `VIDARR_FOREVER_MARKET`, если хотите загружать все данные через API. При недоступном контейнере отключите этот режим.
+### First comparison
 
-Для работы без контейнера Gildra создайте в корне приватный файл `.env.local` и задайте собственные ключи приложения Blizzard. Для получения токена сервер использует client credentials.
+- **Retail** — Enter the region, realm slug and character name, or load an exported character JSON file. Select a DPS specialization for auction searches, choose one slot and enter a gold budget. Run the search and compare the suggested set with your equipped baseline.
+- **Forever** — Import a WoWSims JSON profile. Start with loot, or select an auction house if you have live prices. Check the fight settings and rotation before comparing sets.
+
+For a reproducible comparison, keep the profile, rotation, encounter settings, budget and market snapshot fixed. Check coverage and uncertainty before treating a small DPS gain as an upgrade. A completed search can still have missing item data.
+
+## Data sources
+
+Create a private `.env.local` in the repository root. Restart the server after changing it. The app binds to `127.0.0.1:4173` by default. Change `PORT` to use another port. Keep the service private and single-user. Never publish `.env.local` or `.artifacts/`, which can contain profiles, cached markets and local job history.
+
+### Live Blizzard data
+
+Choose **one** authentication method.
+
+- **Your own Blizzard application** — Set both variables below. The local server obtains an application token using the client credentials flow.
+- **Gildra development host** — Set only `VIDARR_GILDRA_DEV=1` for authentication. This requires Docker access to the running `wowarcana-dev-forever-market-1` container. The [local token provider](local/gildra-dev.mjs) renews a temporary token while the application secret stays in the container. Requests count against Gildra’s API quota.
 
 ```dotenv
 BATTLENET_CLIENT_ID=
 BATTLENET_CLIENT_SECRET=
 ```
 
-- **Retail**. Введите регион, slug игрового мира и имя открытого персонажа. После импорта можно сохранить JSON через форму и загрузить его повторно. Альтернатива — файл с полями region и armory в формате [BattleNetSimulationSnapshot](apps/web/lib/wow/battleNetCharacterDetails.ts). Текст /simc не является снимком Battle.net. Для аукциона выберите специализацию нанесения урона. Вкладка подземелий и рейдов использует также данные текущего сезона Raidbots и Blizzard.
-- **Forever**. Выберите загрузку своего профиля WoWSims JSON. В той же форме доступны сумки, банк, аукцион EU Normal, добыча, настройки боя и ротации. Без ключей можно запустить подбор добычи на импортированном профиле. Симуляции проходят заново в локальных процессах.
+Remove any file overrides below to use live inputs. Retail dungeon and raid data also depend on current Raidbots and Blizzard sources.
 
-### Работа с файлами без запросов свежих цен
+### Saved inputs
 
-Дополнительные переменные в `.env.local` задают пути к файлам JSON или JSON.GZ. Указывайте только существующие файлы. Для новейших цен удалите соответствующие переменные и перезапустите сервер.
+You can replay a market without downloading fresh prices. The following paths are examples for files you supply. Set only the variables you need.
 
 ```dotenv
 VIDARR_CHARACTER=.artifacts/character.json
@@ -53,71 +66,75 @@ VIDARR_HOUSE=111
 VIDARR_FACTION=1
 ```
 
-Retail читает auctions в формате ответа Blizzard connected-realm и опциональный массив commodities с ценами ресурсов. Для Forever укажите ID дома и его фракцию (1 Альянс, 2 Орда, 3 нейтральная), файл с auctions и для улучшений commodities. Файловый режим предназначен для экспериментов. Он использует время старта локального сценария для проверки цен Retail и локальный срок расчёта Forever. Дата в интерфейсе Retail в этом режиме не подтверждает свежесть рынка. Цена и доступность предмета в игре могут отличаться.
+| Input | Expected content |
+| --- | --- |
+| `VIDARR_CHARACTER` | Export a Retail character from the import form. The JSON contains `region` and an `armory` [Battle.net snapshot](apps/web/lib/wow/battleNetCharacterDetails.ts). A plain `/simc` string will not work. |
+| `VIDARR_MARKET` | Blizzard connected-realm response with `auctions` and optional `commodities` for material prices. |
+| `VIDARR_FOREVER_MARKET` | JSON with `auctions` and, for enhancements, `commodities`. Set the matching house ID and faction (1 Alliance, 2 Horde, 3 neutral). |
 
-Встроены 4 550 карточек из публичного каталога предметов, 469 карточек добычи и числовые параметры 1 213 контрольных предметов. Файлы в [local](local) не содержат записанных результатов боёв. Данные добычи связаны с таблицами Journal в gear-farm-rewards.json. Каталог ограничен. Обращайте внимание на непроверенные предметы и неполное покрытие в результатах. Для расширения задайте VIDARR_CATALOG с путём к JSON.GZ из пар [summary, entity] или VIDARR_CATALOG_URL с базовым адресом собственного совместимого API /v1/game. Доступность актуальных предметов, иконок и сезонных правил зависит от внешних источников.
+**Saved prices can be stale.** File mode uses a local scenario clock for validation. The timestamp shown in the app cannot establish the age of the original listings. Combat simulations still run locally.
 
-Локальный сервер рассчитан на одного пользователя, слушает 127.0.0.1, порт меняется через PORT. Ключи, файлы профилей и состояние в .artifacts не входят в Git. История заданий Forever хранится в локальном SQLite. Не публикуйте эту папку и не выставляйте порт в интернет.
+The bundled catalog contains 4,550 item summaries, 469 loot entries and reference values for 1,213 items. These sets overlap. [Journal tables](apps/web/data/wow/gear-farm-rewards.json) map items to encounters. To extend coverage, set `VIDARR_CATALOG` to a gzipped JSON array of `[summary, entity]` pairs or point `VIDARR_CATALOG_URL` at a compatible service providing `/v1/game` routes.
 
-## Проверка локальной сборки
+## Development
 
-`npm run test:local` собирает обе части, запускает отдельный сервер со временным хранилищем и проверяет маршруты. При установленном WoWSims тест импортирует профиль мага и выполняет реальные бои без ключей Blizzard.
+`npm run dev` watches source files. Refresh the browser after the UI rebuilds. Server edits restart the worker and may interrupt a search. Use `npm start` for a single build without watching.
 
-После изменения Rust для Retail пересоберите WebAssembly
+| What you want to change | Start here |
+| --- | --- |
+| Forms and results | [Retail optimizer](apps/web/components/wow/audit/AuctionGearOptimizer.tsx) · [Farm planner](apps/web/components/wow/audit/GearFarmPlanner.tsx) · [Forever picker](apps/web/components/wow/forever/ForeverPicker.tsx) |
+| Import and local API | [Inputs](local/inputs.ts) · [Server](local/server.mjs) · [Routes](apps/web/app/api/wow) · [Inventory addon](addons/WowArcanaForever) |
+| Search, pricing and ranking | [Rust core](packages/gear-core/README.md) · [Retail](packages/gear-core/retail.rs) · [Forever](packages/gear-core/forever.rs) · [DPS uncertainty](packages/gear-core/fights.rs) |
+| Retail search | [Planner](apps/web/lib/wow/auctionGearPlanner.ts) · [Market runner](apps/web/lib/wow/auctionGearRunner.ts) · [Loot](apps/web/lib/wow/gearFarm) |
+| Forever search | [Queue](scripts/forever-auction/market_jobs.py) · [Search](scripts/forever-auction/market_search.py) · [Native adapter](scripts/forever-auction/gear_core.py) |
+| Combat and rotations | [Editor](apps/web/components/wow/shared/combat) · [Profiles](apps/web/lib/wow/gear/combatStore.ts) · [Replay](apps/web/lib/wow/gear/rotationReplay.ts) |
+| Simulator integration | [Go worker](backend/internal/rotationlab) · [SimulationCraft patches](infra/simc) · [WoWSims](scripts/forever-auction/reference) · [ForeverSims](scripts/forever-auction/score.rs) |
+
+### Rebuild the engines
+
+Stop the server and run `npm run setup -- core` after Go or native Rust changes. To reuse existing patched SimulationCraft builds, set `SIMC_BINARY`, `SIMC_ROLE_BINARY` and `SIMC_PROFILE_DIR` in `.env.local`. The profile directory must contain `MID2_Warrior_Fury.simc`.
+
+Retail also uses the checked-in WebAssembly module. Rebuild it after changing the Rust implementation and restart the server.
 
 ```sh
 rustup target add wasm32-unknown-unknown
 RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$PWD=/vidarr" sh packages/gear-core/build.sh "$PWD/standalone" wasm
-npm run test:local
 ```
 
-## С чего начать
+## Tests
 
-| Задача | Код |
+Start with `npm run test:local`. It builds the UI and routes and starts an isolated server with temporary storage. When WoWSims is installed, it also imports a mage profile and runs fights without Blizzard credentials.
+
+| Command | Coverage |
 | --- | --- |
-| Изменить ротации и сравнение | [Редактор](apps/web/components/wow/shared/combat) · [Профили](apps/web/lib/wow/gear/combatStore.ts) · [Повтор расчёта](apps/web/lib/wow/gear/rotationReplay.ts) |
-| Изменить правила перебора, стоимость и ранжирование | [Ядро Rust](packages/gear-core/README.md) · [Forever](packages/gear-core/forever.rs) · [Retail](packages/gear-core/retail.rs) |
-| Проверить, как выбирается лучший комплект | [DPS и погрешность Forever](packages/gear-core/fights.rs) · [Рекомендации Retail](packages/gear-core/results.rs) |
-| Изменить очередь, калибровку или поиск Forever | [market_jobs.py](scripts/forever-auction/market_jobs.py) · [market_search.py](scripts/forever-auction/market_search.py) · [gear_core.py](scripts/forever-auction/gear_core.py) |
-| Изменить поиск и источники Retail | [Планировщик](apps/web/lib/wow/auctionGearPlanner.ts) · [Обход рынка](apps/web/lib/wow/auctionGearRunner.ts) · [Добыча и рейды](apps/web/lib/wow/gearFarm) |
-| Изменить связку с симулятором | [WoWSims](scripts/forever-auction/reference) · [ForeverSims](scripts/forever-auction/score.rs) · [SimulationCraft](backend/internal/rotationlab) · [Патчи](infra/simc) |
-| Изменить форму подбора | [ForeverPicker](apps/web/components/wow/forever/ForeverPicker.tsx) · [AuctionGearOptimizer](apps/web/components/wow/audit/AuctionGearOptimizer.tsx) · [GearFarmPlanner](apps/web/components/wow/audit/GearFarmPlanner.tsx) |
-| Изменить API или импорт | [Маршруты](apps/web/app/api/wow) · [Общие модули](apps/web/lib/wow/gear) · [Аддон инвентаря](addons/WowArcanaForever) |
+| `npm test` | Native and WebAssembly builds, Rust, Python and auction regressions. Requires the Rust target above. |
+| `npm run test:rotations` | Combat, rotation, replay and uncertainty tests |
+| `python3 -B -m unittest discover -s scripts/auction-combat -q` | Combat experiments |
+| `(cd backend && go test ./...)` | Go worker and backend packages |
+| `sh packages/gear-core/check.sh --reliability` | Core tests plus job recovery and queue checks |
 
-## Локальная проверка
-
-Для Linux нужны Node.js 22 с поддержкой TypeScript, npm, Python 3.11+, Rust и Cargo. Для Go-тестов нужна версия из [go.mod](backend/go.mod) или новее. Из корня репозитория выполните
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm test
-python3 -B -m unittest discover -s scripts/auction-combat -q
-(cd backend && go test ./...)
-```
-
-Команда `npm test` собирает обе версии ядра во временную папку, запускает Rust, Python, тесты WebAssembly и регрессии аукциона. Для работы с постоянной сборкой и проверки всех 17 наборов планировщика выполните
+To run the planner suites against a persistent local build, use the following commands from the repository root.
 
 ```sh
 sh packages/gear-core/build.sh "$PWD/.artifacts/gear"
 export GILDRA_GEAR_LIBRARY="$PWD/.artifacts/gear/libgear.so"
 export GILDRA_GEAR_WASM="$PWD/.artifacts/gear/gear.wasm"
 npm run test:gear-planner -w @gildra/web
-npm run test:rotations
 ```
 
-Расширенная проверка восстановления заданий и очередей запускается через `sh packages/gear-core/check.sh --reliability`. Отдельная проверка [названий источников](apps/web/scripts/test-farm-frequency.mjs#L63) в исходной ревизии ожидает английское имя Lyn the Ignored для русского интерфейса. В словаре уже есть перевод «Лин Забытый». Расхождение воспроизводится в обоих репозиториях.
+Known upstream discrepancy — the [farm source test](apps/web/scripts/test-farm-frequency.mjs#L63) expects the English name “Lyn the Ignored” in the Russian UI, while the dictionary supplies a translation.
 
-## Бенчмарки и отчёты
+## Benchmarks and history
 
-- [Первоначальная сверка с dev](reports/source-audit.md) · [План движка](docs/gildra-engine) · [Замеры страницы подбора](docs/performance) · [Выпуски](docs/gear-releases.md)
+- **Performance** — [Rust benchmarks](packages/gear-core/benchmarks) · [Forever runs](scripts/forever-auction/benchmarks) · [Retail runs](apps/web/tests/auction/performance) · [UI measurements](docs/performance)
+- **Validation** — [Rust migration](docs/reports/rust-gear/2026-12-20.md) · [Combat reports](docs/reports/auction-combat) · [Forever accuracy](docs/forever) · [Archived results](reports/README.md)
+- **Engineering** — [Engine plan](docs/gildra-engine) · [Rotation measurements](docs/gildra-engine/2026-12-21-rotations.md) · [Release history](docs/gear-releases.md)
+- **Provenance** — [Gildra source revision](https://github.com/Gildra-Foundation/Gildra/tree/f65e491d19790a21199a5501722d1d8be1df0347) · [Source audit](reports/source-audit.md) · [Branch comparison](reports/history/README.md) · [Historical sources](https://github.com/Gildra-Foundation/Vidarr/tree/history/gear-picker)
 
-- [Сводка переноса на Rust](docs/reports/rust-gear/2026-12-20.md), [проверки боевых расчётов](docs/reports/auction-combat), [история замеров](docs/reports), [качество и скорость Forever](docs/forever).
-- [Бенчмарки ядра](packages/gear-core/benchmarks), [прогоны Forever](scripts/forever-auction/benchmarks), [производительность Retail](apps/web/tests/auction/performance), [эксперименты по симуляции](scripts/auction-combat).
-- [Архив результатов вне исходного репозитория](reports/README.md) с таблицами, замерами и протоколами проверок.
+Some engineering reports and historical documents are in Russian.
 
-## Границы репозитория
+## License
 
-Vidarr содержит только модули, нужные для Gear Picker. Вместо авторизации сайта используется локальная сессия. Общие аккаунты, оболочка сайта и деплой не входят в проект. [Проба каталога](integrations/gildra/auction-live-probe/main.go) предназначена для исходного Go-модуля Gildra и для запуска Vidarr не требуется.
+**New original contributions are source-available for noncommercial use only.** The [Vidarr Noncommercial Share-Alike License 1.0](LICENSE) requires attribution and free access to corresponding source when you distribute covered versions or let others use them over a network. Commercial use of covered material requires separate written permission from the relevant copyright holders.
 
-Вспомогательные модули каталога, переменных окружения, источников добычи и графики сокращены до потребностей подбора. Пути сохранены для сопоставления с исходной версией. Условия использования приведены в [LICENSE](LICENSE) и [NOTICE](NOTICE).
+Earlier MIT and AGPL grants remain in effect. The implementation published before this change remains available under its earlier terms. See [NOTICE](NOTICE) for specific revisions, third-party licenses and Blizzard asset exclusions.
