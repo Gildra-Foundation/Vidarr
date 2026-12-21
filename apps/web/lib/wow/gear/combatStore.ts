@@ -35,7 +35,7 @@ export function combatStore(owner:string, edition:unknown, character:unknown, sp
           const item:CombatProfile={id:profiles[index]?.id??randomUUID(), name:input.name.trim()};
           if(input.combatPolicy!==undefined)item.combatPolicy=parseCombatPolicy(input.combatPolicy,edition);
           if(input.encounter!==undefined){
-            if(!input.encounter || typeof input.encounter!=="object" || Array.isArray(input.encounter))invalid();
+            if(!input.encounter || typeof input.encounter!=="object" || Array.isArray(input.encounter) || "combatPolicy" in input.encounter)invalid();
             item.encounter=parseAuctionGearEncounter(input.encounter);
           }
           if(index<0)profiles.push(item);

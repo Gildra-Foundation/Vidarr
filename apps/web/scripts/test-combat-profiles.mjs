@@ -14,6 +14,7 @@ try {
     rules:["whirlwind","bloodthirst"].map(ability=>({ability,conditions:[]}))};
   const encounter={scenario:"aoe",fightLengthSeconds:90,targets:4};
   const payload={action:"save",revision:"",name:"Fury",combatPolicy:policy,encounter};
+  assert.throws(()=>store().change({...payload,encounter:{...encounter,combatPolicy:policy}}));
   const first=store().change(payload);
   assert.deepEqual(store().read(),first);
   assert.equal(store("b").read().profiles.length,0);

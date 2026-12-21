@@ -109,7 +109,7 @@ function Conditions({value,ru,edition,set}:{value:CombatCondition[];ru:boolean;e
             <option value="gte">≥</option><option value="lte">≤</option></AtlasSelect>
           <AtlasInput aria-label={label(c.kind,ru)} type="number" step={1} required min={c.kind==="targets"?1:0}
             max={{targets:8,stacks:3,seconds:300,remaining:300,health:100,rage:100}[c.kind]}
-            value={c.value} onChange={e=>change({...c,value:Number(e.target.value)})}/></>}
+            value={c.value} onChange={e=>{if(e.target.validity.valid)change({...c,value:e.target.valueAsNumber});}}/></>}
         <AtlasButton size="sm" aria-label={t("Move condition up","Условие выше")} disabled={!i} onClick={()=>set(move(value,i,i-1))}><ArrowUp/></AtlasButton>
         <AtlasButton size="sm" aria-label={t("Move condition down","Условие ниже")} disabled={i===value.length-1} onClick={()=>set(move(value,i,i+1))}><ArrowDown/></AtlasButton>
         <AtlasButton size="sm" aria-label={t("Remove condition","Удалить условие")} onClick={()=>set(value.filter((_,k)=>i!==k))}><X/></AtlasButton>
@@ -164,7 +164,7 @@ export function CombatEditor(props:Props) {
         {p&&mode==="priority"&&<>
           <AtlasButton size="sm" aria-label={name+t(" up"," выше")} disabled={!index} onClick={()=>update({rules:move(p.rules,index,index-1)})}><ArrowUp/></AtlasButton>
           <AtlasButton size="sm" aria-label={name+t(" down"," ниже")} disabled={index===p.rules.length-1} onClick={()=>update({rules:move(p.rules,index,index+1)})}><ArrowDown/></AtlasButton></>}
-        <AtlasButton size="sm" variant="ghost" aria-label={t("Remove ","Убрать ")+name} onClick={()=>toggle(r.ability)}><X/></AtlasButton>
+        <AtlasButton size="sm" variant="ghost" disabled={p.rules.length===1} aria-label={t("Remove ","Убрать ")+name} onClick={()=>toggle(r.ability)}><X/></AtlasButton>
       </div>
       <details className={styles.conditions}><summary>{r.conditions.length?r.conditions.map(c=>
         c.kind==="buff"?label(c.aura,ru)+(c.active?t(" active"," есть"):t(" absent"," нет")):
@@ -184,7 +184,7 @@ export function CombatEditor(props:Props) {
       {p&&<>
         <div className={styles.buttons}>{buttons.map(b=>{
           const selected=p.rules.some(r=>r.ability===b.key);
-          return <AtlasTooltip key={b.key} content={hint(b.key,ru)}><button type="button" aria-pressed={selected} onClick={()=>toggle(b.key)}>
+          return <AtlasTooltip key={b.key} content={hint(b.key,ru)}><button type="button" disabled={selected&&p.rules.length===1} aria-pressed={selected} onClick={()=>toggle(b.key)}>
             <ResilientImage width={36} height={36} src={b.icon} alt=""/>{b.name[ru?"ru":"en"]}{selected?<Check/>:<Plus/>}
           </button></AtlasTooltip>;
         })}</div>
