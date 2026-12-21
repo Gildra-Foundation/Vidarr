@@ -3,7 +3,8 @@ import {foreverControls} from "@/lib/wow/gear/foreverControls";
 import {rotationSwap} from "@/lib/wow/gear/rotationSwaps";
 import {CombatComparison,type CrossResult,type ReplayGoals} from "../shared/combat/CombatComparison";
 import {CombatEditor,DurationPresets} from "../shared/combat/CombatEditor";
-import {incompatibleTalents,parseCombatPolicy,type CombatPolicy} from "@/lib/wow/gear/combatPolicy";
+import {parseAuctionGearEncounter} from "@/lib/wow/auctionGearScenarios";
+import {incompatibleTalents,parseCombatPolicy,type CombatPolicy,type CombatSetup} from "@/lib/wow/gear/combatPolicy";
 import { defaultHouse, foreverCalibration, foreverEndpoint as endpoint, foreverFaction } from "@/lib/wow/gear/characterCalibration";
 import { useAuctionCalibration } from "@/lib/wow/gear/useAuctionCalibration";
 import type { Hero } from "@/lib/arcana/model";
@@ -118,7 +119,7 @@ type SetThreshold = { name:string; id:number; count:number };
 type SetEffect = {unavailable:true}|{unavailable?:false; gained:SetThreshold[]; lost:SetThreshold[];
   gain:number; standardError:number; withoutGain:number; iterations:number};
 type NativeCheck = {unsupported:true;unavailable?:boolean}|{unsupported?:false;noIncomingMelee?:boolean;targetType?:1|2|3|4|6|8;bonusActive?:boolean;baseline:number;dps:number;gain:number;standardError:number;iterations:number;duration:number;preset:string;revision:string};
-type Job = {comparisonKey?:string;rotationEncounter?:Encounter;combatPolicy?:CombatPolicy;baselineSE?:number;locations?:string[];randomProperties?:boolean;waitSeconds?:number;setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;effectRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
+type Job = {comparisonKey?:string;rotationEncounter?:Encounter|{scenario:"profile";fightLengthSeconds:number;targets:number};combatPolicy?:CombatPolicy;baselineSE?:number;locations?:string[];randomProperties?:boolean;waitSeconds?:number;setEffects?:Partial<Record<"bestDps"|"bestValue",SetEffect>>;observedRates?:FrequencyBook;manualBags?:boolean;bankImport?:boolean;inventoryCount?:number;inventorySkipped?:number; engineRevision?:string;effectRevision?:string;scenarioKey?:string;baselineDps?:number;profileKey?:string;native?:NativeCheck;nativeValue?:NativeCheck;records?:Record<number,ForeverRecord|null>; source?:string; slots?:number[]; id:string; state:string; stage?:string; reason?:string; ahead:number; mode?:string; bestDps?:Winner|null; bestValue?:Winner|null;
   marketUpdated?:string; scored?:number; visited?:number; previewCount?:number; domainSize?:string; domainExhausted?:boolean;
   quickComparison?:{ bestDps:Winner; bestValue:Winner|null; scored:number };
   primary?:Encounter; comparisons?:Comparison[]; comparisonCount?:number; canResume?:boolean; expiresAt?:number;
@@ -134,6 +135,18 @@ async function api<T>(url: string, method = "GET", data?: unknown): Promise<T> {
   if (res.status===429 && result.error==="Search queue is full") throw new QueueFull(result.error);
   if (!res.ok) throw new Error(result.error ?? String(res.status));
   return result;
+}
+
+// Jobs may belong to a different character. Copy only an explicit, compatible
+// policy and preset, never the previous character, equipment or imported JSON.
+function previousSetup(job:Job|null) {
+  const encounter=job?.rotationEncounter;
+  if(!job?.combatPolicy||job.state!=="done"||!encounter)return;
+  try {
+    const combatPolicy=parseCombatPolicy(job.combatPolicy,"forever");
+    if(encounter.scenario==="profile")return {combatPolicy,encounter:undefined};
+    return {combatPolicy,encounter:parseAuctionGearEncounter(encounter)};
+  } catch {return;}
 }
 
 function comparisonGear(winner:Winner){
@@ -402,6 +415,12 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
   const [rotation,changeRotation]=useState<{scope:string;policy?:CombatPolicy}>();
   const combatPolicy=rotationSpec&&rotation?.scope===scope?rotation.policy:undefined;
   const invalidPolicy=combatPolicy?.rules.length===0||incompatibleTalents(combatPolicy,demo?undefined:actor?.talentsString);
+  const [editorVersion,resetEditor]=useState(0);
+  function applySetup(next:CombatSetup){
+    changeRotation({scope,policy:next.combatPolicy});
+    setScenario(next.encounter?.scenario??"profile");
+    if(next.encounter){setSeconds(String(next.encounter.fightLengthSeconds));setTargets(String(next.encounter.targets));}
+  }
   const [submitted,setSubmitted]=useState<{id:string;replay:ReturnType<typeof rotationReplay>}>();
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState({openCurrent:false});
@@ -593,6 +612,9 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
       return checkForeverResult(row,job?.slots??[],job?.budgetCopper??0) ? row : null;
     } catch { return null; }
   }
+  const previous=previousSetup(job);
+  const reusable=previous&&previous.combatPolicy.spec===rotationSpec&&
+    !incompatibleTalents(previous.combatPolicy,demo?undefined:actor?.talentsString)?previous:undefined;
   const bestDps=accepted(job?.bestDps), bestValue=accepted(job?.bestValue);
   const checks=useProgress("forever",options?.signedIn?job?.profileKey??"":"");
   const destinations=new Map<string,Destination>();
@@ -743,13 +765,9 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
         <div className={styles.wide}><DurationPresets ru={ru} value={primary?.fightLengthSeconds} set={n=>{
           if(scenario==="profile"){setScenario("single-target");setTargets("1");}setSeconds(String(n));
         }}/></div>
-        {rotationSpec&&<CombatEditor spec={rotationSpec} key={scope} character={character} edition="forever" ru={ru} talents={demo?undefined:actor?.talentsString}
+        {rotationSpec&&<CombatEditor spec={rotationSpec} key={scope+":"+editorVersion} character={character} edition="forever" ru={ru} talents={demo?undefined:actor?.talentsString}
           signedIn={!!options?.signedIn} locked={busy||pending} combatPolicy={combatPolicy} encounter={primary}
-          onChange={next=>{
-            changeRotation({scope,policy:next.combatPolicy});
-            setScenario(next.encounter?.scenario??"profile");
-            if(next.encounter){setSeconds(String(next.encounter.fightLengthSeconds));setTargets(String(next.encounter.targets));}
-          }}/>}
+          onChange={applySetup}/>}
         <details className={styles.compare}>
           <summary>{t("Compare encounters","Сравнить бои")}</summary>
           <div>{scenarios.filter(x=>!sameAsPrimary(x)).map(name=>
@@ -777,6 +795,21 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
           : job.reason}</p>}
       {!pending && job.canResume && <AtlasButton variant="secondary" disabled={busy} onClick={resume}>
         {t("Resume search","Продолжить подбор")}</AtlasButton>}
+      {job.state==="done"&&job.rotationEncounter&&<div data-result-rotation>
+        <p>{t("Rotation used","Ротация в расчёте")} · {job.combatPolicy
+          ?!previous?t("Unsupported configuration","Настройки не поддерживаются"):
+            previous.combatPolicy.mode==="priority"?t("My priorities","Мои приоритеты"):t("My abilities","Мои способности")
+          :t("Default","Стандартная")}
+          {job.rotationEncounter.scenario==="profile"&&" · "+t("Imported encounter","Бой из профиля")+" · "+job.rotationEncounter.fightLengthSeconds+t(" s"," с")+" × "+job.rotationEncounter.targets}</p>
+        {previous&&(reusable?<AtlasButton size="sm" disabled={busy||pending} onClick={()=>{
+          applySetup(reusable);
+          resetEditor(v=>v+1);
+          document.getElementById("fa-scenario")?.focus();
+        }}>{reusable.encounter?t("Copy rotation and encounter to form","Перенести ротацию и бой в форму"):
+          t("Copy rotation and use current profile encounter","Перенести ротацию и взять бой из текущего профиля")}</AtlasButton>:
+          <small>{t("Select a compatible specialization and talents to reuse this rotation.",
+            "Для переноса ротации выберите совместимую специализацию и таланты.")}</small>)}
+      </div>}
       {job.primary && <p>{t("Main encounter","Основной бой")} · {encounterName(job.primary)}</p>}
       {job.mode==="full" && job.domainSize && <p>{t("Combinations visited","Просмотрено сочетаний")} · {(job.visited??0).toLocaleString(lang)} / {BigInt(job.domainSize).toLocaleString(lang)}</p>}
       {job.bankImport&&<p data-bank-import>{copy.bankResult}</p>}
@@ -831,10 +864,10 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
       </details>}
       {!!unresolved && <p className={styles.note}>{t("Listings excluded because their exact item variant is unknown","Пропущено лотов, у которых не удалось определить точную версию предмета")} · {unresolved.toLocaleString(lang)}</p>}
     </AtlasSection>}
-    <CombatComparison slotName={slot=>foreverSlotLabel(slot,ru)} edition="forever" ru={ru} result={job?.state==="done"&&job.comparisonKey&&job.rotationEncounter&&job.bestDps&&job.baselineDps!==undefined?{
+    <CombatComparison slotName={slot=>foreverSlotLabel(slot,ru)} edition="forever" ru={ru} result={job?.state==="done"&&(!job.combatPolicy||previous)&&job.comparisonKey&&job.rotationEncounter&&job.bestDps&&job.baselineDps!==undefined?{
       jobId:job.id,replay:submitted?.id===job.id?submitted.replay:undefined,
       scope:JSON.stringify([job.comparisonKey,job.engineRevision,job.effectRevision]),market:job.marketUpdated,
-      policy:job.combatPolicy,encounter:job.rotationEncounter,baseline:job.baselineDps,se:job.baselineSE,
+      policy:previous?.combatPolicy,encounter:job.rotationEncounter,baseline:job.baselineDps,se:job.baselineSE,
       ...comparisonGear(job.bestDps),
       valueSet:job.source!=="loot"&&bestValue?comparisonGear(bestValue):undefined,
     }:undefined}/>
