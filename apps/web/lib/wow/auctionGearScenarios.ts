@@ -1,15 +1,16 @@
+import {parseCombatPolicy} from "./gear/combatPolicy";
 import type { GearSimulationScenario } from "./gearSimulation";
 
-export type AuctionGearEncounter = { scenario: GearSimulationScenario; fightLengthSeconds: number; targets: number };
+export type AuctionGearEncounter = { combatPolicy?: import("./gear/combatPolicy").CombatPolicy; scenario: GearSimulationScenario; fightLengthSeconds: number; targets: number };
 /** Bounds are resource policy, not a claim that one encounter represents all content. */
-export function parseAuctionGearEncounter(value: { scenario?: unknown; fightLengthSeconds?: unknown; targets?: unknown }): AuctionGearEncounter {
+export function parseAuctionGearEncounter(value: { combatPolicy?: unknown; scenario?: unknown; fightLengthSeconds?: unknown; targets?: unknown }): AuctionGearEncounter {
   const scenario = value.scenario ?? "single-target";
   if (scenario !== "single-target" && scenario !== "aoe" && scenario !== "execute") throw new Error("invalid_plan_request");
   const fightLengthSeconds = value.fightLengthSeconds ?? (scenario === "aoe" ? 60 : scenario === "execute" ? 90 : 120);
   const targets = value.targets ?? (scenario === "aoe" ? 5 : 1);
   if (!Number.isInteger(fightLengthSeconds) || Number(fightLengthSeconds) < 30 || Number(fightLengthSeconds) > 300 ||
       !Number.isInteger(targets) || Number(targets) < 1 || Number(targets) > 8 || (scenario !== "aoe" && targets !== 1)) throw new Error("invalid_plan_request");
-  return { scenario, fightLengthSeconds: Number(fightLengthSeconds), targets: Number(targets) };
+  return { ...(value.combatPolicy!==undefined?{combatPolicy:parseCombatPolicy(value.combatPolicy,"retail")}:{}), scenario, fightLengthSeconds: Number(fightLengthSeconds), targets: Number(targets) };
 }
 
 export function parseAuctionGearCompareScenarios(value: unknown): AuctionGearEncounter[] {
@@ -21,7 +22,7 @@ export function parseAuctionGearCompareScenarios(value: unknown): AuctionGearEnc
 }
 
 /** Normalize legacy omitted settings before comparing an accepted request with a result. */
-export function auctionGearEncounterMatches(expected: { scenario?: unknown; fightLengthSeconds?: unknown; targets?: unknown; compareScenarios?: unknown }, actual: typeof expected) {
+export function auctionGearEncounterMatches(expected: { combatPolicy?: unknown; scenario?: unknown; fightLengthSeconds?: unknown; targets?: unknown; compareScenarios?: unknown }, actual: typeof expected) {
   try {
     return JSON.stringify(parseAuctionGearEncounter(expected)) === JSON.stringify(parseAuctionGearEncounter(actual)) &&
       JSON.stringify(parseAuctionGearCompareScenarios(expected.compareScenarios)) === JSON.stringify(parseAuctionGearCompareScenarios(actual.compareScenarios));

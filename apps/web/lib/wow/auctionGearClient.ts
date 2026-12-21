@@ -8,6 +8,7 @@ import type { AuctionGearJob } from "./auctionGearJobs";
 export type AuctionClientBuildMode = "quick" | "full" | "enhanced";
 export type AuctionClientFormIntent = {
   enhancementMode?: "equipment" | "enhanced";
+  combatPolicy?: import("./gear/combatPolicy").CombatPolicy;
   fightLengthSeconds?: number; targets?: number; compareScenarios?: AuctionGearEncounter[];
   characterSlug: string; locale: "ru" | "en"; budgetGold: string;
   scenario: "single-target" | "aoe" | "execute"; objective: "value" | "dps"; selectedSlots: AuctionGearSlot[];
@@ -26,6 +27,7 @@ export function parseAuctionClientFormIntent(input: unknown): AuctionClientFormI
     const compareScenarios = parseAuctionGearCompareScenarios(value.compareScenarios);
     return {
       ...(value.enhancementMode !== undefined ? { enhancementMode: value.enhancementMode as "equipment" | "enhanced" } : {}),
+      ...(encounter.combatPolicy ? {combatPolicy:encounter.combatPolicy} : {}),
       ...(value.fightLengthSeconds !== undefined ? { fightLengthSeconds: encounter.fightLengthSeconds } : {}),
       ...(value.targets !== undefined ? { targets: encounter.targets } : {}),
       ...(value.compareScenarios !== undefined ? { compareScenarios } : {}), characterSlug: value.characterSlug, locale: value.locale,

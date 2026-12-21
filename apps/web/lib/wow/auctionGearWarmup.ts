@@ -48,7 +48,7 @@ export async function prepareAuctionWeights(user: { id: string; token: string },
   const { precalibrate, characterSlug, locale } = body;
   if (!token(precalibrate) || typeof characterSlug !== "string" || !characterSlug || characterSlug.length > 180 ||
       (locale !== "ru" && locale !== "en") || Object.keys(body).some(k =>
-        !["precalibrate", "characterSlug", "locale", "scenario", "fightLengthSeconds", "targets"].includes(k)))
+        !["precalibrate", "characterSlug", "locale", "scenario", "combatPolicy", "fightLengthSeconds", "targets"].includes(k)))
     throw new Error("invalid_plan_request");
   const encounter = parseAuctionGearEncounter(body);
   if (busy()) return false;
@@ -67,7 +67,7 @@ export async function prepareAuctionWeights(user: { id: string; token: string },
       .catch(() => {});
     const armory = await getBattleNetSimulationSnapshot(user.token, character, s, { professions: true });
     const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
-    if (!theme || !["melee", "ranged"].includes(theme.role) || busy()) return false;
+    if (!theme || (encounter.combatPolicy && theme.slug!==encounter.combatPolicy.spec) || !["melee", "ranged"].includes(theme.role) || busy()) return false;
     return warmNativeBaseline(worker, user.id, theme.slug, encounter, armory, s);
   });
 }
@@ -79,7 +79,7 @@ export async function warmNativeBaseline(worker: string, owner: string, spec: st
     method: "POST", cache: "no-store", signal,
     headers: { "Content-Type": "application/json", "X-Gildra-Auction-Search": "1", "X-Gildra-Auction-Owner": owner,
       "X-Gildra-Auction-Weights": "1", "X-Gildra-Auction-Prepare": "1" },
-    body: JSON.stringify({ spec, ...encounter, actionListMode: "native", talentLoadout: activeTalentLoadout,
+    body: JSON.stringify({ spec, ...encounter, actionListMode: encounter.combatPolicy ? "gear-policy" : "native", talentLoadout: activeTalentLoadout,
       armory: { profile, specializations, equipment }, precision: "auction-candidate" }),
   });
   await response.body?.cancel();
