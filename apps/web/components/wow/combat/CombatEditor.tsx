@@ -164,7 +164,7 @@ export function CombatEditor(props:Props) {
         {p&&mode==="priority"&&<>
           <AtlasButton size="sm" aria-label={name+t(" up"," выше")} disabled={!index} onClick={()=>update({rules:move(p.rules,index,index-1)})}><ArrowUp/></AtlasButton>
           <AtlasButton size="sm" aria-label={name+t(" down"," ниже")} disabled={index===p.rules.length-1} onClick={()=>update({rules:move(p.rules,index,index+1)})}><ArrowDown/></AtlasButton></>}
-        <AtlasButton size="sm" variant="ghost" disabled={p.rules.length===1} aria-label={t("Remove ","Убрать ")+name} onClick={()=>toggle(r.ability)}><X/></AtlasButton>
+        <AtlasButton size="sm" variant="ghost" disabled={p?.rules.length===1} aria-label={t("Remove ","Убрать ")+name} onClick={()=>toggle(r.ability)}><X/></AtlasButton>
       </div>
       <details className={styles.conditions}><summary>{r.conditions.length?r.conditions.map(c=>
         c.kind==="buff"?label(c.aura,ru)+(c.active?t(" active"," есть"):t(" absent"," нет")):
