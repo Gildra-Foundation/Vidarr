@@ -25,6 +25,7 @@ import { catalogLoadoutItem, gearSlotCategoryPaths } from "../gearCandidates";
 import { currentGearSeason, lookupGearEntities } from "../gearCandidateRepository";
 import { requestedFarmRules, farmAccess, farmLootDifficultyMembership } from "./rules";
 import { normalizeFarmSettings } from "./settings";
+import {publishedJournalLoot} from "./journal";
 import { getFarmLoot, type FarmLoot } from "./repository";
 import { sourceTargets, sortFarmActivities, type EquippedFarmItem } from "./planner";
 import { resolveFarmRewards, farmSourceCoverageComplete } from "./rewards";
@@ -117,6 +118,7 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     if(rule.unsupportedReason||access==="level_locked"||access==="gear_locked")return;
     return getFarmLoot(rule,input.locale,signal).then(source=>({source}),error=>({error}));
   });
+  let journalSignal:AbortSignal|undefined;
   for (const [index, rule] of rules.entries()) {
     signal.throwIfAborted();
     progress({
@@ -146,7 +148,20 @@ export async function runGearFarmFromSnapshot(input: GearFarmInput, character: B
     }
     const loaded=await sources[index]!;
     if("error" in loaded)throw loaded.error;
-    const source=loaded.source;
+    let alternate;
+    if(!loaded.source.instance && supportsDamage && activity.access==="level_condition_met" && token){
+      journalSignal??=AbortSignal.any([signal,AbortSignal.timeout(30000)]);
+      if(!journalSignal.aborted){
+        alternate=await publishedJournalLoot(rule.name,input.locale,character.region,token,journalSignal)
+          .catch(()=>undefined);
+        signal.throwIfAborted();
+      }
+      if(alternate){
+        sourceSearchLimited=true;
+        activity.lootSource="battle-net-journal";
+      }
+    }
+    const source=alternate??loaded.source;
     instancesChecked += 1;
     if (!source.instance) activity.unsupportedReason = "source_unavailable";
     if (source.instance) {

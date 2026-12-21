@@ -443,7 +443,7 @@ export async function resolveFarmRewards(input: {
       characterLevel: character.level, raceId: character.playableRace.id, faction: character.faction.type,
       slotType: probe.target.slotType, currentItemLevel: probe.target.currentItemLevel,
       anchorItemClassId: -1, anchorItemSubclassId: -1, season: { ...season, activityNames: [probe.activity.name] } },
-    { id: probe.target.encounterId, name: probe.target.encounterName, location: probe.activity.name }, input.loadout, true);
+    { ...(probe.activity.lootSource ? {evidence:probe.activity.lootSource} : {}), id: probe.target.encounterId, name: probe.target.encounterName, location: probe.activity.name }, input.loadout, true);
     if (!candidate || candidate.itemClassId !== actual.itemClassId || candidate.itemSubclassId !== actual.itemSubclassId || candidate.inventoryType !== actual.inventoryType) { searchLimited = true; continue; }
     const variant = resolvedAuctionVariant(probe.offer, actual, metadata.engine);
     variant.sourceArtifactId = live.hash;

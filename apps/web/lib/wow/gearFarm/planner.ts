@@ -17,6 +17,7 @@ export function farmCandidate(entity: CatalogGearEntity, context: GearCandidateC
   id: number;
   name: string;
   location: string;
+  evidence?: "battle-net-journal";
 }, loadout: GearLoadoutItem[], precise = false) {
   const candidate = normalizeGearCandidate(entity, {
     ...context,
@@ -58,6 +59,7 @@ export function sourceTargets(input: {
       slotType: equipped.slotType,
       currentItemLevel: equipped.itemLevel
     }, {
+      ...(input.activity.lootSource ? {evidence:input.activity.lootSource} : {}),
       id: loot.encounterId,
       name: loot.encounterName,
       location: input.activity.name

@@ -62,6 +62,7 @@ export type FarmActivity = {
   name: string;
   slug: string;
   instanceEntityId?: string;
+  lootSource?: "battle-net-journal";
   journalInstanceId?: number;
   imageUrl?: string;
   difficulty: FarmDungeonDifficulty | FarmRaidDifficulty | "world";
