@@ -2,6 +2,39 @@
 
 Подбор экипировки для WoW Retail и Forever. Основа — [Gildra master за 21 декабря 2026 года](https://github.com/Gildra-Foundation/Gildra/tree/f65e491d19790a21199a5501722d1d8be1df0347). [Сверка веток и истории](reports/history/README.md) · [Ротации и измерения](docs/gildra-engine/2026-12-21-rotations.md) · [Архив исходников](https://github.com/Gildra-Foundation/Vidarr/tree/history/gear-picker).
 
+## Автономный запуск
+
+Нужны Node.js 22.18+ и Python 3.11+ для Forever. Из корня Vidarr выполните
+
+```sh
+npm start
+```
+
+Откройте [Gear Picker](http://127.0.0.1:4173). Сервис слушает только 127.0.0.1. Для другого порта задайте `PORT`. Проверка обеих версий запускается через `npm run test:local`. Для этого режима не нужны npm ci, сервер Gildra, аккаунт, ключи или сборка Rust. Если Python запускается командой python, задайте `PYTHON=python`.
+
+По умолчанию планировщики заново выбирают экипировку по записанным боям. Меняйте бюджет, цены в целых золотых и цель. У Retail Fury при бюджете 4 второй набор камней выигрывает по DPS, первый по выгоде. [Замеры GE03.34](apps/web/scripts/test-combat-selection.mjs) относятся к исходному контрольному персонажу. У Forever Fire снято ожерелье из контрольного профиля WoWSims, для каждого варианта записано 150 боёв. Вкладка расчёта показывает оба результата. Цены учебные.
+
+### Новые бои с локальными симуляторами
+
+Задайте пути до запуска и выберите «Симулятор» в форме. В поле JSON можно менять до восьми предложений. Примеры для Linux
+
+```sh
+SIMC=/path/to/simc npm start
+FOREVER_DB=/path/to/assets/database/db.json FOREVER_SCORE=/path/to/score npm start
+```
+
+- Retail использует [публичный профиль Fury](apps/web/tests/auction/item-effects/fury.simc). Свой доверенный локальный профиль одного Fury можно задать через `SIMC_PROFILE`. Поддерживаются NECK, HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, WAIST, LEGS, FEET. Для каждого лота нужны slot, item и price. Можно указать массивы bonus и gems, а также enchant. Используйте совместимые предметы. Форма передаёт их напрямую как допущенные лоты, не проверяет ограничения каталога и не оценивает уровень предмета. Реальные характеристики считает SimC. Новый расчёт может отличаться от записи из-за версии, профиля и выборки боёв.
+- Forever использует [совместимую сборку WoWSims и её базу](scripts/forever-auction/reference/README.md). Форма принимает ожерелья с полями item и price. Для подбора по всем слотам со своим профилем и снимком аукциона есть `python3 scripts/forever-auction/market_search.py --help`. Для нативного ядра задайте GILDRA_GEAR_LIBRARY по инструкции ниже, иначе работает Python.
+- Интерфейс работает с локальными предложениями. Он не загружает живой аукцион и персонажей Battle.net. Не публикуйте локальный сервер в сети.
+
+После правок Rust пересоберите встроенный модуль Retail из корня репозитория
+
+```sh
+rustup target add wasm32-unknown-unknown
+RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$PWD=/vidarr" sh packages/gear-core/build.sh "$PWD/standalone" wasm
+npm run test:local
+```
+
 ## С чего начать
 
 | Задача | Код |

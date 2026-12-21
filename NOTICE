@@ -33,3 +33,7 @@ The backend uses github.com/zeozeozeo/dxt at revision f47a38b8bbfc to decode
 DXT-compressed BLP2 interface textures. That package is Copyright (c) 2022
 Soma Rádóczi and is distributed under the MIT License. Its license text is
 available in the module source and dependency metadata.
+
+standalone/forever.json includes a small WoWSims Forever item and enchant
+subset for the Fire Mage control and recorded fight samples. See
+scripts/forever-auction/reference/LICENSE.wowsims for the upstream MIT license.
